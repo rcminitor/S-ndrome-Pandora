@@ -1,4 +1,5 @@
-"""Agente de rotina: avisa no WhatsApp (via CallMeBot) os blocos de estudo, escrita, leitura e descanso.
+"""Agente de rotina: manda no WhatsApp/Telegram UM aviso a cada 15 dias (balanço da tese e próxima atividade).
+Os avisos por bloco de estudo (--hoje, --previa) continuam disponíveis para consulta, mas não são mais enviados.
 
 Roda em dois lugares possíveis (coloque a chave em UM só, senão as mensagens chegam em dobro):
   - nuvem: GitHub Actions (.github/workflows/avisos.yml), mesmo com o PC desligado;
@@ -43,6 +44,7 @@ PAUSA = AQUI / "pausa.json"
 DIAS = ["seg", "ter", "qua", "qui", "sex", "sab", "dom"]
 TOLERANCIA = timedelta(minutes=int(os.environ.get("AGENTE_TOLERANCIA", "15")))
 FALHAS_PARA_ALERTA = 3
+INTERVALO_DIAS = 15  # um único aviso a cada 15 dias
 
 
 def log(msg, uma_vez_por_dia=False):
@@ -247,6 +249,12 @@ def avisos(rotina, dia_semana):
                    "inicio": b["fim"], "fim": ""}, b["fim"]
 
 
+def aviso_quinzenal(rotina, agora, semana):
+    """Única mensagem enviada a cada INTERVALO_DIAS: balanço da tese e próxima atividade."""
+    texto = f"📚 Síndrome de Pandora, {agora:%d/%m}: aviso quinzenal."
+    return texto + contexto("balanco", rotina, agora, semana) + contexto("leitura", rotina, agora, semana)
+
+
 def carregar_rotina():
     """Rotina do secret ROTINA_JSON (nuvem) ou de rotina.json (local); None se não houver."""
     bruto = os.environ.get("ROTINA_JSON", "").strip()
@@ -304,25 +312,23 @@ def main():
     estado = json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {}
     semana = estado.get("semana", {})
     falhas = estado.get("falhas", 0)
-    enviados = {k: v for k, v in estado.items() if k.startswith(hoje.isoformat())}
-    for b, hhmm in avisos(rotina, DIAS[agora.weekday()]):
-        quando = agora.replace(hour=int(hhmm[:2]), minute=int(hhmm[3:]), second=0, microsecond=0)
-        chave = f"{hoje.isoformat()}:{b['id']}"
-        if chave in enviados or not (quando <= agora < quando + TOLERANCIA):
-            continue
+    ultimo = estado.get("ultimo_aviso")
+    if ultimo and hoje < date.fromisoformat(ultimo) + timedelta(days=INTERVALO_DIAS):
+        log(f"último aviso em {date.fromisoformat(ultimo):%d/%m/%Y}; próximo só após {INTERVALO_DIAS} dias", True)
+        return
+    hora = rotina.get("resumo_manha", "08:00")
+    if agora.strftime("%H:%M") >= hora:  # envia na primeira rodada depois do horário; se falhar, repete na próxima
         sem = dict(semana)  # só vale se o envio der certo
         try:
-            enviar(cfg, montar(b, rotina, agora, sem))
-            semana.update(sem)
-            enviados[chave] = agora.isoformat()
-            falhas = 0
-            log(f"enviado: {b['id']}")
+            enviar(cfg, aviso_quinzenal(rotina, agora, sem))
+            semana, ultimo, falhas = sem, hoje.isoformat(), 0
+            log("enviado: aviso quinzenal")
         except Exception as e:  # sem rede, chave errada etc.: tenta de novo na próxima rodada
             falhas += 1
-            log(f"falha ao enviar {b['id']} ({falhas}ª seguida): {e}")
+            log(f"falha ao enviar o aviso quinzenal ({falhas}ª seguida): {e}")
     ESTADO.parent.mkdir(parents=True, exist_ok=True)
-    ESTADO.write_text(json.dumps({**enviados, "semana": semana, "falhas": falhas}, ensure_ascii=False, indent=2),
-                      encoding="utf-8")
+    ESTADO.write_text(json.dumps({"ultimo_aviso": ultimo, "semana": semana, "falhas": falhas},
+                                 ensure_ascii=False, indent=2), encoding="utf-8")
     if falhas == FALHAS_PARA_ALERTA:  # na nuvem, a execução falha e o GitHub manda e-mail
         log(f"ALERTA: {falhas} falhas seguidas de envio — confira a apikey do CallMeBot")
         sys.exit(1)

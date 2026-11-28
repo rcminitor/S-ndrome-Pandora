@@ -4,5 +4,8 @@ set -eu
 echo "[acervo] Executando Guardião antes do commit..."
 python painel_local/guardiao_acervo.py --raiz .
 
+# o git exporta GIT_INDEX_FILE/GIT_DIR ao hook; sem isto os testes que criam repositórios temporários escrevem no índice e na config deste repositório
+unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX
+
 echo "[acervo] Executando testes de regressão..."
 python -m unittest discover -s tests -p "test_*.py"

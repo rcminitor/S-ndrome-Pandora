@@ -1,9 +1,9 @@
 name: Avisos da rotina (WhatsApp)
 
-# Roda a cada 10 min; o próprio agente decide se há aviso agora (a rotina vem do secret ROTINA_JSON).
+# Roda de hora em hora; o agente só envia UM aviso a cada 15 dias (a rotina vem do secret ROTINA_JSON).
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '0 * * * *'
   workflow_dispatch:
     inputs:
       teste:
