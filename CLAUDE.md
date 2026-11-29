@@ -8,6 +8,18 @@ Este repositório é o **site de acompanhamento da tese** do Romulo (UFC). Respo
 
 ---
 
+## Texto da tese: sempre com o skill `humanizer`, na voz do Romulo
+
+O Romulo escreve a tese a partir daqui. **Sempre**, sem ele pedir: todo trecho de texto da tese que você redigir ou revisar passa pelo skill `humanizer` antes de ser entregue.
+
+- O skill fica em `.claude/skills/humanizer`, que é um atalho (junction) para `.claude/skills/humanizer` do cofre. Existe uma única cópia, e `.claude/` não vai para o Git do painel.
+- **A voz de destino é a do Romulo.** Antes de escrever, leia o perfil no cofre: `C:\Users\rcmin\OneDrive\Documents\Pos-Graduacao\Doutorado UFC\Síndrome de Pandora\Notas\Perfil de escrita do Romulo.md`. Quando ele corrigir um trecho seu, registre o antes e o depois na tabela "Correções feitas por ele" desse perfil.
+- Não use os capítulos de `Notas\Tese\` como modelo de voz, porque foram redigidos com IA.
+- A regra do cofre continua acima do humanizer: nada de referência, página, número ou citação sem conferência no PDF, e **NÃO CONFIRMADO** nunca sai do texto. Depois do humanizer, revise com `revisao-portugues-abnt`.
+- O texto da tese é salvo no cofre (`Notas\Tese\`) e o commit é feito lá, não neste repo.
+
+---
+
 ## Regra fundamental de dois repos
 
 O cofre é a **fonte de dados** (notas, fichamentos, inventário, PDFs).
