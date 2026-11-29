@@ -11,7 +11,7 @@ Abre no navegador (http://localhost:8765) e roda os agentes no seu PC:
                 (painel_local/rastreio.py), que também mantém Notas\\Matriz de síntese
                 e Notas\\Rastreabilidade da escrita no cofre.
   • Rotinas    — enquanto o painel está ligado: backup do cofre no GitHub privado
-                1×/dia (backup_cofre.py) e resumo da semana toda segunda, por e-mail
+                a cada 15 dias (backup_cofre.py) e resumo da semana toda segunda, por e-mail
                 e em Notas\\Resumos semanais (resumo_semanal.py).
   • Para ler  — clique num PDF: o agente lê, traz só o relevante (traduzido na
                 íntegra), mostra as citações e baixa os artigos citados de acesso
@@ -111,14 +111,14 @@ RESUMO = Resumo(CFG, COFRE_OBJ, PROG, REV, FILA, RAST, BACKUP, BIBLIOTECA)
 
 
 def rotinas() -> None:
-    """Enquanto o painel está ligado: backup do cofre 1×/dia e resumo semanal 1×/semana."""
+    """Enquanto o painel está ligado: backup do cofre a cada 15 dias e resumo semanal 1×/semana."""
     import time
     time.sleep(90)                                  # deixa o painel e o OneDrive assentarem
     while True:
         if COFRE_OBJ.ativo:
             try:
-                if BACKUP.precisa(24):
-                    BACKUP.fazer("diário")
+                if BACKUP.precisa(24 * 15):
+                    BACKUP.fazer("quinzenal")
             except Exception:
                 pass
             try:
