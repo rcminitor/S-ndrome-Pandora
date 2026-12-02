@@ -281,7 +281,17 @@
   }
 
   // ---------------------------------------------------- páginas (rotas)
+  // Fichamentos agora é uma visão dentro do Acervo; o endereço antigo continua valendo.
+  function modoAcervo(modo) {
+    const fich = modo === 'fichamentos';
+    const f = $('#acervoFontes'), h = $('#acervoFichamentos');
+    if (f) f.hidden = fich;
+    if (h) h.hidden = !fich;
+    $$('#acervoModo [data-modo]').forEach((b) => b.classList.toggle('pn-btn-primary', b.dataset.modo === modo));
+  }
   function irPara(id, inicial) {
+    if (id === 'tab-fichamentos') { id = 'tab-inventory'; modoAcervo('fichamentos'); }
+    else if (id === 'tab-inventory' && !inicial) modoAcervo('fontes');
     const pane = document.getElementById(id);
     const btn = $(`.tab-btn[data-tab="${id}"]`);
     if (!pane) return;
@@ -295,6 +305,8 @@
   }
   function initRotas() {
     $$('.tab-btn').forEach((b) => b.addEventListener('click', () => irPara(b.dataset.tab)));
+    $$('#acervoModo [data-modo]').forEach((b) => b.addEventListener('click', () => modoAcervo(b.dataset.modo)));
+    window.pandoraIrPara = irPara;
     document.addEventListener('click', (e) => {
       const g = e.target.closest('[data-goto]');
       if (g) {
@@ -309,7 +321,8 @@
       }
     });
     window.addEventListener('hashchange', () => irPara(location.hash.slice(1)));
-    irPara(location.hash.slice(1) && $(`.tab-btn[data-tab="${location.hash.slice(1)}"]`) ? location.hash.slice(1) : 'tab-painel', true);
+    const h0 = location.hash.slice(1);
+    irPara(h0 === 'tab-fichamentos' || (h0 && $(`.tab-btn[data-tab="${h0}"]`)) ? h0 : 'tab-painel', true);
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if (location.hash) window.scrollTo(0, 0);
   }

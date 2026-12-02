@@ -654,8 +654,7 @@ function renderDrawerView(article) {
         verBtn.style.display = 'inline-flex';
         verBtn.onclick = () => {
           closeDrawer();
-          const fichTab = document.querySelector('[data-tab="tab-fichamentos"]');
-          if (fichTab) fichTab.click();
+          if (window.pandoraIrPara) window.pandoraIrPara('tab-fichamentos');
           if (window.abrirFichamentoPorCodigo) window.abrirFichamentoPorCodigo(article.codigo);
         };
       }

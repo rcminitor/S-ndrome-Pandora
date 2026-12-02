@@ -79,9 +79,6 @@
       <button class="tab-btn" data-tab="tab-agentes" role="tab" aria-selected="false" title="Estudo com Agentes (painel local)">
         Estudo
       </button>
-      <button class="tab-btn" data-tab="tab-fichamentos" role="tab" aria-selected="false" title="Fichamentos">
-        Fichamentos <span class="tab-badge" id="fiCount">0</span>
-      </button>
       <button class="tab-btn" data-tab="tab-estadoarte" role="tab" aria-selected="false" title="Estado da Arte">
         Estado da Arte <span class="tab-badge" id="eaCount">0</span>
       </button>
@@ -217,6 +214,11 @@
 
     <!-- TAB 2: INVENTÁRIO & ARTIGOS -->
     <div class="tab-pane" id="tab-inventory" role="tabpanel">
+      <div class="pn-actions" id="acervoModo" role="group" aria-label="Ver no acervo" style="gap:8px;margin-bottom:16px">
+        <button class="pn-btn pn-btn-primary" data-modo="fontes" type="button">Fontes</button>
+        <button class="pn-btn" data-modo="fichamentos" type="button">Fichamentos <span class="tab-badge" id="fiCount">0</span></button>
+      </div>
+      <div id="acervoFontes">
       <section class="inventory-graph" aria-labelledby="inventoryGraphTitle">
         <div class="inventory-graph-header">
           <div>
@@ -278,6 +280,10 @@
       <!-- Articles Grid Container -->
       <div class="articles-grid" id="articlesGrid">
         <!-- Rendered via JS -->
+      </div>
+      </div>
+      <div id="acervoFichamentos" hidden>
+        <div id="fiConteudo"></div>
       </div>
     </div>
 
@@ -588,10 +594,6 @@
       <div id="agConteudo"><p class="pn-muted">Clique na aba para conectar ao painel local. Se aparecer esta mensagem, inicie o painel: execute <code>Iniciar painel.bat</code> em <code>C:\Users\rcmin\Projetos\S-ndrome-Pandora\</code>.</p></div>
     </div>
 
-    <!-- PÁGINA: FICHAMENTOS — dados em dados_fichamentos.js -->
-    <div class="tab-pane" id="tab-fichamentos" role="tabpanel">
-      <div id="fiConteudo"></div>
-    </div>
 
     <!-- PÁGINA: ESTADO DA ARTE — renderizada por estadoarte.js a partir de dados_estadoarte.js -->
     <div class="tab-pane" id="tab-estadoarte" role="tabpanel">
