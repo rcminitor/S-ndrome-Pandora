@@ -44,7 +44,7 @@ class InterfacePainel(unittest.TestCase):
         self.assertEqual(sorted(set(self.doc.destinos) - ids), [])
 
     def test_atalhos_fixos_do_painel_estao_presentes(self):
-        for destino in ("tab-registro", "tab-guia", "tab-roadmap", "tab-nucleos"):
+        for destino in ("tab-registro",):
             self.assertIn(f'data-goto="{destino}"', self.html)
         self.assertIn('data-modal="modalKpiAjuda"', self.html)
 
@@ -97,8 +97,6 @@ class InterfacePainel(unittest.TestCase):
         self.assertIn("window.PANDORA_ACERVO", fichamentos)
         self.assertIn("window.PANDORA_ACERVO", estado)
         self.assertIn("window.PANDORA_ACERVO", painel)
-        self.assertIn('id="nucleo1Count"', self.html)
-        self.assertIn('id="nucleo2Count"', self.html)
         self.assertNotIn("Núcleo 1 Proposto (22 Fontes)", self.html)
         self.assertNotIn("Núcleo 2 Proposto (42 Fontes)", self.html)
 

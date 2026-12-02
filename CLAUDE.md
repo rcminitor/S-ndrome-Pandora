@@ -80,7 +80,7 @@ O site tem estas abas (em ordem):
 | `tab-inventory` | Acervo |
 | `tab-overview` | Visão Geral |
 
-Abas removidas em sessões anteriores (não recriar): Galeria, PDFs, Registro, Guia, Roteiro, Núcleos.
+Abas removidas (não recriar): Guia, Roteiro, Núcleos. Registro e PDFs continuam no HTML (o Registro alimenta o Painel; PDFs é atalho da aba Estudo).
 
 ---
 

@@ -371,16 +371,12 @@ function updateKpis(data) {
   const elPriority = document.getElementById('kpiPriority');
   const elFichados = document.getElementById('kpiFichados');
   const acervoBadge = document.getElementById('acervoBadge');
-  const nucleo1Count = document.getElementById('nucleo1Count');
-  const nucleo2Count = document.getElementById('nucleo2Count');
 
   if (elTotal) elTotal.textContent = data.length;
   if (elN1) elN1.textContent = n1Count;
   if (elN2) elN2.textContent = n2Count;
   if (elPriority) elPriority.textContent = priorityCount;
   if (elFichados) elFichados.textContent = fichadosCount;
-  if (nucleo1Count) nucleo1Count.textContent = n1Count;
-  if (nucleo2Count) nucleo2Count.textContent = n2Count;
   if (acervoBadge) {
     acervoBadge.textContent = data.length;
     acervoBadge.title = `${data.length} fontes únicas com PDF`;
