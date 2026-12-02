@@ -321,9 +321,7 @@ body { font-family: var(--font-sans); background: var(--bg-body); color: var(--t
 .tab-btn[data-tab="tab-agentes"]      { --tc: #b45309; }
 .tab-btn[data-tab="tab-estadoarte"]   { --tc: #6d28d9; }
 .tab-btn[data-tab="tab-estudo"]       { --tc: #b91c1c; }
-.tab-btn[data-tab="tab-overview"]     { --tc: #be185d; }
 .tab-btn[data-tab="tab-inventory"]    { --tc: #0369a1; }
-.tab-btn[data-tab="tab-galeria"]      { --tc: #4d7c0f; }
 
 @media (max-width: 760px) {
   .tab-nav-wrapper {

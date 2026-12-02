@@ -73,7 +73,7 @@ class InterfacePainel(unittest.TestCase):
 
     def test_painel_nao_repete_a_galeria_de_recursos(self):
         self.assertNotIn("Galeria de recursos", self.html)
-        self.assertIn('id="tab-galeria"', self.html)
+        self.assertIn('id="painelGaleria"', self.html)
 
     def test_acervo_oferece_inclusao_validada_de_pdf(self):
         self.assertIn('id="addPdfBtn"', self.html)

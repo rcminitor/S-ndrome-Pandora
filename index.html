@@ -34,7 +34,6 @@
         <li><a href="#tab-metas" data-goto="tab-metas">Metas</a></li>
         <li><a href="#tab-estudo" data-goto="tab-estudo">Normas</a></li>
         <li><a href="#tab-inventory" data-goto="tab-inventory">Acervo</a></li>
-        <li><a href="#tab-galeria" data-goto="tab-galeria">Galeria</a></li>
       </ul>
       <div class="nav-actions">
         <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Alternar tema claro/escuro">◐ <span id="themeText">Tema</span></button>
@@ -85,132 +84,11 @@
       <button class="tab-btn" data-tab="tab-estudo" role="tab" aria-selected="false" title="Estudo & Normas">
         Normas
       </button>
-      <button class="tab-btn" data-tab="tab-overview" role="tab" aria-selected="false" title="Visão Geral & Espinha Dorsal">
-        Visão
-      </button>
       <button class="tab-btn" data-tab="tab-inventory" role="tab" aria-selected="false" title="Acervo e Inventário">
         Acervo <span class="tab-badge" id="acervoBadge">0</span>
       </button>
-      <button class="tab-btn" data-tab="tab-galeria" role="tab" aria-selected="false" title="Galeria de imagens e mapas mentais">
-        Galeria <span class="tab-badge" id="galeriaCount">0</span>
-      </button>
     </nav>
 
-    <!-- TAB 1: VISÃO GERAL -->
-    <div class="tab-pane" id="tab-overview" role="tabpanel">
-      <div class="overview-grid">
-        
-        <div class="content-card">
-          <h3 class="card-title">Espinha Dorsal do Referencial Teórico</h3>
-          <p style="color: var(--text-muted); font-size: 0.92rem;">
-            O encadeamento conceitual sustentado pelo acervo (proposto na varredura, não declarado por autor único):
-          </p>
-
-          <div class="pipeline-steps">
-            <div class="step-item">
-              <div class="step-number">1</div>
-              <div class="step-content">
-                <div class="step-title">FIC como Problema Clínico e Ruptura Conceitual</div>
-                <div class="step-desc">
-                  Evolução histórica de FUS (Síndrome Urológica Felina) e CIF até a proposta formal da Síndrome de Pandora como afecção multissistêmica.
-                </div>
-                <div class="step-sources">
-                  <span class="source-tag">#51 Buffington (2014)</span>
-                  <span class="source-tag">#19 Buffington (2011)</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="step-item">
-              <div class="step-number">2</div>
-              <div class="step-content">
-                <div class="step-title">Substrato Neuroendócrino e Eixo HHA</div>
-                <div class="step-desc">
-                  Hiper-reatividade simpática, hiporreatividade do eixo HHA com glândulas adrenais reduzidas e desregulação de cortisol sob estresse crônico.
-                </div>
-                <div class="step-sources">
-                  <span class="source-tag">#50 Westropp et al. (2003)</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="step-item">
-              <div class="step-number">3</div>
-              <div class="step-content">
-                <div class="step-title">Ambiente e Estresse como Gatilho ("Sickness Behaviors")</div>
-                <div class="step-desc">
-                  Eventos externos incomuns desencadeando comportamentos de mal-estar (vômito, anorexia, eliminação periúria) tanto em gatos com FIC quanto em gatos saudáveis.
-                </div>
-                <div class="step-sources">
-                  <span class="source-tag">#53 Stella et al. (2011)</span>
-                  <span class="source-tag">S4 Amat (2016)</span>
-                  <span class="source-tag">S1 Foreman-Worsky (2019)</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="step-item">
-              <div class="step-number">4</div>
-              <div class="step-content">
-                <div class="step-title">Manejo Ambiental Multimodal (MEMO) como Intervenção</div>
-                <div class="step-desc">
-                  Intervenção no ambiente doméstico (recursos essenciais, áreas de escape, controle de estímulos estressores) com redução drástica das recidivas clínicas.
-                </div>
-                <div class="step-sources">
-                  <span class="source-tag">S2 Buffington et al. (2006)</span>
-                  <span class="source-tag">#16 MacLeod et al. (2025)</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="step-item">
-              <div class="step-number">5</div>
-              <div class="step-content">
-                <div class="step-title">Captura dos Sinais por Sensores e Inteligência Artificial</div>
-                <div class="step-desc">
-                  Monitoramento contínuo de sinais vitais, postura e etologia felina através de visão computacional, IoT e LLMs multimodais para predição e apoio diagnóstico.
-                </div>
-                <div class="step-sources">
-                  <span class="source-tag">#5 Remote Vital Sensing (2025)</span>
-                  <span class="source-tag">#6 Deep Learning Vet (2025)</span>
-                  <span class="source-tag">#14 Meow-Omni 1 (2026)</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div style="display: flex; flex-direction: column; gap: 24px;">
-          <!-- Lacuna Card -->
-          <div class="content-card lacuna-card">
-            <h3 class="card-title" style="color: var(--orange-soft);">Hipótese Central de Lacuna</h3>
-            <p class="lacuna-highlight">
-              <strong>Ainda não contrariada no acervo:</strong> Não existe na literatura atual nenhum trabalho que aplique 
-              <strong>sensores ou modelos de IA</strong> ao monitoramento contínuo de gatos especificamente acometidos por 
-              <strong class="pink-text">Síndrome de Pandora</strong>.
-            </p>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 12px;">
-              Essa lacuna científica posiciona a tese como trabalho de vanguarda interdisciplinar entre a Medicina Veterinária e a Ciência da Computação.
-            </p>
-          </div>
-
-          <!-- API Card -->
-          <div class="content-card">
-            <h3 class="card-title">Sistema & API de Diagnóstico</h3>
-            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">
-              O projeto prático de apoio ao diagnóstico (API multiagente) é mantido em repositório dedicado fora do cofre de notas:
-            </p>
-            <div class="drawer-code-block">
-              C:\Users\rcmin\Projetos\sistema-diagnostico-pandora_01
-            </div>
-            <p style="font-size: 0.78rem; color: var(--text-dim); margin-top: 8px;">
-              Garante separação entre o referencial bibliográfico da tese e o código-fonte computacional.
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </div>
 
     <!-- TAB 2: INVENTÁRIO & ARTIGOS -->
     <div class="tab-pane" id="tab-inventory" role="tabpanel">
@@ -380,13 +258,19 @@
       <div class="pn-toolbar">
         <div>
           <h3 class="card-title" style="margin:0">Painel de acompanhamento</h3>
-          <p class="pn-muted">Indicadores calculados a partir dos seus registros semanais e do inventário. Nenhum número aqui é inventado: sem registro, o indicador fica em branco.</p>
+          <p class="pn-muted">Calculado dos seus registros semanais e do inventário. Sem registro, o indicador fica em branco.</p>
         </div>
         <div class="pn-actions">
           <button class="pn-btn pn-btn-primary" data-goto="tab-registro" type="button">Registrar semana</button>
           <button class="pn-btn" data-modal="modalKpiAjuda" type="button">Como ler os KPIs</button>
         </div>
       </div>
+      <div class="pn-actions" id="painelModo" role="group" aria-label="Seções do painel" style="gap:8px;margin:16px 0">
+        <button class="pn-btn pn-btn-primary" data-modo="indicadores" type="button">Indicadores</button>
+        <button class="pn-btn" data-modo="visao" type="button">Visão geral</button>
+        <button class="pn-btn" data-modo="galeria" type="button">Galeria <span class="tab-badge" id="galeriaCount">0</span></button>
+      </div>
+      <div id="painelIndicadores">
 
       <div class="pn-kpis" id="pnKpis"></div>
 
@@ -422,6 +306,127 @@
         </div>
       </div>
 
+      </div>
+      <div id="painelVisao" hidden>
+      <div class="overview-grid">
+        
+        <div class="content-card">
+          <h3 class="card-title">Espinha Dorsal do Referencial Teórico</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">
+            O encadeamento conceitual sustentado pelo acervo (proposto na varredura, não declarado por autor único):
+          </p>
+
+          <div class="pipeline-steps">
+            <div class="step-item">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <div class="step-title">FIC como Problema Clínico e Ruptura Conceitual</div>
+                <div class="step-desc">
+                  Evolução histórica de FUS (Síndrome Urológica Felina) e CIF até a proposta formal da Síndrome de Pandora como afecção multissistêmica.
+                </div>
+                <div class="step-sources">
+                  <span class="source-tag">#51 Buffington (2014)</span>
+                  <span class="source-tag">#19 Buffington (2011)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <div class="step-title">Substrato Neuroendócrino e Eixo HHA</div>
+                <div class="step-desc">
+                  Hiper-reatividade simpática, hiporreatividade do eixo HHA com glândulas adrenais reduzidas e desregulação de cortisol sob estresse crônico.
+                </div>
+                <div class="step-sources">
+                  <span class="source-tag">#50 Westropp et al. (2003)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <div class="step-title">Ambiente e Estresse como Gatilho ("Sickness Behaviors")</div>
+                <div class="step-desc">
+                  Eventos externos incomuns desencadeando comportamentos de mal-estar (vômito, anorexia, eliminação periúria) tanto em gatos com FIC quanto em gatos saudáveis.
+                </div>
+                <div class="step-sources">
+                  <span class="source-tag">#53 Stella et al. (2011)</span>
+                  <span class="source-tag">S4 Amat (2016)</span>
+                  <span class="source-tag">S1 Foreman-Worsky (2019)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-number">4</div>
+              <div class="step-content">
+                <div class="step-title">Manejo Ambiental Multimodal (MEMO) como Intervenção</div>
+                <div class="step-desc">
+                  Intervenção no ambiente doméstico (recursos essenciais, áreas de escape, controle de estímulos estressores) com redução drástica das recidivas clínicas.
+                </div>
+                <div class="step-sources">
+                  <span class="source-tag">S2 Buffington et al. (2006)</span>
+                  <span class="source-tag">#16 MacLeod et al. (2025)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="step-item">
+              <div class="step-number">5</div>
+              <div class="step-content">
+                <div class="step-title">Captura dos Sinais por Sensores e Inteligência Artificial</div>
+                <div class="step-desc">
+                  Monitoramento contínuo de sinais vitais, postura e etologia felina através de visão computacional, IoT e LLMs multimodais para predição e apoio diagnóstico.
+                </div>
+                <div class="step-sources">
+                  <span class="source-tag">#5 Remote Vital Sensing (2025)</span>
+                  <span class="source-tag">#6 Deep Learning Vet (2025)</span>
+                  <span class="source-tag">#14 Meow-Omni 1 (2026)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 24px;">
+          <!-- Lacuna Card -->
+          <div class="content-card lacuna-card">
+            <h3 class="card-title" style="color: var(--orange-soft);">Hipótese Central de Lacuna</h3>
+            <p class="lacuna-highlight">
+              <strong>Ainda não contrariada no acervo:</strong> Não existe na literatura atual nenhum trabalho que aplique 
+              <strong>sensores ou modelos de IA</strong> ao monitoramento contínuo de gatos especificamente acometidos por 
+              <strong class="pink-text">Síndrome de Pandora</strong>.
+            </p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 12px;">
+              Essa lacuna científica posiciona a tese como trabalho de vanguarda interdisciplinar entre a Medicina Veterinária e a Ciência da Computação.
+            </p>
+          </div>
+
+          <!-- API Card -->
+          <div class="content-card">
+            <h3 class="card-title">Sistema & API de Diagnóstico</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">
+              O projeto prático de apoio ao diagnóstico (API multiagente) é mantido em repositório dedicado fora do cofre de notas:
+            </p>
+            <div class="drawer-code-block">
+              C:\Users\rcmin\Projetos\sistema-diagnostico-pandora_01
+            </div>
+            <p style="font-size: 0.78rem; color: var(--text-dim); margin-top: 8px;">
+              Garante separação entre o referencial bibliográfico da tese e o código-fonte computacional.
+            </p>
+          </div>
+        </div>
+
+      </div>
+      </div>
+      <div id="painelGaleria" hidden>
+      <div class="filter-bar">
+        <div class="pill-filters" id="galFiltros" role="group" aria-label="Filtrar imagens"></div>
+      </div>
+      <div class="pn-gallery" id="pnGallery"></div>
+      </div>
     </div>
 
     <!-- PÁGINA: REGISTRO SEMANAL -->
@@ -559,13 +564,6 @@
       </div>
     </div>
 
-    <!-- PÁGINA: GALERIA -->
-    <div class="tab-pane" id="tab-galeria" role="tabpanel">
-      <div class="filter-bar">
-        <div class="pill-filters" id="galFiltros" role="group" aria-label="Filtrar imagens"></div>
-      </div>
-      <div class="pn-gallery" id="pnGallery"></div>
-    </div>
 
 
 <!-- PÁGINA: PROJETO IoT -->

@@ -289,7 +289,18 @@
     if (h) h.hidden = !fich;
     $$('#acervoModo [data-modo]').forEach((b) => b.classList.toggle('pn-btn-primary', b.dataset.modo === modo));
   }
+  // Visão geral e Galeria agora são seções do Painel; os endereços antigos continuam valendo.
+  const ALIAS_PAINEL = { 'tab-overview': 'visao', 'tab-galeria': 'galeria' };
+  function modoPainel(modo) {
+    [['indicadores', 'Indicadores'], ['visao', 'Visao'], ['galeria', 'Galeria']].forEach(([k, nome]) => {
+      const e = $('#painel' + nome);
+      if (e) e.hidden = k !== modo;
+    });
+    $$('#painelModo [data-modo]').forEach((b) => b.classList.toggle('pn-btn-primary', b.dataset.modo === modo));
+  }
   function irPara(id, inicial) {
+    if (ALIAS_PAINEL[id]) { modoPainel(ALIAS_PAINEL[id]); id = 'tab-painel'; }
+    else if (id === 'tab-painel' && !inicial) modoPainel('indicadores');
     if (id === 'tab-fichamentos') { id = 'tab-inventory'; modoAcervo('fichamentos'); }
     else if (id === 'tab-inventory' && !inicial) modoAcervo('fontes');
     const pane = document.getElementById(id);
@@ -306,6 +317,7 @@
   function initRotas() {
     $$('.tab-btn').forEach((b) => b.addEventListener('click', () => irPara(b.dataset.tab)));
     $$('#acervoModo [data-modo]').forEach((b) => b.addEventListener('click', () => modoAcervo(b.dataset.modo)));
+    $$('#painelModo [data-modo]').forEach((b) => b.addEventListener('click', () => modoPainel(b.dataset.modo)));
     window.pandoraIrPara = irPara;
     document.addEventListener('click', (e) => {
       const g = e.target.closest('[data-goto]');
@@ -322,7 +334,7 @@
     });
     window.addEventListener('hashchange', () => irPara(location.hash.slice(1)));
     const h0 = location.hash.slice(1);
-    irPara(h0 === 'tab-fichamentos' || (h0 && $(`.tab-btn[data-tab="${h0}"]`)) ? h0 : 'tab-painel', true);
+    irPara(h0 === 'tab-fichamentos' || ALIAS_PAINEL[h0] || (h0 && $(`.tab-btn[data-tab="${h0}"]`)) ? h0 : 'tab-painel', true);
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if (location.hash) window.scrollTo(0, 0);
   }
