@@ -1,4 +1,4 @@
-"""Agente de rotina: manda no WhatsApp/Telegram UM aviso a cada 15 dias (balanço da tese e próxima atividade).
+"""Agente de rotina: manda no WhatsApp/Telegram UM aviso por semana (balanço da tese e próxima atividade).
 Os avisos por bloco de estudo (--hoje, --previa) continuam disponíveis para consulta, mas não são mais enviados.
 
 Roda em dois lugares possíveis (coloque a chave em UM só, senão as mensagens chegam em dobro):
@@ -44,7 +44,7 @@ PAUSA = AQUI / "pausa.json"
 DIAS = ["seg", "ter", "qua", "qui", "sex", "sab", "dom"]
 TOLERANCIA = timedelta(minutes=int(os.environ.get("AGENTE_TOLERANCIA", "15")))
 FALHAS_PARA_ALERTA = 3
-INTERVALO_DIAS = 15  # um único aviso a cada 15 dias
+INTERVALO_DIAS = 7  # um único aviso por semana
 
 
 def log(msg, uma_vez_por_dia=False):
@@ -249,9 +249,9 @@ def avisos(rotina, dia_semana):
                    "inicio": b["fim"], "fim": ""}, b["fim"]
 
 
-def aviso_quinzenal(rotina, agora, semana):
+def aviso_semanal(rotina, agora, semana):
     """Única mensagem enviada a cada INTERVALO_DIAS: balanço da tese e próxima atividade."""
-    texto = f"📚 Síndrome de Pandora, {agora:%d/%m}: aviso quinzenal."
+    texto = f"📚 Síndrome de Pandora, {agora:%d/%m}: aviso semanal."
     return texto + contexto("balanco", rotina, agora, semana) + contexto("leitura", rotina, agora, semana)
 
 
@@ -320,12 +320,12 @@ def main():
     if agora.strftime("%H:%M") >= hora:  # envia na primeira rodada depois do horário; se falhar, repete na próxima
         sem = dict(semana)  # só vale se o envio der certo
         try:
-            enviar(cfg, aviso_quinzenal(rotina, agora, sem))
+            enviar(cfg, aviso_semanal(rotina, agora, sem))
             semana, ultimo, falhas = sem, hoje.isoformat(), 0
-            log("enviado: aviso quinzenal")
+            log("enviado: aviso semanal")
         except Exception as e:  # sem rede, chave errada etc.: tenta de novo na próxima rodada
             falhas += 1
-            log(f"falha ao enviar o aviso quinzenal ({falhas}ª seguida): {e}")
+            log(f"falha ao enviar o aviso semanal ({falhas}ª seguida): {e}")
     ESTADO.parent.mkdir(parents=True, exist_ok=True)
     ESTADO.write_text(json.dumps({"ultimo_aviso": ultimo, "semana": semana, "falhas": falhas},
                                  ensure_ascii=False, indent=2), encoding="utf-8")
