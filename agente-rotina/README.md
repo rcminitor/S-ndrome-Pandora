@@ -1,6 +1,6 @@
 # Agente de rotina (WhatsApp)
 
-Manda no WhatsApp, via [CallMeBot](https://www.callmebot.com/), **uma única mensagem por semana**: balanço da tese e próxima atividade, lidos do cofre só para leitura. Sai na primeira rodada depois do horário de `resumo_manha` (padrão 08:00). Os avisos por bloco de estudo não são mais enviados (`--hoje` e `--previa` ainda os listam). O intervalo é `INTERVALO_DIAS` em `avisar.py` (7 dias).
+Manda no WhatsApp, via [CallMeBot](https://www.callmebot.com/), **uma única mensagem a cada 15 dias**: balanço da tese e próxima atividade, lidos do cofre só para leitura. Sai na primeira rodada depois do horário de `resumo_manha` (padrão 08:00). Os avisos por bloco de estudo não são mais enviados (`--hoje` e `--previa` ainda os listam). O intervalo é `INTERVALO_DIAS` em `avisar.py`.
 
 Roda no GitHub Actions (`.github/workflows/avisos-rotina.yml`) de hora em hora; o estado (`ultimo_aviso`) impede repetição. A rotina (horários e mensagens) **não fica no repositório**: ela vem do secret `ROTINA_JSON`.
 

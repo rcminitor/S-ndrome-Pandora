@@ -1,6 +1,6 @@
 name: Avisos da rotina (WhatsApp)
 
-# Roda de hora em hora; o agente só envia UM aviso por semana (a rotina vem do secret ROTINA_JSON).
+# Roda de hora em hora; o agente só envia UM aviso a cada 15 dias (a rotina vem do secret ROTINA_JSON).
 on:
   schedule:
     - cron: '0 * * * *'
