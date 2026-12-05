@@ -167,12 +167,34 @@ def fichamentos(texto_base: str, n: int | None = None, codigos: list[str] | None
     if codigos:
         escolhidos = [f for f in fs if f["codigo"] in codigos]
     else:
-        base = _palavras(texto_base)
-        escolhidos = sorted(fs, key=lambda f: len(f["palavras"] & base), reverse=True)[: n or LIMITES["n_fichamentos"]]
-        escolhidos = [f for f in escolhidos if f["palavras"] & base]
+        n = n or LIMITES["n_fichamentos"]
+        escolhidos = _por_significado(fs, texto_base, n)
+        if escolhidos is None:                     # sem BGE-M3: busca por palavras em comum
+            base = _palavras(texto_base)
+            escolhidos = sorted(fs, key=lambda f: len(f["palavras"] & base), reverse=True)[:n]
+            escolhidos = [f for f in escolhidos if f["palavras"] & base]
     teto = LIMITES["fichamento"]
     return "\n\n".join(f"### {f['nome']}\n{f['texto'][:teto]}" + ("\n[…resumo cortado]" if len(f["texto"]) > teto else "")
                        for f in escolhidos)
+
+
+def _por_significado(fs: list[dict], texto: str, n: int) -> list[dict] | None:
+    """Escolhe os fichamentos pelo sentido (BGE-M3, ver busca_semantica.py).
+    None se o Ollama estiver desligado ou o índice não existir."""
+    try:
+        import busca_semantica
+        nomes = busca_semantica.fichamentos_semelhantes(texto, n)
+    except ImportError:                        # numpy/requests ausentes: segue com palavras
+        return None
+    except Exception as e:
+        import sys
+        print(f"  ⚠ busca por sentido falhou ({type(e).__name__}); usando busca por palavras", file=sys.stderr)
+        return None
+    if nomes is None:
+        return None
+    por_nome = {f["nome"]: f for f in fs}
+    escolhidos = [por_nome[x] for x in nomes if x in por_nome]
+    return escolhidos or None
 
 
 def pendencias() -> str:

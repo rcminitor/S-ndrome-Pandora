@@ -13,7 +13,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Dependencias dos validadores
-        run: python -m pip install Flask PyMuPDF
+        run: python -m pip install Flask PyMuPDF numpy python-dotenv requests
       - name: Guardiao do acervo
         run: python painel_local/guardiao_acervo.py --raiz .
       - name: Testes de regressao
