@@ -16,7 +16,7 @@ Fica de fora o que foi escrito com IA (Notas\\Tese, Leitura\\), porque não é f
 Onde roda: no Ollama do seu PC (http://localhost:11434), na RTX. Nada sai do PC.
   Uma vez:  ollama pull bge-m3
 
-Onde fica o índice: %LOCALAPPDATA%\\Pandora\\rag (fora do cofre e fora do site).
+Onde fica o índice: %LOCALAPPDATA%\\Pandora\\rag\\indice.npz (fora do cofre e fora do site).
 Só arquivos novos ou alterados são vetorizados de novo.
 
 Configuração (no .env desta pasta, todas opcionais):
@@ -31,6 +31,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import sys
 import time
 from pathlib import Path
 
@@ -64,11 +65,19 @@ def _pastas() -> list[str]:
 
 
 def _tam() -> int:
-    return int(_cfg("RAG_TRECHO_CHARS", "1200"))
+    """Tamanho do trecho. Valor inválido ou pequeno demais vira o mínimo de 200."""
+    try:
+        return max(200, int(_cfg("RAG_TRECHO_CHARS", "1200")))
+    except ValueError:
+        return 1200
+
+
+class ErroOllama(RuntimeError):
+    """O Ollama falhou no meio do trabalho (desligou, sem memória, modelo removido...)."""
 
 
 # ------------------------------------------------------------------ Ollama
-_DISPONIVEL: dict = {"quando": 0.0, "ok": False}
+_DISPONIVEL: dict = {"quando": 0.0, "ok": False, "digest": ""}
 
 
 def disponivel(forcar: bool = False) -> bool:
@@ -79,23 +88,35 @@ def disponivel(forcar: bool = False) -> bool:
     try:
         import requests
         r = requests.get(f"{ollama_url()}/api/tags", timeout=2)
-        nomes = [m.get("name", "") for m in r.json().get("models", [])]
-        ok = any(n.split(":")[0] == modelo().split(":")[0] for n in nomes)
+        nome = modelo() if ":" in modelo() else f"{modelo()}:latest"
+        for m in r.json().get("models", []):
+            if m.get("name") == nome or m.get("model") == nome:
+                ok = True
+                _DISPONIVEL["digest"] = m.get("digest", "")
     except Exception:
         ok = False
     _DISPONIVEL.update(quando=time.time(), ok=ok)
     return ok
 
 
+def digest() -> str:
+    """Identidade do modelo baixado: muda quando o `ollama pull` traz outra versão."""
+    disponivel()
+    return _DISPONIVEL["digest"]
+
+
 def _embed(textos: list[str]) -> list[list[float]]:
     """Vetores do BGE-M3 (modo dense) pelo Ollama."""
     import requests
     saida: list[list[float]] = []
-    for i in range(0, len(textos), 16):
-        r = requests.post(f"{ollama_url()}/api/embed",
-                          json={"model": modelo(), "input": textos[i:i + 16]}, timeout=300)
-        r.raise_for_status()
-        saida.extend(r.json()["embeddings"])
+    try:
+        for i in range(0, len(textos), 16):
+            r = requests.post(f"{ollama_url()}/api/embed",
+                              json={"model": modelo(), "input": textos[i:i + 16]}, timeout=300)
+            r.raise_for_status()
+            saida.extend(r.json()["embeddings"])
+    except (requests.RequestException, ValueError, KeyError) as e:
+        raise ErroOllama(f"o Ollama falhou ao vetorizar ({type(e).__name__}: {str(e)[:120]})") from e
     return saida
 
 
@@ -160,10 +181,9 @@ def _trechos_md(arq: Path, rel: str, tipo: str) -> list[dict]:
     return saida
 
 
-def _trechos_pdf(arq: Path, rel: str, codigos_pdf: dict) -> list[dict]:
+def _trechos_pdf(arq: Path, rel: str, codigo: str) -> list[dict]:
     import pymupdf
     saida = []
-    codigo = codigos_pdf.get(arq.name.lower(), "")
     with pymupdf.open(arq) as doc:
         for i, pagina in enumerate(doc):
             texto = re.sub(r"[ \t]+", " ", pagina.get_text("text") or "")
@@ -176,17 +196,32 @@ def _trechos_pdf(arq: Path, rel: str, codigos_pdf: dict) -> list[dict]:
 
 
 def _codigos_dos_pdfs(raiz: Path) -> dict:
-    """nome do PDF → código da fonte, tirado dos links nas notas de Fontes\\."""
-    mapa = {}
+    """PDF → código da fonte, tirado dos links nas notas de Fontes\\.
+    Chaves: o caminho relativo ao cofre (quando o link traz a pasta) e, como reserva,
+    o nome do arquivo — mas só se esse nome não for usado por fontes diferentes."""
+    por_caminho, por_nome, nomes_ambiguos = {}, {}, set()
     for f in contexto_cofre.fontes():
         arq = raiz / "Fontes" / f"{f['stem']}.md"
         try:
             t = arq.read_text(encoding="utf-8")
         except OSError:
             continue
-        for nome in re.findall(r"([^/\\\[\]|()]+\.pdf)", t, re.I):
-            mapa.setdefault(nome.strip().lower(), f["codigo"])
-    return mapa
+        for link in re.findall(r"([^\[\]|()<>\"\n]+?\.pdf)", t, re.I):
+            link = link.strip().replace("\\", "/").lstrip("./").lower()
+            if "/" in link:
+                por_caminho.setdefault(link, f["codigo"])
+            nome = link.rsplit("/", 1)[-1]
+            if por_nome.get(nome, f["codigo"]) != f["codigo"]:
+                nomes_ambiguos.add(nome)
+            por_nome.setdefault(nome, f["codigo"])
+    for n in nomes_ambiguos:
+        por_nome.pop(n, None)
+    return {"caminho": por_caminho, "nome": por_nome}
+
+
+def _codigo_do_pdf(mapa: dict, rel: str) -> str:
+    rel = rel.lower()
+    return mapa["caminho"].get(rel) or mapa["nome"].get(rel.rsplit("/", 1)[-1], "")
 
 
 def _arquivos(raiz: Path) -> list[tuple[Path, str, str]]:
@@ -207,12 +242,18 @@ def _arquivos(raiz: Path) -> list[tuple[Path, str, str]]:
 
 
 # ------------------------------------------------------------------ índice
+# Um arquivo só (indice.npz) com os vetores E os trechos: é gravado num temporário e
+# trocado de uma vez (os.replace), então quem busca nunca vê vetores de uma versão
+# com trechos de outra.
+ARQ_INDICE = "indice.npz"
+
+
 def _carregar() -> tuple[list[dict], object, dict]:
     import numpy as np
-    d = pasta_indice()
     try:
-        meta = json.loads((d / "trechos.json").read_text(encoding="utf-8"))
-        vet = np.load(d / "vetores.npy")
+        with np.load(pasta_indice() / ARQ_INDICE, allow_pickle=False) as z:
+            meta = json.loads(bytes(z["meta"]).decode("utf-8"))
+            vet = z["vetores"]
         if len(meta["trechos"]) == len(vet):
             return meta["trechos"], vet, meta
     except (OSError, ValueError, KeyError):
@@ -220,45 +261,93 @@ def _carregar() -> tuple[list[dict], object, dict]:
     return [], np.zeros((0, 0), dtype=np.float32), {}
 
 
+def _gravar(vetores, meta: dict) -> None:
+    import numpy as np
+    d = pasta_indice()
+    d.mkdir(parents=True, exist_ok=True)
+    tmp = d / f"indice.{os.getpid()}.tmp.npz"
+    np.savez(tmp, vetores=vetores,
+             meta=np.frombuffer(json.dumps(meta, ensure_ascii=False).encode("utf-8"), dtype=np.uint8))
+    os.replace(tmp, d / ARQ_INDICE)
+
+
+class _Trava:
+    """Impede duas indexações ao mesmo tempo (a mais lenta apagaria a mais nova)."""
+    def __init__(self):
+        self.arq = pasta_indice() / "indexando.lock"
+
+    def __enter__(self):
+        self.arq.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            if time.time() - self.arq.stat().st_mtime > 3 * 3600:   # trava esquecida por um travamento
+                self.arq.unlink()
+        except OSError:
+            pass
+        try:
+            os.close(os.open(self.arq, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+        except FileExistsError:
+            raise RuntimeError("já existe uma indexação em andamento; espere ela terminar") from None
+        return self
+
+    def __exit__(self, *_):
+        try:
+            self.arq.unlink()
+        except OSError:
+            pass
+
+
 def indexar(forcar: bool = False, avisar=print) -> dict:
     """Atualiza o índice. Só vetoriza o que é novo ou mudou. Devolve um resumo."""
-    import numpy as np
     raiz = contexto_cofre.raiz()
     if not raiz:
         raise RuntimeError("cofre não encontrado (configure COFRE_DIR no .env)")
     if not disponivel(forcar=True):
         raise RuntimeError(f"Ollama sem o {modelo()} em {ollama_url()}. "
                            f"Ligue o Ollama e rode uma vez: ollama pull {modelo()}")
+    with _Trava():
+        return _indexar(raiz, forcar, avisar)
 
+
+def _indexar(raiz: Path, forcar: bool, avisar) -> dict:
+    import numpy as np
     antigos, vet_antigos, meta = _carregar()
-    if forcar or meta.get("modelo") != modelo() or meta.get("tam") != _tam():
-        antigos, vet_antigos, meta = [], None, {}
+    identidade = {"modelo": modelo(), "digest": digest(), "tam": _tam(), "cofre": str(raiz.resolve())}
+    if forcar or any(meta.get(k) != v for k, v in identidade.items()):
+        antigos, vet_antigos, meta = [], None, {}      # outro modelo, outra versão, outro cofre: refaz
     marcas_antigas = meta.get("arquivos", {})
     por_arquivo: dict[str, list[int]] = {}
     for i, t in enumerate(antigos):
         por_arquivo.setdefault(t["arquivo"], []).append(i)
 
-    codigos_pdf = _codigos_dos_pdfs(raiz)
+    mapa_pdf = _codigos_dos_pdfs(raiz)
     trechos, vetores, marcas = [], [], {}
     novos_trechos: list[dict] = []
     resumo = {"arquivos": 0, "reaproveitados": 0, "novos": 0, "erros": []}
+
+    def reaproveitar(rel):
+        for i in por_arquivo.get(rel, []):
+            trechos.append(antigos[i])
+            vetores.append(vet_antigos[i])
+
     for arq, rel, tipo in _arquivos(raiz):
         st = arq.stat()
-        marca = [st.st_size, int(st.st_mtime)]
-        marcas[rel] = marca
+        codigo = _codigo_do_pdf(mapa_pdf, rel) if tipo == "pdf" else ""
+        marca = [st.st_size, st.st_mtime_ns, codigo]      # o código entra: religar o PDF a outra fonte refaz
         resumo["arquivos"] += 1
         if marcas_antigas.get(rel) == marca and vet_antigos is not None:
-            for i in por_arquivo.get(rel, []):
-                trechos.append(antigos[i])
-                vetores.append(vet_antigos[i])
+            reaproveitar(rel)
+            marcas[rel] = marca
             resumo["reaproveitados"] += 1
             continue
         try:
-            ts = _trechos_pdf(arq, rel, codigos_pdf) if tipo == "pdf" else _trechos_md(arq, rel, tipo)
-        except Exception as e:                                   # PDF corrompido, sem permissão...
+            ts = _trechos_pdf(arq, rel, codigo) if tipo == "pdf" else _trechos_md(arq, rel, tipo)
+        except Exception as e:                            # PDF corrompido, arquivo aberto, sem permissão...
             resumo["erros"].append(f"{rel}: {type(e).__name__}")
-            marcas.pop(rel, None)
+            if rel in marcas_antigas and vet_antigos is not None:
+                reaproveitar(rel)                         # mantém a versão anterior em vez de sumir com ela
+                marcas[rel] = marcas_antigas[rel]
             continue
+        marcas[rel] = marca
         novos_trechos.extend(ts)
         resumo["novos"] += 1
 
@@ -268,14 +357,9 @@ def indexar(forcar: bool = False, avisar=print) -> dict:
             trechos.append(t)
             vetores.append(v)
 
-    d = pasta_indice()
-    d.mkdir(parents=True, exist_ok=True)
     matriz = np.asarray(vetores, dtype=np.float32) if vetores else np.zeros((0, 0), dtype=np.float32)
-    np.save(d / "vetores.npy", matriz)
-    (d / "trechos.json").write_text(json.dumps(
-        {"modelo": modelo(), "tam": _tam(), "cofre": str(raiz), "arquivos": marcas,
-         "trechos": trechos, "gerado_em": time.strftime("%Y-%m-%d %H:%M")},
-        ensure_ascii=False), encoding="utf-8")
+    _gravar(matriz, {**identidade, "arquivos": marcas, "trechos": trechos,
+                     "gerado_em": time.strftime("%Y-%m-%d %H:%M")})
     _CACHE.clear()
     resumo["trechos"] = len(trechos)
     return resumo
@@ -290,8 +374,12 @@ _CACHE: dict = {}
 
 
 def _indice():
-    arq = pasta_indice() / "vetores.npy"
-    marca = arq.stat().st_mtime if arq.exists() else None
+    arq = pasta_indice() / ARQ_INDICE
+    try:
+        st = arq.stat()
+        marca = (st.st_mtime_ns, st.st_size)
+    except OSError:
+        marca = None
     if "trechos" not in _CACHE or _CACHE.get("marca") != marca:
         trechos, vet, _ = _carregar()
         _CACHE.update(marca=marca, trechos=trechos, vet=vet)
@@ -332,7 +420,8 @@ def fichamentos_semelhantes(texto: str, n: int) -> list[str] | None:
         if not texto.strip() or not tem_indice() or not disponivel():
             return None
         achados = buscar(texto[:4000], k=n, tipos=("fichamento",), por_arquivo=1)
-    except Exception:
+    except Exception as e:
+        print(f"  ⚠ busca por sentido falhou ({type(e).__name__}); usando busca por palavras", file=sys.stderr)
         return None
     return [Path(t["arquivo"]).stem for t in achados]
 

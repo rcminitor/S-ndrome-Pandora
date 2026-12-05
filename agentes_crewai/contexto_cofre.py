@@ -184,7 +184,11 @@ def _por_significado(fs: list[dict], texto: str, n: int) -> list[dict] | None:
     try:
         import busca_semantica
         nomes = busca_semantica.fichamentos_semelhantes(texto, n)
-    except Exception:
+    except ImportError:                        # numpy/requests ausentes: segue com palavras
+        return None
+    except Exception as e:
+        import sys
+        print(f"  ⚠ busca por sentido falhou ({type(e).__name__}); usando busca por palavras", file=sys.stderr)
         return None
     if nomes is None:
         return None

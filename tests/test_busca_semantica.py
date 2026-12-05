@@ -18,15 +18,23 @@ try:
 except ImportError:
     DEPS = False
 
-VOCAB = ["estresse", "ambiente", "cortisol", "adrenal", "bexiga", "urina", "sensor", "iot"]
+# Cada dimensão é um CONCEITO, com sinônimos: "hormônio do estresse" cai em cortisol,
+# como faria um modelo de verdade. A busca por palavras não sabe disso.
+CONCEITOS = {
+    "cortisol": [r"\bcortisol\b", r"hormônio do estresse"],
+    "adrenal": [r"\badrenal\b"],
+    "estresse": [r"\bestresse\b"],
+    "ambiente": [r"\bambiente\b"],
+    "bexiga": [r"\bbexiga\b"],
+    "urina": [r"\burina\b"],
+}
 
 
 def falso_embed(textos):
-    """Conta palavras do vocabulário: textos do mesmo assunto ficam parecidos."""
     saida = []
     for t in textos:
         t = t.lower()
-        saida.append([float(len(re.findall(p, t))) + 0.01 for p in VOCAB])
+        saida.append([float(sum(len(re.findall(p, t)) for p in ps)) + 0.01 for ps in CONCEITOS.values()])
     return saida
 
 
@@ -70,6 +78,7 @@ class BuscaSemanticaTeste(unittest.TestCase):
             return falso_embed(textos)
         self.BS._embed = embed
         self.BS.disponivel = lambda forcar=False: True
+        self.BS.digest = lambda: "sha-1"
 
     def _restaurar(self):
         for k, v in self._antigo.items():
@@ -97,13 +106,71 @@ class BuscaSemanticaTeste(unittest.TestCase):
 
     def test_contexto_cofre_usa_o_sentido(self):
         self.BS.indexar(avisar=lambda *_: None)
-        texto = self.CC.fichamentos("cortisolemia", n=1)  # sem palavra em comum
-        self.assertIn("50 — Fichamento — Adrenal", texto)
+        pergunta = "hormônio do estresse"
+        # por palavras, "estresse" puxaria o fichamento 53; pelo sentido, o certo é o 50 (cortisol)
+        self.BS.disponivel = lambda forcar=False: False
+        self.assertIn("53 — Fichamento — Ambiente", self.CC.fichamentos(pergunta, n=1))
+        self.BS.disponivel = lambda forcar=False: True
+        self.assertIn("50 — Fichamento — Adrenal", self.CC.fichamentos(pergunta, n=1))
 
     def test_sem_ollama_volta_para_palavras(self):
+        self.BS.indexar(avisar=lambda *_: None)      # índice existe: o que falha é o Ollama
         self.BS.disponivel = lambda forcar=False: False
         texto = self.CC.fichamentos("bexiga urina", n=1)
         self.assertIn("53 — Fichamento — Ambiente", texto)
+
+    def test_erro_de_leitura_mantem_a_versao_anterior(self):
+        self.BS.indexar(avisar=lambda *_: None)
+        arq = self.cofre / "Fichamentos" / "53 — Fichamento — Ambiente.md"
+        arq.write_text(arq.read_text(encoding="utf-8") + "\nmais\n", encoding="utf-8")
+        original = self.BS._trechos_md
+        self.BS._trechos_md = lambda a, r, t: (_ for _ in ()).throw(PermissionError()) if "53" in r else original(a, r, t)
+        r = self.BS.indexar(avisar=lambda *_: None)
+        self.assertEqual(len(r["erros"]), 1)
+        self.assertEqual(self.BS.buscar("bexiga urina", k=1)[0]["codigo"], "53")
+
+    def test_outra_versao_do_modelo_refaz_o_indice(self):
+        self.BS.indexar(avisar=lambda *_: None)
+        self.BS.digest = lambda: "sha-2"
+        r = self.BS.indexar(avisar=lambda *_: None)
+        self.assertEqual(r["reaproveitados"], 0)
+
+    def test_falha_do_ollama_nao_estraga_o_indice(self):
+        self.BS.indexar(avisar=lambda *_: None)
+        antes = len(self.BS._indice()[0])
+        (self.cofre / "Fichamentos" / "60 — Fichamento — Novo.md").write_text("## R\n\ncortisol\n", encoding="utf-8")
+
+        def quebra(textos):
+            raise self.BS.ErroOllama("caiu")
+        self.BS._embed = quebra
+        with self.assertRaises(self.BS.ErroOllama):
+            self.BS.indexar(avisar=lambda *_: None)
+        self.assertEqual(len(self.BS._indice()[0]), antes)
+        self.assertFalse((Path(self.env["RAG_DIR"]) / "indexando.lock").exists())
+
+    def test_indexacao_simultanea_e_recusada(self):
+        Path(self.env["RAG_DIR"]).mkdir(parents=True, exist_ok=True)
+        (Path(self.env["RAG_DIR"]) / "indexando.lock").write_text("")
+        with self.assertRaises(RuntimeError):
+            self.BS.indexar(avisar=lambda *_: None)
+
+    def test_tamanho_de_trecho_invalido_nao_trava(self):
+        os.environ["RAG_TRECHO_CHARS"] = "0"
+        self.addCleanup(os.environ.pop, "RAG_TRECHO_CHARS", None)
+        self.assertEqual(self.BS._tam(), 200)
+        self.assertTrue(self.BS._cortar("x" * 1000, self.BS._tam()))
+
+    def test_pdfs_de_mesmo_nome_em_pastas_diferentes(self):
+        (self.cofre / "Fontes" / "50 Adrenal.md").write_text(
+            nota("50", "Adrenal") + "\n[[PDF/A/artigo.pdf]]\n", encoding="utf-8")
+        (self.cofre / "Fontes" / "53 Ambiente.md").write_text(
+            nota("53", "Ambiente") + "\n[[PDF/B/artigo.pdf]]\n", encoding="utf-8")
+        self.CC = importlib.reload(self.CC)
+        self.BS.contexto_cofre = self.CC
+        mapa = self.BS._codigos_dos_pdfs(self.cofre)
+        self.assertEqual(self.BS._codigo_do_pdf(mapa, "PDF/A/artigo.pdf"), "50")
+        self.assertEqual(self.BS._codigo_do_pdf(mapa, "PDF/B/artigo.pdf"), "53")
+        self.assertEqual(self.BS._codigo_do_pdf(mapa, "PDF/C/artigo.pdf"), "")   # nome ambíguo: sem código
 
     def test_pdf_por_pagina(self):
         try:

@@ -83,13 +83,15 @@ python rag.py status                      # o que está em uso: cofre, Ollama, �
 python rag.py indexar                     # atualiza o índice (só o que mudou); --tudo refaz
 python rag.py buscar "estresse e recidiva da FIC"     # só os trechos, sem gastar token
 python rag.py perguntar "estresse e recidiva da FIC"  # trechos + resposta citando [n]
+python rag.py perguntar                   # sem pergunta: pede uma por vez (é o que o .bat usa)
 ```
 
 - **Entra no índice:** `Fichamentos\` (por seção), `Fontes\` e o texto dos PDFs de `PDF\`, página por página. **Fica de fora** `Notas\Tese` e `Leitura\`, porque foram escritos com IA e não são fonte (`RAG_PASTAS` muda isso).
 - **Rastreabilidade:** cada trecho vem com `#código · arquivo, pág. N do PDF` (página do arquivo PDF, que pode diferir da página impressa do periódico). O que os trechos não sustentam sai como **NÃO CONFIRMADO**. A resposta é material de estudo: conferir no PDF antes de usar na tese.
 - **Saída:** `saidas/rag_<data>_<pergunta>.md` (não vai para o GitHub).
-- **Índice:** `%LOCALAPPDATA%\Pandora\rag` — fora do cofre e fora do site.
-- **Os agentes também ganham:** o Orientador e a Equipe de estudo passam a escolher os fichamentos pelo sentido (`contexto_cofre.fichamentos`). Com o Ollama desligado ou sem índice, voltam sozinhos para a busca por palavras de antes.
+- **Índice:** `%LOCALAPPDATA%\Pandora\rag\indice.npz` — fora do cofre e fora do site.
+- **O Orientador também ganha:** ele passa a escolher os 2 fichamentos mais ligados ao seu texto pelo sentido (`contexto_cofre.fichamentos`). Com o Ollama desligado ou sem índice, volta sozinho para a busca por palavras de antes e avisa no terminal. A Equipe de estudo continua como era: usa os fichamentos das fontes que ela escolheu.
+- **Segurança do índice:** uma indexação por vez; se o Ollama cair no meio, o índice anterior fica intacto; arquivo que não abrir mantém a versão anterior; trocar a versão do BGE-M3 (`ollama pull`) refaz o índice.
 
 ## Equipe de estudo (`estudo_crew.py`)
 
