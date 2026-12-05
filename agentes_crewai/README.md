@@ -67,6 +67,30 @@ Com o OmniRoute ou o Gemini como principal e uma **chave paga de reserva** (Anth
 
 O orientador usa **só** o seu texto e as leituras já feitas pelo agente. Ele não inventa referência: o que vier de conhecimento geral aparece marcado como "precisa de fonte".
 
+## Perguntar ao acervo — RAG com o BGE-M3 (`rag.py`)
+
+O **BGE-M3** não escreve. Ele transforma cada trecho do cofre num vetor e acha os trechos com o **mesmo sentido** da pergunta, mesmo com outras palavras ou em inglês. Quem escreve a resposta é o modelo do `MODELO_TUTOR` (OmniRoute gratuito, com a reserva paga se ele falhar).
+
+| Etapa | Quem faz | Onde roda |
+|---|---|---|
+| Achar os trechos | BGE-M3 (`busca_semantica.py`) | Ollama no seu PC, na RTX — nada sai do PC |
+| Escrever a resposta | `MODELO_TUTOR` (`ia.py`) | OmniRoute / provedor do `.env` (só os trechos achados são enviados) |
+
+**Uma vez:** instale o Ollama e rode `ollama pull bge-m3`; depois `pip install -r requirements.txt`.
+
+```
+python rag.py status                      # o que está em uso: cofre, Ollama, índice, modelo que escreve
+python rag.py indexar                     # atualiza o índice (só o que mudou); --tudo refaz
+python rag.py buscar "estresse e recidiva da FIC"     # só os trechos, sem gastar token
+python rag.py perguntar "estresse e recidiva da FIC"  # trechos + resposta citando [n]
+```
+
+- **Entra no índice:** `Fichamentos\` (por seção), `Fontes\` e o texto dos PDFs de `PDF\`, página por página. **Fica de fora** `Notas\Tese` e `Leitura\`, porque foram escritos com IA e não são fonte (`RAG_PASTAS` muda isso).
+- **Rastreabilidade:** cada trecho vem com `#código · arquivo, pág. N do PDF` (página do arquivo PDF, que pode diferir da página impressa do periódico). O que os trechos não sustentam sai como **NÃO CONFIRMADO**. A resposta é material de estudo: conferir no PDF antes de usar na tese.
+- **Saída:** `saidas/rag_<data>_<pergunta>.md` (não vai para o GitHub).
+- **Índice:** `%LOCALAPPDATA%\Pandora\rag` — fora do cofre e fora do site.
+- **Os agentes também ganham:** o Orientador e a Equipe de estudo passam a escolher os fichamentos pelo sentido (`contexto_cofre.fichamentos`). Com o Ollama desligado ou sem índice, voltam sozinhos para a busca por palavras de antes.
+
 ## Equipe de estudo (`estudo_crew.py`)
 
 Três agentes que ensinam um tema da tese usando **só o seu acervo** (inventário + fichamentos):
