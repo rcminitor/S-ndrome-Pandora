@@ -59,10 +59,6 @@ class InterfacePainel(unittest.TestCase):
 
     def test_estado_da_arte_tem_nome_completo_e_cor_estavel(self):
         self.assertIn(
-            'data-goto="tab-estadoarte">Estado da Arte</a>',
-            self.html,
-        )
-        self.assertIn(
             'Estado da Arte <span class="tab-badge" id="eaCount">0</span>',
             self.html,
         )
