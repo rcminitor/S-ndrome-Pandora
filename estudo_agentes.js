@@ -5,10 +5,13 @@
 (function () {
   'use strict';
   const URL_PAINEL = 'http://127.0.0.1:8765';
+  const URL_IA_LOCAL = 'http://127.0.0.1:8000';
   const box = document.getElementById('agConteudo');
+  const iaBox = document.getElementById('agIaLocal');
   const btn = document.querySelector('[data-tab="tab-agentes"]');
   if (!box || !btn) return;
   let ligado = false;
+  let iaVerificado = false;
 
   async function ping() {
     const ctl = new AbortController();
@@ -140,7 +143,89 @@
   }
   registro();
 
-  btn.addEventListener('click', () => { if (!ligado) conectar(); });
+  async function pingIaLocal() {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), 2500);
+    try {
+      const r = await fetch(URL_IA_LOCAL + '/status', { signal: ctl.signal, targetAddressSpace: 'loopback' });
+      if (!r.ok) return null;
+      return await r.json();
+    } catch (e) { return null; } finally { clearTimeout(t); }
+  }
+
+  function renderIaLocal(dados) {
+    if (!iaBox) return;
+    if (!dados) {
+      iaBox.innerHTML = `
+        <div class="content-card" style="margin-bottom:18px">
+          <div class="pn-card-head">
+            <h3 class="card-title">Painel IA Local (Busca Semântica · Tutor Socrático · Auditoria ABNT)</h3>
+            <span class="pn-muted">porta 8000 · desligado</span>
+          </div>
+          <p class="pn-muted" style="margin-bottom:12px">Para usar a busca bilíngue (<code>bge-m3</code>), o Tutor Socrático e a auditoria da tese direto do seu PC, abra o atalho <b>Pandora - Painel IA</b> na Área de Trabalho (ou execute <code>Iniciar_Painel_IA.bat</code> em <code>C:\\Users\\rcmin\\Projetos\\pandora-estudo-local</code>).</p>
+          <div class="pn-actions">
+            <button class="pn-btn pn-btn-primary" id="agIaTentar" type="button">Verificar Painel IA</button>
+            <a class="pn-btn" href="${URL_IA_LOCAL}" target="_blank" rel="noopener">Abrir Painel IA ↗</a>
+          </div>
+        </div>`;
+      const btnTentar = document.getElementById('agIaTentar');
+      if (btnTentar) btnTentar.onclick = conectarIaLocal;
+      return;
+    }
+
+    const ind = dados.indice || {};
+    const ol = dados.ollama || {};
+    const docs = Number(ind.documentos || 0);
+    const chunks = Number(ind.chunks || 0);
+    const modelo = ol.llm_modelo ? ` · ${ol.llm_modelo}` : '';
+    iaBox.innerHTML = `
+      <div class="content-card" style="margin-bottom:18px">
+        <div class="pn-toolbar" style="margin-bottom:8px;align-items:center">
+          <div>
+            <span class="ag-status"><span class="ag-status-dot"></span>Painel IA Local conectado (${docs} docs · ${chunks} trechos${modelo})</span>
+          </div>
+          <div class="pn-actions">
+            <button class="pn-btn" id="agIaEmbutir" type="button">Abrir aqui na aba</button>
+            <a class="pn-btn pn-btn-primary" href="${URL_IA_LOCAL}" target="_blank" rel="noopener">Abrir Painel IA em tela cheia ↗</a>
+          </div>
+        </div>
+        <div id="agIaFrameWrap" hidden style="margin-top:12px">
+          <div class="ag-frame-wrap">
+            <iframe class="ag-frame" id="agIaFrame" title="Painel IA Local — Busca Semântica, Tutor Socrático e Auditoria ABNT" allow="local-network-access"></iframe>
+          </div>
+        </div>
+      </div>`;
+
+    const btnEmbutir = document.getElementById('agIaEmbutir');
+    const wrap = document.getElementById('agIaFrameWrap');
+    const frame = document.getElementById('agIaFrame');
+    if (btnEmbutir && wrap && frame) {
+      btnEmbutir.onclick = () => {
+        const aberto = !wrap.hidden;
+        if (aberto) {
+          wrap.hidden = true;
+          btnEmbutir.textContent = 'Abrir aqui na aba';
+        } else {
+          if (!frame.src) frame.src = URL_IA_LOCAL;
+          wrap.hidden = false;
+          btnEmbutir.textContent = 'Ocultar painel embutido';
+        }
+      };
+    }
+  }
+
+  async function conectarIaLocal() {
+    if (!iaBox) return;
+    iaBox.innerHTML = '<div class="content-card" style="margin-bottom:18px"><p class="pn-muted" style="margin:0">Verificando Painel IA Local (porta 8000)…</p></div>';
+    const dados = await pingIaLocal();
+    iaVerificado = Boolean(dados);
+    renderIaLocal(dados);
+  }
+
+  btn.addEventListener('click', () => {
+    if (!ligado) conectar();
+    if (!iaVerificado) conectarIaLocal();
+  });
   if (location.hash === '#agentes') { btn.click(); }
 
   async function conectar() {
