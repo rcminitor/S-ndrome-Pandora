@@ -258,56 +258,17 @@
       <div class="pn-toolbar">
         <div>
           <h3 class="card-title" style="margin:0">Painel de acompanhamento</h3>
-          <p class="pn-muted">Calculado dos seus registros semanais e do inventário. Sem registro, o indicador fica em branco.</p>
+          <p class="pn-muted">Visão geral do referencial e galeria de recursos.</p>
         </div>
         <div class="pn-actions">
           <button class="pn-btn pn-btn-primary" data-goto="tab-registro" type="button">Registrar semana</button>
-          <button class="pn-btn" data-modal="modalKpiAjuda" type="button">Como ler os KPIs</button>
         </div>
       </div>
       <div class="pn-actions" id="painelModo" role="group" aria-label="Seções do painel" style="gap:8px;margin:16px 0">
-        <button class="pn-btn pn-btn-primary" data-modo="indicadores" type="button">Indicadores</button>
-        <button class="pn-btn" data-modo="visao" type="button">Visão geral</button>
+        <button class="pn-btn pn-btn-primary" data-modo="visao" type="button">Visão geral</button>
         <button class="pn-btn" data-modo="galeria" type="button">Galeria <span class="tab-badge" id="galeriaCount">0</span></button>
       </div>
-      <div id="painelIndicadores">
-
-      <div class="pn-kpis" id="pnKpis"></div>
-
-      <div class="pn-grid-2">
-        <div class="content-card">
-          <div class="pn-card-head">
-            <h3 class="card-title">Evolução semanal</h3>
-            <div class="pn-seg" role="group" aria-label="Métrica do gráfico">
-              <button class="pn-seg-btn active" data-metric="leitura" type="button">Leitura</button>
-              <button class="pn-seg-btn" data-metric="escrita" type="button">Escrita</button>
-              <button class="pn-seg-btn" data-metric="horas" type="button">Horas</button>
-              <button class="pn-seg-btn" data-metric="iot" type="button">IoT</button>
-            </div>
-          </div>
-          <div id="pnChart" class="pn-chart"></div>
-          <p class="pn-muted" id="pnChartLegend"></p>
-        </div>
-        <div class="content-card">
-          <h3 class="card-title">Probabilidade de cumprir o prazo</h3>
-          <div id="pnProb"></div>
-          <button class="pn-btn" data-modal="modalProbAjuda" type="button" style="margin-top:12px">Como é calculado?</button>
-        </div>
-      </div>
-
-      <div class="pn-grid-2">
-        <div class="content-card">
-          <h3 class="card-title">Estatística do acervo</h3>
-          <div id="pnAcervo"></div>
-        </div>
-        <div class="content-card">
-          <h3 class="card-title">Uso e constância</h3>
-          <div id="pnUso"></div>
-        </div>
-      </div>
-
-      </div>
-      <div id="painelVisao" hidden>
+      <div id="painelVisao">
       <div class="overview-grid">
         
         <div class="content-card">

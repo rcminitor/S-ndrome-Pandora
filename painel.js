@@ -250,7 +250,6 @@
     horas:   { nome: 'Horas de estudo', f: (r) => +r.horas || 0, cor: 'var(--pink-primary)' },
     iot:     { nome: 'Tarefas IoT', f: (r) => +r.tarefasIot || 0, cor: '#22c55e' },
   };
-  let metricaAtual = 'leitura';
 
   const media = (a) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : null);
   const desvio = (a) => { if (a.length < 2) return 0; const m = media(a); return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1)); };
@@ -292,7 +291,7 @@
   // Visão geral e Galeria agora são seções do Painel; os endereços antigos continuam valendo.
   const ALIAS_PAINEL = { 'tab-overview': 'visao', 'tab-galeria': 'galeria' };
   function modoPainel(modo) {
-    [['indicadores', 'Indicadores'], ['visao', 'Visao'], ['galeria', 'Galeria']].forEach(([k, nome]) => {
+    [['visao', 'Visao'], ['galeria', 'Galeria']].forEach(([k, nome]) => {
       const e = $('#painel' + nome);
       if (e) e.hidden = k !== modo;
     });
@@ -300,7 +299,7 @@
   }
   function irPara(id, inicial) {
     if (ALIAS_PAINEL[id]) { modoPainel(ALIAS_PAINEL[id]); id = 'tab-painel'; }
-    else if (id === 'tab-painel' && !inicial) modoPainel('indicadores');
+    else if (id === 'tab-painel' && !inicial) modoPainel('visao');
     if (id === 'tab-fichamentos') { id = 'tab-inventory'; modoAcervo('fichamentos'); }
     else if (id === 'tab-inventory' && !inicial) modoAcervo('fontes');
     const pane = document.getElementById(id);
@@ -421,112 +420,6 @@
     const ant = media(registros.slice(-5, -1).map(f));
     return ant ? ((ult - ant) / ant) * 100 : null;
   }
-  function renderKpis() {
-    const u4 = registros.slice(-4);
-    const fichInv = INVENTARIO.filter((a) => CODIGOS_FICHADOS.has(String(a.codigo))).length;
-    // os fichamentos automáticos vêm do cofre, que já conta no inventário: somar só os digitados aqui
-    const fichReg = manuais.reduce((s, r) => s + (+r.fichamentos || 0), 0);
-    const prazo = metas.tese.prazo;
-    const dias = Math.round((parseData(prazo) - hoje()) / 864e5);
-    let constancia = null;
-    if (registros.length) {
-      const total = Math.floor(semanasEntre(parseData(registros[0].semana), hoje())) + 1;
-      constancia = Math.min(1, registros.length / Math.max(1, total));
-    }
-    const probs = Object.keys(metas).map(progressoMeta);
-    const pq = probs.every((p) => p.prob != null) ? probs.reduce((s, p) => s * p.prob, 1) : null;
-    $('#pnKpis').innerHTML = [
-      kpi('Imagens/Mapas-Mentais/Mapa_de_Pesquisa_Tese.jpeg', fmt(media(u4.map(METRICAS.leitura.f))), 'Leitura · pág./semana', 'média das últimas 4 semanas', tendencia(METRICAS.leitura.f)),
-      kpi('Imagens/Mapas-Mentais/Mapa Mental Estudo da Tese.png', fmt(media(u4.map(escrita))), 'Escrita · pág./semana', 'artigo + tese', tendencia(escrita)),
-      kpi('Imagens/Fichamentos/FICHEIRO SMALL ADRENAL GLANDS IN CATS WITH FELINE INTERSTITIAL.png', fichInv + fichReg, 'Fichamentos', `${fichInv} no inventário + ${fichReg} registrados aqui`),
-      kpi('Imagens/Mapas-Mentais/Complemento_tese.jpeg', constancia == null ? '—' : fmt(constancia * 100, 0) + '%', 'Constância', `${registros.length} semana(s) registrada(s)`),
-      kpi('Imagens/Cronogramas/Calendário_Artigo.jpeg', dias >= 0 ? dias : 'vencido', 'Dias até a defesa', `prazo: ${dataBR(prazo)}`),
-      kpi('Imagens/Projeto-IoT/pagina-1.png', pq == null ? '—' : fmt(pq * 100, 0) + '%', 'Probabilidade de qualificar', pq == null ? 'registre ao menos 2 semanas' : 'IoT × qualificação × tese'),
-    ].join('');
-  }
-
-  // ------------------------------------------------------------ gráfico
-  function renderGrafico() {
-    const M = METRICAS[metricaAtual];
-    const box = $('#pnChart');
-    const dados = registros.slice(-16);
-    if (!dados.length) {
-      box.innerHTML = `<div class="pn-empty">Nenhuma semana registrada ainda.<br><button class="pn-btn pn-btn-primary" data-goto="tab-registro" type="button">Registrar a primeira semana</button></div>`;
-      $('#pnChartLegend').textContent = '';
-      return;
-    }
-    const W = 640, H = 260, pl = 40, pr = 12, pt = 16, pb = 34;
-    const vals = dados.map(M.f);
-    let alvo = null;
-    if (metricaAtual === 'escrita') alvo = (progressoMeta('artigo').ritmoNecessario || 0) + (progressoMeta('tese').ritmoNecessario || 0);
-    if (metricaAtual === 'iot') alvo = progressoMeta('iot').ritmoNecessario;
-    const max = Math.max(1, ...vals, alvo || 0) * 1.1;
-    const bw = (W - pl - pr) / dados.length;
-    const y = (v) => pt + (H - pt - pb) * (1 - v / max);
-    const mm = vals.map((_, i) => media(vals.slice(Math.max(0, i - 3), i + 1)));
-    let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${M.nome} por semana">`;
-    for (let g = 0; g <= 4; g++) { const v = (max / 4) * g; svg += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" class="pn-grid"/><text x="${pl - 6}" y="${y(v) + 4}" text-anchor="end" class="pn-axis">${fmt(v, 0)}</text>`; }
-    dados.forEach((r, i) => {
-      const x = pl + i * bw + bw * 0.18, w = bw * 0.64;
-      svg += `<rect x="${x}" y="${y(vals[i])}" width="${w}" height="${Math.max(0, y(0) - y(vals[i]))}" rx="4" fill="${M.cor}"><title>${dataBR(r.semana)}: ${fmt(vals[i])}</title></rect>`;
-      if (dados.length <= 10 || i % 2 === 0) svg += `<text x="${x + w / 2}" y="${H - 12}" text-anchor="middle" class="pn-axis">${dataBR(r.semana).slice(0, 5)}</text>`;
-    });
-    svg += `<polyline fill="none" stroke="var(--text-main)" stroke-width="2" stroke-dasharray="1 0" points="${mm.map((v, i) => `${pl + i * bw + bw / 2},${y(v)}`).join(' ')}"/>`;
-    if (alvo) svg += `<line x1="${pl}" x2="${W - pr}" y1="${y(alvo)}" y2="${y(alvo)}" stroke="var(--pink-primary)" stroke-width="2" stroke-dasharray="6 4"/><text x="${W - pr}" y="${y(alvo) - 6}" text-anchor="end" class="pn-axis" fill="var(--pink-primary)">ritmo necessário ${fmt(alvo)}</text>`;
-    box.innerHTML = svg + '</svg>';
-    $('#pnChartLegend').innerHTML = `Barras: ${M.nome.toLowerCase()} · linha clara: média móvel de 4 semanas${alvo ? ' · tracejado rosa: ritmo necessário para cumprir o prazo' : ''}.`;
-  }
-
-  // ------------------------------------------------------ probabilidade
-  function corProb(p) { return p >= 0.7 ? 'var(--ok, #22c55e)' : p >= 0.4 ? 'var(--orange-primary)' : '#ef4444'; }
-  function renderProb() {
-    const ps = Object.keys(metas).map(progressoMeta);
-    $('#pnProb').innerHTML = ps.map((p) => `
-      <div class="pn-prob-row">
-        <div class="pn-prob-head"><strong>${esc(p.nome)}</strong><span style="color:${p.prob == null ? 'var(--text-dim)' : corProb(p.prob)}">${p.prob == null ? 'dados insuficientes' : fmt(p.prob * 100, 0) + '%'}</span></div>
-        <div class="pn-bar"><div style="width:${p.pct * 100}%"></div></div>
-        <small>${fmt(p.feito)} de ${fmt(p.total)} ${p.unidade} · faltam ${fmt(p.falta)} em ${fmt(p.semanas)} semana(s) · ritmo atual ${fmt(p.ritmo)} / necessário ${p.ritmoNecessario == null ? '—' : fmt(p.ritmoNecessario)} por semana</small>
-        ${p.prazoLimite ? `<small>Prazo limite ${dataBR(p.prazoLimite)}: ${(() => { const q = progressoMeta('tese', true).prob; return q == null ? 'dados insuficientes' : fmt(q * 100, 0) + '%'; })()}</small>` : ''}
-      </div>`).join('') + ordemAviso() +
-      (ps.some((p) => p.semanas <= 1 && p.falta > 0) ? `<p class="pn-warn">Algum prazo vence em menos de uma semana. Revise as datas em <a href="#tab-metas">Metas</a>.</p>` : '');
-  }
-
-  function ordemAviso() {
-    const { iot, artigo, tese } = metas;
-    return iot.prazo < artigo.prazo && artigo.prazo < tese.prazo ? ''
-      : '<p class="pn-warn">Prazos fora da ordem: os projetos IoT precisam terminar antes da qualificação (artigo), e a qualificação antes da tese. Revise em <a href="#tab-metas">Metas</a>.</p>';
-  }
-
-  // ----------------------------------------------------- acervo e uso
-  function barras(itens) {
-    const max = Math.max(1, ...itens.map((i) => i[1]));
-    return `<div class="pn-hbars">${itens.map(([n, v, c]) => `<div class="pn-hbar"><span>${esc(n)}</span><div><i style="width:${(v / max) * 100}%;background:${c}"></i></div><b>${v}</b></div>`).join('')}</div>`;
-  }
-  function renderAcervo() {
-    const c = (f) => INVENTARIO.filter(f).length;
-    $('#pnAcervo').innerHTML = barras([
-      ['Registros', INVENTARIO.length, 'var(--blue-light)'],
-      ['Núcleo 1', c((a) => normalizar(a.nucleo).includes('nucleo 1')), 'var(--blue-soft)'],
-      ['Núcleo 2', c((a) => normalizar(a.nucleo).includes('nucleo 2')), 'var(--pink-soft)'],
-      ['Ler primeiro', c((a) => a.fase === 'Ler primeiro'), 'var(--orange-primary)'],
-      ['Com arquivo', c((a) => a.arquivo), '#22c55e'],
-      ['Fichados', c((a) => CODIGOS_FICHADOS.has(String(a.codigo))), '#16a34a'],
-      ['Não obtidos', c((a) => /nao obtido/i.test(a.status)), 'var(--gray-subtle)'],
-    ]) + `<p class="pn-muted">Fonte: <code>dados_inventario.js</code> (inventário de ${INVENTARIO.length} registros). Agrupamento por núcleo é proposto, não declarado por autor.</p>`;
-  }
-  function renderUso() {
-    if (!registros.length) { $('#pnUso').innerHTML = '<p class="pn-muted">Sem registros ainda.</p>'; return; }
-    const soma = (f) => registros.reduce((s, r) => s + f(r), 0);
-    const horas = soma(METRICAS.horas.f), lidas = soma(METRICAS.leitura.f), escritas = soma(escrita);
-    $('#pnUso').innerHTML = barras([
-      ['Horas totais', horas, 'var(--pink-primary)'],
-      ['Páginas lidas', lidas, 'var(--blue-light)'],
-      ['Páginas escritas', escritas, 'var(--orange-primary)'],
-      ['Artigos lidos', soma((r) => +r.artigosLidos || 0), 'var(--blue-soft)'],
-      ['Tarefas IoT', soma(METRICAS.iot.f), '#22c55e'],
-    ]) + `<p class="pn-muted">Produtividade: ${fmt(horas ? lidas / horas : null)} pág. lidas/h · ${fmt(horas ? escritas / horas : null)} pág. escritas/h · razão leitura:escrita ${escritas ? fmt(lidas / escritas) + ':1' : '—'}.</p>`;
-  }
-
   // ----------------------------------------------------------- registro
   function renderTabela() {
     const t = $('#pnTabela');
@@ -1088,8 +981,7 @@
 
   function renderTudo() {
     [
-      ['indicadores', renderKpis], ['gráfico', renderGrafico], ['probabilidade', renderProb],
-      ['acervo', renderAcervo], ['uso', renderUso], ['histórico', renderTabela],
+      ['histórico', renderTabela],
       ['metas', renderGantt], ['cronograma', renderCronograma],
     ].forEach(([nome, tarefa]) => executarEtapa(nome, tarefa));
   }
@@ -1102,9 +994,6 @@
       ['configuração de metas', initMetas], ['cronograma interativo', initCronograma],
       ['gantt', initGantt],
     ].forEach(([nome, tarefa]) => executarEtapa(nome, tarefa));
-    $$('.pn-seg-btn').forEach((b) => b.addEventListener('click', () => {
-      $$('.pn-seg-btn').forEach((x) => x.classList.toggle('active', x === b)); metricaAtual = b.dataset.metric; renderGrafico();
-    }));
     renderTudo();
   });
 })();
