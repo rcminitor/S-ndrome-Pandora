@@ -1,0 +1,231 @@
+# -*- coding: utf-8 -*-
+"""Ferramentas determinísticas de auditoria, ABNT e ponte IoT/API para a tese."""
+
+import re
+from pathlib import Path
+
+from config import VAULT_DIR
+
+FONTES_DIR = VAULT_DIR / "Fontes"
+FICHAMENTOS_DIR = VAULT_DIR / "Fichamentos"
+TESE_DIR = VAULT_DIR / "Notas" / "Tese"
+NOTAS_DIR = VAULT_DIR / "Notas"
+
+
+def _extrair_campo_yaml(texto: str, campo: str) -> str:
+    m = re.search(rf"^{campo}:\s*\"?([^\r\n\"]+)\"?", texto, flags=re.MULTILINE)
+    return m.group(1).strip() if m else ""
+
+
+def carregar_fontes() -> dict[str, dict]:
+    """Lê todas as notas em Fontes/ e indexa por código (ex.: '51', 'S2', 'N33')."""
+    fontes: dict[str, dict] = {}
+    if not FONTES_DIR.exists():
+        return fontes
+
+    for arq in sorted(FONTES_DIR.glob("*.md")):
+        txt = arq.read_text(encoding="utf-8", errors="replace")
+        codigo = _extrair_campo_yaml(txt, "codigo")
+        if not codigo:
+            continue
+
+        ano = _extrair_campo_yaml(txt, "ano")
+        nucleo = _extrair_campo_yaml(txt, "nucleo")
+        status = _extrair_campo_yaml(txt, "status")
+        titulo = _extrair_campo_yaml(txt, "titulo")
+
+        # Referência ABNT (bloco > após ## Referência (ABNT))
+        abnt = ""
+        m_abnt = re.search(
+            r"##\s*Referência\s*\(ABNT\)\s*\r?\n+>\s*(.+)",
+            txt,
+            flags=re.IGNORECASE,
+        )
+        if m_abnt:
+            abnt = m_abnt.group(1).strip()
+
+        # Procedência: ✔️, 🟡, ⚠️, ❌
+        procedencia = "⚠️"
+        m_proc = re.search(r"\*Procedência:\*\s*([^\r\n]+)", txt)
+        if m_proc:
+            linha = m_proc.group(1)
+            for marca in ("✔️", "🟡", "⚠️", "❌"):
+                if marca in linha:
+                    procedencia = marca
+                    break
+
+        tem_fichamento = "[[Fichamentos/" in txt or status == "fichamento concluido"
+        pdf_rel = ""
+        m_pdf = re.search(r"\*\*PDF:\*\*\s*\[\[([^\]]+)\]\]", txt)
+        if m_pdf:
+            pdf_rel = m_pdf.group(1).strip().replace("\\", "/")
+
+        fontes[codigo.upper()] = {
+            "codigo": codigo,
+            "ano": ano,
+            "nucleo": nucleo,
+            "status": status,
+            "titulo": titulo,
+            "abnt": abnt,
+            "procedencia": procedencia,
+            "tem_fichamento": tem_fichamento,
+            "pdf_rel": pdf_rel,
+            "arquivo": arq.name,
+        }
+    return fontes
+
+
+def mapear_pdfs_para_fontes() -> dict[str, dict]:
+    """Retorna mapa de nome_arquivo_pdf (lowercase) -> metadados da fonte."""
+    fontes = carregar_fontes()
+    mapa: dict[str, dict] = {}
+    for f in fontes.values():
+        if f.get("pdf_rel"):
+            nome = Path(f["pdf_rel"]).name.lower()
+            mapa[nome] = f
+    return mapa
+
+
+def listar_capitulos() -> list[dict]:
+    if not TESE_DIR.exists():
+        return []
+    caps = []
+    for p in sorted(TESE_DIR.glob("*.md")):
+        txt = p.read_text(encoding="utf-8", errors="replace")
+        caps.append(
+            {
+                "arquivo": p.name,
+                "titulo": p.stem,
+                "status": _extrair_campo_yaml(txt, "status"),
+                "caracteres": len(txt),
+                "palavras": len(txt.split()),
+            }
+        )
+    return caps
+
+
+def ler_capitulo(nome_arquivo: str) -> str:
+    p = TESE_DIR / nome_arquivo
+    if not p.exists():
+        raise FileNotFoundError(f"Capítulo não encontrado: {nome_arquivo}")
+    return p.read_text(encoding="utf-8", errors="replace")
+
+
+def auditar_tese() -> dict:
+    """Executa auditoria determinística de citações, procedência e regras do cofre."""
+    fontes = carregar_fontes()
+    capitulos = listar_capitulos()
+
+    codigos_citados_geral: set[str] = set()
+    relatorio_caps = []
+
+    # Padrão para códigos como #51, #S2, #N33
+    re_codigo = re.compile(r"#([SN]?\d+)\b", flags=re.IGNORECASE)
+
+    for cap in capitulos:
+        txt = ler_capitulo(cap["arquivo"])
+        codigos = sorted(set(c.upper() for c in re_codigo.findall(txt)))
+        for c in codigos:
+            codigos_citados_geral.add(c)
+
+        alertas = []
+        pendentes_ref = []
+        ausentes_acervo = []
+
+        for c in codigos:
+            f = fontes.get(c)
+            if not f:
+                ausentes_acervo.append(c)
+            elif f["procedencia"] != "✔️":
+                pendentes_ref.append({"codigo": c, "procedencia": f["procedencia"], "arquivo": f["arquivo"]})
+
+        if ausentes_acervo:
+            alertas.append(f"Códigos citados sem nota em Fontes/: {', '.join('#' + x for x in ausentes_acervo)}")
+        if pendentes_ref:
+            lista = ", ".join(f"#{x['codigo']} ({x['procedencia']})" for x in pendentes_ref)
+            alertas.append(f"Referências não confirmadas (✔️): {lista}")
+
+        nao_conf = len(re.findall(r"NÃO CONFIRMADO", txt, flags=re.IGNORECASE))
+        if nao_conf:
+            alertas.append(f"{nao_conf} ocorrência(s) de 'NÃO CONFIRMADO'.")
+
+        menciona_nucleo = bool(re.search(r"Núcleo\s*[12]", txt, flags=re.IGNORECASE))
+        tem_ressalva = bool(re.search(r"propost[ao]|não foi formulada|não declarado", txt, flags=re.IGNORECASE))
+        if menciona_nucleo and not tem_ressalva:
+            alertas.append("Cita Núcleo 1/2 sem ressalva explícita de que o agrupamento é proposto na tese.")
+
+        relatorio_caps.append(
+            {
+                "arquivo": cap["arquivo"],
+                "palavras": cap["palavras"],
+                "codigos_citados": codigos,
+                "alertas": alertas,
+                "ok": len(alertas) == 0,
+            }
+        )
+
+    # Gerar lista ABNT ordenada apenas das fontes efetivamente citadas
+    abnt_prontas = []
+    abnt_pendentes = []
+    for c in sorted(codigos_citados_geral):
+        f = fontes.get(c)
+        if not f:
+            abnt_pendentes.append({"codigo": c, "motivo": "Não encontrada em Fontes/", "abnt": ""})
+            continue
+        item = {
+            "codigo": c,
+            "procedencia": f["procedencia"],
+            "abnt": f["abnt"] or f"[SEM ABNT] {f['titulo']}",
+        }
+        if f["procedencia"] == "✔️" and f["abnt"]:
+            abnt_prontas.append(item)
+        else:
+            abnt_pendentes.append(item)
+
+    abnt_prontas.sort(key=lambda x: x["abnt"].upper())
+
+    return {
+        "total_fontes_cofre": len(fontes),
+        "total_capitulos": len(capitulos),
+        "capitulos": relatorio_caps,
+        "abnt_prontas": abnt_prontas,
+        "abnt_pendentes": abnt_pendentes,
+    }
+
+
+def gerar_ponte_iot_api() -> dict:
+    """Cruza notas dos projetos práticos (IoT e API) com fontes tecnológicas do Núcleo 2."""
+    fontes = carregar_fontes()
+    codigos_tech = ["1", "2", "4", "5", "6", "14", "57", "S6"]
+    artigos_tech = []
+    for c in codigos_tech:
+        f = fontes.get(c.upper())
+        if f:
+            artigos_tech.append(
+                {
+                    "codigo": f["codigo"],
+                    "ano": f["ano"],
+                    "titulo": f["titulo"],
+                    "procedencia": f["procedencia"],
+                    "fichado": f["tem_fichamento"],
+                }
+            )
+
+    nota_iot = NOTAS_DIR / "Projeto IoT — caixa de areia e fonte de água.md"
+    nota_api = NOTAS_DIR / "Projeto API de diagnóstico — onde fica o código.md"
+
+    resumo_iot = ""
+    if nota_iot.exists():
+        linhas = nota_iot.read_text(encoding="utf-8", errors="replace").splitlines()
+        resumo_iot = "\n".join(linhas[:35])
+
+    resumo_api = ""
+    if nota_api.exists():
+        linhas = nota_api.read_text(encoding="utf-8", errors="replace").splitlines()
+        resumo_api = "\n".join(linhas[:25])
+
+    return {
+        "artigos_tecnologicos": artigos_tech,
+        "projeto_iot_resumo": resumo_iot,
+        "projeto_api_resumo": resumo_api,
+    }

@@ -1,6 +1,84 @@
 // Gerado pelo exportador transacional do acervo
 window.DADOS_PDFS = [
  {
+  "pasta": "PDF/A_classificar",
+  "nome": "10.2478_fv-2025-0002",
+  "arquivo": "PDF/A_classificar/10.2478_fv-2025-0002.pdf",
+  "kb": 470
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "jackson2023-incidence",
+  "arquivo": "PDF/A_classificar/jackson2023-incidence.pdf",
+  "kb": 730
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "lima2018-casuistica",
+  "arquivo": "PDF/A_classificar/lima2018-casuistica.pdf",
+  "kb": 664
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "martins2013-dtuif",
+  "arquivo": "PDF/A_classificar/martins2013-dtuif.pdf",
+  "kb": 297
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "oneill2023-cats",
+  "arquivo": "PDF/A_classificar/oneill2023-cats.pdf",
+  "kb": 453
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "pandora__Skinner-2026_azotemia-e-desfechos-na-obstrucao-uretral-de-gatos",
+  "arquivo": "PDF/A_classificar/pandora__Skinner-2026_azotemia-e-desfechos-na-obstrucao-uretral-de-gatos.pdf",
+  "kb": 336
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "pandora__Zhang-2026_analise-de-sobrevida-do-trato-urinario-inferior-felino-com-dados-de-seguro",
+  "arquivo": "PDF/A_classificar/pandora__Zhang-2026_analise-de-sobrevida-do-trato-urinario-inferior-felino-com-dados-de-seguro.pdf",
+  "kb": 3436
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "piyarungsri2020-flutd",
+  "arquivo": "PDF/A_classificar/piyarungsri2020-flutd.pdf",
+  "kb": 1281
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "reche1998-dtui",
+  "arquivo": "PDF/A_classificar/reche1998-dtui.pdf",
+  "kb": 122
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "reche2001-histopatologia",
+  "arquivo": "PDF/A_classificar/reche2001-histopatologia.pdf",
+  "kb": 74
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "sanchezvizcaino2017-demographics",
+  "arquivo": "PDF/A_classificar/sanchezvizcaino2017-demographics.pdf",
+  "kb": 1004
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "sargeant2016-strobevet",
+  "arquivo": "PDF/A_classificar/sargeant2016-strobevet.pdf",
+  "kb": 293
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "thassakorn2025-uti",
+  "arquivo": "PDF/A_classificar/thassakorn2025-uti.pdf",
+  "kb": 1012
+ },
+ {
   "pasta": "PDF/Primeiras Leituras",
   "nome": "01_Stress in owned cats_behavioural",
   "arquivo": "PDF/Primeiras Leituras/01_Stress in owned cats_behavioural.pdf",

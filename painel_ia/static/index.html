@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pandora — Estudo & Tese Local (GPU)</title>
+  <link rel="icon" href="/favicon.ico" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 20px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    h1 { margin: 0; font-size: 1.35rem; }
+    .sub { color: var(--muted); font-size: 0.9rem; }
+    .status-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0;
+      padding: 10px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+      font-size: 0.86rem;
+    }
+    .pill {
+      padding: 4px 10px; border-radius: 999px; background: #0f172a; border: 1px solid var(--border);
+    }
+    .ok { color: var(--green); border-color: #14532d; }
+    .warn { color: var(--amber); border-color: #78350f; }
+    .err { color: var(--red); border-color: #7f1d1d; }
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px;
+    }
+    .tab-btn {
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      padding: 9px 16px; border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    .tab-btn.active { background: #0284c7; border-color: #0284c7; color: #fff; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .search-box {
+      display: grid; grid-template-columns: 1fr auto auto auto; gap: 10px; margin: 14px 0;
+    }
+    @media (max-width: 760px) { .search-box { grid-template-columns: 1fr; } }
+    input, select, button, textarea {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font-size: 0.94rem; font-family: inherit;
+    }
+    textarea { width: 100%; min-height: 180px; resize: vertical; }
+    button { cursor: pointer; font-weight: 600; }
+    button.primary { background: #0284c7; border-color: #0284c7; color: #fff; }
+    button.primary:hover { background: #0369a1; }
+    button.secondary:hover { border-color: var(--accent); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .actions {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0;
+    }
+    .economy { margin-left: auto; font-size: 0.9rem; color: var(--green); font-weight: 600; }
+    .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; align-items: start; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 8px; font-size: 0.88rem; color: var(--accent);
+    }
+    .snippet { font-size: 0.91rem; white-space: pre-wrap; color: var(--text); }
+    .llm-output {
+      white-space: pre-wrap; font-size: 0.92rem; background: #0b1220;
+      padding: 14px; border-radius: 8px; border: 1px solid var(--border); min-height: 220px;
+    }
+    ul { padding-left: 18px; margin: 6px 0; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; margin-right: 6px; }
+    .chk-label { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; }
+    .mt-0 { margin-top: 0; }
+    .mb-0 { margin-bottom: 0; }
+    .flex-1 { flex: 1; }
+    .input-ideia { flex: 1; min-width: 260px; }
+    .tutor-reply-row { margin-top: 10px; display: flex; gap: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Síndrome de Pandora — Estudo & Copiloto de Tese (GPU)</h1>
+        <div class="sub"><strong>bge-m3</strong> + <strong>qwen2.5-coder</strong> + Auditoria de Citações e ABNT</div>
+      </div>
+      <button id="btnIndexar" class="secondary" onclick="atualizarIndice()">Atualizar Índice</button>
+    </header>
+
+    <div class="status-bar" id="statusBar">Carregando status...</div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="abrirAba('busca', this)">1. Busca & Estudo</button>
+      <button class="tab-btn" onclick="abrirAba('escrever', this)">2. Escrever Tese (Dossiê + Pré-Banca)</button>
+      <button class="tab-btn" onclick="abrirAba('auditoria', this)">3. Auditoria, ABNT & Ponte IoT/API</button>
+    </div>
+
+    <!-- ABA 1: BUSCA E ESTUDO -->
+    <div id="aba-busca" class="tab-pane active">
+      <div class="search-box">
+        <input id="pergunta" type="text" placeholder="Pergunte em português (ex.: efeito do enriquecimento ambiental no cortisol)..." onkeydown="if(event.key==='Enter') buscar()" />
+        <select id="categoria" title="Filtrar por categoria" aria-label="Filtrar por categoria">
+          <option value="Todos">Todos</option>
+          <option value="PDF">PDFs</option>
+          <option value="Fichamento">Fichamentos</option>
+          <option value="Nota">Notas</option>
+        </select>
+        <select id="topK" title="Quantidade de resultados" aria-label="Quantidade de resultados">
+          <option value="3">Top 3</option>
+          <option value="5" selected>Top 5</option>
+          <option value="8">Top 8</option>
+        </select>
+        <button class="primary" onclick="buscar()">Buscar (bge-m3)</button>
+      </div>
+
+      <div class="actions">
+        <select id="modoQwen" title="Modo de análise do Qwen Local" aria-label="Modo de análise do Qwen Local">
+          <option value="sintese">Qwen Local: Responder com base nos trechos</option>
+          <option value="mapa">Qwen Local: Mapa de onde ler no PDF</option>
+          <option value="pre_fichamento">Qwen Local: Rascunho de pré-fichamento</option>
+        </select>
+        <label class="chk-label">
+          <input type="checkbox" id="chkTraduzir" /> Traduzir tudo automático (GPU)
+        </label>
+        <button class="primary" onclick="analisarQwen()">Analisar Selecionados (GPU)</button>
+        <button class="secondary" onclick="copiarRecorte()">Copiar Recorte para Nuvem</button>
+        <span class="economy" id="economiaInfo"></span>
+      </div>
+
+      <div class="grid">
+        <div id="resultados"><div class="card sub">Faça uma busca acima para localizar trechos exatos com página do PDF.</div></div>
+        <div class="card">
+          <div class="card-head"><strong>Resposta Local (qwen2.5-coder)</strong><span id="modeloUsado" class="sub"></span></div>
+          <div id="qwenOutput" class="llm-output sub">Os trechos selecionados à esquerda podem ser sintetizados aqui sem gastar tokens da nuvem.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABA 2: ESCREVER TESE -->
+    <div id="aba-escrever" class="tab-pane">
+      <div class="card">
+        <div class="actions mt-0">
+          <select id="selCapitulo" title="Selecione o capítulo de contexto" aria-label="Selecione o capítulo de contexto" onchange="carregarRoteiroCapitulo()">
+            <option value="">Selecione o capítulo de contexto...</option>
+          </select>
+          <input id="ideiaParagrafo" type="text" class="input-ideia" placeholder="Qual ideia/argumento você quer escrever agora?" />
+          <button class="primary" onclick="montarDossie()">1. Montar Dossiê (bge-m3)</button>
+        </div>
+        <textarea id="rascunhoTese" placeholder="Escreva aqui o seu parágrafo ou cole um trecho do roteiro para revisar com estilo de banca..."></textarea>
+        <div class="actions mb-0">
+          <button class="primary" onclick="revisarPreBanca()">2. Revisar estilo Banca + Perguntas (GPU)</button>
+          <button class="secondary" onclick="copiarDossieParaNuvem()">Copiar Rascunho + Evidências para Nuvem</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="card-head"><strong>Dossiê de Evidências (Fichamentos + PDFs)</strong><span id="dossieEco" class="sub"></span></div>
+          <div id="dossieLista" class="sub">Clique em "1. Montar Dossiê" para puxar os trechos e páginas exatas que sustentam seu parágrafo.</div>
+        </div>
+        <div class="card">
+          <div class="card-head"><strong>Tutor de Tese (qwen2.5-coder)</strong><span id="bancaModelo" class="sub"></span></div>
+          <div id="bancaOutput" class="llm-output sub">O Tutor vai analisar o que você escreveu, apontar o que falta, propor situações de reflexão e fazer perguntas antes de você avançar.</div>
+          <div class="tutor-reply-row">
+            <input id="respostaTutor" type="text" class="flex-1" placeholder="Responda às perguntas do Tutor para continuar a reflexão..." onkeydown="if(event.key==='Enter') responderTutor()" />
+            <button class="secondary" onclick="responderTutor()">Responder ao Tutor</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABA 3: AUDITORIA, ABNT E PONTE IOT -->
+    <div id="aba-auditoria" class="tab-pane">
+      <div class="actions">
+        <button class="primary" onclick="rodarAuditoria()">Auditar Capítulos & Gerar ABNT (0 tokens)</button>
+        <button class="secondary" onclick="carregarPonteIoT()">Carregar Ponte Teoria ↔ IoT ↔ API</button>
+        <button class="secondary" onclick="copiarAbntPronta()">Copiar Referências ABNT Prontas</button>
+      </div>
+      <div class="grid">
+        <div id="auditoriaSaida" class="card sub">Clique em "Auditar Capítulos & Gerar ABNT" para checar todas as citações de Notas/Tese/.</div>
+        <div id="abntSaida" class="card sub">A lista ABNT ordenada apenas das fontes efetivamente citadas aparecerá aqui.</div>
+      </div>
+      <div id="ponteSaida" class="card sub">Clique em "Carregar Ponte Teoria ↔ IoT ↔ API" para ver os artigos tecnológicos ligados ao seu protótipo.</div>
+    </div>
+  </div>
+
+  <script>
+    let ultimosResultados = [];
+    let dossieAtual = [];
+    let abntProntasCache = [];
+
+    function abrirAba(nome, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('aba-' + nome).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    async function carregarStatus() {
+      try {
+        const r = await fetch('/status');
+        const d = await r.json();
+        const o = d.ollama;
+        const i = d.indice;
+        const idx = d.indexacao;
+
+        document.getElementById('statusBar').innerHTML = `
+          <span class="pill ${o.ollama_online ? 'ok' : 'err'}">Ollama: ${o.ollama_online ? 'Online' : 'Offline'}</span>
+          <span class="pill ${o.embed_ok ? 'ok' : 'warn'}">bge-m3: ${o.embed_ok ? 'OK' : 'Não encontrado'}</span>
+          <span class="pill ${o.llm_ok ? 'ok' : 'warn'}">${o.llm_modelo}: ${o.llm_ok ? 'OK' : 'Não encontrado'}</span>
+          <span class="pill">Índice: ${i.documentos} docs / ${i.chunks} trechos (~${i.tokens_indexados.toLocaleString('pt-BR')} tokens)</span>
+          <span class="sub">${idx.rodando ? '⏳ ' + idx.ultima_mensagem : idx.ultima_mensagem}</span>
+        `;
+        document.getElementById('btnIndexar').disabled = idx.rodando;
+        if (idx.rodando) setTimeout(carregarStatus, 2500);
+      } catch (e) {
+        document.getElementById('statusBar').innerHTML = '<span class="pill err">API local offline</span>';
+      }
+    }
+
+    async function carregarCapitulos() {
+      try {
+        const r = await fetch('/tese/capitulos');
+        const d = await r.json();
+        const sel = document.getElementById('selCapitulo');
+        sel.innerHTML = '<option value="">Selecione o capítulo de contexto...</option>' +
+          d.capitulos.map(c => `<option value="${c.arquivo}">${c.titulo} (${c.palavras} palavras)</option>`).join('');
+      } catch (e) {}
+    }
+
+    async function carregarRoteiroCapitulo() {
+      const nome = document.getElementById('selCapitulo').value;
+      if (!nome) return;
+      const r = await fetch('/tese/capitulo/' + encodeURIComponent(nome));
+      const d = await r.json();
+      if (r.ok && !document.getElementById('rascunhoTese').value.trim()) {
+        document.getElementById('rascunhoTese').placeholder = 'Roteiro carregado (' + d.arquivo + '). Escreva seu parágrafo próprio aqui...';
+      }
+    }
+
+    async function atualizarIndice() {
+      await fetch('/indexar', { method: 'POST' });
+      carregarStatus();
+    }
+
+    async function buscar() {
+      const pergunta = document.getElementById('pergunta').value.trim();
+      if (!pergunta) return;
+      const categoria = document.getElementById('categoria').value;
+      const top_k = parseInt(document.getElementById('topK').value, 10);
+
+      document.getElementById('resultados').innerHTML = '<div class="card">Buscando com bge-m3 na GPU...</div>';
+      const resp = await fetch('/buscar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pergunta, top_k, categoria })
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        document.getElementById('resultados').innerHTML = `<div class="card err">${data.detail}</div>`;
+        return;
+      }
+
+      ultimosResultados = data.resultados;
+      const eco = data.economia;
+      document.getElementById('economiaInfo').textContent =
+        `Economia: ${eco.percentual}% (${eco.tokens_trechos} vs ${eco.tokens_originais} tokens)`;
+
+      if (!ultimosResultados.length) {
+        document.getElementById('resultados').innerHTML = '<div class="card">Nenhum trecho encontrado.</div>';
+        return;
+      }
+
+      // Renderiza imediatamente (< 0.5s) sem travar a tela
+      renderizarResultados();
+
+      // Se tradução estiver marcada, traduz card por card progressivamente
+      if (document.getElementById('chkTraduzir').checked) {
+        for (let i = 0; i < ultimosResultados.length; i++) {
+          await traduzirCard(i);
+        }
+      }
+    }
+
+    function renderizarResultados() {
+      document.getElementById('resultados').innerHTML = ultimosResultados.map((t, i) => {
+        const titulo = t.titulo_artigo ? `${t.codigo ? '#' + t.codigo + ' — ' : ''}${t.titulo_artigo}` : t.arquivo;
+        const linkPdf = t.categoria === 'PDF'
+          ? `<a href="/pdf?caminho=${encodeURIComponent(t.caminho_relativo)}#page=${t.pagina}" target="_blank" style="color:var(--accent); font-weight:600;">Abrir PDF (p. ${t.pagina})</a>`
+          : `<span>p. ${t.pagina}</span>`;
+        return `
+        <div class="card" id="card-${i}">
+          <div class="card-head">
+            <label><input type="checkbox" class="chk-trecho" data-idx="${i}" checked /> <strong>${escapeHtml(titulo)}</strong> ${t.procedencia || ''}</label>
+            <span>${linkPdf} • score ${t.score}</span>
+          </div>
+          ${t.abnt ? `<div class="sub" style="font-size:0.8rem; margin-bottom:6px;">${escapeHtml(t.abnt)}</div>` : ''}
+          <div class="snippet" id="snippet-${i}">${escapeHtml(t.texto)}</div>
+          <div style="margin-top:8px; display:flex; gap:10px; align-items:center;">
+            <button class="secondary" style="padding:4px 10px; font-size:0.8rem;" onclick="traduzirCard(${i})">Traduzir PT</button>
+            <span class="sub" id="tr-status-${i}" style="font-size:0.8rem;"></span>
+          </div>
+          ${t.texto_original ? `<details style="margin-top:6px;"><summary class="sub" style="cursor:pointer;">Ver original do PDF</summary><div class="snippet sub" style="margin-top:4px;">${escapeHtml(t.texto_original)}</div></details>` : ''}
+        </div>
+      `;
+      }).join('');
+    }
+
+    async function traduzirCard(i) {
+      const t = ultimosResultados[i];
+      if (!t || t.traduzido) return;
+      const st = document.getElementById(`tr-status-${i}`);
+      if (st) st.textContent = 'Traduzindo na GPU...';
+      try {
+        const trResp = await fetch('/traduzir', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ trechos: [t] })
+        });
+        if (trResp.ok) {
+          const trData = await trResp.json();
+          const novo = trData.traducoes[0] || t.texto;
+          if (novo.startsWith('[Erro ao traduzir')) {
+            const stE = document.getElementById(`tr-status-${i}`);
+            if (stE) stE.textContent = 'Erro ao traduzir (clique em Traduzir PT para tentar de novo)';
+            return;
+          }
+          if (novo !== t.texto) {
+            t.texto_original = t.texto;
+            t.texto = novo;
+          }
+          t.traduzido = true;
+          renderizarResultados();
+          const st2 = document.getElementById(`tr-status-${i}`);
+          if (st2) st2.textContent = `✓ (${trData.modelo})`;
+        } else if (st) {
+          st.textContent = 'Erro ao traduzir';
+        }
+      } catch (e) {
+        if (st) st.textContent = 'Erro ao traduzir';
+      }
+    }
+
+    function pegarSelecionados() {
+      const chks = [...document.querySelectorAll('.chk-trecho:checked')];
+      return chks.map(c => ultimosResultados[parseInt(c.dataset.idx, 10)]);
+    }
+
+    async function analisarQwen() {
+      const trechos = pegarSelecionados();
+      if (!trechos.length) return alert('Selecione ao menos um trecho.');
+      const pergunta = document.getElementById('pergunta').value.trim() || 'Resumir trechos';
+      const modo = document.getElementById('modoQwen').value;
+
+      document.getElementById('qwenOutput').textContent = 'Processando na GPU com qwen2.5-coder...';
+      const resp = await fetch('/estudar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pergunta, trechos, modo })
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        document.getElementById('qwenOutput').textContent = 'Erro: ' + data.detail;
+        return;
+      }
+      document.getElementById('modeloUsado').textContent = data.modelo;
+      document.getElementById('qwenOutput').textContent = data.resposta;
+    }
+
+    async function copiarRecorte() {
+      const trechos = pegarSelecionados();
+      if (!trechos.length) return alert('Selecione ao menos um trecho.');
+      const pergunta = document.getElementById('pergunta').value.trim();
+      const texto = [
+        `Pergunta: ${pergunta}`,
+        '',
+        ...trechos.map(t => `### [${t.arquivo} | p. ${t.pagina}]\n${t.texto}`)
+      ].join('\n\n');
+      await navigator.clipboard.writeText(texto);
+      alert('Recorte copiado!');
+    }
+
+    async function montarDossie() {
+      const ideia = document.getElementById('ideiaParagrafo').value.trim() || document.getElementById('rascunhoTese').value.trim();
+      if (!ideia) return alert('Digite a ideia do parágrafo ou um rascunho.');
+      document.getElementById('dossieLista').innerHTML = 'Buscando fichamentos e PDFs com bge-m3...';
+      const resp = await fetch('/tese/dossie', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ideia_paragrafo: ideia, top_k: 6 })
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        document.getElementById('dossieLista').innerHTML = `<span class="err">${data.detail}</span>`;
+        return;
+      }
+      dossieAtual = data.evidencias;
+      document.getElementById('dossieEco').textContent = `Economia PDFs: ${data.economia_pdfs.percentual}%`;
+      renderizarDossie();
+
+      // Traduz trecho por trecho, sem travar a lista
+      if (document.getElementById('chkTraduzir').checked) {
+        for (const t of dossieAtual) {
+          try {
+            const trResp = await fetch('/traduzir', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ trechos: [t] })
+            });
+            if (!trResp.ok) continue;
+            const novo = (await trResp.json()).traducoes[0];
+            if (novo && !novo.startsWith('[Erro ao traduzir') && novo !== t.texto) {
+              t.texto_original = t.texto;
+              t.texto = novo;
+              renderizarDossie();
+            }
+          } catch (e) { /* mantém o original */ }
+        }
+      }
+    }
+
+    function renderizarDossie() {
+      document.getElementById('dossieLista').innerHTML = dossieAtual.map(t => {
+        const titulo = t.titulo_artigo ? `${t.codigo ? '#' + t.codigo + ' — ' : ''}${t.titulo_artigo}` : t.arquivo;
+        const linkPdf = t.categoria === 'PDF'
+          ? `<a href="/pdf?caminho=${encodeURIComponent(t.caminho_relativo)}#page=${t.pagina}" target="_blank" style="color:var(--accent);">Abrir PDF (p. ${t.pagina})</a>`
+          : `p. ${t.pagina}`;
+        return `
+        <div style="border-bottom:1px solid var(--border); padding:8px 0;">
+          <div style="color:var(--accent); font-size:0.85rem;"><strong>${escapeHtml(titulo)}</strong> (${linkPdf} • ${t.categoria} • score ${t.score})</div>
+          ${t.abnt ? `<div class="sub" style="font-size:0.78rem;">${escapeHtml(t.abnt)}</div>` : ''}
+          <div class="snippet" style="margin-top:4px;">${escapeHtml(t.texto)}</div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    async function revisarPreBanca() {
+      const rascunho = document.getElementById('rascunhoTese').value.trim();
+      if (!rascunho) return alert('Escreva ou cole um parágrafo para revisar.');
+      const capitulo = document.getElementById('selCapitulo').value;
+      document.getElementById('bancaOutput').textContent = 'Tutor analisando seu texto na GPU...';
+      const resp = await fetch('/tese/pre-banca', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ capitulo, rascunho, trechos: dossieAtual })
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        document.getElementById('bancaOutput').textContent = 'Erro: ' + data.detail;
+        return;
+      }
+      document.getElementById('bancaModelo').textContent = data.modelo;
+      document.getElementById('bancaOutput').textContent = data.avaliacao;
+    }
+
+    async function responderTutor() {
+      const rascunho = document.getElementById('rascunhoTese').value.trim();
+      const resposta_aluno = document.getElementById('respostaTutor').value.trim();
+      const historico_tutor = document.getElementById('bancaOutput').textContent;
+      if (!rascunho || !resposta_aluno) return alert('Escreva o parágrafo e sua resposta ao Tutor.');
+      const capitulo = document.getElementById('selCapitulo').value;
+      document.getElementById('bancaOutput').textContent = 'Tutor avaliando sua resposta na GPU...';
+      const resp = await fetch('/tese/pre-banca', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ capitulo, rascunho, resposta_aluno, historico_tutor, trechos: dossieAtual })
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        document.getElementById('bancaOutput').textContent = 'Erro: ' + data.detail;
+        return;
+      }
+      document.getElementById('respostaTutor').value = '';
+      document.getElementById('bancaModelo').textContent = data.modelo;
+      document.getElementById('bancaOutput').textContent = data.avaliacao;
+    }
+
+    async function copiarDossieParaNuvem() {
+      const rascunho = document.getElementById('rascunhoTese').value.trim();
+      const cap = document.getElementById('selCapitulo').value;
+      const evs = dossieAtual.map(t => `- [${t.arquivo} | p. ${t.pagina}]: ${t.texto}`).join('\n');
+      const bloco = `Capítulo: ${cap}\n\nRascunho:\n${rascunho}\n\nEvidências do acervo:\n${evs}`;
+      await navigator.clipboard.writeText(bloco);
+      alert('Rascunho + evidências copiados!');
+    }
+
+    async function rodarAuditoria() {
+      const resp = await fetch('/tese/auditoria');
+      const d = await resp.json();
+      abntProntasCache = d.abnt_prontas;
+
+      document.getElementById('auditoriaSaida').innerHTML =
+        `<h3>Auditoria (${d.total_capitulos} capítulos • ${d.total_fontes_cofre} fontes)</h3>` +
+        d.capitulos.map(c => `
+          <div style="margin-bottom:10px; border-bottom:1px solid var(--border); padding-bottom:8px;">
+            <div><span class="badge ${c.ok ? 'ok' : 'warn'}">${c.ok ? 'OK' : 'ALERTAS'}</span><strong>${c.arquivo}</strong> (${c.palavras} palavras • ${c.codigos_citados.length} códigos)</div>
+            ${c.alertas.length ? `<ul>${c.alertas.map(a => `<li class="warn">${escapeHtml(a)}</li>`).join('')}</ul>` : ''}
+          </div>
+        `).join('');
+
+      document.getElementById('abntSaida').innerHTML =
+        `<h3>Referências ABNT Citadas (${d.abnt_prontas.length} prontas / ${d.abnt_pendentes.length} pendentes)</h3>` +
+        (d.abnt_pendentes.length ? `<div class="warn"><strong>Pendentes (não usar sem conferir ✔️):</strong><ul>${d.abnt_pendentes.map(p => `<li>#${p.codigo} (${p.procedencia || '?'}) — ${escapeHtml(p.abnt || p.motivo)}</li>`).join('')}</ul></div>` : '') +
+        `<div style="margin-top:10px;"><strong>Prontas (✔️):</strong><ul>${d.abnt_prontas.map(p => `<li>${escapeHtml(p.abnt)}</li>`).join('')}</ul></div>`;
+    }
+
+    async function copiarAbntPronta() {
+      if (!abntProntasCache.length) return alert('Rode a auditoria primeiro.');
+      await navigator.clipboard.writeText(abntProntasCache.map(p => p.abnt).join('\n\n'));
+      alert('Lista ABNT copiada!');
+    }
+
+    async function carregarPonteIoT() {
+      const resp = await fetch('/tese/ponte-iot');
+      const d = await resp.json();
+      document.getElementById('ponteSaida').innerHTML = `
+        <h3>Ponte Teoria ↔ Projeto IoT ↔ API Diagnóstico</h3>
+        <div><strong>Artigos tecnológicos no acervo:</strong>
+          <ul>${d.artigos_tecnologicos.map(a => `<li><strong>#${a.codigo}</strong> (${a.ano}) ${a.procedencia} — ${escapeHtml(a.titulo)}</li>`).join('')}</ul>
+        </div>
+        <div class="grid" style="margin-top:10px;">
+          <div><strong>Projeto IoT (resumo):</strong><pre class="snippet">${escapeHtml(d.projeto_iot_resumo)}</pre></div>
+          <div><strong>Projeto API (resumo):</strong><pre class="snippet">${escapeHtml(d.projeto_api_resumo)}</pre></div>
+        </div>
+      `;
+    }
+
+    function escapeHtml(s) {
+      return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    carregarStatus();
+    carregarCapitulos();
+  </script>
+</body>
+</html>

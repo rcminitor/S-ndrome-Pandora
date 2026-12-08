@@ -15,3 +15,10 @@ PDF/
 # backups de .env (contêm chaves) e saída local do graphify
 agentes_crewai/.env.bak*
 graphify-out/
+
+# Painel IA Local: índice vetorial e caches locais (nunca publicar)
+painel_ia/*.db
+painel_ia/*.db-*
+painel_ia/notebooklm_md/
+painel_ia/*_padrao.txt
+painel_ia/__pycache__/

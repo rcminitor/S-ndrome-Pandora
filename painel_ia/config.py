@@ -1,0 +1,30 @@
+# -*- coding: utf-8 -*-
+"""Configurações do sistema local de estudo Síndrome de Pandora."""
+
+import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+DB_PATH = Path(os.environ.get("PANDORA_DB_PATH", str(BASE_DIR / "pandora_index.db")))
+NOTEBOOKLM_DIR = Path(os.environ.get("PANDORA_NOTEBOOKLM_DIR", str(BASE_DIR / "notebooklm_md")))
+PROMPT_SISTEMA_PATH = BASE_DIR / "prompt_sistema.txt"
+NOTEBOOKLM_DIR.mkdir(parents=True, exist_ok=True)
+
+VAULT_DIR = Path(
+    os.environ.get(
+        "PANDORA_VAULT_DIR",
+        r"C:\Users\rcmin\OneDrive\Documents\Pos-Graduacao\Doutorado UFC\Síndrome de Pandora",
+    )
+)
+
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
+EMBED_MODEL = os.environ.get("PANDORA_EMBED_MODEL", "bge-m3")
+LLM_MODEL_ENV = os.environ.get("PANDORA_LLM_MODEL", "")
+
+# Pastas do cofre que serão indexadas (apenas leitura)
+PASTAS_PDF = [VAULT_DIR / "PDF"]
+IGNORAR_PASTAS = {"_Duplicatas_confirmadas", ".obsidian", ".git", ".claude", ".agents"}
+PASTAS_NOTAS = [VAULT_DIR / "Fichamentos", VAULT_DIR / "Notas"]
+
+CHUNK_MAX_CHARS = 2400
+CHUNK_OVERLAP_CHARS = 250

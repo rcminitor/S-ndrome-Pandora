@@ -198,9 +198,9 @@ def iniciar_ia_local():
     if _porta_ativa(8000):
         return jsonify({"ok": True, "ja_ativo": True})
 
-    ia_dir = RAIZ.parent / "pandora-estudo-local"
+    ia_dir = RAIZ / "painel_ia"
     if not (ia_dir / "api.py").exists():
-        return jsonify({"ok": False, "erro": "Projeto pandora-estudo-local não encontrado."}), 404
+        return jsonify({"ok": False, "erro": "Pasta painel_ia não encontrada."}), 404
 
     flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "DETACHED_PROCESS", 0)
 

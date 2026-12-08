@@ -13,9 +13,7 @@ from flask import Blueprint, current_app, jsonify, request
 
 bp = Blueprint("base_local", __name__)
 
-ESTUDO_LOCAL_DIR = Path(
-    r"C:\Users\rcmin\Projetos\pandora-estudo-local"
-)
+ESTUDO_LOCAL_DIR = Path(__file__).resolve().parent.parent / "painel_ia"
 _LOCK = threading.Lock()
 _ESTADO = {
     "rodando": False,
@@ -254,6 +252,8 @@ def api_indexar():
 @bp.post("/api/base_local/abrir_pasta")
 def api_abrir_pasta():
     import os
+os.environ.setdefault("NO_PROXY", "127.0.0.1,localhost")
+os.environ.setdefault("no_proxy", "127.0.0.1,localhost")
     cfg, _, _ = _carregar_estudo_local()
     cfg.NOTEBOOKLM_DIR.mkdir(parents=True, exist_ok=True)
     os.startfile(str(cfg.NOTEBOOKLM_DIR))

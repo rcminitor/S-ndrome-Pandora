@@ -165,7 +165,7 @@
             <h3 class="card-title">Painel IA Local (Busca Semântica · Tutor Socrático · Auditoria ABNT)</h3>
             <span class="pn-muted">porta 8000 · desligado</span>
           </div>
-          <p class="pn-muted" style="margin-bottom:12px">Para usar a busca bilíngue (<code>bge-m3</code>), o Tutor Socrático e a auditoria da tese direto do seu PC, ligue o servidor local abaixo (ou execute <code>Iniciar_Painel_IA.bat</code> em <code>C:\\Users\\rcmin\\Projetos\\pandora-estudo-local</code>).</p>
+          <p class="pn-muted" style="margin-bottom:12px">Para usar a busca bilíngue (<code>bge-m3</code>), o Tutor Socrático e a auditoria da tese direto do seu PC, ligue o servidor local abaixo (ou execute <code>painel_ia\\Iniciar_Painel_IA.bat</code>).</p>
           ${msgAviso}
           <div class="pn-actions">
             <button class="pn-btn pn-btn-primary" id="agIaLigar" type="button">Ligar Painel IA</button>

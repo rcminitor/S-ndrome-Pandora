@@ -1,0 +1,299 @@
+# -*- coding: utf-8 -*-
+"""Indexador incremental de PDFs e notas do cofre usando bge-m3 no Ollama."""
+
+import hashlib
+import os
+import shutil
+import sqlite3
+import subprocess
+import sys
+from pathlib import Path
+from typing import Callable
+
+import numpy as np
+import requests
+
+from config import (
+    CHUNK_MAX_CHARS,
+    CHUNK_OVERLAP_CHARS,
+    DB_PATH,
+    NOTEBOOKLM_DIR,
+    EMBED_MODEL,
+    IGNORAR_PASTAS,
+    OLLAMA_URL,
+    PASTAS_NOTAS,
+    PASTAS_PDF,
+    VAULT_DIR,
+)
+
+
+def init_db(conn: sqlite3.Connection) -> None:
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS documentos (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            caminho_relativo TEXT UNIQUE NOT NULL,
+            arquivo TEXT NOT NULL,
+            categoria TEXT NOT NULL,
+            sha256 TEXT NOT NULL,
+            total_paginas INTEGER NOT NULL DEFAULT 1,
+            tokens_estimados INTEGER NOT NULL DEFAULT 0,
+            atualizado_em DATETIME DEFAULT CURRENT_TIMESTAMP
+        )
+        """
+    )
+    conn.execute(
+        """
+        CREATE TABLE IF NOT EXISTS chunks (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            doc_id INTEGER NOT NULL,
+            pagina INTEGER NOT NULL,
+            indice_chunk INTEGER NOT NULL,
+            texto TEXT NOT NULL,
+            tokens_estimados INTEGER NOT NULL,
+            embedding BLOB NOT NULL,
+            FOREIGN KEY (doc_id) REFERENCES documentos(id) ON DELETE CASCADE
+        )
+        """
+    )
+    conn.execute("PRAGMA foreign_keys = ON;")
+    conn.commit()
+
+
+def sha256_arquivo(caminho: Path) -> str:
+    h = hashlib.sha256()
+    with caminho.open("rb") as f:
+        for bloco in iter(lambda: f.read(65536), b""):
+            h.update(bloco)
+    return h.hexdigest()
+
+
+def estimar_tokens(texto: str) -> int:
+    return max(1, len(texto) // 4)
+
+
+def limpar_texto_pdf(texto: str) -> str:
+    import re
+    texto = re.sub(r"[■□▪▫●•◆◇|]+", " ", texto)
+    texto = re.sub(r"-\s*\r?\n\s*", "", texto)
+    texto = " ".join(texto.split())
+    return texto.strip()
+
+
+def dividir_texto(texto: str, max_chars: int = CHUNK_MAX_CHARS, overlap: int = CHUNK_OVERLAP_CHARS) -> list[str]:
+    texto = limpar_texto_pdf(texto)
+    if not texto:
+        return []
+    if len(texto) <= max_chars:
+        return [texto]
+    partes = []
+    inicio = 0
+    while inicio < len(texto):
+        fim = min(len(texto), inicio + max_chars)
+        partes.append(texto[inicio:fim].strip())
+        if fim >= len(texto):
+            break
+        inicio = max(0, fim - overlap)
+    return [p for p in partes if len(p) > 40]
+
+
+def extrair_paginas_pdf(caminho_pdf: Path) -> list[tuple[int, str]]:
+    """Extrai texto página por página preservando o número da página do PDF."""
+    pdftotext = shutil.which("pdftotext")
+    if pdftotext:
+        proc = subprocess.run(
+            [pdftotext, "-layout", str(caminho_pdf), "-"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=60,
+        )
+        if proc.returncode == 0 and proc.stdout:
+            paginas_raw = proc.stdout.split("\x0c")
+            resultado = []
+            for idx, conteudo in enumerate(paginas_raw, start=1):
+                limpo = conteudo.strip()
+                if limpo:
+                    resultado.append((idx, limpo))
+            if resultado:
+                return resultado
+
+    # Fallback pypdf se instalado
+    try:
+        from pypdf import PdfReader
+
+        reader = PdfReader(str(caminho_pdf))
+        resultado = []
+        for idx, page in enumerate(reader.pages, start=1):
+            txt = (page.extract_text() or "").strip()
+            if txt:
+                resultado.append((idx, txt))
+        return resultado
+    except Exception:
+        return []
+
+
+def gerar_embedding(texto: str) -> np.ndarray:
+    resp = requests.post(
+        f"{OLLAMA_URL}/api/embeddings",
+        json={"model": EMBED_MODEL, "prompt": texto},
+        timeout=120,
+    )
+    resp.raise_for_status()
+    emb = np.array(resp.json()["embedding"], dtype=np.float32)
+    norma = np.linalg.norm(emb)
+    if norma > 0:
+        emb = emb / norma
+    return emb
+
+
+def listar_arquivos_alvo() -> list[tuple[Path, str]]:
+    arquivos: list[tuple[Path, str]] = []
+
+    for pasta in PASTAS_PDF:
+        if not pasta.exists():
+            continue
+        for p in sorted(pasta.rglob("*.pdf")):
+            if any(parte in IGNORAR_PASTAS for parte in p.parts):
+                continue
+            arquivos.append((p, "PDF"))
+
+    for pasta in PASTAS_NOTAS:
+        if not pasta.exists():
+            continue
+        cat = "Fichamento" if pasta.name == "Fichamentos" else "Nota"
+        for p in sorted(pasta.rglob("*.md")):
+            if any(parte in IGNORAR_PASTAS for parte in p.parts):
+                continue
+            arquivos.append((p, cat))
+
+    if NOTEBOOKLM_DIR.exists():
+        for p in sorted(NOTEBOOKLM_DIR.rglob("*.md")):
+            arquivos.append((p, "NotebookLM"))
+
+    return arquivos
+
+
+def indexar_tudo(callback: Callable[[str], None] | None = None) -> dict:
+    def log(msg: str) -> None:
+        if callback:
+            callback(msg)
+        else:
+            print(msg, flush=True)
+
+    if not VAULT_DIR.exists():
+        raise FileNotFoundError(f"Cofre não encontrado em: {VAULT_DIR}")
+
+    conn = sqlite3.connect(str(DB_PATH))
+    init_db(conn)
+
+    arquivos = listar_arquivos_alvo()
+    ativos_rel = set()
+    novos = 0
+    atualizados = 0
+    pulados = 0
+    erros = 0
+
+    for idx, (caminho, categoria) in enumerate(arquivos, start=1):
+        if NOTEBOOKLM_DIR in caminho.parents:
+            rel = f"notebooklm/{caminho.relative_to(NOTEBOOKLM_DIR)}"
+        else:
+            rel = str(caminho.relative_to(VAULT_DIR))
+        ativos_rel.add(rel)
+
+        try:
+            file_hash = sha256_arquivo(caminho)
+            row = conn.execute(
+                "SELECT id, sha256 FROM documentos WHERE caminho_relativo = ?",
+                (rel,),
+            ).fetchone()
+
+            if row and row[1] == file_hash:
+                pulados += 1
+                continue
+
+            log(f"[{idx}/{len(arquivos)}] Indexando ({categoria}): {caminho.name}")
+
+            if categoria == "PDF":
+                paginas = extrair_paginas_pdf(caminho)
+            else:
+                conteudo_md = caminho.read_text(encoding="utf-8", errors="replace").strip()
+                paginas = [(1, conteudo_md)] if conteudo_md else []
+
+            if not paginas:
+                log(f"  -> Aviso: sem texto extraível (pode precisar OCR): {caminho.name}")
+                continue
+
+            chunks_para_inserir = []
+            tokens_doc = 0
+            for num_pag, texto_pag in paginas:
+                tokens_doc += estimar_tokens(texto_pag)
+                for c_idx, parte in enumerate(dividir_texto(texto_pag)):
+                    prefixo = f"[{caminho.name} | p. {num_pag}] "
+                    emb = gerar_embedding(prefixo + parte)
+                    chunks_para_inserir.append(
+                        (num_pag, c_idx, parte, estimar_tokens(parte), emb.tobytes())
+                    )
+
+            if row:
+                conn.execute("DELETE FROM chunks WHERE doc_id = ?", (row[0],))
+                conn.execute(
+                    """
+                    UPDATE documentos
+                    SET sha256 = ?, total_paginas = ?, tokens_estimados = ?, atualizado_em = CURRENT_TIMESTAMP
+                    WHERE id = ?
+                    """,
+                    (file_hash, len(paginas), tokens_doc, row[0]),
+                )
+                doc_id = row[0]
+                atualizados += 1
+            else:
+                cur = conn.execute(
+                    """
+                    INSERT INTO documentos (caminho_relativo, arquivo, categoria, sha256, total_paginas, tokens_estimados)
+                    VALUES (?, ?, ?, ?, ?, ?)
+                    """,
+                    (rel, caminho.name, categoria, file_hash, len(paginas), tokens_doc),
+                )
+                doc_id = cur.lastrowid
+                novos += 1
+
+            conn.executemany(
+                """
+                INSERT INTO chunks (doc_id, pagina, indice_chunk, texto, tokens_estimados, embedding)
+                VALUES (?, ?, ?, ?, ?, ?)
+                """,
+                [(doc_id, p, ci, t, tok, emb) for (p, ci, t, tok, emb) in chunks_para_inserir],
+            )
+            conn.commit()
+
+        except Exception as exc:
+            erros += 1
+            log(f"  -> Erro em {caminho.name}: {exc}")
+
+    # Remove documentos que não existem mais no cofre
+    existentes = conn.execute("SELECT id, caminho_relativo FROM documentos").fetchall()
+    removidos = 0
+    for doc_id, rel in existentes:
+        if rel not in ativos_rel:
+            conn.execute("DELETE FROM chunks WHERE doc_id = ?", (doc_id,))
+            conn.execute("DELETE FROM documentos WHERE id = ?", (doc_id,))
+            removidos += 1
+    conn.commit()
+    conn.close()
+
+    resumo = {
+        "total_arquivos": len(arquivos),
+        "novos": novos,
+        "atualizados": atualizados,
+        "pulados": pulados,
+        "removidos": removidos,
+        "erros": erros,
+    }
+    log(f"Concluído: {resumo}")
+    return resumo
+
+
+if __name__ == "__main__":
+    indexar_tudo()
