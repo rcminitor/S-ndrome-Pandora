@@ -55,6 +55,12 @@ def importar_material(conta, caderno, material, artigo=None):
                     "artigos": [artigo] if artigo else []}
         (tmp / "registro.json").write_text(json.dumps(registro, ensure_ascii=False, indent=2), encoding="utf-8")
         tmp.rename(destino)
+        if tipo in ("report", "audio"):
+            try:
+                from base_local import disparar_sync_background
+                disparar_sync_background(pasta_historico().parent.parent)
+            except Exception:
+                pass
         return registro
     finally:
         if tmp.exists():

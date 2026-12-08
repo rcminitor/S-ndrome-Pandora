@@ -92,7 +92,7 @@
 
     <!-- TAB 2: INVENTÁRIO & ARTIGOS -->
     <div class="tab-pane" id="tab-inventory" role="tabpanel">
-      <div class="pn-actions" id="acervoModo" role="group" aria-label="Ver no acervo" style="gap:8px;margin-bottom:16px">
+      <div class="pn-actions pn-gap-8 pn-mb-16" id="acervoModo" role="group" aria-label="Ver no acervo">
         <button class="pn-btn pn-btn-primary" data-modo="fontes" type="button">Fontes</button>
         <button class="pn-btn" data-modo="fichamentos" type="button">Fichamentos <span class="tab-badge" id="fiCount">0</span></button>
       </div>
@@ -171,7 +171,7 @@
         <h2 id="acervoHealthTitle">Saúde do acervo</h2>
         <p class="pn-muted">Diagnóstico consolidado. A regra obrigatória é: sem PDF válido na pasta oficial, sem publicação.</p>
         <div id="acervoHealthContent" class="pn-note" role="status" aria-live="polite">Calculando…</div>
-        <div class="pn-actions" style="justify-content:flex-end;margin-top:16px">
+        <div class="pn-actions pn-justify-end pn-mt-16">
           <button class="pn-btn" id="acervoHealthRefreshBtn" type="button">Atualizar diagnóstico</button>
         </div>
       </div>
@@ -193,7 +193,7 @@
                   <option value="">Carregando PDFs encontrados…</option>
                 </select>
               </label>
-              <div class="pn-actions" style="margin-top:8px">
+              <div class="pn-actions pn-mt-8">
                 <button class="pn-btn" id="refreshInboxBtn" type="button">Atualizar caixa</button>
               </div>
               <p class="pn-muted" id="inboxPdfHint">Arquivos nessa pasta são apenas analisados; não entram no Acervo antes da confirmação.</p>
@@ -257,14 +257,14 @@
     <div class="tab-pane active" id="tab-painel" role="tabpanel">
       <div class="pn-toolbar">
         <div>
-          <h3 class="card-title" style="margin:0">Painel de acompanhamento</h3>
+          <h3 class="card-title pn-m0">Painel de acompanhamento</h3>
           <p class="pn-muted">Visão geral do referencial e galeria de recursos.</p>
         </div>
         <div class="pn-actions">
           <button class="pn-btn pn-btn-primary" data-goto="tab-registro" type="button">Registrar semana</button>
         </div>
       </div>
-      <div class="pn-actions" id="painelModo" role="group" aria-label="Seções do painel" style="gap:8px;margin:16px 0">
+      <div class="pn-actions pn-gap-8 pn-my-16" id="painelModo" role="group" aria-label="Seções do painel">
         <button class="pn-btn pn-btn-primary" data-modo="visao" type="button">Visão geral</button>
         <button class="pn-btn" data-modo="galeria" type="button">Galeria <span class="tab-badge" id="galeriaCount">0</span></button>
       </div>
@@ -273,7 +273,7 @@
         
         <div class="content-card">
           <h3 class="card-title">Espinha Dorsal do Referencial Teórico</h3>
-          <p style="color: var(--text-muted); font-size: 0.92rem;">
+          <p class="pn-text-muted-md">
             O encadeamento conceitual sustentado pelo acervo (proposto na varredura, não declarado por autor único):
           </p>
 
@@ -351,16 +351,16 @@
           </div>
         </div>
 
-        <div style="display: flex; flex-direction: column; gap: 24px;">
+        <div class="pn-stack-24">
           <!-- Lacuna Card -->
           <div class="content-card lacuna-card">
-            <h3 class="card-title" style="color: var(--orange-soft);">Hipótese Central de Lacuna</h3>
+            <h3 class="card-title pn-title-orange">Hipótese Central de Lacuna</h3>
             <p class="lacuna-highlight">
               <strong>Ainda não contrariada no acervo:</strong> Não existe na literatura atual nenhum trabalho que aplique 
               <strong>sensores ou modelos de IA</strong> ao monitoramento contínuo de gatos especificamente acometidos por 
               <strong class="pink-text">Síndrome de Pandora</strong>.
             </p>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 12px;">
+            <p class="pn-text-muted-sm pn-mt-12">
               Essa lacuna científica posiciona a tese como trabalho de vanguarda interdisciplinar entre a Medicina Veterinária e a Ciência da Computação.
             </p>
           </div>
@@ -368,13 +368,13 @@
           <!-- API Card -->
           <div class="content-card">
             <h3 class="card-title">Sistema & API de Diagnóstico</h3>
-            <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px;">
+            <p class="pn-text-muted-88 pn-mb-12">
               O projeto prático de apoio ao diagnóstico (API multiagente) é mantido em repositório dedicado fora do cofre de notas:
             </p>
             <div class="drawer-code-block">
               C:\Users\rcmin\Projetos\sistema-diagnostico-pandora_01
             </div>
-            <p style="font-size: 0.78rem; color: var(--text-dim); margin-top: 8px;">
+            <p class="pn-text-dim-xs pn-mt-8">
               Garante separação entre o referencial bibliográfico da tese e o código-fonte computacional.
             </p>
           </div>
@@ -392,7 +392,7 @@
 
     <!-- PÁGINA: REGISTRO SEMANAL -->
     <div class="tab-pane" id="tab-registro" role="tabpanel">
-      <div class="pn-actions" style="flex-wrap:wrap;gap:8px;margin-bottom:20px">
+      <div class="pn-actions pn-wrap pn-gap-8 pn-mb-20">
         <button class="pn-btn" data-goto="tab-painel" type="button">← Painel</button>
         <button class="pn-btn pn-btn-primary" data-goto="tab-registro" type="button">Registrar semana</button>
         <button class="pn-btn" data-modal="modalKpiAjuda" type="button">Como ler os KPIs</button>
@@ -419,12 +419,12 @@
         </div>
         <div class="content-card">
           <h3 class="card-title">Dados</h3>
-          <div class="pn-actions" style="flex-wrap:wrap">
+          <div class="pn-actions pn-wrap">
             <button class="pn-btn" id="pnExport" type="button">Exportar JSON</button>
-            <label class="pn-btn" style="cursor:pointer">Importar JSON<input type="file" id="pnImport" accept="application/json" hidden></label>
+            <label class="pn-btn pn-pointer">Importar JSON<input type="file" id="pnImport" accept="application/json" hidden></label>
             <button class="pn-btn pn-btn-danger" id="pnClear" type="button">Apagar registros</button>
           </div>
-          <p class="pn-muted" style="margin-top:12px">Sugestão: salve o arquivo exportado como <code>Excel/acompanhamento_semanal.json</code>.</p>
+          <p class="pn-muted pn-mt-12">Sugestão: salve o arquivo exportado como <code>Excel/acompanhamento_semanal.json</code>.</p>
         </div>
       </div>
       <div class="content-card">
@@ -457,12 +457,12 @@
         <div class="crono-prog-box">
           <div class="pn-prob-head">
             <strong id="cronoStatusTexto">0 de 9 etapas concluídas (0%)</strong>
-            <span id="cronoPrevisao" style="font-size: 0.85rem; color: var(--text-muted);">Defesa prevista: Set/2027</span>
+            <span id="cronoPrevisao" class="pn-text-muted-sm">Defesa prevista: Set/2027</span>
           </div>
-          <div class="pn-bar" style="height: 12px; margin-bottom: 6px;">
-            <div id="cronoProgBar" style="width: 0%; background: linear-gradient(90deg, #10b981 0%, #3b82f6 100%);"></div>
+          <div class="pn-bar pn-bar-lg">
+            <div id="cronoProgBar"></div>
           </div>
-          <small class="pn-muted" style="display:block; margin-top:4px;">Dica: Clique no botão circular à esquerda de qualquer etapa para alternar entre concluído e pendente.</small>
+          <small class="pn-muted pn-small-hint">Dica: Clique no botão circular à esquerda de qualquer etapa para alternar entre concluído e pendente.</small>
         </div>
 
         <!-- Lista de Etapas do Cronograma -->
@@ -473,7 +473,7 @@
           <div class="pn-modal-box">
             <button type="button" class="pn-modal-close" id="fecharNovaEtapa" aria-label="Fechar">×</button>
             <h2>Adicionar Etapa ao Cronograma</h2>
-            <form id="formNovaEtapa" class="pn-form" style="margin-top: 16px;">
+            <form id="formNovaEtapa" class="pn-form pn-mt-16">
               <label class="pn-span2">Nome da Etapa / Atividade*
                 <input type="text" id="novaEtapaNome" required placeholder="Ex.: Submeter artigo ao periódico X">
               </label>
@@ -481,7 +481,7 @@
                 <input type="date" id="novaEtapaPrazo" required>
               </label>
               <label>Categoria
-                <select id="novaEtapaCat" class="pn-input" style="background:var(--bg-surface); border:1px solid var(--border-glass); color:var(--text-main); border-radius:var(--radius-sm); padding:9px 10px; font:.9rem var(--font-sans);">
+                <select id="novaEtapaCat" class="pn-input pn-select-field">
                   <option value="pesquisa">Pesquisa &amp; Fichamentos</option>
                   <option value="iot">Projeto IoT &amp; Bancada</option>
                   <option value="artigo">Artigo &amp; Qualificação</option>
@@ -492,7 +492,7 @@
               <label class="pn-span2">Descrição / Entregável
                 <input type="text" id="novaEtapaObs" placeholder="Ex.: Relatório de testes com 3 semanas de amostragem">
               </label>
-              <div class="pn-span2" style="display:flex; justify-content:flex-end; gap:8px; margin-top:8px;">
+              <div class="pn-span2 pn-form-actions">
                 <button type="button" class="pn-btn" id="cancelarNovaEtapa">Cancelar</button>
                 <button type="submit" class="pn-btn pn-btn-primary">Salvar etapa</button>
               </div>
@@ -503,7 +503,7 @@
 
       <!-- CRONOGRAMA VISUAL — GANTT -->
       <div class="content-card">
-        <div class="pn-card-head" style="margin-bottom:12px">
+        <div class="pn-card-head pn-mb-12">
           <div>
             <h3 class="card-title">Cronograma Visual — Linha do Tempo</h3>
             <p class="pn-muted">Arraste uma barra para mover a etapa · Clique para editar · × para excluir · Linha verde = hoje</p>
@@ -546,7 +546,7 @@
     <!-- PÁGINA: ESTUDO COM AGENTES — painel local em 127.0.0.1:8765 -->
     <div class="tab-pane" id="tab-agentes" role="tabpanel">
       <div class="pn-toolbar"><div>
-        <h3 class="card-title" style="margin:0">Estudo com agentes</h3>
+        <h3 class="card-title pn-m0">Estudo com agentes</h3>
         <p class="pn-muted">Para ler · Lidos · Acervo · Minha tese com orientador — roda no seu computador, com os seus PDFs.</p>
       </div></div>
       <div id="agIaLocal"></div>
@@ -563,13 +563,13 @@
     <div class="tab-pane" id="tab-estudo" role="tabpanel">
       <div class="pn-toolbar">
         <div>
-          <h3 class="card-title" style="margin:0">Estudo, produtividade e normas</h3>
+          <h3 class="card-title pn-m0">Estudo, produtividade e normas</h3>
           <p class="pn-muted">Orientações gerais para organizar o doutorado. Normas de revistas e da UFC mudam: antes de submeter ou depositar, confira sempre a versão oficial nos links indicados.</p>
         </div>
       </div>
 
       <div class="pn-grid-2">
-        <div class="content-card pn-sec" style="--c:#4338ca">
+        <div class="content-card pn-sec pn-sec-indigo">
           <h3 class="card-title">Como estudar melhor</h3>
           <details open><summary>Prática de recuperação</summary><p>Depois de ler um artigo, feche o PDF e escreva de memória: problema, método, resultado principal e limitação. Só então confira. Recuperar a informação fixa mais do que reler.</p></details>
           <details><summary>Revisão espaçada</summary><p>Revise o fichamento no dia seguinte, depois de uma semana e depois de um mês. Use a data do fichamento no Obsidian para programar as revisões.</p></details>
@@ -578,7 +578,7 @@
           <details><summary>Notas atômicas no cofre</summary><p>Uma ideia por nota, com link para a fonte. Notas pequenas e ligadas entre si viram parágrafos com muito menos esforço na hora de escrever.</p></details>
         </div>
 
-        <div class="content-card pn-sec" style="--c:#b45309">
+        <div class="content-card pn-sec pn-sec-amber">
           <h3 class="card-title">Evitar a procrastinação</h3>
           <details open><summary>Meta mínima diária</summary><p>Defina um mínimo que você cumpre até num dia ruim: 1 página lida com anotação ou 150 palavras escritas. O mínimo mantém a constância; o resto é bônus.</p></details>
           <details><summary>Blocos de foco (Pomodoro)</summary><p>25 minutos de trabalho em uma única tarefa, 5 de pausa; a cada 4 blocos, pausa longa. Use o cronômetro abaixo.</p></details>
@@ -589,11 +589,11 @@
         </div>
       </div>
 
-      <div class="content-card pn-sec" style="--c:#be185d">
+      <div class="content-card pn-sec pn-sec-pink">
         <div class="pn-card-head"><h3 class="card-title">Cronômetro de foco</h3><span class="pn-muted" id="pomoCiclos">0 blocos concluídos hoje</span></div>
         <div class="pn-pomo">
           <div class="pn-pomo-time" id="pomoTempo">25:00</div>
-          <div class="pn-actions" style="justify-content:center;flex-wrap:wrap">
+          <div class="pn-actions pn-justify-center pn-wrap">
             <button class="pn-btn pn-btn-primary" id="pomoIniciar" type="button">Iniciar</button>
             <button class="pn-btn" id="pomoPausa" type="button">Pausa curta (5 min)</button>
             <button class="pn-btn" id="pomoZerar" type="button">Zerar</button>
@@ -601,7 +601,7 @@
         </div>
       </div>
 
-      <div class="content-card pn-sec" style="--c:#047857">
+      <div class="content-card pn-sec pn-sec-emerald">
         <h3 class="card-title">Normas ABNT para a tese</h3>
         <div class="pn-table-wrap"><table class="week-table">
           <thead><tr><th>Norma</th><th>Trata de</th></tr></thead>
@@ -630,7 +630,7 @@
         <p class="pn-muted">No cofre, a skill de revisão ABNT e o <code>export_limpo.bib</code> ajudam a manter as referências no padrão.</p>
       </div>
 
-      <div class="content-card pn-sec" style="--c:#0e7490">
+      <div class="content-card pn-sec pn-sec-cyan">
         <h3 class="card-title">Regras para produzir a tese na UFC</h3>
         <ul class="pn-list">
           <li><strong>Guia de normalização da Biblioteca Universitária (BU/UFC):</strong> é a referência para a formatação de teses e dissertações na UFC; tem modelos e exemplos baseados na ABNT.</li>
@@ -640,14 +640,14 @@
           <li><strong>Pesquisa com animais:</strong> projetos com uso de animais precisam de aprovação da CEUA antes da coleta; o número do protocolo entra na metodologia.</li>
           <li><strong>Pesquisa com tutores (questionários):</strong> envolve seres humanos; verifique a necessidade de submissão ao CEP (Plataforma Brasil) e o TCLE.</li>
         </ul>
-        <div class="pn-actions" style="flex-wrap:wrap;margin-top:12px">
+        <div class="pn-actions pn-wrap pn-mt-12">
           <a class="pn-btn" href="https://biblioteca.ufc.br/" target="_blank" rel="noopener">Biblioteca Universitária UFC ↗</a>
           <a class="pn-btn" href="https://repositorio.ufc.br/" target="_blank" rel="noopener">Repositório Institucional UFC ↗</a>
           <a class="pn-btn" href="https://prppg.ufc.br/" target="_blank" rel="noopener">Pró-Reitoria de Pesquisa e Pós-Graduação ↗</a>
         </div>
       </div>
 
-      <div class="content-card pn-sec" style="--c:#7c3aed">
+      <div class="content-card pn-sec pn-sec-violet">
         <h3 class="card-title">Revistas-alvo e diretrizes de relato</h3>
         <p class="pn-muted">Cada revista tem "Instructions for authors" próprias (limite de palavras, estilo de referência, figuras). As diretrizes de relato abaixo são aceitas pela maioria das revistas da área e devem ser seguidas desde o planejamento.</p>
         <div class="pn-table-wrap"><table class="week-table">
@@ -657,7 +657,7 @@
             <tr><td>Biomedicina e dados</td><td>PLOS ONE · Computers in Biology and Medicine</td><td>Numérico (Vancouver / estilo Elsevier)</td></tr>
             <tr><td>IA e sistemas</td><td>Artificial Intelligence in Medicine · Expert Systems with Applications · Knowledge-Based Systems · IEEE JBHI</td><td>Numérico (Elsevier / IEEE)</td></tr>
           </tbody></table></div>
-        <div class="pn-grid-3" style="margin-top:14px">
+        <div class="pn-grid-3 pn-mt-14">
           <div class="pn-guide"><strong>PRISMA 2020</strong><span>Revisões sistemáticas (Artigo 1)</span></div>
           <div class="pn-guide"><strong>ARRIVE 2.0</strong><span>Pesquisa com animais</span></div>
           <div class="pn-guide"><strong>STROBE-Vet</strong><span>Estudos observacionais veterinários (Artigo 2)</span></div>
@@ -665,10 +665,10 @@
           <div class="pn-guide"><strong>TRIPOD+AI</strong><span>Modelos de predição com IA (Artigo 3)</span></div>
           <div class="pn-guide"><strong>CONSORT / STARD</strong><span>Ensaios clínicos / acurácia diagnóstica</span></div>
         </div>
-        <p class="pn-muted" style="margin-top:12px">Diretrizes completas e listas de verificação: <a href="https://www.equator-network.org/" target="_blank" rel="noopener">EQUATOR Network ↗</a></p>
+        <p class="pn-muted pn-mt-12">Diretrizes completas e listas de verificação: <a href="https://www.equator-network.org/" target="_blank" rel="noopener">EQUATOR Network ↗</a></p>
       </div>
 
-      <div class="content-card pn-sec" style="--c:#b91c1c">
+      <div class="content-card pn-sec pn-sec-red">
         <h3 class="card-title">Uso de IA na pesquisa: regras de integridade</h3>
         <ul class="pn-list">
           <li><strong>IA não é autora.</strong> Diretrizes do ICMJE e do COPE: ferramentas de IA não cumprem os critérios de autoria.</li>
@@ -687,13 +687,13 @@
       <div class="drawer-header">
         <div>
           <span class="article-code" id="drawerCode">#00</span>
-          <span style="font-size: 0.8rem; color: var(--text-dim); margin-left: 8px;" id="drawerTheme">Tema</span>
+          <span id="drawerTheme">Tema</span>
         </div>
         <button class="drawer-close-btn" id="drawerCloseBtn" type="button" aria-label="Fechar gaveta"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
 
       <div class="drawer-body">
-        <h2 style="font-size: 1.25rem; font-weight: 800; line-height: 1.4;" id="drawerTitle">Título do Artigo</h2>
+        <h2 id="drawerTitle">Título do Artigo</h2>
 
         <div class="drawer-section">
           <div class="drawer-label">Ano de Publicação</div>
@@ -749,9 +749,9 @@
         <div class="drawer-section" id="drawerFichSection">
           <div class="drawer-label">Fichamento da Fonte</div>
           <div class="drawer-text" id="drawerFichStatus">Verificando fichamento...</div>
-          <div class="drawer-actions-row" id="drawerFichActions" style="margin-top:8px">
-            <button class="btn-drawer-fich btn-fich-ver" id="drawerVerFichBtn" type="button" style="display:none">📖 Ver Fichamento</button>
-            <button class="btn-drawer-fich btn-fich-edit" id="drawerEditarFichBtn" type="button" style="display:none">✏️ Editar Fichamento</button>
+          <div class="drawer-actions-row pn-mt-8" id="drawerFichActions">
+            <button class="btn-drawer-fich btn-fich-ver pn-hidden" id="drawerVerFichBtn" type="button">📖 Ver Fichamento</button>
+            <button class="btn-drawer-fich btn-fich-edit pn-hidden" id="drawerEditarFichBtn" type="button">✏️ Editar Fichamento</button>
             <button class="btn-drawer-fich btn-fich-novo" id="drawerCriarFichBtn" type="button">➕ Fazer Fichamento</button>
           </div>
         </div>
@@ -759,17 +759,17 @@
         <div class="drawer-section">
           <div class="drawer-label">Arquivo Local no Acervo</div>
           <div class="drawer-code-block" id="drawerFile">-</div>
-          <button class="btn-pdf" id="drawerPdfBtn" type="button" style="display:none;margin-top:8px">Abrir PDF ↗</button>
+          <button class="btn-pdf pn-hidden pn-mt-8" id="drawerPdfBtn" type="button">Abrir PDF ↗</button>
         </div>
 
         <div class="drawer-section drawer-actions-row">
           <button class="btn-drawer-lido" id="drawerLidoBtn" type="button">Marcar como lido</button>
           <button class="btn-drawer-edit" id="drawerEditBtn" type="button">Editar</button>
-          <button class="pn-btn" id="drawerRetirarBtn" type="button" style="color:#b91c1c;border-color:#fecaca">Retirar do Acervo</button>
-          <button class="btn-drawer-save" id="drawerSaveBtn" type="button" style="display:none">Salvar</button>
-          <button class="btn-drawer-cancel" id="drawerCancelBtn" type="button" style="display:none">Cancelar</button>
+          <button class="pn-btn" id="drawerRetirarBtn" type="button">Retirar do Acervo</button>
+          <button class="btn-drawer-save pn-hidden" id="drawerSaveBtn" type="button">Salvar</button>
+          <button class="btn-drawer-cancel pn-hidden" id="drawerCancelBtn" type="button">Cancelar</button>
         </div>
-        <div id="drawerEditBadge" style="display:none;margin-top:6px;font-size:0.75rem;color:var(--accent);font-weight:600">● Edição manual salva neste navegador</div>
+        <div id="drawerEditBadge" class="pn-hidden">● Edição manual salva neste navegador</div>
       </div>
     </div>
   </div>
@@ -779,7 +779,7 @@
     <div class="container">
       <p><strong>Síndrome de Pandora em Felinos</strong> — Tese de Doutorado</p>
       <p>Universidade Federal do Ceará (UFC) • Pesquisador: Romulo</p>
-      <p style="font-size: 0.78rem; margin-top: 10px; color: var(--text-dim);">
+      <p class="pn-text-dim-xs pn-mt-10">
         Cofre Obsidian: <code>c:\Users\rcmin\OneDrive\Documents\Pos-Graduacao\Doutorado UFC\Síndrome de Pandora</code>
       </p>
     </div>
@@ -901,7 +901,7 @@
           <button class="pn-btn" id="btnFichToggleModo" type="button">👁️ Alternar Prévia / Editor</button>
           <button class="pn-btn" id="btnFichCopiar" type="button">📋 Copiar Markdown</button>
           <button class="pn-btn" id="btnFichBaixar" type="button">⬇️ Baixar .md</button>
-          <button class="pn-btn pn-btn-danger" id="btnFichRestaurar" type="button" style="display:none">↺ Restaurar Original</button>
+          <button class="pn-btn pn-btn-danger pn-hidden" id="btnFichRestaurar" type="button">↺ Restaurar Original</button>
         </div>
         <div class="pn-fichedit-toolbar-right">
           <span class="pn-fichedit-status-info" id="fichEditorStatus">Pronto</span>
@@ -912,26 +912,26 @@
         <div class="pn-fichedit-pane pane-editor" id="paneFichEditor">
           <textarea id="fichEditorTextarea" class="fich-textarea" spellcheck="false" placeholder="Escreva o fichamento em Markdown..."></textarea>
         </div>
-        <div class="pn-fichedit-pane pane-preview" id="paneFichPreview" style="display:none">
+        <div class="pn-fichedit-pane pane-preview pn-hidden" id="paneFichPreview">
           <article class="content-card fi-texto" id="fichEditorPreviewHtml"></article>
         </div>
       </div>
     </div>
   </div>
-  <script src="dados_pdfs.js?v=d8136d2fdd"></script>
-  <script src="dados_inventario.js?v=a3371887cb"></script>
+  <script src="dados_pdfs.js?v=0e5cfcfc65"></script>
+  <script src="dados_inventario.js?v=807636be8b"></script>
   <!-- Modal editar etapa do Gantt -->
   <div class="pn-modal" id="modalGanttEditar" role="dialog" aria-modal="true" hidden>
     <div class="pn-modal-box">
       <button class="pn-modal-close" type="button" aria-label="Fechar">×</button>
-      <h2 style="margin-bottom:16px">Editar etapa</h2>
+      <h2 class="pn-mb-16">Editar etapa</h2>
       <form id="ganttEditForm" class="pn-form">
         <input type="hidden" id="geId">
         <label class="pn-span2">Nome <input type="text" id="geNome" required placeholder="Ex.: Submeter artigo"></label>
         <label>Início <input type="date" id="geInicio" required></label>
         <label>Prazo (fim) <input type="date" id="gePrazo" required></label>
         <label>Categoria
-          <select id="geCat" style="background:var(--bg-surface);border:1px solid var(--border-glass);color:var(--text-main);border-radius:var(--radius-sm);padding:9px 10px;font:.9rem var(--font-sans);width:100%">
+          <select id="geCat" class="pn-select-field pn-w-full">
             <option value="pesquisa">Pesquisa &amp; Fichamentos</option>
             <option value="iot">Projeto IoT &amp; Bancada</option>
             <option value="artigo">Artigo &amp; Qualificação</option>
@@ -941,7 +941,7 @@
           </select>
         </label>
         <label class="pn-span2">Descrição / Entregável <input type="text" id="geObs" placeholder="Ex.: Apresentar resultados preliminares"></label>
-        <div class="pn-span2" style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px">
+        <div class="pn-span2 pn-form-actions">
           <button type="button" class="pn-btn" id="geCancelar">Cancelar</button>
           <button type="submit" class="pn-btn pn-btn-primary">Salvar</button>
         </div>
@@ -950,7 +950,7 @@
   </div>
 
   <script src="dados_estadoarte.js?v=20260928c"></script>
-  <script src="dados_fichamentos.js?v=0e2ee54e8b"></script>
+  <script src="dados_fichamentos.js?v=72d25d2487"></script>
   <script src="dados_estatisticas.js?v=20260928a"></script>
   <script src="dados_revisao.js?v=20260928a"></script>
   <script src="dados_leituras.js?v=20260928a"></script>

@@ -28,6 +28,7 @@ Só aceita conexões do próprio computador (127.0.0.1).
 from __future__ import annotations
 
 import shutil
+import socket
 import subprocess
 import sys
 import threading
@@ -138,9 +139,12 @@ except Exception:
 
 app = Flask(__name__, static_folder=None)
 app.config["MAX_CONTENT_LENGTH"] = 100 * 1024 * 1024
+app.config["BIBLIOTECA_DIR"] = str(BIBLIOTECA)
 app.config["NOTEBOOKLM_HISTORICO"] = str(BIBLIOTECA / "NotebookLM" / "Historico")
 from notebook_bridge import bp as notebooklm_bp
 app.register_blueprint(notebooklm_bp)
+from base_local import bp as base_local_bp
+app.register_blueprint(base_local_bp)
 JOBS: dict[str, dict] = {}
 ANALISES_ATIVAS: dict[Path, dict] = {}
 TRAVA_ANALISES = threading.Lock()
@@ -177,6 +181,45 @@ def desligar():
         abort(403)
     threading.Timer(0.5, lambda: __import__("os")._exit(0)).start()
     return jsonify({"ok": True})
+
+
+def _porta_ativa(porta: int) -> bool:
+    try:
+        with socket.create_connection(("127.0.0.1", porta), timeout=0.4):
+            return True
+    except OSError:
+        return False
+
+
+@app.post("/api/iniciar-ia-local")
+def iniciar_ia_local():
+    if request.remote_addr not in ("127.0.0.1", "::1"):
+        abort(403)
+    if _porta_ativa(8000):
+        return jsonify({"ok": True, "ja_ativo": True})
+
+    ia_dir = RAIZ.parent / "pandora-estudo-local"
+    if not (ia_dir / "api.py").exists():
+        return jsonify({"ok": False, "erro": "Projeto pandora-estudo-local não encontrado."}), 404
+
+    flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) | getattr(subprocess, "DETACHED_PROCESS", 0)
+
+    if not _porta_ativa(11434) and shutil.which("ollama"):
+        subprocess.Popen(
+            ["ollama", "serve"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=flags,
+        )
+
+    subprocess.Popen(
+        [sys.executable, "-m", "uvicorn", "api:app", "--host", "127.0.0.1", "--port", "8000"],
+        cwd=str(ia_dir),
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        creationflags=flags,
+    )
+    return jsonify({"ok": True, "iniciando": True})
 
 
 # ------------------------------------------------------------------ util

@@ -83,10 +83,16 @@ def criar_llm(cfg: dict, papel: str, max_tokens: int, temperature: float = 0.2):
         # raciocinando; sem essa folga a resposta sai cortada (LengthFinishReasonError)
         max_tokens += int(cfg.get("FOLGA_RACIOCINIO") or 6000)
     extra = {}
-    if cfg.get("LLM_BASE_URL"):
-        extra["base_url"] = cfg["LLM_BASE_URL"]
-    if cfg.get("LLM_API_KEY"):
-        extra["api_key"] = cfg["LLM_API_KEY"]
+    if modelo.startswith("ollama"):
+        # modelo local (GPU): ignora o gateway/chave da nuvem; o Ollama não usa chave.
+        # O contexto vem do modelo (gpt-oss-pandora, criado por ollama/criar_modelo.cmd):
+        # o padrão do Ollama (4096) estoura com o raciocínio do gpt-oss e a resposta vem vazia.
+        extra["base_url"] = cfg.get("OLLAMA_URL") or "http://127.0.0.1:11434"
+    else:
+        if cfg.get("LLM_BASE_URL"):
+            extra["base_url"] = cfg["LLM_BASE_URL"]
+        if cfg.get("LLM_API_KEY"):
+            extra["api_key"] = cfg["LLM_API_KEY"]
     return LLM(model=modelo, **_limites(modelo, max_tokens, temperature), **extra)
 
 

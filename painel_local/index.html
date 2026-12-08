@@ -109,6 +109,7 @@ body.embed main { padding: 12px 4px; }
     <button data-aba="acervo">Acervo do cofre<b id="nAcervo"></b></button>
     <button data-aba="revisao">Revisão<b id="nRev"></b></button>
     <button data-aba="tese">Minha tese</button>
+    <button data-aba="base-local">Base Local (GPU)</button>
   </nav>
   <a class="btn" href="/notebooklm" target="_blank" rel="noopener">NotebookLM</a>
   <span id="aviso"></span>
@@ -196,6 +197,49 @@ body.embed main { padding: 12px 4px; }
       <div class="chat" id="chat"></div>
       <textarea id="entrada" placeholder="Responda ou defenda seu argumento… (Ctrl+Enter envia)"></textarea>
       <div class="acoes"><button class="btn pri" id="enviar" type="button">Debater</button><span class="status" id="stChat"></span></div>
+    </div>
+  </section>
+  <section id="vBaseLocal" class="tese" hidden>
+    <div class="card">
+      <h2>Base Local Fechada (bge-m3 + GPU)</h2>
+      <p class="dica">Consulta apenas os PDFs, fichamentos, notas e relatórios do NotebookLM indexados localmente.</p>
+      <p class="status" id="blStatus">Carregando status…</p>
+      <div class="acoes">
+        <button class="btn" id="blIndexar" type="button">Sincronizar NotebookLM e Reindexar</button>
+        <button class="btn" id="blAbrirPasta" type="button">Abrir pasta (.md)</button>
+      </div>
+      <div style="margin-top:.8rem;display:grid;gap:.5rem">
+        <textarea id="blPergunta" placeholder="Pergunte algo usando apenas a base local…"></textarea>
+        <div class="acoes" style="flex-wrap:wrap">
+          <select id="blCat">
+            <option value="Todos">Todos</option>
+            <option value="NotebookLM">NotebookLM</option>
+            <option value="Fichamento">Fichamento</option>
+            <option value="PDF">PDF</option>
+            <option value="Nota">Nota</option>
+          </select>
+          <select id="blModelo"></select>
+          <select id="blNumCtx" title="Janela de contexto na VRAM (GPU)">
+            <option value="4096">Ctx 4096</option>
+            <option value="8192" selected>Ctx 8192 (GPU)</option>
+            <option value="12288">Ctx 12288 (Máx)</option>
+          </select>
+          <input id="blTopK" type="number" min="1" max="15" value="8" style="width:65px" title="Quantidade de trechos">
+          <label style="display:inline-flex;align-items:center;gap:.35rem" title="Reordena trechos na GPU com bge-reranker-v2-m3"><input id="blReranker" type="checkbox" checked> Reranker GPU</label>
+          <button class="btn pri" id="blConsultar" type="button">Consultar Base (GPU)</button>
+        </div>
+      </div>
+      <pre id="blResposta" style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:.8rem"></pre>
+      <div id="blTrechos" style="margin-top:.6rem"></div>
+    </div>
+    <div class="card">
+      <h2>Intervir e Ajustar Regras</h2>
+      <p class="dica">Edite abaixo o prompt de sistema (<code>prompt_sistema.txt</code>) e o modelo padrão.</p>
+      <textarea id="blPrompt" style="min-height:220px"></textarea>
+      <div class="acoes">
+        <button class="btn ok" id="blSalvarPrompt" type="button">Salvar regras e modelo</button>
+        <span class="status" id="blStPrompt"></span>
+      </div>
     </div>
   </section>
 </main>
@@ -453,8 +497,8 @@ async function orientar(modo, mensagem) {
 // ------------------------------------------------------------- eventos
 function marcarAba() {
   document.querySelectorAll('nav button').forEach((b) => b.classList.toggle('on', b.dataset.aba === aba));
-  $('#vLeitura').hidden = ['tese', 'revisao', 'fila'].includes(aba); $('#vTese').hidden = aba !== 'tese';
-  $('#vRevisao').hidden = aba !== 'revisao'; $('#vFila').hidden = aba !== 'fila';
+  $('#vLeitura').hidden = ['tese', 'revisao', 'fila', 'base-local'].includes(aba); $('#vTese').hidden = aba !== 'tese';
+  $('#vRevisao').hidden = aba !== 'revisao'; $('#vFila').hidden = aba !== 'fila'; $('#vBaseLocal').hidden = aba !== 'base-local';
 }
 
 // ------------------------------------------------------------- revisão espaçada
@@ -513,6 +557,7 @@ document.querySelector('nav').onclick = (e) => {
   aba = b.dataset.aba; atual = null; marcarAba();
   if (aba === 'revisao') return carregarRevisao();
   if (aba === 'fila') return carregarFila();
+  if (aba === 'base-local') return carregarBaseLocal();
   if (aba !== 'tese') $('#detalhe').innerHTML = '<div class="vazio">Clique num arquivo da lista.</div>';
   carregar();
 };
@@ -565,6 +610,60 @@ $('#vFila').onclick = async (e) => {
 
 async function carregarRevisaoContagem() { try { const d = await api('/api/revisao'); $('#nRev').textContent = d.resumo.hoje || ''; } catch (e) {} }
 carregar(); carregarRevisaoContagem();
+
+// ------------------------------------------------------------- Base Local (GPU)
+async function carregarBaseLocal() {
+  try {
+    const d = await api('/api/base_local/status');
+    if (!d.ativo) { $('#blStatus').textContent = 'Erro: ' + (d.erro || 'indisponível'); return; }
+    const b = d.banco, o = d.ollama;
+    $('#blStatus').textContent = `${o.ollama_online ? '🟢 Ollama online' : '🔴 Ollama offline'} · ${b.documentos} docs · ${b.chunks} trechos · ${d.notebooklm_md_qtd} .md do NotebookLM · ${d.indexacao.ultima_mensagem}`;
+    const sel = $('#blModelo');
+    if (o.modelos && o.modelos.length) {
+      sel.innerHTML = o.modelos.filter((m) => !m.startsWith('bge-m3')).map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
+      sel.value = o.llm_modelo;
+    }
+    if (d.num_ctx) $('#blNumCtx').value = String(d.num_ctx);
+    if (typeof d.usar_reranker === 'boolean') $('#blReranker').checked = d.usar_reranker;
+    if (!$('#blPrompt').value && d.prompt_sistema) $('#blPrompt').value = d.prompt_sistema;
+  } catch (e) { $('#blStatus').textContent = 'Erro: ' + e.message; }
+}
+$('#blAbrirPasta').onclick = async () => { try { await api('/api/base_local/abrir_pasta', {}); } catch (e) { alert(e.message); } };
+$('#blIndexar').onclick = async () => {
+  $('#blStatus').textContent = 'Iniciando sincronização e indexação…';
+  await api('/api/base_local/indexar', {});
+  setTimeout(carregarBaseLocal, 1500);
+};
+$('#blSalvarPrompt').onclick = async () => {
+  $('#blStPrompt').textContent = 'Salvando…';
+  try {
+    await api('/api/base_local/prompt', { prompt_sistema: $('#blPrompt').value, modelo: $('#blModelo').value, num_ctx: Number($('#blNumCtx').value || 8192), usar_reranker: $('#blReranker').checked });
+    $('#blStPrompt').textContent = '✓ Salvo!';
+  } catch (e) { $('#blStPrompt').textContent = 'Erro: ' + e.message; }
+};
+$('#blConsultar').onclick = async () => {
+  const pergunta = $('#blPergunta').value.trim();
+  if (!pergunta) return;
+  $('#blResposta').textContent = 'Consultando base local na GPU…';
+  $('#blTrechos').innerHTML = '';
+  try {
+    const d = await api('/api/base_local/consultar', {
+      pergunta,
+      categoria: $('#blCat').value,
+      modelo: $('#blModelo').value,
+      top_k: Number($('#blTopK').value || 8),
+      num_ctx: Number($('#blNumCtx').value || 8192),
+      usar_reranker: $('#blReranker').checked,
+    });
+    $('#blResposta').textContent = `[${d.modelo}]
+
+${d.resposta}`;
+    $('#blTrechos').innerHTML = (d.trechos || []).map((t) =>
+      `<details style="margin:.35rem 0"><summary><b>${esc(t.arquivo)}</b> (${esc(t.categoria)} · p. ${t.pagina} · score ${t.score})</summary><p style="white-space:pre-wrap">${esc(t.texto)}</p></details>`
+    ).join('');
+  } catch (e) { $('#blResposta').textContent = 'Erro: ' + e.message; }
+};
+
 </script>
 </body>
 </html>

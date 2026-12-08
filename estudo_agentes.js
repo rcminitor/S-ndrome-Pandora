@@ -153,21 +153,28 @@
     } catch (e) { return null; } finally { clearTimeout(t); }
   }
 
-  function renderIaLocal(dados) {
+  function renderIaLocal(dados, aviso) {
     if (!iaBox) return;
     if (!dados) {
+      const msgAviso = aviso
+        ? `<p class="pn-muted" style="margin-bottom:12px;color:#b45309">${aviso}</p>`
+        : '';
       iaBox.innerHTML = `
         <div class="content-card" style="margin-bottom:18px">
           <div class="pn-card-head">
             <h3 class="card-title">Painel IA Local (Busca Semântica · Tutor Socrático · Auditoria ABNT)</h3>
             <span class="pn-muted">porta 8000 · desligado</span>
           </div>
-          <p class="pn-muted" style="margin-bottom:12px">Para usar a busca bilíngue (<code>bge-m3</code>), o Tutor Socrático e a auditoria da tese direto do seu PC, abra o atalho <b>Pandora - Painel IA</b> na Área de Trabalho (ou execute <code>Iniciar_Painel_IA.bat</code> em <code>C:\\Users\\rcmin\\Projetos\\pandora-estudo-local</code>).</p>
+          <p class="pn-muted" style="margin-bottom:12px">Para usar a busca bilíngue (<code>bge-m3</code>), o Tutor Socrático e a auditoria da tese direto do seu PC, ligue o servidor local abaixo (ou execute <code>Iniciar_Painel_IA.bat</code> em <code>C:\\Users\\rcmin\\Projetos\\pandora-estudo-local</code>).</p>
+          ${msgAviso}
           <div class="pn-actions">
-            <button class="pn-btn pn-btn-primary" id="agIaTentar" type="button">Verificar Painel IA</button>
+            <button class="pn-btn pn-btn-primary" id="agIaLigar" type="button">Ligar Painel IA</button>
+            <button class="pn-btn" id="agIaTentar" type="button">Verificar Painel IA</button>
             <a class="pn-btn" href="${URL_IA_LOCAL}" target="_blank" rel="noopener">Abrir Painel IA ↗</a>
           </div>
         </div>`;
+      const btnLigar = document.getElementById('agIaLigar');
+      if (btnLigar) btnLigar.onclick = ligarIaLocal;
       const btnTentar = document.getElementById('agIaTentar');
       if (btnTentar) btnTentar.onclick = conectarIaLocal;
       return;
@@ -220,6 +227,36 @@
     const dados = await pingIaLocal();
     iaVerificado = Boolean(dados);
     renderIaLocal(dados);
+  }
+
+  async function ligarIaLocal() {
+    if (!iaBox) return;
+    iaBox.innerHTML = '<div class="content-card" style="margin-bottom:18px"><p class="pn-muted" style="margin:0">Ligando Painel IA Local (Ollama + porta 8000)…</p></div>';
+    try {
+      const r = await fetch(URL_PAINEL + '/api/iniciar-ia-local', {
+        method: 'POST',
+        targetAddressSpace: 'loopback',
+      });
+      if (!r.ok) {
+        const err = await r.json().catch(() => ({}));
+        renderIaLocal(null, err.erro || 'Não foi possível iniciar o Painel IA pelo servidor local.');
+        return;
+      }
+    } catch (e) {
+      renderIaLocal(null, 'O servidor local do painel (porta 8765) também está desligado. Execute <code>Iniciar painel.bat</code> ou <code>Iniciar_Painel_IA.bat</code> no computador.');
+      return;
+    }
+
+    for (let i = 0; i < 18; i++) {
+      await new Promise((res) => setTimeout(res, 1500));
+      const dados = await pingIaLocal();
+      if (dados) {
+        iaVerificado = true;
+        renderIaLocal(dados);
+        return;
+      }
+    }
+    renderIaLocal(null, 'O servidor demorou para responder na porta 8000. Clique em "Verificar Painel IA" em alguns segundos.');
   }
 
   btn.addEventListener('click', () => {

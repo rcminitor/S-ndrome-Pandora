@@ -86,12 +86,6 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/Síndrome CIF",
-  "nome": "1-s2.0-S1558787820300939-main",
-  "arquivo": "PDF/Síndrome CIF/1-s2.0-S1558787820300939-main.pdf",
-  "kb": 289
- },
- {
-  "pasta": "PDF/Síndrome CIF",
   "nome": "1-s2.0-S1773224725009669-main",
   "arquivo": "PDF/Síndrome CIF/1-s2.0-S1773224725009669-main.pdf",
   "kb": 6296
