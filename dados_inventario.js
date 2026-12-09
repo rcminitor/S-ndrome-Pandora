@@ -1919,5 +1919,22 @@ window.DADOS_INVENTARIO = [
         "ano": "2026",
         "titulo": "What Do We Know About Cyclooxygenases Expression in the Lower Urinary Tract of Dogs and Cats? A Systematic Review",
         "nucleo": "Núcleo 1"
+    },
+    {
+        "fase": "Ler depois",
+        "fichamento": "N76 — Fichamento — Recorrência e curso a longo prazo da DTUIF.md",
+        "cautelas": "Métodos diagnósticos ausentes em alguns gatos; poucos gatos por grupo, com baixo poder estatístico e risco de falso-negativo; tempo de observação variável (0,5–138 meses); intervalo de até 6 anos entre a consulta e a entrevista, com incerteza nas informações (p. 11).",
+        "codigo": "N76",
+        "grupo": "Recorrência e evolução a longo prazo da DTUIF; medidas profiláticas",
+        "tipoEstudo": "estudo de seguimento retrospectivo com entrevista telefônica (101 gatos)",
+        "procedencia": "✔️ confirmada na fonte — autoria, título, periódico, volume, fascículo, páginas, ano e DOI conferidos na primeira página.",
+        "porQueLer": "alta taxa de recorrência independente da causa, com diagnósticos que mudam entre episódios.",
+        "comoUsar": "Núcleo: 1, por proposta do acervo; não declarado pelos autores. Dialoga com o Núcleo 2 (prevenção por manejo). Seção: história natural e recorrência; prevenção e manejo. Argumento que sustenta: alta taxa de recorrência independente da causa, com diagnósticos que mudam entre episódios.",
+        "arquivo": "PDF/A_classificar/PMC7252222_Kaul_2020.pdf",
+        "referencia": "KAUL, Elisabeth; HARTMANN, Katrin; REESE, Sven; DORSCH, Roswitha. Recurrence rate and long-term course of cats with feline lower urinary tract disease. *Journal of Feline Medicine and Surgery*, v. 22, n. 6, p. 544–556, 2020. DOI: 10.1177/1098612X19862887.",
+        "status": "fichamento concluido",
+        "ano": "2020",
+        "titulo": "Recurrence rate and long-term course of cats with feline lower urinary tract disease",
+        "nucleo": "Núcleo 1"
     }
 ];
