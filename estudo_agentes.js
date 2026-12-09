@@ -194,6 +194,7 @@
           <div class="pn-actions">
             <button class="pn-btn" id="agIaEmbutir" type="button">Abrir aqui na aba</button>
             <a class="pn-btn pn-btn-primary" href="${URL_IA_LOCAL}" target="_blank" rel="noopener">Abrir Painel IA em tela cheia ↗</a>
+            <button class="pn-btn" id="agIaDesligar" type="button">Desligar Painel IA</button>
           </div>
         </div>
         <div id="agIaFrameWrap" hidden style="margin-top:12px">
@@ -204,8 +205,10 @@
       </div>`;
 
     const btnEmbutir = document.getElementById('agIaEmbutir');
+    const btnDesligar = document.getElementById('agIaDesligar');
     const wrap = document.getElementById('agIaFrameWrap');
     const frame = document.getElementById('agIaFrame');
+    if (btnDesligar) btnDesligar.onclick = desligarIaLocal;
     if (btnEmbutir && wrap && frame) {
       btnEmbutir.onclick = () => {
         const aberto = !wrap.hidden;
@@ -256,7 +259,25 @@
         return;
       }
     }
-    renderIaLocal(null, 'O servidor demorou para responder na porta 8000. Clique em "Verificar Painel IA" em alguns segundos.');
+    renderIaLocal(null, 'O servidor demorou para responder na porta 8000. Clique em "Verificar Painel IA" em alguns segundos. Veja detalhes em <code>painel_ia\\uvicorn.log</code>.');
+  }
+
+  async function desligarIaLocal() {
+    if (!iaBox) return;
+    iaBox.innerHTML = '<div class="content-card" style="margin-bottom:18px"><p class="pn-muted" style="margin:0">Desligando Painel IA Local (porta 8000)…</p></div>';
+    try {
+      await fetch(URL_PAINEL + '/api/desligar-ia-local', {
+        method: 'POST',
+        targetAddressSpace: 'loopback',
+      });
+    } catch (e) { /* servidor 8765 pode estar desligado */ }
+    iaVerificado = false;
+    const aindaAtivo = await pingIaLocal();
+    if (aindaAtivo) {
+      renderIaLocal(aindaAtivo);
+    } else {
+      renderIaLocal(null);
+    }
   }
 
   btn.addEventListener('click', () => {

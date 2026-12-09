@@ -19,6 +19,7 @@ graphify-out/
 # Painel IA Local: índice vetorial e caches locais (nunca publicar)
 painel_ia/*.db
 painel_ia/*.db-*
+painel_ia/*.log
 painel_ia/notebooklm_md/
 painel_ia/*_padrao.txt
 painel_ia/__pycache__/

@@ -17,7 +17,7 @@ powershell -Command "try { Invoke-WebRequest -Uri 'http://127.0.0.1:8000/status'
 if errorlevel 1 (
     if exist "painel_ia\api.py" (
         echo Iniciando Painel IA Local na porta 8000...
-        start "" /D "%~dp0painel_ia" /B python -m uvicorn api:app --host 127.0.0.1 --port 8000 >nul 2>&1
+        start "" /D "%~dp0painel_ia" /B cmd /c "python -m uvicorn api:app --host 127.0.0.1 --port 8000 >> "%~dp0painel_ia\uvicorn.log" 2>&1"
     )
 )
 

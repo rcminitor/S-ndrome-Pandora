@@ -175,12 +175,7 @@ def ping():
     return jsonify({"ok": True, "painel": "Pandora"})
 
 
-@app.post("/api/desligar")
-def desligar():
-    if request.remote_addr not in ("127.0.0.1", "::1"):
-        abort(403)
-    threading.Timer(0.5, lambda: __import__("os")._exit(0)).start()
-    return jsonify({"ok": True})
+_IA_LOCAL_PROC = None
 
 
 def _porta_ativa(porta: int) -> bool:
@@ -191,8 +186,54 @@ def _porta_ativa(porta: int) -> bool:
         return False
 
 
+def _encerrar_porta(porta: int) -> None:
+    global _IA_LOCAL_PROC
+    if _IA_LOCAL_PROC is not None and _IA_LOCAL_PROC.poll() is None:
+        try:
+            _IA_LOCAL_PROC.terminate()
+        except OSError:
+            pass
+    _IA_LOCAL_PROC = None
+    if not _porta_ativa(porta):
+        return
+    try:
+        subprocess.run(
+            [
+                "powershell",
+                "-NoProfile",
+                "-Command",
+                f"Get-NetTCPConnection -LocalPort {porta} -State Listen -ErrorAction SilentlyContinue "
+                "| ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }",
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            timeout=5,
+        )
+    except Exception:
+        pass
+
+
+@app.post("/api/desligar")
+def desligar():
+    if request.remote_addr not in ("127.0.0.1", "::1"):
+        abort(403)
+    _encerrar_porta(8000)
+    threading.Timer(0.5, lambda: __import__("os")._exit(0)).start()
+    return jsonify({"ok": True})
+
+
+@app.post("/api/desligar-ia-local")
+def desligar_ia_local():
+    if request.remote_addr not in ("127.0.0.1", "::1"):
+        abort(403)
+    _encerrar_porta(8000)
+    return jsonify({"ok": True})
+
+
 @app.post("/api/iniciar-ia-local")
 def iniciar_ia_local():
+    global _IA_LOCAL_PROC
     if request.remote_addr not in ("127.0.0.1", "::1"):
         abort(403)
     if _porta_ativa(8000):
@@ -212,13 +253,15 @@ def iniciar_ia_local():
             creationflags=flags,
         )
 
-    subprocess.Popen(
-        [sys.executable, "-m", "uvicorn", "api:app", "--host", "127.0.0.1", "--port", "8000"],
-        cwd=str(ia_dir),
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-        creationflags=flags,
-    )
+    log_path = ia_dir / "uvicorn.log"
+    with open(log_path, "a", encoding="utf-8") as log_f:
+        _IA_LOCAL_PROC = subprocess.Popen(
+            [sys.executable, "-m", "uvicorn", "api:app", "--host", "127.0.0.1", "--port", "8000"],
+            cwd=str(ia_dir),
+            stdout=log_f,
+            stderr=subprocess.STDOUT,
+            creationflags=flags,
+        )
     return jsonify({"ok": True, "iniciando": True})
 
 
