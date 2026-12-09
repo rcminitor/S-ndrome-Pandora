@@ -2,81 +2,141 @@
 window.DADOS_PDFS = [
  {
   "pasta": "PDF/A_classificar",
-  "nome": "10.2478_fv-2025-0002",
-  "arquivo": "PDF/A_classificar/10.2478_fv-2025-0002.pdf",
-  "kb": 470
+  "nome": "Developmental Influences on Medically",
+  "arquivo": "PDF/A_classificar/Developmental Influences on Medically.pdf",
+  "kb": 248
  },
  {
   "pasta": "PDF/A_classificar",
-  "nome": "jackson2023-incidence",
-  "arquivo": "PDF/A_classificar/jackson2023-incidence.pdf",
-  "kb": 730
+  "nome": "Gross and histopathologic characterization of feline cystitis",
+  "arquivo": "PDF/A_classificar/Gross and histopathologic characterization of feline cystitis.pdf",
+  "kb": 12264
  },
  {
   "pasta": "PDF/A_classificar",
-  "nome": "lima2018-casuistica",
-  "arquivo": "PDF/A_classificar/lima2018-casuistica.pdf",
-  "kb": 664
+  "nome": "PMC10238514_Feighelstein_2023",
+  "arquivo": "PDF/A_classificar/PMC10238514_Feighelstein_2023.pdf",
+  "kb": 2239
  },
  {
   "pasta": "PDF/A_classificar",
-  "nome": "martins2013-dtuif",
-  "arquivo": "PDF/A_classificar/martins2013-dtuif.pdf",
-  "kb": 297
+  "nome": "PMC10703818_Steagall_2023",
+  "arquivo": "PDF/A_classificar/PMC10703818_Steagall_2023.pdf",
+  "kb": 1899
  },
  {
   "pasta": "PDF/A_classificar",
-  "nome": "oneill2023-cats",
-  "arquivo": "PDF/A_classificar/oneill2023-cats.pdf",
-  "kb": 453
+  "nome": "PMC10812069_Wojtas_2023",
+  "arquivo": "PDF/A_classificar/PMC10812069_Wojtas_2023.pdf",
+  "kb": 601
  },
  {
   "pasta": "PDF/A_classificar",
-  "nome": "pandora__Skinner-2026_azotemia-e-desfechos-na-obstrucao-uretral-de-gatos",
-  "arquivo": "PDF/A_classificar/pandora__Skinner-2026_azotemia-e-desfechos-na-obstrucao-uretral-de-gatos.pdf",
-  "kb": 336
+  "nome": "PMC11564822_Martvel_2024",
+  "arquivo": "PDF/A_classificar/PMC11564822_Martvel_2024.pdf",
+  "kb": 1905
  },
  {
   "pasta": "PDF/A_classificar",
-  "nome": "pandora__Zhang-2026_analise-de-sobrevida-do-trato-urinario-inferior-felino-com-dados-de-seguro",
-  "arquivo": "PDF/A_classificar/pandora__Zhang-2026_analise-de-sobrevida-do-trato-urinario-inferior-felino-com-dados-de-seguro.pdf",
-  "kb": 3436
+  "nome": "PMC11644777_Mozumder_2024",
+  "arquivo": "PDF/A_classificar/PMC11644777_Mozumder_2024.pdf",
+  "kb": 5999
  },
  {
   "pasta": "PDF/A_classificar",
-  "nome": "piyarungsri2020-flutd",
-  "arquivo": "PDF/A_classificar/piyarungsri2020-flutd.pdf",
-  "kb": 1281
+  "nome": "PMC11672360_Lamon_2025",
+  "arquivo": "PDF/A_classificar/PMC11672360_Lamon_2025.pdf",
+  "kb": 474
  },
  {
   "pasta": "PDF/A_classificar",
-  "nome": "reche1998-dtui",
-  "arquivo": "PDF/A_classificar/reche1998-dtui.pdf",
-  "kb": 122
+  "nome": "PMC12639213_Cosford_2025",
+  "arquivo": "PDF/A_classificar/PMC12639213_Cosford_2025.pdf",
+  "kb": 1166
  },
  {
   "pasta": "PDF/A_classificar",
-  "nome": "reche2001-histopatologia",
-  "arquivo": "PDF/A_classificar/reche2001-histopatologia.pdf",
-  "kb": 74
+  "nome": "PMC13350223",
+  "arquivo": "PDF/A_classificar/PMC13350223.pdf",
+  "kb": 424
  },
  {
   "pasta": "PDF/A_classificar",
+  "nome": "PMC13368827_vanDiggelen_2026",
+  "arquivo": "PDF/A_classificar/PMC13368827_vanDiggelen_2026.pdf",
+  "kb": 886
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "PMC13574629_Bezerra_2026",
+  "arquivo": "PDF/A_classificar/PMC13574629_Bezerra_2026.pdf",
+  "kb": 4027
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "PMC5354006_Dulaney_2017",
+  "arquivo": "PDF/A_classificar/PMC5354006_Dulaney_2017.pdf",
+  "kb": 310
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "PMC6872623_Bradley_2019",
+  "arquivo": "PDF/A_classificar/PMC6872623_Bradley_2019.pdf",
+  "kb": 1829
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "PMC7252222_Kaul_2020",
+  "arquivo": "PDF/A_classificar/PMC7252222_Kaul_2020.pdf",
+  "kb": 677
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "PMC7517863_Biourge_2020",
+  "arquivo": "PDF/A_classificar/PMC7517863_Biourge_2020.pdf",
+  "kb": 1615
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "PMC9187730_Feighelstein_2022",
+  "arquivo": "PDF/A_classificar/PMC9187730_Feighelstein_2022.pdf",
+  "kb": 1412
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "PMC9584257_Eagan_2022",
+  "arquivo": "PDF/A_classificar/PMC9584257_Eagan_2022.pdf",
+  "kb": 1449
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "skad281.533",
+  "arquivo": "PDF/A_classificar/skad281.533.pdf",
+  "kb": 81
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "Stress and Feline Health",
+  "arquivo": "PDF/A_classificar/Stress and Feline Health.pdf",
+  "kb": 416
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "Vet Pharm   Therapeutics - 2026 - Moraes - What Do We Know About Cyclooxygenases Expression in the Lower Urinary Tract of",
+  "arquivo": "PDF/A_classificar/Vet Pharm   Therapeutics - 2026 - Moraes - What Do We Know About Cyclooxygenases Expression in the Lower Urinary Tract of.pdf",
+  "kb": 1507
+ },
+ {
+  "pasta": "PDF/Para conhecimento",
   "nome": "sanchezvizcaino2017-demographics",
-  "arquivo": "PDF/A_classificar/sanchezvizcaino2017-demographics.pdf",
+  "arquivo": "PDF/Para conhecimento/sanchezvizcaino2017-demographics.pdf",
   "kb": 1004
  },
  {
-  "pasta": "PDF/A_classificar",
+  "pasta": "PDF/Para conhecimento",
   "nome": "sargeant2016-strobevet",
-  "arquivo": "PDF/A_classificar/sargeant2016-strobevet.pdf",
+  "arquivo": "PDF/Para conhecimento/sargeant2016-strobevet.pdf",
   "kb": 293
- },
- {
-  "pasta": "PDF/A_classificar",
-  "nome": "thassakorn2025-uti",
-  "arquivo": "PDF/A_classificar/thassakorn2025-uti.pdf",
-  "kb": 1012
  },
  {
   "pasta": "PDF/Primeiras Leituras",
@@ -122,9 +182,75 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/Primordiais",
+  "nome": "reche1998-dtui",
+  "arquivo": "PDF/Primordiais/reche1998-dtui.pdf",
+  "kb": 122
+ },
+ {
+  "pasta": "PDF/Primordiais",
+  "nome": "reche2001-histopatologia",
+  "arquivo": "PDF/Primordiais/reche2001-histopatologia.pdf",
+  "kb": 74
+ },
+ {
+  "pasta": "PDF/Primordiais",
   "nome": "tony-buffington-et-al-2014-from-fus-to-pandora-syndrome",
   "arquivo": "PDF/Primordiais/tony-buffington-et-al-2014-from-fus-to-pandora-syndrome.pdf",
   "kb": 689
+ },
+ {
+  "pasta": "PDF/Relevantes",
+  "nome": "10.2478_fv-2025-0002",
+  "arquivo": "PDF/Relevantes/10.2478_fv-2025-0002.pdf",
+  "kb": 470
+ },
+ {
+  "pasta": "PDF/Relevantes",
+  "nome": "jackson2023-incidence",
+  "arquivo": "PDF/Relevantes/jackson2023-incidence.pdf",
+  "kb": 730
+ },
+ {
+  "pasta": "PDF/Relevantes",
+  "nome": "lima2018-casuistica",
+  "arquivo": "PDF/Relevantes/lima2018-casuistica.pdf",
+  "kb": 664
+ },
+ {
+  "pasta": "PDF/Relevantes",
+  "nome": "martins2013-dtuif",
+  "arquivo": "PDF/Relevantes/martins2013-dtuif.pdf",
+  "kb": 297
+ },
+ {
+  "pasta": "PDF/Relevantes",
+  "nome": "oneill2023-cats",
+  "arquivo": "PDF/Relevantes/oneill2023-cats.pdf",
+  "kb": 453
+ },
+ {
+  "pasta": "PDF/Relevantes",
+  "nome": "pandora__Skinner-2026_azotemia-e-desfechos-na-obstrucao-uretral-de-gatos",
+  "arquivo": "PDF/Relevantes/pandora__Skinner-2026_azotemia-e-desfechos-na-obstrucao-uretral-de-gatos.pdf",
+  "kb": 336
+ },
+ {
+  "pasta": "PDF/Relevantes",
+  "nome": "pandora__Zhang-2026_analise-de-sobrevida-do-trato-urinario-inferior-felino-com-dados-de-seguro",
+  "arquivo": "PDF/Relevantes/pandora__Zhang-2026_analise-de-sobrevida-do-trato-urinario-inferior-felino-com-dados-de-seguro.pdf",
+  "kb": 3436
+ },
+ {
+  "pasta": "PDF/Relevantes",
+  "nome": "piyarungsri2020-flutd",
+  "arquivo": "PDF/Relevantes/piyarungsri2020-flutd.pdf",
+  "kb": 1281
+ },
+ {
+  "pasta": "PDF/Relevantes",
+  "nome": "thassakorn2025-uti",
+  "arquivo": "PDF/Relevantes/thassakorn2025-uti.pdf",
+  "kb": 1012
  },
  {
   "pasta": "PDF/Síndrome CIF",
