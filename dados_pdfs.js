@@ -1,132 +1,6 @@
 // Gerado pelo exportador transacional do acervo
 window.DADOS_PDFS = [
  {
-  "pasta": "PDF/A_classificar",
-  "nome": "Developmental Influences on Medically",
-  "arquivo": "PDF/A_classificar/Developmental Influences on Medically.pdf",
-  "kb": 248
- },
- {
-  "pasta": "PDF/A_classificar",
-  "nome": "Gross and histopathologic characterization of feline cystitis",
-  "arquivo": "PDF/A_classificar/Gross and histopathologic characterization of feline cystitis.pdf",
-  "kb": 12264
- },
- {
-  "pasta": "PDF/A_classificar",
-  "nome": "PMC10238514_Feighelstein_2023",
-  "arquivo": "PDF/A_classificar/PMC10238514_Feighelstein_2023.pdf",
-  "kb": 2239
- },
- {
-  "pasta": "PDF/A_classificar",
-  "nome": "PMC10703818_Steagall_2023",
-  "arquivo": "PDF/A_classificar/PMC10703818_Steagall_2023.pdf",
-  "kb": 1899
- },
- {
-  "pasta": "PDF/A_classificar",
-  "nome": "PMC10812069_Wojtas_2023",
-  "arquivo": "PDF/A_classificar/PMC10812069_Wojtas_2023.pdf",
-  "kb": 601
- },
- {
-  "pasta": "PDF/A_classificar",
-  "nome": "PMC11564822_Martvel_2024",
-  "arquivo": "PDF/A_classificar/PMC11564822_Martvel_2024.pdf",
-  "kb": 1905
- },
- {
-  "pasta": "PDF/A_classificar",
-  "nome": "PMC11644777_Mozumder_2024",
-  "arquivo": "PDF/A_classificar/PMC11644777_Mozumder_2024.pdf",
-  "kb": 5999
- },
- {
-  "pasta": "PDF/A_classificar",
-  "nome": "PMC11672360_Lamon_2025",
-  "arquivo": "PDF/A_classificar/PMC11672360_Lamon_2025.pdf",
-  "kb": 474
- },
- {
-  "pasta": "PDF/A_classificar",
-  "nome": "PMC12639213_Cosford_2025",
-  "arquivo": "PDF/A_classificar/PMC12639213_Cosford_2025.pdf",
-  "kb": 1166
- },
- {
-  "pasta": "PDF/A_classificar",
-  "nome": "PMC13350223",
-  "arquivo": "PDF/A_classificar/PMC13350223.pdf",
-  "kb": 424
- },
- {
-  "pasta": "PDF/A_classificar",
-  "nome": "PMC13368827_vanDiggelen_2026",
-  "arquivo": "PDF/A_classificar/PMC13368827_vanDiggelen_2026.pdf",
-  "kb": 886
- },
- {
-  "pasta": "PDF/A_classificar",
-  "nome": "PMC13574629_Bezerra_2026",
-  "arquivo": "PDF/A_classificar/PMC13574629_Bezerra_2026.pdf",
-  "kb": 4027
- },
- {
-  "pasta": "PDF/A_classificar",
-  "nome": "PMC5354006_Dulaney_2017",
-  "arquivo": "PDF/A_classificar/PMC5354006_Dulaney_2017.pdf",
-  "kb": 310
- },
- {
-  "pasta": "PDF/A_classificar",
-  "nome": "PMC6872623_Bradley_2019",
-  "arquivo": "PDF/A_classificar/PMC6872623_Bradley_2019.pdf",
-  "kb": 1829
- },
- {
-  "pasta": "PDF/A_classificar",
-  "nome": "PMC7252222_Kaul_2020",
-  "arquivo": "PDF/A_classificar/PMC7252222_Kaul_2020.pdf",
-  "kb": 677
- },
- {
-  "pasta": "PDF/A_classificar",
-  "nome": "PMC7517863_Biourge_2020",
-  "arquivo": "PDF/A_classificar/PMC7517863_Biourge_2020.pdf",
-  "kb": 1615
- },
- {
-  "pasta": "PDF/A_classificar",
-  "nome": "PMC9187730_Feighelstein_2022",
-  "arquivo": "PDF/A_classificar/PMC9187730_Feighelstein_2022.pdf",
-  "kb": 1412
- },
- {
-  "pasta": "PDF/A_classificar",
-  "nome": "PMC9584257_Eagan_2022",
-  "arquivo": "PDF/A_classificar/PMC9584257_Eagan_2022.pdf",
-  "kb": 1449
- },
- {
-  "pasta": "PDF/A_classificar",
-  "nome": "skad281.533",
-  "arquivo": "PDF/A_classificar/skad281.533.pdf",
-  "kb": 81
- },
- {
-  "pasta": "PDF/A_classificar",
-  "nome": "Stress and Feline Health",
-  "arquivo": "PDF/A_classificar/Stress and Feline Health.pdf",
-  "kb": 416
- },
- {
-  "pasta": "PDF/A_classificar",
-  "nome": "Vet Pharm   Therapeutics - 2026 - Moraes - What Do We Know About Cyclooxygenases Expression in the Lower Urinary Tract of",
-  "arquivo": "PDF/A_classificar/Vet Pharm   Therapeutics - 2026 - Moraes - What Do We Know About Cyclooxygenases Expression in the Lower Urinary Tract of.pdf",
-  "kb": 1507
- },
- {
   "pasta": "PDF/Para conhecimento",
   "nome": "sanchezvizcaino2017-demographics",
   "arquivo": "PDF/Para conhecimento/sanchezvizcaino2017-demographics.pdf",
@@ -458,6 +332,12 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/Síndrome CIF",
+  "nome": "Developmental Influences on Medically",
+  "arquivo": "PDF/Síndrome CIF/Developmental Influences on Medically.pdf",
+  "kb": 248
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
   "nome": "Diagnosis_and_Management_of",
   "arquivo": "PDF/Síndrome CIF/Diagnosis_and_Management_of.pdf",
   "kb": 1453
@@ -539,6 +419,12 @@ window.DADOS_PDFS = [
   "nome": "fvets-13-1780868",
   "arquivo": "PDF/Síndrome CIF/fvets-13-1780868.pdf",
   "kb": 163
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "Gross and histopathologic characterization of feline cystitis",
+  "arquivo": "PDF/Síndrome CIF/Gross and histopathologic characterization of feline cystitis.pdf",
+  "kb": 12264
  },
  {
   "pasta": "PDF/Síndrome CIF",
@@ -632,6 +518,102 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/Síndrome CIF",
+  "nome": "PMC10238514_Feighelstein_2023",
+  "arquivo": "PDF/Síndrome CIF/PMC10238514_Feighelstein_2023.pdf",
+  "kb": 2239
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "PMC10703818_Steagall_2023",
+  "arquivo": "PDF/Síndrome CIF/PMC10703818_Steagall_2023.pdf",
+  "kb": 1899
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "PMC10812069_Wojtas_2023",
+  "arquivo": "PDF/Síndrome CIF/PMC10812069_Wojtas_2023.pdf",
+  "kb": 601
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "PMC11564822_Martvel_2024",
+  "arquivo": "PDF/Síndrome CIF/PMC11564822_Martvel_2024.pdf",
+  "kb": 1905
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "PMC11644777_Mozumder_2024",
+  "arquivo": "PDF/Síndrome CIF/PMC11644777_Mozumder_2024.pdf",
+  "kb": 5999
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "PMC11672360_Lamon_2025",
+  "arquivo": "PDF/Síndrome CIF/PMC11672360_Lamon_2025.pdf",
+  "kb": 474
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "PMC12639213_Cosford_2025",
+  "arquivo": "PDF/Síndrome CIF/PMC12639213_Cosford_2025.pdf",
+  "kb": 1166
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "PMC13350223",
+  "arquivo": "PDF/Síndrome CIF/PMC13350223.pdf",
+  "kb": 424
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "PMC13368827_vanDiggelen_2026",
+  "arquivo": "PDF/Síndrome CIF/PMC13368827_vanDiggelen_2026.pdf",
+  "kb": 886
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "PMC13574629_Bezerra_2026",
+  "arquivo": "PDF/Síndrome CIF/PMC13574629_Bezerra_2026.pdf",
+  "kb": 4027
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "PMC5354006_Dulaney_2017",
+  "arquivo": "PDF/Síndrome CIF/PMC5354006_Dulaney_2017.pdf",
+  "kb": 310
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "PMC6872623_Bradley_2019",
+  "arquivo": "PDF/Síndrome CIF/PMC6872623_Bradley_2019.pdf",
+  "kb": 1829
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "PMC7252222_Kaul_2020",
+  "arquivo": "PDF/Síndrome CIF/PMC7252222_Kaul_2020.pdf",
+  "kb": 677
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "PMC7517863_Biourge_2020",
+  "arquivo": "PDF/Síndrome CIF/PMC7517863_Biourge_2020.pdf",
+  "kb": 1615
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "PMC9187730_Feighelstein_2022",
+  "arquivo": "PDF/Síndrome CIF/PMC9187730_Feighelstein_2022.pdf",
+  "kb": 1412
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "PMC9584257_Eagan_2022",
+  "arquivo": "PDF/Síndrome CIF/PMC9584257_Eagan_2022.pdf",
+  "kb": 1449
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
   "nome": "Prevalence, Risk Factors,",
   "arquivo": "PDF/Síndrome CIF/Prevalence, Risk Factors,.pdf",
   "kb": 1266
@@ -686,9 +668,21 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/Síndrome CIF",
+  "nome": "skad281.533",
+  "arquivo": "PDF/Síndrome CIF/skad281.533.pdf",
+  "kb": 81
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
   "nome": "Smit et al. 2023 Triaxial Accelerometers Cats",
   "arquivo": "PDF/Síndrome CIF/Smit et al. 2023 Triaxial Accelerometers Cats.pdf",
   "kb": 1340
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "Stress and Feline Health",
+  "arquivo": "PDF/Síndrome CIF/Stress and Feline Health.pdf",
+  "kb": 416
  },
  {
   "pasta": "PDF/Síndrome CIF",
@@ -743,6 +737,12 @@ window.DADOS_PDFS = [
   "nome": "Urology--It’s-Gold-for-a-Reason!_vsp",
   "arquivo": "PDF/Síndrome CIF/Urology--It’s-Gold-for-a-Reason!_vsp.pdf",
   "kb": 132
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "Vet Pharm   Therapeutics - 2026 - Moraes - What Do We Know About Cyclooxygenases Expression in the Lower Urinary Tract of",
+  "arquivo": "PDF/Síndrome CIF/Vet Pharm   Therapeutics - 2026 - Moraes - What Do We Know About Cyclooxygenases Expression in the Lower Urinary Tract of.pdf",
+  "kb": 1507
  },
  {
   "pasta": "PDF/Síndrome CIF",
