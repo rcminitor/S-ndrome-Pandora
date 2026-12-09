@@ -1987,5 +1987,39 @@ window.DADOS_INVENTARIO = [
         "ano": "2017",
         "titulo": "Quantification of Urine Elimination Behaviors in Cats with a Video Recording System",
         "nucleo": "Núcleo 2"
+    },
+    {
+        "fase": "Ler depois",
+        "fichamento": "N80 — Fichamento — Ingestão de água e umidade da dieta em gatos.md",
+        "cautelas": "A duração dos eventos de beber pode estar inflada em eventos em grupo (a fonte registra a duração máxima de acesso, não o tempo de cada gato); o volume em eventos em grupo foi dividido igualmente entre os gatos presentes; o desenho sequencial confunde período e dieta; evaporação considerada mínima, mas não controlada; não se avaliou sexo, gordura e idade (pp. 7–8).",
+        "codigo": "N80",
+        "grupo": "Ingestão de água, umidade da dieta e comportamento de beber; fonte de água instrumentada (Felaqua Connect)",
+        "tipoEstudo": "dois estudos experimentais de medidas repetidas (12 gatos de colônia e 10 de tutores)",
+        "procedencia": "🟡 parcialmente confirmada — autoria, título, periódico, volume, identificador do artigo, ano e DOI conferidos na primeira página; fascículo não conferido.",
+        "porQueLer": "viabilidade e limites de medir ingestão de água por fonte instrumentada em ambiente doméstico.",
+        "comoUsar": "Núcleo: 2, por proposta do acervo; não declarado pelos autores. Seção: enriquecimento ambiental (água e dieta) e sensores em casa. Argumento que sustenta: viabilidade e limites de medir ingestão de água por fonte instrumentada em ambiente doméstico.",
+        "arquivo": "PDF/A_classificar/PMC13368827_vanDiggelen_2026.pdf",
+        "referencia": "VAN DIGGELEN, Ryan A.; GILLIES, Genevieve J. J.; SHOVELLER, Anna K.; BANTON, Sydney; KOSMAL, Pauline A. L. Water intake and consumption behavior of colony and privately-owned healthy domestic cats fed 100% dry, 50% dry and 50% wet, and 100% wet diets: a comparison of research and home environments. *Journal of Animal Science*, v. 104, skag201, 2026. DOI: 10.1093/jas/skag201. Data de publicação no PDF: 2 jul. 2026. Fascículo: o cabeçalho de página indica \"Issue 1\"; não conferido na página-título.",
+        "status": "fichamento concluido",
+        "ano": "2026",
+        "titulo": "Water intake and consumption behavior of colony and privately-owned healthy domestic cats fed 100% dry, 50% dry and 50% wet, and 100% wet diets: a comparison of research and home environments",
+        "nucleo": "Núcleo 2"
+    },
+    {
+        "fase": "Ler depois",
+        "fichamento": "N81 — Fichamento — Cortisol no pelo e problemas comportamentais.md",
+        "cautelas": "O artigo não traz seção de limitações nas partes lidas. A autora ressalva que as respostas individuais a estressores podem variar (p. 5).",
+        "codigo": "N81",
+        "grupo": "Cortisol no pelo como medida de estresse crônico; problemas comportamentais e eliminação inadequada",
+        "tipoEstudo": "estudo observacional transversal com questionário (55 gatos de 25 tutores)",
+        "procedencia": "🟡 parcialmente confirmada — autoria, título, periódico, ano, paginação eletrônica e DOI conferidos na primeira página; volume e fascículo não constam.",
+        "porQueLer": "o cortisol no pelo como candidato a marcador integrado de estresse, com associação fraca a comportamento de eliminação.",
+        "comoUsar": "Núcleo: 1, por proposta do acervo; não declarado pela autora. Também liga ao Núcleo 2 (ambiente). Seção: marcadores de estresse crônico; relação gato–ambiente. Argumento que sustenta: o cortisol no pelo como candidato a marcador integrado de estresse, com associação fraca a comportamento de eliminação.",
+        "arquivo": "PDF/A_classificar/PMC10812069_Wojtas_2023.pdf",
+        "referencia": "WOJTAŚ, Justyna. Hair cortisol levels in cats with and without behavioural problems. *Journal of Feline Medicine and Surgery*, 2023, p. 1–6. DOI: 10.1177/1098612X221150624. Volume e fascículo: NÃO CONFIRMADOS no PDF.",
+        "status": "fichamento concluido",
+        "ano": "2023",
+        "titulo": "Hair cortisol levels in cats with and without behavioural problems",
+        "nucleo": "Núcleo 1"
     }
 ];
