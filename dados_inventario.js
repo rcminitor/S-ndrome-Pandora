@@ -2055,5 +2055,39 @@ window.DADOS_INVENTARIO = [
         "ano": "2022",
         "titulo": "Automated recognition of pain in cats",
         "nucleo": "Núcleo 2"
+    },
+    {
+        "fase": "Ler depois",
+        "fichamento": "N84 — Fichamento — Reconhecimento automático e explicável de dor em gatos.md",
+        "cautelas": "Tamanho da base; dois terços dos gatos eram machos; uso de fotos, que captam uma única expressão, em vez de vídeo; estados afetivos negativos de outras causas (anemia, náusea) podem se confundir com dor, exigindo mais dados (pp. 10–11).",
+        "codigo": "N84",
+        "grupo": "Reconhecimento automático e explicável de dor em gatos de tutores (84 gatos, várias raças)",
+        "tipoEstudo": "estudo de aprendizado de máquina com dados clínicos de 84 gatos hospitalizados",
+        "procedencia": "✔️ confirmada na fonte — título, periódico, volume, número do artigo, ano e DOI conferidos na primeira página e no rodapé.",
+        "porQueLer": "dependência do contexto do dataset e valor de modelos explicáveis para uso clínico.",
+        "comoUsar": "Núcleo: 2, por proposta do acervo; não declarado pelos autores. Seção: IA em saúde felina; explicabilidade e generalização. Argumento que sustenta: dependência do contexto do dataset e valor de modelos explicáveis para uso clínico.",
+        "arquivo": "PDF/A_classificar/PMC10238514_Feighelstein_2023.pdf",
+        "referencia": "FEIGHELSTEIN, Marcelo et al. Explainable automated pain recognition in cats. *Scientific Reports*, v. 13, art. 8973, 2023. DOI: 10.1038/s41598-023-35846-6.",
+        "status": "fichamento concluido",
+        "ano": "2023",
+        "titulo": "Explainable automated pain recognition in cats",
+        "nucleo": "Núcleo 2"
+    },
+    {
+        "fase": "Ler depois",
+        "fichamento": "N85 — Fichamento — Aprendizado profundo e Feline Grimace Scale em smartphone.md",
+        "cautelas": "Os modelos não usam caixa-preta nem fase de reconhecimento facial prévio; o desempenho foi melhor em posição frontal e deve cair em posições parciais ou laterais, exigindo orientação ao usuário; o alinhamento exige pré-anotação semiautomática de 10 dos 37 pontos; a integração dos três componentes não deve reduzir o desempenho (p. 6).",
+        "codigo": "N85",
+        "grupo": "Aprendizado profundo para pontos faciais e escores da Feline Grimace Scale em smartphone",
+        "tipoEstudo": "estudo de aprendizado de máquina (3.447 imagens de gatos)",
+        "procedencia": "✔️ confirmada na fonte — autoria, título, periódico, volume, número do artigo, ano e DOI conferidos na primeira página e no rodapé.",
+        "porQueLer": "viabilidade técnica de pipeline leve em smartphone e dependência de captura frontal.",
+        "comoUsar": "Núcleo: 2, por proposta do acervo; não declarado pelos autores. Seção: IA aplicada à saúde animal; limites dos modelos de rosto para uso doméstico. Argumento que sustenta: viabilidade técnica de pipeline leve em smartphone e dependência de captura frontal.",
+        "arquivo": "PDF/A_classificar/PMC10703818_Steagall_2023.pdf",
+        "referencia": "STEAGALL, P. V.; MONTEIRO, B. P.; MARANGONI, S.; MOUSSA, M.; SAUTIÉ, M. Fully automated deep learning models with smartphone applicability for prediction of pain using the Feline Grimace Scale. *Scientific Reports*, v. 13, art. 21584, 2023. DOI: 10.1038/s41598-023-49031-2.",
+        "status": "fichamento concluido",
+        "ano": "2023",
+        "titulo": "Fully automated deep learning models with smartphone applicability for prediction of pain using the Feline Grimace Scale",
+        "nucleo": "Núcleo 2"
     }
 ];
