@@ -2089,5 +2089,39 @@ window.DADOS_INVENTARIO = [
         "ano": "2023",
         "titulo": "Fully automated deep learning models with smartphone applicability for prediction of pain using the Feline Grimace Scale",
         "nucleo": "Núcleo 2"
+    },
+    {
+        "fase": "Ler depois",
+        "fichamento": "N86 — Fichamento — Reconhecimento de dor em gatos em vídeo por pontos faciais.md",
+        "cautelas": "Conjuntos pequenos, coletados em contexto específico; comparação com modelos mais avançados (vision transformers) depende de mais dados; no conjunto de Finka et al., os rostos de \"dor\" foram coletados 1 h após administração de analgesia, o que pode afetar a expressão; a execução em tempo real exige investigar recursos computacionais (p. 9).",
+        "codigo": "N86",
+        "grupo": "Pipeline de IA ponta a ponta, em vídeo, para reconhecer dor em gatos por pontos faciais",
+        "tipoEstudo": "estudo de aprendizado de máquina com dois conjuntos de vídeo (27 gatas; 72 vídeos de gatos hospitalizados)",
+        "procedencia": "✔️ confirmada na fonte — título, periódico, volume, número do artigo, ano e DOI conferidos na primeira página e no rodapé.",
+        "porQueLer": "a dimensão temporal melhora o reconhecimento de dor felina em dados de pequeno porte.",
+        "comoUsar": "Núcleo: 2, por proposta do acervo; não declarado pelos autores. Seção: IA e monitoramento comportamental; evolução de imagem para vídeo. Argumento que sustenta: a dimensão temporal melhora o reconhecimento de dor felina em dados de pequeno porte.",
+        "arquivo": "PDF/A_classificar/PMC11564822_Martvel_2024.pdf",
+        "referencia": "MARTVEL, George et al. Automated video-based pain recognition in cats using facial landmarks. *Scientific Reports*, v. 14, art. 28006, 2024. DOI: 10.1038/s41598-024-78406-2.",
+        "status": "fichamento concluido",
+        "ano": "2024",
+        "titulo": "Automated video-based pain recognition in cats using facial landmarks",
+        "nucleo": "Núcleo 2"
+    },
+    {
+        "fase": "Ler primeiro",
+        "fichamento": "N87 — Fichamento — Detecção de atividade de gatos com sensores vestíveis e CNN 1D.md",
+        "cautelas": "Número limitado de gatos (10); só gatos domiciliados; no futuro, mais dados, gatos de rua e outras atividades analisadas separadamente (p. 17).",
+        "codigo": "N87",
+        "grupo": "Sensores vestíveis (acelerômetro, giroscópio, magnetômetro) e CNN 1D para detectar atividades de gatos",
+        "tipoEstudo": "estudo de aprendizado profundo com dados de sensores vestíveis (10 gatos, 1 mês)",
+        "procedencia": "✔️ confirmada na fonte — autoria, título, periódico, volume, número do artigo, ano e DOI conferidos no quadro de citação da primeira página.",
+        "porQueLer": "viabilidade técnica de reconhecer atividade felina por IMU com redes profundas.",
+        "comoUsar": "Núcleo: 2, por proposta do acervo; não declarado pelos autores. Seção: sensores, IoT e IA aplicada ao monitoramento comportamental. Argumento que sustenta: viabilidade técnica de reconhecer atividade felina por IMU com redes profundas.",
+        "arquivo": "PDF/A_classificar/PMC11644777_Mozumder_2024.pdf",
+        "referencia": "MOZUMDER, Md Ariful Islam; ARMAND, Tagne Poupi Theodore; SUMON, Rashadul Islam; UDDIN, Shah Muhammad Imtiyaj; KIM, Hee-Cheol. Automated pipeline for robust cat activity detection based on deep learning and wearable sensor data. *Sensors*, v. 24, art. 7436, 2024. DOI: 10.3390/s24237436.",
+        "status": "fichamento concluido",
+        "ano": "2024",
+        "titulo": "Automated Pipeline for Robust Cat Activity Detection Based on Deep Learning and Wearable Sensor Data",
+        "nucleo": "Núcleo 2"
     }
 ];
