@@ -2157,5 +2157,39 @@ window.DADOS_INVENTARIO = [
         "ano": "2026",
         "titulo": "Automated analysis of feline posture using deep learning and geometric modeling",
         "nucleo": "Núcleo 2"
+    },
+    {
+        "fase": "Ler depois",
+        "fichamento": "N90 — Fichamento — Predição de risco de DRC em gatos por aprendizado de máquina.md",
+        "cautelas": "Os autores discutem que o desenho retrospectivo e o pequeno grupo de gatos com SDMA tendem a superestimar sensibilidade e especificidade do SDMA; SDMA não estava disponível em boa parte do período (p. 11). Nas partes lidas, não há seção que liste as limitações do próprio modelo (por exemplo, variáveis ausentes, validação externa).",
+        "codigo": "N90",
+        "grupo": "Aprendizado de máquina (RNN) sobre prontuários eletrônicos para prever doença renal crônica felina",
+        "tipoEstudo": "estudo retrospectivo de modelagem com prontuários eletrônicos (106.251 gatos)",
+        "procedencia": "🟡 parcialmente confirmada — autoria, título, periódico, ano e DOI conferidos; volume, fascículo e páginas a conferir.",
+        "porQueLer": "modelos preditivos com poucas variáveis laboratoriais já existem na clínica felina.",
+        "comoUsar": "Núcleo: 2, por proposta do acervo; não declarado pelos autores. Seção: IA e análise de dados na saúde felina; dados de rotina como entrada. Argumento que sustenta: modelos preditivos com poucas variáveis laboratoriais já existem na clínica felina.",
+        "arquivo": "PDF/A_classificar/PMC6872623_Bradley_2019.pdf",
+        "referencia": "BRADLEY, Richard; TAGKOPOULOS, Ilias; KIM, Minseung; KOKKINOS, Yiannis; PANAGIOTAKOS, Theodoros; KENNEDY, James; DE MEYER, Geert; WATSON, Phillip; ELLIOTT, Jonathan. Predicting early risk of chronic kidney disease in cats using routine clinical laboratory tests and machine learning. *Journal of Veterinary Internal Medicine*, 2019. DOI: 10.1111/jvim.15623. Volume e fascículo: NÃO CONFIRMADOS na primeira página. A citação deste artigo na lista de referências do N91 traz \"J Vet Intern Med. 2019;33:2644\", o que indica volume 33 e início em 2644 (fonte secundária; conferir).",
+        "status": "fichamento concluido",
+        "ano": "2019",
+        "titulo": "Predicting early risk of chronic kidney disease in cats using routine clinical laboratory tests and machine learning",
+        "nucleo": "Núcleo 2"
+    },
+    {
+        "fase": "Ler depois",
+        "fichamento": "N91 — Fichamento — Rede neural para prever DRC em gatos idosos.md",
+        "cautelas": "A queda de desempenho ao testar no conjunto Banfield é atribuída a diferenças de diagnóstico entre instituições, demografia e fatores a determinar; a acurácia cai para intervalos maiores de predição; é preciso desenvolvimento adicional do modelo (p. 11).",
+        "codigo": "N91",
+        "grupo": "Rede neural artificial para prever DRC em gatos idosos a partir de rastreio de rotina",
+        "tipoEstudo": "desenvolvimento e teste de modelo preditivo (218 gatos do RVC; teste em 3.546 gatos Banfield e 60 do RVC)",
+        "procedencia": "🟡 parcialmente confirmada — autoria, título, periódico, ano e DOI conferidos na primeira página; volume e início de página vêm da numeração do PDF; fascículo e página final não conferidos.",
+        "porQueLer": "modelos de triagem com poucas variáveis laboratoriais; limites de generalização entre instituições.",
+        "comoUsar": "Núcleo: 2, por proposta do acervo; não declarado pelos autores. Seção: IA e análise de dados na saúde felina. Argumento que sustenta: modelos de triagem com poucas variáveis laboratoriais; limites de generalização entre instituições.",
+        "arquivo": "PDF/A_classificar/PMC7517863_Biourge_2020.pdf",
+        "referencia": "BIOURGE, Vincent; DELMOTTE, Sebastien; FEUGIER, Alexandre; BRADLEY, Richard; MCALLISTER, Molly; ELLIOTT, Jonathan. An artificial neural network-based model to predict chronic kidney disease in aged cats. *Journal of Veterinary Internal Medicine*, v. 34, 2020. DOI: 10.1111/jvim.15892. Páginas: início em 1920 conforme a numeração; término e fascículo NÃO CONFIRMADOS.",
+        "status": "fichamento concluido",
+        "ano": "2020",
+        "titulo": "An artificial neural network-based model to predict chronic kidney disease in aged cats",
+        "nucleo": "Núcleo 2"
     }
 ];
