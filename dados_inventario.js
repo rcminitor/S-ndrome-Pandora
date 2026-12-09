@@ -2021,5 +2021,39 @@ window.DADOS_INVENTARIO = [
         "ano": "2023",
         "titulo": "Hair cortisol levels in cats with and without behavioural problems",
         "nucleo": "Núcleo 1"
+    },
+    {
+        "fase": "Ler depois",
+        "fichamento": "N82 — Fichamento — Cortisol no pelo de gatos por ELISA.md",
+        "cautelas": "Não houve estudo de repetibilidade da extração; validação analítica incompleta do ELISA, com amostras pooladas e poucas repetições (o que pode subestimar a imprecisão); grupos de tamanhos desiguais; sem medida comportamental; coleta por escovação, com período de acúmulo de cortisol variável; pelo do corpo inteiro, sem avaliar local (pp. 4–5).",
+        "codigo": "N82",
+        "grupo": "Validação analítica de ELISA para cortisol no pelo de gatos (estresse crônico)",
+        "tipoEstudo": "estudo de validação analítica (29 gatos: 21 de abrigo e 8 de colônia universitária)",
+        "procedencia": "✔️ confirmada na fonte — autoria (conforme o cabeçalho), título, periódico, volume, fascículo, páginas, ano e DOI conferidos na primeira página.",
+        "porQueLer": "a medida de cortisol no pelo em gatos ainda está em validação analítica.",
+        "comoUsar": "Núcleo: 1, por proposta do acervo; não declarado pelos autores. Seção: marcadores fisiológicos de estresse (eixo HHA, cortisol). Argumento que sustenta: a medida de cortisol no pelo em gatos ainda está em validação analítica.",
+        "arquivo": "PDF/A_classificar/PMC11672360_Lamon_2025.pdf",
+        "referencia": "LAMON, Tennille K.; LIDBURY, Jonathan; GUADIANO II, Phillip; COLOMBO, Eduardo; BUDKE, Christine. Assessing chronic stress in cats: measuring hair cortisol using an ELISA. *Journal of Veterinary Diagnostic Investigation*, v. 37, n. 2, p. 217–222, 2025. DOI: 10.1177/10406387241309391.",
+        "status": "fichamento concluido",
+        "ano": "2025",
+        "titulo": "Assessing chronic stress in cats: measuring hair cortisol using an ELISA",
+        "nucleo": "Núcleo 1"
+    },
+    {
+        "fase": "Ler depois",
+        "fichamento": "N83 — Fichamento — Reconhecimento automático de dor em gatos.md",
+        "cautelas": "População restrita a fêmeas jovens, de uma única categoria de raça (SRD), na cirurgia de ovariohisterectomia; raça, idade, sexo e castração podem afetar a morfologia facial e o desempenho; a generalização depende de estudos futuros; dados menores que os disponíveis em humanos; ausência de verbalização como padrão-ouro (pp. 2; 5).",
+        "codigo": "N83",
+        "grupo": "Visão computacional para reconhecer dor em imagens faciais de gatos",
+        "tipoEstudo": "estudo de aprendizado de máquina com dados de 29 gatas (ovariohisterectomia)",
+        "procedencia": "✔️ confirmada na fonte — autoria, título, periódico, volume, número do artigo, ano e DOI conferidos na primeira página e no rodapé.",
+        "porQueLer": "IA já reconhece dor aguda facial em gatos em condições controladas; ainda não há evidência para dor urinária crônica nos artigos deste lote.",
+        "comoUsar": "Núcleo: 2, por proposta do acervo; não declarado pelos autores. Seção: tecnologia aplicada ao monitoramento felino (visão computacional); limites de generalização. Argumento que sustenta: IA já reconhece dor aguda facial em gatos em condições controladas; ainda não há evidência para dor urinária crônica nos artigos deste lote.",
+        "arquivo": "PDF/A_classificar/PMC9187730_Feighelstein_2022.pdf",
+        "referencia": "FEIGHELSTEIN, Marcelo; SHIMSHONI, Ilan; FINKA, Lauren R.; LUNA, Stelio P. L.; MILLS, Daniel S.; ZAMANSKY, Anna. Automated recognition of pain in cats. *Scientific Reports*, v. 12, art. 9575, 2022. DOI: 10.1038/s41598-022-13348-1.",
+        "status": "fichamento concluido",
+        "ano": "2022",
+        "titulo": "Automated recognition of pain in cats",
+        "nucleo": "Núcleo 2"
     }
 ];
