@@ -668,12 +668,6 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/Síndrome CIF",
-  "nome": "skad281.533",
-  "arquivo": "PDF/Síndrome CIF/skad281.533.pdf",
-  "kb": 81
- },
- {
-  "pasta": "PDF/Síndrome CIF",
   "nome": "Smit et al. 2023 Triaxial Accelerometers Cats",
   "arquivo": "PDF/Síndrome CIF/Smit et al. 2023 Triaxial Accelerometers Cats.pdf",
   "kb": 1340
