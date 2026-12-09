@@ -2123,5 +2123,39 @@ window.DADOS_INVENTARIO = [
         "ano": "2024",
         "titulo": "Automated Pipeline for Robust Cat Activity Detection Based on Deep Learning and Wearable Sensor Data",
         "nucleo": "Núcleo 2"
+    },
+    {
+        "fase": "Ler depois",
+        "fichamento": "N88 — Fichamento — BeRSTID monitoramento de comer e beber em gatos de abrigo.md",
+        "cautelas": "Erros por colocação de recursos (potes próximos entre si, recurso extra dentro da ROI, pote leve que o gato desloca); falhas de energia reduziram a cobertura; pelo longo pode ocultar o marcador; gato dentro da ROI sem usar o recurso gera detecção falsa; a precisão depende da posição dos recursos; é necessário refinar antes do uso rotineiro (pp. 2–5).",
+        "codigo": "N88",
+        "grupo": "Rastreamento por marcadores fiduciais 2D para monitorar comer e beber de gatos em abrigo",
+        "tipoEstudo": "estudo de validação de sistema de monitoramento (6 gatos em abrigo)",
+        "procedencia": "✔️ confirmada na fonte — autoria, título, periódico, volume, número do artigo, ano e DOI conferidos na primeira página e no rodapé.",
+        "porQueLer": "viabilidade de rastreamento individual de baixo custo; dependência da posição dos recursos.",
+        "comoUsar": "Núcleo: 2, por proposta do acervo; não declarado pelos autores. Seção: monitoramento comportamental e sensores de baixo custo; abrigo como contexto de estresse. Argumento que sustenta: viabilidade de rastreamento individual de baixo custo; dependência da posição dos recursos.",
+        "arquivo": "PDF/A_classificar/PMC9584257_Eagan_2022.pdf",
+        "referencia": "EAGAN, B. H.; EAGAN, B.; PROTOPOPOVA, A. Behaviour Real-Time Spatial Tracking Identification (BeRSTID) used for cat behaviour monitoring in an animal shelter. *Scientific Reports*, v. 12, art. 17585, 2022. DOI: 10.1038/s41598-022-22167-3.",
+        "status": "fichamento concluido",
+        "ano": "2022",
+        "titulo": "Behaviour Real-Time Spatial Tracking Identification (BeRSTID) used for Cat Behaviour Monitoring in an Animal Shelter",
+        "nucleo": "Núcleo 2"
+    },
+    {
+        "fase": "Ler depois",
+        "fichamento": "N89 — Fichamento — Análise automática da postura felina.md",
+        "cautelas": "Falta de validação contra instrumentos de dor, estresse e bem-estar; perda de quadros por oclusão e ponto de vista; a medida de curvatura é sensível a variações locais de forma; os erros se concentram em classes pouco representadas ou visualmente ambíguas (pp. 1; 16).",
+        "codigo": "N89",
+        "grupo": "Descritores de postura felina (cabeça, dorso, cauda) a partir de vídeo RGB de baixo custo",
+        "tipoEstudo": "desenvolvimento e avaliação de pipeline de visão computacional",
+        "procedencia": "✔️ confirmada na fonte — autoria, título, periódico, volume, número do artigo, ano e DOI conferidos no quadro de citação da primeira página.",
+        "porQueLer": "posturas podem ser descritas automaticamente com câmeras simples, com perda de dados em vídeo real.",
+        "comoUsar": "Núcleo: 2, por proposta do acervo; não declarado pelos autores. Seção: monitoramento comportamental por visão computacional; interpretabilidade. Argumento que sustenta: posturas podem ser descritas automaticamente com câmeras simples, com perda de dados em vídeo real.",
+        "arquivo": "PDF/A_classificar/PMC13574629_Bezerra_2026.pdf",
+        "referencia": "BEZERRA, Carlos Eduardo et al. Automated analysis of feline posture using deep learning and geometric modeling. *Frontiers in Veterinary Science*, v. 13, art. 1881772, 2026. DOI: 10.3389/fvets.2026.1881772.",
+        "status": "fichamento concluido",
+        "ano": "2026",
+        "titulo": "Automated analysis of feline posture using deep learning and geometric modeling",
+        "nucleo": "Núcleo 2"
     }
 ];
