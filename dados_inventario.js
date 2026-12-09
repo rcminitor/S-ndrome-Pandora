@@ -1851,5 +1851,39 @@ window.DADOS_INVENTARIO = [
         "ano": "2009",
         "titulo": "Developmental Influences on Medically Unexplained Symptoms",
         "nucleo": "Núcleo 1"
+    },
+    {
+        "fase": "Ler depois",
+        "fichamento": "N72 — Fichamento — Estresse e saúde felina.md",
+        "cautelas": "Os autores declaram que os dados atuais só sugerem a possibilidade e geram uma hipótese (p. 7), e que alguns mecanismos neurais ligando estresse psicossocial a alterações comportamentais e fisiológicas ainda são pouco claros (p. 2).",
+        "codigo": "N72",
+        "grupo": "Estresse, sensibilização do sistema central de resposta a ameaça e saúde felina",
+        "tipoEstudo": "revisão narrativa (artigo de revisão clínica)",
+        "procedencia": "🟡 parcialmente confirmada — autoria, título, periódico, volume, páginas, ano e DOI conferidos na primeira página; fascículo não consta no PDF.",
+        "porQueLer": "o modelo ameaça/controle para organizar a relação gato–ambiente.",
+        "comoUsar": "Núcleo: 1, por proposta do acervo; não declarado pelos autores. Também dialoga com o Núcleo 2. Seção: resposta ao estresse, sensibilização do sistema de ameaça e prevenção por manejo ambiental. Argumento que sustenta: o modelo ameaça/controle para organizar a relação gato–ambiente.",
+        "arquivo": "PDF/A_classificar/Stress and Feline Health.pdf",
+        "referencia": "BUFFINGTON, C. A. Tony; BAIN, Melissa. Stress and feline health. *Veterinary Clinics of North America: Small Animal Practice*, v. 50, p. 653–662, 2020. DOI: 10.1016/j.cvsm.2020.03.001. Fascículo: NÃO CONFIRMADO no PDF.",
+        "status": "fichamento concluido",
+        "ano": "2020",
+        "titulo": "Stress and Feline Health",
+        "nucleo": "Núcleo 1"
+    },
+    {
+        "fase": "Ler depois",
+        "fichamento": "N73 — Fichamento — Caracterização macro e histopatológica da cistite felina.md",
+        "cautelas": "Falta de informação clínica detalhada nos relatórios de necropsia; poucos casos com cultura de urina; casos de uma única instituição; exclusão de casos sem tecido em parafina pode ter gerado viés de seleção (p. 9). Os autores dizem que não foi possível diferenciar FIC de cistite bacteriana primária, porque lesões macro e histológicas se sobrepõem e não há marca histopatológica definitiva para FIC (p. 8), e que o estudo não permite concluir sobre progressão entre os padrões (p. 7).",
+        "codigo": "N73",
+        "grupo": "Padrões macroscópicos e histológicos da cistite felina em necropsias",
+        "tipoEstudo": "série de casos retrospectiva de necropsias (75 gatos, 11 anos)",
+        "procedencia": "✔️ confirmada na fonte — autoria, título, periódico, volume, páginas, ano e DOI conferidos na primeira página; o cabeçalho não traz número de fascículo.",
+        "porQueLer": "variedade de lesões vesicais na cistite felina e limites do diagnóstico histológico de FIC.",
+        "comoUsar": "Núcleo: 1, por proposta do acervo; não declarado pelos autores. Seção: base histórica, clínica e fisiológica; do achado local ao quadro multissistêmico (edema pulmonar, azotemia). Argumento que sustenta: variedade de lesões vesicais na cistite felina e limites do diagnóstico histológico de FIC.",
+        "arquivo": "PDF/A_classificar/Gross and histopathologic characterization of feline cystitis.pdf",
+        "referencia": "HARTMANN, Gabriela et al. Gross and histopathologic characterization of feline cystitis. *Journal of Comparative Pathology*, v. 230, p. 6–15, 2026. DOI: 10.1016/j.jcpa.2026.09.003.",
+        "status": "fichamento concluido",
+        "ano": "2026",
+        "titulo": "Gross and histopathologic characterization of feline cystitis",
+        "nucleo": "Núcleo 1"
     }
 ];
