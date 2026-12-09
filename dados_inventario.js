@@ -1885,5 +1885,39 @@ window.DADOS_INVENTARIO = [
         "ano": "2026",
         "titulo": "Gross and histopathologic characterization of feline cystitis",
         "nucleo": "Núcleo 1"
+    },
+    {
+        "fase": "Ler depois",
+        "fichamento": "N74 — Fichamento — Vias inflamatórias em FIC (resumo).md",
+        "cautelas": "O resumo não declara limitações. Observações do que consta: n = 4 vs 8; diferença de idade entre grupos; gatos idosos ao fim da vida; relatórios de necropsia indicam inflamação vesical e, em alguns, renal (p. 1).",
+        "codigo": "N74",
+        "grupo": "Sinalização inflamatória sistêmica em gatos com FIC (expressão gênica no sangue)",
+        "tipoEstudo": "resumo de congresso; estudo retrospectivo em colônia (4 gatos com cistite vs 8 controles)",
+        "procedencia": "🟡 parcialmente confirmada — autoria, título, periódico, volume, suplemento, página e identificador conferidos; ano e DOI não constam no PDF.",
+        "porQueLer": "no máximo, hipótese de ativação inflamatória circulante, a ser confirmada por estudo completo.",
+        "comoUsar": "Núcleo: 1, por proposta do acervo; não declarado pelos autores. Seção: inflamação e passagem de doença local a condição multissistêmica. Argumento que sustenta: no máximo, hipótese de ativação inflamatória circulante, a ser confirmada por estudo completo.",
+        "arquivo": "PDF/A_classificar/skad281.533.pdf",
+        "referencia": "TAVENER, Selena K.; EICHMAN, Rachel A.; PANICKAR, Kiran S. Activation of multiple inflammatory signaling pathways may contribute to the pathogenesis of idiopathic cystitis in felines (PSIX-9). *Journal of Animal Science*, v. 101, supl. 3, p. 449, resumo skad281.533. Ano: NÃO CONFIRMADO no PDF. DOI: NÃO CONFIRMADO (o PDF traz apenas o identificador \"skad281.533\").",
+        "status": "fichamento concluido",
+        "ano": "NAO CONFIRMADO",
+        "titulo": "Activation of Multiple Inflammatory Signaling Pathways May Contribute to the Pathogenesis of Idiopathic Cystitis in Felines (resumo de congresso)",
+        "nucleo": "Núcleo 1"
+    },
+    {
+        "fase": "Ler depois",
+        "fichamento": "N75 — Fichamento — Ciclo-oxigenases no trato urinário inferior de cães e gatos.md",
+        "cautelas": "Amostras pequenas, falta de padronização metodológica, ausência de controle de comorbidades e de estadiamento clínico, heterogeneidade de técnicas e critérios diagnósticos que dificulta comparações (pp. 8–9).",
+        "codigo": "N75",
+        "grupo": "Expressão de COX-1 e COX-2 no trato urinário inferior; inflamação na FIC",
+        "tipoEstudo": "revisão sistemática (PRISMA), 28 estudos",
+        "procedencia": "🟡 parcialmente confirmada — autoria, título, periódico, volume, páginas, ano e DOI conferidos na primeira página; fascículo não conferido no cabeçalho.",
+        "porQueLer": "a literatura sobre COX na uretra felina é escassa e vem de poucos estudos.",
+        "comoUsar": "Núcleo: 1, por proposta do acervo; não declarado pelos autores. Seção: inflamação e mediadores no trato urinário inferior; tratamento farmacológico. Argumento que sustenta: a literatura sobre COX na uretra felina é escassa e vem de poucos estudos.",
+        "arquivo": "PDF/A_classificar/Vet Pharm   Therapeutics - 2026 - Moraes - What Do We Know About Cyclooxygenases Expression in the Lower Urinary Tract of.pdf",
+        "referencia": "MORAES, Reiner Silveira de et al. What do we know about cyclooxygenases expression in the lower urinary tract of dogs and cats? A systematic review. *Journal of Veterinary Pharmacology and Therapeutics*, v. 49, p. 433–443, 2026. DOI: 10.1111/jvp.70090. Fascículo: o rodapé de download indica \"2026, 5\", mas o cabeçalho do artigo não traz número; NÃO CONFIRMADO.",
+        "status": "fichamento concluido",
+        "ano": "2026",
+        "titulo": "What Do We Know About Cyclooxygenases Expression in the Lower Urinary Tract of Dogs and Cats? A Systematic Review",
+        "nucleo": "Núcleo 1"
     }
 ];
