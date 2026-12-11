@@ -466,15 +466,31 @@
       return `<div style="margin-top:6px; padding:6px 8px; border-left:3px solid #d97706; background:rgba(217,119,6,0.08); font-size:0.8rem;">
         <strong>⚠ Revisar antes de citar:</strong> ${t.alertas.map(escapeHtml).join('; ')}
         <button class="secondary" style="padding:2px 8px; font-size:0.75rem; margin-left:6px;" onclick="copiarRevisao(${ref}, this)">Copiar para revisão no Claude</button>
+        <button class="secondary" style="padding:2px 8px; font-size:0.75rem; margin-left:4px;" onclick="colarRevisao(${ref})">Colar revisão do Claude</button>
       </div>`;
     }
 
     async function copiarRevisao(t, btn) {
       const txt = 'Revise esta tradução científica para o português do Brasil. Corrija só o que estiver errado; ' +
-        'não resuma nem acrescente; preserve números, siglas e citações. Devolva apenas a tradução corrigida.\n\n' +
+        'não resuma nem acrescente; preserve números, siglas e citações. Devolva apenas a tradução corrigida. ' +
+        'Se corrigiu algum TERMO técnico, acrescente ao final uma seção "### Glossário" com linhas "termo em inglês = termo em português".\n\n' +
         `ALERTAS DA CHECAGEM: ${t.alertas.join('; ')}\n\nORIGINAL:\n${t.texto_original || ''}\n\nTRADUÇÃO:\n${t.texto}`;
       try { await navigator.clipboard.writeText(txt); btn.textContent = 'Copiado ✓'; }
       catch (e) { btn.textContent = 'Não foi possível copiar'; }
+    }
+
+    async function colarRevisao(t) {
+      const resposta = prompt('Cole aqui a resposta do Claude (tradução corrigida e, se houver, a seção ### Glossário):');
+      if (!resposta || !resposta.trim()) return;
+      const r = await fetch('/traduzir/revisao', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ original: t.texto_original || '', resposta })
+      });
+      const d = await r.json();
+      if (!r.ok) return alert('Erro: ' + (d.detail || r.status));
+      t.texto = d.traducao; t.alertas = [];
+      renderizarResultados(); renderizarDossie();
+      if (d.aprendidos.length) alert('Glossário aprendeu: ' + d.aprendidos.join('; '));
     }
 
     async function revisarPreBanca() {

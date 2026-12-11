@@ -250,6 +250,28 @@ def _gravar_cache_trad(cache: dict) -> None:
     tmp.replace(_CACHE_TRAD)
 
 
+class RevisaoReq(BaseModel):
+    original: str
+    resposta: str
+
+
+@app.post("/traduzir/revisao")
+def aplicar_revisao_trecho(req: RevisaoReq):
+    """Etapa 2 no painel: aplica a correção colada do Claude, ensina o glossário e atualiza o cache."""
+    import re as _re
+    from traduzir_artigo import MODELO, aprender_glossario
+    from traduzir_lote import ler_glossario
+    aprendidos = aprender_glossario(req.resposta)
+    traducao = _re.split(r"^#{2,3}\s*Gloss[aá]rio\s*$", req.resposta, flags=_re.M | _re.I)[0].strip()
+    if not traducao:
+        raise HTTPException(status_code=400, detail="Resposta sem tradução corrigida.")
+    cache = _ler_cache_trad()
+    chave = hashlib.sha256(f"checagem-v2\n{MODELO}\n{ler_glossario()}\n{req.original}".encode("utf-8")).hexdigest()
+    cache[chave] = {"t": traducao, "alertas": [], "origem": "revisado"}
+    _gravar_cache_trad(cache)
+    return {"traducao": traducao, "aprendidos": aprendidos}
+
+
 @app.post("/traduzir")
 def traduzir_trechos(req: TraduzirReq):
     if not req.trechos:

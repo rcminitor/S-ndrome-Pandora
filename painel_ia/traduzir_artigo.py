@@ -147,6 +147,39 @@ def pares_glossario() -> list[tuple[str, str]]:
     return pares
 
 
+SECAO_APRENDIDOS = "# --- Aprendidos das revisões do Claude (a validar pelo Romulo; apague a linha que não quiser)"
+_LINHA_GLOS = re.compile(r"^\s*[-*]?\s*([A-Za-z][\w ()/'-]{1,80}?)\s*=\s*(\S[^=\n]{0,80}?)\s*$")
+
+
+def aprender_glossario(resposta: str) -> list[str]:
+    """Lê a seção '### Glossário' da resposta do Claude e acrescenta ao glossário os termos novos.
+
+    Não altera termo que já existe (o validado prevalece); só acrescenta origem ainda ausente."""
+    m = re.search(r"^#{2,3}\s*Gloss[aá]rio\s*$(.*?)(?=^#{2,3}\s|\Z)", resposta, re.S | re.M | re.I)
+    if not m:
+        return []
+    def norm(t: str) -> str:  # "behavior(s)", "behaviors" e "behavior" contam como o mesmo termo
+        return re.sub(r"\(s\)|s\b", "", t.lower()).strip()
+
+    existentes = {norm(o) for o, _ in pares_glossario()}
+    novos = []
+    for linha in m.group(1).splitlines():
+        lm = _LINHA_GLOS.match(linha)
+        if not lm:
+            continue
+        o, d = lm.group(1).strip(), lm.group(2).strip()
+        if norm(o) in existentes or o.lower() == d.lower():
+            continue
+        existentes.add(norm(o))
+        novos.append(f"{o} = {d}")
+    if novos:
+        txt = GLOSSARIO.read_text(encoding="utf-8").rstrip("\n")
+        if SECAO_APRENDIDOS not in txt:
+            txt += "\n\n" + SECAO_APRENDIDOS
+        GLOSSARIO.write_text(txt + "\n" + "\n".join(novos) + "\n", encoding="utf-8")
+    return novos
+
+
 def siglas_glossario() -> dict[str, str]:
     """Pares de sigla do glossário: 'cystitis (FIC) = cistite (CIF)' -> {'FIC': 'CIF'}."""
     pares = {}
@@ -397,6 +430,7 @@ def escrever_checagem_e_revisao(stem: str, blocos: list[dict], cache: dict) -> i
         "- Só vieram os blocos com ALERTA da checagem automática: resolva o problema apontado em cada um.\n\n"
         "FORMATO DA RESPOSTA: devolva SOMENTE os blocos que você alterou, cada um assim:\n\n"
         "### Bloco N\n<tradução corrigida completa do bloco>\n\n"
+        "Se corrigiu algum TERMO técnico (não frase), acrescente ao final:\n\n### Glossário\ntermo em inglês = termo em português\n\n"
         "Se nenhum bloco precisar de mudança, responda apenas: SEM ALTERAÇÕES.\n\n---\n"
     )
     partes = [instr]
@@ -419,7 +453,10 @@ def aplicar_revisao(stem: str) -> int:
     cache_f = TRAB / stem / "blocos.json"
     cache = json.loads(cache_f.read_text(encoding="utf-8"))
     n = 0
-    for m in re.finditer(r"^### Bloco (\d+)[^\n]*\n(.*?)(?=^### Bloco \d+|\Z)", txt, re.S | re.M):
+    aprendidos = aprender_glossario(txt)
+    if aprendidos:
+        print(f"{len(aprendidos)} termo(s) novo(s) no glossário: " + "; ".join(aprendidos))
+    for m in re.finditer(r"^### Bloco (\d+)[^\n]*\n(.*?)(?=^### Bloco \d+|^#{2,3}\s*Gloss|\Z)", txt, re.S | re.M | re.I):
         k, novo = m.group(1), re.sub(r"\n-{3,}\s*$", "", m.group(2).strip()).strip()
         if k in cache and novo:
             cache[k].update({"t": novo, "origem": "revisado", "alertas": []})
