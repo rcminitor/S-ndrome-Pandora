@@ -99,12 +99,17 @@ def dividir_texto(texto: str, max_chars: int = CHUNK_MAX_CHARS, overlap: int = C
     return [p for p in partes if len(p) > 40]
 
 
+VERSAO_EXTRACAO = "ordem-leitura-v1"
+
+
 def extrair_paginas_pdf(caminho_pdf: Path) -> list[tuple[int, str]]:
     """Extrai texto página por página preservando o número da página do PDF."""
     pdftotext = shutil.which("pdftotext")
     if pdftotext:
         proc = subprocess.run(
-            [pdftotext, "-layout", str(caminho_pdf), "-"],
+            # Sem -layout: o modo padrão segue a ordem de leitura e não mistura
+            # as linhas de artigos em duas colunas (o -layout as punha lado a lado).
+            [pdftotext, "-enc", "UTF-8", str(caminho_pdf), "-"],
             capture_output=True,
             text=True,
             encoding="utf-8",
@@ -212,7 +217,8 @@ def _indexar_tudo(callback: Callable[[str], None] | None = None) -> dict:
         ativos_rel.add(rel)
 
         try:
-            file_hash = sha256_arquivo(caminho)
+            # A versão do extrator entra no hash: mudar a extração reindexa tudo uma vez.
+            file_hash = f"{sha256_arquivo(caminho)}:{VERSAO_EXTRACAO}"
             row = conn.execute(
                 "SELECT id, sha256 FROM documentos WHERE caminho_relativo = ?",
                 (rel,),
