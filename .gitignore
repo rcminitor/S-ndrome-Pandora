@@ -23,3 +23,18 @@ painel_ia/*.log
 painel_ia/notebooklm_md/
 painel_ia/*_padrao.txt
 painel_ia/__pycache__/
+
+# Dados locais do computador: nunca vão ao GitHub (repositório público)
+_local/
+.env
+**/.env
+**/.env.*
+!**/.env.example
+*.npy
+*.db
+*.sqlite
+.chroma_db/
+Traducoes_GPU/
+*.docx
+*.pdf
+!**/.env.exemplo
