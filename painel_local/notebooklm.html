@@ -7,9 +7,10 @@ body{font:16px/1.6 system-ui;background:#f7f6f2;color:#252433;max-width:900px;ma
 <a href="/">← Painel de estudo</a><h1>NotebookLM</h1>
 <p>Consulte as fontes do seu caderno. Pro é a conta principal; Plus é escolhida manualmente.</p>
 <section><label>Conta <select id="conta"><option value="pro">Pro — principal</option><option value="plus">Plus — opcional</option></select></label>
-<p class="muted">Faça login uma vez no computador com o comando do perfil selecionado:</p><pre id="login"></pre>
-<button id="verificar">Verificar conexão</button><button id="listar">Listar meus cadernos</button><div id="cadernos"></div>
-<label for="caderno">Link ou ID do caderno</label><input id="caderno" placeholder="Cole o link do caderno da tese"><button id="salvar">Vincular caderno</button>
+<p id="identidade" class="muted">Verificando conta…</p><div id="semLogin" hidden><p class="muted">Este perfil ainda não tem login. Rode uma vez no computador:</p><pre id="login"></pre></div>
+<p id="vinculado"></p>
+<button id="listar">Trocar caderno</button><div id="cadernos"></div>
+<details><summary>Colar link manualmente</summary><label for="caderno">Link ou ID do caderno</label><input id="caderno" placeholder="Cole o link do caderno da tese"><button id="salvar">Vincular caderno</button><button id="verificar">Verificar conexão</button></details>
 </section><section><label for="prompt">Sua pergunta ou prompt</label><textarea id="prompt" rows="5" placeholder="Com base nas fontes, explique… Cite as fontes e indique as limitações."></textarea>
 <button id="perguntar">Perguntar ao caderno</button><p id="status" role="status"></p><pre id="resposta"></pre><div id="referencias"></div>
 <p class="muted">A pergunta é enviada ao Google e pode continuar a conversa existente no caderno. PDFs não são enviados automaticamente. Áudio e imagens serão uma etapa posterior.</p></section>
@@ -20,7 +21,10 @@ const $=s=>document.querySelector(s); let cfg={cadernos:{pro:'',plus:''}};
 const artigo = new URLSearchParams(location.search).get('artigo');
 if(artigo){const aviso=document.createElement('p');aviso.textContent='Consulta vinculada ao artigo: '+artigo.split(':').slice(1).join(':')+'. O vínculo organiza o histórico; não envia o PDF nem limita automaticamente as fontes do caderno.';$('#prompt').before(aviso);}
 async function api(acao,d){const r=await fetch('/api/notebooklm/'+acao,d?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}:{});const v=await r.json();if(!r.ok)throw Error(v.erro||'Falha na conexão');return v;}
-function selecionar(){$('#caderno').value=cfg.cadernos[$('#conta').value]||'';$('#login').textContent='notebooklm -p pandora-'+$('#conta').value+' login --browser chrome';$('#cadernos').replaceChildren();$('#resposta').textContent='';$('#referencias').textContent='';$('#status').textContent='';$('#consultaSalva').textContent='';carregarHistorico();}
+const emails={};
+async function identificar(conta){if(!(conta in emails)){try{emails[conta]=(await api('identidade',{conta})).email;}catch(e){emails[conta]=null;}const o=$('#conta option[value="'+conta+'"]');if(emails[conta])o.textContent=(conta==='pro'?'Pro':'Plus')+' — '+emails[conta];}if(conta!==$('#conta').value)return;$('#identidade').textContent=emails[conta]?'Conta Google deste perfil: '+emails[conta]:'Sem login neste perfil.';$('#semLogin').hidden=!!emails[conta];}
+function mostrarVinculo(){const id=cfg.cadernos[$('#conta').value];$('#vinculado').textContent=id?'Caderno vinculado: '+(cfg.titulos?.[id]||id)+' — https://notebooklm.google.com/notebook/'+id:'Nenhum caderno vinculado. Clique em Trocar caderno e escolha um.';}
+function selecionar(){$('#caderno').value=cfg.cadernos[$('#conta').value]||'';$('#login').textContent='notebooklm -p pandora-'+$('#conta').value+' login --browser chrome';identificar($('#conta').value);mostrarVinculo();$('#cadernos').replaceChildren();$('#resposta').textContent='';$('#referencias').textContent='';$('#status').textContent='';$('#consultaSalva').textContent='';carregarHistorico();}
 async function carregarHistorico(){const conta=$('#conta').value;try{const d=await api('historico?conta='+conta);if(conta!==$('#conta').value)return;$('#historico').replaceChildren();$('#histStatus').textContent=d.itens.length?'':'Nenhuma consulta salva nesta conta.';for(const item of d.itens){const b=document.createElement('button');b.textContent=new Date(item.data).toLocaleString('pt-BR')+' — '+item.prompt.slice(0,90);b.onclick=async()=>{try{const r=await api('historico/'+item.id);if(conta!==$('#conta').value)return;$('#consultaSalva').textContent='Conta: '+r.conta+'\nCaderno: '+r.caderno+'\nData: '+r.data+'\n\nPergunta\n'+r.prompt+'\n\nResposta\n'+r.answer+'\n\nReferências\n'+JSON.stringify(r.references,null,2);}catch(e){$('#histStatus').textContent=e.message;}};$('#historico').append(b);}}catch(e){$('#histStatus').textContent=e.message;}}
 $('#atualizarHistorico').onclick=carregarHistorico;
 async function salvos(){const conta=$('#conta').value;try{const d=await api('importados?conta='+conta);if(conta!==$('#conta').value)return;$('#materiaisSalvos').replaceChildren();for(const m of d.itens){const div=document.createElement('div'),a=document.createElement('a');a.textContent=m.titulo+' ('+m.tipo+')';a.href='/api/notebooklm/importados/'+m.id;a.target='_blank';a.rel='noopener';div.append(a);if(m.tipo==='audio'){const audio=document.createElement('audio');audio.controls=true;audio.preload='none';audio.src=a.href;div.append(document.createElement('br'),audio);}$('#materiaisSalvos').append(div);}if(!d.itens.length)$('#materiaisSalvos').textContent='Nenhum material importado nesta conta.';}catch(e){$('#materialStatus').textContent=e.message;}}
@@ -28,11 +32,11 @@ $('#buscarMateriais').onclick=async()=>{const conta=$('#conta').value;$('#buscar
 $('#conta').addEventListener('change',()=>{$('#materiaisRemotos').replaceChildren();salvos();});salvos();
 async function agir(acao){const conta=$('#conta').value;const botoes=document.querySelectorAll('button,select');botoes.forEach(b=>b.disabled=true);$('#status').textContent='Aguarde…';try{
 const d=await api(acao,{conta,caderno:$('#caderno').value,prompt:$('#prompt').value,artigo});
-if(acao==='salvar'){cfg=await api('config');$('#status').textContent='Caderno vinculado.';}
+if(acao==='salvar'){cfg=await api('config');mostrarVinculo();$('#status').textContent='Caderno vinculado.';}
 if(acao==='verificar')$('#status').textContent='Conexão validada para este perfil.';
-if(acao==='listar'){$('#cadernos').replaceChildren();for(const n of d.notebooks||[]){const b=document.createElement('button');b.textContent=n.title||n.id;b.onclick=()=>{$('#caderno').value=n.id;};$('#cadernos').append(b);}$('#status').textContent='Selecione um caderno e clique em Vincular caderno.';}
+if(acao==='listar'){$('#cadernos').replaceChildren();for(const n of d.notebooks||[]){const b=document.createElement('button');b.textContent=n.title||n.id;b.onclick=async()=>{try{await api('salvar',{conta,caderno:n.id,titulo:n.title||''});cfg.cadernos[conta]=n.id;(cfg.titulos??={})[n.id]=n.title||n.id;$('#caderno').value=n.id;$('#cadernos').replaceChildren();mostrarVinculo();$('#status').textContent='Caderno vinculado.';}catch(e){$('#status').textContent=e.message;}};$('#cadernos').append(b);}$('#status').textContent='Clique no caderno da tese para vinculá-lo.';}
 if(acao==='perguntar'){$('#resposta').textContent=d.answer||'';$('#referencias').textContent=(d.references||[]).map(r=>'Fonte '+(r.citation_number||'')+': '+(r.source_id||'')).join('\n');$('#status').textContent=d.aviso||'Resposta recebida e salva no cofre.';carregarHistorico();}
 }catch(e){$('#status').textContent=e.message;}finally{botoes.forEach(b=>b.disabled=false);}}
 for(const a of ['salvar','verificar','listar','perguntar'])$('#'+a).onclick=()=>agir(a);
-$('#conta').onchange=selecionar;api('config').then(d=>{cfg=d;selecionar();}).catch(e=>$('#status').textContent=e.message);
+$('#conta').onchange=selecionar;api('config').then(d=>{cfg=d;identificar(d.principal==='pro'?'plus':'pro');selecionar();}).catch(e=>$('#status').textContent=e.message);
 </script></html>

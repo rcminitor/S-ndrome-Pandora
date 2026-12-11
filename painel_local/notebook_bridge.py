@@ -245,7 +245,7 @@ def ler_config():
 def operar(acao):
     d = request.get_json()
     conta = d.get("conta", "pro")
-    if conta not in PERFIS or acao not in ("salvar", "verificar", "listar", "perguntar", "materiais", "importar"):
+    if conta not in PERFIS or acao not in ("identidade", "salvar", "verificar", "listar", "perguntar", "materiais", "importar"):
         return jsonify(erro="Conta ou ação inválida."), 400
     if not TRAVAS[conta].acquire(blocking=False):
         return jsonify(erro="Esta conta já tem uma consulta em andamento. Aguarde."), 409
@@ -255,11 +255,21 @@ def operar(acao):
             with TRAVA_CONFIG:
                 cfg = configuracao()
                 cfg["cadernos"][conta] = ident
+                titulo = str(d.get("titulo", "")).strip()[:200]
+                if titulo:
+                    cfg.setdefault("titulos", {})[ident] = titulo
                 CONFIG.parent.mkdir(parents=True, exist_ok=True)
                 tmp = CONFIG.with_suffix(".tmp")
                 tmp.write_text(json.dumps(cfg), encoding="utf-8")
                 tmp.replace(CONFIG)
             return jsonify(ok=True)
+        if acao == "identidade":
+            # Só lê o arquivo de login local; não consulta o Google.
+            try:
+                info = executar(conta, ["auth", "check", "--json"])
+            except RuntimeError:
+                return jsonify(email=None)
+            return jsonify(email=(info.get("account") or {}).get("email") if info.get("status") == "ok" else None)
         autenticar(conta)
         if acao == "verificar":
             return jsonify(ok=True)
