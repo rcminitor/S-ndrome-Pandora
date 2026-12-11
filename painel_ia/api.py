@@ -272,7 +272,7 @@ def traduzir_trechos(req: TraduzirReq):
             traducoes.append(t.texto)
             alertas_lista.append([])
             continue
-        chave = hashlib.sha256(f"{MODELO}\n{glossario}\n{t.texto}".encode("utf-8")).hexdigest()
+        chave = hashlib.sha256(f"checagem-v2\n{MODELO}\n{glossario}\n{t.texto}".encode("utf-8")).hexdigest()
         if chave in cache:
             traducoes.append(cache[chave]["t"])
             alertas_lista.append(cache[chave]["alertas"])

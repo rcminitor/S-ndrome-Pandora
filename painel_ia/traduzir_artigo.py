@@ -204,11 +204,46 @@ SISTEMA_EXTRA = (
 )
 
 
+# Checagem de sentido (local, sem token): bge-m3 compara original e tradução, e um léxico
+# de direção pega inversões (aumentou/reduziu) que a similaridade sozinha deixa passar.
+# Limite calibrado em 11/12/2026 com 9 pares: certos 0,877–0,896; errados 0,52–0,83.
+LIMITE_SENTIDO = 0.85
+_DIRECAO = {  # grupo: (palavras em inglês, radicais em português)
+    "aumento": (r"increas\w*|higher|elevat\w*|greater|more|rais\w*",
+                r"aument\w*|maior\w*|mais|elevad\w*|elev\w*"),
+    "redução": (r"decreas\w*|reduc\w*|lower(?! urinary)|less|fewer|declin\w*",
+                r"reduz\w*|redu\w*|diminu\w*|menor\w*|menos|queda|caiu"),
+    "negação": (r"\bnot\b|\bno\b|\bnever\b|without|n't",
+                r"\bnão\b|\bnenhum\w*|\bnunca\b|\bsem\b"),
+}
+
+
+def checar_sentido(orig: str, trad: str) -> list[str]:
+    alertas = []
+    lo, lt = orig.lower(), trad.lower()
+    for nome, (en, pt) in _DIRECAO.items():
+        n_en, n_pt = len(re.findall(en, lo)), len(re.findall(pt, lt))
+        if n_en and not n_pt:
+            alertas.append(f"sentido: o original indica {nome} e a tradução não")
+        elif n_pt and not n_en:
+            alertas.append(f"sentido: a tradução indica {nome} que o original não tem")
+    try:
+        from indexar import gerar_embedding
+        sim = float(gerar_embedding(orig) @ gerar_embedding(trad))
+        if sim < LIMITE_SENTIDO:
+            alertas.append(f"sentido possivelmente diferente do original (similaridade {sim:.2f})")
+    except Exception:
+        pass  # sem bge-m3 a checagem de números/siglas continua valendo
+    return alertas
+
+
 def traduzir_bloco(orig: str, sistema: str, glos, dica: str = "") -> tuple[str, list[str]]:
     protegido, lista = proteger(orig)
     saida = " ".join(traduzir_pagina_com_reset(p, sistema + dica) for p in pedacos(protegido))
     saida = restaurar(saida, lista)
-    return saida, checar(orig, saida, glos)
+    with reservar("checagem de sentido", GRANDE):  # bge-m3 cabe ao lado do qwen já carregado
+        sentido = checar_sentido(orig, saida)
+    return saida, checar(orig, saida, glos) + sentido
 
 
 def traduzir_blocos(stem: str, blocos: list[dict]) -> dict:
