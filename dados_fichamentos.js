@@ -1,6 +1,6 @@
 // Gerado pelo Painel de Estudo (painel_local/fichamentos.py) a partir de Fichamentos\ do cofre.
 window.DADOS_FICHAMENTOS = {
- "atualizado": "2026-12-11T07:24",
+ "atualizado": "2026-12-11T07:33",
  "fichamentos": [
   {
    "codigo": "1",
