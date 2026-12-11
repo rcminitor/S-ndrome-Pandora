@@ -4,7 +4,10 @@ Ferramentas expostas aos agentes (Claude, ChatGPT, Gemini, Perplexity), todas lo
   - listar_pdfs(pasta)            lista PDFs do cofre
   - traduzir_pdf(caminho, direcao) gera rascunho de tradução em Traducoes_GPU/
   - traduzir_texto(texto, direcao) traduz um trecho curto
-  - buscar_memoria(consulta, n)    busca trechos em 00_Memoria_IA e Fontes
+  - buscar_memoria(consulta, n)    busca no índice do Painel IA (porta 8000): PDFs e notas do cofre
+
+Arquitetura única (decisão de 11/12/2026): a busca usa só o índice do Painel IA
+(painel_ia/indexar.py). O índice Chroma separado de gpu_memory.py foi descontinuado.
 
 direcao: "en-pt" (inglês → português) ou "pt-en" (português → inglês).
 
@@ -20,6 +23,7 @@ import gpu_memory as gm
 
 ROOT = gm.ROOT
 SAIDA_DIR = ROOT / "Traducoes_GPU"
+PAINEL_IA_URL = "http://127.0.0.1:8000"
 LIMITE_BLOCO = 3000  # caracteres por bloco enviado ao modelo
 
 DIRECOES = {
@@ -92,7 +96,12 @@ def dividir_blocos(texto: str, limite: int = LIMITE_BLOCO) -> list[str]:
 
 
 def _traduzir_bloco(bloco: str, direcao: str) -> str:
-    return gm.ask_gpu(f"{DIRECOES[direcao]}\n\nTexto:\n{bloco}", system=montar_system())
+    saida = gm.ask_gpu(f"{DIRECOES[direcao]}\n\nTexto:\n{bloco}", system=montar_system()).strip()
+    # O modelo às vezes repete o rótulo do prompt no início do bloco (visto no teste de 11/12/2026).
+    for rotulo in ("Texto:", "Text:", "Tradução:", "Translation:"):
+        if saida.startswith(rotulo):
+            saida = saida[len(rotulo):].lstrip()
+    return saida
 
 
 @mcp.tool()
@@ -143,15 +152,21 @@ def traduzir_pdf(caminho: str, direcao: str) -> str:
 
 @mcp.tool()
 def buscar_memoria(consulta: str, n: int = 5) -> str:
-    """Busca os trechos mais parecidos com a consulta na memória indexada (00_Memoria_IA e Fontes)."""
-    col = gm.get_collection()
-    res = col.query(query_embeddings=[gm.get_embedding(consulta)], n_results=n)
-    docs = res.get("documents", [[]])[0]
-    metas = res.get("metadatas", [[]])[0]
-    if not docs:
-        return "Nenhum trecho encontrado. Rode 'indexar' primeiro."
+    """Busca os trechos mais parecidos com a consulta no índice do Painel IA (PDFs e notas do cofre)."""
+    import requests
+
+    try:
+        r = requests.post(f"{PAINEL_IA_URL}/buscar", json={"pergunta": consulta, "top_k": n}, timeout=120)
+        r.raise_for_status()
+    except requests.RequestException as exc:
+        return f"Painel IA desligado ou com erro ({exc}). Ligue com 'Ligar Painel IA.bat'."
+    itens = r.json().get("resultados", [])
+    if not itens:
+        return "Nenhum trecho encontrado."
     return "\n\n".join(
-        f"[{i}] {meta['source']}\n{doc}" for i, (doc, meta) in enumerate(zip(docs, metas), 1)
+        f"[{i}] {it.get('codigo') or '-'} · {it.get('caminho_relativo')} · p. {it.get('pagina')} "
+        f"· {it.get('procedencia', '')}\n{it.get('texto', '')}"
+        for i, it in enumerate(itens, 1)
     )
 
 

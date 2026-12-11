@@ -38,3 +38,6 @@ Traducoes_GPU/
 *.docx
 *.pdf
 !**/.env.exemplo
+
+painel_ia/painel_ia.log
+painel_ia/painel_ia_saida.log

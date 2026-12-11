@@ -11,6 +11,8 @@ catch {
     Start-Sleep -Seconds 3
 }
 
-# Sobe a API escondida (pythonw = sem janela)
-Start-Process pythonw -ArgumentList '-m','uvicorn','api:app','--host','127.0.0.1','--port','8000' `
-    -WorkingDirectory $pasta -WindowStyle Hidden
+# Sobe a API escondida. Usa python (não pythonw): sem console o uvicorn cai ao gravar o log.
+# O log vai para painel_ia\painel_ia.log.
+Start-Process python -ArgumentList '-m','uvicorn','api:app','--host','127.0.0.1','--port','8000' `
+    -WorkingDirectory $pasta -WindowStyle Hidden `
+    -RedirectStandardError (Join-Path $pasta 'painel_ia.log') -RedirectStandardOutput (Join-Path $pasta 'painel_ia_saida.log')

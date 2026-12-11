@@ -21,7 +21,9 @@ VAULT_DIR = Path(
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
 EMBED_MODEL = os.environ.get("PANDORA_EMBED_MODEL", "bge-m3")
-LLM_MODEL_ENV = os.environ.get("PANDORA_LLM_MODEL", "")
+# Um único modelo grande para tudo (Tutor, auditoria, tradução): a RTX 5060 Ti tem 16 GB
+# e dois modelos de 14b (~9 GB cada) não cabem juntos. Decisão do Romulo em 11/12/2026.
+LLM_MODEL_ENV = os.environ.get("PANDORA_LLM_MODEL", "qwen2.5:14b")
 
 # Pastas do cofre que serão indexadas (apenas leitura)
 PASTAS_PDF = [VAULT_DIR / "PDF"]

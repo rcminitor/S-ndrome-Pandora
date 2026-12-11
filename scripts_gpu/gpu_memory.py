@@ -1,3 +1,9 @@
+"""Funções de apoio à GPU (Ollama) usadas pelo servidor_mcp.py: ask_gpu, extrair_texto.
+
+DESCONTINUADO em 11/12/2026: o índice Chroma próprio (indexar_cofre, buscar,
+compilar_pdf_memoria, monitorar). A busca do projeto é só a do Painel IA
+(painel_ia/indexar.py). O código antigo fica aqui só como registro.
+"""
 import os
 import sys
 import time

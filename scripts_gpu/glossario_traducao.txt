@@ -28,6 +28,21 @@ cortisol = cortisol
 welfare = bem-estar
 pheromone(s) = feromônio(s)
 
+# --- Estatística e métodos (acrescentado em 11/12/2026 após teste real com a carta do escore de Brier;
+#     formas conferidas por contagem no cofre: "escore de Brier" 41x, "acurácia" 81x, "dados ausentes" 116x)
+Brier score = escore de Brier
+proper scoring rule = regra de escore própria
+accuracy = acurácia
+precision = precisão
+sharpness = nitidez
+calibration = calibração
+missing data = dados ausentes
+latent class analysis (LCA) = análise de classes latentes (LCA)
+mixture model(s) = modelo(s) de mistura
+posterior distribution = distribuição a posteriori
+prior distribution = distribuição a priori
+label switching = label switching (troca de rótulos)
+
 # --- Ambiente e manejo
 multimodal environmental modification (MEMO) = modificação ambiental multimodal (MEMO)
 environmental enrichment = enriquecimento ambiental

@@ -186,7 +186,7 @@ def _modelo_preferido(info: dict) -> str:
         escolhido = modelo_cfg.read_text(encoding="utf-8").strip()
         if escolhido:
             return escolhido
-    return info.get("llm_modelo") or "qwen2.5-coder:14b"
+    return info.get("llm_modelo") or "qwen2.5:14b"
 
 
 def disparar_sync_background(biblioteca_dir: Path | None = None) -> bool:
