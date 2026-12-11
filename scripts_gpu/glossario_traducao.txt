@@ -86,3 +86,7 @@ domestic cat(s) = gato(s) doméstico(s)
 ! na label switching => no label switching
 ! a label switching => o label switching
 ! pela label switching => pelo label switching
+! calibragem => calibração
+! calibragens => calibrações
+! calibragem da confiabilidade => calibração da confiança
+reliability diagram = diagrama de confiabilidade

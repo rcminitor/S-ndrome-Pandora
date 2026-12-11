@@ -78,6 +78,8 @@ _INICIO_REF = re.compile(
     r"^\s*\[\d+\]\s|^\s*\d+\.\s+[A-Z][a-zA-Z'\- ]+,"
     r"|^\s*[A-Z][\w'\-]+(?: [A-Z][\w'\-]+)*, (?:[A-Z]\.\s?)+.{0,200}?\((?:1[89]|20)\d{2}[a-z]?\)"
     r"|^\s*[Ð—–]+\s*\((?:1[89]|20)\d{2}"
+    # Sobrenome, Nome, ... 2015. (ICML/NeurIPS); só vale já dentro de uma lista de referências
+    r"|^\s*[A-Z][\w'\-]+, [A-Z][\w.'\-]*.*\b(?:1[89]|20)\d{2}[a-z]?(?:\.|\s*$)"
 )
 _FIM_ABREV = re.compile(r"\b[A-Z]\.\s*$|,\s*$")
 _CABECALHO = re.compile(r"^\f?\s*(?:\d{1,4}\s+\S.{0,80}|\S.{0,80}\s\d{1,4})\s*$")  # cabeçalho corrido com nº de página
@@ -91,7 +93,8 @@ def segmentar(texto: str) -> list[tuple[str, str]]:
     segs: list[tuple[str, list[str]]] = [("corpo", [])]
     em_refs = False
     aberta = False  # entrada de referência ainda sem fechar (quebra de linha do PDF)
-    for linha in texto.splitlines():
+    linhas = texto.splitlines()
+    for i, linha in enumerate(linhas):
         if _TITULO_REFS.match(linha):
             segs.append(("refs", [linha]))
             em_refs, aberta = True, False
@@ -100,7 +103,9 @@ def segmentar(texto: str) -> list[tuple[str, str]]:
             if not linha.strip() or _CABECALHO.match(linha):
                 segs[-1][1].append(linha)  # linha em branco ou cabeçalho de página no meio da lista
                 continue
-            if _INICIO_REF.match(linha) or aberta or linha.strip().lower().startswith("doi:"):
+            seguinte = next((l for l in linhas[i + 1:] if l.strip()), "")
+            if (_INICIO_REF.match(linha) or aberta or linha.strip().lower().startswith("doi:")
+                    or _INICIO_REF.match(seguinte)):  # cabeçalho de página entre duas referências
                 segs[-1][1].append(linha)
                 # "J. R." no fim da linha é abreviatura de periódico quebrada, não fim de entrada.
                 aberta = not _FIM_REF.search(linha) or bool(_FIM_ABREV.search(linha))
