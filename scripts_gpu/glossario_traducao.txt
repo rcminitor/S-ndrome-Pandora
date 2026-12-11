@@ -1,14 +1,14 @@
 # Glossário de tradução (um termo por linha: origem = destino)
 # Linhas com # são ignoradas. Usado por painel_ia\traduzir_lote.py e scripts_gpu\servidor_mcp.py.
 # Base: a forma que o próprio cofre mais usa (Fichamentos, Notas, Fontes), contada em 11/12/2026.
-# Ainda falta o Romulo revisar. Onde o cofre varia, vale a forma mais frequente.
+# VALIDADO pelo Romulo em 11/12/2026. Termos em inglês mantidos de propósito são decisão dele.
 
 # --- Doença e diagnóstico
 Pandora syndrome = síndrome de Pandora
 feline idiopathic cystitis (FIC) = cistite idiopática felina (CIF)
 idiopathic cystitis = cistite idiopática
 interstitial cystitis = cistite intersticial
-feline lower urinary tract disease (FLUTD) = doença do trato urinário inferior dos felinos (FLUTD)
+feline lower urinary tract disease (FLUTD) = doença do trato urinário inferior felino (FLUTD)
 lower urinary tract signs = sinais do trato urinário inferior
 urethral obstruction = obstrução uretral
 hematuria = hematúria
@@ -31,17 +31,17 @@ pheromone(s) = feromônio(s)
 # --- Estatística e métodos (acrescentado em 11/12/2026 após teste real com a carta do escore de Brier;
 #     formas conferidas por contagem no cofre: "escore de Brier" 41x, "acurácia" 81x, "dados ausentes" 116x)
 Brier score = escore de Brier
-proper scoring rule = regra de escore própria
+proper scoring rule = proper scoring rule
 accuracy = acurácia
 precision = precisão
-sharpness = nitidez
+sharpness = sharpness
 calibration = calibração
 missing data = dados ausentes
 latent class analysis (LCA) = análise de classes latentes (LCA)
 mixture model(s) = modelo(s) de mistura
 posterior distribution = distribuição a posteriori
 prior distribution = distribuição a priori
-label switching = label switching (troca de rótulos)
+label switching = label switching
 
 # --- Ambiente e manejo
 multimodal environmental modification (MEMO) = modificação ambiental multimodal (MEMO)
