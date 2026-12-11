@@ -2,6 +2,8 @@
 """Configurações do sistema local de estudo Síndrome de Pandora."""
 
 import os
+os.environ.setdefault("NO_PROXY", "127.0.0.1,localhost")
+os.environ.setdefault("no_proxy", "127.0.0.1,localhost")
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent

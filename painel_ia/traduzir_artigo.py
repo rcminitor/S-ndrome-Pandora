@@ -1,0 +1,488 @@
+# -*- coding: utf-8 -*-
+"""Tradução de artigos do acervo: Marker (PDF -> Markdown com LaTeX) + Ollama (GPU)
++ checagem automática + arquivo de revisão para o ChatGPT + PDF em LaTeX (Tectonic).
+
+Fluxo (máximo de 5 artigos por rodada; nada é traduzido sem você rodar):
+  python traduzir_artigo.py --pasta Relevantes        # traduz os próximos 5 pendentes
+  python traduzir_artigo.py "C:\\caminho\\artigo.pdf"   # só este artigo
+  python traduzir_artigo.py --aplicar <nome>          # aplica <nome>_REVISADO.md (do ChatGPT) e refaz o PDF
+  python traduzir_artigo.py --montar <nome>           # só refaz .md/.tex/.pdf a partir dos blocos
+
+Saída em <cofre>\\Traducoes_GPU\\ : <nome>.pdf, <nome>.pt.md, <nome>.tex,
+<nome>_checagem.md (alertas automáticos) e <nome>_PARA_REVISAO.md (para colar no ChatGPT).
+Estado de cada artigo em _estado.json. Tradução automática: serve para LER; confira no PDF
+antes de citar.
+"""
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import time
+from datetime import date
+from pathlib import Path
+
+import requests
+
+from config import OLLAMA_URL
+from traduzir_lote import (GLOSSARIO, MODELO, SAIDA, ja_em_portugues, ler_glossario,
+                           listar, montar_sistema, reiniciar_modelo,
+                           traduzir_pagina_com_reset)
+from indexar import extrair_paginas_pdf
+import gpu_segura as gpu
+
+MARKER = Path(r"C:\Users\rcmin\Ferramentas\marker-venv\Scripts\marker_single.exe")
+TECTONIC = Path(r"C:\Users\rcmin\Ferramentas\tectonic\tectonic.exe")
+TRAB = SAIDA / "_trabalho"
+ESTADO = SAIDA / "_estado.json"
+LIMITE_PADRAO = 5
+MAX_BLOCO = 2800
+
+REFS = re.compile(r"^#+\s*\**\s*(references|bibliography|literature cited|works cited|referências)\b", re.I)
+PROT = re.compile(r"\$\$.+?\$\$|\$[^$\n]+?\$|!\[[^\]]*\]\([^)]*\)", re.S)
+HOLD = re.compile(r"\[\[\s*M\s*(\d+)\s*\]\]")
+
+
+# ───────────────────────── estado ─────────────────────────
+def ler_estado() -> dict:
+    return json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {}
+
+
+def gravar_estado(est: dict) -> None:
+    ESTADO.write_text(json.dumps(est, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+# ───────────────────────── extração (Marker) ─────────────────────────
+def extrair_markdown(pdf: Path) -> Path:
+    destino = TRAB / pdf.stem / f"{pdf.stem}.md"
+    if destino.exists():
+        return destino
+    TRAB.mkdir(parents=True, exist_ok=True)
+    descarregar_ollama()
+    gpu.esperar_vram_livre()  # nada pesado na placa antes do Marker
+    env = dict(os.environ, HF_HUB_OFFLINE="1", PYTHONIOENCODING="utf-8",
+               LAYOUT_BATCH_SIZE="4", DETECTOR_BATCH_SIZE="4", RECOGNITION_BATCH_SIZE="4",
+               TABLE_REC_BATCH_SIZE="4", EQUATION_BATCH_SIZE="4")
+    proc = subprocess.Popen([str(MARKER), str(pdf), "--output_dir", str(TRAB), "--output_format", "markdown"],
+                            env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                            encoding="utf-8", errors="replace")
+    try:
+        while proc.poll() is None:
+            gpu.verificar(gpu.LIMITE_USO_MARKER_MB)  # corta o Marker se a VRAM ou a temperatura passarem do limite
+            time.sleep(3)
+    except gpu.GpuInsegura:
+        proc.kill()
+        raise
+    saida = proc.stdout.read()
+    if not destino.exists():
+        raise RuntimeError("Marker não gerou o Markdown: " + saida[-400:])
+    return destino
+
+
+def descarregar_ollama() -> None:
+    try:
+        requests.post(f"{OLLAMA_URL}/api/generate", json={"model": MODELO, "keep_alive": 0}, timeout=60)
+    except Exception:
+        pass
+
+
+def limpar_md(t: str) -> str:
+    t = re.sub(r"<math[^>]*display=\"block\"[^>]*>(.*?)</math>", lambda m: f"\n$${m.group(1).strip()}$$\n", t, flags=re.S)
+    t = re.sub(r"<math[^>]*>(.*?)</math>", lambda m: f"${m.group(1).strip()}$", t, flags=re.S)
+    t = re.sub(r"<span[^>]*></span>", "", t)
+    return t
+
+
+# ───────────────────────── blocos ─────────────────────────
+def dividir_blocos(md: str) -> list[dict]:
+    """Lista de {'o': original, 'traduzir': bool}. Referências ficam sem traduzir."""
+    blocos, em_refs = [], False
+    for bruto in re.split(r"\n\s*\n", md.strip()):
+        b = bruto.strip()
+        if not b:
+            continue
+        if REFS.match(b.splitlines()[0]):
+            em_refs = True
+        so_marcas = not re.sub(PROT, "", b).strip()
+        blocos.append({"o": b, "traduzir": not em_refs and not so_marcas})
+    return blocos
+
+
+def proteger(t: str):
+    lista = []
+
+    def sub(m):
+        lista.append(m.group(0))
+        return f"[[M{len(lista) - 1}]]"
+
+    return PROT.sub(sub, t), lista
+
+
+def restaurar(t: str, lista: list[str]) -> str:
+    return HOLD.sub(lambda m: lista[int(m.group(1))] if int(m.group(1)) < len(lista) else m.group(0), t)
+
+
+def pedacos(texto: str):
+    if len(texto) <= MAX_BLOCO:
+        return [texto]
+    partes, atual = [], ""
+    for frase in re.split(r"(?<=[.!?])\s+", texto):
+        if len(atual) + len(frase) > MAX_BLOCO and atual:
+            partes.append(atual)
+            atual = ""
+        atual += (" " if atual else "") + frase
+    return partes + [atual] if atual else partes
+
+
+# ───────────────────────── checagem barata ─────────────────────────
+def pares_glossario() -> list[tuple[str, str]]:
+    pares = []
+    for l in ler_glossario().splitlines():
+        if "=" in l:
+            o, d = (x.strip() for x in l.split("=", 1))
+            pares.append((o.lower(), re.sub(r"\s*\(.*?\)", "", d).lower()))
+    return pares
+
+
+def numeros(t: str) -> list[str]:
+    t = re.sub(r"\$[^$]*\$", " ", t)
+    return sorted(n.replace(",", ".") for n in re.findall(r"\d+(?:[.,]\d+)?", t))
+
+
+def checar(orig: str, trad: str, glos) -> list[str]:
+    alertas = []
+    o_txt, _ = proteger(orig)
+    t_txt, _ = proteger(trad)
+    if sorted(HOLD.findall(o_txt)) != sorted(HOLD.findall(t_txt)):
+        alertas.append("fórmulas/figuras perdidas ou alteradas")
+    no, nt = numeros(o_txt), numeros(t_txt)
+    falt = [n for n in set(no) if no.count(n) > nt.count(n)]
+    if falt:
+        alertas.append("números ausentes na tradução: " + ", ".join(sorted(falt)[:8]))
+    sobra = [n for n in set(nt) if nt.count(n) > no.count(n)]
+    if sobra:
+        alertas.append("números novos na tradução: " + ", ".join(sorted(sobra)[:8]))
+    siglas = {s for s in re.findall(r"\b[A-Z][A-Z0-9]{2,}\b", o_txt)}
+    perd = [s for s in siglas if s not in t_txt]
+    if perd:
+        alertas.append("siglas ausentes: " + ", ".join(sorted(perd)[:8]))
+    cit_o = len(re.findall(r"et al\.?", o_txt))
+    cit_t = len(re.findall(r"et al\.?", t_txt))
+    if cit_o != cit_t:
+        alertas.append(f"'et al.' no original {cit_o}x, na tradução {cit_t}x")
+    low_o, low_t = o_txt.lower(), t_txt.lower()
+    for ori, dest in glos:
+        if re.search(rf"\b{re.escape(ori)}\b", low_o) and dest and dest not in low_t:
+            alertas.append(f"glossário: '{ori}' deveria virar '{dest}'")
+    if o_txt.count("|") and o_txt.count("|") != t_txt.count("|"):
+        alertas.append("tabela com colunas alteradas")
+    if len(t_txt) < 0.5 * len(o_txt) or len(t_txt) > 2.0 * len(o_txt):
+        alertas.append("tamanho muito diferente do original (resumo ou repetição?)")
+    return alertas
+
+
+# ───────────────────────── tradução ─────────────────────────
+SISTEMA_EXTRA = (
+    "\n\nO texto é Markdown. Marcadores como [[M3]] representam fórmulas ou figuras: copie-os "
+    "exatamente, no mesmo lugar da frase, sem traduzir nem alterar. Preserve títulos (#), negrito, "
+    "listas e tabelas com '|' (mesmo número de colunas). Não traduza nomes de autores, siglas de "
+    "instrumentos, nem unidades."
+)
+
+
+def traduzir_bloco(orig: str, sistema: str, glos, dica: str = "") -> tuple[str, list[str]]:
+    protegido, lista = proteger(orig)
+    saida = " ".join(traduzir_pagina_com_reset(p, sistema + dica) for p in pedacos(protegido))
+    saida = restaurar(saida, lista)
+    return saida, checar(orig, saida, glos)
+
+
+def traduzir_blocos(stem: str, blocos: list[dict]) -> dict:
+    pasta = TRAB / stem
+    cache_f = pasta / "blocos.json"
+    cache = json.loads(cache_f.read_text(encoding="utf-8")) if cache_f.exists() else {}
+    sistema = montar_sistema(ler_glossario()) + SISTEMA_EXTRA
+    glos = pares_glossario()
+    n_trad = sum(b["traduzir"] for b in blocos)
+    feitos = 0
+    for i, b in enumerate(blocos):
+        k = str(i)
+        if not b["traduzir"]:
+            cache[k] = {"t": b["o"], "alertas": [], "origem": "original"}
+            continue
+        if k in cache:
+            feitos += 1
+            continue
+        gpu.verificar(gpu.LIMITE_USO_OLLAMA_MB)
+        trad, alertas = traduzir_bloco(b["o"], sistema, glos)
+        if alertas:
+            dica = "\n\nATENÇÃO, corrija na nova tradução: " + "; ".join(alertas)
+            trad2, alertas2 = traduzir_bloco(b["o"], sistema, glos, dica)
+            if len(alertas2) < len(alertas):
+                trad, alertas = trad2, alertas2
+        cache[k] = {"t": trad, "alertas": alertas, "origem": "gpu"}
+        cache_f.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+        feitos += 1
+        print(f"    bloco {feitos}/{n_trad}" + (f"  ({len(alertas)} alerta(s))" if alertas else ""), flush=True)
+    cache_f.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+    return cache
+
+
+# ───────────────────────── Markdown -> LaTeX ─────────────────────────
+ESC = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#", "_": r"\_",
+       "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}"}
+
+
+def tex_inline(t: str, pasta: Path) -> str:
+    protegido, lista = proteger(t)
+    s = "".join(ESC.get(c, c) for c in protegido)
+    s = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", s)
+    s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"\\emph{\1}", s)
+    s = re.sub(r"&lt;|&gt;|&amp;", lambda m: {"&lt;": "<", "&gt;": ">", "&amp;": r"\&"}[m.group(0)], s)
+    s = re.sub(r"<sup>(.*?)</sup>", r"\\textsuperscript{\1}", s)
+    s = re.sub(r"<sub>(.*?)</sub>", r"\\textsubscript{\1}", s)
+    s = re.sub(r"<br\s*/?>", r"\\newline ", s)
+    s = re.sub(r"<[^>]+>", "", s)
+
+    def volta(m):
+        item = lista[int(m.group(1))] if int(m.group(1)) < len(lista) else ""
+        if item.startswith("!["):
+            caminho = re.search(r"\(([^)]*)\)", item).group(1)
+            return (r"\par\begin{center}\includegraphics[width=0.85\linewidth,height=0.4\textheight,keepaspectratio]{"
+                    + caminho.replace("\\", "/") + r"}\end{center}\par ")
+        if item.startswith("$$"):
+            return r"\[" + item[2:-2] + r"\]"
+        return item
+
+    return HOLD.sub(volta, s)
+
+
+def tex_tabela(linhas: list[str], pasta: Path) -> str:
+    linhas = [l for l in linhas if not re.match(r"^\|?\s*:?-{2,}", l)]
+    linhas = [[c.strip() for c in l.strip().strip("|").split("|")] for l in linhas]
+    ncol = max(len(l) for l in linhas)
+    out = [r"\begin{center}\small", r"\begin{tabularx}{\linewidth}{" + "|".join(["X"] * ncol).join(["|", "|"]) + "}", r"\hline"]
+    for i, l in enumerate(linhas):
+        l = l + [""] * (ncol - len(l))
+        cel = [tex_inline(c, pasta) for c in l]
+        out.append(" & ".join((r"\textbf{" + c + "}") if i == 0 and c else c for c in cel) + r" \\ \hline")
+    out += [r"\end{tabularx}", r"\end{center}"]
+    return "\n".join(out)
+
+
+def md_para_tex(blocos_md: list[str], titulo: str, pasta: Path) -> str:
+    corpo = []
+    for b in blocos_md:
+        linhas = b.splitlines()
+        if all(l.lstrip().startswith("|") for l in linhas) and len(linhas) >= 2:
+            corpo.append(tex_tabela(linhas, pasta))
+            continue
+        m = re.match(r"^(#+)\s+(.*)", linhas[0])
+        if m and len(linhas) == 1:
+            n, txt = len(m.group(1)), tex_inline(m.group(2).strip("* "), pasta)
+            corpo.append({1: r"\section*{", 2: r"\section*{", 3: r"\subsection*{"}.get(n, r"\paragraph*{") + txt + "}")
+            continue
+        if all(re.match(r"^\s*([-*•]|\d+[.)])\s+", l) for l in linhas):
+            env = "enumerate" if re.match(r"^\s*\d", linhas[0]) else "itemize"
+            itens = [r"\item " + tex_inline(re.sub(r"^\s*([-*•]|\d+[.)])\s+", "", l), pasta) for l in linhas]
+            corpo.append(f"\\begin{{{env}}}\n" + "\n".join(itens) + f"\n\\end{{{env}}}")
+            continue
+        corpo.append(tex_inline(" ".join(l.strip() for l in linhas), pasta))
+    pre = (r"\documentclass[11pt,a4paper]{article}" "\n"
+           r"\usepackage{fontspec}" "\n"
+           r"\usepackage[brazil]{babel}" "\n"
+           r"\usepackage{amsmath,amssymb,graphicx,tabularx,booktabs,hyperref,microtype}" "\n"
+           r"\usepackage[margin=2.5cm]{geometry}" "\n"
+           r"\setlength{\parskip}{0.6em}\setlength{\parindent}{0pt}\sloppy" "\n"
+           r"\begin{document}" "\n"
+           r"\noindent\textit{\small Tradu\c{c}\~ao autom\'atica (GPU) com revis\~ao assistida. "
+           r"Para leitura: confira no PDF original antes de citar.}\par\medskip" "\n")
+    return pre + "\n\n".join(corpo) + "\n\\end{document}\n"
+
+
+def compilar(tex: Path) -> bool:
+    for flags in (["-Z", "continue-on-errors"], []):
+        r = subprocess.run([str(TECTONIC), "-X", "compile", *flags, tex.name], cwd=tex.parent,
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        if tex.with_suffix(".pdf").exists() and r.returncode == 0:
+            return True
+        log = (r.stderr or r.stdout)[-1500:]
+    (tex.parent / "compilacao.log").write_text(log, encoding="utf-8")
+    return tex.with_suffix(".pdf").exists()
+
+
+# ───────────────────────── montagem e revisão ─────────────────────────
+def montar(stem: str) -> dict:
+    pasta = TRAB / stem
+    md_orig = limpar_md((pasta / f"{stem}.md").read_text(encoding="utf-8"))
+    blocos = dividir_blocos(md_orig)
+    cache = json.loads((pasta / "blocos.json").read_text(encoding="utf-8"))
+    trad = [cache[str(i)]["t"] for i in range(len(blocos))]
+    (SAIDA / f"{stem}.pt.md").write_text(f"# {stem}\n\n" + "\n\n".join(trad) + "\n", encoding="utf-8")
+    # compila dentro da pasta do Marker, onde estão as figuras
+    tex = pasta / f"{stem}.tex"
+    tex.write_text(md_para_tex(trad, stem, pasta), encoding="utf-8")
+    ok = compilar(tex)
+    shutil.copy2(tex, SAIDA / f"{stem}.tex")
+    if ok:
+        shutil.copy2(tex.with_suffix(".pdf"), SAIDA / f"{stem}.pdf")
+    return {"pdf": ok, "blocos": blocos, "cache": cache}
+
+
+def escrever_checagem_e_revisao(stem: str, blocos: list[dict], cache: dict) -> int:
+    flags = [(i, cache[str(i)]["alertas"]) for i in range(len(blocos)) if cache[str(i)].get("alertas")]
+    linhas = [f"# Checagem automática: {stem}", "",
+              f"{len(flags)} bloco(s) com alerta de {sum(b['traduzir'] for b in blocos)} traduzidos.", ""]
+    for i, al in flags:
+        linhas += [f"## Bloco {i}", *[f"- {a}" for a in al], "", "Original:", "", blocos[i]["o"][:600], ""]
+    (SAIDA / f"{stem}_checagem.md").write_text("\n".join(linhas), encoding="utf-8")
+
+    instr = (
+        f"# Pedido de revisão: {stem}\n\n"
+        "Você é revisor de tradução científica (veterinária e estatística) para o português do Brasil.\n"
+        "Abaixo, cada bloco tem ORIGINAL (inglês) e TRADUÇÃO (feita por modelo local). Confira o sentido,\n"
+        "números, siglas, nomes, terminologia e concordância. Regras:\n"
+        "- Corrija apenas o que estiver errado ou pouco natural; não resuma nem acrescente.\n"
+        "- Mantenha Markdown, LaTeX ($...$), tabelas e marcadores [[M0]] como estão.\n"
+        "- Termos fixos: tutor (não proprietário); caixa de areia; eixo HHA; siglas FIC/CIF, FLUTD, MEMO como no glossário.\n"
+        "- Blocos marcados com ALERTA têm problema detectado automaticamente: dê atenção a eles.\n\n"
+        "FORMATO DA RESPOSTA: devolva SOMENTE os blocos que você alterou, cada um assim:\n\n"
+        "### Bloco N\n<tradução corrigida completa do bloco>\n\n"
+        "Se nenhum bloco precisar de mudança, responda apenas: SEM ALTERAÇÕES.\n\n---\n"
+    )
+    partes = [instr]
+    for i, b in enumerate(blocos):
+        if not b["traduzir"]:
+            continue
+        al = cache[str(i)].get("alertas")
+        partes.append(f"### Bloco {i}" + (f"  (ALERTA: {'; '.join(al)})" if al else "") +
+                      f"\nORIGINAL:\n{b['o']}\n\nTRADUÇÃO:\n{cache[str(i)]['t']}\n\n---\n")
+    (SAIDA / f"{stem}_PARA_REVISAO.md").write_text("".join(partes), encoding="utf-8")
+    return len(flags)
+
+
+def aplicar_revisao(stem: str) -> int:
+    arq = SAIDA / f"{stem}_REVISADO.md"
+    if not arq.exists():
+        sys.exit(f"Salve a resposta do ChatGPT em: {arq}")
+    txt = arq.read_text(encoding="utf-8")
+    cache_f = TRAB / stem / "blocos.json"
+    cache = json.loads(cache_f.read_text(encoding="utf-8"))
+    n = 0
+    for m in re.finditer(r"^### Bloco (\d+)[^\n]*\n(.*?)(?=^### Bloco \d+|\Z)", txt, re.S | re.M):
+        k, novo = m.group(1), re.sub(r"\n-{3,}\s*$", "", m.group(2).strip()).strip()
+        if k in cache and novo:
+            cache[k].update({"t": novo, "origem": "revisado", "alertas": []})
+            n += 1
+    cache_f.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+    return n
+
+
+# ───────────────────────── principal ─────────────────────────
+def preparar(pdf: Path, est: dict) -> str | None:
+    """Fase 1 (só Marker na placa). Devolve mensagem se o artigo deve ser pulado."""
+    pag = extrair_paginas_pdf(pdf)
+    if not pag:
+        est[pdf.stem] = {"estado": "sem texto (escaneado)", "data": str(date.today())}
+        return "sem texto no PDF"
+    if ja_em_portugues(" ".join(t for _, t in pag[:3])):
+        est[pdf.stem] = {"estado": "português", "data": str(date.today())}
+        return "já está em português"
+    extrair_markdown(pdf)
+    return None
+
+
+def traduzir_e_montar(pdf: Path, est: dict) -> str:
+    """Fase 2 (só Ollama na placa)."""
+    stem = pdf.stem
+    blocos = dividir_blocos(limpar_md((TRAB / stem / f"{stem}.md").read_text(encoding="utf-8")))
+    traduzir_blocos(stem, blocos)
+    r = montar(stem)
+    n_al = escrever_checagem_e_revisao(stem, r["blocos"], r["cache"])
+    est[stem] = {"estado": "traduzido", "data": str(date.today()), "alertas": n_al, "pdf": r["pdf"]}
+    return f"ok, {n_al} bloco(s) com alerta, PDF {'gerado' if r['pdf'] else 'NÃO compilou (veja o .tex)'}"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("arquivo", nargs="*")
+    ap.add_argument("--pasta")
+    ap.add_argument("--limite", type=int, default=LIMITE_PADRAO)
+    ap.add_argument("--aplicar", metavar="NOME")
+    ap.add_argument("--montar", metavar="NOME")
+    args = ap.parse_args()
+    SAIDA.mkdir(exist_ok=True)
+    est = ler_estado()
+
+    if args.aplicar or args.montar:
+        stem = args.aplicar or args.montar
+        if args.aplicar:
+            print(f"{aplicar_revisao(stem)} bloco(s) revisados aplicados.")
+        r = montar(stem)
+        escrever_checagem_e_revisao(stem, r["blocos"], r["cache"])
+        est.setdefault(stem, {})["estado"] = "revisado" if args.aplicar else est.get(stem, {}).get("estado", "traduzido")
+        gravar_estado(est)
+        print("PDF atualizado." if r["pdf"] else "PDF não compilou; veja o .tex.")
+        return 0
+
+    try:
+        requests.get(f"{OLLAMA_URL}/api/tags", timeout=5).raise_for_status()
+    except Exception:
+        print("Ollama offline. Abra o Ollama e rode de novo.")
+        return 1
+    if not MARKER.exists() or not TECTONIC.exists():
+        print("Marker ou Tectonic não encontrado em C:\\Users\\rcmin\\Ferramentas.")
+        return 1
+
+    pendentes = [p for p in listar(args) if p.stem not in est]
+    lote = pendentes[: args.limite]
+    print(f"{len(pendentes)} pendente(s); nesta rodada: {len(lote)}.")
+    prontos = []
+    try:
+        gpu.verificar(gpu.LIMITE_USO_MARKER_MB)
+        print("FASE 1: extração com o Marker (o Ollama fica descarregado).", flush=True)
+        for i, pdf in enumerate(lote, 1):
+            print(f"[{i}/{len(lote)}] {pdf.name}", flush=True)
+            try:
+                msg = preparar(pdf, est)
+            except gpu.GpuInsegura:
+                raise
+            except Exception as exc:
+                msg = f"erro: {exc}"
+            gravar_estado(est)
+            if msg:
+                print(f"    {msg}", flush=True)
+            else:
+                prontos.append(pdf)
+        descarregar_ollama()
+        gpu.esperar_vram_livre()
+        print("FASE 2: tradução no Ollama (o Marker já terminou).", flush=True)
+        for i, pdf in enumerate(prontos, 1):
+            t0 = time.time()
+            print(f"[{i}/{len(prontos)}] {pdf.name}", flush=True)
+            try:
+                msg = traduzir_e_montar(pdf, est)
+            except gpu.GpuInsegura:
+                raise
+            except Exception as exc:
+                msg = f"erro: {exc}"
+            gravar_estado(est)
+            print(f"    {msg} ({(time.time() - t0) / 60:.1f} min)", flush=True)
+    except gpu.GpuInsegura as exc:
+        gravar_estado(est)
+        descarregar_ollama()
+        print(f"\nPARADO POR SEGURANÇA DA PLACA: {exc}\nO progresso foi salvo; rode de novo quando a placa estiver livre.")
+        return 2
+    finally:
+        descarregar_ollama()
+    restam = len(pendentes) - len(lote)
+    print(f"\nPronto. PDFs em {SAIDA}. Restam {restam} pendente(s).")
+    print("Leia estes, mande o *_PARA_REVISAO.md ao ChatGPT e salve a resposta como <nome>_REVISADO.md.")
+    print("Só traduza mais 5 depois de ler: rode este comando de novo quando quiser.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
