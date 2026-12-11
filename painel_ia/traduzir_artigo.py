@@ -192,6 +192,8 @@ def siglas_glossario() -> dict[str, str]:
 
 def numeros(t: str) -> list[str]:
     t = re.sub(r"\$[^$]*\$", " ", t)
+    # chamada de referência grudada na palavra ("euthanasia.1", "experts.8,9"): não é dado do estudo
+    t = re.sub(r"(?<=[A-Za-zÀ-ú][.,;:)])\d+(?:[,–-]\d+)*(?=\s|$)|(?<=[a-zà-ú])\d+(?:,\d+)*(?=[\s.,;]|$)", " ", t)
     return sorted(n.replace(",", ".") for n in re.findall(r"\d+(?:[.,]\d+)?", t))
 
 
@@ -210,7 +212,7 @@ def checar(orig: str, trad: str, glos) -> list[str]:
         alertas.append("números novos na tradução: " + ", ".join(sorted(sobra)[:8]))
     siglas = {s for s in re.findall(r"\b[A-Z][A-Z0-9]{2,}\b", o_txt)}
     trocas = siglas_glossario()  # sigla que o glossário manda trocar (FIC -> CIF) não é perda
-    perd = [s for s in siglas if s not in t_txt and trocas.get(s) not in t_txt]
+    perd = [s for s in siglas if s not in t_txt and not (trocas.get(s) and trocas[s] in t_txt)]
     if perd:
         alertas.append("siglas ausentes: " + ", ".join(sorted(perd)[:8]))
     cit_o = len(re.findall(r"et al\.?", o_txt))

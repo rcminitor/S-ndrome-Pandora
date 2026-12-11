@@ -43,3 +43,4 @@ painel_ia/painel_ia.log
 painel_ia/painel_ia_saida.log
 painel_ia/_reservas_gpu/
 painel_ia/cache_traducao_trechos.json
+painel_ia/traduzir_noturno.log

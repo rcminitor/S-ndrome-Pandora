@@ -1,8 +1,6 @@
 # -*- coding: utf-8 -*-
 """API FastAPI + Painel Web de Estudo e Escrita da Tese (bge-m3 + qwen2.5-coder)."""
 
-import hashlib
-import json
 import re
 import sqlite3
 import threading
@@ -15,6 +13,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 from config import BASE_DIR, DB_PATH, EMBED_MODEL, LLM_MODEL_ENV, OLLAMA_URL, PROMPT_SISTEMA_PATH, VAULT_DIR
+import cache_traducao
 from porteiro_gpu import GRANDE, reservar, situacao as situacao_gpu
 from indexar import gerar_embedding, indexar_tudo, init_db, limpar_texto_pdf
 from tese_tools import auditar_tese, gerar_ponte_iot_api, ler_capitulo, listar_capitulos, mapear_pdfs_para_fontes
@@ -234,22 +233,6 @@ def _ja_esta_em_portugues(texto: str) -> bool:
     return pt > 0.12 and pt > en * 3
 
 
-_CACHE_TRAD = BASE_DIR / "cache_traducao_trechos.json"
-
-
-def _ler_cache_trad() -> dict:
-    try:
-        return json.loads(_CACHE_TRAD.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
-
-
-def _gravar_cache_trad(cache: dict) -> None:
-    tmp = _CACHE_TRAD.with_suffix(".tmp")
-    tmp.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
-    tmp.replace(_CACHE_TRAD)
-
-
 class RevisaoReq(BaseModel):
     original: str
     resposta: str
@@ -259,16 +242,12 @@ class RevisaoReq(BaseModel):
 def aplicar_revisao_trecho(req: RevisaoReq):
     """Etapa 2 no painel: aplica a correção colada do Claude, ensina o glossário e atualiza o cache."""
     import re as _re
-    from traduzir_artigo import MODELO, aprender_glossario
-    from traduzir_lote import ler_glossario
+    from traduzir_artigo import aprender_glossario
     aprendidos = aprender_glossario(req.resposta)
     traducao = _re.split(r"^#{2,3}\s*Gloss[aá]rio\s*$", req.resposta, flags=_re.M | _re.I)[0].strip()
     if not traducao:
         raise HTTPException(status_code=400, detail="Resposta sem tradução corrigida.")
-    cache = _ler_cache_trad()
-    chave = hashlib.sha256(f"checagem-v2\n{MODELO}\n{ler_glossario()}\n{req.original}".encode("utf-8")).hexdigest()
-    cache[chave] = {"t": traducao, "alertas": [], "origem": "revisado"}
-    _gravar_cache_trad(cache)
+    cache_traducao.guardar_revisado(req.original, traducao)
     return {"traducao": traducao, "aprendidos": aprendidos}
 
 
@@ -280,34 +259,16 @@ def traduzir_trechos(req: TraduzirReq):
     if not info["ollama_online"]:
         raise HTTPException(status_code=503, detail="Ollama offline.")
 
-    # Etapa 1 (GPU): mesma máquina do tradutor de artigos — glossário, proteção de fórmulas,
-    # checagem de números/siglas/citações, nova tentativa se houver alerta, e cache por hash.
-    from traduzir_artigo import MODELO, SISTEMA_EXTRA, pares_glossario, traduzir_bloco
-    from traduzir_lote import ler_glossario, montar_sistema
-    glossario = ler_glossario()
-    sistema = montar_sistema(glossario) + SISTEMA_EXTRA
-    glos = pares_glossario()
-    cache = _ler_cache_trad()
+    # Etapa 1 (GPU) com cache; o lote noturno (traduzir_noturno.py) enche o mesmo cache.
+    from traduzir_artigo import MODELO
     traducoes, alertas_lista = [], []
     for t in req.trechos:
         if _ja_esta_em_portugues(t.texto):
             traducoes.append(t.texto)
             alertas_lista.append([])
             continue
-        chave = hashlib.sha256(f"checagem-v2\n{MODELO}\n{glossario}\n{t.texto}".encode("utf-8")).hexdigest()
-        if chave in cache:
-            traducoes.append(cache[chave]["t"])
-            alertas_lista.append(cache[chave]["alertas"])
-            continue
         try:
-            trad, alertas = traduzir_bloco(t.texto, sistema, glos)
-            if alertas:
-                trad2, al2 = traduzir_bloco(t.texto, sistema, glos,
-                                            "\n\nATENÇÃO, corrija na nova tradução: " + "; ".join(alertas))
-                if len(al2) < len(alertas):
-                    trad, alertas = trad2, al2
-            cache[chave] = {"t": trad, "alertas": alertas}
-            _gravar_cache_trad(cache)
+            trad, alertas, _ = cache_traducao.traduzir(t.texto)
             traducoes.append(trad)
             alertas_lista.append(alertas)
         except Exception as exc:
