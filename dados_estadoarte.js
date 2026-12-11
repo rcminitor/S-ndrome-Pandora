@@ -169,49 +169,6 @@ window.ESTADO_ARTE = {
    "atualizado": "2026-09-30T14:24"
   },
   {
-   "codigo": "25",
-   "titulo": "Jhilta et al. (2026) — Smart boluses & precision vet",
-   "marcas": {
-    "C1": {
-     "m": "✗",
-     "txt": "foco em pecuária (bovinos/ovinos), não cita gatos (pp. 1, 4)"
-    },
-    "C2": {
-     "m": "✗",
-     "txt": "revisão narrativa sobre tecnologias de precisão (p. 1)"
-    },
-    "C3": {
-     "m": "◐",
-     "txt": "monitoramento contínuo via bolus de longa duração > 6 anos (p. 7)"
-    },
-    "C4": {
-     "m": "◐",
-     "txt": "monitora estresse térmico e parâmetros fisiológicos em rebanho (p. 10)"
-    },
-    "C5": {
-     "m": "✅",
-     "txt": "sensores objetivos de pH, temp, motilidade e FC (pp. 4, 10)"
-    },
-    "C6": {
-     "m": "✅",
-     "txt": "wearables, smart bolus com transmissão sem fio e IA/ML (pp. 4–5)"
-    },
-    "C7": {
-     "m": "◐",
-     "txt": "compara sensibilidade e especificidade de sensores (p. 6)"
-    },
-    "C8": {
-     "m": "◐",
-     "txt": "validação em fazendas experimentais e pecuária comercial (pp. 7, 10)"
-    },
-    "C9": {
-     "m": "✗",
-     "txt": "confinamento e pastagem em fazenda, não domiciliar (pp. 1, 4)"
-    }
-   },
-   "atualizado": "2026-09-26T23:55"
-  },
-  {
    "codigo": "43",
    "titulo": "Kruger, Osborne e Lulich (2008) — Changing paradigms of FIC",
    "marcas": {
@@ -556,5 +513,5 @@ window.ESTADO_ARTE = {
    "atualizado": "2026-09-26T15:53"
   }
  ],
- "atualizado": "2026-12-11T15:16"
+ "atualizado": "2026-12-11T15:23"
 };
