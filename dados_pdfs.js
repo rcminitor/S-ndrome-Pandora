@@ -1,36 +1,6 @@
 // Gerado pelo exportador transacional do acervo
 window.DADOS_PDFS = [
  {
-  "pasta": "PDF",
-  "nome": "Brier_1950_Brier_Score",
-  "arquivo": "PDF/Brier_1950_Brier_Score.pdf",
-  "kb": 266
- },
- {
-  "pasta": "PDF",
-  "nome": "Dempster_Laird_Rubin_1977_EM_Algorithm",
-  "arquivo": "PDF/Dempster_Laird_Rubin_1977_EM_Algorithm.pdf",
-  "kb": 1587
- },
- {
-  "pasta": "PDF",
-  "nome": "Download",
-  "arquivo": "PDF/Download.pdf",
-  "kb": 2024
- },
- {
-  "pasta": "PDF",
-  "nome": "Guo_et_al_2017_Calibration_ECE",
-  "arquivo": "PDF/Guo_et_al_2017_Calibration_ECE.pdf",
-  "kb": 809
- },
- {
-  "pasta": "PDF",
-  "nome": "Hoffman_Gelman_2014_NUTS_HMC",
-  "arquivo": "PDF/Hoffman_Gelman_2014_NUTS_HMC.pdf",
-  "kb": 3275
- },
- {
   "pasta": "PDF/Para conhecimento",
   "nome": "sanchezvizcaino2017-demographics",
   "arquivo": "PDF/Para conhecimento/sanchezvizcaino2017-demographics.pdf",
@@ -110,6 +80,30 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/Relevantes",
+  "nome": "Brier_1950_Brier_Score",
+  "arquivo": "PDF/Relevantes/Brier_1950_Brier_Score.pdf",
+  "kb": 266
+ },
+ {
+  "pasta": "PDF/Relevantes",
+  "nome": "Dempster_Laird_Rubin_1977_EM_Algorithm",
+  "arquivo": "PDF/Relevantes/Dempster_Laird_Rubin_1977_EM_Algorithm.pdf",
+  "kb": 1587
+ },
+ {
+  "pasta": "PDF/Relevantes",
+  "nome": "Guo_et_al_2017_Calibration_ECE",
+  "arquivo": "PDF/Relevantes/Guo_et_al_2017_Calibration_ECE.pdf",
+  "kb": 809
+ },
+ {
+  "pasta": "PDF/Relevantes",
+  "nome": "Hoffman_Gelman_2014_NUTS_HMC",
+  "arquivo": "PDF/Relevantes/Hoffman_Gelman_2014_NUTS_HMC.pdf",
+  "kb": 3275
+ },
+ {
+  "pasta": "PDF/Relevantes",
   "nome": "jackson2023-incidence",
   "arquivo": "PDF/Relevantes/jackson2023-incidence.pdf",
   "kb": 730
@@ -152,15 +146,45 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/Relevantes",
+  "nome": "Stephens_2000_Label_Switching_Mixture_Models",
+  "arquivo": "PDF/Relevantes/Stephens_2000_Label_Switching_Mixture_Models.pdf",
+  "kb": 424
+ },
+ {
+  "pasta": "PDF/Relevantes",
   "nome": "thassakorn2025-uti",
   "arquivo": "PDF/Relevantes/thassakorn2025-uti.pdf",
   "kb": 1012
  },
  {
-  "pasta": "PDF",
-  "nome": "Stephens_2000_Label_Switching_Mixture_Models",
-  "arquivo": "PDF/Stephens_2000_Label_Switching_Mixture_Models.pdf",
-  "kb": 424
+  "pasta": "PDF/Relevantes",
+  "nome": "Traducao_Integral_Rubin_1976",
+  "arquivo": "PDF/Relevantes/Traducao_Integral_Rubin_1976.pdf",
+  "kb": 407
+ },
+ {
+  "pasta": "PDF/Relevantes",
+  "nome": "Use of Brier score to assess binary predictions",
+  "arquivo": "PDF/Relevantes/Use of Brier score to assess binary predictions.pdf",
+  "kb": 102
+ },
+ {
+  "pasta": "PDF/Relevantes",
+  "nome": "vehtari_2021_rhat",
+  "arquivo": "PDF/Relevantes/vehtari_2021_rhat.pdf",
+  "kb": 833
+ },
+ {
+  "pasta": "PDF/Relevantes",
+  "nome": "Vehtari_2021_Rhat_Bayesian_Analysis",
+  "arquivo": "PDF/Relevantes/Vehtari_2021_Rhat_Bayesian_Analysis.pdf",
+  "kb": 2024
+ },
+ {
+  "pasta": "PDF/Relevantes",
+  "nome": "Vehtari_Gelman_Gabry_2017_LOO_WAIC",
+  "arquivo": "PDF/Relevantes/Vehtari_Gelman_Gabry_2017_LOO_WAIC.pdf",
+  "kb": 1389
  },
  {
   "pasta": "PDF/Síndrome CIF",
@@ -803,29 +827,5 @@ window.DADOS_PDFS = [
   "nome": "VMS3-11-e70315",
   "arquivo": "PDF/Síndrome CIF/VMS3-11-e70315.pdf",
   "kb": 915
- },
- {
-  "pasta": "PDF",
-  "nome": "Traducao_Integral_Rubin_1976",
-  "arquivo": "PDF/Traducao_Integral_Rubin_1976.pdf",
-  "kb": 407
- },
- {
-  "pasta": "PDF",
-  "nome": "Use of Brier score to assess binary predictions",
-  "arquivo": "PDF/Use of Brier score to assess binary predictions.pdf",
-  "kb": 102
- },
- {
-  "pasta": "PDF",
-  "nome": "vehtari_2021_rhat",
-  "arquivo": "PDF/vehtari_2021_rhat.pdf",
-  "kb": 833
- },
- {
-  "pasta": "PDF",
-  "nome": "Vehtari_Gelman_Gabry_2017_LOO_WAIC",
-  "arquivo": "PDF/Vehtari_Gelman_Gabry_2017_LOO_WAIC.pdf",
-  "kb": 1389
  }
 ];
