@@ -82,3 +82,7 @@ domestic cat(s) = gato(s) doméstico(s)
 ! proprietário => tutor
 ! textos ao editor => cartas ao editor
 ! leitores ao editor => cartas ao editor
+! da label switching => do label switching
+! na label switching => no label switching
+! a label switching => o label switching
+! pela label switching => pelo label switching

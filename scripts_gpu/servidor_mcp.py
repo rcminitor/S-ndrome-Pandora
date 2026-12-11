@@ -15,7 +15,11 @@ Todo texto traduzido é rascunho de máquina: a revisão final é do Romulo.
 Nada é enviado à internet por este servidor.
 """
 
+import re
+import subprocess
 import time
+
+import requests
 from pathlib import Path
 
 from mcp.server.fastmcp import FastMCP
@@ -53,6 +57,27 @@ def montar_system() -> str:
     return SYSTEM_BASE + "\n\nUse obrigatoriamente este glossário:\n" + "\n".join(termos)
 
 mcp = FastMCP("pandora-gpu")
+
+
+def extrair_texto_pdf(origem: Path) -> str:
+    """Texto do PDF pelo pdftotext (Poppler); pypdf só se ele não existir.
+
+    Em 11/12/2026 o pypdf devolveu o Stephens (2000) como códigos de glifo
+    ("/C68/C101..."), e o modelo passou 48 min "traduzindo" lixo. O pdftotext leu certo.
+    """
+    try:
+        r = subprocess.run(["pdftotext", "-enc", "UTF-8", str(origem), "-"],
+                           capture_output=True, timeout=120)
+        texto = r.stdout.decode("utf-8", errors="replace") if r.returncode == 0 else ""
+    except (OSError, subprocess.TimeoutExpired):
+        texto = ""
+    if not texto.strip():
+        texto = gm.extrair_texto(origem)
+    texto = re.sub(r"\u00ae(?=[a-z])", "fi", texto)  # ligadura "fi" de fontes antigas sai como ®
+    texto = re.sub(r"(?m)^\f?\s*Downloaded from .*$\n?", "", texto)  # marca d'água do editor em toda página
+    if len(re.findall(r"/C\d+", texto)) > 50:
+        raise ValueError("O PDF devolveu códigos de glifo em vez de texto; precisa de OCR antes.")
+    return texto
 
 
 def _resolver_caminho(caminho: str) -> Path:
@@ -94,7 +119,13 @@ def dividir_blocos(texto: str, limite: int = LIMITE_BLOCO) -> list[str]:
 
 
 def _traduzir_bloco(bloco: str, direcao: str) -> str:
-    saida = gm.ask_gpu(f"{DIRECOES[direcao]}\n\nTexto:\n{bloco}", system=montar_system()).strip()
+    try:
+        saida = gm.ask_gpu(f"{DIRECOES[direcao]}\n\nTexto:\n{bloco}", system=montar_system()).strip()
+    except requests.RequestException as erro:
+        # Um bloco que falha não derruba o artigo inteiro: fica no original, marcado.
+        return ("> [!error] Bloco não traduzido (falha do modelo: "
+                f"{type(erro).__name__}); mantido no original\n"
+                + "\n".join("> " + l for l in bloco.splitlines()))
     # O modelo às vezes repete o rótulo do prompt no início do bloco (visto no teste de 11/12/2026).
     for rotulo in ("Texto:", "Text:", "Tradução:", "Translation:"):
         if saida.startswith(rotulo):
@@ -130,7 +161,7 @@ def traduzir_pdf(caminho: str, direcao: str) -> str:
     if origem.suffix.lower() != ".pdf" or not origem.is_file():
         raise ValueError("Informe um arquivo .pdf existente do cofre.")
 
-    texto = gm.extrair_texto(origem).strip()
+    texto = extrair_texto_pdf(origem).strip()
     if not texto:
         raise ValueError("Sem texto extraível: o PDF parece escaneado. Precisa de OCR antes.")
 

@@ -73,7 +73,14 @@ def separar_referencias(texto: str) -> tuple[str, str | None]:
     return texto[: m.start()].rstrip(), texto[m.start():].strip()
 
 
-_INICIO_REF = re.compile(r"^\s*\[\d+\]\s|^\s*\d+\.\s+[A-Z][a-zA-Z'\- ]+,")
+# [1] ... | 1. Autor, ... | Autor, A. B. ... (1997) (autor-data, ex.: JRSS-B) | Ð (1998) (mesmo autor)
+_INICIO_REF = re.compile(
+    r"^\s*\[\d+\]\s|^\s*\d+\.\s+[A-Z][a-zA-Z'\- ]+,"
+    r"|^\s*[A-Z][\w'\-]+(?: [A-Z][\w'\-]+)*, (?:[A-Z]\.\s?)+.{0,200}?\((?:1[89]|20)\d{2}[a-z]?\)"
+    r"|^\s*[Ð—–]+\s*\((?:1[89]|20)\d{2}"
+)
+_FIM_ABREV = re.compile(r"\b[A-Z]\.\s*$|,\s*$")
+_CABECALHO = re.compile(r"^\f?\s*(?:\d{1,4}\s+\S.{0,80}|\S.{0,80}\s\d{1,4})\s*$")  # cabeçalho corrido com nº de página
 _FIM_REF = re.compile(r"\b(1[89]|20)\d{2}\b.*\.\s*$|^\s*doi:", re.IGNORECASE)
 
 
@@ -90,9 +97,13 @@ def segmentar(texto: str) -> list[tuple[str, str]]:
             em_refs, aberta = True, False
             continue
         if em_refs:
+            if not linha.strip() or _CABECALHO.match(linha):
+                segs[-1][1].append(linha)  # linha em branco ou cabeçalho de página no meio da lista
+                continue
             if _INICIO_REF.match(linha) or aberta or linha.strip().lower().startswith("doi:"):
                 segs[-1][1].append(linha)
-                aberta = not _FIM_REF.search(linha)
+                # "J. R." no fim da linha é abreviatura de periódico quebrada, não fim de entrada.
+                aberta = not _FIM_REF.search(linha) or bool(_FIM_ABREV.search(linha))
                 continue
             em_refs = False
             segs.append(("corpo", []))

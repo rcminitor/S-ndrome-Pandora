@@ -68,8 +68,11 @@ def _gerar(prompt: str, system: str):
             "prompt": prompt,
             "system": system,
             "stream": False,
+            # Teto de saída e penalidade de repetição: em 11/12/2026 um bloco com fórmulas
+            # (Stephens 2000) fez o modelo repetir texto até estourar o tempo.
+            "options": {"num_predict": 2500, "repeat_penalty": 1.15},
         },
-        timeout=300,
+        timeout=420,
     )
 
 
