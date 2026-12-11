@@ -42,6 +42,7 @@ mixture model(s) = modelo(s) de mistura
 posterior distribution = distribuição a posteriori
 prior distribution = distribuição a priori
 label switching = label switching
+letters to the editor = cartas ao editor
 
 # --- Ambiente e manejo
 multimodal environmental modification (MEMO) = modificação ambiental multimodal (MEMO)
@@ -51,3 +52,33 @@ owner(s) = tutor(es)
 caregiver(s) = cuidador(es)
 owned cats = gatos de tutores
 domestic cat(s) = gato(s) doméstico(s)
+
+# --- Correções automáticas depois da tradução (formato: ! errado => certo)
+#     O modelo às vezes ignora o glossário; estas trocas são aplicadas no texto já traduzido.
+#     Não vão ao modelo. Achadas no teste com a carta do escore de Brier (11/12/2026).
+#     "pontuação" é feminino e "escore" é masculino: as formas com artigo vêm antes.
+! a pontuação de Brier => o escore de Brier
+! da pontuação de Brier => do escore de Brier
+! na pontuação de Brier => no escore de Brier
+! pela pontuação de Brier => pelo escore de Brier
+! à pontuação de Brier => ao escore de Brier
+! uma pontuação de Brier => um escore de Brier
+! uma menor pontuação de Brier => um menor escore de Brier
+! uma maior pontuação de Brier => um maior escore de Brier
+! as pontuações de Brier => os escores de Brier
+! das pontuações de Brier => dos escores de Brier
+! pontuação de Brier => escore de Brier
+! pontuações de Brier => escores de Brier
+! pontuação Brier => escore de Brier
+! regra de pontuação adequada => proper scoring rule
+! regra de pontuação própria => proper scoring rule
+! regra de escore própria => proper scoring rule
+! regra de escore próprio => proper scoring rule
+! agudeza => sharpness
+! nitidez => sharpness
+! troca de rótulos => label switching
+! doença do trato urinário inferior dos felinos => doença do trato urinário inferior felino
+! proprietários => tutores
+! proprietário => tutor
+! textos ao editor => cartas ao editor
+! leitores ao editor => cartas ao editor

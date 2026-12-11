@@ -19,7 +19,8 @@ from pathlib import Path
 
 from mcp.server.fastmcp import FastMCP
 
-import gpu_memory as gm
+import gpu_memory as gm  # noqa: E402  (põe painel_ia no sys.path)
+from pos_traducao import avisos_ingles, corrigir, segmentar, termos_do_glossario  # noqa: E402
 
 ROOT = gm.ROOT
 SAIDA_DIR = ROOT / "Traducoes_GPU"
@@ -45,11 +46,7 @@ def montar_system() -> str:
     """Prompt do tradutor + glossário editável (um termo por linha: origem = destino)."""
     if not GLOSSARIO.exists():
         return SYSTEM_BASE
-    termos = [
-        linha.strip()
-        for linha in GLOSSARIO.read_text(encoding="utf-8").splitlines()
-        if linha.strip() and not linha.lstrip().startswith("#")
-    ]
+    termos = termos_do_glossario(GLOSSARIO)
     if not termos:
         return SYSTEM_BASE
     return SYSTEM_BASE + "\n\nUse obrigatoriamente este glossário:\n" + "\n".join(termos)
@@ -101,7 +98,7 @@ def _traduzir_bloco(bloco: str, direcao: str) -> str:
     for rotulo in ("Texto:", "Text:", "Tradução:", "Translation:"):
         if saida.startswith(rotulo):
             saida = saida[len(rotulo):].lstrip()
-    return saida
+    return corrigir(saida) if direcao == "en-pt" else saida
 
 
 @mcp.tool()
@@ -136,17 +133,34 @@ def traduzir_pdf(caminho: str, direcao: str) -> str:
     if not texto:
         raise ValueError("Sem texto extraível: o PDF parece escaneado. Precisa de OCR antes.")
 
-    blocos = dividir_blocos(texto)
-    traduzidos = [_traduzir_bloco(b, direcao) for b in blocos]
+    # Cada lista de referências fica no original, no lugar em que aparece (PDFs com várias cartas).
+    saida, n_blocos, traduzidos_txt = [], 0, []
+    for tipo, seg in segmentar(texto):
+        if tipo == "refs":
+            saida.append("> [!quote] Referências mantidas no original (não traduzidas)\n"
+                         + "\n".join("> " + l for l in seg.splitlines()))
+            continue
+        blocos = dividir_blocos(seg)
+        n_blocos += len(blocos)
+        trad = [_traduzir_bloco(b, direcao) for b in blocos]
+        traduzidos_txt += trad
+        saida.append("\n\n".join(trad))
+    avisos = avisos_ingles("\n".join(traduzidos_txt)) if direcao == "en-pt" else []
 
     SAIDA_DIR.mkdir(exist_ok=True)
     destino = SAIDA_DIR / f"{origem.stem}_{direcao}_RASCUNHO.md"
     cabecalho = (
         f"> [!warning] Rascunho de tradução automática ({gm.LLM_MODEL}, local). "
         "Não revisado. Não citar sem conferir no original.\n"
-        f"> Origem: {origem.relative_to(ROOT)} · Blocos: {len(blocos)}\n\n"
+        f"> Origem: {origem.relative_to(ROOT)} · Blocos traduzidos: {n_blocos}\n\n"
     )
-    destino.write_text(cabecalho + "\n\n".join(traduzidos) + "\n", encoding="utf-8")
+    partes = [cabecalho + "\n\n".join(saida)]
+    if avisos:
+        partes.append(
+            "## ⚠️ Conferir: possível inglês que sobrou na tradução\n\n"
+            + "\n".join(f"- {a}" for a in avisos)
+        )
+    destino.write_text("\n\n".join(partes) + "\n", encoding="utf-8")
     return str(destino.relative_to(ROOT))
 
 

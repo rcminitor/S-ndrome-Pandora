@@ -22,6 +22,7 @@ from pathlib import Path
 import requests
 
 from porteiro_gpu import GRANDE, reservar
+from pos_traducao import corrigir
 from config import IGNORAR_PASTAS, OLLAMA_URL, PASTAS_PDF, VAULT_DIR
 from indexar import extrair_paginas_pdf
 
@@ -50,7 +51,7 @@ def ler_glossario() -> str:
     if not GLOSSARIO.exists():
         return ""
     linhas = [l.strip() for l in GLOSSARIO.read_text(encoding="utf-8").splitlines()]
-    termos = [l for l in linhas if l and not l.startswith("#")]
+    termos = [l for l in linhas if l and not l.startswith(("#", "!"))]
     return "\n".join(termos)
 
 
@@ -71,6 +72,7 @@ def traduzir_pagina(texto: str, sistema: str) -> str:
         resp = _chamar(texto, sistema)
     resp.raise_for_status()
     saida = resp.json()["message"]["content"].strip()
+    saida = corrigir(saida)
     if not saida:
         raise RuntimeError("resposta vazia do modelo")
     return saida
