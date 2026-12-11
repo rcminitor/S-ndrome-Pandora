@@ -1,9 +1,38 @@
 # Glossário de tradução (um termo por linha: origem = destino)
-# Linhas com # são ignoradas. Revise e acrescente termos da tese.
-# Os termos abaixo são sugestões iniciais, ainda não conferidas pelo Romulo.
-sickness behavior(s) = comportamento(s) de doença
+# Linhas com # são ignoradas. Usado por painel_ia\traduzir_lote.py e scripts_gpu\servidor_mcp.py.
+# Base: a forma que o próprio cofre mais usa (Fichamentos, Notas, Fontes), contada em 11/12/2026.
+# Ainda falta o Romulo revisar. Onde o cofre varia, vale a forma mais frequente.
+
+# --- Doença e diagnóstico
 Pandora syndrome = síndrome de Pandora
-feline idiopathic cystitis = cistite idiopática felina
+feline idiopathic cystitis (FIC) = cistite idiopática felina (CIF)
+idiopathic cystitis = cistite idiopática
+interstitial cystitis = cistite intersticial
+feline lower urinary tract disease (FLUTD) = doença do trato urinário inferior dos felinos (FLUTD)
+lower urinary tract signs = sinais do trato urinário inferior
+urethral obstruction = obstrução uretral
+hematuria = hematúria
+pollakiuria = polaciúria
+stranguria = estrangúria
+periuria = periúria
+cystoscopy = cistoscopia
+glycosaminoglycan(s) = glicosaminoglicano(s) (GAG)
+
+# --- Estresse e comportamento
 stress = estresse
+chronic stress = estresse crônico
+stressor(s) = estressor(es)
+sickness behavior(s) = comportamento(s) de doença
 hypothalamic-pituitary-adrenal (HPA) axis = eixo hipotálamo-hipófise-adrenal (HHA)
-litter box = caixa sanitária
+cortisol = cortisol
+welfare = bem-estar
+pheromone(s) = feromônio(s)
+
+# --- Ambiente e manejo
+multimodal environmental modification (MEMO) = modificação ambiental multimodal (MEMO)
+environmental enrichment = enriquecimento ambiental
+litter box = caixa de areia
+owner(s) = tutor(es)
+caregiver(s) = cuidador(es)
+owned cats = gatos de tutores
+domestic cat(s) = gato(s) doméstico(s)
