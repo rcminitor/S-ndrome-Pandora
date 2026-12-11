@@ -10,6 +10,10 @@ import time
 import shutil
 import requests
 import chromadb
+import sys as _sys
+from pathlib import Path as _P
+_sys.path.insert(0, str(_P(__file__).resolve().parent.parent / "painel_ia"))
+from porteiro_gpu import GRANDE, reservar  # noqa: E402
 from datetime import datetime
 from pathlib import Path
 from pypdf import PdfReader
@@ -50,7 +54,14 @@ def get_embedding(text: str) -> list[float]:
 
 
 def ask_gpu(prompt: str, system: str = "") -> str:
-    r = requests.post(
+    with reservar("MCP pandora-gpu (tradução)", GRANDE):
+        r = _gerar(prompt, system)
+    r.raise_for_status()
+    return r.json()["response"].strip()
+
+
+def _gerar(prompt: str, system: str):
+    return requests.post(
         f"{OLLAMA_URL}/generate",
         json={
             "model": LLM_MODEL,
@@ -60,8 +71,6 @@ def ask_gpu(prompt: str, system: str = "") -> str:
         },
         timeout=300,
     )
-    r.raise_for_status()
-    return r.json()["response"].strip()
 
 
 def get_collection():

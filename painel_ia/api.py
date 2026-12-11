@@ -13,8 +13,15 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 
 from config import BASE_DIR, DB_PATH, EMBED_MODEL, LLM_MODEL_ENV, OLLAMA_URL, PROMPT_SISTEMA_PATH, VAULT_DIR
+from porteiro_gpu import GRANDE, reservar, situacao as situacao_gpu
 from indexar import gerar_embedding, indexar_tudo, init_db, limpar_texto_pdf
 from tese_tools import auditar_tese, gerar_ponte_iot_api, ler_capitulo, listar_capitulos, mapear_pdfs_para_fontes
+
+def _post_gpu(nome: str, *args, **kwargs):
+    """Chamada ao modelo grande só com a vez garantida pelo porteiro da GPU (uma grande por vez)."""
+    with reservar(nome, GRANDE):
+        return requests.post(*args, **kwargs)
+
 
 app = FastAPI(title="Pandora Estudo & Tese Local (GPU)")
 
@@ -246,7 +253,7 @@ def traduzir_trechos(req: TraduzirReq):
             f"Trecho:\n{t.texto}"
         )
         try:
-            resp = requests.post(
+            resp = _post_gpu("tradução de trechos",
                 f"{OLLAMA_URL}/api/chat",
                 json={
                     "model": modelo_trad,
@@ -271,6 +278,7 @@ def traduzir_trechos(req: TraduzirReq):
 def status():
     return {
         "ollama": detectar_modelos_ollama(),
+        "gpu": situacao_gpu(),
         "indice": stats_banco(),
         "indexacao": _index_estado,
     }
@@ -349,7 +357,7 @@ def estudar(req: EstudarReq):
     )
 
     try:
-        resp = requests.post(
+        resp = _post_gpu("tutor (estudar)",
             f"{OLLAMA_URL}/api/chat",
             json={
                 "model": info["llm_modelo"],
@@ -456,7 +464,7 @@ def api_pre_banca(req: PreBancaReq):
     )
 
     try:
-        resp = requests.post(
+        resp = _post_gpu("pré-banca",
             f"{OLLAMA_URL}/api/chat",
             json={
                 "model": info["llm_modelo"],

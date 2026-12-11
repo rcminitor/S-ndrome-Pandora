@@ -14,6 +14,8 @@ from flask import Blueprint, current_app, jsonify, request
 bp = Blueprint("base_local", __name__)
 
 ESTUDO_LOCAL_DIR = Path(__file__).resolve().parent.parent / "painel_ia"
+sys.path.insert(0, str(ESTUDO_LOCAL_DIR))
+from porteiro_gpu import GRANDE, RERANKER, GpuOcupada, reservar  # noqa: E402
 _LOCK = threading.Lock()
 _ESTADO = {
     "rodando": False,
@@ -144,7 +146,7 @@ def _rerank_trechos(pergunta: str, trechos: list[dict], top_k: int) -> tuple[lis
     if not trechos:
         return [], False
     try:
-        with _RERANKER_LOCK:
+        with _RERANKER_LOCK, reservar("reranker (carga)", RERANKER):
             if _RERANKER is None:
                 import torch
                 from sentence_transformers import CrossEncoder
@@ -157,7 +159,8 @@ def _rerank_trechos(pergunta: str, trechos: list[dict], top_k: int) -> tuple[lis
                     model_kwargs=kwargs,
                 )
         pares = [(pergunta, t["texto"]) for t in trechos]
-        scores = _RERANKER.predict(pares)
+        with reservar("reranker", RERANKER):
+            scores = _RERANKER.predict(pares)
         ranqueados = []
         for t, s in zip(trechos, scores):
             item = dict(t)
@@ -252,8 +255,8 @@ def api_indexar():
 @bp.post("/api/base_local/abrir_pasta")
 def api_abrir_pasta():
     import os
-os.environ.setdefault("NO_PROXY", "127.0.0.1,localhost")
-os.environ.setdefault("no_proxy", "127.0.0.1,localhost")
+    os.environ.setdefault("NO_PROXY", "127.0.0.1,localhost")
+    os.environ.setdefault("no_proxy", "127.0.0.1,localhost")
     cfg, _, _ = _carregar_estudo_local()
     cfg.NOTEBOOKLM_DIR.mkdir(parents=True, exist_ok=True)
     os.startfile(str(cfg.NOTEBOOKLM_DIR))
@@ -319,7 +322,8 @@ def api_consultar():
         )
 
     try:
-        resp = requests.post(
+        with reservar("consulta do painel local", GRANDE):
+          resp = requests.post(
             f"{cfg.OLLAMA_URL}/api/chat",
             json={
                 "model": modelo,
@@ -337,6 +341,8 @@ def api_consultar():
             timeout=180,
         )
         resp.raise_for_status()
+    except GpuOcupada as exc:
+        return jsonify({"erro": str(exc)}), 503
     except requests.RequestException as exc:
         detalhe = getattr(getattr(exc, "response", None), "text", "") or str(exc)
         return jsonify({"erro": f"Ollama falhou com o modelo {modelo}: {detalhe[:300]}"}), 502

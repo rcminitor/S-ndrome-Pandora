@@ -32,6 +32,7 @@ from traduzir_lote import (GLOSSARIO, MODELO, SAIDA, ja_em_portugues, ler_glossa
                            traduzir_pagina_com_reset)
 from indexar import extrair_paginas_pdf
 import gpu_segura as gpu
+from porteiro_gpu import GRANDE, GpuOcupada, reservar
 
 MARKER = Path(r"C:\Users\rcmin\Ferramentas\marker-venv\Scripts\marker_single.exe")
 TECTONIC = Path(r"C:\Users\rcmin\Ferramentas\tectonic\tectonic.exe")
@@ -440,6 +441,12 @@ def main() -> int:
     lote = pendentes[: args.limite]
     print(f"{len(pendentes)} pendente(s); nesta rodada: {len(lote)}.")
     prontos = []
+    vez = reservar("tradução de artigo (Marker + Ollama)", GRANDE)
+    try:
+        vez.__enter__()
+    except GpuOcupada as exc:
+        print(f"GPU ocupada: {exc}")
+        return 2
     try:
         gpu.verificar(gpu.LIMITE_USO_MARKER_MB)
         print("FASE 1: extração com o Marker (o Ollama fica descarregado).", flush=True)
@@ -477,6 +484,7 @@ def main() -> int:
         return 2
     finally:
         descarregar_ollama()
+        vez.__exit__(None, None, None)
     restam = len(pendentes) - len(lote)
     print(f"\nPronto. PDFs em {SAIDA}. Restam {restam} pendente(s).")
     print("Leia estes, mande o *_PARA_REVISAO.md ao ChatGPT e salve a resposta como <nome>_REVISADO.md.")

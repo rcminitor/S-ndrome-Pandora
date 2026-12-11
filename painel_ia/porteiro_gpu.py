@@ -1,0 +1,159 @@
+# -*- coding: utf-8 -*-
+"""Porteiro único da GPU: decide, pelo custo, se uma tarefa pode usar a placa agora.
+
+Regra do Romulo (11/12/2026):
+  - só UMA tarefa grande por vez (Tutor, auditoria, tradução, dossiê, pré-banca, resumo de memória);
+  - tarefas pequenas (embeddings do bge-m3, reranker) podem rodar juntas, desde que a soma
+    não passe do orçamento de VRAM e não trave a placa (o monitor também usa a RTX 5060 Ti).
+
+Vale entre processos (Painel IA, painel local, tradução em lote, MCP pandora-gpu): cada
+reserva é um arquivo em _reservas_gpu/; reservas de processos que morreram são descartadas.
+
+Uso:
+    from porteiro_gpu import reservar, GRANDE, EMBED
+    with reservar("tutor", GRANDE):
+        ... chamada ao Ollama ...
+"""
+from __future__ import annotations
+
+import contextlib
+import json
+import msvcrt
+import os
+import threading
+import time
+from pathlib import Path
+
+import psutil
+import requests
+
+import gpu_segura as gs
+
+# Custos estimados em MB de VRAM (qwen2.5:14b ~9 GB de pesos + contexto).
+GRANDE = ("grande", 10500)
+EMBED = ("pequeno", 1500)      # bge-m3
+RERANKER = ("pequeno", 2500)   # bge-reranker-v2-m3 (CrossEncoder)
+
+ORCAMENTO_MB = gs.LIMITE_USO_OLLAMA_MB     # total - folga do monitor
+MODELO_GRANDE = os.environ.get("PANDORA_LLM_MODEL", "qwen2.5:14b")
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
+
+DIR = Path(__file__).resolve().parent / "_reservas_gpu"
+_TRAVA = DIR / ".trava"
+_local = threading.local()
+
+
+class GpuOcupada(RuntimeError):
+    pass
+
+
+@contextlib.contextmanager
+def _trava():
+    """Trava curta entre processos, só para ler/gravar as reservas."""
+    DIR.mkdir(exist_ok=True)
+    f = open(_TRAVA, "a+b")
+    try:
+        while True:
+            try:
+                f.seek(0)
+                msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+                break
+            except OSError:
+                time.sleep(0.05)
+        yield
+    finally:
+        try:
+            f.seek(0)
+            msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+        except OSError:
+            pass
+        f.close()
+
+
+def _ativas() -> list[dict]:
+    ativas = []
+    for p in DIR.glob("*.json"):
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+            vivo = psutil.pid_exists(d["pid"])
+        except Exception:
+            vivo = False
+        if not vivo:
+            p.unlink(missing_ok=True)
+            continue
+        ativas.append(d)
+    return ativas
+
+
+def _grande_carregado() -> bool:
+    try:
+        r = requests.get(f"{OLLAMA_URL}/api/ps", timeout=3)
+        return any(m.get("name", "").startswith(MODELO_GRANDE) for m in r.json().get("models", []))
+    except Exception:
+        return False
+
+
+def _motivo_recusa(tipo: str, custo: int, ativas: list[dict]) -> str | None:
+    """None se pode entrar; senão, o motivo."""
+    gs.verificar_memoria()
+    usado, temp = gs.ler()
+    if temp > gs.TEMP_MAX_C:
+        return f"GPU a {temp} °C (limite {gs.TEMP_MAX_C})"
+    grandes = [a for a in ativas if a["tipo"] == "grande"]
+    if tipo == "grande":
+        if grandes:
+            g = grandes[0]
+            return f"já há uma tarefa grande na GPU: {g['nome']} (desde {g['inicio']})"
+        extra = 0 if _grande_carregado() else custo
+    else:
+        # o que já está reservado pode ainda não aparecer no nvidia-smi
+        reservado = sum(a["custo"] for a in ativas)
+        extra = custo + max(0, reservado - usado)
+    if usado + extra > ORCAMENTO_MB:
+        return f"sem folga de VRAM: {usado} MB em uso + {extra} MB pedidos > orçamento {ORCAMENTO_MB} MB"
+    return None
+
+
+@contextlib.contextmanager
+def reservar(nome: str, classe: tuple[str, int] = GRANDE, espera_s: int | None = None):
+    """Espera a vez na GPU (até espera_s) e libera ao sair. Levanta GpuOcupada se não der."""
+    tipo, custo = classe
+    atual = getattr(_local, "classe", None)
+    if atual is not None and (atual == "grande" or tipo == "pequeno"):
+        # já dentro de uma reserva igual ou maior nesta thread (ex.: indexação inteira): não repete o custo
+        yield
+        return
+    if espera_s is None:
+        espera_s = 600 if tipo == "grande" else 120
+    fim = time.time() + espera_s
+    arq = DIR / f"{os.getpid()}_{threading.get_ident()}_{time.time_ns()}.json"
+    while True:
+        with _trava():
+            ativas = _ativas()
+            motivo = _motivo_recusa(tipo, custo, ativas)
+            if motivo is None:
+                arq.write_text(json.dumps({
+                    "pid": os.getpid(), "nome": nome, "tipo": tipo, "custo": custo,
+                    "inicio": time.strftime("%H:%M:%S"),
+                }, ensure_ascii=False), encoding="utf-8")
+                break
+        if time.time() > fim:
+            raise GpuOcupada(f"GPU ocupada para '{nome}': {motivo}. Tente de novo quando a outra tarefa terminar.")
+        time.sleep(2)
+    _local.classe = tipo
+    try:
+        yield
+    finally:
+        _local.classe = None
+        arq.unlink(missing_ok=True)
+
+
+def situacao() -> dict:
+    """Para o /status: quem está usando a GPU agora."""
+    with _trava():
+        ativas = _ativas()
+    try:
+        usado, temp = gs.ler()
+    except Exception:
+        usado, temp = None, None
+    return {"tarefas": ativas, "vram_usada_mb": usado, "orcamento_mb": ORCAMENTO_MB, "temperatura_c": temp}

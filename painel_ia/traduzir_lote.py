@@ -21,6 +21,7 @@ from pathlib import Path
 
 import requests
 
+from porteiro_gpu import GRANDE, reservar
 from config import IGNORAR_PASTAS, OLLAMA_URL, PASTAS_PDF, VAULT_DIR
 from indexar import extrair_paginas_pdf
 
@@ -66,7 +67,17 @@ def montar_sistema(glossario: str) -> str:
 
 
 def traduzir_pagina(texto: str, sistema: str) -> str:
-    resp = requests.post(
+    with reservar("tradução em lote", GRANDE):
+        resp = _chamar(texto, sistema)
+    resp.raise_for_status()
+    saida = resp.json()["message"]["content"].strip()
+    if not saida:
+        raise RuntimeError("resposta vazia do modelo")
+    return saida
+
+
+def _chamar(texto: str, sistema: str):
+    return requests.post(
         f"{OLLAMA_URL}/api/chat",
         json={
             "model": MODELO,
@@ -80,11 +91,6 @@ def traduzir_pagina(texto: str, sistema: str) -> str:
         },
         timeout=600,
     )
-    resp.raise_for_status()
-    saida = resp.json()["message"]["content"].strip()
-    if not saida:
-        raise RuntimeError("resposta vazia do modelo")
-    return saida
 
 
 def reiniciar_modelo() -> None:

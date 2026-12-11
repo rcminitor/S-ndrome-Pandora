@@ -13,6 +13,8 @@ from typing import Callable
 import numpy as np
 import requests
 
+from porteiro_gpu import EMBED, reservar
+
 from config import (
     CHUNK_MAX_CHARS,
     CHUNK_OVERLAP_CHARS,
@@ -135,11 +137,12 @@ def extrair_paginas_pdf(caminho_pdf: Path) -> list[tuple[int, str]]:
 
 
 def gerar_embedding(texto: str) -> np.ndarray:
-    resp = requests.post(
-        f"{OLLAMA_URL}/api/embeddings",
-        json={"model": EMBED_MODEL, "prompt": texto},
-        timeout=120,
-    )
+    with reservar("busca/embedding", EMBED):
+        resp = requests.post(
+            f"{OLLAMA_URL}/api/embeddings",
+            json={"model": EMBED_MODEL, "prompt": texto},
+            timeout=120,
+        )
     resp.raise_for_status()
     emb = np.array(resp.json()["embedding"], dtype=np.float32)
     norma = np.linalg.norm(emb)
@@ -176,6 +179,12 @@ def listar_arquivos_alvo() -> list[tuple[Path, str]]:
 
 
 def indexar_tudo(callback: Callable[[str], None] | None = None) -> dict:
+    """Indexação inteira conta como UMA tarefa pequena no porteiro da GPU."""
+    with reservar("indexação", EMBED, espera_s=1800):
+        return _indexar_tudo(callback)
+
+
+def _indexar_tudo(callback: Callable[[str], None] | None = None) -> dict:
     def log(msg: str) -> None:
         if callback:
             callback(msg)

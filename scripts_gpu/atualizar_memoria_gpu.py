@@ -16,6 +16,10 @@ import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
+import sys as _sys
+from pathlib import Path as _P
+_sys.path.insert(0, str(_P(__file__).resolve().parent.parent / "painel_ia"))
+from porteiro_gpu import GRANDE, reservar  # noqa: E402
 
 VAULT = Path(r"C:\Users\rcmin\OneDrive\Documents\Pos-Graduacao\Doutorado UFC\Síndrome de Pandora")
 DIARIO = VAULT / "00_Memoria_IA" / "diario_sessoes"
@@ -48,7 +52,7 @@ def chamar_ollama(texto, modelo):
         "messages": [{"role": "user", "content": PROMPT + texto}],
     }).encode("utf-8")
     req = urllib.request.Request(OLLAMA_URL, data=corpo, headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=900) as resposta:
+    with reservar("resumo de memória", GRANDE), urllib.request.urlopen(req, timeout=900) as resposta:
         return json.loads(resposta.read().decode("utf-8"))["message"]["content"].strip()
 
 
