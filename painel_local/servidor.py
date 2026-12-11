@@ -605,7 +605,7 @@ def retirar_fonte_acervo():
 @app.get("/api/estadoarte")
 def estadoarte_ler():
     dados = EA.ler()
-    ativos = codigos_ativos(RAIZ)
+    ativos = codigos_ativos(RAIZ, BASE)
     dados["fontes"] = [f for f in dados.get("fontes", []) if str(f.get("codigo")) in ativos]
     return jsonify(dados)
 
@@ -620,7 +620,7 @@ def estadoarte_salvar():
             REG.publicar("estado da arte: fonte removida")
         return jsonify({"ok": ok})
     codigo = str(d.get("codigo", "")).strip().removeprefix("#")
-    if codigo not in codigos_ativos(RAIZ):
+    if codigo not in codigos_ativos(RAIZ, BASE):
         return jsonify({
             "ok": False,
             "erros": ["Código fora do acervo publicado. Sem PDF válido, a fonte não entra no Estado da Arte."],
@@ -630,7 +630,7 @@ def estadoarte_salvar():
         return jsonify({"ok": False, "erros": erros}), 400
     REG.publicar(f"estado da arte: fonte {d.get('codigo')}")
     dados = EA.ler()
-    ativos = codigos_ativos(RAIZ)
+    ativos = codigos_ativos(RAIZ, BASE)
     dados["fontes"] = [f for f in dados.get("fontes", []) if str(f.get("codigo")) in ativos]
     return jsonify({"ok": True, "dados": dados})
 
@@ -762,7 +762,7 @@ def salvar_fichamento():
     texto = d.get("texto", "")
     if not codigo or not texto:
         return jsonify({"erro": "Código e texto são obrigatórios."}), 400
-    if codigo not in codigos_ativos(RAIZ):
+    if codigo not in codigos_ativos(RAIZ, BASE):
         return jsonify({
             "erro": "Código fora do acervo publicado. Sem PDF válido, não é possível salvar fichamento."
         }), 400

@@ -57,7 +57,7 @@ class Fichamentos:
     def escrever_site(self) -> None:
         if not self.cofre_dir or not (Path(self.cofre_dir) / "Fichamentos").exists():
             return
-        ativos = codigos_ativos(self.js.parent)
+        ativos = codigos_ativos(self.js.parent, self.cofre_dir)
         fichamentos = [
             ficha for ficha in ler_fichamentos(self.cofre_dir)
             if str(ficha.get("codigo", "")) in ativos

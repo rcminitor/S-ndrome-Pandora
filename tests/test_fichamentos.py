@@ -20,8 +20,8 @@ class FichamentosTeste(unittest.TestCase):
         (b / "cofre" / "Fichamentos" / "50 — Fichamento — Small adrenal.md").write_text(FICH, encoding="utf-8")
         (b / "cofre" / "Fichamentos" / "00 Como usar esta pasta.md").write_text("x", encoding="utf-8")
         (b / "site").mkdir()
-        (b / "site" / "PDF").mkdir()
-        (b / "site" / "PDF" / "fonte-50.pdf").write_bytes(b"%PDF-1.4\nfonte")
+        (b / "cofre" / "PDF").mkdir()
+        (b / "cofre" / "PDF" / "fonte-50.pdf").write_bytes(b"%PDF-1.4\nfonte")
         (b / "site" / "dados_inventario.js").write_text(
             'window.DADOS_INVENTARIO = [{"codigo":"50","arquivo":"PDF/fonte-50.pdf"}];\n',
             encoding="utf-8",

@@ -37,3 +37,15 @@ class AcervoAtivoTeste(unittest.TestCase):
                 _js("DADOS_PDFS", manifesto), encoding="utf-8"
             )
             self.assertEqual({"1"}, codigos_ativos(painel))
+
+    def test_pdf_fisico_pode_estar_no_cofre(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            painel, cofre = Path(tmp) / "site", Path(tmp) / "cofre"
+            (cofre / "PDF").mkdir(parents=True)
+            painel.mkdir()
+            (cofre / "PDF/ok.pdf").write_bytes(b"%PDF-1.4\nok")
+            item = [{"codigo": "1", "arquivo": "PDF/ok.pdf"}]
+            (painel / "dados_inventario.js").write_text(_js("DADOS_INVENTARIO", item), encoding="utf-8")
+            (painel / "dados_pdfs.js").write_text(_js("DADOS_PDFS", item), encoding="utf-8")
+            self.assertEqual(set(), codigos_ativos(painel))
+            self.assertEqual({"1"}, codigos_ativos(painel, cofre))
