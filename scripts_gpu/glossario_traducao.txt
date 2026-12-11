@@ -1,0 +1,9 @@
+# Glossário de tradução (um termo por linha: origem = destino)
+# Linhas com # são ignoradas. Revise e acrescente termos da tese.
+# Os termos abaixo são sugestões iniciais, ainda não conferidas pelo Romulo.
+sickness behavior(s) = comportamento(s) de doença
+Pandora syndrome = síndrome de Pandora
+feline idiopathic cystitis = cistite idiopática felina
+stress = estresse
+hypothalamic-pituitary-adrenal (HPA) axis = eixo hipotálamo-hipófise-adrenal (HHA)
+litter box = caixa sanitária

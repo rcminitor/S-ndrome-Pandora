@@ -28,7 +28,7 @@ import os
 
 MODELO = os.environ.get("PANDORA_TRAD_MODEL", "qwen2.5:14b")
 SAIDA = VAULT_DIR / "Traducoes_GPU"
-GLOSSARIO = VAULT_DIR / "scripts_gpu" / "glossario_traducao.txt"
+GLOSSARIO = Path(__file__).resolve().parent.parent / "scripts_gpu" / "glossario_traducao.txt"
 PASTAS_FORA = IGNORAR_PASTAS | {"_Lixeira_Duplicatas", "_Recuperados_do_site"}
 AVISO = "> Tradução automática (modelo local). Para leitura. Confira no PDF antes de citar.\n"
 
