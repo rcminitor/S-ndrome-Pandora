@@ -15,6 +15,7 @@ Todo texto traduzido é rascunho de máquina: a revisão final é do Romulo.
 Nada é enviado à internet por este servidor.
 """
 
+import time
 from pathlib import Path
 
 from mcp.server.fastmcp import FastMCP
@@ -133,6 +134,7 @@ def traduzir_pdf(caminho: str, direcao: str) -> str:
     if not texto:
         raise ValueError("Sem texto extraível: o PDF parece escaneado. Precisa de OCR antes.")
 
+    inicio = time.perf_counter()
     # Cada lista de referências fica no original, no lugar em que aparece (PDFs com várias cartas).
     saida, n_blocos, traduzidos_txt = [], 0, []
     for tipo, seg in segmentar(texto):
@@ -147,12 +149,17 @@ def traduzir_pdf(caminho: str, direcao: str) -> str:
         saida.append("\n\n".join(trad))
     avisos = avisos_ingles("\n".join(traduzidos_txt)) if direcao == "en-pt" else []
 
+    seg_total = time.perf_counter() - inicio
+    por_bloco = seg_total / n_blocos if n_blocos else 0
+    tempo = (f"Tempo: {int(seg_total // 60)} min {int(seg_total % 60)} s"
+             f" ({por_bloco:.0f} s por bloco)")
     SAIDA_DIR.mkdir(exist_ok=True)
     destino = SAIDA_DIR / f"{origem.stem}_{direcao}_RASCUNHO.md"
     cabecalho = (
         f"> [!warning] Rascunho de tradução automática ({gm.LLM_MODEL}, local). "
         "Não revisado. Não citar sem conferir no original.\n"
-        f"> Origem: {origem.relative_to(ROOT)} · Blocos traduzidos: {n_blocos}\n\n"
+        f"> Origem: {origem.relative_to(ROOT)} · Blocos traduzidos: {n_blocos}\n"
+        f"> {tempo}\n\n"
     )
     partes = [cabecalho + "\n\n".join(saida)]
     if avisos:
@@ -161,7 +168,7 @@ def traduzir_pdf(caminho: str, direcao: str) -> str:
             + "\n".join(f"- {a}" for a in avisos)
         )
     destino.write_text("\n\n".join(partes) + "\n", encoding="utf-8")
-    return str(destino.relative_to(ROOT))
+    return f"{destino.relative_to(ROOT)} · {tempo}"
 
 
 @mcp.tool()
