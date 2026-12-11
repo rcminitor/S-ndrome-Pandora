@@ -281,7 +281,7 @@ def ler_config():
 def operar(acao):
     d = request.get_json()
     conta = d.get("conta", "pro")
-    if conta not in PERFIS or acao not in ("identidade", "salvar", "verificar", "listar", "perguntar", "materiais", "importar"):
+    if conta not in PERFIS or acao not in ("identidade", "recente", "salvar", "verificar", "listar", "perguntar", "materiais", "importar"):
         return jsonify(erro="Conta ou ação inválida."), 400
     if acao == "identidade":
         # Só lê o arquivo de login local; não consulta o Google.
@@ -311,15 +311,27 @@ def operar(acao):
             return jsonify(ok=True)
         if acao == "listar":
             return jsonify(executar(conta, ["list", "--json"]))
+        if acao == "recente":
+            # O caderno aberto por último no site do NotebookLM, nesta conta.
+            lista = executar(conta, ["list", "--json"]).get("notebooks", [])
+            if not lista:
+                return jsonify(caderno=None)
+            n = max(lista, key=lambda n: n.get("last_viewed_at") or "")
+            return jsonify(caderno={"id": n["id"], "titulo": n.get("title") or "",
+                                    "aberto_em": n.get("last_viewed_at")})
         ident = caderno_id(d.get("caderno") or "")
-        with TRAVA_CONFIG:  # lembra o último caderno usado nesta conta
+        with TRAVA_CONFIG:  # histórico de cadernos usados nesta conta
             cfg = configuracao()
-            if cfg["cadernos"].get(conta) != ident:
-                cfg["cadernos"][conta] = ident
-                CONFIG.parent.mkdir(parents=True, exist_ok=True)
-                tmp = CONFIG.with_suffix(".tmp")
-                tmp.write_text(json.dumps(cfg), encoding="utf-8")
-                tmp.replace(CONFIG)
+            usados = [u for u in cfg.setdefault("usados", {}).get(conta, []) if u["id"] != ident]
+            antigo = next((u for u in cfg["usados"].get(conta, []) if u["id"] == ident), {})
+            titulo = str(d.get("titulo") or antigo.get("titulo") or "").strip()[:200]
+            cfg["usados"][conta] = [{"id": ident, "titulo": titulo,
+                                     "data": datetime.now().astimezone().isoformat(timespec="seconds")}] + usados[:29]
+            cfg["cadernos"][conta] = ident
+            CONFIG.parent.mkdir(parents=True, exist_ok=True)
+            tmp = CONFIG.with_suffix(".tmp")
+            tmp.write_text(json.dumps(cfg), encoding="utf-8")
+            tmp.replace(CONFIG)
         if acao in ("materiais", "importar"):
             # Confere novamente a identidade, o tipo e a conclusão no caderno selecionado.
             if d.get("caderno_id") and d["caderno_id"] != ident:

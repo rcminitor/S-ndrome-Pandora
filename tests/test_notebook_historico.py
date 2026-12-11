@@ -30,6 +30,13 @@ class Historico(unittest.TestCase):
             return self.client.post('/api/notebooklm/perguntar', json={
                 'conta': 'pro', 'prompt': 'Pergunta?', 'caderno': self.caderno if caderno is None else caderno}, **self.url)
 
+    def test_recente_pega_o_ultimo_aberto(self):
+        lista = {'notebooks': [{'id': 'a', 'title': 'Velho', 'last_viewed_at': '2026-12-01T10:00:00+00:00'},
+                               {'id': 'b', 'title': 'Novo', 'last_viewed_at': '2026-12-11T10:00:00+00:00'}]}
+        with patch.object(nb, 'autenticar'), patch.object(nb, 'executar', return_value=lista):
+            r = self.client.post('/api/notebooklm/recente', json={'conta': 'plus'}, **self.url)
+        self.assertEqual(r.json['caderno']['id'], 'b')
+
     def test_exige_caderno_escolhido(self):
         self.assertEqual(self.perguntar(caderno='').status_code, 400)
 
