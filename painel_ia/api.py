@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """API FastAPI + Painel Web de Estudo e Escrita da Tese (bge-m3 + qwen2.5-coder)."""
 
+import hashlib
+import json
 import re
 import sqlite3
 import threading
@@ -232,6 +234,22 @@ def _ja_esta_em_portugues(texto: str) -> bool:
     return pt > 0.12 and pt > en * 3
 
 
+_CACHE_TRAD = BASE_DIR / "cache_traducao_trechos.json"
+
+
+def _ler_cache_trad() -> dict:
+    try:
+        return json.loads(_CACHE_TRAD.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _gravar_cache_trad(cache: dict) -> None:
+    tmp = _CACHE_TRAD.with_suffix(".tmp")
+    tmp.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(_CACHE_TRAD)
+
+
 @app.post("/traduzir")
 def traduzir_trechos(req: TraduzirReq):
     if not req.trechos:
@@ -240,38 +258,42 @@ def traduzir_trechos(req: TraduzirReq):
     if not info["ollama_online"]:
         raise HTTPException(status_code=503, detail="Ollama offline.")
 
-    modelo_trad = info["llm_modelo"]
-    traducoes = []
+    # Etapa 1 (GPU): mesma máquina do tradutor de artigos — glossário, proteção de fórmulas,
+    # checagem de números/siglas/citações, nova tentativa se houver alerta, e cache por hash.
+    from traduzir_artigo import MODELO, SISTEMA_EXTRA, pares_glossario, traduzir_bloco
+    from traduzir_lote import ler_glossario, montar_sistema
+    glossario = ler_glossario()
+    sistema = montar_sistema(glossario) + SISTEMA_EXTRA
+    glos = pares_glossario()
+    cache = _ler_cache_trad()
+    traducoes, alertas_lista = [], []
     for t in req.trechos:
         if _ja_esta_em_portugues(t.texto):
             traducoes.append(t.texto)
+            alertas_lista.append([])
             continue
-
-        prompt = (
-            "Traduza o trecho científico abaixo para PORTUGUÊS DO BRASIL correto e claro. "
-            "NÃO invente nada, NÃO resuma e preserve todos os números, siglas e porcentagens exatamente como no original.\n\n"
-            f"Trecho:\n{t.texto}"
-        )
+        chave = hashlib.sha256(f"{MODELO}\n{glossario}\n{t.texto}".encode("utf-8")).hexdigest()
+        if chave in cache:
+            traducoes.append(cache[chave]["t"])
+            alertas_lista.append(cache[chave]["alertas"])
+            continue
         try:
-            resp = _post_gpu("tradução de trechos",
-                f"{OLLAMA_URL}/api/chat",
-                json={
-                    "model": modelo_trad,
-                    "stream": False,
-                    "keep_alive": "2m",
-                    "messages": [
-                        {"role": "system", "content": "Tradutor científico veterinário rigoroso. Responda apenas com a tradução em português."},
-                        {"role": "user", "content": prompt},
-                    ],
-                    "options": {"temperature": 0.05, "num_ctx": 8192},
-                },
-                timeout=240,
-            )
-            resp.raise_for_status()
-            traducoes.append(resp.json()["message"]["content"].strip())
+            trad, alertas = traduzir_bloco(t.texto, sistema, glos)
+            if alertas:
+                trad2, al2 = traduzir_bloco(t.texto, sistema, glos,
+                                            "\n\nATENÇÃO, corrija na nova tradução: " + "; ".join(alertas))
+                if len(al2) < len(alertas):
+                    trad, alertas = trad2, al2
+            cache[chave] = {"t": trad, "alertas": alertas}
+            _gravar_cache_trad(cache)
+            traducoes.append(trad)
+            alertas_lista.append(alertas)
         except Exception as exc:
             traducoes.append(f"[Erro ao traduzir: {exc}] {t.texto}")
-    return {"modelo": modelo_trad, "traducoes": traducoes}
+            alertas_lista.append(["erro na tradução"])
+    # Etapa 2 (Claude): só os trechos com alerta precisam de revisão.
+    return {"modelo": MODELO, "traducoes": traducoes, "alertas": alertas_lista,
+            "revisar": [i for i, a in enumerate(alertas_lista) if a]}
 
 
 @app.get("/status")

@@ -1,15 +1,15 @@
 # -*- coding: utf-8 -*-
 """Tradução de artigos do acervo: Marker (PDF -> Markdown com LaTeX) + Ollama (GPU)
-+ checagem automática + arquivo de revisão para o ChatGPT + PDF em LaTeX (Tectonic).
++ checagem automática + arquivo de revisão para o Claude (só blocos com alerta) + PDF em LaTeX (Tectonic).
 
 Fluxo (máximo de 5 artigos por rodada; nada é traduzido sem você rodar):
   python traduzir_artigo.py --pasta Relevantes        # traduz os próximos 5 pendentes
   python traduzir_artigo.py "C:\\caminho\\artigo.pdf"   # só este artigo
-  python traduzir_artigo.py --aplicar <nome>          # aplica <nome>_REVISADO.md (do ChatGPT) e refaz o PDF
+  python traduzir_artigo.py --aplicar <nome>          # aplica <nome>_REVISADO.md (do Claude) e refaz o PDF
   python traduzir_artigo.py --montar <nome>           # só refaz .md/.tex/.pdf a partir dos blocos
 
 Saída em <cofre>\\Traducoes_GPU\\ : <nome>.pdf, <nome>.pt.md, <nome>.tex,
-<nome>_checagem.md (alertas automáticos) e <nome>_PARA_REVISAO.md (para colar no ChatGPT).
+<nome>_checagem.md (alertas automáticos) e <nome>_PARA_REVISAO.md (só blocos com alerta, para o Claude).
 Estado de cada artigo em _estado.json. Tradução automática: serve para LER; confira no PDF
 antes de citar.
 """
@@ -147,6 +147,16 @@ def pares_glossario() -> list[tuple[str, str]]:
     return pares
 
 
+def siglas_glossario() -> dict[str, str]:
+    """Pares de sigla do glossário: 'cystitis (FIC) = cistite (CIF)' -> {'FIC': 'CIF'}."""
+    pares = {}
+    for l in ler_glossario().splitlines():
+        m = re.search(r"\(([A-Z][A-Z0-9]+)\)\s*=.*\(([A-Z][A-Z0-9]+)\)", l)
+        if m:
+            pares[m.group(1)] = m.group(2)
+    return pares
+
+
 def numeros(t: str) -> list[str]:
     t = re.sub(r"\$[^$]*\$", " ", t)
     return sorted(n.replace(",", ".") for n in re.findall(r"\d+(?:[.,]\d+)?", t))
@@ -166,7 +176,8 @@ def checar(orig: str, trad: str, glos) -> list[str]:
     if sobra:
         alertas.append("números novos na tradução: " + ", ".join(sorted(sobra)[:8]))
     siglas = {s for s in re.findall(r"\b[A-Z][A-Z0-9]{2,}\b", o_txt)}
-    perd = [s for s in siglas if s not in t_txt]
+    trocas = siglas_glossario()  # sigla que o glossário manda trocar (FIC -> CIF) não é perda
+    perd = [s for s in siglas if s not in t_txt and trocas.get(s) not in t_txt]
     if perd:
         alertas.append("siglas ausentes: " + ", ".join(sorted(perd)[:8]))
     cit_o = len(re.findall(r"et al\.?", o_txt))
@@ -348,16 +359,17 @@ def escrever_checagem_e_revisao(stem: str, blocos: list[dict], cache: dict) -> i
         "- Corrija apenas o que estiver errado ou pouco natural; não resuma nem acrescente.\n"
         "- Mantenha Markdown, LaTeX ($...$), tabelas e marcadores [[M0]] como estão.\n"
         "- Termos fixos: tutor (não proprietário); caixa de areia; eixo HHA; siglas FIC/CIF, FLUTD, MEMO como no glossário.\n"
-        "- Blocos marcados com ALERTA têm problema detectado automaticamente: dê atenção a eles.\n\n"
+        "- Só vieram os blocos com ALERTA da checagem automática: resolva o problema apontado em cada um.\n\n"
         "FORMATO DA RESPOSTA: devolva SOMENTE os blocos que você alterou, cada um assim:\n\n"
         "### Bloco N\n<tradução corrigida completa do bloco>\n\n"
         "Se nenhum bloco precisar de mudança, responda apenas: SEM ALTERAÇÕES.\n\n---\n"
     )
     partes = [instr]
+    # Economia de tokens: só vão ao Claude os blocos que a checagem local marcou.
     for i, b in enumerate(blocos):
-        if not b["traduzir"]:
-            continue
         al = cache[str(i)].get("alertas")
+        if not b["traduzir"] or not al:
+            continue
         partes.append(f"### Bloco {i}" + (f"  (ALERTA: {'; '.join(al)})" if al else "") +
                       f"\nORIGINAL:\n{b['o']}\n\nTRADUÇÃO:\n{cache[str(i)]['t']}\n\n---\n")
     (SAIDA / f"{stem}_PARA_REVISAO.md").write_text("".join(partes), encoding="utf-8")
@@ -367,7 +379,7 @@ def escrever_checagem_e_revisao(stem: str, blocos: list[dict], cache: dict) -> i
 def aplicar_revisao(stem: str) -> int:
     arq = SAIDA / f"{stem}_REVISADO.md"
     if not arq.exists():
-        sys.exit(f"Salve a resposta do ChatGPT em: {arq}")
+        sys.exit(f"Salve a resposta do Claude em: {arq}")
     txt = arq.read_text(encoding="utf-8")
     cache_f = TRAB / stem / "blocos.json"
     cache = json.loads(cache_f.read_text(encoding="utf-8"))
@@ -487,7 +499,7 @@ def main() -> int:
         vez.__exit__(None, None, None)
     restam = len(pendentes) - len(lote)
     print(f"\nPronto. PDFs em {SAIDA}. Restam {restam} pendente(s).")
-    print("Leia estes, mande o *_PARA_REVISAO.md ao ChatGPT e salve a resposta como <nome>_REVISADO.md.")
+    print("Leia estes, mande o *_PARA_REVISAO.md ao Claude e salve a resposta como <nome>_REVISADO.md.")
     print("Só traduza mais 5 depois de ler: rode este comando de novo quando quiser.")
     return 0
 

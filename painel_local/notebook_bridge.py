@@ -217,6 +217,19 @@ def ca_bundle():
     return str(destino)
 
 
+def registrar_erro(conta, etapa, detalhe):
+    """Anota o motivo real de uma falha num arquivo local, para diagnóstico.
+    Fica só neste computador; não vai ao navegador."""
+    try:
+        linha = (f"{datetime.now().astimezone().isoformat(timespec='seconds')} | {conta} | {etapa} | "
+                 + " ".join(str(detalhe).split())[:400] + "\n")
+        CONFIG.parent.mkdir(parents=True, exist_ok=True)
+        with open(CONFIG.parent / "notebooklm-erros.log", "a", encoding="utf-8") as f:
+            f.write(linha)
+    except OSError:
+        pass
+
+
 def executar(conta, args, prompt=None):
     cli = shutil.which("notebooklm")
     if not cli:
@@ -239,19 +252,34 @@ def executar(conta, args, prompt=None):
                            capture_output=True, text=True, encoding="utf-8", env=ambiente,
                            timeout=180, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     except subprocess.TimeoutExpired:
+        registrar_erro(conta, args[0], "tempo esgotado (180 s)")
         raise RuntimeError("A consulta demorou demais. Confira o caderno antes de tentar novamente.") from None
     if r.returncode:
         try:
-            codigo = json.loads(r.stdout).get("code")
+            saida = json.loads(r.stdout)
+            codigo = saida.get("code")
         except ValueError:
-            codigo = None
+            saida, codigo = {}, None
+        registrar_erro(conta, args[0], f"código {r.returncode} {codigo}: {saida.get('message') or r.stderr[-300:]}")
         if codigo == "AUTH_ERROR":
             raise LoginExpirado(f"O login desta conta expirou. Rode no computador: notebooklm -p {PERFIS[conta]} login --browser chrome")
         if codigo == "NOT_FOUND" or "(not found)" in r.stdout:
             raise CadernoSumiu("Esse caderno não existe mais ou esta conta não tem acesso a ele. Escolha outro.")
         # Saídas brutas de autenticação não devem ir ao navegador ou aos logs.
         raise RuntimeError("Não foi possível concluir. Verifique o login desta conta e o acesso ao caderno.")
-    return json.loads(r.stdout)
+    try:
+        saida = json.loads(r.stdout)
+    except ValueError:
+        registrar_erro(conta, args[0], "resposta não era JSON: " + r.stdout[:300])
+        raise RuntimeError("Resposta inesperada do NotebookLM.") from None
+    if isinstance(saida, dict) and saida.get("error"):
+        registrar_erro(conta, args[0], f"{saida.get('code')}: {saida.get('message')}")
+        if saida.get("code") == "AUTH_ERROR":
+            raise LoginExpirado(f"O login desta conta expirou. Rode no computador: notebooklm -p {PERFIS[conta]} login --browser chrome")
+        if saida.get("code") == "NOT_FOUND" or "(not found)" in str(saida.get("message")):
+            raise CadernoSumiu("Esse caderno não existe mais ou esta conta não tem acesso a ele. Escolha outro.")
+        raise RuntimeError("Não foi possível concluir.")
+    return saida
 
 
 def autenticar(conta):
@@ -378,7 +406,8 @@ def operar(acao):
         return jsonify(erro=str(e)), 400
     except LoginExpirado as e:
         return jsonify(erro=str(e), login=True), 401
-    except (OSError, RuntimeError):
+    except (OSError, RuntimeError) as e:
+        registrar_erro(conta, acao, f"{type(e).__name__}: {e}")
         return jsonify(erro="Não foi possível concluir. Confira o login, o caderno e a conexão. Não houve troca de conta."), 502
     finally:
         TRAVAS[conta].release()
