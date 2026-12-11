@@ -40,49 +40,6 @@ window.ESTADO_ARTE = {
  ],
  "fontes": [
   {
-   "codigo": "4",
-   "titulo": "Kong et al. (2025) — Anna",
-   "marcas": {
-    "C1": {
-     "m": "✗",
-     "txt": "cães (p. 3)"
-    },
-    "C2": {
-     "m": "◐",
-     "txt": "software, sem dados (p. 11)"
-    },
-    "C3": {
-     "m": "✗",
-     "txt": "séries temporais só como futuro (p. 11)"
-    },
-    "C4": {
-     "m": "✗",
-     "txt": ""
-    },
-    "C5": {
-     "m": "✅",
-     "txt": "exames laboratoriais (p. 3)"
-    },
-    "C6": {
-     "m": "✅",
-     "txt": "classificadores de ML (p. 3)"
-    },
-    "C7": {
-     "m": "◐",
-     "txt": "só fidelidade computacional (p. 6)"
-    },
-    "C8": {
-     "m": "✗",
-     "txt": "fora do escopo (p. 2)"
-    },
-    "C9": {
-     "m": "✗",
-     "txt": "hospital (p. 9)"
-    }
-   },
-   "atualizado": "2026-09-26T15:53"
-  },
-  {
    "codigo": "5",
    "titulo": "Zhao et al. (2025) — Remote vital sensing",
    "marcas": {
@@ -253,49 +210,6 @@ window.ESTADO_ARTE = {
     }
    },
    "atualizado": "2026-09-26T23:55"
-  },
-  {
-   "codigo": "38",
-   "titulo": "Neethirajan (2020) — Sensors, big data and machine learning",
-   "marcas": {
-    "C1": {
-     "m": "✗",
-     "txt": "não aborda gatos, FIC ou Síndrome de Pandora (pp. 1–7)"
-    },
-    "C2": {
-     "m": "✗",
-     "txt": "revisão narrativa, sem dados próprios (p. 1)"
-    },
-    "C3": {
-     "m": "✗",
-     "txt": "discute monitoramento contínuo, mas não realiza seguimento próprio (pp. 2–3)"
-    },
-    "C4": {
-     "m": "✗",
-     "txt": "não avalia estresse ou ambiente em gatos (pp. 2–5)"
-    },
-    "C5": {
-     "m": "◐",
-     "txt": "sensores objetivos aparecem em estudos citados, sem dados próprios (pp. 2–5)"
-    },
-    "C6": {
-     "m": "✅",
-     "txt": "sensores, big data e ML são o foco central da revisão (pp. 1–5)"
-    },
-    "C7": {
-     "m": "✗",
-     "txt": "não apresenta validação estatística própria (pp. 1–7)"
-    },
-    "C8": {
-     "m": "✗",
-     "txt": "não realiza validação clínica própria (pp. 1–7)"
-    },
-    "C9": {
-     "m": "✗",
-     "txt": "foco em produção animal, não no domicílio do tutor (pp. 1–7)"
-    }
-   },
-   "atualizado": "2026-09-28T09:20"
   },
   {
    "codigo": "43",
@@ -642,5 +556,5 @@ window.ESTADO_ARTE = {
    "atualizado": "2026-09-26T15:53"
   }
  ],
- "atualizado": "2026-09-30T14:24"
+ "atualizado": "2026-12-11T15:16"
 };

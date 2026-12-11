@@ -24,10 +24,19 @@ class Historico(unittest.TestCase):
                          'references': [{'source_id': 'fonte', 'citation_number': 1}],
                          'conversation_id': 'conversa'}
 
-    def perguntar(self):
-        with patch.object(nb, 'autenticar'), patch.object(nb, 'configuracao', return_value={
-                'cadernos': {'pro': self.caderno}}), patch.object(nb, 'executar', return_value=dict(self.resposta)):
-            return self.client.post('/api/notebooklm/perguntar', json={'conta': 'pro', 'prompt': 'Pergunta?'}, **self.url)
+    def perguntar(self, caderno=None):
+        with patch.object(nb, 'autenticar'), patch.object(nb, 'CONFIG', self.raiz / 'notebooklm.json'), \
+                patch.object(nb, 'executar', return_value=dict(self.resposta)):
+            return self.client.post('/api/notebooklm/perguntar', json={
+                'conta': 'pro', 'prompt': 'Pergunta?', 'caderno': self.caderno if caderno is None else caderno}, **self.url)
+
+    def test_exige_caderno_escolhido(self):
+        self.assertEqual(self.perguntar(caderno='').status_code, 400)
+
+    def test_lembra_ultimo_caderno_usado(self):
+        self.assertEqual(self.perguntar().status_code, 200)
+        import json
+        self.assertEqual(json.loads((self.raiz / 'notebooklm.json').read_text())['cadernos']['pro'], self.caderno)
 
     def test_salva_e_recupera_sem_nova_chamada(self):
         r = self.perguntar()

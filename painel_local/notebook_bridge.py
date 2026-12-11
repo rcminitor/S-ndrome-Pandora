@@ -188,6 +188,31 @@ def configuracao():
     return {"principal": "pro", "cadernos": {"pro": "", "plus": ""}}
 
 
+NORTON_CA = Path(r"C:\ProgramData\Norton\Antivirus\wscert.pem")
+
+
+class LoginExpirado(RuntimeError):
+    pass
+
+
+def ca_bundle():
+    """Certificados padrão + o do antivírus que inspeciona HTTPS (Norton), se houver."""
+    if not NORTON_CA.is_file():
+        return None
+    try:
+        import certifi
+    except ImportError:
+        return None
+    destino = CONFIG.parent / "ca-bundle.pem"
+    conteudo = Path(certifi.where()).read_text(encoding="utf-8") + "\n" + NORTON_CA.read_text(encoding="utf-8")
+    if not destino.is_file() or destino.read_text(encoding="utf-8") != conteudo:
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        tmp = destino.with_suffix(".tmp")
+        tmp.write_text(conteudo, encoding="utf-8")
+        tmp.replace(destino)
+    return str(destino)
+
+
 def executar(conta, args, prompt=None):
     cli = shutil.which("notebooklm")
     if not cli:
@@ -202,6 +227,9 @@ def executar(conta, args, prompt=None):
                   "NOTEBOOKLM_NOTEBOOK", "NOTEBOOKLM_HOME", "NOTEBOOKLM_REFRESH_CMD"):
         ambiente.pop(chave, None)
     ambiente["PYTHONIOENCODING"] = "utf-8"
+    bundle = ca_bundle()
+    if bundle:
+        ambiente["SSL_CERT_FILE"] = bundle
     try:
         r = subprocess.run([cli, "-p", PERFIS[conta], *args], input=prompt,
                            capture_output=True, text=True, encoding="utf-8", env=ambiente,
@@ -209,6 +237,14 @@ def executar(conta, args, prompt=None):
     except subprocess.TimeoutExpired:
         raise RuntimeError("A consulta demorou demais. Confira o caderno antes de tentar novamente.") from None
     if r.returncode:
+        try:
+            codigo = json.loads(r.stdout).get("code")
+        except ValueError:
+            codigo = None
+        if codigo == "AUTH_ERROR":
+            raise LoginExpirado(f"O login desta conta expirou. Rode no computador: notebooklm -p {PERFIS[conta]} login --browser chrome")
+        if codigo == "NOT_FOUND":
+            raise ValueError("Esse caderno não existe mais ou esta conta não tem acesso a ele. Escolha outro.")
         # Saídas brutas de autenticação não devem ir ao navegador ou aos logs.
         raise RuntimeError("Não foi possível concluir. Verifique o login desta conta e o acesso ao caderno.")
     return json.loads(r.stdout)
@@ -217,7 +253,7 @@ def executar(conta, args, prompt=None):
 def autenticar(conta):
     d = executar(conta, ["auth", "check", "--test", "--passive", "--json"])
     if d.get("status") != "ok" or d.get("checks", {}).get("token_fetch") is not True:
-        raise RuntimeError("Faça login no perfil desta conta antes de continuar.")
+        raise LoginExpirado(f"Faça login nesta conta: notebooklm -p {PERFIS[conta]} login --browser chrome")
 
 
 @bp.before_request
@@ -275,7 +311,15 @@ def operar(acao):
             return jsonify(ok=True)
         if acao == "listar":
             return jsonify(executar(conta, ["list", "--json"]))
-        ident = caderno_id(configuracao()["cadernos"].get(conta, ""))
+        ident = caderno_id(d.get("caderno") or "")
+        with TRAVA_CONFIG:  # lembra o último caderno usado nesta conta
+            cfg = configuracao()
+            if cfg["cadernos"].get(conta) != ident:
+                cfg["cadernos"][conta] = ident
+                CONFIG.parent.mkdir(parents=True, exist_ok=True)
+                tmp = CONFIG.with_suffix(".tmp")
+                tmp.write_text(json.dumps(cfg), encoding="utf-8")
+                tmp.replace(CONFIG)
         if acao in ("materiais", "importar"):
             # Confere novamente a identidade, o tipo e a conclusão no caderno selecionado.
             if d.get("caderno_id") and d["caderno_id"] != ident:
@@ -300,6 +344,8 @@ def operar(acao):
         return jsonify(resultado)
     except ValueError as e:
         return jsonify(erro=str(e)), 400
+    except LoginExpirado as e:
+        return jsonify(erro=str(e), login=True), 401
     except (OSError, RuntimeError):
         return jsonify(erro="Não foi possível concluir. Confira o login, o caderno e a conexão. Não houve troca de conta."), 502
     finally:
