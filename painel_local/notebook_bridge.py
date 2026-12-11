@@ -195,6 +195,10 @@ class LoginExpirado(RuntimeError):
     pass
 
 
+class CadernoSumiu(ValueError):
+    pass
+
+
 def ca_bundle():
     """Certificados padrão + o do antivírus que inspeciona HTTPS (Norton), se houver."""
     if not NORTON_CA.is_file():
@@ -243,8 +247,8 @@ def executar(conta, args, prompt=None):
             codigo = None
         if codigo == "AUTH_ERROR":
             raise LoginExpirado(f"O login desta conta expirou. Rode no computador: notebooklm -p {PERFIS[conta]} login --browser chrome")
-        if codigo == "NOT_FOUND":
-            raise ValueError("Esse caderno não existe mais ou esta conta não tem acesso a ele. Escolha outro.")
+        if codigo == "NOT_FOUND" or "(not found)" in r.stdout:
+            raise CadernoSumiu("Esse caderno não existe mais ou esta conta não tem acesso a ele. Escolha outro.")
         # Saídas brutas de autenticação não devem ir ao navegador ou aos logs.
         raise RuntimeError("Não foi possível concluir. Verifique o login desta conta e o acesso ao caderno.")
     return json.loads(r.stdout)
@@ -265,6 +269,27 @@ def proteger():
             return jsonify(erro="Abra o NotebookLM pelo painel local."), 403
         if not request.is_json:
             return jsonify(erro="Envie dados JSON."), 415
+
+
+def lembrar(conta, ident, titulo=None, remover=False):
+    """Atualiza o histórico de cadernos usados na conta (o mais recente primeiro)."""
+    with TRAVA_CONFIG:
+        cfg = configuracao()
+        lista = cfg.setdefault("usados", {}).get(conta, [])
+        antigo = next((u for u in lista if u["id"] == ident), {})
+        lista = [u for u in lista if u["id"] != ident]
+        if not remover:
+            titulo = str(titulo or antigo.get("titulo") or "").strip()[:200]
+            lista = [{"id": ident, "titulo": titulo,
+                      "data": datetime.now().astimezone().isoformat(timespec="seconds")}] + lista[:29]
+            cfg["cadernos"][conta] = ident
+        elif cfg["cadernos"].get(conta) == ident:
+            cfg["cadernos"][conta] = ""
+        cfg["usados"][conta] = lista
+        CONFIG.parent.mkdir(parents=True, exist_ok=True)
+        tmp = CONFIG.with_suffix(".tmp")
+        tmp.write_text(json.dumps(cfg), encoding="utf-8")
+        tmp.replace(CONFIG)
 
 
 @bp.get("/notebooklm")
@@ -292,6 +317,7 @@ def operar(acao):
         return jsonify(email=(info.get("account") or {}).get("email") if info.get("status") == "ok" else None)
     if not TRAVAS[conta].acquire(blocking=False):
         return jsonify(erro="Esta conta já tem uma consulta em andamento. Aguarde."), 409
+    ident = None
     try:
         if acao == "salvar":
             ident = caderno_id(d.get("caderno", ""))
@@ -320,23 +346,12 @@ def operar(acao):
             return jsonify(caderno={"id": n["id"], "titulo": n.get("title") or "",
                                     "aberto_em": n.get("last_viewed_at")})
         ident = caderno_id(d.get("caderno") or "")
-        with TRAVA_CONFIG:  # histórico de cadernos usados nesta conta
-            cfg = configuracao()
-            usados = [u for u in cfg.setdefault("usados", {}).get(conta, []) if u["id"] != ident]
-            antigo = next((u for u in cfg["usados"].get(conta, []) if u["id"] == ident), {})
-            titulo = str(d.get("titulo") or antigo.get("titulo") or "").strip()[:200]
-            cfg["usados"][conta] = [{"id": ident, "titulo": titulo,
-                                     "data": datetime.now().astimezone().isoformat(timespec="seconds")}] + usados[:29]
-            cfg["cadernos"][conta] = ident
-            CONFIG.parent.mkdir(parents=True, exist_ok=True)
-            tmp = CONFIG.with_suffix(".tmp")
-            tmp.write_text(json.dumps(cfg), encoding="utf-8")
-            tmp.replace(CONFIG)
         if acao in ("materiais", "importar"):
             # Confere novamente a identidade, o tipo e a conclusão no caderno selecionado.
             if d.get("caderno_id") and d["caderno_id"] != ident:
                 raise ValueError("O caderno mudou. Atualize a lista de materiais.")
             lista = executar(conta, ["artifact", "list", "-n", ident, "--json"])
+            lembrar(conta, ident, d.get("titulo"))
             if acao == "materiais":
                 return jsonify(caderno_id=ident, itens=[{**m, "suportado": m.get("type_id") in FORMATOS} for m in lista.get("artifacts", [])])
             material = next((m for m in lista.get("artifacts", []) if m["id"] == d.get("material")), None)
@@ -349,11 +364,16 @@ def operar(acao):
             raise ValueError("Escreva uma pergunta com até 20.000 caracteres.")
         artigo = current_app.config["NOTEBOOKLM_ARTIGO"](d["artigo"]) if d.get("artigo") else None
         resultado = executar(conta, ["ask", "-n", ident, "--prompt-file", "-", "--json"], prompt)
+        lembrar(conta, ident, d.get("titulo"))
         try:
             resultado["historico_id"] = salvar_consulta(conta, ident, prompt, resultado, artigo)
         except OSError:
             resultado["aviso"] = "Resposta recebida, mas não foi salva no cofre. Copie o texto antes de fechar a página."
         return jsonify(resultado)
+    except CadernoSumiu as e:
+        if ident:
+            lembrar(conta, ident, remover=True)
+        return jsonify(erro=str(e), sumiu=True), 404
     except ValueError as e:
         return jsonify(erro=str(e)), 400
     except LoginExpirado as e:

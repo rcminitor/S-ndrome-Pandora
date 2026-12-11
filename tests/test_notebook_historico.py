@@ -37,6 +37,16 @@ class Historico(unittest.TestCase):
             r = self.client.post('/api/notebooklm/recente', json={'conta': 'plus'}, **self.url)
         self.assertEqual(r.json['caderno']['id'], 'b')
 
+    def test_caderno_apagado_sai_do_historico(self):
+        import json
+        self.assertEqual(self.perguntar().status_code, 200)
+        with patch.object(nb, 'autenticar'), patch.object(nb, 'CONFIG', self.raiz / 'notebooklm.json'), \
+                patch.object(nb, 'executar', side_effect=nb.CadernoSumiu('Esse caderno não existe mais')):
+            r = self.client.post('/api/notebooklm/perguntar', json={
+                'conta': 'pro', 'prompt': 'P?', 'caderno': self.caderno}, **self.url)
+        self.assertEqual(r.status_code, 404)
+        self.assertEqual(json.loads((self.raiz / 'notebooklm.json').read_text())['usados']['pro'], [])
+
     def test_exige_caderno_escolhido(self):
         self.assertEqual(self.perguntar(caderno='').status_code, 400)
 
