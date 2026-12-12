@@ -180,6 +180,17 @@ class Historico(unittest.TestCase):
         md = next((self.raiz / 'historico').glob('*/Consulta.md')).read_text(encoding='utf-8')
         self.assertIn('[[Fichamentos/51 — Fichamento — X|fichamento]]', md)
 
+    def test_abre_fichamento_pelo_codigo(self):
+        ficha = self.raiz / '51 — Fichamento.md'
+        ficha.write_text('# Fichamento — acentuação', encoding='utf-8')
+        self.app.config['NOTEBOOKLM_FICHAMENTO'] = lambda c: ficha if c == '51' else None
+        r = self.client.get('/api/notebooklm/fichamento/51', **self.url)
+        self.assertEqual(r.status_code, 200)
+        self.assertIn('acentuação', r.get_data(as_text=True))
+        r.close()
+        self.assertEqual(self.client.get('/api/notebooklm/fichamento/52', **self.url).status_code, 404)
+        self.assertEqual(self.client.get('/api/notebooklm/fichamento/abc', **self.url).status_code, 400)
+
     def test_busca_no_historico_ignora_acento_e_filtra_caderno(self):
         self.assertEqual(self.perguntar().status_code, 200)
         outro = '87654321-4321-4321-4321-cba987654321'

@@ -398,7 +398,18 @@ def pagina():
 
 @bp.get("/api/notebooklm/config")
 def ler_config():
-    return jsonify({**configuracao(), "cofre": current_app.config.get("NOTEBOOKLM_COFRE")})
+    return jsonify(configuracao())
+
+
+@bp.get("/api/notebooklm/fichamento/<codigo>")
+def abrir_fichamento(codigo):
+    if not codigo.isdigit() or len(codigo) > 6:
+        return jsonify(erro="Código inválido."), 400
+    achar = current_app.config.get("NOTEBOOKLM_FICHAMENTO")
+    arquivo = achar(codigo) if achar else None
+    if not arquivo:
+        return jsonify(erro="Fichamento não encontrado."), 404
+    return send_file(arquivo, mimetype="text/plain; charset=utf-8", conditional=True)
 
 
 @bp.post("/api/notebooklm/<acao>")

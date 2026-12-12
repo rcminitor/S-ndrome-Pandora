@@ -338,15 +338,24 @@ def fonte_para_notebooklm(nome: str) -> dict | None:
     f = {k: v for k, v in (fonte_publica(nome) or {}).items() if k in ("codigo", "status")}
     if not f.get("codigo"):
         return None
-    pasta = BASE / "Fichamentos"
-    achados = sorted(pasta.glob(f"{f['codigo']} — Fichamento — *.md")) if pasta.exists() else []
-    if len(achados) == 1:
-        f["fichamento"] = "Fichamentos/" + achados[0].stem
+    achado = fichamento_do_codigo(str(f["codigo"]))
+    if achado:
+        f["fichamento"] = "Fichamentos/" + achado.stem
     return f
 
 
+def fichamento_do_codigo(codigo: str) -> Path | None:
+    """Fichamento do cofre deste código (com ou sem título no nome); nada se não houver um só."""
+    pasta = BASE / "Fichamentos"
+    if not codigo.isdigit() or not pasta.exists():
+        return None
+    achados = [p for p in pasta.glob(f"{codigo} — Fichamento*.md")
+               if p.stem == f"{codigo} — Fichamento" or p.stem.startswith(f"{codigo} — Fichamento — ")]
+    return achados[0] if len(achados) == 1 else None
+
+
 app.config["NOTEBOOKLM_FONTE"] = fonte_para_notebooklm
-app.config["NOTEBOOKLM_COFRE"] = BASE.name
+app.config["NOTEBOOKLM_FICHAMENTO"] = fichamento_do_codigo
 
 
 @app.get("/api/artigo/materiais")
