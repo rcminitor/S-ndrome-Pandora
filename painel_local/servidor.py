@@ -333,6 +333,7 @@ def pdf_do_acervo(nome: str) -> str | None:
 
 
 app.config["NOTEBOOKLM_PDF"] = pdf_do_acervo
+app.config["NOTEBOOKLM_FONTE"] = lambda nome: {k: v for k, v in (fonte_publica(nome) or {}).items() if k in ("codigo", "status")} or None
 
 
 @app.get("/api/artigo/materiais")

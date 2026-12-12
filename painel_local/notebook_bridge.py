@@ -131,6 +131,7 @@ def nomear_fontes(conta, caderno, referencias):
             pdfs[titulo] = achar(titulo) if achar and titulo else None
         except OSError:
             pdfs[titulo] = None
+    buscar_fonte, fichas = current_app.config.get("NOTEBOOKLM_FONTE"), {}
     saida = []
     for r in referencias:
         titulo = nomes.get(r.get("source_id"))
@@ -138,6 +139,13 @@ def nomear_fontes(conta, caderno, referencias):
             r = {**r, "titulo": titulo}
             if pdfs.get(titulo):
                 r["pdf"] = pdfs[titulo]
+                if titulo not in fichas:
+                    try:
+                        fichas[titulo] = buscar_fonte(titulo) if buscar_fonte else None
+                    except (OSError, ValueError, KeyError):
+                        fichas[titulo] = None
+                if fichas[titulo]:
+                    r["fonte"] = fichas[titulo]
         saida.append(r)
     return saida
 
@@ -145,7 +153,11 @@ def nomear_fontes(conta, caderno, referencias):
 def linhas_fontes(referencias):
     grupos = {}
     for r in referencias:
-        grupos.setdefault(r.get("titulo") or r.get("source_id", ""), []).append(str(r.get("citation_number", "")))
+        nome = r.get("titulo") or r.get("source_id", "")
+        f = r.get("fonte") or {}
+        if f.get("codigo"):
+            nome += f" (nº {f['codigo']}" + (f" · {f['status']}" if f.get("status") else "") + ")"
+        grupos.setdefault(nome, []).append(str(r.get("citation_number", "")))
     return "\n".join(f"- {'Fontes' if len(c) > 1 else 'Fonte'} {', '.join(c)}: {nome}"
                      for nome, c in grupos.items()) or "Nenhuma."
 
