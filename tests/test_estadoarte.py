@@ -42,8 +42,18 @@ class EstadoArteTeste(unittest.TestCase):
         self.assertEqual(dados["fontes"][0]["marcas"]["C1"]["m"], "NC")
         nota = (self.base / "cofre" / NOTA).read_text(encoding="utf-8")
         self.assertIn("<!-- painel:estadoarte:inicio", nota)
-        self.assertIn("| #50 |", nota)
+        self.assertIn("| **50** ", nota)
         self.assertIn("# Estado da arte", nota)
+
+    def test_tabela_por_bloco_e_bloco_mantido(self):
+        f = fonte(codigo="N33"); f["bloco"] = "3"
+        self.assertEqual(self.ea.salvar(f), [])
+        self.assertEqual(self.ea.salvar(fonte(codigo="N33")), [])      # sem bloco: mantém o anterior
+        self.assertEqual(self.ea.salvar(fonte(codigo="50")), [])
+        md = self.ea.tabela_markdown()
+        self.assertIn("**Bloco 3", md)
+        self.assertIn("Sem bloco", md)
+        self.assertLess(md.index("**Bloco 3"), md.index("**N33**"))
 
     def test_ordem_numeros_antes_de_S(self):
         for c in ("S2", "53", "4"):

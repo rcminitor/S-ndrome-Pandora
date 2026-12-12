@@ -80,7 +80,8 @@ window.ESTADO_ARTE = {
      "txt": ""
     }
    },
-   "atualizado": "2026-09-26T15:53"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "3"
   },
   {
    "codigo": "14",
@@ -123,7 +124,8 @@ window.ESTADO_ARTE = {
      "txt": ""
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "3"
   },
   {
    "codigo": "19",
@@ -166,7 +168,8 @@ window.ESTADO_ARTE = {
      "txt": "discute gatos domiciliados e resposta ao enriquecimento (p. 791)"
     }
    },
-   "atualizado": "2026-09-26T23:55"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "1"
   },
   {
    "codigo": "24",
@@ -209,7 +212,8 @@ window.ESTADO_ARTE = {
      "txt": "Gatos de tutores recrutados em hospital; sem implementação/monitoramento em casa (p. 2)."
     }
    },
-   "atualizado": "2026-09-30T14:24"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "1"
   },
   {
    "codigo": "26",
@@ -252,7 +256,8 @@ window.ESTADO_ARTE = {
      "txt": "hospital-escola (p. 8)"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "1"
   },
   {
    "codigo": "27",
@@ -295,7 +300,8 @@ window.ESTADO_ARTE = {
      "txt": ""
     }
    },
-   "atualizado": "2026-12-12T00:59"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "1"
   },
   {
    "codigo": "30",
@@ -338,7 +344,8 @@ window.ESTADO_ARTE = {
      "txt": "qualidade do ambiente (p. 7)"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "2"
   },
   {
    "codigo": "34",
@@ -381,7 +388,8 @@ window.ESTADO_ARTE = {
      "txt": "ambiente da casa por relato (p. 968)"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "1"
   },
   {
    "codigo": "37",
@@ -424,7 +432,8 @@ window.ESTADO_ARTE = {
      "txt": ""
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "1"
   },
   {
    "codigo": "43",
@@ -467,7 +476,8 @@ window.ESTADO_ARTE = {
      "txt": ""
     }
    },
-   "atualizado": "2026-09-26T15:53"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "1"
   },
   {
    "codigo": "49",
@@ -510,7 +520,8 @@ window.ESTADO_ARTE = {
      "txt": "moradia e recursos por relato (pp. 92–93)"
     }
    },
-   "atualizado": "2026-12-12T00:59"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "1"
   },
   {
    "codigo": "50",
@@ -553,7 +564,8 @@ window.ESTADO_ARTE = {
      "txt": "gatos doados, em gaiolas (p. 2494)"
     }
    },
-   "atualizado": "2026-09-26T16:06"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "1"
   },
   {
    "codigo": "51",
@@ -596,7 +608,8 @@ window.ESTADO_ARTE = {
      "txt": "gatos de pesquisa (p. 388)"
     }
    },
-   "atualizado": "2026-09-26T15:53"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "1"
   },
   {
    "codigo": "52",
@@ -639,7 +652,8 @@ window.ESTADO_ARTE = {
      "txt": "hospital"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "1"
   },
   {
    "codigo": "53",
@@ -682,7 +696,8 @@ window.ESTADO_ARTE = {
      "txt": "vivário (p. 68)"
     }
    },
-   "atualizado": "2026-09-26T15:53"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "2"
   },
   {
    "codigo": "54",
@@ -725,7 +740,8 @@ window.ESTADO_ARTE = {
      "txt": "laboratório (p. 732)"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "1"
   },
   {
    "codigo": "55",
@@ -768,7 +784,8 @@ window.ESTADO_ARTE = {
      "txt": "gatos de colônia (PDF p. 13)"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "3"
   },
   {
    "codigo": "57",
@@ -811,7 +828,8 @@ window.ESTADO_ARTE = {
      "txt": "visitas domiciliares supervisionadas (PDF p. 2)"
     }
    },
-   "atualizado": "2026-12-12T00:59"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "3"
   },
   {
    "codigo": "71",
@@ -854,7 +872,8 @@ window.ESTADO_ARTE = {
      "txt": "Sem implementação domiciliar própria (pp. 721–742)."
     }
    },
-   "atualizado": "2026-09-30T14:01"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "1"
   },
   {
    "codigo": "N33",
@@ -897,7 +916,8 @@ window.ESTADO_ARTE = {
      "txt": "in vitro"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "1"
   },
   {
    "codigo": "N34",
@@ -940,7 +960,8 @@ window.ESTADO_ARTE = {
      "txt": "in vitro"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "1"
   },
   {
    "codigo": "N36",
@@ -983,7 +1004,8 @@ window.ESTADO_ARTE = {
      "txt": "variáveis da casa (pp. 7–8)"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "2"
   },
   {
    "codigo": "N40",
@@ -1026,7 +1048,8 @@ window.ESTADO_ARTE = {
      "txt": "alta para casa com enriquecimento (pp. 2, 6)"
     }
    },
-   "atualizado": "2026-12-12T00:59"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "1"
   },
   {
    "codigo": "N62",
@@ -1069,7 +1092,8 @@ window.ESTADO_ARTE = {
      "txt": "hospitais de emergência"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "2"
   },
   {
    "codigo": "N76",
@@ -1112,7 +1136,8 @@ window.ESTADO_ARTE = {
      "txt": "medidas em casa por relato (p. 6)"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "2"
   },
   {
    "codigo": "N77",
@@ -1155,7 +1180,8 @@ window.ESTADO_ARTE = {
      "txt": "práticas da casa por relato (p. 3)"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "2"
   },
   {
    "codigo": "N79",
@@ -1198,7 +1224,8 @@ window.ESTADO_ARTE = {
      "txt": "gatos em casa (pp. 2–3)"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "3"
   },
   {
    "codigo": "N81",
@@ -1241,7 +1268,8 @@ window.ESTADO_ARTE = {
      "txt": "pelo coletado pelo tutor (p. 1)"
     }
    },
-   "atualizado": "2026-12-12T00:59"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "2"
   },
   {
    "codigo": "N82",
@@ -1284,7 +1312,8 @@ window.ESTADO_ARTE = {
      "txt": "abrigo e colônia"
     }
    },
-   "atualizado": "2026-12-12T00:59"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "2"
   },
   {
    "codigo": "N83",
@@ -1327,7 +1356,8 @@ window.ESTADO_ARTE = {
      "txt": "cirurgia"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "3"
   },
   {
    "codigo": "N84",
@@ -1370,7 +1400,8 @@ window.ESTADO_ARTE = {
      "txt": "hospital (p. 3)"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "3"
   },
   {
    "codigo": "N85",
@@ -1413,7 +1444,8 @@ window.ESTADO_ARTE = {
      "txt": "imagens de pesquisa, aplicativo e Kaggle (PDF p. 7)"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "3"
   },
   {
    "codigo": "N86",
@@ -1456,7 +1488,8 @@ window.ESTADO_ARTE = {
      "txt": "hospital (p. 3)"
     }
    },
-   "atualizado": "2026-12-12T00:59"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "3"
   },
   {
    "codigo": "N87",
@@ -1499,7 +1532,8 @@ window.ESTADO_ARTE = {
      "txt": "quartos de 4,0 × 3,5 m (p. 6)"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "3"
   },
   {
    "codigo": "N88",
@@ -1542,7 +1576,8 @@ window.ESTADO_ARTE = {
      "txt": "abrigo (p. 2)"
     }
    },
-   "atualizado": "2026-12-12T00:59"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "3"
   },
   {
    "codigo": "N89",
@@ -1585,7 +1620,8 @@ window.ESTADO_ARTE = {
      "txt": ""
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "3"
   },
   {
    "codigo": "N90",
@@ -1628,7 +1664,8 @@ window.ESTADO_ARTE = {
      "txt": "prontuário"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "3"
   },
   {
    "codigo": "N91",
@@ -1671,7 +1708,8 @@ window.ESTADO_ARTE = {
      "txt": "prontuário"
     }
    },
-   "atualizado": "2026-12-12T00:59"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "3"
   },
   {
    "codigo": "S1",
@@ -1714,7 +1752,8 @@ window.ESTADO_ARTE = {
      "txt": "minoria dos estudos em casa (p. 6)"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "2"
   },
   {
    "codigo": "S2",
@@ -1757,7 +1796,8 @@ window.ESTADO_ARTE = {
      "txt": "gatos domiciliados (p. 262)"
     }
    },
-   "atualizado": "2026-09-26T15:53"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "2"
   },
   {
    "codigo": "S3",
@@ -1800,7 +1840,8 @@ window.ESTADO_ARTE = {
      "txt": "discute moradia interna (p. 994)"
     }
    },
-   "atualizado": "2026-09-26T15:53"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "2"
   },
   {
    "codigo": "S4",
@@ -1843,7 +1884,8 @@ window.ESTADO_ARTE = {
      "txt": "revisão, sem amostra"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "2"
   },
   {
    "codigo": "S5",
@@ -1886,7 +1928,8 @@ window.ESTADO_ARTE = {
      "txt": "ambiente por relato (p. 135)"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "2"
   },
   {
    "codigo": "S6",
@@ -1929,7 +1972,8 @@ window.ESTADO_ARTE = {
      "txt": "hospital (p. 2)"
     }
    },
-   "atualizado": "2026-09-26T15:53"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "1"
   },
   {
    "codigo": "S9",
@@ -1972,8 +2016,9 @@ window.ESTADO_ARTE = {
      "txt": ""
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T01:39",
+   "bloco": "2"
   }
  ],
- "atualizado": "2026-12-12T00:59"
+ "atualizado": "2026-12-12T01:39"
 };

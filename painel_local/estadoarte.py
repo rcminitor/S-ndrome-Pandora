@@ -30,6 +30,11 @@ CRITERIOS = [
     ("C8", "Validação clínica"),
     ("C9", "Contexto domiciliar (casa do tutor)"),
 ]
+BLOCOS = [
+    ("1", "Bloco 1 — clínica, fisiologia e biomarcadores"),
+    ("2", "Bloco 2 — epidemiologia, ambiente e comportamento"),
+    ("3", "Bloco 3 — sensores, vídeo e IA"),
+]
 NOTA = Path("Notas") / "Fundamentação — Estado da arte.md"
 CABECALHO = "// Gerado pelo Painel de Estudo (painel_local/estadoarte.py). Edite pela aba Estado da Arte.\n"
 TEM_PAGINA = re.compile(r"\bpp?\.\s*\d")
@@ -78,6 +83,10 @@ class EstadoArte:
                  "atualizado": datetime.now().isoformat(timespec="minutes")}
         with self.trava:
             dados = self.ler()
+            antigo = next((f for f in dados["fontes"] if f["codigo"] == limpa["codigo"]), {})
+            bloco = str(fonte.get("bloco") or antigo.get("bloco") or "")
+            if bloco in dict(BLOCOS):
+                limpa["bloco"] = bloco
             fontes = [f for f in dados["fontes"] if f["codigo"] != limpa["codigo"]]
             fontes.append(limpa)
             dados["fontes"] = sorted(fontes, key=_ordem)
@@ -110,19 +119,24 @@ class EstadoArte:
 
     # ------------------------------------------------------------ cofre (Obsidian)
     def tabela_markdown(self) -> str:
-        dados = self.ler()
-        fontes = dados["fontes"]
-        cab = "| Critério (foco da tese) | " + " | ".join("#" + f["codigo"] if f["codigo"][0].isdigit()
-                                                         else f["codigo"] for f in fontes) + " |"
-        sep = "|---" * (len(fontes) + 1) + "|"
-        linhas = []
-        for cid, nome in CRITERIOS:
-            cel = []
-            for f in fontes:
-                m = f["marcas"][cid]
-                cel.append((m["m"] + (" " + m["txt"] if m["txt"] else "")).replace("|", "/"))
-            linhas.append(f"| **{cid}.** {nome} | " + " | ".join(cel) + " |")
-        return "\n".join([cab, sep, *linhas])
+        """Uma tabela por bloco temático (agrupamento proposto, não declarado pelos autores)."""
+        fontes = self.ler()["fontes"]
+        grupos = [(nome, [f for f in fontes if f.get("bloco") == bid]) for bid, nome in BLOCOS]
+        grupos.append(("Sem bloco", [f for f in fontes if f.get("bloco") not in dict(BLOCOS)]))
+        partes = []
+        for nome, fs in grupos:
+            if not fs:
+                continue
+            linhas = ["| Cód. | " + " | ".join(cid for cid, _ in CRITERIOS) + " |",
+                      "|---" * (len(CRITERIOS) + 1) + "|"]
+            for f in fs:
+                cel = [(f["marcas"][cid]["m"] + (" " + f["marcas"][cid]["txt"] if f["marcas"][cid]["txt"] else ""))
+                       .replace("|", "/") for cid, _ in CRITERIOS]
+                linhas.append(f"| **{f['codigo']}** {f['titulo'].replace('|', '/')} | " + " | ".join(cel) + " |")
+            partes.append(f"**{nome}**\n\n" + "\n".join(linhas))
+        legenda = "; ".join(f"**{cid}** {n}" for cid, n in CRITERIOS)
+        return ("*Critérios:* " + legenda + ". *O agrupamento em blocos é proposto, não declarado pelos autores.*\n\n"
+                + "\n\n".join(partes))
 
     def escrever_cofre(self) -> bool:
         if not self.cofre or not getattr(self.cofre, "ativo", False):
