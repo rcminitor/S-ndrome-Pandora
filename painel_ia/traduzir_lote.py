@@ -67,18 +67,59 @@ def montar_sistema(glossario: str) -> str:
     return s
 
 
-def traduzir_pagina(texto: str, sistema: str) -> str:
-    with reservar("tradução em lote", GRANDE):
-        resp = _chamar(texto, sistema)
-    resp.raise_for_status()
-    saida = resp.json()["message"]["content"].strip()
-    saida = corrigir(saida)
+NUM_CTX = 8192
+LIMITE_CTX = 0.85  # acima disso o Ollama pode cortar o início do prompt (instruções/glossário)
+
+
+class ErroModelo(RuntimeError):
+    """Falha do Ollama ou da GPU: vale descarregar e recarregar o modelo."""
+
+
+class ErroSaida(RuntimeError):
+    """Resposta ruim (cortada, vazia, curta ou em inglês): basta tentar de novo, sem recarregar."""
+
+
+def ainda_em_ingles(texto: str) -> bool:
+    palavras = re.findall(r"[a-zçãõáéíóúâêô]+", texto.lower())
+    if len(palavras) < 30:
+        return False
+    en = sum(p in _EN for p in palavras) / len(palavras)
+    pt = sum(p in _PT for p in palavras) / len(palavras)
+    return en > 0.08 and en > pt
+
+
+def validar_saida(original: str, saida: str, dados: dict) -> None:
+    """Levanta ErroSaida se a resposta não serve; avisa se o contexto está perto do limite."""
+    if dados.get("done_reason") == "length":
+        raise ErroSaida("tradução cortada no limite de tokens (done_reason=length)")
+    usado = dados.get("prompt_eval_count") or 0
+    if usado > NUM_CTX * LIMITE_CTX:
+        print(f"    aviso: prompt usou {usado}/{NUM_CTX} tokens de contexto; "
+              "o glossário pode estar sendo cortado", flush=True)
     if not saida:
-        raise RuntimeError("resposta vazia do modelo")
+        raise ErroSaida("resposta vazia do modelo")
+    if len(original) >= 200 and len(saida) < 0.5 * len(original):
+        raise ErroSaida(f"tradução curta demais ({len(saida)} de {len(original)} caracteres)")
+    if ainda_em_ingles(saida):
+        raise ErroSaida("a resposta continua em inglês")
+
+
+def traduzir_pagina(texto: str, sistema: str, seed: int = 42) -> str:
+    with reservar("tradução em lote", GRANDE):
+        try:
+            resp = _chamar(texto, sistema, seed)
+            resp.raise_for_status()
+            dados = resp.json()
+        except requests.Timeout as exc:
+            raise ErroSaida(f"tempo esgotado: {exc}") from exc
+        except (requests.RequestException, ValueError) as exc:
+            raise ErroModelo(str(exc)) from exc
+    saida = corrigir(dados.get("message", {}).get("content", "").strip())
+    validar_saida(texto, saida, dados)
     return saida
 
 
-def _chamar(texto: str, sistema: str):
+def _chamar(texto: str, sistema: str, seed: int = 42):
     return requests.post(
         f"{OLLAMA_URL}/api/chat",
         json={
@@ -89,7 +130,13 @@ def _chamar(texto: str, sistema: str):
                 {"role": "system", "content": sistema},
                 {"role": "user", "content": texto},
             ],
-            "options": {"temperature": 0.05, "num_ctx": 8192},
+            "options": {
+                "temperature": 0.05,
+                "num_ctx": NUM_CTX,
+                # português sai ~1,3x mais longo; folga para não cortar, teto para não entrar em loop
+                "num_predict": max(512, int(len(texto) / 3 * 2)),
+                "seed": seed,
+            },
         },
         timeout=600,
     )
@@ -105,14 +152,19 @@ def reiniciar_modelo() -> None:
 
 
 def traduzir_pagina_com_reset(texto: str, sistema: str, tentativas: int = 3) -> str:
+    """Tenta de novo com outro seed. Só recarrega o modelo em falha do Ollama/GPU."""
     for t in range(1, tentativas + 1):
         try:
-            return traduzir_pagina(texto, sistema)
-        except Exception as exc:
+            return traduzir_pagina(texto, sistema, seed=42 + t)
+        except (ErroModelo, ErroSaida) as exc:
             if t == tentativas:
                 raise
-            print(f"    falha ({exc}); reiniciando o modelo e tentando de novo ({t}/{tentativas - 1})", flush=True)
-            reiniciar_modelo()
+            if isinstance(exc, ErroModelo):
+                print(f"    falha do modelo ({exc}); reiniciando e tentando de novo ({t}/{tentativas - 1})", flush=True)
+                reiniciar_modelo()
+            else:
+                print(f"    resposta recusada ({exc}); tentando de novo ({t}/{tentativas - 1})", flush=True)
+                time.sleep(2)
 
 
 def paginas_feitas(arquivo: Path) -> set[int]:

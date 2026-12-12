@@ -125,11 +125,25 @@ def restaurar(t: str, lista: list[str]) -> str:
     return HOLD.sub(lambda m: lista[int(m.group(1))] if int(m.group(1)) < len(lista) else m.group(0), t)
 
 
+ABREV = re.compile(r"\b(?:et al|e\.g|i\.e|vs|Fig|Figs|Tab|Eq|No|cf|approx|ca|Dr|Prof|spp?)\.$", re.I)
+
+
+def frases(texto: str) -> list[str]:
+    """Divide em frases sem cortar em "et al.", "Fig.", "e.g." etc."""
+    saida = []
+    for f in re.split(r"(?<=[.!?])\s+", texto):
+        if saida and ABREV.search(saida[-1]):
+            saida[-1] += " " + f
+        else:
+            saida.append(f)
+    return saida
+
+
 def pedacos(texto: str):
     if len(texto) <= MAX_BLOCO:
         return [texto]
     partes, atual = [], ""
-    for frase in re.split(r"(?<=[.!?])\s+", texto):
+    for frase in frases(texto):
         if len(atual) + len(frase) > MAX_BLOCO and atual:
             partes.append(atual)
             atual = ""
@@ -267,8 +281,8 @@ def checar_sentido(orig: str, trad: str) -> list[str]:
         sim = float(gerar_embedding(orig) @ gerar_embedding(trad))
         if sim < LIMITE_SENTIDO:
             alertas.append(f"sentido possivelmente diferente do original (similaridade {sim:.2f})")
-    except Exception:
-        pass  # sem bge-m3 a checagem de números/siglas continua valendo
+    except Exception as exc:  # sem bge-m3 a checagem de números/siglas continua valendo, mas avisa
+        alertas.append(f"checagem de sentido não rodou ({type(exc).__name__})")
     return alertas
 
 

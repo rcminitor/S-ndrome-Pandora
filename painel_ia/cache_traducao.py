@@ -12,7 +12,7 @@ import re
 from config import BASE_DIR
 
 CACHE = BASE_DIR / "cache_traducao_trechos.json"
-VERSAO = "checagem-v4-tabelas"
+VERSAO = "checagem-v5-validacao"
 
 
 def ler_cache() -> dict:
