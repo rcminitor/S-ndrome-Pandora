@@ -78,6 +78,8 @@ _INICIO_REF = re.compile(
     r"^\s*\[\d+\]\s|^\s*\d+\.\s+[A-Z][a-zA-Z'\- ]+,"
     r"|^\s*[A-Z][\w'\-]+(?: [A-Z][\w'\-]+)*, (?:[A-Z]\.\s?)+.{0,200}?\((?:1[89]|20)\d{2}[a-z]?\)"
     r"|^\s*[Ð—–]+\s*\((?:1[89]|20)\d{2}"
+    # Sobrenome, X., Sobrenome, Y.: Título ... (2010) (Springer)
+    r"|^\s*[A-Z][\w'\-]+(?: [A-Z][\w'\-]+)*, (?:[A-Z]\.\s?){1,3}(?:,|:)"
     # A. Sobrenome, B. Sobrenome. ... 2008. (JMLR); exige ano na linha
     r"|^\s*(?:[A-Z]\.\s?){1,3}[A-Z][\w'\-]+(?: [IVX]+)?(?:,|\.| and).*\b(?:1[89]|20)\d{2}[a-z]?\b"
     # Sobrenome, Nome, ... 2015. (ICML/NeurIPS); só vale já dentro de uma lista de referências
