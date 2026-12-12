@@ -53,8 +53,8 @@ class EstadoArte:
     def validar(fonte: dict) -> list[str]:
         erros = []
         cod = str(fonte.get("codigo", "")).strip()
-        if not re.fullmatch(r"S?\d{1,3}", cod):
-            erros.append("Código inválido (use o do inventário: 1–53 ou S1–S11).")
+        if not re.fullmatch(r"[SN]?\d{1,3}", cod):
+            erros.append("Código inválido (use o do inventário: 1–99, N01–N99 ou S1–S11).")
         if not str(fonte.get("titulo", "")).strip():
             erros.append("Falta o título curto da fonte.")
         marcas = fonte.get("marcas") or {}
@@ -134,4 +134,6 @@ class EstadoArte:
 
 def _ordem(f: dict):
     c = f["codigo"]
-    return (1, int(c[1:])) if c.startswith("S") else (0, int(c))
+    if c[0] in "NS":
+        return ({"N": 1, "S": 2}[c[0]], int(c[1:]))
+    return (0, int(c))

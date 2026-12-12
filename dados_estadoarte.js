@@ -83,6 +83,49 @@ window.ESTADO_ARTE = {
    "atualizado": "2026-09-26T15:53"
   },
   {
+   "codigo": "14",
+   "titulo": "Hu et al. (2026), preprint",
+   "marcas": {
+    "C1": {
+     "m": "✗",
+     "txt": "intenção, sem FIC (pp. 1–2)"
+    },
+    "C2": {
+     "m": "◐",
+     "txt": "dados de acelerômetro de terceiros (p. 16)"
+    },
+    "C3": {
+     "m": "◐",
+     "txt": "janelas de 5–15 s (p. 16)"
+    },
+    "C4": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C5": {
+     "m": "◐",
+     "txt": "acelerômetro, teste sintético (pp. 6–7)"
+    },
+    "C6": {
+     "m": "✅",
+     "txt": "modelo multimodal (pp. 5–6)"
+    },
+    "C7": {
+     "m": "◐",
+     "txt": "acurácia em teste sintético (pp. 6, 8)"
+    },
+    "C8": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C9": {
+     "m": "NC",
+     "txt": ""
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
    "codigo": "19",
    "titulo": "Buffington (2011) — Idiopathic cystitis beyond the LUT",
    "marcas": {
@@ -169,6 +212,221 @@ window.ESTADO_ARTE = {
    "atualizado": "2026-09-30T14:24"
   },
   {
+   "codigo": "26",
+   "titulo": "Thassakorn et al. (2026)",
+   "marcas": {
+    "C1": {
+     "m": "✅",
+     "txt": "15 gatos com FIC (p. 2)"
+    },
+    "C2": {
+     "m": "✅",
+     "txt": "prospectivo (p. 8)"
+    },
+    "C3": {
+     "m": "✗",
+     "txt": "coleta única"
+    },
+    "C4": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C5": {
+     "m": "✅",
+     "txt": "16S rRNA (p. 9)"
+    },
+    "C6": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C7": {
+     "m": "✅",
+     "txt": "PERMANOVA (p. 3)"
+    },
+    "C8": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C9": {
+     "m": "✗",
+     "txt": "hospital-escola (p. 8)"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "27",
+   "titulo": "Maden et al. (2026)",
+   "marcas": {
+    "C1": {
+     "m": "✅",
+     "txt": "26 gatos com FIC (p. 2)"
+    },
+    "C2": {
+     "m": "NC",
+     "txt": "proposta ✅ grupos diagnósticos (pp. 2–3) — a conferir no PDF"
+    },
+    "C3": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C4": {
+     "m": "◐",
+     "txt": "escore MEMO, sem medida objetiva de estresse (pp. 5, 10)"
+    },
+    "C5": {
+     "m": "✅",
+     "txt": "NGF/GAG por ELISA (pp. 2–4)"
+    },
+    "C6": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C7": {
+     "m": "✅",
+     "txt": "ANOVA e ROC (p. 4)"
+    },
+    "C8": {
+     "m": "◐",
+     "txt": "ROC para obstrução (pp. 6–7)"
+    },
+    "C9": {
+     "m": "✗",
+     "txt": ""
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "30",
+   "titulo": "Queiroz e Queiroz (2026)",
+   "marcas": {
+    "C1": {
+     "m": "✗",
+     "txt": "revisão, FIC citada (p. 8)"
+    },
+    "C2": {
+     "m": "✗",
+     "txt": "revisão integrativa (p. 10)"
+    },
+    "C3": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C4": {
+     "m": "◐",
+     "txt": "ambiente urbano (pp. 7, 15)"
+    },
+    "C5": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C6": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C7": {
+     "m": "✗",
+     "txt": "sem metanálise (p. 13)"
+    },
+    "C8": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C9": {
+     "m": "◐",
+     "txt": "qualidade do ambiente (p. 7)"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "34",
+   "titulo": "Defauw et al. (2011)",
+   "marcas": {
+    "C1": {
+     "m": "✅",
+     "txt": "64 gatos com FIC (p. 967)"
+    },
+    "C2": {
+     "m": "✅",
+     "txt": "caso-controle (p. 968)"
+    },
+    "C3": {
+     "m": "✗",
+     "txt": "retrospectivo"
+    },
+    "C4": {
+     "m": "✅",
+     "txt": "mudança de casa P = 0,003 (pp. 969–970)"
+    },
+    "C5": {
+     "m": "✗",
+     "txt": "questionário telefônico (p. 968)"
+    },
+    "C6": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C7": {
+     "m": "✅",
+     "txt": "Fisher, Wilcoxon, t (p. 968)"
+    },
+    "C8": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C9": {
+     "m": "◐",
+     "txt": "ambiente da casa por relato (p. 968)"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "37",
+   "titulo": "Creech et al. (2021)",
+   "marcas": {
+    "C1": {
+     "m": "◐",
+     "txt": "grupos FIC, FLUTD e \"painful bladder\" misturados (p. 1125)"
+    },
+    "C2": {
+     "m": "✅",
+     "txt": "retrospectivo (p. 1125)"
+    },
+    "C3": {
+     "m": "◐",
+     "txt": "amostras 4–5 anos antes do diagnóstico, sem descrição (p. 1125)"
+    },
+    "C4": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C5": {
+     "m": "✅",
+     "txt": "ELISA em urina e sangue (p. 1125)"
+    },
+    "C6": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C7": {
+     "m": "◐",
+     "txt": "modelo misto, só resumo (p. 1125)"
+    },
+    "C8": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C9": {
+     "m": "✗",
+     "txt": ""
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
    "codigo": "43",
    "titulo": "Kruger, Osborne e Lulich (2008) — Changing paradigms of FIC",
    "marcas": {
@@ -210,6 +468,49 @@ window.ESTADO_ARTE = {
     }
    },
    "atualizado": "2026-09-26T15:53"
+  },
+  {
+   "codigo": "49",
+   "titulo": "Caudron et al. (2025)",
+   "marcas": {
+    "C1": {
+     "m": "✅",
+     "txt": "33 gatos com FIC (p. 92)"
+    },
+    "C2": {
+     "m": "NC",
+     "txt": "proposta ✅ (pp. 90–92) — a conferir no PDF"
+    },
+    "C3": {
+     "m": "✅",
+     "txt": "seguimento médio de 21 meses (p. 92)"
+    },
+    "C4": {
+     "m": "✅",
+     "txt": "medo de desconhecidos P = 0,04 (p. 93)"
+    },
+    "C5": {
+     "m": "✗",
+     "txt": "questionário não validado (p. 94)"
+    },
+    "C6": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C7": {
+     "m": "✅",
+     "txt": "χ² (p. 92)"
+    },
+    "C8": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C9": {
+     "m": "◐",
+     "txt": "moradia e recursos por relato (pp. 92–93)"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
   },
   {
    "codigo": "50",
@@ -298,6 +599,49 @@ window.ESTADO_ARTE = {
    "atualizado": "2026-09-26T15:53"
   },
   {
+   "codigo": "52",
+   "titulo": "Yang et al. (2025)",
+   "marcas": {
+    "C1": {
+     "m": "✅",
+     "txt": "50 gatos com FIC (p. 4)"
+    },
+    "C2": {
+     "m": "✅",
+     "txt": "retrospectivo (p. 3)"
+    },
+    "C3": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C4": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C5": {
+     "m": "✅",
+     "txt": "NLR do hemograma (p. 3)"
+    },
+    "C6": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C7": {
+     "m": "✅",
+     "txt": "Mann-Whitney, ROC (p. 4)"
+    },
+    "C8": {
+     "m": "◐",
+     "txt": "AUC 0,9872 contra sadios (PDF p. 5); ITU excluída (PDF p. 4)"
+    },
+    "C9": {
+     "m": "✗",
+     "txt": "hospital"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
    "codigo": "53",
    "titulo": "Stella, Lord e Buffington (2011) — Sickness behaviors",
    "marcas": {
@@ -341,6 +685,135 @@ window.ESTADO_ARTE = {
    "atualizado": "2026-09-26T15:53"
   },
   {
+   "codigo": "54",
+   "titulo": "Westropp, Kass e Buffington (2006)",
+   "marcas": {
+    "C1": {
+     "m": "✅",
+     "txt": "13 gatos com FIC (p. 731)"
+    },
+    "C2": {
+     "m": "✅",
+     "txt": "experimental (p. 732)"
+    },
+    "C3": {
+     "m": "✅",
+     "txt": "dias 1–35 (pp. 733–734)"
+    },
+    "C4": {
+     "m": "✅",
+     "txt": "estressores e enriquecimento (p. 732)"
+    },
+    "C5": {
+     "m": "✅",
+     "txt": "fluoresceína e catecolaminas (p. 732)"
+    },
+    "C6": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C7": {
+     "m": "✅",
+     "txt": "(p. 733)"
+    },
+    "C8": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C9": {
+     "m": "✗",
+     "txt": "laboratório (p. 732)"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "55",
+   "titulo": "Smit et al. (2023)",
+   "marcas": {
+    "C1": {
+     "m": "✗",
+     "txt": "gatos saudáveis"
+    },
+    "C2": {
+     "m": "✅",
+     "txt": "10 gatos (PDF p. 2)"
+    },
+    "C3": {
+     "m": "NC",
+     "txt": "7 dias contínuos (não achado no PDF)"
+    },
+    "C4": {
+     "m": "✗",
+     "txt": "nada de estresse no etograma"
+    },
+    "C5": {
+     "m": "✅",
+     "txt": "acelerômetro triaxial (PDF pp. 1–2)"
+    },
+    "C6": {
+     "m": "✅",
+     "txt": "RF e SOM (PDF pp. 1–2)"
+    },
+    "C7": {
+     "m": "✅",
+     "txt": "acurácia e κ (PDF p. 6)"
+    },
+    "C8": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C9": {
+     "m": "✗",
+     "txt": "gatos de colônia (PDF p. 13)"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "57",
+   "titulo": "Chen et al. (2025)",
+   "marcas": {
+    "C1": {
+     "m": "✗",
+     "txt": "3 gatos saudáveis (p. 1084)"
+    },
+    "C2": {
+     "m": "NC",
+     "txt": "proposta ✅ (p. 1084) — a conferir no PDF"
+    },
+    "C3": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C4": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C5": {
+     "m": "✅",
+     "txt": "IMU de 9 eixos (pp. 1078–1079)"
+    },
+    "C6": {
+     "m": "✅",
+     "txt": "CNN-LSTM (p. 1081)"
+    },
+    "C7": {
+     "m": "◐",
+     "txt": "3 gatos; métricas por classe nas pp. 14–18 do PDF"
+    },
+    "C8": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C9": {
+     "m": "◐",
+     "txt": "visitas domiciliares supervisionadas (PDF p. 2)"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
    "codigo": "71",
    "titulo": "Olin e Bartges (2015) — Urinary Tract Infections",
    "marcas": {
@@ -382,6 +855,866 @@ window.ESTADO_ARTE = {
     }
    },
    "atualizado": "2026-09-30T14:01"
+  },
+  {
+   "codigo": "N33",
+   "titulo": "Hatala et al. (2023a)",
+   "marcas": {
+    "C1": {
+     "m": "✗",
+     "txt": "células de 1 gato sem doença urinária (p. 3)"
+    },
+    "C2": {
+     "m": "✅",
+     "txt": "in vitro (p. 3)"
+    },
+    "C3": {
+     "m": "✗",
+     "txt": "exposição de 1 h (p. 4)"
+    },
+    "C4": {
+     "m": "◐",
+     "txt": "NE simula estresse agudo (p. 12)"
+    },
+    "C5": {
+     "m": "✅",
+     "txt": "ELISA, TER (pp. 4–5)"
+    },
+    "C6": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C7": {
+     "m": "✅",
+     "txt": "ANOVA (p. 5)"
+    },
+    "C8": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C9": {
+     "m": "✗",
+     "txt": "in vitro"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "N34",
+   "titulo": "Hatala et al. (2023b)",
+   "marcas": {
+    "C1": {
+     "m": "✗",
+     "txt": "células de 1 gato sem doença urinária (p. 2)"
+    },
+    "C2": {
+     "m": "✅",
+     "txt": "in vitro (p. 2)"
+    },
+    "C3": {
+     "m": "◐",
+     "txt": "3 × 1 h simula estresse intermitente (p. 3)"
+    },
+    "C4": {
+     "m": "◐",
+     "txt": "NE intermitente (p. 3)"
+    },
+    "C5": {
+     "m": "✅",
+     "txt": "ELISA, TER (pp. 4–5)"
+    },
+    "C6": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C7": {
+     "m": "✅",
+     "txt": "ANOVA, Dunnett (p. 4)"
+    },
+    "C8": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C9": {
+     "m": "✗",
+     "txt": "in vitro"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "N36",
+   "titulo": "Kim et al. (2018)",
+   "marcas": {
+    "C1": {
+     "m": "✅",
+     "txt": "58 gatos com FIC (p. 3)"
+    },
+    "C2": {
+     "m": "✅",
+     "txt": "caso-controle (p. 1)"
+    },
+    "C3": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C4": {
+     "m": "✅",
+     "txt": "ponto de vantagem, coabitação, apartamento (pp. 7–8)"
+    },
+    "C5": {
+     "m": "✗",
+     "txt": "questionário (p. 2)"
+    },
+    "C6": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C7": {
+     "m": "✅",
+     "txt": "regressão logística, AUC 0,763 (pp. 3, 5)"
+    },
+    "C8": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C9": {
+     "m": "✅",
+     "txt": "variáveis da casa (pp. 7–8)"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "N40",
+   "titulo": "Nivy et al. (2019)",
+   "marcas": {
+    "C1": {
+     "m": "✅",
+     "txt": "51 machos com FIC obstrutiva (p. 3)"
+    },
+    "C2": {
+     "m": "✅",
+     "txt": "ensaio randomizado (p. 2)"
+    },
+    "C3": {
+     "m": "✅",
+     "txt": "seguimento de 6 meses (p. 4)"
+    },
+    "C4": {
+     "m": "◐",
+     "txt": "enriquecimento nos dois grupos, não testado (pp. 2, 6)"
+    },
+    "C5": {
+     "m": "✗",
+     "txt": "recidiva como desfecho clínico"
+    },
+    "C6": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C7": {
+     "m": "◐",
+     "txt": "poder de 30% (p. 4)"
+    },
+    "C8": {
+     "m": "NC",
+     "txt": "proposta ◐ ensaio clínico de tratamento (p. 4) — a conferir no PDF"
+    },
+    "C9": {
+     "m": "◐",
+     "txt": "alta para casa com enriquecimento (pp. 2, 6)"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "N62",
+   "titulo": "Jackson et al. (2023)",
+   "marcas": {
+    "C1": {
+     "m": "✅",
+     "txt": "casos de FIC (pp. 2–3)"
+    },
+    "C2": {
+     "m": "✅",
+     "txt": "retrospectivo (p. 2)"
+    },
+    "C3": {
+     "m": "◐",
+     "txt": "pré-COVID × COVID (pp. 2–3)"
+    },
+    "C4": {
+     "m": "◐",
+     "txt": "restrição de circulação humana (pp. 3–4)"
+    },
+    "C5": {
+     "m": "✗",
+     "txt": "prontuário"
+    },
+    "C6": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C7": {
+     "m": "✅",
+     "txt": "Fisher, RR (pp. 2–4)"
+    },
+    "C8": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C9": {
+     "m": "✗",
+     "txt": "hospitais de emergência"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "N76",
+   "titulo": "Kaul et al. (2020)",
+   "marcas": {
+    "C1": {
+     "m": "✅",
+     "txt": "52 gatos com FIC (p. 3)"
+    },
+    "C2": {
+     "m": "✅",
+     "txt": "(pp. 2–3)"
+    },
+    "C3": {
+     "m": "✅",
+     "txt": "mediana de 38 meses (p. 3)"
+    },
+    "C4": {
+     "m": "◐",
+     "txt": "medidas profiláticas (pp. 3–6)"
+    },
+    "C5": {
+     "m": "✗",
+     "txt": "questionário telefônico (pp. 2–3)"
+    },
+    "C6": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C7": {
+     "m": "◐",
+     "txt": "Bonferroni, baixo poder (pp. 7, 11)"
+    },
+    "C8": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C9": {
+     "m": "◐",
+     "txt": "medidas em casa por relato (p. 6)"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "N77",
+   "titulo": "Cosford e Caney (2025)",
+   "marcas": {
+    "C1": {
+     "m": "✗",
+     "txt": "FIC obstrutiva relatada, sem confirmação (p. 9)"
+    },
+    "C2": {
+     "m": "✅",
+     "txt": "levantamento (p. 2)"
+    },
+    "C3": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C4": {
+     "m": "◐",
+     "txt": "adesão ao MEMO (p. 3)"
+    },
+    "C5": {
+     "m": "✗",
+     "txt": "autorrelato (p. 9)"
+    },
+    "C6": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C7": {
+     "m": "✗",
+     "txt": "só descritiva (p. 2)"
+    },
+    "C8": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C9": {
+     "m": "◐",
+     "txt": "práticas da casa por relato (p. 3)"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "N79",
+   "titulo": "Dulaney et al. (2017)",
+   "marcas": {
+    "C1": {
+     "m": "◐",
+     "txt": "3 com FIC entre 8 anormais (PDF p. 3)"
+    },
+    "C2": {
+     "m": "✅",
+     "txt": "prospectivo (p. 1)"
+    },
+    "C3": {
+     "m": "◐",
+     "txt": "14 dias de gravação (p. 1)"
+    },
+    "C4": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C5": {
+     "m": "✅",
+     "txt": "vídeo da caixa de areia (p. 2)"
+    },
+    "C6": {
+     "m": "◐",
+     "txt": "câmeras IP, sem IA (p. 2)"
+    },
+    "C7": {
+     "m": "✅",
+     "txt": "Mann-Whitney, t (p. 2)"
+    },
+    "C8": {
+     "m": "◐",
+     "txt": "VRS × diário do tutor (p. 3)"
+    },
+    "C9": {
+     "m": "✅",
+     "txt": "gatos em casa (pp. 2–3)"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "N81",
+   "titulo": "Wojtaś (2023)",
+   "marcas": {
+    "C1": {
+     "m": "✗",
+     "txt": "gatos sem FIC (p. 2)"
+    },
+    "C2": {
+     "m": "NC",
+     "txt": "proposta ✅ (p. 2) — a conferir no PDF"
+    },
+    "C3": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C4": {
+     "m": "◐",
+     "txt": "casa, rua, nº de gatos (pp. 2, 4)"
+    },
+    "C5": {
+     "m": "✅",
+     "txt": "cortisol no pelo (p. 1)"
+    },
+    "C6": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C7": {
+     "m": "◐",
+     "txt": "sem correção para comparações múltiplas (p. 3)"
+    },
+    "C8": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C9": {
+     "m": "◐",
+     "txt": "pelo coletado pelo tutor (p. 1)"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "N82",
+   "titulo": "Lamon et al. (2025)",
+   "marcas": {
+    "C1": {
+     "m": "✗",
+     "txt": "gatos de colônia e abrigo (p. 2)"
+    },
+    "C2": {
+     "m": "NC",
+     "txt": "proposta ✅ (p. 2) — a conferir no PDF"
+    },
+    "C3": {
+     "m": "◐",
+     "txt": "pelo acumula cortisol, período variável (pp. 4–5)"
+    },
+    "C4": {
+     "m": "◐",
+     "txt": "abrigo × colônia (p. 3)"
+    },
+    "C5": {
+     "m": "✅",
+     "txt": "cortisol no pelo por ELISA (p. 1)"
+    },
+    "C6": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C7": {
+     "m": "✅",
+     "txt": "validação analítica, CV (pp. 1, 3)"
+    },
+    "C8": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C9": {
+     "m": "✗",
+     "txt": "abrigo e colônia"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "N83",
+   "titulo": "Feighelstein et al. (2022)",
+   "marcas": {
+    "C1": {
+     "m": "✗",
+     "txt": "dor pós-OSH, sem FIC (p. 3)"
+    },
+    "C2": {
+     "m": "◐",
+     "txt": "dados de Finka et al. (p. 3)"
+    },
+    "C3": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C4": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C5": {
+     "m": "✅",
+     "txt": "imagens com 48 pontos faciais (p. 3)"
+    },
+    "C6": {
+     "m": "✅",
+     "txt": "ResNet50 e MLP (p. 3)"
+    },
+    "C7": {
+     "m": "✅",
+     "txt": "leave-one-subject-out (p. 4)"
+    },
+    "C8": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C9": {
+     "m": "✗",
+     "txt": "cirurgia"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "N84",
+   "titulo": "Feighelstein et al. (2023)",
+   "marcas": {
+    "C1": {
+     "m": "✗",
+     "txt": "dor de várias causas, inclusive urinária (p. 4)"
+    },
+    "C2": {
+     "m": "✅",
+     "txt": "84 gatos (p. 4)"
+    },
+    "C3": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C4": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C5": {
+     "m": "✅",
+     "txt": "imagens (p. 3)"
+    },
+    "C6": {
+     "m": "✅",
+     "txt": "DL e pontos de referência (pp. 1–2)"
+    },
+    "C7": {
+     "m": "◐",
+     "txt": "métricas e validação (PDF p. 4, Tabela 3)"
+    },
+    "C8": {
+     "m": "◐",
+     "txt": "rótulo pela CMPS-feline (p. 4)"
+    },
+    "C9": {
+     "m": "✗",
+     "txt": "hospital (p. 3)"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "N85",
+   "titulo": "Steagall et al. (2023)",
+   "marcas": {
+    "C1": {
+     "m": "✗",
+     "txt": "dor aguda"
+    },
+    "C2": {
+     "m": "◐",
+     "txt": "imagens de três fontes (p. 7)"
+    },
+    "C3": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C4": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C5": {
+     "m": "✅",
+     "txt": "pontos faciais (p. 1)"
+    },
+    "C6": {
+     "m": "✅",
+     "txt": "CNN e XGBoost (p. 1)"
+    },
+    "C7": {
+     "m": "✅",
+     "txt": "AUROC 0,97 (pp. 2, 4)"
+    },
+    "C8": {
+     "m": "◐",
+     "txt": "escores da FGS, não dor observada (p. 3)"
+    },
+    "C9": {
+     "m": "NC",
+     "txt": "imagens de pesquisa, aplicativo e Kaggle (PDF p. 7)"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "N86",
+   "titulo": "Martvel et al. (2024)",
+   "marcas": {
+    "C1": {
+     "m": "✗",
+     "txt": "dor"
+    },
+    "C2": {
+     "m": "NC",
+     "txt": "proposta ◐ dois conjuntos já existentes (p. 3) — a conferir no PDF"
+    },
+    "C3": {
+     "m": "◐",
+     "txt": "série temporal do vídeo (p. 3)"
+    },
+    "C4": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C5": {
+     "m": "✅",
+     "txt": "vídeo (p. 3)"
+    },
+    "C6": {
+     "m": "✅",
+     "txt": "pipeline automático (p. 3)"
+    },
+    "C7": {
+     "m": "◐",
+     "txt": "acurácia > 70% e > 66% (p. 1)"
+    },
+    "C8": {
+     "m": "◐",
+     "txt": "rótulo pela CMPS-feline (p. 3)"
+    },
+    "C9": {
+     "m": "✗",
+     "txt": "hospital (p. 3)"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "N87",
+   "titulo": "Mozumder et al. (2024)",
+   "marcas": {
+    "C1": {
+     "m": "✗",
+     "txt": "10 gatos saudáveis (p. 6)"
+    },
+    "C2": {
+     "m": "◐",
+     "txt": "dados da empresa Ujura (p. 6)"
+    },
+    "C3": {
+     "m": "◐",
+     "txt": "30 dias de dados (p. 6)"
+    },
+    "C4": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C5": {
+     "m": "✅",
+     "txt": "acelerômetro, giroscópio e magnetômetro (p. 7)"
+    },
+    "C6": {
+     "m": "✅",
+     "txt": "1D-CNN (p. 11)"
+    },
+    "C7": {
+     "m": "◐",
+     "txt": "10 gatos (PDF pp. 6, 17); validação por indivíduo NÃO CONFIRMADO"
+    },
+    "C8": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C9": {
+     "m": "NC",
+     "txt": "quartos de 4,0 × 3,5 m (p. 6)"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "N88",
+   "titulo": "Eagan et al. (2022)",
+   "marcas": {
+    "C1": {
+     "m": "✗",
+     "txt": "gatos de abrigo (p. 2)"
+    },
+    "C2": {
+     "m": "NC",
+     "txt": "proposta ✅ (p. 5) — a conferir no PDF"
+    },
+    "C3": {
+     "m": "◐",
+     "txt": "48 h de vídeo (p. 2)"
+    },
+    "C4": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C5": {
+     "m": "✅",
+     "txt": "marcadores fiduciais e vídeo (p. 5)"
+    },
+    "C6": {
+     "m": "✅",
+     "txt": "tempo real em Raspberry Pi (p. 4)"
+    },
+    "C7": {
+     "m": "✅",
+     "txt": "ICC contra observador humano (PDF p. 2)"
+    },
+    "C8": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C9": {
+     "m": "✗",
+     "txt": "abrigo (p. 2)"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "N89",
+   "titulo": "Bezerra et al. (2026)",
+   "marcas": {
+    "C1": {
+     "m": "✗",
+     "txt": "postura, sem FIC"
+    },
+    "C2": {
+     "m": "NC",
+     "txt": "nº de gatos; 474 imagens (PDF p. 13)"
+    },
+    "C3": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C4": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C5": {
+     "m": "✅",
+     "txt": "imagens RGB (p. 1)"
+    },
+    "C6": {
+     "m": "✅",
+     "txt": "visão computacional (p. 1)"
+    },
+    "C7": {
+     "m": "◐",
+     "txt": "acurácia por descritor (pp. 1, 16)"
+    },
+    "C8": {
+     "m": "✗",
+     "txt": "sem validação contra dor ou estresse (p. 1)"
+    },
+    "C9": {
+     "m": "NC",
+     "txt": ""
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "N90",
+   "titulo": "Bradley et al. (2019)",
+   "marcas": {
+    "C1": {
+     "m": "✗",
+     "txt": "DRC (p. 1)"
+    },
+    "C2": {
+     "m": "✅",
+     "txt": "prontuários Banfield (p. 1)"
+    },
+    "C3": {
+     "m": "✅",
+     "txt": "prontuários longitudinais (p. 1)"
+    },
+    "C4": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C5": {
+     "m": "✅",
+     "txt": "creatinina, ureia, densidade (p. 1)"
+    },
+    "C6": {
+     "m": "✅",
+     "txt": "RNN (pp. 7–8)"
+    },
+    "C7": {
+     "m": "✅",
+     "txt": "sensibilidade e especificidade em amostra separada (p. 1)"
+    },
+    "C8": {
+     "m": "◐",
+     "txt": "predição retrospectiva (p. 1)"
+    },
+    "C9": {
+     "m": "✗",
+     "txt": "prontuário"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "N91",
+   "titulo": "Biourge et al. (2020)",
+   "marcas": {
+    "C1": {
+     "m": "✗",
+     "txt": "DRC (p. 1)"
+    },
+    "C2": {
+     "m": "NC",
+     "txt": "proposta ✅ (p. 1) — a conferir no PDF"
+    },
+    "C3": {
+     "m": "✅",
+     "txt": "predição em 6 e 12 meses (p. 6)"
+    },
+    "C4": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C5": {
+     "m": "✅",
+     "txt": "exames de rotina (p. 1)"
+    },
+    "C6": {
+     "m": "✅",
+     "txt": "rede neural (p. 1)"
+    },
+    "C7": {
+     "m": "✅",
+     "txt": "acurácia de 88% em dados independentes (PDF pp. 1, 3); a \"incoerência\" é entre submodelos, 3,2% (PDF p. 7)"
+    },
+    "C8": {
+     "m": "◐",
+     "txt": "teste em outra população (p. 1)"
+    },
+    "C9": {
+     "m": "✗",
+     "txt": "prontuário"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "S1",
+   "titulo": "Foreman-Worsley e Farnworth (2019)",
+   "marcas": {
+    "C1": {
+     "m": "✗",
+     "txt": "gatos de ambiente interno"
+    },
+    "C2": {
+     "m": "✗",
+     "txt": "revisão sistemática (p. 2)"
+    },
+    "C3": {
+     "m": "✗",
+     "txt": "nada sobre estresse crônico em casa (p. 7)"
+    },
+    "C4": {
+     "m": "✅",
+     "txt": "ambiente físico e social (p. 3)"
+    },
+    "C5": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C6": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C7": {
+     "m": "✗",
+     "txt": "sem metanálise (p. 6)"
+    },
+    "C8": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C9": {
+     "m": "◐",
+     "txt": "minoria dos estudos em casa (p. 6)"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
   },
   {
    "codigo": "S2",
@@ -470,6 +1803,92 @@ window.ESTADO_ARTE = {
    "atualizado": "2026-09-26T15:53"
   },
   {
+   "codigo": "S4",
+   "titulo": "Amat, Camps e Manteca (2016)",
+   "marcas": {
+    "C1": {
+     "m": "✗",
+     "txt": "FIC discutida (p. 579)"
+    },
+    "C2": {
+     "m": "✗",
+     "txt": "revisão narrativa (p. 577)"
+    },
+    "C3": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C4": {
+     "m": "◐",
+     "txt": "estresse e comportamento (pp. 577–578)"
+    },
+    "C5": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C6": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C7": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C8": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C9": {
+     "m": "✗",
+     "txt": "revisão, sem amostra"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
+   "codigo": "S5",
+   "titulo": "Amat et al. (2009)",
+   "marcas": {
+    "C1": {
+     "m": "✗",
+     "txt": "problemas de comportamento (p. 135)"
+    },
+    "C2": {
+     "m": "✅",
+     "txt": "caso-controle (pp. 134–135)"
+    },
+    "C3": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C4": {
+     "m": "✅",
+     "txt": "acesso à rua P < 0,001 (p. 136)"
+    },
+    "C5": {
+     "m": "✗",
+     "txt": "questionário (p. 135)"
+    },
+    "C6": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C7": {
+     "m": "◐",
+     "txt": "só χ² (p. 135)"
+    },
+    "C8": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C9": {
+     "m": "◐",
+     "txt": "ambiente por relato (p. 135)"
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
+  },
+  {
    "codigo": "S6",
    "titulo": "Evangelista et al. (2019) — Feline Grimace Scale",
    "marcas": {
@@ -511,7 +1930,50 @@ window.ESTADO_ARTE = {
     }
    },
    "atualizado": "2026-09-26T15:53"
+  },
+  {
+   "codigo": "S9",
+   "titulo": "Krause et al. (2024)",
+   "marcas": {
+    "C1": {
+     "m": "✗",
+     "txt": "FIC na conduta de veterinários (p. 2)"
+    },
+    "C2": {
+     "m": "◐",
+     "txt": "levantamento com veterinários (p. 3)"
+    },
+    "C3": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C4": {
+     "m": "◐",
+     "txt": "estressores na anamnese (p. 3)"
+    },
+    "C5": {
+     "m": "✗",
+     "txt": "autorrelato (p. 9)"
+    },
+    "C6": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C7": {
+     "m": "◐",
+     "txt": "descritiva e Fisher (p. 3)"
+    },
+    "C8": {
+     "m": "✗",
+     "txt": ""
+    },
+    "C9": {
+     "m": "✗",
+     "txt": ""
+    }
+   },
+   "atualizado": "2026-12-12T00:51"
   }
  ],
- "atualizado": "2026-12-11T15:23"
+ "atualizado": "2026-12-12T00:51"
 };
