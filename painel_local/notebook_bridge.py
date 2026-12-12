@@ -129,8 +129,11 @@ def nomear_fontes(conta, caderno, referencias):
 
 
 def linhas_fontes(referencias):
-    return "\n".join(f"- Fonte {r.get('citation_number', '')}: {r.get('titulo') or r.get('source_id', '')}"
-                     for r in referencias) or "Nenhuma."
+    grupos = {}
+    for r in referencias:
+        grupos.setdefault(r.get("titulo") or r.get("source_id", ""), []).append(str(r.get("citation_number", "")))
+    return "\n".join(f"- {'Fontes' if len(c) > 1 else 'Fonte'} {', '.join(c)}: {nome}"
+                     for nome, c in grupos.items()) or "Nenhuma."
 
 
 def salvar_consulta(conta, caderno, prompt, resultado, artigo=None):
