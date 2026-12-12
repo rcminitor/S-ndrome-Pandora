@@ -180,6 +180,15 @@ class Historico(unittest.TestCase):
         md = next((self.raiz / 'historico').glob('*/Consulta.md')).read_text(encoding='utf-8')
         self.assertIn('[[Fichamentos/51 — Fichamento — X|fichamento]]', md)
 
+    def test_busca_no_historico_ignora_acento_e_filtra_caderno(self):
+        self.assertEqual(self.perguntar().status_code, 200)
+        outro = '87654321-4321-4321-4321-cba987654321'
+        self.assertEqual(self.perguntar(caderno=outro).status_code, 200)
+        busca = lambda q: self.client.get('/api/notebooklm/historico?conta=pro&' + q, **self.url).json['itens']
+        self.assertEqual(len(busca('busca=ACENTUACAO')), 2)
+        self.assertEqual(len(busca('busca=inexistente')), 0)
+        self.assertEqual([i['caderno'] for i in busca('caderno=' + outro)], [outro])
+
     def test_material_incompleto_nao_baixa(self):
         with self.app.app_context(), patch.object(nb, 'executar') as executar:
             with self.assertRaises(ValueError):

@@ -194,11 +194,18 @@ def salvar_consulta(conta, caderno, prompt, resultado, artigo=None):
     return ident
 
 
+def sem_acento(texto):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", str(texto).lower()) if unicodedata.category(c) != "Mn")
+
+
 @bp.get("/api/notebooklm/historico")
 def listar_historico():
     conta = request.args.get("conta", "pro")
     if conta not in PERFIS:
         return jsonify(erro="Conta inválida."), 400
+    termos = sem_acento(request.args.get("busca", "")[:200]).split()
+    caderno = request.args.get("caderno", "")
     itens = []
     for arq in pasta_historico().glob("*/consulta.json"):
         if arq.parent.name.startswith("."):
@@ -206,7 +213,10 @@ def listar_historico():
         try:
             d = json.loads(arq.read_text(encoding="utf-8"))
             filtro = request.args.get("artigo")
-            if d["conta"] == conta and (not filtro or (d.get("artigo") or {}).get("chave") == filtro):
+            texto = " ".join([d.get("prompt", ""), d.get("answer", "")] +
+                             [str(r.get("titulo", "")) for r in d.get("references") or [] if isinstance(r, dict)])
+            if d["conta"] == conta and (not filtro or (d.get("artigo") or {}).get("chave") == filtro) \
+                    and (not caderno or d.get("caderno") == caderno) and all(t in sem_acento(texto) for t in termos):
                 itens.append({k: d[k] for k in ("id", "data", "conta", "caderno", "prompt")})
         except (OSError, ValueError, KeyError):
             continue
