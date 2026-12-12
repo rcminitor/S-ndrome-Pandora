@@ -100,6 +100,20 @@ class Historico(unittest.TestCase):
         with self.client.get('/api/notebooklm/importados/'+primeiro['id'], **self.url) as r:
             self.assertEqual(r.data, b'audio')
 
+    def test_lista_marca_material_ja_salvo(self):
+        outro = '87654321-4321-4321-4321-cba987654321'
+        material = {'id': self.caderno, 'status': 'completed', 'type_id': 'audio', 'title': 'Áudio'}
+        def baixar(conta, args):
+            Path(args[2]).write_bytes(b'audio')
+            return {}
+        with self.app.app_context(), patch.object(nb, 'executar', side_effect=baixar):
+            nb.importar_material('pro', self.caderno, material)
+        lista = {'artifacts': [material, {**material, 'id': outro}]}
+        with patch.object(nb, 'autenticar'), patch.object(nb, 'CONFIG', self.raiz / 'notebooklm.json'), \
+                patch.object(nb, 'executar', return_value=lista):
+            r = self.client.post('/api/notebooklm/materiais', json={'conta': 'pro', 'caderno': self.caderno}, **self.url)
+        self.assertEqual([m['salvo'] for m in r.json['itens']], [True, False])
+
     def test_material_incompleto_nao_baixa(self):
         with self.app.app_context(), patch.object(nb, 'executar') as executar:
             with self.assertRaises(ValueError):

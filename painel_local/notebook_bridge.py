@@ -24,13 +24,24 @@ def pasta_importados():
     return pasta_historico().parent / "Materiais"
 
 
-def importar_material(conta, caderno, material, artigo=None):
+def chave_material(conta, caderno, remoto):
     import hashlib
+    return hashlib.sha256(f"{conta}/{caderno}/{remoto}".encode()).hexdigest()
+
+
+def ja_importado(conta, caderno, remoto):
+    try:
+        return (pasta_importados() / chave_material(conta, caderno, str(UUID(remoto))) / "registro.json").exists()
+    except (ValueError, TypeError):
+        return False
+
+
+def importar_material(conta, caderno, material, artigo=None):
     remoto = str(UUID(material["id"]))
     tipo = material.get("type_id")
     if material.get("status") != "completed" or tipo not in FORMATOS:
         raise ValueError("Este material ainda não está pronto ou seu formato não é suportado.")
-    chave = hashlib.sha256(f"{conta}/{caderno}/{remoto}".encode()).hexdigest()
+    chave = chave_material(conta, caderno, remoto)
     destino = pasta_importados() / chave
     if (destino / "registro.json").exists():
         registro = json.loads((destino / "registro.json").read_text(encoding="utf-8"))
@@ -381,7 +392,8 @@ def operar(acao):
             lista = executar(conta, ["artifact", "list", "-n", ident, "--json"])
             lembrar(conta, ident, d.get("titulo"))
             if acao == "materiais":
-                return jsonify(caderno_id=ident, itens=[{**m, "suportado": m.get("type_id") in FORMATOS} for m in lista.get("artifacts", [])])
+                return jsonify(caderno_id=ident, itens=[{**m, "suportado": m.get("type_id") in FORMATOS,
+                                                                "salvo": ja_importado(conta, ident, m.get("id"))} for m in lista.get("artifacts", [])])
             material = next((m for m in lista.get("artifacts", []) if m["id"] == d.get("material")), None)
             if not material:
                 raise ValueError("Material não encontrado neste caderno.")
