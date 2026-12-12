@@ -26,16 +26,25 @@
   const rotulo = (c) => (/^\d/.test(c) ? '#' + c : c);
   const marca = (m) => `<span class="ea-m ea-${MARCAS[m] || 'nc'}">${esc(m)}</span>`;
 
+  function tabelaBloco(nome, f, cr) {
+    return `<h4 style="margin:1.2rem 0 .4rem">${esc(nome)} <small>(${f.length})</small></h4>
+      <div style="overflow-x:auto"><table class="week-table ea-tabela">
+      <thead><tr><th>Fonte</th>${cr.map((c) => `<th title="${esc(c.nome)}">${esc(c.id)}</th>`).join('')}</tr></thead>
+      <tbody>${f.map((x) => `<tr><td><strong>${esc(rotulo(x.codigo))}</strong> ${esc(x.titulo)}</td>${cr.map((c) => {
+        const m = x.marcas[c.id] || { m: 'NC', txt: '' };
+        return `<td>${marca(m.m)} ${esc(m.txt)}</td>`;
+      }).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+
   function tabela() {
     const f = dados.fontes, cr = dados.criterios;
     if (!f.length) return '<p>Nenhuma fonte na tabela ainda.</p>';
-    return `<div style="overflow-x:auto"><table class="week-table ea-tabela">
-      <thead><tr><th>Critério (foco da tese)</th>${f.map((x) => `<th title="${esc(x.titulo)}">${esc(rotulo(x.codigo))}</th>`).join('')}</tr></thead>
-      <tbody>${cr.map((c) => `<tr><td><strong>${esc(c.id)}.</strong> ${esc(c.nome)}</td>${f.map((x) => {
-        const m = x.marcas[c.id] || { m: 'NC', txt: '' };
-        return `<td>${marca(m.m)} ${esc(m.txt)}</td>`;
-      }).join('')}</tr>`).join('')}</tbody></table></div>
-      <p><small>Fontes: ${f.map((x) => `<b>${esc(rotulo(x.codigo))}</b> ${esc(x.titulo)}`).join(' · ')}</small></p>`;
+    const ids = new Set(blocos().map((b) => b.id));
+    const grupos = blocos().map((b) => [b.nome, f.filter((x) => x.bloco === b.id)]);
+    grupos.push(['Sem bloco', f.filter((x) => !ids.has(x.bloco))]);
+    return `<p><small><b>Critérios:</b> ${cr.map((c) => `<b>${esc(c.id)}</b> ${esc(c.nome)}`).join(' · ')}.
+      O agrupamento em blocos é proposta da tese, não dos autores.</small></p>
+      ${grupos.filter(([, g]) => g.length).map(([n, g]) => tabelaBloco(n, g, cr)).join('')}`;
   }
 
   const blocos = () => (dados.blocos && dados.blocos.length ? dados.blocos : [
