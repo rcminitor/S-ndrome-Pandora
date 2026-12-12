@@ -143,6 +143,19 @@ class Historico(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
         self.assertNotIn('titulo', r.json['references'][0])
 
+    def test_fonte_liga_ao_pdf_do_acervo(self):
+        self.app.config['NOTEBOOKLM_PDF'] = lambda nome: 'acervo:Relevantes/' + nome if nome == 'Buffington 2006.pdf' else None
+        respostas = [{**self.resposta, 'references': [{'source_id': 'fonte', 'citation_number': 1},
+                                                       {'source_id': 'outra', 'citation_number': 2}]},
+                     {'sources': [{'id': 'fonte', 'title': 'Buffington 2006.pdf'}, {'id': 'outra', 'title': 'Sem par.pdf'}]}]
+        with patch.object(nb, 'autenticar'), patch.object(nb, 'CONFIG', self.raiz / 'notebooklm.json'), \
+                patch.object(nb, 'executar', side_effect=respostas):
+            r = self.client.post('/api/notebooklm/perguntar', json={
+                'conta': 'pro', 'prompt': 'P?', 'caderno': self.caderno}, **self.url)
+        refs = r.json['references']
+        self.assertEqual(refs[0]['pdf'], 'acervo:Relevantes/Buffington 2006.pdf')
+        self.assertNotIn('pdf', refs[1])
+
     def test_material_incompleto_nao_baixa(self):
         with self.app.app_context(), patch.object(nb, 'executar') as executar:
             with self.assertRaises(ValueError):

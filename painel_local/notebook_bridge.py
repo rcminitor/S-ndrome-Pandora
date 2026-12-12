@@ -124,8 +124,22 @@ def nomear_fontes(conta, caderno, referencias):
     except (OSError, RuntimeError, ValueError):
         return referencias
     nomes = {f.get("id"): f.get("title") for f in fontes if f.get("id")}
-    return [{**r, "titulo": nomes[r.get("source_id")]} if r.get("source_id") in nomes else r
-            for r in referencias]
+    achar = current_app.config.get("NOTEBOOKLM_PDF")
+    pdfs = {}
+    for titulo in set(nomes.values()):
+        try:
+            pdfs[titulo] = achar(titulo) if achar and titulo else None
+        except OSError:
+            pdfs[titulo] = None
+    saida = []
+    for r in referencias:
+        titulo = nomes.get(r.get("source_id"))
+        if titulo:
+            r = {**r, "titulo": titulo}
+            if pdfs.get(titulo):
+                r["pdf"] = pdfs[titulo]
+        saida.append(r)
+    return saida
 
 
 def linhas_fontes(referencias):

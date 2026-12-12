@@ -323,6 +323,18 @@ def identidade_artigo(ident: str) -> dict:
 app.config["NOTEBOOKLM_ARTIGO"] = identidade_artigo
 
 
+def pdf_do_acervo(nome: str) -> str | None:
+    """ID do PDF do acervo com exatamente este nome de arquivo; nada se não houver um só."""
+    if not nome or not ACERVO.exists():
+        return None
+    achados = [p for p in ACERVO.rglob("*.pdf") if p.name.lower() == nome.lower()
+               and not any(parte.startswith("_") for parte in p.relative_to(ACERVO).parts[:-1])]
+    return f"acervo:{achados[0].relative_to(ACERVO).as_posix()}" if len(achados) == 1 else None
+
+
+app.config["NOTEBOOKLM_PDF"] = pdf_do_acervo
+
+
 @app.get("/api/artigo/materiais")
 def materiais_artigo():
     ident = request.args["id"]
