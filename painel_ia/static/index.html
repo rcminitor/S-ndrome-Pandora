@@ -83,6 +83,7 @@
       margin-bottom: 8px; font-size: 0.88rem; color: var(--accent);
     }
     .snippet { font-size: 0.91rem; white-space: pre-wrap; color: var(--text); }
+    .snippet .tabela { display: block; font-family: Consolas, monospace; font-size: 0.8rem; white-space: pre; overflow-x: auto; margin: 6px 0; }
     .llm-output {
       white-space: pre-wrap; font-size: 0.92rem; background: #0b1220;
       padding: 14px; border-radius: 8px; border: 1px solid var(--border); min-height: 220px;
@@ -315,13 +316,13 @@
             <span>${linkPdf} • score ${t.score}</span>
           </div>
           ${t.abnt ? `<div class="sub" style="font-size:0.8rem; margin-bottom:6px;">${escapeHtml(t.abnt)}</div>` : ''}
-          <div class="snippet" id="snippet-${i}">${escapeHtml(t.texto)}</div>
+          <div class="snippet" id="snippet-${i}">${textoTrecho(t.texto)}</div>
           <div style="margin-top:8px; display:flex; gap:10px; align-items:center;">
             <button class="secondary" style="padding:4px 10px; font-size:0.8rem;" onclick="traduzirCard(${i})">Traduzir PT</button>
             <span class="sub" id="tr-status-${i}" style="font-size:0.8rem;"></span>
           </div>
           ${blocoAlertas(t, `ultimosResultados[${i}]`)}
-          ${t.texto_original ? `<details style="margin-top:6px;"><summary class="sub" style="cursor:pointer;">Ver original do PDF</summary><div class="snippet sub" style="margin-top:4px;">${escapeHtml(t.texto_original)}</div></details>` : ''}
+          ${t.texto_original ? `<details style="margin-top:6px;"><summary class="sub" style="cursor:pointer;">Ver original do PDF</summary><div class="snippet sub" style="margin-top:4px;">${textoTrecho(t.texto_original)}</div></details>` : ''}
         </div>
       `;
       }).join('');
@@ -453,7 +454,7 @@
         <div style="border-bottom:1px solid var(--border); padding:8px 0;">
           <div style="color:var(--accent); font-size:0.85rem;"><strong>${escapeHtml(titulo)}</strong> (${linkPdf} • ${t.categoria} • score ${t.score})</div>
           ${t.abnt ? `<div class="sub" style="font-size:0.78rem;">${escapeHtml(t.abnt)}</div>` : ''}
-          <div class="snippet" style="margin-top:4px;">${escapeHtml(t.texto)}</div>
+          <div class="snippet" style="margin-top:4px;">${textoTrecho(t.texto)}</div>
           ${blocoAlertas(t, `dossieAtual[${dossieAtual.indexOf(t)}]`)}
         </div>
       `;
@@ -582,6 +583,12 @@
           <div><strong>Projeto API (resumo):</strong><pre class="snippet">${escapeHtml(d.projeto_api_resumo)}</pre></div>
         </div>
       `;
+    }
+
+    // Trecho com tabela: o bloco marcado vai em fonte fixa para as colunas alinharem.
+    function textoTrecho(s) {
+      return String(s || '').split('\n\n').map(p => p.startsWith('[Tabela, colunas alinhadas]')
+        ? `<span class="tabela">${escapeHtml(p)}</span>` : escapeHtml(p)).join('\n\n');
     }
 
     function escapeHtml(s) {

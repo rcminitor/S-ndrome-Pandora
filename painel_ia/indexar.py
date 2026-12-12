@@ -75,12 +75,28 @@ def estimar_tokens(texto: str) -> int:
     return max(1, len(texto) // 4)
 
 
+MARCA_TABELA = "[Tabela, colunas alinhadas]"
+
+
 def limpar_texto_pdf(texto: str) -> str:
+    """Junta os espaços da prosa; nos blocos de tabela mantém linhas e colunas."""
     import re
-    texto = re.sub(r"[■□▪▫●•◆◇|]+", " ", texto)
-    texto = re.sub(r"-\s*\r?\n\s*", "", texto)
-    texto = " ".join(texto.split())
-    return texto.strip()
+    partes = texto.split(MARCA_TABELA)
+    saida = []
+    for i, parte in enumerate(partes):
+        parte = re.sub(r"[■□▪▫●•◆◇|]+", " ", parte)
+        if i == 0:
+            prosa, tabela = parte, ""
+        else:  # a tabela vai até a próxima linha em branco; o resto volta a ser prosa
+            tabela, _, prosa = parte.strip("\n").partition("\n\n")
+            tabela = "\n".join(l.rstrip() for l in tabela.splitlines() if l.strip())
+        prosa = re.sub(r"-\s*\r?\n\s*", "", prosa)
+        prosa = " ".join(prosa.split())
+        if tabela:
+            saida.append(f"{MARCA_TABELA}\n{tabela}")
+        if prosa:
+            saida.append(prosa)
+    return "\n\n".join(saida).strip()
 
 
 def dividir_texto(texto: str, max_chars: int = CHUNK_MAX_CHARS, overlap: int = CHUNK_OVERLAP_CHARS) -> list[str]:
@@ -93,14 +109,20 @@ def dividir_texto(texto: str, max_chars: int = CHUNK_MAX_CHARS, overlap: int = C
     inicio = 0
     while inicio < len(texto):
         fim = min(len(texto), inicio + max_chars)
-        partes.append(texto[inicio:fim].strip())
+        parte = texto[inicio:fim].strip()
+        # Corte no meio de uma tabela: o pedaço seguinte leva a marca, para não ser achatado.
+        antes = texto[:inicio]
+        m = antes.rfind(MARCA_TABELA)
+        if m >= 0 and "\n\n" not in antes[m:] and not parte.startswith(MARCA_TABELA):
+            parte = f"{MARCA_TABELA}\n{parte}"
+        partes.append(parte)
         if fim >= len(texto):
             break
         inicio = max(0, fim - overlap)
     return [p for p in partes if len(p) > 40]
 
 
-VERSAO_EXTRACAO = "ordem-leitura-tabelas-v2"
+VERSAO_EXTRACAO = "ordem-leitura-tabelas-v3"
 
 # Linha de tabela no modo -layout: tem número e ao menos 2 vãos de 3+ espaços
 # (a prosa em duas colunas tem um vão só, o da calha entre as colunas).
