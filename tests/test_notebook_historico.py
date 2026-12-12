@@ -124,6 +124,25 @@ class Historico(unittest.TestCase):
         self.assertEqual(r.status_code, 401)
         self.assertTrue(r.json['login'])
 
+    def test_fontes_ganham_nome_do_documento(self):
+        respostas = [dict(self.resposta), {'sources': [{'id': 'fonte', 'title': 'Buffington 2006.pdf'}]}]
+        with patch.object(nb, 'autenticar'), patch.object(nb, 'CONFIG', self.raiz / 'notebooklm.json'), \
+                patch.object(nb, 'executar', side_effect=respostas):
+            r = self.client.post('/api/notebooklm/perguntar', json={
+                'conta': 'pro', 'prompt': 'P?', 'caderno': self.caderno}, **self.url)
+        self.assertEqual(r.json['references'][0]['titulo'], 'Buffington 2006.pdf')
+        md = next((self.raiz / 'historico').glob('*/Consulta.md')).read_text(encoding='utf-8')
+        self.assertIn('Fonte 1: Buffington 2006.pdf', md)
+
+    def test_fontes_sem_nome_se_lista_falhar(self):
+        respostas = [dict(self.resposta), RuntimeError('falhou')]
+        with patch.object(nb, 'autenticar'), patch.object(nb, 'CONFIG', self.raiz / 'notebooklm.json'), \
+                patch.object(nb, 'executar', side_effect=respostas):
+            r = self.client.post('/api/notebooklm/perguntar', json={
+                'conta': 'pro', 'prompt': 'P?', 'caderno': self.caderno}, **self.url)
+        self.assertEqual(r.status_code, 200)
+        self.assertNotIn('titulo', r.json['references'][0])
+
     def test_material_incompleto_nao_baixa(self):
         with self.app.app_context(), patch.object(nb, 'executar') as executar:
             with self.assertRaises(ValueError):

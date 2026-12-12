@@ -115,6 +115,24 @@ def pasta_historico():
     return Path(current_app.config["NOTEBOOKLM_HISTORICO"])
 
 
+def nomear_fontes(conta, caderno, referencias):
+    """Acrescenta o nome do documento a cada referência. Se a lista falhar, mantém só o código."""
+    if not referencias:
+        return referencias
+    try:
+        fontes = executar(conta, ["source", "list", "-n", caderno, "--json"]).get("sources", [])
+    except (OSError, RuntimeError, ValueError):
+        return referencias
+    nomes = {f.get("id"): f.get("title") for f in fontes if f.get("id")}
+    return [{**r, "titulo": nomes[r.get("source_id")]} if r.get("source_id") in nomes else r
+            for r in referencias]
+
+
+def linhas_fontes(referencias):
+    return "\n".join(f"- Fonte {r.get('citation_number', '')}: {r.get('titulo') or r.get('source_id', '')}"
+                     for r in referencias) or "Nenhuma."
+
+
 def salvar_consulta(conta, caderno, prompt, resultado, artigo=None):
     ident = uuid4().hex
     agora = datetime.now().astimezone().isoformat(timespec="seconds")
@@ -132,6 +150,7 @@ def salvar_consulta(conta, caderno, prompt, resultado, artigo=None):
                  f"Caderno: {caderno}\n\nConversa: {registro['conversation_id'] or 'não informada'}\n\n"
                  f"Artigo: {(artigo or {}).get('nome', 'não vinculado')}\n\n"
                  f"## Pergunta\n\n{prompt}\n\n## Resposta\n\n{registro['answer']}\n\n"
+                 "## Fontes citadas\n\n" + linhas_fontes(registro["references"]) + "\n\n"
                  "## Referências retornadas\n\n" + json.dumps(registro["references"], ensure_ascii=False, indent=2) + "\n")
         (tmp / "Consulta.md").write_text(texto, encoding="utf-8")
         tmp.rename(raiz / ident)
@@ -413,6 +432,8 @@ def operar(acao):
         artigo = current_app.config["NOTEBOOKLM_ARTIGO"](d["artigo"]) if d.get("artigo") else None
         resultado = executar(conta, ["ask", "-n", ident, "--prompt-file", "-", "--json"], prompt)
         lembrar(conta, ident, d.get("titulo"))
+        if isinstance(resultado.get("references"), list):
+            resultado["references"] = nomear_fontes(conta, ident, resultado["references"])
         try:
             resultado["historico_id"] = salvar_consulta(conta, ident, prompt, resultado, artigo)
         except OSError:
