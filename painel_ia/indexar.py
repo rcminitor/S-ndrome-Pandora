@@ -2,6 +2,7 @@
 """Indexador incremental de PDFs e notas do cofre usando bge-m3 no Ollama."""
 
 import hashlib
+import re
 import os
 import shutil
 import sqlite3
@@ -99,28 +100,79 @@ def dividir_texto(texto: str, max_chars: int = CHUNK_MAX_CHARS, overlap: int = C
     return [p for p in partes if len(p) > 40]
 
 
-VERSAO_EXTRACAO = "ordem-leitura-v1"
+VERSAO_EXTRACAO = "ordem-leitura-tabelas-v2"
+
+# Linha de tabela no modo -layout: tem número e ao menos 2 vãos de 3+ espaços
+# (a prosa em duas colunas tem um vão só, o da calha entre as colunas).
+_VAO = re.compile(r"\S {3,}(?=\S)")
+
+
+def _linha_tabela(linha: str) -> bool:
+    return bool(re.search(r"\d", linha)) and len(_VAO.findall(linha)) >= 2
+
+
+def _blocos_tabela(pagina_layout: str, minimo: int = 3, folga: int = 2) -> list[str]:
+    """Trechos com 3+ linhas de tabela. Até `folga` linhas soltas seguidas
+    (rótulo, nome de autor) ficam dentro do bloco; linhas vazias são ignoradas."""
+    blocos, atual, soltas, n_tab = [], [], [], 0
+    def fechar():
+        if n_tab >= minimo:
+            blocos.append("\n".join(atual))
+    for linha in pagina_layout.splitlines():
+        if not linha.strip():
+            continue
+        if _linha_tabela(linha):
+            atual += soltas + [linha.rstrip()]
+            soltas, n_tab = [], n_tab + 1
+        elif atual and len(soltas) < folga:
+            soltas.append(linha.rstrip())
+        else:
+            fechar()
+            atual, soltas, n_tab = [], [], 0
+    fechar()
+    return blocos
+
+
+def combinar_pagina(leitura: str, layout: str) -> str:
+    """Prosa na ordem de leitura; tabelas com as colunas alinhadas do -layout.
+
+    Página quase toda tabela: usa o -layout inteiro. Página mista: mantém a
+    ordem de leitura e acrescenta cada tabela alinhada ao final.
+    """
+    linhas = [l for l in layout.splitlines() if l.strip()]
+    if not linhas:
+        return leitura.strip()
+    if sum(map(_linha_tabela, linhas)) / len(linhas) >= 0.5:
+        return layout.strip()
+    blocos = _blocos_tabela(layout)
+    if not blocos:
+        return leitura.strip()
+    return leitura.strip() + "".join(f"\n\n[Tabela, colunas alinhadas]\n{b}" for b in blocos)
+
+
+def _pdftotext(exe: str, caminho_pdf: Path, *opcoes: str) -> list[str] | None:
+    proc = subprocess.run(
+        [exe, "-enc", "UTF-8", *opcoes, str(caminho_pdf), "-"],
+        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60,
+    )
+    return proc.stdout.split("\x0c") if proc.returncode == 0 and proc.stdout else None
 
 
 def extrair_paginas_pdf(caminho_pdf: Path) -> list[tuple[int, str]]:
-    """Extrai texto página por página preservando o número da página do PDF."""
+    """Extrai texto página por página preservando o número da página do PDF.
+
+    O modo padrão do pdftotext segue a ordem de leitura e não mistura as
+    colunas; o -layout só é usado para as tabelas (ver combinar_pagina).
+    """
     pdftotext = shutil.which("pdftotext")
     if pdftotext:
-        proc = subprocess.run(
-            # Sem -layout: o modo padrão segue a ordem de leitura e não mistura
-            # as linhas de artigos em duas colunas (o -layout as punha lado a lado).
-            [pdftotext, "-enc", "UTF-8", str(caminho_pdf), "-"],
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-            timeout=60,
-        )
-        if proc.returncode == 0 and proc.stdout:
-            paginas_raw = proc.stdout.split("\x0c")
+        leitura = _pdftotext(pdftotext, caminho_pdf)
+        if leitura:
+            layout = _pdftotext(pdftotext, caminho_pdf, "-layout") or []
             resultado = []
-            for idx, conteudo in enumerate(paginas_raw, start=1):
-                limpo = conteudo.strip()
+            for idx, conteudo in enumerate(leitura, start=1):
+                lay = layout[idx - 1] if idx - 1 < len(layout) else ""
+                limpo = combinar_pagina(conteudo, lay)
                 if limpo:
                     resultado.append((idx, limpo))
             if resultado:
