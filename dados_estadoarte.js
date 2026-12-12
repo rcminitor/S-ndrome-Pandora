@@ -263,8 +263,8 @@ window.ESTADO_ARTE = {
      "txt": "26 gatos com FIC (p. 2)"
     },
     "C2": {
-     "m": "NC",
-     "txt": "proposta ✅ grupos diagnósticos (pp. 2–3) — a conferir no PDF"
+     "m": "✅",
+     "txt": "140 gatos avaliados e divididos em grupos (pp. 2–3)"
     },
     "C3": {
      "m": "✗",
@@ -295,7 +295,7 @@ window.ESTADO_ARTE = {
      "txt": ""
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T00:59"
   },
   {
    "codigo": "30",
@@ -478,8 +478,8 @@ window.ESTADO_ARTE = {
      "txt": "33 gatos com FIC (p. 92)"
     },
     "C2": {
-     "m": "NC",
-     "txt": "proposta ✅ (pp. 90–92) — a conferir no PDF"
+     "m": "✅",
+     "txt": "retrospectivo, 60 gatos e questionário aos tutores (pp. 90–92)"
     },
     "C3": {
      "m": "✅",
@@ -510,7 +510,7 @@ window.ESTADO_ARTE = {
      "txt": "moradia e recursos por relato (pp. 92–93)"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T00:59"
   },
   {
    "codigo": "50",
@@ -779,8 +779,8 @@ window.ESTADO_ARTE = {
      "txt": "3 gatos saudáveis (p. 1084)"
     },
     "C2": {
-     "m": "NC",
-     "txt": "proposta ✅ (p. 1084) — a conferir no PDF"
+     "m": "✅",
+     "txt": "3 gatos e 2 voluntários humanos (p. 1084)"
     },
     "C3": {
      "m": "✗",
@@ -811,7 +811,7 @@ window.ESTADO_ARTE = {
      "txt": "visitas domiciliares supervisionadas (PDF p. 2)"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T00:59"
   },
   {
    "codigo": "71",
@@ -1018,15 +1018,15 @@ window.ESTADO_ARTE = {
      "txt": "poder de 30% (p. 4)"
     },
     "C8": {
-     "m": "NC",
-     "txt": "proposta ◐ ensaio clínico de tratamento (p. 4) — a conferir no PDF"
+     "m": "◐",
+     "txt": "ensaio clínico randomizado, desfecho recidiva (p. 4)"
     },
     "C9": {
      "m": "◐",
      "txt": "alta para casa com enriquecimento (pp. 2, 6)"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T00:59"
   },
   {
    "codigo": "N62",
@@ -1209,8 +1209,8 @@ window.ESTADO_ARTE = {
      "txt": "gatos sem FIC (p. 2)"
     },
     "C2": {
-     "m": "NC",
-     "txt": "proposta ✅ (p. 2) — a conferir no PDF"
+     "m": "✅",
+     "txt": "55 gatos de 25 tutores (p. 2)"
     },
     "C3": {
      "m": "✗",
@@ -1241,7 +1241,7 @@ window.ESTADO_ARTE = {
      "txt": "pelo coletado pelo tutor (p. 1)"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T00:59"
   },
   {
    "codigo": "N82",
@@ -1252,8 +1252,8 @@ window.ESTADO_ARTE = {
      "txt": "gatos de colônia e abrigo (p. 2)"
     },
     "C2": {
-     "m": "NC",
-     "txt": "proposta ✅ (p. 2) — a conferir no PDF"
+     "m": "✅",
+     "txt": "pelo coletado de 2 grupos de gatos (p. 2)"
     },
     "C3": {
      "m": "◐",
@@ -1284,7 +1284,7 @@ window.ESTADO_ARTE = {
      "txt": "abrigo e colônia"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T00:59"
   },
   {
    "codigo": "N83",
@@ -1424,8 +1424,8 @@ window.ESTADO_ARTE = {
      "txt": "dor"
     },
     "C2": {
-     "m": "NC",
-     "txt": "proposta ◐ dois conjuntos já existentes (p. 3) — a conferir no PDF"
+     "m": "◐",
+     "txt": "dois conjuntos já existentes (p. 3)"
     },
     "C3": {
      "m": "◐",
@@ -1456,7 +1456,7 @@ window.ESTADO_ARTE = {
      "txt": "hospital (p. 3)"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T00:59"
   },
   {
    "codigo": "N87",
@@ -1510,8 +1510,8 @@ window.ESTADO_ARTE = {
      "txt": "gatos de abrigo (p. 2)"
     },
     "C2": {
-     "m": "NC",
-     "txt": "proposta ✅ (p. 5) — a conferir no PDF"
+     "m": "✅",
+     "txt": "6 gatos de abrigo filmados pela equipe (pp. 2, 5)"
     },
     "C3": {
      "m": "◐",
@@ -1542,7 +1542,7 @@ window.ESTADO_ARTE = {
      "txt": "abrigo (p. 2)"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T00:59"
   },
   {
    "codigo": "N89",
@@ -1639,8 +1639,8 @@ window.ESTADO_ARTE = {
      "txt": "DRC (p. 1)"
     },
     "C2": {
-     "m": "NC",
-     "txt": "proposta ✅ (p. 1) — a conferir no PDF"
+     "m": "✅",
+     "txt": "bases da clínica renal da RVC e do Banfield (pp. 2–3)"
     },
     "C3": {
      "m": "✅",
@@ -1671,7 +1671,7 @@ window.ESTADO_ARTE = {
      "txt": "prontuário"
     }
    },
-   "atualizado": "2026-12-12T00:51"
+   "atualizado": "2026-12-12T00:59"
   },
   {
    "codigo": "S1",
@@ -1975,5 +1975,5 @@ window.ESTADO_ARTE = {
    "atualizado": "2026-12-12T00:51"
   }
  ],
- "atualizado": "2026-12-12T00:51"
+ "atualizado": "2026-12-12T00:59"
 };
