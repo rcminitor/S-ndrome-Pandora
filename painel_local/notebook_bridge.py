@@ -157,6 +157,8 @@ def linhas_fontes(referencias):
         f = r.get("fonte") or {}
         if f.get("codigo"):
             nome += f" (nº {f['codigo']}" + (f" · {f['status']}" if f.get("status") else "") + ")"
+            if f.get("fichamento"):
+                nome += f" — [[{f['fichamento']}|fichamento]]"
         grupos.setdefault(nome, []).append(str(r.get("citation_number", "")))
     return "\n".join(f"- {'Fontes' if len(c) > 1 else 'Fonte'} {', '.join(c)}: {nome}"
                      for nome, c in grupos.items()) or "Nenhuma."
@@ -386,7 +388,7 @@ def pagina():
 
 @bp.get("/api/notebooklm/config")
 def ler_config():
-    return jsonify(configuracao())
+    return jsonify({**configuracao(), "cofre": current_app.config.get("NOTEBOOKLM_COFRE")})
 
 
 @bp.post("/api/notebooklm/<acao>")

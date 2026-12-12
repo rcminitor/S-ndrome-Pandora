@@ -333,7 +333,20 @@ def pdf_do_acervo(nome: str) -> str | None:
 
 
 app.config["NOTEBOOKLM_PDF"] = pdf_do_acervo
-app.config["NOTEBOOKLM_FONTE"] = lambda nome: {k: v for k, v in (fonte_publica(nome) or {}).items() if k in ("codigo", "status")} or None
+def fonte_para_notebooklm(nome: str) -> dict | None:
+    """Código, situação e, se existir, o arquivo do fichamento da fonte deste PDF."""
+    f = {k: v for k, v in (fonte_publica(nome) or {}).items() if k in ("codigo", "status")}
+    if not f.get("codigo"):
+        return None
+    pasta = BASE / "Fichamentos"
+    achados = sorted(pasta.glob(f"{f['codigo']} — Fichamento — *.md")) if pasta.exists() else []
+    if len(achados) == 1:
+        f["fichamento"] = "Fichamentos/" + achados[0].stem
+    return f
+
+
+app.config["NOTEBOOKLM_FONTE"] = fonte_para_notebooklm
+app.config["NOTEBOOKLM_COFRE"] = BASE.name
 
 
 @app.get("/api/artigo/materiais")
