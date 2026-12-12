@@ -78,6 +78,8 @@ _INICIO_REF = re.compile(
     r"^\s*\[\d+\]\s|^\s*\d+\.\s+[A-Z][a-zA-Z'\- ]+,"
     r"|^\s*[A-Z][\w'\-]+(?: [A-Z][\w'\-]+)*, (?:[A-Z]\.\s?)+.{0,200}?\((?:1[89]|20)\d{2}[a-z]?\)"
     r"|^\s*[Ð—–]+\s*\((?:1[89]|20)\d{2}"
+    # A. Sobrenome, B. Sobrenome. ... 2008. (JMLR); exige ano na linha
+    r"|^\s*(?:[A-Z]\.\s?){1,3}[A-Z][\w'\-]+(?: [IVX]+)?(?:,|\.| and).*\b(?:1[89]|20)\d{2}[a-z]?\b"
     # Sobrenome, Nome, ... 2015. (ICML/NeurIPS); só vale já dentro de uma lista de referências
     r"|^\s*[A-Z][\w'\-]+, [A-Z][\w.'\-]*.*\b(?:1[89]|20)\d{2}[a-z]?(?:\.|\s*$)"
 )
@@ -103,9 +105,10 @@ def segmentar(texto: str) -> list[tuple[str, str]]:
             if not linha.strip() or _CABECALHO.match(linha):
                 segs[-1][1].append(linha)  # linha em branco ou cabeçalho de página no meio da lista
                 continue
-            seguinte = next((l for l in linhas[i + 1:] if l.strip()), "")
+            # até 3 linhas seguintes: nº de página + título corrido podem separar duas referências
+            seguintes = [l for l in linhas[i + 1:i + 8] if l.strip()][:3]
             if (_INICIO_REF.match(linha) or aberta or linha.strip().lower().startswith("doi:")
-                    or _INICIO_REF.match(seguinte)):  # cabeçalho de página entre duas referências
+                    or (len(linha.strip()) < 90 and any(_INICIO_REF.match(l) for l in seguintes))):
                 segs[-1][1].append(linha)
                 # "J. R." no fim da linha é abreviatura de periódico quebrada, não fim de entrada.
                 aberta = not _FIM_REF.search(linha) or bool(_FIM_ABREV.search(linha))
@@ -113,7 +116,14 @@ def segmentar(texto: str) -> list[tuple[str, str]]:
             em_refs = False
             segs.append(("corpo", []))
         segs[-1][1].append(linha)
-    return [(tipo, "\n".join(ls).strip()) for tipo, ls in segs if "\n".join(ls).strip()]
+    saida = [(tipo, "\n".join(ls).strip()) for tipo, ls in segs if "\n".join(ls).strip()]
+    # Sobra curta no fim do documento logo após uma lista, cheia de anos: é o resto da lista
+    # (colunas do PDF embaralhadas, visto no Hoffman e Gelman 2014).
+    if len(saida) >= 2 and saida[-2][0] == "refs" and saida[-1][0] == "corpo":
+        resto = saida[-1][1]
+        if len(resto) < 2000 and len(re.findall(r"\b(?:1[89]|20)\d{2}\b", resto)) >= max(3, len(resto) // 250):
+            saida[-2:] = [("refs", saida[-2][1] + "\n" + resto)]
+    return saida
 
 
 def avisos_ingles(texto: str, minimo: int = 2) -> list[str]:
