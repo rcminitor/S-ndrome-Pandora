@@ -409,7 +409,7 @@ def abrir_fichamento(codigo):
     arquivo = achar(codigo) if achar else None
     if not arquivo:
         return jsonify(erro="Fichamento não encontrado."), 404
-    return send_file(arquivo, mimetype="text/plain; charset=utf-8", conditional=True)
+    return send_file(arquivo, mimetype="text/plain", conditional=True)
 
 
 @bp.post("/api/notebooklm/<acao>")
