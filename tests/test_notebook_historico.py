@@ -114,6 +114,16 @@ class Historico(unittest.TestCase):
             r = self.client.post('/api/notebooklm/materiais', json={'conta': 'pro', 'caderno': self.caderno}, **self.url)
         self.assertEqual([m['salvo'] for m in r.json['itens']], [True, False])
 
+    def test_verificar_avisa_login_vencido_sem_trava(self):
+        nb.TRAVAS['plus'].acquire()
+        try:
+            with patch.object(nb, 'autenticar', side_effect=nb.LoginExpirado('Faça login nesta conta')):
+                r = self.client.post('/api/notebooklm/verificar', json={'conta': 'plus'}, **self.url)
+        finally:
+            nb.TRAVAS['plus'].release()
+        self.assertEqual(r.status_code, 401)
+        self.assertTrue(r.json['login'])
+
     def test_material_incompleto_nao_baixa(self):
         with self.app.app_context(), patch.object(nb, 'executar') as executar:
             with self.assertRaises(ValueError):

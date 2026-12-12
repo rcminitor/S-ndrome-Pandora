@@ -354,6 +354,16 @@ def operar(acao):
         except RuntimeError:
             return jsonify(email=None)
         return jsonify(email=(info.get("account") or {}).get("email") if info.get("status") == "ok" else None)
+    if acao == "verificar":
+        # Conferência rápida do login; não usa a trava, para não bloquear as outras ações.
+        try:
+            autenticar(conta)
+        except LoginExpirado as e:
+            return jsonify(erro=str(e), login=True), 401
+        except (OSError, RuntimeError) as e:
+            registrar_erro(conta, "verificar", str(e))
+            return jsonify(erro="Não foi possível conferir o login agora."), 502
+        return jsonify(ok=True)
     if not TRAVAS[conta].acquire(blocking=False):
         return jsonify(erro="Esta conta já tem uma consulta em andamento. Aguarde."), 409
     ident = None
@@ -372,8 +382,6 @@ def operar(acao):
                 tmp.replace(CONFIG)
             return jsonify(ok=True)
         autenticar(conta)
-        if acao == "verificar":
-            return jsonify(ok=True)
         if acao == "listar":
             return jsonify(executar(conta, ["list", "--json"]))
         if acao == "recente":
