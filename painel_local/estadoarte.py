@@ -51,7 +51,9 @@ class EstadoArte:
         if not self.js.exists():
             return {"criterios": [{"id": i, "nome": n} for i, n in CRITERIOS], "fontes": []}
         texto = self.js.read_text(encoding="utf-8")
-        return json.loads(texto[texto.index("{"):texto.rindex("}") + 1])
+        dados = json.loads(texto[texto.index("{"):texto.rindex("}") + 1])
+        dados["blocos"] = [{"id": i, "nome": n} for i, n in BLOCOS]
+        return dados
 
     # ------------------------------------------------------------ validação
     @staticmethod

@@ -52,6 +52,7 @@ class EstadoArteTeste(unittest.TestCase):
         self.assertEqual(self.ea.salvar(fonte(codigo="50")), [])
         md = self.ea.tabela_markdown()
         self.assertIn("**Bloco 3", md)
+        self.assertEqual(len(self.ea.ler()["blocos"]), 3)
         self.assertIn("Sem bloco", md)
         self.assertLess(md.index("**Bloco 3"), md.index("**N33**"))
 

@@ -38,6 +38,11 @@
       <p><small>Fontes: ${f.map((x) => `<b>${esc(rotulo(x.codigo))}</b> ${esc(x.titulo)}`).join(' · ')}</small></p>`;
   }
 
+  const blocos = () => (dados.blocos && dados.blocos.length ? dados.blocos : [
+    { id: '1', nome: 'Bloco 1 — clínica, fisiologia e biomarcadores' },
+    { id: '2', nome: 'Bloco 2 — epidemiologia, ambiente e comportamento' },
+    { id: '3', nome: 'Bloco 3 — sensores, vídeo e IA' }]);
+
   function formulario() {
     if (!ligado) {
       return `<div class="content-card" style="margin-top:24px"><h3 class="card-title">Incluir uma leitura na tabela</h3>
@@ -52,6 +57,8 @@
           <label>Código do inventário <input name="codigo" list="eaCodigos" required placeholder="ex.: 50 ou S4"></label>
           <label>Título curto <input name="titulo" required placeholder="Autor (ano) — título"></label>
         </div>
+        <label style="display:block;margin-top:8px">Bloco temático (proposta da tese) <select name="bloco" required>
+          <option value="">— escolha —</option>${blocos().map((b) => `<option value="${esc(b.id)}">${esc(b.nome)}</option>`).join('')}</select></label>
         <datalist id="eaCodigos">${inventarioAtivo().map((i) => `<option value="${esc(i.codigo)}">${esc(i.titulo || '')}</option>`).join('')}</datalist>
         <table class="week-table ea-tabela" style="margin-top:12px"><tbody>
         ${dados.criterios.map((c) => `<tr><td><strong>${esc(c.id)}.</strong> ${esc(c.nome)}</td>
@@ -70,6 +77,7 @@
     if (!form.titulo.value && inv) form.titulo.value = inv.titulo || '';
     if (!f) return;
     form.titulo.value = f.titulo;
+    form.bloco.value = f.bloco || '';
     dados.criterios.forEach((c) => {
       form['m_' + c.id].value = f.marcas[c.id].m;
       form['t_' + c.id].value = f.marcas[c.id].txt;
@@ -79,7 +87,7 @@
   async function salvar(ev) {
     ev.preventDefault();
     const form = ev.target, st = document.getElementById('eaStatus'), er = document.getElementById('eaErros');
-    const corpo = { codigo: form.codigo.value.trim().replace(/^#/, ''), titulo: form.titulo.value.trim(), marcas: {} };
+    const corpo = { codigo: form.codigo.value.trim().replace(/^#/, ''), titulo: form.titulo.value.trim(), bloco: form.bloco.value, marcas: {} };
     if (!codigosAtivos().has(corpo.codigo)) {
       er.textContent = 'Código fora do acervo publicado. Sem PDF válido, a fonte não entra no Estado da Arte.';
       er.hidden = false;
