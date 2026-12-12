@@ -27,7 +27,7 @@ from pathlib import Path
 import requests
 
 from config import OLLAMA_URL
-from traduzir_lote import (GLOSSARIO, MODELO, SAIDA, ja_em_portugues, ler_glossario,
+from traduzir_lote import (GLOSSARIO, MODELO, SAIDA, ErroSaida, ja_em_portugues, ler_glossario,
                            listar, montar_sistema, reiniciar_modelo,
                            traduzir_pagina_com_reset)
 from indexar import extrair_paginas_pdf
@@ -83,10 +83,17 @@ def extrair_markdown(pdf: Path) -> Path:
 
 
 def descarregar_ollama() -> None:
+    """Descarrega TODOS os modelos do Ollama, não só o qwen: a checagem de sentido deixa o bge-m3
+    carregado, e com ele na placa o Marker não começa (esperar_vram_livre para por segurança)."""
     try:
-        requests.post(f"{OLLAMA_URL}/api/generate", json={"model": MODELO, "keep_alive": 0}, timeout=60)
+        nomes = {m["name"] for m in requests.get(f"{OLLAMA_URL}/api/ps", timeout=10).json().get("models", [])}
     except Exception:
-        pass
+        nomes = set()
+    for nome in nomes | {MODELO}:
+        try:
+            requests.post(f"{OLLAMA_URL}/api/generate", json={"model": nome, "keep_alive": 0}, timeout=60)
+        except Exception:
+            pass
 
 
 def limpar_md(t: str) -> str:
@@ -288,11 +295,17 @@ def checar_sentido(orig: str, trad: str) -> list[str]:
 
 def traduzir_bloco(orig: str, sistema: str, glos, dica: str = "") -> tuple[str, list[str]]:
     protegido, lista = proteger(orig)
-    saida = " ".join(traduzir_pagina_com_reset(p, sistema + dica) for p in pedacos(protegido))
-    saida = restaurar(saida, lista)
+    partes, recusas = [], []
+    for p in pedacos(protegido):
+        try:
+            partes.append(traduzir_pagina_com_reset(p, sistema + dica))
+        except ErroSaida as exc:  # entra com alerta (vai para o arquivo de revisão); não para o artigo
+            partes.append(exc.saida or p)
+            recusas.append(f"tradução recusada pela checagem: {exc}")
+    saida = restaurar(" ".join(partes), lista)
     with reservar("checagem de sentido", GRANDE):  # bge-m3 cabe ao lado do qwen já carregado
         sentido = checar_sentido(orig, saida)
-    return saida, checar(orig, saida, glos) + sentido
+    return saida, recusas + checar(orig, saida, glos) + sentido
 
 
 def traduzir_blocos(stem: str, blocos: list[dict]) -> dict:

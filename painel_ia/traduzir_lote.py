@@ -76,7 +76,13 @@ class ErroModelo(RuntimeError):
 
 
 class ErroSaida(RuntimeError):
-    """Resposta ruim (cortada, vazia, curta ou em inglês): basta tentar de novo, sem recarregar."""
+    """Resposta ruim (cortada, vazia, curta ou em inglês): basta tentar de novo, sem recarregar.
+
+    `saida` guarda o texto recusado, para quem chamou decidir se usa com alerta."""
+
+    def __init__(self, motivo: str, saida: str = ""):
+        super().__init__(motivo)
+        self.saida = saida
 
 
 def ainda_em_ingles(texto: str) -> bool:
@@ -91,7 +97,7 @@ def ainda_em_ingles(texto: str) -> bool:
 def validar_saida(original: str, saida: str, dados: dict) -> None:
     """Levanta ErroSaida se a resposta não serve; avisa se o contexto está perto do limite."""
     if dados.get("done_reason") == "length":
-        raise ErroSaida("tradução cortada no limite de tokens (done_reason=length)")
+        raise ErroSaida("tradução cortada no limite de tokens (done_reason=length)", saida)
     usado = dados.get("prompt_eval_count") or 0
     if usado > NUM_CTX * LIMITE_CTX:
         print(f"    aviso: prompt usou {usado}/{NUM_CTX} tokens de contexto; "
@@ -99,9 +105,9 @@ def validar_saida(original: str, saida: str, dados: dict) -> None:
     if not saida:
         raise ErroSaida("resposta vazia do modelo")
     if len(original) >= 200 and len(saida) < 0.5 * len(original):
-        raise ErroSaida(f"tradução curta demais ({len(saida)} de {len(original)} caracteres)")
+        raise ErroSaida(f"tradução curta demais ({len(saida)} de {len(original)} caracteres)", saida)
     if ainda_em_ingles(saida):
-        raise ErroSaida("a resposta continua em inglês")
+        raise ErroSaida("a resposta continua em inglês", saida)
 
 
 def traduzir_pagina(texto: str, sistema: str, seed: int = 42) -> str:
@@ -152,19 +158,25 @@ def reiniciar_modelo() -> None:
 
 
 def traduzir_pagina_com_reset(texto: str, sistema: str, tentativas: int = 3) -> str:
-    """Tenta de novo com outro seed. Só recarrega o modelo em falha do Ollama/GPU."""
+    """Tenta de novo com outro seed. Só recarrega o modelo em falha do Ollama/GPU.
+
+    Se todas as respostas forem recusadas, levanta ErroSaida com a última resposta não vazia:
+    quem chama usa esse texto com alerta, em vez de parar o documento inteiro."""
+    recusada = ""
     for t in range(1, tentativas + 1):
         try:
             return traduzir_pagina(texto, sistema, seed=42 + t)
-        except (ErroModelo, ErroSaida) as exc:
+        except ErroModelo as exc:
             if t == tentativas:
                 raise
-            if isinstance(exc, ErroModelo):
-                print(f"    falha do modelo ({exc}); reiniciando e tentando de novo ({t}/{tentativas - 1})", flush=True)
-                reiniciar_modelo()
-            else:
-                print(f"    resposta recusada ({exc}); tentando de novo ({t}/{tentativas - 1})", flush=True)
-                time.sleep(2)
+            print(f"    falha do modelo ({exc}); reiniciando e tentando de novo ({t}/{tentativas - 1})", flush=True)
+            reiniciar_modelo()
+        except ErroSaida as exc:
+            recusada = exc.saida or recusada
+            if t == tentativas:
+                raise ErroSaida(str(exc), recusada) from exc
+            print(f"    resposta recusada ({exc}); tentando de novo ({t}/{tentativas - 1})", flush=True)
+            time.sleep(2)
 
 
 def paginas_feitas(arquivo: Path) -> set[int]:
@@ -190,6 +202,10 @@ def traduzir_pdf(pdf: Path, sistema: str) -> str:
             continue
         try:
             trad = traduzir_pagina_com_reset(texto, sistema)
+        except ErroSaida as exc:  # a página entra, mas marcada: não para o PDF inteiro
+            trad = (f"> [!warning] Tradução recusada pela checagem ({exc}). "
+                    f"Abaixo, {'a última resposta do modelo' if exc.saida else 'o texto original'}.\n\n"
+                    + (exc.saida or texto))
         except Exception as exc:
             return f"parou na página {n}: {exc} (rode de novo para continuar)"
         with destino.open("a", encoding="utf-8") as f:

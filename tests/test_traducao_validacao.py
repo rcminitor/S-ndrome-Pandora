@@ -85,3 +85,50 @@ def test_checagem_de_sentido_avisa_quando_falha():
     with mock.patch("indexar.gerar_embedding", side_effect=RuntimeError("sem bge-m3")):
         alertas = ta.checar_sentido("increase", "aumento")
     assert any("não rodou" in a for a in alertas)
+
+
+def test_recusa_final_levanta_com_a_ultima_resposta():
+    def falso(texto, sistema, seed=42):
+        raise tl.ErroSaida("a resposta continua em inglês", "Smith J. (2020). A title.")
+
+    with mock.patch.object(tl, "traduzir_pagina", side_effect=falso), mock.patch.object(tl.time, "sleep"):
+        with pytest.raises(tl.ErroSaida) as exc:
+            tl.traduzir_pagina_com_reset("x", "s")
+    assert exc.value.saida == "Smith J. (2020). A title."
+
+
+def test_bloco_recusado_entra_com_alerta_sem_parar_o_artigo():
+    recusa = tl.ErroSaida("a resposta continua em inglês", "Smith J. (2020). A title.")
+    with mock.patch.object(ta, "traduzir_pagina_com_reset", side_effect=recusa), \
+         mock.patch.object(ta, "reservar"), mock.patch.object(ta, "checar_sentido", return_value=[]):
+        trad, alertas = ta.traduzir_bloco("Smith J. (2020). A title.", "s", [])
+    assert trad == "Smith J. (2020). A title."
+    assert any("recusada" in a for a in alertas)
+
+
+def test_pagina_recusada_nao_para_o_pdf(tmp_path, monkeypatch):
+    monkeypatch.setattr(tl, "SAIDA", tmp_path)
+    monkeypatch.setattr(tl, "extrair_paginas_pdf", lambda pdf: [(1, "References page"), (2, "Body page")])
+    respostas = iter([tl.ErroSaida("a resposta continua em inglês", ""), "Página do corpo"])
+
+    def falso(texto, sistema):
+        r = next(respostas)
+        if isinstance(r, Exception):
+            raise r
+        return r
+
+    monkeypatch.setattr(tl, "traduzir_pagina_com_reset", falso)
+    msg = tl.traduzir_pdf(tmp_path / "artigo.pdf", "s")
+    texto = (tmp_path / "artigo.md").read_text(encoding="utf-8")
+    assert msg.startswith("ok, 2 páginas novas")
+    assert "recusada pela checagem" in texto and "References page" in texto and "Página do corpo" in texto
+
+
+def test_descarregar_ollama_esvazia_todos_os_modelos():
+    ps = mock.Mock()
+    ps.json.return_value = {"models": [{"name": "qwen2.5:14b"}, {"name": "bge-m3:latest"}]}
+    with mock.patch.object(ta.requests, "get", return_value=ps), mock.patch.object(ta.requests, "post") as post:
+        ta.descarregar_ollama()
+    descarregados = {c.kwargs["json"]["model"] for c in post.call_args_list}
+    assert {"qwen2.5:14b", "bge-m3:latest"} <= descarregados
+    assert all(c.kwargs["json"]["keep_alive"] == 0 for c in post.call_args_list)

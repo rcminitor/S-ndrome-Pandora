@@ -142,3 +142,13 @@ Bayesian Analysis (periódico) = Bayesian Analysis (nome de periódico não se t
 ! Rank-Normalização => Rank-normalization
 ! normalização de rank => rank-normalization
 ! Effective Sample Size => tamanho efetivo da amostra
+# --- Diagnóstico de MCMC, complemento (12/12/2026). Formas do cofre: "R-hat" 32x, "bulk-ESS" 12x,
+#     "tail-ESS" 17x. O R̂ das fórmulas vem do Marker em LaTeX; estas linhas valem para o texto corrido.
+#     "quantil-baseadas" saiu no rascunho do Vehtari 2021.
+R-hat = R-hat (manter, como no cofre)
+bulk-ESS = bulk-ESS (manter em inglês, como no cofre)
+tail-ESS = tail-ESS (manter em inglês, como no cofre)
+! quantil-baseadas => baseadas em quantis
+! quantil-baseados => baseados em quantis
+! quantil-baseada => baseada em quantis
+! quantil-baseado => baseado em quantis
