@@ -14,6 +14,7 @@ que é público). Um PDF que já tem rascunho é pulado, salvo com --refazer.
 from __future__ import annotations
 
 import argparse
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -23,6 +24,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from config import LLM_MODEL_ENV, OLLAMA_URL  # noqa: E402
+import gpu_segura as gs  # noqa: E402
 import porteiro_gpu  # noqa: E402
 from porteiro_gpu import GRANDE, reservar  # noqa: E402
 
@@ -79,6 +81,23 @@ def _descarregar_outros(modelo: str) -> None:
             requests.post(f"{OLLAMA_URL}/api/generate", json={"model": m["name"], "keep_alive": 0}, timeout=60)
 
 
+PAUSA_S = 20
+LIMITE_POTENCIA_W = 150  # mínimo aceito pela RTX 5060 Ti (padrão de fábrica: 180 W)
+
+
+def avisar_potencia() -> None:
+    """Só avisa: baixar o limite pede administrador (nvidia-smi -pl 150)."""
+    try:
+        saida = subprocess.run(["nvidia-smi", "--query-gpu=power.limit", "--format=csv,noheader,nounits"],
+                               capture_output=True, text=True, timeout=15).stdout
+        limite = float(saida.strip().splitlines()[0])
+    except (OSError, ValueError, IndexError, subprocess.TimeoutExpired):
+        return
+    if limite > LIMITE_POTENCIA_W + 1:
+        print(f"AVISO: a placa está limitada a {limite:.0f} W; para lotes, o recomendado é {LIMITE_POTENCIA_W} W "
+              f"(como administrador: nvidia-smi -pl {LIMITE_POTENCIA_W}).")
+
+
 def gerar(texto: str, modelo: str) -> tuple[str, dict]:
     corpo = {
         "model": modelo,
@@ -111,7 +130,9 @@ def main() -> int:
     if not pdfs:
         sys.exit(f"Nenhum PDF em {a.pasta}")
     saida.mkdir(parents=True, exist_ok=True)
+    avisar_potencia()
 
+    gerados = 0
     for pdf in pdfs:
         destino = saida / f"{pdf.stem}.md"
         if destino.exists() and not a.refazer:
@@ -121,9 +142,15 @@ def main() -> int:
         if len(texto.strip()) < 500:
             print(f"SEM TEXTO (PDF escaneado? precisa de OCR): {pdf.name}")
             continue
+        if gerados:
+            time.sleep(PAUSA_S)  # a placa esfria e os picos de consumo não se encadeiam
+        gerados += 1
         t0 = time.time()
         try:
             corpo, dados = gerar(texto, a.modelo)
+        except gs.GpuInsegura as e:  # placa fora do ar: insistir não adianta e pode piorar
+            print(f"LOTE INTERROMPIDO em {pdf.name}: {e}")
+            return 1
         except Exception as e:  # um artigo com problema não para o lote
             print(f"ERRO em {pdf.name}: {e}")
             continue

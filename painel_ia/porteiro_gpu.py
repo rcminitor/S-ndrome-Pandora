@@ -141,11 +141,31 @@ def reservar(nome: str, classe: tuple[str, int] = GRANDE, espera_s: int | None =
             raise GpuOcupada(f"GPU ocupada para '{nome}': {motivo}. Tente de novo quando a outra tarefa terminar.")
         time.sleep(2)
     _local.classe = tipo
+    if tipo == "grande":
+        _manter_acordado(True)
     try:
         yield
     finally:
+        if tipo == "grande":
+            _manter_acordado(False)
         _local.classe = None
         arq.unlink(missing_ok=True)
+
+
+# Pedido temporário ao Windows (SetThreadExecutionState): enquanto uma tarefa grande usa a GPU,
+# o monitor não apaga e o PC não suspende. Em 13/12/2026 a placa caiu ("GPU is lost") no mesmo
+# segundo em que o Windows apagou a tela por inatividade, com a GPU a ~95%. Vale só para a thread
+# que reservou e o Windows desfaz sozinho se o processo terminar; a configuração global não muda.
+_ES_CONTINUOUS, _ES_SYSTEM_REQUIRED, _ES_DISPLAY_REQUIRED = 0x80000000, 0x00000001, 0x00000002
+
+
+def _manter_acordado(ligar: bool) -> None:
+    try:
+        import ctypes
+        estado = _ES_CONTINUOUS | (_ES_SYSTEM_REQUIRED | _ES_DISPLAY_REQUIRED if ligar else 0)
+        ctypes.windll.kernel32.SetThreadExecutionState(estado)
+    except (AttributeError, OSError):  # fora do Windows: nada a fazer
+        pass
 
 
 def situacao() -> dict:
