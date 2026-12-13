@@ -18,6 +18,8 @@ import sqlite3
 import sys
 import time
 
+import psutil
+
 import cache_traducao
 from config import BASE_DIR, DB_PATH
 from indexar import limpar_texto_pdf
@@ -27,6 +29,19 @@ from traduzir_lote import ja_em_portugues
 LOG = BASE_DIR / "traduzir_noturno.log"
 # Primeiro o que mais se lê na tese
 PRIORIDADE = ["Primordiais", "Relevantes", "Primeiras Leituras"]
+
+
+def artigo_em_traducao() -> bool:
+    """O Traduzir_Noite.bat (traduzir_artigo.py) está rodando? Ele segura a placa por horas e
+    só consegue a vez se esta tarefa não pegar a GPU de novo logo após cada trecho."""
+    for proc in psutil.process_iter(["cmdline"]):
+        try:
+            cmd = " ".join(proc.info["cmdline"] or [])
+        except (psutil.Error, TypeError):
+            continue
+        if "traduzir_artigo.py" in cmd and "--aplicar" not in cmd and "--montar" not in cmd:
+            return True
+    return False
 
 
 def trechos() -> list[str]:
@@ -81,6 +96,10 @@ def main() -> int:
     for t in faltam:
         if dt.datetime.now() >= fim or (a.max and feitos >= a.max):
             break
+        if artigo_em_traducao():
+            log("tradução de artigos em andamento; cedo a placa por 5 min")
+            time.sleep(300)
+            continue
         try:
             _, al, _ = cache_traducao.traduzir(t)
         except GpuOcupada as exc:

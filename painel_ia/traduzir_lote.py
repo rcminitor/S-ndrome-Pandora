@@ -140,8 +140,9 @@ def _chamar(texto: str, sistema: str, seed: int = 42):
             "options": {
                 "temperature": 0.05,
                 "num_ctx": NUM_CTX,
-                # português sai ~1,3x mais longo; folga para não cortar, teto para não entrar em loop
-                "num_predict": max(512, int(len(texto) / 3 * 2)),
+                # português sai ~1,3x mais longo; folga para não cortar, teto para não entrar em loop.
+                # Tabela gasta mais tokens por caractere (números e '|'): teto maior, senão sai cortada.
+                "num_predict": max(512, int(len(texto) * (1.0 if texto.count("|") >= 10 else 2 / 3))),
                 "seed": seed,
             },
         },

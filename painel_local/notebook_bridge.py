@@ -1,5 +1,6 @@
 """NotebookLM opcional; perfis privados e comandos sem shell."""
 import json
+import time
 import os
 from pathlib import Path
 import shutil
@@ -184,7 +185,15 @@ def salvar_consulta(conta, caderno, prompt, resultado, artigo=None):
                  "## Fontes citadas\n\n" + linhas_fontes(registro["references"]) + "\n\n"
                  "## Referências retornadas\n\n" + json.dumps(registro["references"], ensure_ascii=False, indent=2) + "\n")
         (tmp / "Consulta.md").write_text(texto, encoding="utf-8")
-        tmp.rename(raiz / ident)
+        for tentativa in range(5):
+            # No Windows o antivírus ou o OneDrive às vezes seguram a pasta recém-criada por um instante.
+            try:
+                tmp.rename(raiz / ident)
+                break
+            except PermissionError:
+                if tentativa == 4:
+                    raise
+                time.sleep(0.2 * (tentativa + 1))
     except Exception:
         # Só remove os arquivos temporários desta tentativa.
         for nome in ("consulta.json", "Consulta.md"):

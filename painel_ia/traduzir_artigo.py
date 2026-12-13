@@ -14,6 +14,7 @@ Estado de cada artigo em _estado.json. Tradução automática: serve para LER; c
 antes de citar.
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -153,9 +154,10 @@ def dividir_blocos(md: str) -> list[dict]:
         if _abre_referencias(b):
             em_refs = True
         so_marcas = not re.sub(PROT, "", b).strip()
+        sem_palavras = not re.search(r"[^\W\d_]{2,}", re.sub(PROT, "", b))  # "4224-0929", "12 (3)"
         metadado = i < inicio or (len(b) <= LIMITE_METADADO and bool(METADADO.search(b)))
         refs = em_refs or (i > len(brutos) // 2 and parece_referencias(b))
-        blocos.append({"o": b, "traduzir": not (refs or so_marcas or metadado)})
+        blocos.append({"o": b, "traduzir": not (refs or so_marcas or sem_palavras or metadado)})
     return blocos
 
 
@@ -349,10 +351,36 @@ def traduzir_bloco(orig: str, sistema: str, glos, dica: str = "") -> tuple[str, 
     return saida, recusas + checar(orig, saida, glos) + sentido
 
 
+def _hash(texto: str) -> str:
+    return hashlib.sha1(texto.encode("utf-8")).hexdigest()[:16]
+
+
+def carregar_cache(cache_f: Path, blocos: list[dict]) -> dict:
+    """Cache de blocos já traduzidos, só com entradas que correspondem ao bloco de mesmo número.
+
+    Cada entrada guarda o hash do original ('h'). Se a divisão em blocos mudar (Marker refeito,
+    regra nova de metadados), a tradução antiga não é usada para outro trecho: o bloco é refeito.
+    Cache antigo, sem hash, só vale se os blocos mantidos no original coincidirem um a um."""
+    if not cache_f.exists():
+        return {}
+    cache = json.loads(cache_f.read_text(encoding="utf-8"))
+    if any("h" not in c for c in cache.values()):
+        originais = [(k, c) for k, c in cache.items() if c.get("origem") == "original"]
+        alinhado = (len(cache) == len(blocos) and originais and
+                    all(int(k) < len(blocos) and c["t"] == blocos[int(k)]["o"] for k, c in originais))
+        if not alinhado:
+            print("    cache antigo não corresponde aos blocos atuais; será refeito", flush=True)
+            return {}
+        for k, c in cache.items():
+            c["h"] = _hash(blocos[int(k)]["o"])
+    return {k: c for k, c in cache.items()
+            if int(k) < len(blocos) and c.get("h") == _hash(blocos[int(k)]["o"])}
+
+
 def traduzir_blocos(stem: str, blocos: list[dict]) -> dict:
     pasta = TRAB / stem
     cache_f = pasta / "blocos.json"
-    cache = json.loads(cache_f.read_text(encoding="utf-8")) if cache_f.exists() else {}
+    cache = carregar_cache(cache_f, blocos)
     sistema = montar_sistema(ler_glossario()) + SISTEMA_EXTRA
     glos = pares_glossario()
     n_trad = sum(b["traduzir"] for b in blocos)
@@ -360,7 +388,7 @@ def traduzir_blocos(stem: str, blocos: list[dict]) -> dict:
     for i, b in enumerate(blocos):
         k = str(i)
         if not b["traduzir"]:
-            cache[k] = {"t": b["o"], "alertas": [], "origem": "original"}
+            cache[k] = {"t": b["o"], "alertas": [], "origem": "original", "h": _hash(b["o"])}
             continue
         if k in cache:
             feitos += 1
@@ -372,7 +400,7 @@ def traduzir_blocos(stem: str, blocos: list[dict]) -> dict:
             trad2, alertas2 = traduzir_bloco(b["o"], sistema, glos, dica)
             if len(alertas2) < len(alertas):
                 trad, alertas = trad2, alertas2
-        cache[k] = {"t": trad, "alertas": alertas, "origem": "gpu"}
+        cache[k] = {"t": trad, "alertas": alertas, "origem": "gpu", "h": _hash(b["o"])}
         cache_f.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
         feitos += 1
         print(f"    bloco {feitos}/{n_trad}" + (f"  ({len(alertas)} alerta(s))" if alertas else ""), flush=True)
@@ -502,7 +530,11 @@ def montar(stem: str, pdf: Path | None = None) -> dict:
     pasta = TRAB / stem
     md_orig = limpar_md((pasta / f"{stem}.md").read_text(encoding="utf-8"))
     blocos = dividir_blocos(md_orig)
-    cache = json.loads((pasta / "blocos.json").read_text(encoding="utf-8"))
+    cache = carregar_cache(pasta / "blocos.json", blocos)
+    faltam = [i for i, b in enumerate(blocos) if str(i) not in cache]
+    if faltam:  # a divisão em blocos mudou desde a tradução: montar misturaria trechos
+        sys.exit(f"{stem}: {len(faltam)} bloco(s) sem tradução correspondente. "
+                 f"Rode de novo: python traduzir_artigo.py \"{pdf or stem}\"")
     trad = [cache[str(i)]["t"] for i in range(len(blocos))]
     (SAIDA / f"{stem}.pt.md").write_text(f"# {stem}\n\n" + "\n\n".join(trad) + "\n", encoding="utf-8")
     # compila dentro da pasta do Marker, onde estão as figuras
@@ -676,7 +708,7 @@ def main() -> int:
         vez.__enter__()
     except GpuOcupada as exc:
         print(f"GPU ocupada: {exc}")
-        return 2
+        return 4  # outra tarefa está com a vez (ex.: pré-tradução noturna): o .bat espera e tenta de novo
     try:
         gpu.verificar(gpu.LIMITE_USO_MARKER_MB)
         print("FASE 1: extração com o Marker (o Ollama fica descarregado).", flush=True)

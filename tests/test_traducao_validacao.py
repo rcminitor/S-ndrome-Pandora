@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Validação da saída do tradutor e novas tentativas, sem GPU (Ollama simulado)."""
+import json
 import sys
 from pathlib import Path
 from unittest import mock
@@ -132,3 +133,44 @@ def test_descarregar_ollama_esvazia_todos_os_modelos():
     descarregados = {c.kwargs["json"]["model"] for c in post.call_args_list}
     assert {"qwen2.5:14b", "bge-m3:latest"} <= descarregados
     assert all(c.kwargs["json"]["keep_alive"] == 0 for c in post.call_args_list)
+
+
+def _blocos(*textos):
+    return [{"o": t, "traduzir": True} for t in textos]
+
+
+def test_cache_nao_reaproveita_traducao_de_outro_bloco(tmp_path):
+    f = tmp_path / "blocos.json"
+    antigos = _blocos("Cats were studied.", "Urine was collected.")
+    f.write_text(json.dumps({"0": {"t": "Gatos foram estudados.", "origem": "gpu", "alertas": [], "h": ta._hash(antigos[0]["o"])},
+                             "1": {"t": "A urina foi coletada.", "origem": "gpu", "alertas": [], "h": ta._hash(antigos[1]["o"])}}),
+                 encoding="utf-8")
+    # a divisão mudou: um bloco novo entrou na frente
+    novos = _blocos("Abstract text.", "Cats were studied.", "Urine was collected.")
+    assert ta.carregar_cache(f, novos) == {}
+    assert set(ta.carregar_cache(f, antigos)) == {"0", "1"}
+
+
+def test_cache_antigo_sem_hash_so_vale_se_alinhado(tmp_path):
+    f = tmp_path / "blocos.json"
+    blocos = [{"o": "Title", "traduzir": False}, {"o": "Cats were studied.", "traduzir": True}]
+    f.write_text(json.dumps({"0": {"t": "Title", "origem": "original", "alertas": []},
+                             "1": {"t": "Gatos foram estudados.", "origem": "gpu", "alertas": []}}), encoding="utf-8")
+    assert ta.carregar_cache(f, blocos)["1"]["t"] == "Gatos foram estudados."
+    deslocados = [{"o": "Journal", "traduzir": False}] + blocos
+    assert ta.carregar_cache(f, deslocados) == {}
+
+
+def test_bloco_so_com_numeros_fica_no_original():
+    md = "## Abstract\n\n" + "Cats with cystitis were followed. " * 15 + "\n\n4224-0929\n\nMore text about cats here."
+    bl = ta.dividir_blocos(md)
+    assert [b["traduzir"] for b in bl if b["o"] == "4224-0929"] == [False]
+
+
+def test_tabela_tem_teto_de_tokens_maior():
+    tabela = "| a | b |\n|---|---|\n" + "| 10.5 | 22.1 |\n" * 100
+    with mock.patch.object(tl.requests, "post") as post:
+        tl._chamar(tabela, "s")
+        tl._chamar("x" * len(tabela), "s")
+    t, p = (c.kwargs["json"]["options"]["num_predict"] for c in post.call_args_list)
+    assert t >= len(tabela) * 0.9 > p
