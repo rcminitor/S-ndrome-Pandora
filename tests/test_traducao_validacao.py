@@ -7,6 +7,10 @@ from unittest import mock
 
 import pytest
 
+# O tradutor só roda no PC do Romulo (Windows + GPU): porteiro_gpu usa msvcrt.
+pytest.importorskip("msvcrt", reason="tradutor do painel_ia só roda no Windows")
+pytest.importorskip("requests")
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "painel_ia"))
 import traduzir_lote as tl  # noqa: E402
 import traduzir_artigo as ta  # noqa: E402
