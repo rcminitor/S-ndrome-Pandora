@@ -66,6 +66,10 @@ def extrair_texto(pdf: Path, fator: float = 1.0) -> tuple[str, int]:
     with pymupdf.open(pdf) as doc:
         paginas = [p.get_text() for p in doc]
     texto = "\n".join(paginas)
+    # PDF com camada de texto ilegível (Stephens 2000): usa o OCR guardado ao lado, <nome>.ocr.txt
+    ocr = pdf.with_suffix(".ocr.txt")
+    if ocr.exists():
+        texto = ocr.read_text(encoding="utf-8")
     # corta as referências finais, que só gastam contexto
     for marca in ("\nReferences\n", "\nREFERENCES\n", "\nReferências\n", "\nREFERÊNCIAS\n", "\nBibliography\n"):
         i = texto.rfind(marca)
