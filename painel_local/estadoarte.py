@@ -61,7 +61,8 @@ class EstadoArte:
         erros = []
         cod = str(fonte.get("codigo", "")).strip()
         if not re.fullmatch(r"[SN]?\d{1,3}", cod):
-            erros.append("Código inválido (use o do inventário: 1–99, N01–N99 ou S1–S11).")
+            erros.append("Código inválido (use o do inventário: 1–99, N01–N99 ou S1–S11; "
+                         "as fontes M aparecem na seção de fundamentos matemáticos).")
         if not str(fonte.get("titulo", "")).strip():
             erros.append("Falta o título curto da fonte.")
         marcas = fonte.get("marcas") or {}

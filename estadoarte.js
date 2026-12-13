@@ -47,6 +47,26 @@
       ${grupos.filter(([, g]) => g.length).map(([n, g]) => tabelaBloco(n, g, cr)).join('')}`;
   }
 
+  // Referências matemáticas e estatísticas (códigos M do inventário). Sustentam o método,
+  // não entram na matriz de critérios (que avalia estudos com gatos).
+  const ehFundamento = (cod) => /^M\d+$/.test(String(cod));
+  function fundamentos() {
+    const itens = inventarioAtivo().filter((i) => ehFundamento(i.codigo))
+      .sort((a, b) => Number(String(a.codigo).slice(1)) - Number(String(b.codigo).slice(1)));
+    if (!itens.length) return '';
+    return `<div class="card" style="margin-top:24px">
+      <h3 class="card-title">Fundamentos matemáticos e estatísticos <small>(${itens.length})</small></h3>
+      <p>Referências de método (estimação, ausência de dados, calibração, convergência). Elas sustentam a metodologia da tese e por isso ficam fora da matriz de critérios, que avalia estudos sobre gatos.</p>
+      <div style="overflow-x:auto"><table class="week-table ea-tabela">
+      <thead><tr><th>Fonte</th><th>Tipo</th><th>Para que serve na tese</th><th>Fichamento</th></tr></thead>
+      <tbody>${itens.map((i) => `<tr>
+        <td><strong>${esc(i.codigo)}</strong> ${esc(i.titulo)}${i.ano ? ` (${esc(i.ano)})` : ''}${/NÃO CONFIRMADO/.test(i.cautelas || '') ? ' <span class="ea-m ea-nc">NÃO CONFIRMADO</span>' : ''}</td>
+        <td>${esc(i.tipoEstudo || '')}</td>
+        <td>${esc(i.porQueLer || '')}</td>
+        <td>${esc(i.status || '')}</td></tr>`).join('')}</tbody></table></div>
+    </div>`;
+  }
+
   const blocos = () => (dados.blocos && dados.blocos.length ? dados.blocos : [
     { id: '1', nome: 'Bloco 1 — clínica, fisiologia e biomarcadores' },
     { id: '2', nome: 'Bloco 2 — epidemiologia, ambiente e comportamento' },
@@ -97,6 +117,11 @@
     ev.preventDefault();
     const form = ev.target, st = document.getElementById('eaStatus'), er = document.getElementById('eaErros');
     const corpo = { codigo: form.codigo.value.trim().replace(/^#/, ''), titulo: form.titulo.value.trim(), bloco: form.bloco.value, marcas: {} };
+    if (ehFundamento(corpo.codigo)) {
+      er.textContent = 'Fontes M são fundamentos matemáticos: aparecem na seção própria, fora da matriz de critérios.';
+      er.hidden = false;
+      return;
+    }
     if (!codigosAtivos().has(corpo.codigo)) {
       er.textContent = 'Código fora do acervo publicado. Sem PDF válido, a fonte não entra no Estado da Arte.';
       er.hidden = false;
@@ -138,7 +163,7 @@
       ${tabela()}
       <p style="margin-top:1rem"><strong>Leitura (hipótese, não conclusão):</strong> a lacuna só pode ser confirmada depois da leitura do bloco tecnológico e de uma busca sistemática completa.</p>
       <p><small>Fonte: <code>dados_estadoarte.js</code>, sincronizado com <code>Notas/Fundamentação — Estado da arte.md</code>.</small></p>
-    </div>${formulario()}`;
+    </div>${fundamentos()}${formulario()}`;
     const form = document.getElementById('eaForm');
     if (form) {
       form.addEventListener('submit', salvar);
