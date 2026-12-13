@@ -6,7 +6,7 @@ método, achados, limites e uso na tese. Tudo sai marcado "a conferir no origina
 é um ponto de partida para a leitura, nunca um fichamento pronto para o cofre.
 
 Uso:
-    python painel_ia/fichar_rascunho.py "<pasta com PDFs>" [--saida <pasta>] [--refazer]
+    python painel_ia/fichar_rascunho.py "<pasta com PDFs>" [--saida <pasta>] [--refazer] [--modelo qwen3:14b]
 
 Por padrão os rascunhos vão para <pasta>/_rascunhos_fichamento/ (fora deste repositório,
 que é público). Um PDF que já tem rascunho é pulado, salvo com --refazer.
@@ -23,6 +23,7 @@ import requests
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from config import LLM_MODEL_ENV, OLLAMA_URL  # noqa: E402
+import porteiro_gpu  # noqa: E402
 from porteiro_gpu import GRANDE, reservar  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
@@ -71,14 +72,25 @@ def extrair_texto(pdf: Path) -> tuple[str, int]:
     return texto, len(paginas)
 
 
-def gerar(texto: str) -> tuple[str, dict]:
+def _descarregar_outros(modelo: str) -> None:
+    """Dois modelos de 14b não cabem juntos nos 16 GB: tira da placa o que não for o escolhido."""
+    for m in requests.get(f"{OLLAMA_URL}/api/ps", timeout=10).json().get("models", []):
+        if m["name"] != modelo:
+            requests.post(f"{OLLAMA_URL}/api/generate", json={"model": m["name"], "keep_alive": 0}, timeout=60)
+
+
+def gerar(texto: str, modelo: str) -> tuple[str, dict]:
+    corpo = {
+        "model": modelo,
+        "prompt": PROMPT + texto,
+        "stream": False,
+        "options": {"num_ctx": NUM_CTX, "temperature": 0.2},
+    }
+    if modelo.startswith("qwen3"):
+        corpo["think"] = False  # sem o raciocínio interno: mais rápido e só o fichamento na saída
     with reservar("rascunho de fichamento", GRANDE):
-        r = requests.post(f"{OLLAMA_URL}/api/generate", json={
-            "model": LLM_MODEL_ENV,
-            "prompt": PROMPT + texto,
-            "stream": False,
-            "options": {"num_ctx": NUM_CTX, "temperature": 0.2},
-        }, timeout=900)
+        _descarregar_outros(modelo)
+        r = requests.post(f"{OLLAMA_URL}/api/generate", json=corpo, timeout=900)
     r.raise_for_status()
     dados = r.json()
     return dados["response"].strip(), dados
@@ -89,7 +101,9 @@ def main() -> int:
     ap.add_argument("pasta", type=Path)
     ap.add_argument("--saida", type=Path)
     ap.add_argument("--refazer", action="store_true")
+    ap.add_argument("--modelo", default=LLM_MODEL_ENV, help=f"modelo do Ollama (padrão: {LLM_MODEL_ENV})")
     a = ap.parse_args()
+    porteiro_gpu.MODELO_GRANDE = a.modelo  # o modelo já carregado não conta de novo no orçamento de VRAM
 
     saida = a.saida or a.pasta / "_rascunhos_fichamento"
     if saida.resolve().is_relative_to(REPO):
@@ -110,7 +124,7 @@ def main() -> int:
             continue
         t0 = time.time()
         try:
-            corpo, dados = gerar(texto)
+            corpo, dados = gerar(texto, a.modelo)
         except Exception as e:  # um artigo com problema não para o lote
             print(f"ERRO em {pdf.name}: {e}")
             continue
@@ -118,7 +132,7 @@ def main() -> int:
         tok_in, tok_out = dados.get("prompt_eval_count", 0), dados.get("eval_count", 0)
         destino.write_text(
             f"# Rascunho de fichamento — {pdf.stem}\n\n{AVISO}\n\n"
-            f"*Arquivo:* `{pdf.name}` · {n_pag} p. · modelo `{LLM_MODEL_ENV}` · "
+            f"*Arquivo:* `{pdf.name}` · {n_pag} p. · modelo `{a.modelo}` · "
             f"{time.strftime('%d/%m/%Y %H:%M')} · {seg:.0f} s\n\n{corpo}\n",
             encoding="utf-8")
         print(f"ok {pdf.name}: {seg:.0f} s, {tok_in} tokens lidos, {tok_out} gerados ({tok_out / max(seg, 1):.1f} tok/s)")
