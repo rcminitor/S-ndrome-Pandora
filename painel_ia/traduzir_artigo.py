@@ -26,7 +26,7 @@ from pathlib import Path
 
 import requests
 
-from config import OLLAMA_URL
+from config import OLLAMA_URL, VAULT_DIR
 from traduzir_lote import (GLOSSARIO, MODELO, SAIDA, ErroSaida, ja_em_portugues, ler_glossario,
                            listar, montar_sistema, reiniciar_modelo,
                            traduzir_pagina_com_reset)
@@ -41,7 +41,28 @@ ESTADO = SAIDA / "_estado.json"
 LIMITE_PADRAO = 5
 MAX_BLOCO = 2800
 
-REFS = re.compile(r"^#+\s*\**\s*(references|bibliography|literature cited|works cited|referências)\b", re.I)
+PAUSA_PADRAO_MIN = 3          # entre artigos, com o modelo descarregado, para a placa esfriar
+TEMP_RETOMAR_C = 55           # depois da pausa, só segue com a placa abaixo disso (espera até 2x a pausa)
+
+# Lista de referências: título como heading ("## References") ou linha curta sozinha ("**References**").
+REFS = re.compile(r"^(?:#+\s*)?\**\s*(?:\d+\.?\s*)?(references?|reference list|bibliography|literature cited|"
+                  r"works cited|cited literature|referências)\b", re.I)
+# Onde começa o texto do artigo: tudo antes (título, autores, afiliações, revista, ano, DOI) fica no original.
+INICIO_TEXTO = re.compile(r"^(?:#+\s*)?\**\s*(?:\d+\.?\s*)?(abstract|summary|simple summary|lay summary|"
+                          r"introduction|background|highlights|resumo)\b", re.I)
+# Bloco curto de metadados em qualquer ponto (cabeçalho da revista, DOI, datas, correspondência, licença).
+METADADO = re.compile(r"\bdoi\b|doi\.org|©|\bcopyright\b|\blicen[cs]ed? under\b|\bcorrespond(ence|ing author)\b|"
+                      r"\be-?mail\s*:|@\w+\.\w|\borcid\b|^\W*citation\s*:|\bissn\b|"
+                      r"^\W*(received|accepted|revised|published( online)?)\b[^.]{0,40}\d{4}", re.I | re.M)
+LIMITE_METADADO = 400
+# Lista de referências sem título (o Marker às vezes perde o "References"): muitos "volume, páginas"
+# ("8, 259–267" ou "23(4):925–935"), coisa que parágrafo de texto, mesmo cheio de citações, não tem.
+VOL_PAGINAS = re.compile(r"\b\d+\s*(?:\(\d+\))?\s*[,:]\s*\d+\s*[–-]\s*\d+\b")
+
+
+def parece_referencias(b: str) -> bool:
+    n = len(VOL_PAGINAS.findall(b))
+    return n >= 3 and n * 700 >= len(b)
 PROT = re.compile(r"\$\$.+?\$\$|\$[^$\n]+?\$|!\[[^\]]*\]\([^)]*\)", re.S)
 HOLD = re.compile(r"\[\[\s*M\s*(\d+)\s*\]\]")
 
@@ -104,17 +125,37 @@ def limpar_md(t: str) -> str:
 
 
 # ───────────────────────── blocos ─────────────────────────
+def _abre_referencias(b: str) -> bool:
+    linha = b.splitlines()[0].strip()
+    return bool(REFS.match(linha)) and (linha.startswith("#") or len(linha) <= 40)
+
+
+def _inicio_do_texto(brutos: list[str]) -> int:
+    """Índice do primeiro bloco do texto do artigo (Abstract, Introduction...). Sem esse título,
+    o primeiro parágrafo longo que não seja metadado."""
+    for i, b in enumerate(brutos):
+        if INICIO_TEXTO.match(b.splitlines()[0].strip()):
+            return i
+    for i, b in enumerate(brutos):
+        if len(b) >= 400 and not METADADO.search(b) and not b.startswith("#"):
+            return i
+    return 0
+
+
 def dividir_blocos(md: str) -> list[dict]:
-    """Lista de {'o': original, 'traduzir': bool}. Referências ficam sem traduzir."""
+    """Lista de {'o': original, 'traduzir': bool}. Ficam no original: título, autores, revista, ano,
+    DOI e afiliações (tudo antes do Abstract/Introduction), blocos curtos de metadados e a lista
+    de referências."""
+    brutos = [b.strip() for b in re.split(r"\n\s*\n", md.strip()) if b.strip()]
+    inicio = _inicio_do_texto(brutos)
     blocos, em_refs = [], False
-    for bruto in re.split(r"\n\s*\n", md.strip()):
-        b = bruto.strip()
-        if not b:
-            continue
-        if REFS.match(b.splitlines()[0]):
+    for i, b in enumerate(brutos):
+        if _abre_referencias(b):
             em_refs = True
         so_marcas = not re.sub(PROT, "", b).strip()
-        blocos.append({"o": b, "traduzir": not em_refs and not so_marcas})
+        metadado = i < inicio or (len(b) <= LIMITE_METADADO and bool(METADADO.search(b)))
+        refs = em_refs or (i > len(brutos) // 2 and parece_referencias(b))
+        blocos.append({"o": b, "traduzir": not (refs or so_marcas or metadado)})
     return blocos
 
 
@@ -422,8 +463,42 @@ def compilar(tex: Path) -> bool:
     return tex.with_suffix(".pdf").exists()
 
 
+# ───────────────────────── arquivo ao lado do PDF ─────────────────────────
+# <nome>.traducao.md, na mesma pasta do PDF (PDF\ do cofre não vai para Git nenhum; o painel só o
+# serve em 127.0.0.1). Cada bloco começa com um comentário "<!-- bloco N · origem -->"; o original
+# vai num callout recolhido do Obsidian e o painel monta as duas colunas a partir dele.
+def arquivo_ao_lado(pdf: Path) -> Path:
+    return pdf.with_name(pdf.stem + ".traducao.md")
+
+
+def escrever_ao_lado(pdf: Path, blocos: list[dict], cache: dict) -> Path:
+    revisados = sum(cache[str(i)].get("origem") == "revisado" for i in range(len(blocos)))
+    alertas = sum(bool(cache[str(i)].get("alertas")) for i in range(len(blocos)))
+    partes = ["---", f'original: "[[{pdf.name}]]"', f"gerado: {date.today()}", f"modelo: {MODELO}",
+              f"blocos_revisados_pelo_claude: {revisados}", f"blocos_com_alerta: {alertas}", "---", "",
+              "> [!warning] Tradução automática (GPU local) com revisão pontual do Claude. Serve para LER;",
+              "> confira no PDF original antes de citar. Título, autores, revista, DOI e referências ficam no original.", ""]
+    for i, b in enumerate(blocos):
+        c = cache[str(i)]
+        origem = c.get("origem", "original")
+        if not b["traduzir"] or origem == "original":
+            partes += [f"<!-- bloco {i} · original -->", b["o"], ""]
+            continue
+        nota = f" · alerta: {'; '.join(c['alertas'])}" if c.get("alertas") else ""
+        partes += [f"<!-- bloco {i} · {origem}{nota.replace('--', '–')} -->", "> [!quote]- Original",
+                   *("> " + l for l in b["o"].splitlines()), "", c["t"].strip(), ""]
+    destino = arquivo_ao_lado(pdf)
+    destino.write_text("\n".join(partes), encoding="utf-8")
+    return destino
+
+
+def pdf_do_estado(stem: str, est: dict) -> Path | None:
+    rel = est.get(stem, {}).get("arquivo")
+    return VAULT_DIR / rel if rel else None
+
+
 # ───────────────────────── montagem e revisão ─────────────────────────
-def montar(stem: str) -> dict:
+def montar(stem: str, pdf: Path | None = None) -> dict:
     pasta = TRAB / stem
     md_orig = limpar_md((pasta / f"{stem}.md").read_text(encoding="utf-8"))
     blocos = dividir_blocos(md_orig)
@@ -437,6 +512,8 @@ def montar(stem: str) -> dict:
     shutil.copy2(tex, SAIDA / f"{stem}.tex")
     if ok:
         shutil.copy2(tex.with_suffix(".pdf"), SAIDA / f"{stem}.pdf")
+    if pdf is not None and pdf.exists():
+        escrever_ao_lado(pdf, blocos, cache)
     return {"pdf": ok, "blocos": blocos, "cache": cache}
 
 
@@ -494,6 +571,40 @@ def aplicar_revisao(stem: str) -> int:
     return n
 
 
+# ───────────────────────── ritmo da placa ─────────────────────────
+def passou_da_hora(ate: str | None) -> bool:
+    """--ate 06:30 rodando à noite: depois da meia-noite e antes das 06:30 ainda não passou."""
+    if not ate:
+        return False
+    agora = time.localtime()
+    hh, mm = map(int, ate.split(":"))
+    limite, atual = hh * 60 + mm, agora.tm_hour * 60 + agora.tm_min
+    inicio = getattr(passou_da_hora, "inicio", None)
+    if inicio is None:
+        inicio = passou_da_hora.inicio = atual
+    if inicio <= limite:          # começou antes do limite no mesmo dia
+        return atual >= limite or atual < inicio
+    return limite <= atual < inicio  # começou à noite: só passa depois do limite da manhã
+
+
+def pausar(minutos: float) -> None:
+    """Pausa entre artigos: tira o modelo da placa e espera ela esfriar (até 2x a pausa).
+    Em 13/12/2026 a placa caiu no 8º artigo seguido de um lote sem pausa."""
+    if minutos <= 0:
+        return
+    descarregar_ollama()
+    print(f"    pausa de {minutos:g} min para a placa descansar...", flush=True)
+    time.sleep(minutos * 60)
+    fim = time.time() + minutos * 60
+    while time.time() < fim:
+        try:
+            if gpu.ler()[1] <= TEMP_RETOMAR_C:
+                break
+        except Exception:
+            break
+        time.sleep(15)
+
+
 # ───────────────────────── principal ─────────────────────────
 def preparar(pdf: Path, est: dict) -> str | None:
     """Fase 1 (só Marker na placa). Devolve mensagem se o artigo deve ser pulado."""
@@ -513,9 +624,10 @@ def traduzir_e_montar(pdf: Path, est: dict) -> str:
     stem = pdf.stem
     blocos = dividir_blocos(limpar_md((TRAB / stem / f"{stem}.md").read_text(encoding="utf-8")))
     traduzir_blocos(stem, blocos)
-    r = montar(stem)
+    r = montar(stem, pdf)
     n_al = escrever_checagem_e_revisao(stem, r["blocos"], r["cache"])
-    est[stem] = {"estado": "traduzido", "data": str(date.today()), "alertas": n_al, "pdf": r["pdf"]}
+    est[stem] = {"estado": "traduzido", "data": str(date.today()), "alertas": n_al, "pdf": r["pdf"],
+                 "arquivo": (pdf.relative_to(VAULT_DIR) if pdf.is_relative_to(VAULT_DIR) else pdf).as_posix()}
     return f"ok, {n_al} bloco(s) com alerta, PDF {'gerado' if r['pdf'] else 'NÃO compilou (veja o .tex)'}"
 
 
@@ -526,6 +638,9 @@ def main() -> int:
     ap.add_argument("--limite", type=int, default=LIMITE_PADRAO)
     ap.add_argument("--aplicar", metavar="NOME")
     ap.add_argument("--montar", metavar="NOME")
+    ap.add_argument("--pausa", type=float, default=PAUSA_PADRAO_MIN,
+                    help="minutos de pausa entre artigos, com o modelo fora da placa (padrão 3)")
+    ap.add_argument("--ate", metavar="HH:MM", help="não começa artigo novo depois deste horário")
     args = ap.parse_args()
     SAIDA.mkdir(exist_ok=True)
     est = ler_estado()
@@ -534,7 +649,7 @@ def main() -> int:
         stem = args.aplicar or args.montar
         if args.aplicar:
             print(f"{aplicar_revisao(stem)} bloco(s) revisados aplicados.")
-        r = montar(stem)
+        r = montar(stem, pdf_do_estado(stem, est))
         escrever_checagem_e_revisao(stem, r["blocos"], r["cache"])
         est.setdefault(stem, {})["estado"] = "revisado" if args.aplicar else est.get(stem, {}).get("estado", "traduzido")
         gravar_estado(est)
@@ -553,6 +668,8 @@ def main() -> int:
     pendentes = [p for p in listar(args) if p.stem not in est]
     lote = pendentes[: args.limite]
     print(f"{len(pendentes)} pendente(s); nesta rodada: {len(lote)}.")
+    if not lote:
+        return 3  # nada pendente: o Traduzir_Noite.bat para a repetição
     prontos = []
     vez = reservar("tradução de artigo (Marker + Ollama)", GRANDE)
     try:
@@ -564,6 +681,11 @@ def main() -> int:
         gpu.verificar(gpu.LIMITE_USO_MARKER_MB)
         print("FASE 1: extração com o Marker (o Ollama fica descarregado).", flush=True)
         for i, pdf in enumerate(lote, 1):
+            if passou_da_hora(args.ate):
+                print(f"Passou de {args.ate}: paro aqui; o resto fica para a próxima rodada.", flush=True)
+                break
+            if i > 1:
+                pausar(min(args.pausa, 0.5))  # o Marker já sai da placa ao terminar; pausa curta
             print(f"[{i}/{len(lote)}] {pdf.name}", flush=True)
             try:
                 msg = preparar(pdf, est)
@@ -580,6 +702,11 @@ def main() -> int:
         gpu.esperar_vram_livre()
         print("FASE 2: tradução no Ollama (o Marker já terminou).", flush=True)
         for i, pdf in enumerate(prontos, 1):
+            if passou_da_hora(args.ate):
+                print(f"Passou de {args.ate}: paro aqui; o Markdown já extraído fica pronto para a próxima rodada.", flush=True)
+                break
+            if i > 1:
+                pausar(args.pausa)
             t0 = time.time()
             print(f"[{i}/{len(prontos)}] {pdf.name}", flush=True)
             try:
@@ -600,8 +727,8 @@ def main() -> int:
         vez.__exit__(None, None, None)
     restam = len(pendentes) - len(lote)
     print(f"\nPronto. PDFs em {SAIDA}. Restam {restam} pendente(s).")
-    print("Leia estes, mande o *_PARA_REVISAO.md ao Claude e salve a resposta como <nome>_REVISADO.md.")
-    print("Só traduza mais 5 depois de ler: rode este comando de novo quando quiser.")
+    print("Cada tradução está ao lado do PDF (<nome>.traducao.md). Os blocos com alerta estão em")
+    print("*_PARA_REVISAO.md, para o Claude revisar; a resposta dele vai em <nome>_REVISADO.md (--aplicar).")
     return 0
 
 

@@ -289,6 +289,7 @@ def listar_pdfs(raiz: Path, rotulo: str) -> list[dict]:
             "pasta": rel.parent.as_posix() if str(rel.parent) != "." else "",
             "kb": round(pdf.stat().st_size / 1024),
             "leitura": pdf.with_name(pdf.stem + ".leitura.md").exists(),
+            "traducao": pdf.with_name(pdf.stem + ".traducao.md").exists(),
             "citado": " - citados" in str(rel.parent),
             "reg": REG.resumo(pdf.stem),
             "cartoes": cont.get(pdf.stem, 0),
@@ -412,6 +413,81 @@ def ver_leitura():
     if not md or not md.exists():
         abort(404)
     return markdown.markdown(md.read_text(encoding="utf-8"), extensions=["extra", "sane_lists"])
+
+
+import re  # noqa: E402
+
+_BLOCO_TRAD = re.compile(r"^<!-- bloco (\d+) · (\w+)(?: · alerta: (.*?))? -->$", re.M)
+
+
+def ler_traducao(md: str) -> list[dict]:
+    """Pares do <nome>.traducao.md (escrito por painel_ia/traduzir_artigo.py): o original vem no
+    callout "> [!quote]- Original" até a primeira linha vazia; o resto do bloco é a tradução."""
+    marcas = list(_BLOCO_TRAD.finditer(md))
+    pares = []
+    for m, prox in zip(marcas, marcas[1:] + [None]):
+        corpo = md[m.end():prox.start() if prox else len(md)].strip("\n")
+        if m.group(2) == "original":
+            pares.append({"o": corpo.strip(), "t": "", "origem": "original", "alerta": ""})
+            continue
+        linhas = corpo.splitlines()
+        fim = next((i for i, l in enumerate(linhas) if not l.startswith(">")), len(linhas))
+        original = "\n".join(l[2:] if l.startswith("> ") else l[1:] for l in linhas[1:fim])
+        pares.append({"o": original, "t": "\n".join(linhas[fim:]).strip(), "origem": m.group(2),
+                      "alerta": m.group(3) or ""})
+    return pares
+
+
+@app.get("/api/traducao/existe")
+def traducao_existe():
+    pdf = resolver_id(request.args["id"])
+    return jsonify({"existe": pdf.with_name(pdf.stem + ".traducao.md").is_file()})
+
+
+@app.get("/traducao")
+def ver_traducao():
+    """Original e tradução lado a lado, bloco a bloco (só no computador do Romulo, 127.0.0.1)."""
+    import html
+    import markdown
+    ident = request.args["id"]
+    pdf = resolver_id(ident)
+    arq = pdf.with_name(pdf.stem + ".traducao.md")
+    if not arq.is_file():
+        return (f"<p style='font-family:sans-serif'>Ainda não há tradução de <b>{html.escape(pdf.stem)}</b>. "
+                "Ela é feita na GPU por <code>painel_ia\\traduzir_artigo.py</code>.</p>"), 404
+    def md(t: str) -> str:
+        # texto vindo de PDF: só tags inofensivas do Marker passam; figuras ficam no PDF original
+        t = re.sub(r"!\[[^\]]*\]\([^)]*\)", "*[figura: ver o PDF]*", t)
+        t = re.sub(r"<(?!/?(?:sup|sub|br|b|i|em|strong)\b)[^>]*>", "", t, flags=re.I)
+        t = re.sub(r"<((?:sup|sub|br|b|i|em|strong))\b[^>]*>", r"<\1>", t, flags=re.I)
+        t = re.sub(r"(?i)(java|vb)script\s*:|data\s*:", "", t)
+        return markdown.markdown(t, extensions=["extra", "sane_lists"])
+    linhas = []
+    for p in ler_traducao(arq.read_text(encoding="utf-8")):
+        cls = {"original": "orig", "revisado": "rev"}.get(p["origem"], "gpu")
+        aviso = f'<div class="al">⚠ {html.escape(p["alerta"])}</div>' if p["alerta"] else ""
+        direita = (md(p["t"]) if p["t"] else '<p class="mut">(mantido no original)</p>') + aviso
+        linhas.append(f'<tr class="{cls}"><td>{md(p["o"])}</td><td>{direita}</td></tr>')
+    pdf_url = "/pdf?id=" + html.escape(ident, quote=True)
+    return f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>{html.escape(pdf.stem)} · original × tradução</title>
+<style>
+body{{font:15px/1.55 Georgia,serif;margin:0;color:#222;background:#fafafa}}
+header{{position:sticky;top:0;background:#fff;border-bottom:1px solid #ddd;padding:8px 16px;font-family:sans-serif;z-index:1}}
+header h1{{font-size:16px;margin:0 0 4px}} header small{{color:#666}}
+table{{border-collapse:collapse;width:100%;table-layout:fixed}}
+th{{position:sticky;top:58px;background:#eee;font-family:sans-serif;font-size:13px;padding:6px}}
+td{{vertical-align:top;padding:6px 14px;border-bottom:1px solid #e6e6e6}} td p{{margin:.3em 0}}
+td:first-child{{color:#555;border-right:1px solid #ddd}}
+tr.orig td{{background:#f3f3f3;font-size:13px}} tr.rev td:last-child{{border-left:3px solid #2e7d32}}
+.al{{font:12px sans-serif;color:#a15c00;margin-top:4px}} .mut{{color:#999;font-style:italic}}
+img{{max-width:100%}} table table{{font-size:13px}} table table td{{border:1px solid #ccc}}
+</style></head><body>
+<header><h1>{html.escape(pdf.stem)}</h1><small>Tradução automática (GPU local) com revisão pontual do Claude
+(barra verde = bloco revisado). Para leitura: confira no PDF antes de citar. ·
+<a href="{pdf_url}" target="_blank" rel="noopener">Abrir o PDF original ↗</a></small></header>
+<table><tr><th>Original (inglês)</th><th>Tradução (português)</th></tr>{''.join(linhas)}</table>
+</body></html>"""
 
 
 # ------------------------------------------------------------------ leitor

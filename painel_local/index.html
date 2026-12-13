@@ -333,6 +333,7 @@ async function abrir(id) {
       </select>
       <label class="status"><input type="checkbox" id="oSemTrad"> sem tradução (0 token)</label>
       <a class="btn" href="/pdf?id=${encodeURIComponent(atual.id)}" target="_blank" rel="noopener">Abrir PDF ↗</a>
+      ${atual.traducao ? `<a class="btn" href="/traducao?id=${encodeURIComponent(atual.id)}" target="_blank" rel="noopener">Original × tradução ↗</a>` : ''}
       ${mover}
     </div>
     <div id="euLiBox" class="euli" hidden>

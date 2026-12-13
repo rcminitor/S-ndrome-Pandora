@@ -932,6 +932,15 @@
       $('#pdfNovaAba').href = url;
       $('#pdfFrame').removeAttribute('srcdoc');
       $('#pdfFrame').src = url;
+      const trad = $('#pdfTraducao');
+      if (trad) {
+        trad.hidden = true;
+        const id = new URL(url).searchParams.get('id');
+        fetch(`${PAINEL_LOCAL}/api/traducao/existe?id=${encodeURIComponent(id)}`)
+          .then((r) => r.json())
+          .then((d) => { trad.href = `${PAINEL_LOCAL}/traducao?id=${encodeURIComponent(id)}`; trad.hidden = !d.existe; })
+          .catch(() => {});
+      }
       abrirModal('modalPdf');
     });
     renderPdfs();
