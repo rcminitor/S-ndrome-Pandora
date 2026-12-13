@@ -29,13 +29,13 @@ import requests
 
 import gpu_segura as gs
 
-# Custos estimados em MB de VRAM (qwen2.5:14b ~9 GB de pesos + contexto).
+# Custos estimados em MB de VRAM (qwen3:14b ~9,3 GB de pesos + contexto).
 GRANDE = ("grande", 10500)
 EMBED = ("pequeno", 1500)      # bge-m3
 RERANKER = ("pequeno", 2500)   # bge-reranker-v2-m3 (CrossEncoder)
 
 ORCAMENTO_MB = gs.LIMITE_USO_OLLAMA_MB     # total - folga do monitor
-MODELO_GRANDE = os.environ.get("PANDORA_LLM_MODEL", "qwen2.5:14b")
+MODELO_GRANDE = os.environ.get("PANDORA_LLM_MODEL", "qwen3:14b")
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
 
 DIR = Path(__file__).resolve().parent / "_reservas_gpu"

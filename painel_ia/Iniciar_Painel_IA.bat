@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 > nul
-title Pandora — Estudo Local (GPU: bge-m3 + qwen2.5-coder)
+title Pandora — Estudo Local (GPU: bge-m3 + qwen3:14b)
 cd /d "%~dp0"
 
 echo ============================================================

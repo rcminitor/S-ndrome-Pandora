@@ -23,7 +23,7 @@ from watchdog.events import FileSystemEventHandler
 
 OLLAMA_URL = "http://localhost:11434/api"
 EMBED_MODEL = "bge-m3"
-LLM_MODEL = "qwen2.5:14b"
+LLM_MODEL = "qwen3:14b"
 
 # O código fica no repositório do painel; os dados ficam no cofre (privado).
 ROOT = Path(os.environ.get(
@@ -68,6 +68,7 @@ def _gerar(prompt: str, system: str):
             "prompt": prompt,
             "system": system,
             "stream": False,
+            "think": False,
             # Teto de saída e penalidade de repetição: em 11/12/2026 um bloco com fórmulas
             # (Stephens 2000) fez o modelo repetir texto até estourar o tempo.
             "options": {"num_predict": 2500, "repeat_penalty": 1.15},

@@ -189,7 +189,7 @@ def _modelo_preferido(info: dict) -> str:
         escolhido = modelo_cfg.read_text(encoding="utf-8").strip()
         if escolhido:
             return escolhido
-    return info.get("llm_modelo") or "qwen2.5:14b"
+    return info.get("llm_modelo") or "qwen3:14b"
 
 
 def disparar_sync_background(biblioteca_dir: Path | None = None) -> bool:
@@ -328,6 +328,7 @@ def api_consultar():
             json={
                 "model": modelo,
                 "stream": False,
+                "think": False,
                 "keep_alive": "2m",
                 "messages": [
                     {"role": "system", "content": prompt_sistema},

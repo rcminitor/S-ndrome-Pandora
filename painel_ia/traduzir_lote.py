@@ -28,7 +28,7 @@ from indexar import extrair_paginas_pdf
 
 import os
 
-MODELO = os.environ.get("PANDORA_TRAD_MODEL", "qwen2.5:14b")
+MODELO = os.environ.get("PANDORA_TRAD_MODEL", "qwen3:14b")
 SAIDA = VAULT_DIR / "Traducoes_GPU"
 GLOSSARIO = Path(__file__).resolve().parent.parent / "scripts_gpu" / "glossario_traducao.txt"
 PASTAS_FORA = IGNORAR_PASTAS | {"_Lixeira_Duplicatas", "_Recuperados_do_site"}
@@ -131,6 +131,7 @@ def _chamar(texto: str, sistema: str, seed: int = 42):
         json={
             "model": MODELO,
             "stream": False,
+            "think": False,
             "keep_alive": "30m",
             "messages": [
                 {"role": "system", "content": sistema},

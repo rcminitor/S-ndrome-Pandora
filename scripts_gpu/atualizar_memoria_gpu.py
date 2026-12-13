@@ -7,7 +7,7 @@ Uso:
     python atualizar_memoria_gpu.py "C:\\caminho\\log.txt" --dry-run   (só mostra, não grava)
 
 Dependências: apenas a biblioteca padrão. Requer o Ollama rodando em localhost:11434
-com o modelo qwen2.5:14b já baixado.
+com o modelo qwen3:14b já baixado.
 """
 import argparse
 import datetime
@@ -48,6 +48,7 @@ def chamar_ollama(texto, modelo):
     corpo = json.dumps({
         "model": modelo,
         "stream": False,
+        "think": False,
         "options": {"temperature": 0},
         "messages": [{"role": "user", "content": PROMPT + texto}],
     }).encode("utf-8")
@@ -60,7 +61,7 @@ def main():
     ap = argparse.ArgumentParser(description="Resume um log de conversa para o diário do Obsidian.")
     ap.add_argument("log", help="arquivo de texto exportado da conversa")
     ap.add_argument("--origem", default="Gemini/ChatGPT/Perplexity", help="de onde veio o log")
-    ap.add_argument("--modelo", default="qwen2.5:14b")
+    ap.add_argument("--modelo", default="qwen3:14b")
     ap.add_argument("--dry-run", action="store_true", help="mostra o resumo sem gravar")
     args = ap.parse_args()
 

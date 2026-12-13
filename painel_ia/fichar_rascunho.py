@@ -27,7 +27,7 @@ import porteiro_gpu  # noqa: E402
 from porteiro_gpu import GRANDE, reservar  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
-NUM_CTX = 12288          # cabe com o qwen2.5:14b dentro do orçamento GRANDE do porteiro
+NUM_CTX = 12288          # cabe com o modelo de 14b dentro do orçamento GRANDE do porteiro
 MAX_CHARS_INICIO = 26000  # ~7 mil tokens: resumo, introdução, método e resultados
 MAX_CHARS_FIM = 7000      # discussão/conclusão (antes das referências)
 AVISO = "> ⚠️ **RASCUNHO GERADO POR IA LOCAL — a conferir no original.** Nada aqui entra na tese sem conferência no PDF; páginas, números e citações são NÃO CONFIRMADOS."
@@ -84,10 +84,9 @@ def gerar(texto: str, modelo: str) -> tuple[str, dict]:
         "model": modelo,
         "prompt": PROMPT + texto,
         "stream": False,
+        "think": False,  # o qwen3 pensaria antes de responder: lento e verboso
         "options": {"num_ctx": NUM_CTX, "temperature": 0.2},
     }
-    if modelo.startswith("qwen3"):
-        corpo["think"] = False  # sem o raciocínio interno: mais rápido e só o fichamento na saída
     with reservar("rascunho de fichamento", GRANDE):
         _descarregar_outros(modelo)
         r = requests.post(f"{OLLAMA_URL}/api/generate", json=corpo, timeout=900)

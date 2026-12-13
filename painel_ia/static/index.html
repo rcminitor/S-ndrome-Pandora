@@ -103,7 +103,7 @@
     <header>
       <div>
         <h1>Síndrome de Pandora — Estudo & Copiloto de Tese (GPU)</h1>
-        <div class="sub"><strong>bge-m3</strong> + <strong>qwen2.5-coder</strong> + Auditoria de Citações e ABNT</div>
+        <div class="sub"><strong>bge-m3</strong> + <strong>qwen3:14b</strong> + Auditoria de Citações e ABNT</div>
       </div>
       <button id="btnIndexar" class="secondary" onclick="atualizarIndice()">Atualizar Índice</button>
     </header>
@@ -151,7 +151,7 @@
       <div class="grid">
         <div id="resultados"><div class="card sub">Faça uma busca acima para localizar trechos exatos com página do PDF.</div></div>
         <div class="card">
-          <div class="card-head"><strong>Resposta Local (qwen2.5-coder)</strong><span id="modeloUsado" class="sub"></span></div>
+          <div class="card-head"><strong>Resposta Local (qwen3:14b)</strong><span id="modeloUsado" class="sub"></span></div>
           <div id="qwenOutput" class="llm-output sub">Os trechos selecionados à esquerda podem ser sintetizados aqui sem gastar tokens da nuvem.</div>
         </div>
       </div>
@@ -180,7 +180,7 @@
           <div id="dossieLista" class="sub">Clique em "1. Montar Dossiê" para puxar os trechos e páginas exatas que sustentam seu parágrafo.</div>
         </div>
         <div class="card">
-          <div class="card-head"><strong>Tutor de Tese (qwen2.5-coder)</strong><span id="bancaModelo" class="sub"></span></div>
+          <div class="card-head"><strong>Tutor de Tese (qwen3:14b)</strong><span id="bancaModelo" class="sub"></span></div>
           <div id="bancaOutput" class="llm-output sub">O Tutor vai analisar o que você escreveu, apontar o que falta, propor situações de reflexão e fazer perguntas antes de você avançar.</div>
           <div class="tutor-reply-row">
             <input id="respostaTutor" type="text" class="flex-1" placeholder="Responda às perguntas do Tutor para continuar a reflexão..." onkeydown="if(event.key==='Enter') responderTutor()" />
@@ -375,7 +375,7 @@
       const pergunta = document.getElementById('pergunta').value.trim() || 'Resumir trechos';
       const modo = document.getElementById('modoQwen').value;
 
-      document.getElementById('qwenOutput').textContent = 'Processando na GPU com qwen2.5-coder...';
+      document.getElementById('qwenOutput').textContent = 'Processando na GPU com qwen3:14b...';
       const resp = await fetch('/estudar', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

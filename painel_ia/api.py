@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""API FastAPI + Painel Web de Estudo e Escrita da Tese (bge-m3 + qwen2.5-coder)."""
+"""API FastAPI + Painel Web de Estudo e Escrita da Tese (bge-m3 + qwen3:14b)."""
 
 import re
 import sqlite3
@@ -83,13 +83,6 @@ def detectar_modelos_ollama() -> dict:
         nomes = [m["name"] for m in resp.json().get("models", [])]
         embed_ok = any(n.startswith(EMBED_MODEL) for n in nomes)
         llm_modelo = LLM_MODEL_ENV
-        if not llm_modelo:
-            cands = [n for n in nomes if "qwen2.5-coder" in n]
-            if cands:
-                preferido = [c for c in cands if "14b" in c] or [c for c in cands if "7b" in c]
-                llm_modelo = preferido[0] if preferido else cands[0]
-            else:
-                llm_modelo = "qwen2.5-coder:14b"
         return {
             "ollama_online": True,
             "modelos": nomes,
@@ -102,7 +95,7 @@ def detectar_modelos_ollama() -> dict:
             "ollama_online": False,
             "modelos": [],
             "embed_ok": False,
-            "llm_modelo": LLM_MODEL_ENV or "qwen2.5-coder:7b",
+            "llm_modelo": LLM_MODEL_ENV,
             "llm_ok": False,
         }
 
@@ -367,6 +360,7 @@ def estudar(req: EstudarReq):
             json={
                 "model": info["llm_modelo"],
                 "stream": False,
+                "think": False,
                 "keep_alive": "2m",
                 "messages": [
                     {"role": "system", "content": prompt_sistema},
@@ -474,6 +468,7 @@ def api_pre_banca(req: PreBancaReq):
             json={
                 "model": info["llm_modelo"],
                 "stream": False,
+                "think": False,
                 "keep_alive": "2m",
                 "messages": [
                     {"role": "system", "content": prompt_sistema},
