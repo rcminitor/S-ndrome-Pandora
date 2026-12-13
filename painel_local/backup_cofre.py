@@ -9,9 +9,14 @@ a junção, NÃO envia e avisa (painel e resumo semanal) para você decidir.
 
 Fica de fora do backup (bloco "painel" do .gitignore do cofre):
   • Leitura\\_copias_antes_do_painel\\ e _copias_antes_do_backup\\ (cópias de segurança locais)
-  • PDFs dentro de Leitura\\ (cópias de trabalho e artigos citados baixados — os
-    originais continuam em PDF\\, que já vai para o GitHub; os citados se baixam de novo)
+  • PDFs dentro de Leitura\\ (cópias de trabalho e artigos citados baixados; os
+    citados se baixam de novo)
   • arquivos temporários do painel e qualquer arquivo acima de 95 MB (limite do GitHub)
+
+Também fora, por regra do próprio .gitignore do cofre (desde 26/09/2026): PDF\\ (os
+originais, por direitos autorais; inclui os rascunhos de fichamento em
+PDF\\<pasta>\\_rascunhos_fichamento\\) e Traducoes_GPU\\. Esses ficam só no computador,
+com a cópia que o OneDrive sincroniza.
 
 Primeira vez, se a pasta do cofre ainda não for um repositório git:
     python painel_local\\backup_cofre.py --ligar
