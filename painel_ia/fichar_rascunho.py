@@ -59,7 +59,10 @@ ARTIGO:
 """
 
 
-def extrair_texto(pdf: Path) -> tuple[str, int]:
+FATORES_TEXTO = (1.0, 0.6, 0.4)  # fração do trecho do artigo enviada a cada tentativa
+
+
+def extrair_texto(pdf: Path, fator: float = 1.0) -> tuple[str, int]:
     with pymupdf.open(pdf) as doc:
         paginas = [p.get_text() for p in doc]
     texto = "\n".join(paginas)
@@ -69,9 +72,20 @@ def extrair_texto(pdf: Path) -> tuple[str, int]:
         if i > len(texto) * 0.5:
             texto = texto[:i]
             break
-    if len(texto) > MAX_CHARS_INICIO + MAX_CHARS_FIM:
-        texto = texto[:MAX_CHARS_INICIO] + "\n[...trecho do meio omitido...]\n" + texto[-MAX_CHARS_FIM:]
+    inicio, fim = int(MAX_CHARS_INICIO * fator), int(MAX_CHARS_FIM * fator)
+    if len(texto) > inicio + fim:
+        texto = texto[:inicio] + "\n[...trecho do meio omitido...]\n" + texto[-fim:]
     return texto, len(paginas)
+
+
+def foi_cortado(dados: dict) -> bool:
+    """O Ollama corta em silêncio o prompt que não cabe em num_ctx e fica só com a metade final
+    (6146 tokens com num_ctx 12288): some o começo do artigo, com a referência e as instruções.
+    Visto em 13/12/2026 em textos em português e cheios de fórmulas (lima2018, Stephens 2000)."""
+    return abs(dados.get("prompt_eval_count", 0) - NUM_CTX // 2) <= 8
+
+
+SECOES = ("## Referência", "## Objetivo", "## Método", "## Principais achados", "## Limites", "## Uso na tese")
 
 
 def _descarregar_outros(modelo: str) -> None:
@@ -80,6 +94,10 @@ def _descarregar_outros(modelo: str) -> None:
         if m["name"] != modelo:
             requests.post(f"{OLLAMA_URL}/api/generate", json={"model": m["name"], "keep_alive": 0}, timeout=60)
 
+
+LEMBRETE = """
+
+FIM DO ARTIGO. Agora escreva o rascunho de fichamento em português do Brasil, com exatamente as seis seções pedidas no início (## Referência, ## Objetivo, ## Método, ## Principais achados, ## Limites, ## Uso na tese), seguindo as regras dadas. Não acrescente outras seções nem ofereça ajuda no final."""
 
 PAUSA_S = 20
 LIMITE_POTENCIA_W = 150  # mínimo aceito pela RTX 5060 Ti (padrão de fábrica: 180 W)
@@ -101,10 +119,14 @@ def avisar_potencia() -> None:
 def gerar(texto: str, modelo: str) -> tuple[str, dict]:
     corpo = {
         "model": modelo,
-        "prompt": PROMPT + texto,
+        # as instruções se repetem depois do artigo: num texto longo (sobretudo em português) o modelo
+        # perdia as seções pedidas e fazia um resumo livre (lima2018, 13/12/2026)
+        "prompt": PROMPT + texto + LEMBRETE,
         "stream": False,
         "think": False,  # o qwen3 pensaria antes de responder: lento e verboso
-        "options": {"num_ctx": NUM_CTX, "temperature": 0.2},
+        # teto e penalidade de repetição: nas fórmulas do Stephens 2000 o modelo entrava em laço
+        # até estourar o tempo (11/12 e 13/12/2026); um rascunho normal tem 600 a 1.800 tokens
+        "options": {"num_ctx": NUM_CTX, "temperature": 0.2, "num_predict": 2500, "repeat_penalty": 1.15},
     }
     with reservar("rascunho de fichamento", GRANDE):
         _descarregar_outros(modelo)
@@ -142,25 +164,44 @@ def main() -> int:
         if len(texto.strip()) < 500:
             print(f"SEM TEXTO (PDF escaneado? precisa de OCR): {pdf.name}")
             continue
-        if gerados:
-            time.sleep(PAUSA_S)  # a placa esfria e os picos de consumo não se encadeiam
-        gerados += 1
         t0 = time.time()
-        try:
-            corpo, dados = gerar(texto, a.modelo)
-        except gs.GpuInsegura as e:  # placa fora do ar: insistir não adianta e pode piorar
-            print(f"LOTE INTERROMPIDO em {pdf.name}: {e}")
-            return 1
-        except Exception as e:  # um artigo com problema não para o lote
-            print(f"ERRO em {pdf.name}: {e}")
+        corpo = None
+        for fator in FATORES_TEXTO:  # se o Ollama cortar o texto, tenta de novo com um trecho menor
+            if gerados:
+                time.sleep(PAUSA_S)  # a placa esfria e os picos de consumo não se encadeiam
+            gerados += 1
+            texto, _ = extrair_texto(pdf, fator)
+            try:
+                corpo, dados = gerar(texto, a.modelo)
+            except gs.GpuInsegura as e:  # placa fora do ar: insistir não adianta e pode piorar
+                print(f"LOTE INTERROMPIDO em {pdf.name}: {e}")
+                return 1
+            except Exception as e:  # um artigo com problema não para o lote
+                print(f"ERRO em {pdf.name}: {e}")
+                corpo = None
+                break
+            if not foi_cortado(dados):
+                break
+        if corpo is None:
             continue
         seg = time.time() - t0
         tok_in, tok_out = dados.get("prompt_eval_count", 0), dados.get("eval_count", 0)
+        alertas = []
+        if foi_cortado(dados):
+            alertas.append("> ⛔ **O Ollama cortou o começo do artigo** mesmo com o trecho reduzido: referência e "
+                           "objetivo podem estar inventados. Refazer com outro modelo ou fichar à mão.")
+        elif fator < 1:
+            alertas.append(f"> ℹ️ Artigo longo: o modelo leu {fator:.0%} do trecho habitual (início e fim do texto).")
+        faltam = [s for s in SECOES if s not in corpo]
+        if faltam:
+            alertas.append("> ⛔ **Formato fora do pedido**: faltam " + ", ".join(faltam) + ". Rascunho pouco confiável.")
         destino.write_text(
-            f"# Rascunho de fichamento — {pdf.stem}\n\n{AVISO}\n\n"
+            f"# Rascunho de fichamento — {pdf.stem}\n\n{AVISO}\n\n" + "".join(x + "\n\n" for x in alertas) +
             f"*Arquivo:* `{pdf.name}` · {n_pag} p. · modelo `{a.modelo}` · "
             f"{time.strftime('%d/%m/%Y %H:%M')} · {seg:.0f} s\n\n{corpo}\n",
             encoding="utf-8")
+        if alertas:
+            print(f"ATENÇÃO {pdf.name}: " + " | ".join(x.split("**")[1] if "**" in x else "texto reduzido" for x in alertas))
         print(f"ok {pdf.name}: {seg:.0f} s, {tok_in} tokens lidos, {tok_out} gerados ({tok_out / max(seg, 1):.1f} tok/s)")
     return 0
 
