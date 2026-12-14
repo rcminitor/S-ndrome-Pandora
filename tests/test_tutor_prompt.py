@@ -1,0 +1,108 @@
+# -*- coding: utf-8 -*-
+"""Prompt do Tutor de Tese (pré-banca): regras, perfil e controle de tamanho, sem GPU."""
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "painel_ia"))
+import tutor_prompt as tp  # noqa: E402
+
+PERFIL = """---
+tipo: nota-de-trabalho
+---
+
+# Perfil de escrita do Romulo
+
+## Como ele escreve
+
+### Confiança alta
+
+1. Conta a decisão de método.
+
+### NÃO copiar (vícios, venham dele, de revisão ou de IA)
+
+- **"Dessa forma" e "Nesse contexto" em excesso.**
+- **"não apenas… mas também"** como fórmula de ênfase.
+
+### Itens ainda a confirmar
+
+- Tamanho típico de frase.
+
+## Correções feitas por ele
+
+| Data | Antes (assistente) | Depois (Romulo) | O que mostra |
+| ---- | ------------------ | --------------- | ------------ |
+"""
+
+
+def _cofre_com_perfil(texto: str) -> Path:
+    raiz = Path(tempfile.mkdtemp())
+    (raiz / "Notas").mkdir()
+    (raiz / "Notas" / "Perfil de escrita do Romulo.md").write_text(texto, encoding="utf-8")
+    return raiz
+
+
+def _trecho(i: int, tamanho: int = 200) -> dict:
+    return {"arquivo": f"artigo{i}.pdf", "pagina": i, "texto": "palavra " * (tamanho // 8)}
+
+
+class TestTutorPrompt(unittest.TestCase):
+    def test_regras_pedem_portugues_com_regra_e_proibem_reescrever(self):
+        sistema, usuario, avisos = tp.montar_prompt_pre_banca("Os gato tem estresse.")
+        self.assertIn("forma correta", sistema)
+        self.assertIn("NÃO reescreve", sistema)
+        self.assertIn("NÃO CONFIRMADO", sistema)
+        self.assertIn("1. **Português**", usuario)
+        self.assertIn("Os gato tem estresse.", usuario)
+        self.assertEqual(avisos, [])
+
+    def test_perfil_traz_so_vicios_e_ignora_tabela_vazia(self):
+        perfil = tp.carregar_perfil(_cofre_com_perfil(PERFIL))
+        self.assertIn("Nesse contexto", perfil)
+        self.assertNotIn("Conta a decisão de método", perfil)
+        self.assertNotIn("Tamanho típico de frase", perfil)
+        self.assertNotIn("Correções feitas por ele", perfil)
+
+    def test_perfil_usa_tabela_de_correcoes_quando_preenchida(self):
+        texto = PERFIL + "| 14/12/2026 | a nível de | quanto a | evita \"a nível de\" |\n"
+        perfil = tp.carregar_perfil(_cofre_com_perfil(texto))
+        self.assertIn("quanto a", perfil)
+
+    def test_sem_cofre_ou_sem_perfil_nao_quebra(self):
+        self.assertEqual(tp.carregar_perfil(None), "")
+        self.assertEqual(tp.carregar_perfil(Path(tempfile.mkdtemp())), "")
+
+    def test_perfil_entra_no_sistema(self):
+        sistema, _, _ = tp.montar_prompt_pre_banca("Texto.", perfil="- vício X")
+        self.assertIn("- vício X", sistema)
+
+    def test_limita_quantidade_e_tamanho_das_evidencias_com_aviso(self):
+        trechos = [_trecho(i, 2400) for i in range(1, 10)]
+        _, usuario, avisos = tp.montar_prompt_pre_banca("Texto.", trechos=trechos)
+        self.assertIn("artigo4.pdf", usuario)
+        self.assertNotIn("artigo5.pdf", usuario)
+        self.assertTrue(any("4 primeiras" in a for a in avisos))
+        self.assertTrue(any("encurtadas" in a for a in avisos))
+
+    def test_prompt_sempre_cabe_no_contexto(self):
+        trechos = [_trecho(i, 1500) for i in range(1, 5)]
+        rascunho = "frase longa " * 2400
+        sistema, usuario, avisos = tp.montar_prompt_pre_banca(rascunho, trechos=trechos)
+        self.assertLessEqual(tp.estimar_tokens(sistema) + tp.estimar_tokens(usuario), tp.TOKENS_MAX_PROMPT)
+        self.assertTrue(any("Tirei evidências" in a for a in avisos))
+
+    def test_texto_grande_demais_e_recusado(self):
+        with self.assertRaises(ValueError):
+            tp.montar_prompt_pre_banca("frase " * 40000)
+
+    def test_dialogo_corrige_portugues_da_resposta(self):
+        _, usuario, _ = tp.montar_prompt_pre_banca(
+            "Texto.", resposta_aluno="eu acho que sim", historico_tutor="Pergunta 1?")
+        self.assertIn("Pergunta 1?", usuario)
+        self.assertIn("eu acho que sim", usuario)
+        self.assertIn("português da resposta", usuario)
+
+
+if __name__ == "__main__":
+    unittest.main()

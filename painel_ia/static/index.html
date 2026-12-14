@@ -181,7 +181,7 @@
         </div>
         <div class="card">
           <div class="card-head"><strong>Tutor de Tese (qwen3:14b)</strong><span id="bancaModelo" class="sub"></span></div>
-          <div id="bancaOutput" class="llm-output sub">O Tutor vai analisar o que você escreveu, apontar o que falta, propor situações de reflexão e fazer perguntas antes de você avançar.</div>
+          <div id="bancaOutput" class="llm-output sub">O Tutor vai corrigir o português (com a regra de cada erro), apontar o que falta, trazer o olhar da banca e fazer perguntas antes de você avançar.</div>
           <div class="tutor-reply-row">
             <input id="respostaTutor" type="text" class="flex-1" placeholder="Responda às perguntas do Tutor para continuar a reflexão..." onkeydown="if(event.key==='Enter') responderTutor()" />
             <button class="secondary" onclick="responderTutor()">Responder ao Tutor</button>
@@ -208,6 +208,14 @@
   <script>
     let ultimosResultados = [];
     let dossieAtual = [];
+    let ultimaAvaliacaoTutor = '';
+
+    function mostrarTutor(data) {
+      ultimaAvaliacaoTutor = data.avaliacao;
+      const avisos = (data.avisos || []).map(a => '⚠ ' + a).join('\n');
+      document.getElementById('bancaModelo').textContent = data.modelo;
+      document.getElementById('bancaOutput').textContent = (avisos ? avisos + '\n\n' : '') + data.avaliacao;
+    }
     let abntProntasCache = [];
 
     function abrirAba(nome, btn) {
@@ -509,14 +517,13 @@
         document.getElementById('bancaOutput').textContent = 'Erro: ' + data.detail;
         return;
       }
-      document.getElementById('bancaModelo').textContent = data.modelo;
-      document.getElementById('bancaOutput').textContent = data.avaliacao;
+      mostrarTutor(data);
     }
 
     async function responderTutor() {
       const rascunho = document.getElementById('rascunhoTese').value.trim();
       const resposta_aluno = document.getElementById('respostaTutor').value.trim();
-      const historico_tutor = document.getElementById('bancaOutput').textContent;
+      const historico_tutor = ultimaAvaliacaoTutor;
       if (!rascunho || !resposta_aluno) return alert('Escreva o parágrafo e sua resposta ao Tutor.');
       const capitulo = document.getElementById('selCapitulo').value;
       document.getElementById('bancaOutput').textContent = 'Tutor avaliando sua resposta na GPU...';
@@ -531,8 +538,7 @@
         return;
       }
       document.getElementById('respostaTutor').value = '';
-      document.getElementById('bancaModelo').textContent = data.modelo;
-      document.getElementById('bancaOutput').textContent = data.avaliacao;
+      mostrarTutor(data);
     }
 
     async function copiarDossieParaNuvem() {
