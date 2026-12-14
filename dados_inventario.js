@@ -2310,5 +2310,22 @@ window.DADOS_INVENTARIO = [
         "ano": "2017",
         "titulo": "Practical Bayesian model evaluation using leave-one-out cross-validation and WAIC",
         "nucleo": "Qualificação (metodologia)"
+    },
+    {
+        "fase": "A classificar",
+        "fichamento": "N20 — Fichamento — Manejo Cat Friendly em hospital veterinário.md",
+        "cautelas": "Literatura cinzenta, único hospital, medidas de percepção e amostra de conveniência; não avalia FIC diretamente.",
+        "codigo": "N20",
+        "grupo": "Manejo Cat Friendly em hospital veterinário",
+        "tipoEstudo": "TCC com intervenção e questionários de percepção",
+        "procedencia": "✔️ confirmada na fonte.",
+        "porQueLer": "Fundamentação ambiental e metodológica para avaliação de aceitabilidade de intervenções.",
+        "comoUsar": "Núcleo: Núcleo 2. Uso: Fundamentação ambiental e metodológica para avaliação de aceitabilidade de intervenções.",
+        "arquivo": "PDF/Síndrome CIF/Thayline Holanda da Silva.pdf",
+        "referencia": "SILVA, Thayline Holanda da. Manejo Cat Friendly: implementação e avaliação em hospital veterinário sobre a percepção de médicos veterinários, graduandos e tutores. 2026. 50 f. Trabalho de Conclusão de Curso (Bacharelado em Medicina Veterinária) — Instituto Federal da Paraíba, Sousa, 2026.",
+        "status": "fichamento concluido",
+        "ano": "2026",
+        "titulo": "Manejo Cat Friendly: implementação e avaliação em hospital veterinário sobre a percepção de médicos veterinários, graduandos e tutores",
+        "nucleo": "Núcleo 2"
     }
 ];

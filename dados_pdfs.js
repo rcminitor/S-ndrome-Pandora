@@ -740,6 +740,12 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/Síndrome CIF",
+  "nome": "Thayline Holanda da Silva",
+  "arquivo": "PDF/Síndrome CIF/Thayline Holanda da Silva.pdf",
+  "kb": 1488
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
   "nome": "The Expanding Role of Artificial Intelligence in Companion",
   "arquivo": "PDF/Síndrome CIF/The Expanding Role of Artificial Intelligence in Companion.pdf",
   "kb": 1830
