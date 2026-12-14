@@ -344,6 +344,41 @@ def restaurar(t: str, lista: list[str]) -> str:
     return HOLD.sub(lambda m: lista[int(m.group(1))] if int(m.group(1)) < len(lista) else m.group(0), t)
 
 
+CITACAO = re.compile(r"\[\d+(?:\s*[,–-]\s*\d+)*\]")
+# "[[1–5]]", "[[1], [14]]": citação numérica com colchete dobrado ou picotado pelo modelo
+CITACAO_DOBRADA = re.compile(r"\[\s*\[[\d\s,–\-\[\]]*\]\s*\]")
+
+
+def consertar_citacoes(orig: str, trad: str, n_marcadores: int) -> tuple[str, list[str]]:
+    """Desfaz o que o modelo faz com chamadas de citação numéricas (visto em 14/12/2026).
+
+    1. Marcador [[Mn]] que não existe no original (o modelo copiou o exemplo do prompt no lugar
+       de "[1]" ou "[10, 11]"): volta a ser a citação do original que sumiu, na ordem; sem citação
+       sobrando, sai do texto.
+    2. Colchete dobrado ("[[1–5]]", "[[1], [14]]") volta ao colchete simples do original."""
+    alertas = []
+    faltando = [c for c in CITACAO.findall(orig)]
+    for c in CITACAO.findall(trad):
+        if c in faltando:
+            faltando.remove(c)
+
+    def inventado(m):
+        if int(m.group(1)) < n_marcadores:
+            return m.group(0)
+        return faltando.pop(0) if faltando else ""
+
+    novo = HOLD.sub(inventado, trad)
+    if novo != trad:
+        alertas.append("marcador inventado pelo modelo trocado pela citação do original (conferir)")
+
+    def achatar(m):
+        dentro = re.sub(r"[\[\]]", "", m.group(0)).strip()
+        return f"[{dentro}]"
+
+    novo = CITACAO_DOBRADA.sub(achatar, novo)
+    return re.sub(r" +([.,;:])", r"\1", novo).rstrip(), alertas
+
+
 ABREV = re.compile(r"\b(?:et al|e\.g|i\.e|vs|Fig|Figs|Tab|Eq|No|cf|approx|ca|Dr|Prof|spp?)\.$", re.I)
 
 
@@ -465,8 +500,10 @@ def checar(orig: str, trad: str, glos) -> list[str]:
 
 # ───────────────────────── tradução ─────────────────────────
 SISTEMA_EXTRA = (
-    "\n\nO texto é Markdown. Marcadores como [[M3]] representam fórmulas ou figuras: copie-os "
-    "exatamente, no mesmo lugar da frase, sem traduzir nem alterar. Preserve títulos (#), negrito, "
+    "\n\nO texto é Markdown. Os marcadores entre colchetes duplos que aparecerem no texto representam "
+    "fórmulas ou figuras: copie-os exatamente, no mesmo lugar da frase, sem traduzir nem alterar, e "
+    "nunca crie marcador que não esteja no original. Chamadas de citação como [12] ou [3, 4] ficam "
+    "exatamente como no original, com colchete simples. Preserve títulos (#), negrito, "
     "listas e tabelas com '|' (mesmo número de colunas). Não traduza nomes de autores, siglas de "
     "instrumentos, nem unidades."
 )
@@ -514,10 +551,9 @@ def traduzir_bloco(orig: str, sistema: str, glos, dica: str = "") -> tuple[str, 
         except ErroSaida as exc:  # entra com alerta (vai para o arquivo de revisão); não para o artigo
             partes.append(exc.saida or p)
             recusas.append(f"tradução recusada pela checagem: {exc}")
-    saida = restaurar(" ".join(partes), lista)
-    with reservar("checagem de sentido", GRANDE):  # bge-m3 cabe ao lado do qwen já carregado
-        sentido = checar_sentido(orig, saida)
-    return saida, recusas + checar(orig, saida, glos) + sentido
+    saida, avisos_cit = consertar_citacoes(orig, restaurar(" ".join(partes), lista), len(lista))
+    sentido = checar_sentido(orig, saida)  # bge-m3 na CPU: não ocupa a GPU
+    return saida, recusas + avisos_cit + checar(orig, saida, glos) + sentido
 
 
 def _hash(texto: str) -> str:

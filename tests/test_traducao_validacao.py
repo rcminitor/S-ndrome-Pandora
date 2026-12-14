@@ -161,3 +161,19 @@ def test_tabela_tem_teto_de_tokens_maior():
         tl._chamar("x" * len(tabela), "s")
     t, p = (c.kwargs["json"]["options"]["num_predict"] for c in post.call_args_list)
     assert t >= len(tabela) * 0.9 > p
+
+
+def test_marcador_inventado_volta_a_ser_a_citacao_do_original():
+    trad, alertas = ta.consertar_citacoes("studies [10, 11], but claims [12].", "estudos [[M3]], mas [[M3]].", 0)
+    assert trad == "estudos [10, 11], mas [12]."
+    assert alertas
+
+
+def test_marcador_inventado_sem_citacao_sai_e_marcador_real_fica():
+    assert ta.consertar_citacoes("non-standard", "não padronizados [[M3]]", 0)[0] == "não padronizados"
+    assert ta.consertar_citacoes("formula $x$ [2].", "fórmula [[M0]] [2].", 1) == ("fórmula [[M0]] [2].", [])
+
+
+def test_citacao_com_colchete_dobrado_volta_ao_simples():
+    trad, alertas = ta.consertar_citacoes("surgeon [1, 14]; studies [1–5].", "veterinário [[1], [14]]; estudos [[1–5]].", 0)
+    assert trad == "veterinário [1, 14]; estudos [1–5]." and alertas == []
