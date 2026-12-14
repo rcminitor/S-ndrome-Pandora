@@ -255,3 +255,13 @@ primary accession cases = casos de atendimento primário
 referral cases = casos encaminhados
 seasonality = sazonalidade
 nervous disposition = temperamento nervoso
+
+# --- Da revisão de sanchezvizcaino2017 (VALIDADO pelo Romulo em 14/12/2026; crossbred = SRD por decisão dele)
+Great Britain = Grã-Bretanha
+neutering = castração
+crossbred = sem raça definida (SRD)
+microchipped = com microchip
+electronic health records = prontuários eletrônicos
+Index of Multiple Deprivation = Índice de Privação Múltipla
+veterinary surgeon = médico-veterinário
+veterinary practice = clínica veterinária
