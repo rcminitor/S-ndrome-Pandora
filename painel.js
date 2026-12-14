@@ -898,6 +898,17 @@
     return { url: 'https://scholar.google.com/scholar?q=' + encodeURIComponent(titulo), rotulo: 'Buscar o artigo ↗' };
   }
 
+  // Artigo em inglês com tradução no Drive privado (dados_traducoes.js): abre a tradução.
+  // Só os artigos em inglês têm entrada lá; os demais continuam abrindo o PDF original.
+  const ID_DRIVE = /^[A-Za-z0-9_-]{20,}$/;
+  function traducaoDrive(caminho) {
+    const alvo = String(caminho || '').replace(/\\/g, '/');
+    const itens = (window.DADOS_TRADUCOES && window.DADOS_TRADUCOES.itens) || [];
+    const t = itens.find((i) => `${i.pasta}/${i.nome}.pdf` === alvo);
+    return t && ID_DRIVE.test(String(t.traducao || '')) ? t.traducao : '';
+  }
+  window.traducaoDoPdf = traducaoDrive;   // usado pelo botão do Acervo (app.js)
+
   const PDFS = window.DADOS_PDFS || [];
   let pdfPasta = 'Todas', pdfTexto = '';
   function renderPdfs() {
@@ -910,7 +921,7 @@
     $('#pdfLista').innerHTML = Object.entries(grupos).map(([g, itens]) => `
       <div class="content-card"><h3 class="card-title">${esc(g)} <small class="pn-muted">(${itens.length})</small></h3>
       <div class="pn-pdfs">${itens.map((d) => `<div class="pn-pdf"><span class="pn-pdf-ico">PDF</span><div><strong>${esc(d.nome)}</strong><small>${fmt(d.kb / 1024)} MB</small></div>
-        <div class="pn-actions"><button class="pn-btn pn-btn-sm" data-pdf="${esc(d.arquivo)}" data-nome="${esc(d.nome)}" type="button">Ler (painel local)</button></div></div>`).join('')}</div></div>`).join('') || '<p class="pn-muted">Nenhum PDF encontrado.</p>';
+        <div class="pn-actions"><button class="pn-btn pn-btn-sm" data-pdf="${esc(d.arquivo)}" data-nome="${esc(d.nome)}" type="button">${traducaoDrive(d.arquivo) ? 'Ler tradução' : 'Ler (painel local)'}</button></div></div>`).join('')}</div></div>`).join('') || '<p class="pn-muted">Nenhum PDF encontrado.</p>';
     $('#pdfContagem').textContent = `${lista.length} de ${PDFS.length} PDFs`;
     if ($('#pdfBadge')) $('#pdfBadge').textContent = PDFS.length;
   }
@@ -921,6 +932,19 @@
     document.addEventListener('click', async (e) => {
       const b = e.target.closest('[data-pdf]'); if (!b) return;
       const { pdf, nome } = b.dataset;
+      const idTrad = b.dataset.versao === 'original' ? '' : traducaoDrive(pdf);
+      const orig = $('#pdfOriginal');
+      if (orig) { orig.hidden = !idTrad; orig.dataset.pdf = pdf; orig.dataset.nome = nome; }
+      if ($('#pdfAvisoTrad')) $('#pdfAvisoTrad').hidden = !idTrad;
+      if (idTrad) {
+        $('#pdfTitulo').textContent = `${nome} · tradução`;
+        $('#pdfNovaAba').href = `https://drive.google.com/file/d/${idTrad}/view`;
+        $('#pdfFrame').removeAttribute('srcdoc');
+        $('#pdfFrame').src = `https://drive.google.com/file/d/${idTrad}/preview`;
+        if ($('#pdfTraducao')) $('#pdfTraducao').hidden = true;
+        abrirModal('modalPdf');
+        return;
+      }
       if (!(await painelLocalLigado())) {
         const pub = linkPublico(pdf, nome);
         toast('O PDF fica só no seu cofre. Ligue o Painel de Estudo no PC para ler aqui.');

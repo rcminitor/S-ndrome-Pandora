@@ -320,6 +320,8 @@ async function abrir(id) {
   atual = lista.find((i) => i.id === id);
   listar();
   const jaLi = atual.reg && atual.reg.humano;
+  // Artigo em inglês com tradução no Drive: a leitura abre a tradução; o original fica a um clique
+  const tradPdf = /^https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/view$/.test(atual.traducao_pdf || '') ? atual.traducao_pdf : '';
   const mover = aba === 'ler' ? '<button class="btn ok" id="bEuLi" type="button">✓ Eu li este artigo</button>'
     : aba === 'lido' ? `${jaLi ? '' : '<button class="btn ok" id="bEuLi" type="button">✓ Eu li este artigo</button>'}<button class="btn" id="bMover" type="button">↩ Voltar para Para ler</button>`
     : '<button class="btn" id="bCopiar" type="button">Copiar para Para ler</button>';
@@ -332,9 +334,9 @@ async function abrir(id) {
         <option value="1">Citações: nível 1</option><option value="2">Citações: nível 2</option><option value="0">Sem seguir citações</option>
       </select>
       <label class="status"><input type="checkbox" id="oSemIA"> sem triagem por IA (0 token)</label>
-      <a class="btn" href="/pdf?id=${encodeURIComponent(atual.id)}" target="_blank" rel="noopener">Abrir PDF ↗</a>
+      ${tradPdf ? `<a class="btn" href="${esc(tradPdf)}" target="_blank" rel="noopener">Ler tradução ↗</a>` : ''}
+      <a class="btn" href="/pdf?id=${encodeURIComponent(atual.id)}" target="_blank" rel="noopener">${tradPdf ? 'PDF original (inglês) ↗' : 'Abrir PDF ↗'}</a>
       ${atual.traducao ? `<a class="btn" href="/traducao?id=${encodeURIComponent(atual.id)}" target="_blank" rel="noopener">Original × tradução ↗</a>` : ''}
-      ${atual.traducao_pdf && /^https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/view$/.test(atual.traducao_pdf) ? `<a class="btn" href="${esc(atual.traducao_pdf)}" target="_blank" rel="noopener">Ler tradução (PDF) ↗</a>` : ''}
       ${mover}
     </div>
     <div id="euLiBox" class="euli" hidden>
@@ -349,6 +351,7 @@ async function abrir(id) {
       <span class="status" id="stCart"></span>
     </div>
     <div class="acoes" id="histBox" hidden><span class="status">Leituras da IA guardadas:</span><select class="btn" id="oVersao" aria-label="Versão da leitura"></select></div>
+    ${tradPdf ? `<details open><summary>Tradução nesta tela <small>(para leitura; antes de citar, confira no original)</small></summary><iframe loading="lazy" src="${esc(tradPdf.replace(/\/view$/, '/preview'))}" title="Tradução em português" style="width:100%;height:650px;border:0"></iframe></details>` : ''}
     <details><summary>PDF original nesta tela</summary><iframe loading="lazy" src="/pdf?id=${encodeURIComponent(atual.id)}" title="PDF original" style="width:100%;height:650px;border:0"></iframe></details>
     <section class="card" id="materiais"><h3>Materiais deste artigo</h3><a class="btn" href="/notebooklm?artigo=${encodeURIComponent(atual.id)}" target="_blank" rel="noopener">Consultar no NotebookLM</a><button class="btn" id="atualizarMateriais">Atualizar materiais</button><div id="audiosArtigo"></div><div id="consultasArtigo"></div><pre id="consultaArtigo" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></section>
     <div id="job" hidden><p class="status" id="jobSt"></p><div class="log" id="jobLog"></div></div>

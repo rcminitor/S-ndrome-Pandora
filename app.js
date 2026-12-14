@@ -699,6 +699,7 @@ function renderDrawerView(article) {
         pdfBtn.style.display = 'inline-flex';
         pdfBtn.dataset.pdf = caminhoReal;
         pdfBtn.dataset.nome = article.titulo || '#' + article.codigo;
+        pdfBtn.textContent = window.traducaoDoPdf && window.traducaoDoPdf(caminhoReal) ? 'Ler tradução ↗' : 'Abrir PDF ↗';
         pdfBtn.onclick = null;
       } else {
         // PDF não está no repositório: oculta o botão
