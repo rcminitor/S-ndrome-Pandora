@@ -195,16 +195,6 @@ def processar_arquivo(path: Path):
         destino.write_text(f"# Fichamento: {path.stem}\n\n{resumo}\n", encoding="utf-8")
         print(f"[OK] Salvo em {destino.relative_to(ROOT)}")
 
-    elif pasta_pai == "para_traduzir":
-        print(f"[GPU] Traduzindo {path.name}...")
-        traducao = ask_gpu(
-            f"Se o texto estiver em Português, traduza para Inglês acadêmico. Se estiver em Inglês, traduza para Português técnico. Devolva apenas a tradução.\n\n{texto}"
-        )
-        destino = MEMORIA_DIR / "traducoes" / f"{path.stem}_traduzido.md"
-        destino.parent.mkdir(parents=True, exist_ok=True)
-        destino.write_text(traducao + "\n", encoding="utf-8")
-        print(f"[OK] Salvo em {destino.relative_to(ROOT)}")
-
     elif pasta_pai == "logs_chats":
         print(f"[GPU] Curando log {path.name}...")
         curadoria = ask_gpu(
@@ -232,7 +222,7 @@ class InboxHandler(FileSystemEventHandler):
 
 
 def monitorar():
-    for sub in ["para_resumir", "para_traduzir", "logs_chats"]:
+    for sub in ["para_resumir", "logs_chats"]:
         (INBOX_DIR / sub).mkdir(parents=True, exist_ok=True)
     observer = Observer()
     observer.schedule(InboxHandler(), str(INBOX_DIR), recursive=True)

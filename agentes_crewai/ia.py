@@ -28,7 +28,6 @@ PAPEIS = {
     "forte": ("MODELO_TUTOR", "RESERVA_MODELO_FORTE"),
     "orientador": ("MODELO_ORIENTADOR", "RESERVA_MODELO_FORTE"),
     "barato": ("MODELO_BARATO", "RESERVA_MODELO_BARATO"),
-    "tradutor": ("MODELO_TRADUTOR", "RESERVA_MODELO_BARATO"),
 }
 PADRAO_RESERVA = {
     "RESERVA_MODELO_FORTE": "anthropic/claude-sonnet-5",

@@ -13,8 +13,7 @@ Abre no navegador (http://localhost:8765) e roda os agentes no seu PC:
   • Rotinas    — enquanto o painel está ligado: backup do cofre no GitHub privado
                 a cada 15 dias (backup_cofre.py) e resumo da semana toda segunda, por e-mail
                 e em Notas\\Resumos semanais (resumo_semanal.py).
-  • Para ler  — clique num PDF: o agente lê, traz só o relevante (traduzido na
-                íntegra), mostra as citações e baixa os artigos citados de acesso
+  • Para ler  — clique num PDF: o agente lê, traz só o relevante, mostra as citações e baixa os artigos citados de acesso
                 aberto para "1_Para_ler\\<artigo> - citados".
   • Lidos     — o que você marcou como lido (o PDF e a leitura vão para 2_Lido).
   • Acervo    — os PDFs do cofre (PDF\\...). Não são movidos: "Copiar para Para ler"
@@ -503,8 +502,8 @@ def analisar():
            "--relatorio-dir", str(pdf.parent),
            "--profundidade", str(int(d.get("profundidade", 1))),
            "--baixar", d.get("baixar", "relevantes")]
-    if d.get("sem_traducao"):
-        cmd.append("--sem-traducao")
+    if d.get("sem_triagem_ia"):
+        cmd.append("--sem-triagem-ia")
     chave = pdf.resolve()
     with TRAVA_ANALISES:
         if chave in ANALISES_ATIVAS:
@@ -520,7 +519,7 @@ def analisar():
         ok = False
         iniciado = False
         try:
-            REG.ia_inicio(pdf, {"profundidade": int(d.get("profundidade", 1)), "sem_traducao": bool(d.get("sem_traducao"))})
+            REG.ia_inicio(pdf, {"profundidade": int(d.get("profundidade", 1)), "sem_triagem_ia": bool(d.get("sem_triagem_ia"))})
             iniciado = True
             with subprocess.Popen(cmd, cwd=AGENTES, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                   text=True, encoding="utf-8", errors="replace",

@@ -331,7 +331,7 @@ async function abrir(id) {
       <select class="btn" id="oProf" aria-label="Profundidade das citações">
         <option value="1">Citações: nível 1</option><option value="2">Citações: nível 2</option><option value="0">Sem seguir citações</option>
       </select>
-      <label class="status"><input type="checkbox" id="oSemTrad"> sem tradução (0 token)</label>
+      <label class="status"><input type="checkbox" id="oSemIA"> sem triagem por IA (0 token)</label>
       <a class="btn" href="/pdf?id=${encodeURIComponent(atual.id)}" target="_blank" rel="noopener">Abrir PDF ↗</a>
       ${atual.traducao ? `<a class="btn" href="/traducao?id=${encodeURIComponent(atual.id)}" target="_blank" rel="noopener">Original × tradução ↗</a>` : ''}
       ${mover}
@@ -410,7 +410,7 @@ async function carregarMateriais(id) {
 async function ler() {
   $('#bLer').disabled = true;
   $('#job').hidden = false;
-  const job = await api('/api/analisar', { id: atual.id, profundidade: +$('#oProf').value, sem_traducao: $('#oSemTrad').checked });
+  const job = await api('/api/analisar', { id: atual.id, profundidade: +$('#oProf').value, sem_triagem_ia: $('#oSemIA').checked });
   const nome = job.arquivo;
   const tick = async () => {
     const j = await api('/api/job/' + job.id);

@@ -12,8 +12,9 @@ pytest.importorskip("msvcrt", reason="tradutor do painel_ia só roda no Windows"
 pytest.importorskip("requests")
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "painel_ia"))
-import traduzir_lote as tl  # noqa: E402
 import traduzir_artigo as ta  # noqa: E402
+
+tl = ta  # o motor (antes em traduzir_lote.py) agora mora em traduzir_artigo.py
 
 ORIG = "Cats with idiopathic cystitis showed higher stress scores than healthy controls. " * 4
 PT = "Gatos com cistite idiopática mostraram escores de estresse mais altos que os controles saudáveis. " * 4
@@ -109,24 +110,6 @@ def test_bloco_recusado_entra_com_alerta_sem_parar_o_artigo():
         trad, alertas = ta.traduzir_bloco("Smith J. (2020). A title.", "s", [])
     assert trad == "Smith J. (2020). A title."
     assert any("recusada" in a for a in alertas)
-
-
-def test_pagina_recusada_nao_para_o_pdf(tmp_path, monkeypatch):
-    monkeypatch.setattr(tl, "SAIDA", tmp_path)
-    monkeypatch.setattr(tl, "extrair_paginas_pdf", lambda pdf: [(1, "References page"), (2, "Body page")])
-    respostas = iter([tl.ErroSaida("a resposta continua em inglês", ""), "Página do corpo"])
-
-    def falso(texto, sistema):
-        r = next(respostas)
-        if isinstance(r, Exception):
-            raise r
-        return r
-
-    monkeypatch.setattr(tl, "traduzir_pagina_com_reset", falso)
-    msg = tl.traduzir_pdf(tmp_path / "artigo.pdf", "s")
-    texto = (tmp_path / "artigo.md").read_text(encoding="utf-8")
-    assert msg.startswith("ok, 2 páginas novas")
-    assert "recusada pela checagem" in texto and "References page" in texto and "Página do corpo" in texto
 
 
 def test_descarregar_ollama_esvazia_todos_os_modelos():

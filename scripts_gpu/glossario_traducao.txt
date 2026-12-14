@@ -1,5 +1,5 @@
 # Glossário de tradução (um termo por linha: origem = destino)
-# Linhas com # são ignoradas. Usado por painel_ia\traduzir_lote.py e scripts_gpu\servidor_mcp.py.
+# Linhas com # são ignoradas. Usado por painel_ia\traduzir_artigo.py (o único tradutor).
 # Base: a forma que o próprio cofre mais usa (Fichamentos, Notas, Fontes), contada em 11/12/2026.
 # VALIDADO pelo Romulo em 11/12/2026. Termos em inglês mantidos de propósito são decisão dele.
 

@@ -137,17 +137,16 @@ def main() -> None:
     if provedor == "omniroute":
         m = f"openai/{modelo_omni}"
         novos.update({"LLM_BASE_URL": "http://localhost:20128/v1", "MODELO_TUTOR": m,
-                      "MODELO_BARATO": m, "MODELO_TRADUTOR": m})
+                      "MODELO_BARATO": m})
     elif provedor == "gemini":                         # os mesmos modelos do seu combo no OmniRoute
         novos.update({"LLM_BASE_URL": GEMINI_URL, "MODELO_TUTOR": "openai/gemini-3.8-flash",
-                      "MODELO_TRADUTOR": "openai/gemini-3.8-flash", "MODELO_BARATO": "openai/gemini-3.5-flash-lite"})
+                      "MODELO_BARATO": "openai/gemini-3.5-flash-lite"})
     elif provedor == "openai":                         # troque os nomes no .env se preferir outros modelos
         novos.update({"LLM_BASE_URL": "", "MODELO_TUTOR": "openai/gpt-4.1-mini",
-                      "MODELO_TRADUTOR": "openai/gpt-4.1-mini", "MODELO_BARATO": "openai/gpt-4.1-nano"})
+                      "MODELO_BARATO": "openai/gpt-4.1-nano"})
     else:                                              # chave paga da Anthropic: volta aos modelos Claude
         novos.update({"LLM_BASE_URL": "", "MODELO_TUTOR": "anthropic/claude-sonnet-5",
-                      "MODELO_BARATO": "anthropic/claude-haiku-4-5-20251001",
-                      "MODELO_TRADUTOR": "anthropic/claude-haiku-4-5-20251001"})
+                      "MODELO_BARATO": "anthropic/claude-haiku-4-5-20251001"})
     if novos["PASTA_ESTUDO"] and not Path(novos["PASTA_ESTUDO"]).exists():
         print(f"Aviso: a pasta {novos['PASTA_ESTUDO']} ainda não existe; ela será criada no primeiro download.")
 

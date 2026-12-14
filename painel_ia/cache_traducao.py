@@ -29,8 +29,7 @@ def gravar_cache(cache: dict) -> None:
 
 
 def chave(texto: str) -> str:
-    from traduzir_artigo import MODELO
-    from traduzir_lote import ler_glossario
+    from traduzir_artigo import MODELO, ler_glossario
     return hashlib.sha256(f"{VERSAO}\n{MODELO}\n{ler_glossario()}\n{texto}".encode("utf-8")).hexdigest()
 
 
@@ -107,8 +106,7 @@ def _traduzir_texto(texto: str, sistema: str, glos) -> tuple[str, list[str]]:
 
 def traduzir(texto: str, cache: dict | None = None) -> tuple[str, list[str], bool]:
     """Devolve (tradução, alertas, veio_do_cache). Grava no cache ao traduzir."""
-    from traduzir_artigo import SISTEMA_EXTRA, pares_glossario
-    from traduzir_lote import ler_glossario, montar_sistema
+    from traduzir_artigo import SISTEMA_EXTRA, ler_glossario, montar_sistema, pares_glossario
     cache = ler_cache() if cache is None else cache
     k = chave(texto)
     if k in cache:

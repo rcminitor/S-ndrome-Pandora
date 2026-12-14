@@ -252,7 +252,7 @@ def traduzir_trechos(req: TraduzirReq):
     if not info["ollama_online"]:
         raise HTTPException(status_code=503, detail="Ollama offline.")
 
-    # Etapa 1 (GPU) com cache; o lote noturno (traduzir_noturno.py) enche o mesmo cache.
+    # Etapa 1 (GPU) com cache; o motor é o do traduzir_artigo.py.
     from traduzir_artigo import MODELO
     traducoes, alertas_lista = [], []
     for t in req.trechos:

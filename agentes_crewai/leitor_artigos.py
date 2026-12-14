@@ -7,9 +7,8 @@ Para cada PDF:
      sobrescritas em marcadores [5,6] (sem IA, 0 token).
   2. Separa os trechos relevantes à tese: filtro por palavras-chave (0 token)
      + triagem opcional por IA (modelo barato, só IDs de volta).
-  3. Traduz INTEGRALMENTE cada trecho relevante (sem resumir nem cortar).
-     Confere se a tradução não ficou curta demais e marca possível omissão.
-     Os trechos não traduzidos continuam no relatório, em inglês — nada some.
+  3. Não traduz: a tradução do artigo inteiro é feita só por painel_ia/traduzir_artigo.py
+     (GPU local, <nome>.traducao.md ao lado do PDF); o relatório aponta para ela quando existe.
   4. Mostra quem o autor citou em cada trecho e monta a lista de referências.
   5. Localiza cada referência citada (DOI → Crossref/OpenAlex) e baixa o PDF
      SOMENTE quando existe versão legal de acesso aberto (OpenAlex/Unpaywall).
@@ -21,7 +20,6 @@ Uso (dentro de agentes_crewai):
     python leitor_artigos.py "C:\\...\\artigo.pdf"
     python leitor_artigos.py artigo.pdf --profundidade 2
     python leitor_artigos.py artigo.pdf --baixar todos      (todas as refs, não só as dos trechos relevantes)
-    python leitor_artigos.py artigo.pdf --sem-traducao       (só citações e downloads, 0 token)
     python leitor_artigos.py artigo.pdf --simular            (mostra trechos e custo estimado, sem IA e sem rede)
 
 Configuração: .env desta pasta (ver .env.exemplo).
@@ -51,7 +49,6 @@ CACHE = AQUI / ".cache"
 SAIDAS = AQUI / "saidas"
 
 CFG = {
-    "MODELO_TRADUTOR": "anthropic/claude-haiku-4-5-20251001",
     "MODELO_BARATO": "anthropic/claude-haiku-4-5-20251001",
     "LLM_BASE_URL": "",
     "LLM_API_KEY": "",
@@ -59,8 +56,6 @@ CFG = {
     "EMAIL_CONTATO": "",           # pedido educado das APIs Crossref/OpenAlex/Unpaywall
     "PASTA_ESTUDO": "",             # onde salvar os PDFs baixados (padrão: agentes_crewai/biblioteca)
     "MAX_DOWNLOADS": "15",
-    "LOTE_CHARS": "3500",
-    "MAX_TOKENS_TRADUTOR": "2500",
     **{k: v for k, v in dotenv_values(AQUI / ".env").items() if v is not None},
 }
 
@@ -84,8 +79,6 @@ class Trecho:
     texto: str
     pontos: int = 0
     citacoes: list[str] = field(default_factory=list)   # rótulos: "5", "Casey 2009"
-    traducao: str = ""
-    alerta: str = ""
 
 
 def sem_acento(t: str) -> str:
@@ -250,7 +243,7 @@ def ligar_citacoes(trechos: list[Trecho], refs: list[Referencia]) -> None:
         t.citacoes = vistos
 
 
-# ============================================================ 3. relevância e tradução
+# ============================================================ 3. relevância
 def pontuar(trechos: list[Trecho]) -> None:
     for t in trechos:
         baixo = sem_acento(t.texto)
@@ -259,15 +252,6 @@ def pontuar(trechos: list[Trecho]) -> None:
 
 class Selecao(BaseModel):
     ids: list[int]
-
-
-class ItemTraduzido(BaseModel):
-    id: int
-    traducao: str
-
-
-class Lote(BaseModel):
-    itens: list[ItemTraduzido]
 
 
 def _llm(papel: str, max_tokens: int):
@@ -289,9 +273,6 @@ TRIADOR = ("Você é pesquisador da Síndrome de Pandora em felinos: cistite idi
 _nucleos = re.search(r"Os dois núcleos:(.*)", contexto_cofre.regras(), re.S)
 if _nucleos:                                   # os dois núcleos do cofre orientam a triagem
     TRIADOR += "\nA tese se organiza em dois núcleos:" + _nucleos.group(1)[:900]
-TRADUTOR = ("Você é tradutor técnico de Medicina Veterinária. Traduz para o português do Brasil de forma INTEGRAL "
-            "e fiel: não resume, não explica, não corta frases, mantém números, unidades, valores de p, siglas na "
-            "primeira ocorrência e marcadores de citação como [5,6] ou (Casey et al., 2009) exatamente onde estão.")
 
 
 def triagem_ia(cands: list[Trecho]) -> tuple[set[int], int]:
@@ -306,43 +287,6 @@ def triagem_ia(cands: list[Trecho]) -> tuple[set[int], int]:
 
     ids, tokens = _cache("triagem|" + CFG["MODELO_BARATO"] + lista, lambda: ia.com_reserva(CFG, gerar, "triagem"))
     return set(ids), tokens
-
-
-def traduzir(sel: list[Trecho]) -> int:
-    teto, lotes, atual = int(CFG["LOTE_CHARS"]), [], []
-    for t in sel:
-        if atual and sum(len(x.texto) for x in atual) + len(t.texto) > teto:
-            lotes.append(atual); atual = []
-        atual.append(t)
-    if atual:
-        lotes.append(atual)
-
-    total = 0
-    for i, lote in enumerate(lotes, 1):
-        corpo = "\n\n".join(f"<t id={t.id}>\n{t.texto}\n</t>" for t in lote)
-        pedido = (f"Traduza cada trecho abaixo, inteiro, para o português do Brasil.\n\n{corpo}\n\n"
-                  'Formato: {"itens": [{"id": 1, "traducao": "..."}]} com um item por trecho.')
-
-        def gerar():
-            obj, tok = ia.pedir_json(CFG, "tradutor", int(CFG["MAX_TOKENS_TRADUTOR"]), TRADUTOR, pedido, Lote)
-            return {str(x.id): x.traducao for x in obj.itens}, tok
-
-        try:
-            mapa, tok = _cache("trad|" + CFG["MODELO_TRADUTOR"] + corpo, lambda: ia.com_reserva(CFG, gerar, f"tradução, lote {i}"))
-        except Exception as e:
-            print(f"  ⚠ lote {i}/{len(lotes)} não traduzido ({type(e).__name__}: {str(e)[:160]})")
-            mapa, tok = {}, 0
-        total += tok
-        for t in lote:
-            t.traducao = mapa.get(str(t.id), "")
-            if not t.traducao:
-                t.alerta = "TRADUÇÃO NÃO RETORNADA — use o original"
-            elif len(t.traducao) < 0.75 * len(t.texto):
-                t.alerta = "tradução bem mais curta que o original: possível omissão, conferir"
-            elif t.citacoes and not all(c.split()[0] in t.traducao for c in t.citacoes if c[:1].isalpha()):
-                t.alerta = "algum marcador de citação sumiu na tradução, conferir"
-        print(f"  lote {i}/{len(lotes)} {'traduzido' if mapa else 'sem tradução'}")
-    return total
 
 
 # ============================================================ 4. localizar e baixar
@@ -456,17 +400,16 @@ def relatorio(pdf: Path, trechos: list[Trecho], sel_ids: set[int], refs: list[Re
     slug = re.sub(r"[^a-z0-9]+", "-", sem_acento(pdf.stem))[:60].strip("-")
     L = [f"# Leitura — {pdf.name}", "",
          f"Gerado em {datetime.now():%d/%m/%Y %H:%M} · {len(trechos)} parágrafos · {len(sel_ids)} relevantes · "
-         f"{sum(1 for t in trechos if t.traducao)} traduzidos · "
          f"{len(refs)} referências · tokens: {tokens}", "",
-         "> Tradução automática para estudo. Página = página do PDF. Antes de citar na tese, confira no original.",
+         "> Página = página do PDF. Antes de citar na tese, confira no original.",
+         *(["> Tradução do artigo inteiro: `" + pdf.stem + ".traducao.md` (ao lado do PDF)."]
+           if pdf.with_name(pdf.stem + ".traducao.md").exists() else []),
          "> ⟨?⟩ = símbolo que o PDF não deixa ler (em geral <, ≤, ± ou µ): confira no PDF.", "",
-         "## Trechos relevantes (original + tradução integral)", ""]
+         "## Trechos relevantes", ""]
     for t in trechos:
         if t.id not in sel_ids:
             continue
-        L += [f"### Trecho {t.id} — p. {t.pagina}", "", "> " + t.texto, "", t.traducao or "_(sem tradução)_", ""]
-        if t.alerta:
-            L += [f"⚠️ {t.alerta}", ""]
+        L += [f"### Trecho {t.id} — p. {t.pagina}", "", "> " + t.texto, ""]
         if t.citacoes:
             L.append("**O autor cita aqui:**")
             for c in t.citacoes:
@@ -484,7 +427,7 @@ def relatorio(pdf: Path, trechos: list[Trecho], sel_ids: set[int], refs: list[Re
     L += ["## Árvore de citações", "",
           f"Nível 0 = referências do artigo; abaixo, quem cada artigo baixado citou (profundidade {prof}).", "",
           md_arvore(refs) or "_Nenhuma referência extraída._", "",
-          "## Trechos não traduzidos (mantidos no original — nada foi retirado)", ""]
+          "## Demais trechos (nada foi retirado)", ""]
     for t in trechos:
         if t.id not in sel_ids:
             L += [f"<details><summary>Trecho {t.id} — p. {t.pagina}</summary>", "", t.texto, "", "</details>", ""]
@@ -499,11 +442,10 @@ def relatorio(pdf: Path, trechos: list[Trecho], sel_ids: set[int], refs: list[Re
 
 # ============================================================ principal
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Lê, traduz o relevante e segue as citações de um artigo")
+    ap = argparse.ArgumentParser(description="Lê o relevante e segue as citações de um artigo")
     ap.add_argument("pdf")
     ap.add_argument("--profundidade", type=int, default=1, help="0 = só o artigo; 1 = + quem ele citou; 2 = + quem esses citaram")
     ap.add_argument("--baixar", choices=["relevantes", "todos", "nenhum"], default="relevantes")
-    ap.add_argument("--sem-traducao", action="store_true")
     ap.add_argument("--sem-triagem-ia", action="store_true", help="usa só palavras-chave (0 token)")
     ap.add_argument("--simular", action="store_true")
     ap.add_argument("--destino", help="pasta onde salvar os artigos citados baixados (substitui PASTA_ESTUDO)")
@@ -515,7 +457,7 @@ def main() -> None:
         sys.exit(f"Arquivo não encontrado: {pdf}")
     trechos, bruto = extrair(pdf)
     if not trechos:
-        sys.exit("O PDF não tem camada de texto (é imagem). Faça OCR antes — não vou traduzir por suposição.")
+        sys.exit("O PDF não tem camada de texto (é imagem). Faça OCR antes — não vou ler por suposição.")
     refs = separar_referencias(bruto)
     ligar_citacoes(trechos, refs)
     marcar_acervo(refs)
@@ -526,8 +468,7 @@ def main() -> None:
 
     tokens = 0
     if a.simular:
-        chars = sum(len(t.texto) for t in cands)
-        print(f"Estimativa: triagem ≈ {len(cands) * 100} tokens · tradução ≈ {chars // 4 * 2 + 400 * (chars // int(CFG['LOTE_CHARS']) + 1)} tokens")
+        print(f"Estimativa: triagem ≈ {len(cands) * 100} tokens")
         for t in cands[:8]:
             print(f"  [{t.id}] p.{t.pagina} ({t.pontos} termos) cita {t.citacoes[:6]}: {t.texto[:110]}…")
         for r in refs[:5]:
@@ -535,15 +476,13 @@ def main() -> None:
         return
 
     sel_ids = {t.id for t in cands}
-    if not a.sem_traducao and not a.sem_triagem_ia and cands:
+    if not a.sem_triagem_ia and cands:
         try:
             ids, tok = triagem_ia(cands)
             tokens += tok
             sel_ids = ids & sel_ids or sel_ids
         except Exception as e:
             print(f"  ⚠ triagem por IA falhou ({type(e).__name__}); seguindo só com as palavras-chave da tese")
-    if not a.sem_traducao:
-        tokens += traduzir([t for t in trechos if t.id in sel_ids])
 
     if a.baixar != "nenhum" and a.profundidade > 0:
         if a.destino:
