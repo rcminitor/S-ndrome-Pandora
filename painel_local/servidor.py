@@ -60,6 +60,7 @@ from retirar_fonte import ErroRetirada, RetiradorFonte  # noqa: E402
 from acervo import auditar  # noqa: E402
 from publicar_acervo import ErroPublicacao, PublicadorAcervo  # noqa: E402
 import ia  # noqa: E402
+import traducoes  # noqa: E402
 import contexto_cofre  # noqa: E402
 
 CFG = orientador.CFG
@@ -274,6 +275,9 @@ def seguro(rel: str, *raizes: Path) -> Path:
     abort(404)
 
 
+TRADUCOES_PDF = traducoes.carregar(RAIZ)     # nome do PDF -> tradução em PDF no Drive privado
+
+
 def listar_pdfs(raiz: Path, rotulo: str) -> list[dict]:
     if not raiz.exists():
         return []
@@ -289,6 +293,7 @@ def listar_pdfs(raiz: Path, rotulo: str) -> list[dict]:
             "kb": round(pdf.stat().st_size / 1024),
             "leitura": pdf.with_name(pdf.stem + ".leitura.md").exists(),
             "traducao": pdf.with_name(pdf.stem + ".traducao.md").exists(),
+            "traducao_pdf": TRADUCOES_PDF.get(pdf.stem),
             "citado": " - citados" in str(rel.parent),
             "reg": REG.resumo(pdf.stem),
             "cartoes": cont.get(pdf.stem, 0),

@@ -1,0 +1,60 @@
+"""Traduções na aba Estudo: só links para o Drive privado, nunca o texto dos artigos."""
+import json
+import re
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RAIZ / "painel_local"))
+import traducoes  # noqa: E402
+
+ID_DRIVE = re.compile(r"^[A-Za-z0-9_-]{20,}$")
+
+
+def ler_js(nome, variavel):
+    texto = (RAIZ / nome).read_text(encoding="utf-8-sig")
+    prefixo = f"window.{variavel} ="
+    return json.loads(texto[texto.index(prefixo) + len(prefixo):].strip().removesuffix(";"))
+
+
+class TraducoesTeste(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.dados = ler_js("dados_traducoes.js", "DADOS_TRADUCOES")
+        cls.pdfs = {(p["pasta"], p["nome"]) for p in ler_js("dados_pdfs.js", "DADOS_PDFS")}
+
+    def test_cada_traducao_aponta_para_um_pdf_do_acervo(self):
+        itens = self.dados["itens"]
+        self.assertGreater(len(itens), 0)
+        self.assertEqual(set(), {(i["pasta"], i["nome"]) for i in itens} - self.pdfs)
+        self.assertEqual(len(itens), len({i["nome"] for i in itens}))
+
+    def test_so_ids_do_drive_sem_texto_nem_links(self):
+        permitidas = {"pasta", "nome", "traducao", "original"}
+        for i in self.dados["itens"]:
+            self.assertEqual(set(), set(i) - permitidas, i["nome"])
+            self.assertRegex(i["traducao"], ID_DRIVE)
+            self.assertRegex(i.get("original", "x" * 20), ID_DRIVE)
+        for chave in ("pasta_drive", "glossario"):
+            self.assertRegex(self.dados[chave], ID_DRIVE)
+        self.assertNotIn("http", (RAIZ / "dados_traducoes.js").read_text(encoding="utf-8"))
+
+    def test_painel_local_monta_links_do_drive(self):
+        mapa = traducoes.carregar(RAIZ)
+        self.assertEqual(len(mapa), len(self.dados["itens"]))
+        self.assertTrue(all(u.startswith("https://drive.google.com/file/d/") and u.endswith("/view")
+                            for u in mapa.values()))
+        self.assertIsNone(traducoes.url_drive("javascript:alert(1)"))
+        with tempfile.TemporaryDirectory() as vazio:
+            self.assertEqual({}, traducoes.carregar(Path(vazio)))
+
+    def test_aba_estudo_carrega_as_traducoes(self):
+        html = (RAIZ / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="agTraducoes"', html)
+        self.assertLess(html.index("dados_traducoes.js"), html.index("traducoes.js?"))
+
+
+if __name__ == "__main__":
+    unittest.main()

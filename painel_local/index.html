@@ -291,7 +291,7 @@ function listar() {
   $('#lista').innerHTML = vis.length ? vis.map((i) => `
     <button class="item ${atual && atual.id === i.id ? 'on' : ''}" data-id="${esc(i.id)}" type="button">
       <span>${esc(i.nome)}</span>
-      <small>${i.fonte ? `<span class="selo cofre">#${esc(i.fonte.codigo)} · ${esc(i.fonte.status)}</span>` : ''}${i.leitura ? '<span class="selo ok">lido pelo agente</span>' : ''}${i.reg && i.reg.humano ? '<span class="selo ok">lido por você</span>' : ''}${i.citado ? '<span class="selo">citado</span>' : ''}${esc(i.pasta)} · ${i.kb} KB</small>
+      <small>${i.fonte ? `<span class="selo cofre">#${esc(i.fonte.codigo)} · ${esc(i.fonte.status)}</span>` : ''}${i.leitura ? '<span class="selo ok">lido pelo agente</span>' : ''}${i.reg && i.reg.humano ? '<span class="selo ok">lido por você</span>' : ''}${i.traducao_pdf ? '<span class="selo ok">traduzido</span>' : ''}${i.citado ? '<span class="selo">citado</span>' : ''}${esc(i.pasta)} · ${i.kb} KB</small>
     </button>`).join('') : '<div class="vazio">Nada aqui ainda.</div>';
 }
 
@@ -334,6 +334,7 @@ async function abrir(id) {
       <label class="status"><input type="checkbox" id="oSemIA"> sem triagem por IA (0 token)</label>
       <a class="btn" href="/pdf?id=${encodeURIComponent(atual.id)}" target="_blank" rel="noopener">Abrir PDF ↗</a>
       ${atual.traducao ? `<a class="btn" href="/traducao?id=${encodeURIComponent(atual.id)}" target="_blank" rel="noopener">Original × tradução ↗</a>` : ''}
+      ${atual.traducao_pdf && /^https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/view$/.test(atual.traducao_pdf) ? `<a class="btn" href="${esc(atual.traducao_pdf)}" target="_blank" rel="noopener">Ler tradução (PDF) ↗</a>` : ''}
       ${mover}
     </div>
     <div id="euLiBox" class="euli" hidden>
