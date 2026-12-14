@@ -21,7 +21,8 @@ from fichamentos import ler_fichamentos
 from guardiao_acervo import ler_json_js, validar_dados
 
 
-IGNORAR_PDF = {"_Versoes_a_comparar", "_Duplicatas_confirmadas", "_Entrada", "IA"}
+# "Traduções": PDFs traduzidos pelo Claude Duet; não são itens do acervo.
+IGNORAR_PDF = {"_Versoes_a_comparar", "_Duplicatas_confirmadas", "_Entrada", "IA", "Traduções"}
 STATUS_NAO_PUBLICAVEL = (
     "duplicata", "arquivo nao localizado", "arquivo corrompido", "ainda nao obtido",
     "retirado do acervo",

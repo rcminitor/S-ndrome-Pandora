@@ -170,12 +170,6 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/Relevantes",
-  "nome": "vehtari_2021_rhat",
-  "arquivo": "PDF/Relevantes/vehtari_2021_rhat.pdf",
-  "kb": 833
- },
- {
-  "pasta": "PDF/Relevantes",
   "nome": "Vehtari_2021_Rhat_Bayesian_Analysis",
   "arquivo": "PDF/Relevantes/Vehtari_2021_Rhat_Bayesian_Analysis.pdf",
   "kb": 2024
@@ -491,12 +485,6 @@ window.DADOS_PDFS = [
   "nome": "Human Perceptions of Cat-Cat Facial Signals",
   "arquivo": "PDF/Síndrome CIF/Human Perceptions of Cat-Cat Facial Signals.pdf",
   "kb": 725
- },
- {
-  "pasta": "PDF/Síndrome CIF",
-  "nome": "IFPB - Repositório Digital_ Manejo cat friendly_ implementação e avaliação em hospital veterinário sobre a percepção de médicos veterinários, graduandos e tutores",
-  "arquivo": "PDF/Síndrome CIF/IFPB - Repositório Digital_ Manejo cat friendly_ implementação e avaliação em hospital veterinário sobre a percepção de médicos veterinários, graduandos e tutores.pdf",
-  "kb": 1488
  },
  {
   "pasta": "PDF/Síndrome CIF",

@@ -177,3 +177,11 @@ def test_marcador_inventado_sem_citacao_sai_e_marcador_real_fica():
 def test_citacao_com_colchete_dobrado_volta_ao_simples():
     trad, alertas = ta.consertar_citacoes("surgeon [1, 14]; studies [1–5].", "veterinário [[1], [14]]; estudos [[1–5]].", 0)
     assert trad == "veterinário [1, 14]; estudos [1–5]." and alertas == []
+
+
+def test_traducao_duet_acha_nome_truncado(tmp_path, monkeypatch):
+    (tmp_path / "Review of applications of deep — tradução.pdf").write_bytes(b"")
+    monkeypatch.setattr(ta, "DUET", tmp_path)
+    achado = ta.traducao_duet(Path("PDF/x/Review of applications of deep learning in cats.pdf"))
+    assert achado and achado.name.startswith("Review of applications")
+    assert ta.traducao_duet(Path("PDF/x/Outro artigo.pdf")) is None

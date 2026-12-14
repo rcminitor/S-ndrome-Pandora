@@ -41,7 +41,7 @@ from porteiro_gpu import GRANDE, GpuOcupada, reservar
 MODELO = os.environ.get("PANDORA_TRAD_MODEL", "qwen3:14b")
 SAIDA = VAULT_DIR / "Traducoes_GPU"
 GLOSSARIO = Path(__file__).resolve().parent.parent / "scripts_gpu" / "glossario_traducao.txt"
-PASTAS_FORA = IGNORAR_PASTAS | {"_Lixeira_Duplicatas", "_Recuperados_do_site"}
+PASTAS_FORA = IGNORAR_PASTAS | {"_Lixeira_Duplicatas", "_Recuperados_do_site", "Traduções"}
 
 _EN = frozenset("the of and to in is that for with as are was were be by on this which from or an at not have has had it its their these those between than also may can".split())
 _PT = frozenset("de da do das dos que para com não uma um em os as por mais como foi são ao aos pela pelo seu sua entre também mas ou se na no nas nos".split())
@@ -204,7 +204,22 @@ def listar(args) -> list[Path]:
     return achados
 
 
-MARKER = Path(r"C:\Users\rcmin\Ferramentas\marker-venv\Scripts\marker_single.exe")
+DUET = VAULT_DIR / "PDF" / "Traduções"  # traduções feitas pelo Claude Duet: "<nome> — tradução.pdf"
+SUFIXO_DUET = " — tradução"
+
+
+def traducao_duet(pdf: Path) -> Path | None:
+    """PDF traduzido pelo Duet para este artigo (o nome pode vir truncado), ou None."""
+    if not DUET.is_dir():
+        return None
+    for t in DUET.glob("*.pdf"):
+        base = t.stem.removesuffix(SUFIXO_DUET).strip()
+        if base and pdf.stem.startswith(base):
+            return t
+    return None
+
+
+MARKER =Path(r"C:\Users\rcmin\Ferramentas\marker-venv\Scripts\marker_single.exe")
 TECTONIC = Path(r"C:\Users\rcmin\Ferramentas\tectonic\tectonic.exe")
 TRAB = SAIDA / "_trabalho"
 ESTADO = SAIDA / "_estado.json"
@@ -903,6 +918,12 @@ def main() -> int:
         return 1
 
     pendentes = [p for p in listar(args) if p.stem not in est]
+    if args.arquivo:  # artigo escolhido: traduz, mas avisa se o Duet já fez
+        for p in pendentes:
+            if (t := traducao_duet(p)):
+                print(f"Aviso: o Duet já traduziu este artigo ({t.name}).", flush=True)
+    else:  # lote: pula o que o Duet já traduziu
+        pendentes = [p for p in pendentes if not traducao_duet(p)]
     lote = pendentes[: args.limite]
     print(f"{len(pendentes)} pendente(s); nesta rodada: {len(lote)}.")
     if not lote:
