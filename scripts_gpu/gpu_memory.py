@@ -42,7 +42,7 @@ def get_embeddings(textos: list[str]) -> list[list[float]]:
     # Lote por arquivo via /api/embed; timeout curto para nunca travar em silêncio.
     r = requests.post(
         f"{OLLAMA_URL}/embed",
-        json={"model": EMBED_MODEL, "input": textos},
+        json={"model": EMBED_MODEL, "input": textos, "options": {"num_gpu": 0}},  # bge-m3 na CPU
         timeout=30,
     )
     r.raise_for_status()

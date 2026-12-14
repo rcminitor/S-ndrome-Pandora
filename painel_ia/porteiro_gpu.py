@@ -3,14 +3,17 @@
 
 Regra do Romulo (11/12/2026):
   - só UMA tarefa grande por vez (Tutor, auditoria, tradução, dossiê, pré-banca, resumo de memória);
-  - tarefas pequenas (embeddings do bge-m3, reranker) podem rodar juntas, desde que a soma
-    não passe do orçamento de VRAM e não trave a placa (o monitor também usa a RTX 5060 Ti).
+  - tarefas pequenas (reranker) podem rodar juntas entre si, desde que a soma não passe do
+    orçamento de VRAM (o monitor também usa a RTX 5060 Ti).
+Regra de 14/12/2026, depois de duas quedas da GPU em 13/12 com o qwen3:14b e o bge-m3 se
+alternando na placa: enquanto houver uma tarefa grande, nenhuma pequena entra. Os embeddings
+do bge-m3 rodam na CPU (num_gpu=0) e não passam mais por aqui.
 
 Vale entre processos (Painel IA, painel local, tradução em lote, MCP pandora-gpu): cada
 reserva é um arquivo em _reservas_gpu/; reservas de processos que morreram são descartadas.
 
 Uso:
-    from porteiro_gpu import reservar, GRANDE, EMBED
+    from porteiro_gpu import reservar, GRANDE
     with reservar("tutor", GRANDE):
         ... chamada ao Ollama ...
 """
@@ -31,7 +34,6 @@ import gpu_segura as gs
 
 # Custos estimados em MB de VRAM (qwen3:14b ~9,3 GB de pesos + contexto).
 GRANDE = ("grande", 10500)
-EMBED = ("pequeno", 1500)      # bge-m3
 RERANKER = ("pequeno", 2500)   # bge-reranker-v2-m3 (CrossEncoder)
 
 ORCAMENTO_MB = gs.LIMITE_USO_OLLAMA_MB     # total - folga do monitor
@@ -106,6 +108,9 @@ def _motivo_recusa(tipo: str, custo: int, ativas: list[dict]) -> str | None:
             return f"já há uma tarefa grande na GPU: {g['nome']} (desde {g['inicio']})"
         extra = 0 if _grande_carregado() else custo
     else:
+        if grandes:
+            g = grandes[0]
+            return f"tarefa grande na GPU ({g['nome']}, desde {g['inicio']}): tarefas pequenas esperam"
         # o que já está reservado pode ainda não aparecer no nvidia-smi
         reservado = sum(a["custo"] for a in ativas)
         extra = custo + max(0, reservado - usado)

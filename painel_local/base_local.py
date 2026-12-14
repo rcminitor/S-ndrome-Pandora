@@ -146,7 +146,8 @@ def _rerank_trechos(pergunta: str, trechos: list[dict], top_k: int) -> tuple[lis
     if not trechos:
         return [], False
     try:
-        with _RERANKER_LOCK, reservar("reranker (carga)", RERANKER):
+        # espera curta: com tarefa grande na GPU, a busca segue sem rerank em vez de travar
+        with _RERANKER_LOCK, reservar("reranker (carga)", RERANKER, espera_s=5):
             if _RERANKER is None:
                 import torch
                 from sentence_transformers import CrossEncoder
@@ -159,7 +160,7 @@ def _rerank_trechos(pergunta: str, trechos: list[dict], top_k: int) -> tuple[lis
                     model_kwargs=kwargs,
                 )
         pares = [(pergunta, t["texto"]) for t in trechos]
-        with reservar("reranker", RERANKER):
+        with reservar("reranker", RERANKER, espera_s=5):
             scores = _RERANKER.predict(pares)
         ranqueados = []
         for t, s in zip(trechos, scores):

@@ -14,7 +14,6 @@ from typing import Callable
 import numpy as np
 import requests
 
-from porteiro_gpu import EMBED, reservar
 
 from config import (
     CHUNK_MAX_CHARS,
@@ -216,12 +215,13 @@ def extrair_paginas_pdf(caminho_pdf: Path) -> list[tuple[int, str]]:
 
 
 def gerar_embedding(texto: str) -> np.ndarray:
-    with reservar("busca/embedding", EMBED):
-        resp = requests.post(
-            f"{OLLAMA_URL}/api/embeddings",
-            json={"model": EMBED_MODEL, "prompt": texto},
-            timeout=120,
-        )
+    # num_gpu=0: o bge-m3 roda na CPU. Desde a 2ª queda da GPU (13/12/2026), a placa fica
+    # só com o modelo grande; não há mais dois modelos alternando nela.
+    resp = requests.post(
+        f"{OLLAMA_URL}/api/embeddings",
+        json={"model": EMBED_MODEL, "prompt": texto, "options": {"num_gpu": 0}},
+        timeout=120,
+    )
     resp.raise_for_status()
     emb = np.array(resp.json()["embedding"], dtype=np.float32)
     norma = np.linalg.norm(emb)
@@ -258,9 +258,8 @@ def listar_arquivos_alvo() -> list[tuple[Path, str]]:
 
 
 def indexar_tudo(callback: Callable[[str], None] | None = None) -> dict:
-    """Indexação inteira conta como UMA tarefa pequena no porteiro da GPU."""
-    with reservar("indexação", EMBED, espera_s=1800):
-        return _indexar_tudo(callback)
+    """Indexação inteira; os embeddings rodam na CPU (ver gerar_embedding), sem passar pelo porteiro."""
+    return _indexar_tudo(callback)
 
 
 def _indexar_tudo(callback: Callable[[str], None] | None = None) -> dict:
