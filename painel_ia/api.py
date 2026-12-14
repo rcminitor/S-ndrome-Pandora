@@ -14,6 +14,7 @@ from pydantic import BaseModel
 
 from config import BASE_DIR, DB_PATH, EMBED_MODEL, LLM_MODEL_ENV, OLLAMA_URL, PROMPT_SISTEMA_PATH, VAULT_DIR
 import cache_traducao
+import tutor_prompt
 from porteiro_gpu import GRANDE, reservar, situacao as situacao_gpu
 from indexar import gerar_embedding, indexar_tudo, init_db, limpar_texto_pdf
 from tese_tools import auditar_tese, gerar_ponte_iot_api, ler_capitulo, listar_capitulos, mapear_pdfs_para_fontes
@@ -427,40 +428,19 @@ def api_pre_banca(req: PreBancaReq):
     if not info["ollama_online"]:
         raise HTTPException(status_code=503, detail="Ollama não está respondendo.")
 
-    evidencias_txt = ""
-    if req.trechos:
-        evidencias_txt = "\n\n".join(
-            f"- [{t.arquivo} | p. {t.pagina}]: {t.texto}" for t in req.trechos
+    # Regras da skill tutor-escrita-tese + perfil de escrita do cofre; o corte de tamanho é feito
+    # aqui, com aviso, em vez de o Ollama cortar o começo do prompt em silêncio.
+    try:
+        prompt_sistema, prompt_usuario, avisos = tutor_prompt.montar_prompt_pre_banca(
+            rascunho=rascunho,
+            capitulo=req.capitulo,
+            trechos=[{"arquivo": t.arquivo, "pagina": t.pagina, "texto": t.texto} for t in req.trechos],
+            resposta_aluno=req.resposta_aluno,
+            historico_tutor=req.historico_tutor,
+            perfil=tutor_prompt.carregar_perfil(VAULT_DIR),
         )
-
-    prompt_sistema = (
-        "Você é um Tutor de Doutorado Socrático (orientador da UFC) acompanhando o Romulo na escrita da tese sobre Síndrome de Pandora em felinos. "
-        "Seu papel NÃO é escrever o texto no lugar dele, e sim orientar o raciocínio científico dele: "
-        "mostrar o que está forte, apontar o que falta (evidências, páginas, contrapontos, ligação com a lacuna da tese) "
-        "e provocar reflexão com situações concretas que uma banca exigente levantaria. "
-        "Regras do cofre: nunca invente dados, números ou páginas; exija citação com página quando houver dado numérico; "
-        "verifique se 'Núcleo 1' ou 'Núcleo 2' são tratados como agrupamento proposto pela tese. Responda sempre em português."
-    )
-
-    bloco_dialogo = ""
-    if req.historico_tutor and req.resposta_aluno:
-        bloco_dialogo = (
-            f"\n\nOrientação anterior do Tutor:\n{req.historico_tutor}\n\n"
-            f"Resposta/Reflexão do Romulo às perguntas:\n\"\"\"\n{req.resposta_aluno}\n\"\"\"\n"
-            "Avalie a resposta do Romulo, diga se ele está no bom caminho, aponte o que ainda falta amarrar e faça novas perguntas se necessário."
-        )
-
-    prompt_usuario = (
-        f"Capítulo de contexto: {req.capitulo or 'Não especificado'}\n\n"
-        f"Texto escrito pelo Romulo:\n\"\"\"\n{rascunho}\n\"\"\"\n\n"
-        f"Evidências recuperadas do acervo:\n{evidencias_txt or '(Nenhuma evidência anexada ainda — avalie estrutura, clareza e o que precisa de citação)'}"
-        f"{bloco_dialogo}\n\n"
-        "Responda exatamente nestas 4 seções:\n"
-        "1. **O que já está no bom caminho** (acertos de argumento e clareza).\n"
-        "2. **O que falta neste texto** (lacunas de evidência, citação/página, contraponto metodológico ou conexão com a tese).\n"
-        "3. **Situações para você refletir (Olhar de Banca)** (2 situações ou objeções reais que um avaliador faria sobre esse trecho).\n"
-        "4. **Perguntas do Tutor para você responder agora** (3 perguntas diretas para você pensar e responder antes de avançar)."
-    )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
 
     try:
         resp = _post_gpu("pré-banca",
@@ -474,11 +454,15 @@ def api_pre_banca(req: PreBancaReq):
                     {"role": "system", "content": prompt_sistema},
                     {"role": "user", "content": prompt_usuario},
                 ],
-                "options": {"temperature": 0.2, "num_ctx": 8192},
+                "options": {"temperature": 0.2, "num_ctx": tutor_prompt.NUM_CTX,
+                            "num_predict": tutor_prompt.NUM_PREDICT},
             },
-            timeout=180,
+            timeout=300,
         )
         resp.raise_for_status()
-        return {"modelo": info["llm_modelo"], "avaliacao": resp.json()["message"]["content"]}
+        dados = resp.json()
+        if dados.get("done_reason") == "length":
+            avisos.append("A resposta do Tutor chegou no limite de tamanho e pode estar incompleta.")
+        return {"modelo": info["llm_modelo"], "avaliacao": dados["message"]["content"], "avisos": avisos}
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"Erro ao consultar {info['llm_modelo']}: {exc}")
