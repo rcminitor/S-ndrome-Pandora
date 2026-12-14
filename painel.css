@@ -1647,3 +1647,13 @@
   color: var(--accent);
   font-weight: 600;
 }
+/* Aba Estudo — traduções para leitura (traducoes.js) */
+.tr-busca { width: 100%; max-width: 420px; margin-bottom: 10px; }
+.tr-grupo { border-top: 1px solid var(--border-glass, #e5e7eb); padding: 6px 0; }
+.tr-grupo summary { cursor: pointer; padding: 4px 0; }
+.tr-lista { list-style: none; margin: 6px 0 4px; padding: 0; }
+.tr-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--border-glass, #e5e7eb); }
+.tr-item[hidden], .tr-grupo[hidden] { display: none; }
+.tr-nome { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.tr-links { display: flex; gap: 6px; flex-shrink: 0; }
+@media (max-width: 600px) { .tr-item { flex-direction: column; align-items: flex-start; } }
