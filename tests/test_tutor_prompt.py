@@ -143,6 +143,65 @@ class TestTutorPrompt(unittest.TestCase):
                  "e as instruções do fabricante do sensor foram seguidas.")
         self.assertEqual(tp.verificar_conteudo_oculto(texto), [])
 
+    # ---- Regra do Romulo: nenhuma IA escreve o texto; LGPD; cópia do roteiro ----
+
+    def test_regra_de_nao_escrever_esta_no_sistema(self):
+        sistema, _, _ = tp.montar_prompt_pre_banca("Texto.")
+        self.assertIn("nenhuma IA escreve texto da qualificação, da tese ou dos artigos", sistema)
+        self.assertIn("recuse com gentileza", sistema)
+        self.assertIn("Notas/Tese/", sistema)
+        for item in ("9. Cópia do roteiro", "10. Dados pessoais", "11. Dados sintéticos"):
+            self.assertIn(item, sistema)
+
+    def test_avisa_pedido_para_a_ia_escrever(self):
+        for pedido in ("Reescreva este parágrafo para mim.", "escreve pra mim a introdução",
+                       "Complete o parágrafo com os resultados.", "Rewrite this paragraph."):
+            _, usuario, avisos = tp.montar_prompt_pre_banca(
+                "Os gatos sofrem estresse.", resposta_aluno=pedido, historico_tutor="Pergunta?")
+            self.assertTrue(any("não escreve texto" in a for a in avisos), pedido)
+            self.assertIn("Alertas de integridade", usuario)
+
+    def test_frase_comum_de_tese_nao_e_pedido(self):
+        texto = ("É esperado que o animal complete a micção sem dor e que o manejo melhore a "
+                 "qualidade de vida; o autor escreve sobre o tema desde 2014.")
+        self.assertEqual(tp.verificar_pedido_escrita(texto), [])
+
+    def test_avisa_dados_pessoais(self):
+        texto = "A tutora Maria (maria.silva@gmail.com, (85) 98765-4321, CPF 123.456.789-00) respondeu."
+        avisos = tp.verificar_dados_pessoais(texto)
+        self.assertEqual(len(avisos), 1)
+        for dado in ("e-mail", "CPF", "telefone", "LGPD"):
+            self.assertIn(dado, avisos[0])
+
+    def test_anos_e_numeros_nao_sao_dado_pessoal(self):
+        texto = "Entre 2014-2018, 1.234 gatos foram avaliados (IC 95%: 1,2-3,4; p = 0,001)."
+        self.assertEqual(tp.verificar_dados_pessoais(texto), [])
+
+    def _cofre_com_roteiro(self) -> Path:
+        raiz = Path(tempfile.mkdtemp())
+        pasta = raiz / "Notas" / "Tese" / "Qualificação"
+        pasta.mkdir(parents=True)
+        (pasta / "materiais_e_metodos.md").write_text(
+            "# Métodos\n\nA amostra foi composta por gatos domésticos atendidos no hospital veterinário "
+            "universitário entre janeiro e dezembro, com diagnóstico de cistite idiopática felina.",
+            encoding="utf-8")
+        return raiz
+
+    def test_avisa_copia_do_roteiro(self):
+        cofre = self._cofre_com_roteiro()
+        texto = ("A amostra foi composta por gatos domésticos atendidos no hospital veterinário "
+                 "universitário entre janeiro e dezembro.")
+        _, usuario, avisos = tp.montar_prompt_pre_banca(texto, vault_dir=cofre)
+        self.assertTrue(any("Qualificação/materiais_e_metodos.md" in a for a in avisos))
+        self.assertIn("Cópia do roteiro", usuario)
+
+    def test_texto_proprio_nao_e_copia(self):
+        cofre = self._cofre_com_roteiro()
+        texto = ("Avaliei gatos com cistite idiopática que chegaram ao hospital da universidade "
+                 "durante um ano, e a amostra foi definida pelo diagnóstico clínico.")
+        self.assertEqual(tp.verificar_copia_roteiro(texto, cofre), [])
+        self.assertEqual(tp.verificar_copia_roteiro(texto, None), [])
+
 
 if __name__ == "__main__":
     unittest.main()
