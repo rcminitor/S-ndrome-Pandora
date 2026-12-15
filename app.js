@@ -701,12 +701,19 @@ function renderDrawerView(article) {
         pdfBtn.dataset.nome = article.titulo || '#' + article.codigo;
         pdfBtn.textContent = window.traducaoDoPdf && window.traducaoDoPdf(caminhoReal) ? 'Ler tradução ↗' : 'Abrir PDF ↗';
         pdfBtn.onclick = null;
+        const estudar = document.getElementById('drawerEstudarBtn');
+        if (estudar) {
+          estudar.style.display = 'inline-flex';
+          estudar.onclick = () => { closeDrawer(); if (window.pandoraEstudar) window.pandoraEstudar(caminhoReal); };
+        }
       } else {
         // PDF não está no repositório: oculta o botão
         pdfBtn.style.display = 'none';
+        if (document.getElementById('drawerEstudarBtn')) document.getElementById('drawerEstudarBtn').style.display = 'none';
       }
     } else {
       pdfBtn.style.display = 'none';
+      if (document.getElementById('drawerEstudarBtn')) document.getElementById('drawerEstudarBtn').style.display = 'none';
     }
   }
 

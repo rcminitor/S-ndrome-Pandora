@@ -613,6 +613,20 @@ $('#vFila').onclick = async (e) => {
   await carregar(); abrir(id);
 };
 
+// Vindo do site (Acervo → "Estudar no painel"): ?artigo=acervo:<pasta>/<arquivo>.pdf abre o artigo.
+// Se ele estiver em Para ler ou Lidos, abre por lá, onde ficam "Eu li" e mover.
+async function abrirDoEndereco() {
+  const alvo = new URLSearchParams(location.search).get('artigo');
+  if (!alvo) return;
+  const nome = alvo.split('/').pop().replace(/\.pdf$/i, '');
+  await carregar();
+  for (const [a, lista] of [['ler', estado.para_ler], ['lido', estado.lido], ['acervo', estado.acervo]]) {
+    const i = (lista || []).find((x) => x.id === alvo) || (lista || []).find((x) => x.nome === nome);
+    if (i) { aba = a; marcarAba(); listar(); abrir(i.id); return; }
+  }
+}
+setTimeout(abrirDoEndereco, 0);
+
 async function carregarRevisaoContagem() { try { const d = await api('/api/revisao'); $('#nRev').textContent = d.resumo.hoje || ''; } catch (e) {} }
 carregar(); carregarRevisaoContagem();
 
