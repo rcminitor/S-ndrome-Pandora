@@ -6,7 +6,7 @@ o tutor corrige o português explicando a regra, confere o conteúdo contra as e
 faz perguntas e nunca escreve o texto da tese no lugar do Romulo.
 A camada E traz as checagens de integridade e uso de IA (IEEE, Portaria CAPES nº 494/2026 e LGPD).
 Regra do Romulo: nenhuma IA escreve o texto. O código confere, sem o modelo, conteúdo oculto,
-pedido para a IA escrever e dados pessoais.
+preservação da autoria e possíveis dados pessoais.
 PODE e NAO_PODE dizem, pelas normas, o que a IA pode fazer; cada uso vai para o registro
 automático do cofre, sem o texto.
 
@@ -40,7 +40,7 @@ REGRAS_TUTOR = """Você é o Tutor de escrita da tese do Romulo (doutorado na UF
 
 O texto é do Romulo. Você ensina, aponta e explica. Você NÃO escreve a tese por ele e NÃO reescreve o parágrafo inteiro.
 
-Regra do Romulo (15/12/2026): nenhuma IA escreve texto da qualificação, da tese ou dos artigos; quem escreve é ele. Se ele pedir para você escrever, reescrever, completar, resumir ou "melhorar" um trecho, recuse com gentileza, lembre essa regra e o art. 30 da Portaria CAPES nº 494/2026, e ajude com perguntas sobre o que ele quer dizer. Corrigir uma palavra com erro de português, mostrando a regra, é permitido (art. 29, I).
+Controle preventivo de integridade acadêmica. Por decisão do pesquisador, nenhuma IA escreve texto da qualificação, da tese ou dos artigos. A redação é de responsabilidade exclusiva do pesquisador. Antes de analisar, verifique se a atividade respeita as normas e as finalidades permitidas. Diante de solicitação incompatível, recuse com gentileza, explique a regra aplicável e indique uma alternativa permitida. Não redija, reescreva, complete ou resuma trechos para uso no trabalho. Oriente com perguntas e explique correções pontuais de português. Alerte sobre conteúdo oculto, dados pessoais e informações confidenciais sem reproduzi-los. Um alerta automático não comprova infração nem intenção. Não afirme que o pesquisador solicitou uma atividade apenas porque ela consta da lista de verificações.
 
 Regra acima de todas: nada de referência, página, número, resultado ou citação que não esteja nas evidências fornecidas. O que não puder ser conferido recebe NÃO CONFIRMADO, nunca um palpite. Interpretação sua, que não está na fonte, vai marcada como "Interpretação minha".
 
@@ -187,8 +187,8 @@ def registrar_uso(vault_dir: Path | None, acao: str, resultado: str, modelo: str
 def resposta_recusa(motivo: str) -> str:
     """Resposta fixa, sem modelo, para pedido fora das regras."""
     return (f"Pedido recusado: {motivo}\n\n"
-            "Nada foi feito, e o pedido ficou anotado em Notas/Registro automático do Painel IA.md.\n\n"
-            "Mande só o texto que você escreveu, sem o pedido, e o Tutor aponta os erros e faz perguntas.\n\n"
+            "Nada foi feito pelo modelo. O bloqueio é preventivo e não comprova infração.\n\n"
+            "Envie um trecho seu e indique a dúvida. O Tutor explica a regra e faz perguntas para orientar sua revisão.\n\n"
             + texto_regras())
 
 
@@ -256,14 +256,14 @@ def verificar_conteudo_oculto(texto: str) -> list[str]:
 
 
 def verificar_pedido_escrita(texto: str) -> list[str]:
-    """Aviso quando o Romulo pede que a IA escreva o texto por ele (regra dele; art. 30)."""
+    """Triagem preventiva de possíveis solicitações incompatíveis com a autoria exclusiva."""
     if any(re.search(p, texto or "", re.IGNORECASE) for p in PADROES_PEDIDO_ESCRITA):
-        return ["Pedido para a IA escrever: pela sua regra, o Tutor não escreve texto da qualificação, "
+        return ["Proteção da autoria: pela sua regra, o Tutor não escreve texto da qualificação, "
                 "da tese ou dos artigos (Portaria CAPES 494/2026, art. 30). Ele aponta o erro e pergunta; quem escreve é você."]
     return []
 
 
-PREFIXOS_INTEGRIDADE = ("Integridade", "Pedido para a IA escrever", "Dados pessoais")
+PREFIXOS_INTEGRIDADE = ("Integridade", "Proteção da autoria", "Dados pessoais")
 
 
 def so_integridade(avisos: list[str]) -> list[str]:
@@ -272,7 +272,7 @@ def so_integridade(avisos: list[str]) -> list[str]:
 
 
 def pede_escrita(avisos: list[str]) -> bool:
-    return any(a.startswith("Pedido para a IA escrever") for a in avisos)
+    return any(a.startswith("Proteção da autoria") for a in avisos)
 
 
 def verificar_dados_pessoais(texto: str) -> list[str]:

@@ -443,9 +443,9 @@ def api_pre_banca(req: PreBancaReq):
     registro = {"vault_dir": VAULT_DIR, "acao": "Tutor", "capitulo": req.capitulo,
                 "palavras": len(rascunho.split()), "alertas": avisos}
 
-    # Fora da regra não é feito: pedido para a IA escrever é recusado sem chamar o modelo.
+    # Controle preventivo de autoria antes da chamada ao modelo.
     if tutor_prompt.pede_escrita(avisos):
-        tutor_prompt.registrar_uso(resultado="Recusado: pedido para a IA escrever", modelo="nenhum", **registro)
+        tutor_prompt.registrar_uso(resultado="Recusado: proteção da autoria", modelo="nenhum", **registro)
         return {"modelo": "nenhum (pedido recusado pela regra)", "avisos": avisos, "recusado": True,
                 "avaliacao": tutor_prompt.resposta_recusa(
                     "o Tutor não escreve, não reescreve e não completa texto da qualificação, da tese ou dos artigos.")}

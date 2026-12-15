@@ -193,12 +193,14 @@ class TestTutorPrompt(unittest.TestCase):
         texto = tp.resposta_recusa("o Tutor não escreve texto da tese.")
         self.assertTrue(texto.startswith("Pedido recusado"))
         self.assertIn("Nada foi feito", texto)
+        self.assertIn("não comprova infração", texto)
         self.assertIn("A IA não pode:", texto)
 
     def test_pede_escrita_e_so_integridade(self):
         _, _, avisos = tp.montar_prompt_pre_banca("Os gatos sofrem estresse.",
                                                   resposta_aluno="Reescreva este parágrafo.", historico_tutor="P?")
         self.assertTrue(tp.pede_escrita(avisos))
+        self.assertTrue(any(a.startswith("Proteção da autoria:") for a in tp.so_integridade(avisos)))
         self.assertFalse(tp.pede_escrita(["Usei só as 4 primeiras evidências do dossiê."]))
         self.assertEqual(tp.so_integridade(["Usei só as 4 primeiras evidências.", "Dados pessoais: e-mail."]),
                          ["Dados pessoais: e-mail."])
@@ -207,14 +209,14 @@ class TestTutorPrompt(unittest.TestCase):
         cofre = Path(tempfile.mkdtemp())
         from datetime import datetime
         quando = datetime(2026, 12, 15, 18, 30)
-        tp.registrar_uso(cofre, "Tutor", "Recusado: pedido para a IA escrever", modelo="nenhum",
+        tp.registrar_uso(cofre, "Tutor", "Recusado: proteção da autoria", modelo="nenhum",
                          capitulo="Cap | 1", palavras=42, agora=quando,
-                         alertas=["Pedido para a IA escrever: segredo do texto", "Usei só as 4 primeiras."])
+                         alertas=["Proteção da autoria: segredo do texto", "Usei só as 4 primeiras."])
         tp.registrar_uso(cofre, "Tutor", "Análise feita", modelo="qwen3:14b", agora=quando)
         texto = (cofre / tp.REGISTRO_AUTOMATICO_REL).read_text(encoding="utf-8")
         self.assertEqual(texto.count("# Registro automático do Painel IA"), 1)
-        self.assertIn("| 15/12/2026 18:30 | Tutor | nenhum | Cap / 1 | 42 | Recusado: pedido para a IA escrever "
-                      "| Pedido para a IA escrever |", texto)
+        self.assertIn("| 15/12/2026 18:30 | Tutor | nenhum | Cap / 1 | 42 | Recusado: proteção da autoria "
+                      "| Proteção da autoria |", texto)
         self.assertIn("| Análise feita | nenhum |", texto)
         self.assertNotIn("segredo do texto", texto)
 
