@@ -42,7 +42,6 @@ Nunca misture: commits do painel ficam em `C:\Users\rcmin\Projetos\S-ndrome-Pand
 | `dados_metas.js` | Metas e cronograma |
 | `dados_estadoarte.js` | Fichamentos para a aba Estado da Arte |
 | `dados_traducoes.js` | Traduções dos artigos (só nome + ID do PDF traduzido no Drive privado; nunca o texto) |
-| `traducoes.js` | Lista "Traduções para leitura" na aba Estudo (links para o Drive) |
 
 ---
 

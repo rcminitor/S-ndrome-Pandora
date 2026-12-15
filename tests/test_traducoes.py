@@ -50,10 +50,11 @@ class TraducoesTeste(unittest.TestCase):
         with tempfile.TemporaryDirectory() as vazio:
             self.assertEqual({}, traducoes.carregar(Path(vazio)))
 
-    def test_aba_estudo_carrega_as_traducoes(self):
+    def test_traducoes_ficam_no_painel_de_estudo(self):
         html = (RAIZ / "index.html").read_text(encoding="utf-8")
-        self.assertIn('id="agTraducoes"', html)
-        self.assertLess(html.index("dados_traducoes.js"), html.index("traducoes.js?"))
+        self.assertIn("dados_traducoes.js", html)          # o site usa para abrir a tradução
+        painel = (RAIZ / "painel_local" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('data-aba="trad"', painel)
 
 
 if __name__ == "__main__":

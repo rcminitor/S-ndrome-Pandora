@@ -11,6 +11,7 @@
   const btn = document.querySelector('[data-tab="tab-agentes"]');
   if (!box || !btn) return;
   let ligado = false;
+  let conectando = false;
   let artigoPendente = '';   // artigo pedido pelo Acervo ("Estudar no painel")
   let iaVerificado = false;
 
@@ -281,23 +282,34 @@
     }
   }
 
-  btn.addEventListener('click', () => {
+  // Conecta sozinho sempre que a aba Estudo fica visível (clique, recarregar a página, link de
+  // outra aba). Com o painel desligado, tenta de novo a cada 10 s enquanto a aba estiver aberta.
+  const pane = document.getElementById('tab-agentes');
+  const visivel = () => Boolean(pane && pane.classList.contains('active')) && !document.hidden;
+  function aoAbrir() {
+    if (!visivel()) return;
     if (!ligado) conectar();
     if (!iaVerificado) conectarIaLocal();
-  });
-  if (location.hash === '#agentes') { btn.click(); }
+  }
+  if (pane) new MutationObserver(aoAbrir).observe(pane, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('visibilitychange', aoAbrir);
+  setInterval(() => { if (!ligado && visivel()) conectar(); }, 10000);
+  aoAbrir();
 
   // Acervo → "Estudar no painel": abre esta aba com o artigo já selecionado no painel local.
   window.pandoraEstudar = (caminho) => {
     artigoPendente = 'acervo:' + String(caminho || '').replace(/\\/g, '/').replace(/^PDF\//, '');
     if (window.pandoraIrPara) window.pandoraIrPara('tab-agentes');
     if (ligado) mostrar(); else conectar();
-    if (!iaVerificado) conectarIaLocal();
   };
 
   async function conectar() {
-    box.innerHTML = '<p class="pn-muted" style="padding:24px 0">Procurando o painel no seu computador…</p>';
-    ligado = await ping();
-    ligado ? mostrar() : desligado();
+    if (conectando || ligado) return;
+    conectando = true;
+    if (!box.querySelector('#agTentar')) box.innerHTML = '<p class="pn-muted" style="padding:24px 0">Procurando o painel no seu computador…</p>';
+    try {
+      ligado = await ping();
+      ligado ? mostrar() : desligado();
+    } finally { conectando = false; }
   }
 })();

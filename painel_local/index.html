@@ -107,6 +107,7 @@ body.embed main { padding: 12px 4px; }
     <button data-aba="ler" class="on">Para ler<b id="nLer"></b></button>
     <button data-aba="lido">Lidos<b id="nLido"></b></button>
     <button data-aba="acervo">Acervo do cofre<b id="nAcervo"></b></button>
+    <button data-aba="trad">Traduções<b id="nTrad"></b></button>
     <button data-aba="revisao">Revisão<b id="nRev"></b></button>
     <button data-aba="tese">Minha tese</button>
     <button data-aba="base-local">Base Local (GPU)</button>
@@ -261,13 +262,18 @@ const TEXTOS = {
   ler: ['Para ler', 'Clique num PDF e em “Ler com o agente”: ele traz só o relevante, as citações e baixa os artigos citados para a pasta “- citados”.'],
   lido: ['Lidos', 'Material já estudado. As leituras do agente ficam junto de cada PDF.'],
   acervo: ['Acervo do cofre', 'PDFs das pastas do cofre. Não são movidos: o agente trabalha numa cópia em Para ler, para não quebrar os links do Obsidian.'],
+  trad: ['Traduções', 'Artigos em inglês com tradução em português (no seu Google Drive). Ao abrir, a tradução aparece na tela; antes de citar, confira no PDF original.'],
 };
+// Lista de cada aba de leitura; "Traduções" são os artigos do acervo que têm tradução no Drive
+const listaDaAba = (a) => ({ ler: estado.para_ler, lido: estado.lido, acervo: estado.acervo,
+  trad: (estado.acervo || []).filter((i) => i.traducao_pdf) })[a] || [];
 
 async function carregar() {
   estado = await api('/api/estado');
   $('#nLer').textContent = estado.para_ler.length;
   $('#nLido').textContent = estado.lido.length;
   $('#nAcervo').textContent = estado.acervo.length;
+  $('#nTrad').textContent = estado.acervo.filter((i) => i.traducao_pdf).length;
   const st = estado.site || {};
   const co = estado.cofre || {};
   const bk = estado.backup || {};
@@ -283,7 +289,7 @@ async function carregar() {
 }
 
 function listar() {
-  const itens = { ler: estado.para_ler, lido: estado.lido, acervo: estado.acervo }[aba] || [];
+  const itens = listaDaAba(aba);
   const q = $('#busca').value.toLowerCase();
   const vis = itens.filter((i) => (i.nome + ' ' + i.pasta).toLowerCase().includes(q));
   $('#tLista').textContent = TEXTOS[aba][0];
@@ -316,7 +322,7 @@ function blocoStatus(reg, fonte) {
 }
 
 async function abrir(id) {
-  const lista = { ler: estado.para_ler, lido: estado.lido, acervo: estado.acervo }[aba];
+  const lista = listaDaAba(aba);
   atual = lista.find((i) => i.id === id);
   listar();
   const jaLi = atual.reg && atual.reg.humano;
