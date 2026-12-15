@@ -7,6 +7,8 @@ pergunta antes de reescrever e nunca escreve o texto da tese no lugar do Romulo.
 A camada E traz as checagens de integridade e uso de IA (IEEE, Portaria CAPES nº 494/2026 e LGPD).
 Regra do Romulo: nenhuma IA escreve o texto. O código confere, sem o modelo, conteúdo oculto,
 pedido para a IA escrever, dados pessoais e cópia do roteiro feito com IA em Notas/Tese/.
+PODE e NAO_PODE dizem, pelas normas, o que a IA pode fazer; cada uso vai para o registro
+automático do cofre, sem o texto.
 
 Também lê do cofre o "Perfil de escrita do Romulo" (só as seções úteis ao tutor, com teto
 de tamanho) e controla o tamanho do prompt: o Ollama corta em silêncio o que não cabe em
@@ -17,6 +19,9 @@ Sem dependências do Ollama nem da GPU: dá para testar em qualquer máquina.
 from __future__ import annotations
 
 import re
+import sys
+import threading
+from datetime import datetime
 from pathlib import Path
 
 NUM_CTX = 12288               # o mesmo de fichar_rascunho.py; cabe no orçamento GRANDE do porteiro
@@ -102,6 +107,92 @@ PADROES_DADO_PESSOAL = {
     "telefone": r"\(?\b\d{2}\)?\s?9\d{4}-?\d{4}\b",
 }
 
+# O que a IA pode e não pode no projeto, pelas normas. Fonte única: tela do Tutor, recusas e testes.
+PODE = (
+    ("Corrigir o português do seu texto, mostrando a regra", "Portaria CAPES 494/2026, art. 29, I"),
+    ("Apontar as normas ABNT e da UFC na formatação, nas citações e nas referências", "art. 29, I"),
+    ("Traduzir artigo para leitura, quando você pedir; citação sempre conferida no original", "art. 29, II"),
+    ("Ajudar no planejamento: cronograma, roteiro e mapa de ideias", "art. 29, III"),
+    ("Ajudar a buscar artigos; você confere se cada um existe e serve para a tese", "art. 29, IV"),
+    ("Fazer perguntas sobre hipóteses e caminhos, sem pensar por você", "art. 29, V"),
+)
+NAO_PODE = (
+    ("Escrever, reescrever ou completar texto da qualificação, da tese ou dos artigos", "regra do Romulo; art. 30"),
+    ("Redigir hipóteses, justificativa, fundamentação teórica, metodologia, resultados, discussão ou conclusões", "art. 30, I"),
+    ("Usar dado de simulação ou gerado por algoritmo sem declarar e explicar o método", "art. 30, II"),
+    ("Ser autora ou coautora", "art. 30, III"),
+    ("Criar ou aceitar citação falsa ou imprecisa", "art. 30, IV"),
+    ("Esconder texto ou instrução no arquivo", "art. 15"),
+    ("Receber, numa IA externa, dados que identifiquem tutores ou participantes", "LGPD, arts. 7º e 11"),
+    ("Ajudar a responder na defesa", "art. 9º, § 2º"),
+)
+SEMPRE = ("Todo uso de IA é declarado no trabalho e anotado no Registro de uso de IA", "art. 14")
+
+
+def texto_regras() -> str:
+    """Lista do que a IA pode e não pode fazer no projeto, com a norma de cada item."""
+    linhas = ["A IA pode:"] + [f"- {t} ({b})." for t, b in PODE]
+    linhas += ["", "A IA não pode:"] + [f"- {t} ({b})." for t, b in NAO_PODE]
+    linhas += ["", f"Sempre: {SEMPRE[0]} ({SEMPRE[1]})."]
+    return "\n".join(linhas)
+
+
+# Registro automático de cada uso do Painel IA, no cofre. Guarda só o necessário para
+# acompanhamento: nunca o texto, que pode ter dado pessoal.
+REGISTRO_AUTOMATICO_REL = Path("Notas") / "Registro automático do Painel IA.md"
+CABECALHO_REGISTRO = """---
+tipo: nota-de-trabalho
+tags:
+  - integridade
+---
+
+# Registro automático do Painel IA
+
+Gerado pelo Painel IA, uma linha por uso: Tutor, estudo e cópia para IA externa. Pedidos fora das regras são recusados e ficam registrados aqui. O texto nunca é guardado. Base para o Registro de uso de IA e para a declaração da tese (Portaria CAPES 494/2026, art. 14).
+
+| Data e hora | Ação | Modelo | Capítulo | Palavras | Resultado | Alertas |
+| --- | --- | --- | --- | --- | --- | --- |
+"""
+_trava_registro = threading.Lock()
+
+
+def _celula(valor) -> str:
+    return re.sub(r"\s+", " ", str(valor or "—")).replace("|", "/").strip()
+
+
+def registrar_uso(vault_dir: Path | None, acao: str, resultado: str, modelo: str = "",
+                  capitulo: str = "", palavras: int = 0, alertas: list[str] | None = None,
+                  agora: datetime | None = None) -> None:
+    """Acrescenta uma linha ao registro automático do cofre. Sem cofre, não registra."""
+    if not vault_dir:
+        return
+    caminho = Path(vault_dir) / REGISTRO_AUTOMATICO_REL
+    resumo_alertas = "; ".join(a.split(":")[0] for a in so_integridade(alertas or [])) or "nenhum"
+    linha = "| " + " | ".join(_celula(v) for v in (
+        (agora or datetime.now()).strftime("%d/%m/%Y %H:%M"), acao, modelo, capitulo,
+        palavras, resultado, resumo_alertas)) + " |\n"
+    with _trava_registro:
+        try:
+            caminho.parent.mkdir(parents=True, exist_ok=True)
+            novo = not caminho.exists()
+            with caminho.open("a", encoding="utf-8") as f:
+                if novo:
+                    f.write(CABECALHO_REGISTRO)
+                f.write(linha)
+        except OSError as exc:
+            # O uso já aconteceu; a falha do registro vai para o log do Painel IA, sem derrubar a resposta.
+            print(f"ERRO: não consegui gravar o registro automático em {caminho}: {exc}. Linha: {linha.strip()}",
+                  file=sys.stderr, flush=True)
+
+
+def resposta_recusa(motivo: str) -> str:
+    """Resposta fixa, sem modelo, para pedido fora das regras."""
+    return (f"Pedido recusado: {motivo}\n\n"
+            "Nada foi feito, e o pedido ficou anotado em Notas/Registro automático do Painel IA.md.\n\n"
+            "Mande só o texto que você escreveu, sem o pedido, e o Tutor aponta os erros e faz perguntas.\n\n"
+            + texto_regras())
+
+
 # Cópia do roteiro feito com IA em Notas/Tese/ (art. 30, I e V): sequências iguais de palavras.
 ROTEIRO_REL = Path("Notas") / "Tese"
 PALAVRAS_SEQUENCIA = 8
@@ -174,9 +265,21 @@ def verificar_conteudo_oculto(texto: str) -> list[str]:
 def verificar_pedido_escrita(texto: str) -> list[str]:
     """Aviso quando o Romulo pede que a IA escreva o texto por ele (regra dele; art. 30)."""
     if any(re.search(p, texto or "", re.IGNORECASE) for p in PADROES_PEDIDO_ESCRITA):
-        return ["Regra sua: o Tutor não escreve texto da qualificação, da tese ou dos artigos "
-                "(Portaria CAPES 494/2026, art. 30). Ele aponta o erro e pergunta; quem escreve é você."]
+        return ["Pedido para a IA escrever: pela sua regra, o Tutor não escreve texto da qualificação, "
+                "da tese ou dos artigos (Portaria CAPES 494/2026, art. 30). Ele aponta o erro e pergunta; quem escreve é você."]
     return []
+
+
+PREFIXOS_INTEGRIDADE = ("Integridade", "Pedido para a IA escrever", "Dados pessoais", "Cópia do roteiro")
+
+
+def so_integridade(avisos: list[str]) -> list[str]:
+    """Separa, dos avisos da tela, os de integridade (vão para o registro automático)."""
+    return [a for a in avisos if a.startswith(PREFIXOS_INTEGRIDADE)]
+
+
+def pede_escrita(avisos: list[str]) -> bool:
+    return any(a.startswith("Pedido para a IA escrever") for a in avisos)
 
 
 def verificar_dados_pessoais(texto: str) -> list[str]:
@@ -246,7 +349,9 @@ def montar_prompt_pre_banca(
     alertas_integridade = list(avisos)
     trechos = list(trechos or [])
 
-    sistema = REGRAS_TUTOR
+    sistema = (REGRAS_TUTOR + "\n\nO que a IA pode e não pode neste projeto, pelas normas "
+               "(use para orientar o Romulo quando ele perguntar ou quando o texto tocar nesses pontos):\n"
+               + texto_regras())
     if perfil:
         sistema += (
             "\n\nDo perfil de escrita do Romulo (use para apontar vícios e erros que ele já teve; "

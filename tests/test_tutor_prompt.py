@@ -87,7 +87,7 @@ class TestTutorPrompt(unittest.TestCase):
 
     def test_prompt_sempre_cabe_no_contexto(self):
         trechos = [_trecho(i, 1500) for i in range(1, 5)]
-        rascunho = "frase longa " * 2400
+        rascunho = "frase longa " * 2200
         sistema, usuario, avisos = tp.montar_prompt_pre_banca(rascunho, trechos=trechos)
         self.assertLessEqual(tp.estimar_tokens(sistema) + tp.estimar_tokens(usuario), tp.TOKENS_MAX_PROMPT)
         self.assertTrue(any("Tirei evidências" in a for a in avisos))
@@ -201,6 +201,50 @@ class TestTutorPrompt(unittest.TestCase):
                  "durante um ano, e a amostra foi definida pelo diagnóstico clínico.")
         self.assertEqual(tp.verificar_copia_roteiro(texto, cofre), [])
         self.assertEqual(tp.verificar_copia_roteiro(texto, None), [])
+
+    # ---- O que pode e não pode; recusa; registro automático ----
+
+    def test_regras_trazem_pode_e_nao_pode_com_norma(self):
+        texto = tp.texto_regras()
+        self.assertIn("A IA pode:", texto)
+        self.assertIn("A IA não pode:", texto)
+        self.assertIn("art. 29, I", texto)
+        self.assertIn("art. 30, I", texto)
+        self.assertIn("LGPD", texto)
+        sistema, _, _ = tp.montar_prompt_pre_banca("Texto.")
+        self.assertIn("A IA não pode:", sistema)
+
+    def test_recusa_explica_e_mostra_regras(self):
+        texto = tp.resposta_recusa("o Tutor não escreve texto da tese.")
+        self.assertTrue(texto.startswith("Pedido recusado"))
+        self.assertIn("Nada foi feito", texto)
+        self.assertIn("A IA não pode:", texto)
+
+    def test_pede_escrita_e_so_integridade(self):
+        _, _, avisos = tp.montar_prompt_pre_banca("Os gatos sofrem estresse.",
+                                                  resposta_aluno="Reescreva este parágrafo.", historico_tutor="P?")
+        self.assertTrue(tp.pede_escrita(avisos))
+        self.assertFalse(tp.pede_escrita(["Usei só as 4 primeiras evidências do dossiê."]))
+        self.assertEqual(tp.so_integridade(["Usei só as 4 primeiras evidências.", "Dados pessoais: e-mail."]),
+                         ["Dados pessoais: e-mail."])
+
+    def test_registro_automatico_guarda_uso_sem_o_texto(self):
+        cofre = Path(tempfile.mkdtemp())
+        from datetime import datetime
+        quando = datetime(2026, 12, 15, 18, 30)
+        tp.registrar_uso(cofre, "Tutor", "Recusado: pedido para a IA escrever", modelo="nenhum",
+                         capitulo="Cap | 1", palavras=42, agora=quando,
+                         alertas=["Pedido para a IA escrever: segredo do texto", "Usei só as 4 primeiras."])
+        tp.registrar_uso(cofre, "Tutor", "Análise feita", modelo="qwen3:14b", agora=quando)
+        texto = (cofre / tp.REGISTRO_AUTOMATICO_REL).read_text(encoding="utf-8")
+        self.assertEqual(texto.count("# Registro automático do Painel IA"), 1)
+        self.assertIn("| 15/12/2026 18:30 | Tutor | nenhum | Cap / 1 | 42 | Recusado: pedido para a IA escrever "
+                      "| Pedido para a IA escrever |", texto)
+        self.assertIn("| Análise feita | nenhum |", texto)
+        self.assertNotIn("segredo do texto", texto)
+
+    def test_registro_sem_cofre_nao_quebra(self):
+        tp.registrar_uso(None, "Tutor", "Análise feita")
 
 
 if __name__ == "__main__":

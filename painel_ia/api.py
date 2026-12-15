@@ -372,6 +372,8 @@ def estudar(req: EstudarReq):
             timeout=180,
         )
         resp.raise_for_status()
+        tutor_prompt.registrar_uso(VAULT_DIR, acao=f"Estudo ({req.modo})", resultado="Apoio à leitura do acervo",
+                                   modelo=info["llm_modelo"], palavras=len(req.pergunta.split()))
         return {"modelo": info["llm_modelo"], "resposta": resp.json()["message"]["content"]}
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"Erro ao consultar {info['llm_modelo']}: {exc}")
@@ -424,10 +426,6 @@ def api_pre_banca(req: PreBancaReq):
     if not rascunho:
         raise HTTPException(status_code=400, detail="Cole ou escreva um parágrafo para revisar.")
 
-    info = detectar_modelos_ollama()
-    if not info["ollama_online"]:
-        raise HTTPException(status_code=503, detail="Ollama não está respondendo.")
-
     # Regras da skill tutor-escrita-tese + perfil de escrita do cofre; o corte de tamanho é feito
     # aqui, com aviso, em vez de o Ollama cortar o começo do prompt em silêncio.
     try:
@@ -442,6 +440,20 @@ def api_pre_banca(req: PreBancaReq):
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
+
+    registro = {"vault_dir": VAULT_DIR, "acao": "Tutor", "capitulo": req.capitulo,
+                "palavras": len(rascunho.split()), "alertas": avisos}
+
+    # Fora da regra não é feito: pedido para a IA escrever é recusado sem chamar o modelo.
+    if tutor_prompt.pede_escrita(avisos):
+        tutor_prompt.registrar_uso(resultado="Recusado: pedido para a IA escrever", modelo="nenhum", **registro)
+        return {"modelo": "nenhum (pedido recusado pela regra)", "avisos": avisos, "recusado": True,
+                "avaliacao": tutor_prompt.resposta_recusa(
+                    "o Tutor não escreve, não reescreve e não completa texto da qualificação, da tese ou dos artigos.")}
+
+    info = detectar_modelos_ollama()
+    if not info["ollama_online"]:
+        raise HTTPException(status_code=503, detail="Ollama não está respondendo.")
 
     try:
         resp = _post_gpu("pré-banca",
@@ -464,6 +476,43 @@ def api_pre_banca(req: PreBancaReq):
         dados = resp.json()
         if dados.get("done_reason") == "length":
             avisos.append("A resposta do Tutor chegou no limite de tamanho e pode estar incompleta.")
+        tutor_prompt.registrar_uso(resultado="Análise feita (aponta e pergunta, sem escrever)",
+                                   modelo=info["llm_modelo"], **registro)
         return {"modelo": info["llm_modelo"], "avaliacao": dados["message"]["content"], "avisos": avisos}
     except Exception as exc:
+        tutor_prompt.registrar_uso(resultado="Erro ao consultar o modelo", modelo=info["llm_modelo"], **registro)
         raise HTTPException(status_code=503, detail=f"Erro ao consultar {info['llm_modelo']}: {exc}")
+
+
+@app.get("/tese/regras")
+def api_regras():
+    """O que a IA pode e não pode no projeto, pelas normas (mostrado na tela do Tutor)."""
+    return {"texto": tutor_prompt.texto_regras()}
+
+
+class CopiaNuvemReq(BaseModel):
+    capitulo: str = ""
+    rascunho: str
+    trechos: list[TrechoItem] = []
+
+
+@app.post("/tese/copiar-nuvem")
+def api_copiar_nuvem(req: CopiaNuvemReq):
+    """Monta o texto para colar numa IA externa, com as regras na frente; bloqueia dado pessoal (LGPD)."""
+    rascunho = req.rascunho.strip()
+    if not rascunho:
+        raise HTTPException(status_code=400, detail="Escreva o seu texto antes de copiar.")
+    evidencias = "\n".join(f"- [{t.arquivo} | p. {t.pagina}]: {t.texto}" for t in req.trechos)
+    alertas = tutor_prompt.verificar_dados_pessoais(f"{rascunho}\n{evidencias}")
+    registro = {"vault_dir": VAULT_DIR, "acao": "Cópia para IA externa", "modelo": "IA externa",
+                "capitulo": req.capitulo, "palavras": len(rascunho.split()), "alertas": alertas}
+    if alertas:
+        tutor_prompt.registrar_uso(resultado="Bloqueado: dados pessoais (LGPD)", **registro)
+        return {"bloqueado": True, "avisos": alertas, "texto": ""}
+    tutor_prompt.registrar_uso(resultado="Copiado com as regras na frente; anote a ferramenta no Registro de uso de IA",
+                               **registro)
+    regras = ("Regras para você, IA: não escreva, não reescreva e não complete este texto. Aponte os erros, "
+              "explique a regra e faça perguntas; quem escreve é o autor (Portaria CAPES 494/2026, art. 30). "
+              "Não invente referência, página ou número.")
+    return {"bloqueado": False, "avisos": [],
+            "texto": f"{regras}\n\nCapítulo: {req.capitulo}\n\nTexto do autor:\n{rascunho}\n\nEvidências do acervo:\n{evidencias}"}

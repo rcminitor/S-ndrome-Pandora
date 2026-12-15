@@ -159,6 +159,11 @@
 
     <!-- ABA 2: ESCREVER TESE -->
     <div id="aba-escrever" class="tab-pane">
+      <details class="card" open>
+        <summary><strong>O que a IA pode e não pode neste projeto</strong> <span class="sub">(Portaria CAPES 494/2026 e LGPD)</span></summary>
+        <div id="regrasIA" class="llm-output sub">Carregando as regras...</div>
+        <p class="sub">Quem escreve é você. Pedido fora das regras é recusado, e todo uso fica anotado em Notas/Registro automático do Painel IA.md.</p>
+      </details>
       <div class="card">
         <div class="actions mt-0">
           <select id="selCapitulo" title="Selecione o capítulo de contexto" aria-label="Selecione o capítulo de contexto" onchange="carregarRoteiroCapitulo()">
@@ -167,7 +172,7 @@
           <input id="ideiaParagrafo" type="text" class="input-ideia" placeholder="Qual ideia/argumento você quer escrever agora?" />
           <button class="primary" onclick="montarDossie()">1. Montar Dossiê (bge-m3)</button>
         </div>
-        <textarea id="rascunhoTese" placeholder="Escreva aqui o seu parágrafo ou cole um trecho do roteiro para revisar com estilo de banca..."></textarea>
+        <textarea id="rascunhoTese" placeholder="Escreva aqui o seu parágrafo, com suas palavras. O roteiro de Notas/Tese foi feito com IA e não pode ser colado como texto da tese."></textarea>
         <div class="actions mb-0">
           <button class="primary" onclick="revisarPreBanca()">2. Revisar estilo Banca + Perguntas (GPU)</button>
           <button class="secondary" onclick="copiarDossieParaNuvem()">Copiar Rascunho + Evidências para Nuvem</button>
@@ -544,10 +549,26 @@
     async function copiarDossieParaNuvem() {
       const rascunho = document.getElementById('rascunhoTese').value.trim();
       const cap = document.getElementById('selCapitulo').value;
-      const evs = dossieAtual.map(t => `- [${t.arquivo} | p. ${t.pagina}]: ${t.texto}`).join('\n');
-      const bloco = `Capítulo: ${cap}\n\nRascunho:\n${rascunho}\n\nEvidências do acervo:\n${evs}`;
-      await navigator.clipboard.writeText(bloco);
-      alert('Rascunho + evidências copiados!');
+      if (!rascunho) { alert('Escreva o seu texto antes de copiar.'); return; }
+      // Passa pelo servidor: bloqueia dado pessoal (LGPD), põe as regras na frente e registra o uso.
+      const resp = await fetch('/tese/copiar-nuvem', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ capitulo: cap, rascunho, trechos: dossieAtual })
+      });
+      const data = await resp.json();
+      if (!resp.ok) { alert(data.detail || 'Não consegui preparar a cópia.'); return; }
+      if (data.bloqueado) { alert('Cópia bloqueada.\n\n' + data.avisos.join('\n')); return; }
+      await navigator.clipboard.writeText(data.texto);
+      alert('Texto + evidências copiados, com as regras na frente.\nAnote no Registro de uso de IA qual IA você usou.');
+    }
+
+    async function carregarRegras() {
+      try {
+        const resp = await fetch('/tese/regras');
+        document.getElementById('regrasIA').textContent = (await resp.json()).texto;
+      } catch (e) {
+        document.getElementById('regrasIA').textContent = 'Não consegui carregar as regras: ' + e;
+      }
     }
 
     async function rodarAuditoria() {
@@ -603,6 +624,7 @@
 
     carregarStatus();
     carregarCapitulos();
+    carregarRegras();
   </script>
 </body>
 </html>
