@@ -114,6 +114,17 @@ class TestTutorPrompt(unittest.TestCase):
         self.assertIn("4. **Integridade e uso de IA**", usuario)
         self.assertIn("6. **Perguntas do Tutor**", usuario)
 
+    def test_acento_nao_e_concordancia(self):
+        sistema, _, _ = tp.montar_prompt_pre_banca("Texto.")
+        self.assertIn("é acentuação, não concordância", sistema)
+        self.assertIn("não é erro e não entra na lista", sistema)
+
+    def test_citacao_e_afirmacao_absoluta_vao_para_integridade(self):
+        _, usuario, _ = tp.montar_prompt_pre_banca("Texto.")
+        self.assertIn('"muitos autores afirmam"', usuario)
+        self.assertIn("é o item 2", usuario)
+        self.assertIn("é o item 4", usuario)
+
     def test_avisa_caractere_invisivel(self):
         _, _, avisos = tp.montar_prompt_pre_banca("Os gatos\u200b sofrem estresse.")
         self.assertTrue(any("caracteres invisíveis" in a for a in avisos))
