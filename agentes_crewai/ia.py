@@ -116,9 +116,15 @@ def pedir_json(cfg: dict, papel: str, max_tokens: int, sistema: str, pedido: str
     Devolve (objeto validado, tokens)."""
     import json
     import re
-    llm = criar_llm(cfg, papel, max_tokens, temperature=0)
-    texto = str(llm.call([{"role": "system", "content": sistema},
-                          {"role": "user", "content": pedido + "\n\nResponda SOMENTE com o JSON, sem comentários."}]))
+    mensagens = [{"role": "system", "content": sistema},
+                 {"role": "user", "content": pedido + "\n\nResponda SOMENTE com o JSON, sem comentários."}]
+    modelo = "" if usando_reserva() else (cfg.get(PAPEIS[papel][0]) or cfg.get("MODELO_BARATO") or "")
+    llm = None
+    if modelo.startswith("ollama"):
+        texto, tokens_locais = _ollama_json(cfg, modelo, mensagens, max_tokens)
+    else:
+        llm = criar_llm(cfg, papel, max_tokens, temperature=0)
+        texto = str(llm.call(mensagens))
     bloco = re.search(r"\{.*\}", re.sub(r"```(?:json)?", "", texto), re.S)
     if not bloco:
         raise ValueError(f"o modelo não devolveu JSON (resposta: {texto[:150]!r})")
@@ -126,8 +132,35 @@ def pedir_json(cfg: dict, papel: str, max_tokens: int, sistema: str, pedido: str
         obj = Modelo.model_validate(json.loads(bloco.group(0)))
     except Exception as e:
         raise ValueError(f"JSON incompleto ou inválido — resposta cortada? ({type(e).__name__})") from e
+    if llm is None:
+        return obj, tokens_locais
     try:
         tokens = int(llm.get_token_usage_summary().total_tokens)
     except Exception:
         tokens = (len(sistema) + len(pedido) + len(texto)) // 4
     return obj, tokens
+
+
+def _ollama_json(cfg: dict, modelo: str, mensagens: list[dict], max_tokens: int) -> tuple[str, int]:
+    """Pedido ao modelo local (GPU) pelo porteiro da GPU, como o Tutor do Painel IA: espera a vez
+    (nunca junto com a tradução/Marker) e, enquanto roda, o Windows não suspende nem apaga a tela.
+    Sem "pensar" (think=False): o qwen3 responde direto e o JSON não vem misturado com raciocínio."""
+    import sys
+    from pathlib import Path
+
+    import requests
+    pasta = str(Path(__file__).resolve().parent.parent / "painel_ia")
+    if pasta not in sys.path:
+        sys.path.insert(0, pasta)
+    from porteiro_gpu import GRANDE, reservar
+
+    nome = modelo.split("/", 1)[1] if "/" in modelo else modelo     # ollama_chat/qwen3:14b -> qwen3:14b
+    url = (cfg.get("OLLAMA_URL") or "http://127.0.0.1:11434").rstrip("/") + "/api/chat"
+    with reservar("leitura do agente (triagem/cartões)", GRANDE):
+        r = requests.post(url, json={
+            "model": nome, "messages": mensagens, "stream": False, "think": False, "format": "json",
+            "keep_alive": "2m", "options": {"temperature": 0, "num_ctx": 8192, "num_predict": max_tokens},
+        }, timeout=600)
+    r.raise_for_status()
+    d = r.json()
+    return d.get("message", {}).get("content", ""), int(d.get("prompt_eval_count", 0)) + int(d.get("eval_count", 0))

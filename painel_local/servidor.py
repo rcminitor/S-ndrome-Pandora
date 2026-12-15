@@ -94,11 +94,61 @@ RAST = Rastreio(COFRE_OBJ, TESE, BIBLIOTECA)
 FILA.uso_no_texto = lambda: RAST._uso_no_texto(RAST._fontes())[0]     # citação ABNT no texto também conta
 
 
+PARA_LER_ALVO = 5   # "Para ler" se completa sozinho até 5 artigos, na ordem da Próxima leitura
+_ABASTECENDO = threading.Lock()
+
+
+def abastecer_para_ler(alvo: int = PARA_LER_ALVO) -> list[str]:
+    """Copia para Para ler os primeiros artigos da Próxima leitura (só os que estão no acervo do
+    cofre) até haver `alvo` PDFs ali. Copia, não move: o acervo e os links do Obsidian não mudam.
+    Ao marcar "Eu li", o PDF vai para Lidos e a vaga é preenchida pelo próximo da fila."""
+    if not _ABASTECENDO.acquire(blocking=False):
+        return []
+    try:
+        if not ACERVO.exists():
+            return []
+        tem = {p.name.lower() for p in PARA_LER.glob("*.pdf")}
+        vagas = alvo - len(tem)
+        if vagas <= 0:
+            return []
+        lidos = {p.name.lower() for p in LIDO.rglob("*.pdf")}
+        copiados = []
+        for item in FILA.calcular().get("sugeridas", []):
+            if vagas <= 0:
+                break
+            ident = item.get("id") or ""
+            if not ident.startswith("acervo:"):
+                continue
+            try:
+                pdf = resolver_id(ident)
+            except Exception:
+                continue
+            if pdf.name.lower() in tem or pdf.name.lower() in lidos:
+                continue
+            shutil.copy2(pdf, PARA_LER / pdf.name)
+            tem.add(pdf.name.lower()); copiados.append(pdf.name); vagas -= 1
+        if vagas > 0:
+            # Sem fontes pendentes suficientes: completa com artigos traduzidos que o agente
+            # ainda não leu (sem .leitura.md), para revisão.
+            trads = traducoes.carregar(RAIZ)
+            for pdf in sorted(ACERVO.rglob("*.pdf"), key=lambda p: str(p).lower()):
+                if vagas <= 0:
+                    break
+                if (not trads.get(pdf.stem) or pdf.name.lower() in tem or pdf.name.lower() in lidos
+                        or pdf.with_name(pdf.stem + ".leitura.md").exists()):
+                    continue
+                shutil.copy2(pdf, PARA_LER / pdf.name)
+                tem.add(pdf.name.lower()); copiados.append(pdf.name); vagas -= 1
+        return copiados
+    finally:
+        _ABASTECENDO.release()
+
+
 def atualizar_fila() -> None:
     """Recalcula (em segundo plano) o que é derivado do cofre: a Fila de leitura, a Matriz de
-    síntese e a Rastreabilidade da escrita."""
+    síntese e a Rastreabilidade da escrita; e completa o Para ler até 5 artigos."""
     def rodar():
-        for tarefa in (FILA.escrever_obsidian, RAST.escrever_obsidian):
+        for tarefa in (FILA.escrever_obsidian, RAST.escrever_obsidian, abastecer_para_ler):
             try:
                 tarefa()
             except Exception:
@@ -117,6 +167,10 @@ def rotinas() -> None:
     time.sleep(90)                                  # deixa o painel e o OneDrive assentarem
     while True:
         if COFRE_OBJ.ativo:
+            try:
+                abastecer_para_ler()        # também ao ligar o PC: o Para ler volta a ter 5 artigos
+            except Exception:
+                pass
             try:
                 if BACKUP.precisa(24 * 15):
                     BACKUP.fazer("quinzenal")
