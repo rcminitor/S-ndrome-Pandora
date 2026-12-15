@@ -8,9 +8,26 @@ Este repositório é o **site de acompanhamento da tese** do Romulo (UFC). Respo
 
 ---
 
-## Texto da tese: sempre com o skill `humanizer`, na voz do Romulo
+## Regras permanentes de proteção dos serviços
 
-O Romulo escreve a tese a partir daqui. **Sempre**, sem ele pedir: todo trecho de texto da tese que você redigir ou revisar passa pelo skill `humanizer` antes de ser entregue.
+1. Nunca desligue, interrompa ou reinicie servidores sem autorização prévia e explícita do Romulo.
+2. Execute testes em ambiente isolado. Para testes que abram portas, use portas alternativas livres, sem interferir nos serviços em uso.
+3. Nunca encerre processos em massa ou por nome genérico. Ao concluir um teste, encerre apenas os processos que criou para ele, após confirmar a identidade e o PID de cada um.
+4. Preserve as configurações de inicialização automática dos serviços, incluindo tarefas agendadas, atalhos e scripts de inicialização.
+5. Antes dos testes, registre o estado dos serviços envolvidos e das portas em uso. Após os testes, mesmo em caso de falha, confirme que os serviços continuam disponíveis e compare com o estado inicial. Informe qualquer divergência ao Romulo e solicite autorização antes de qualquer reinício.
+
+## Agentes não escrevem a tese
+
+Pedido do Romulo (15/12/2026): **nenhum agente escreve texto da qualificação, da tese ou dos artigos.** Quem escreve é ele. Até 15/12/2026 nada foi escrito; o projeto é de acompanhamento e produtividade da escrita.
+
+- Não redija parágrafo, seção, resumo nem "sugestão de texto" para a qualificação, a tese ou os artigos, mesmo que pareça ajudar.
+- No texto dele, faça como o Tutor: aponte o erro, explique a regra, faça perguntas. Ele decide e corrige.
+- Roteiro, mapas mentais e cronograma são de preparação e não são texto da tese.
+- Todo uso de IA é anotado em `Notas\Registro de uso de IA.md` do cofre, no dia, com a versão do modelo.
+
+## Revisão do texto dele: skill `humanizer`, na voz do Romulo
+
+Só quando ele pedir uma revisão do texto que ele escreveu, o trecho passa pelo skill `humanizer`.
 
 - O skill fica em `.claude/skills/humanizer`, que é um atalho (junction) para `.claude/skills/humanizer` do cofre. Existe uma única cópia, e `.claude/` não vai para o Git do painel.
 - **A voz de destino é a do Romulo.** Antes de escrever, leia o perfil no cofre: `C:\Users\rcmin\OneDrive\Documents\Pos-Graduacao\Doutorado UFC\Síndrome de Pandora\Notas\Perfil de escrita do Romulo.md`. Quando ele corrigir um trecho seu, registre o antes e o depois na tabela "Correções feitas por ele" desse perfil.
