@@ -436,7 +436,6 @@ def api_pre_banca(req: PreBancaReq):
             resposta_aluno=req.resposta_aluno,
             historico_tutor=req.historico_tutor,
             perfil=tutor_prompt.carregar_perfil(VAULT_DIR),
-            vault_dir=VAULT_DIR,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))

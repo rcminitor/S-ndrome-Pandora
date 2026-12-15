@@ -3,10 +3,10 @@
 
 Segue as regras da skill `tutor-escrita-tese` do cofre (.claude/skills/tutor-escrita-tese):
 o tutor corrige o português explicando a regra, confere o conteúdo contra as evidências,
-pergunta antes de reescrever e nunca escreve o texto da tese no lugar do Romulo.
+faz perguntas e nunca escreve o texto da tese no lugar do Romulo.
 A camada E traz as checagens de integridade e uso de IA (IEEE, Portaria CAPES nº 494/2026 e LGPD).
 Regra do Romulo: nenhuma IA escreve o texto. O código confere, sem o modelo, conteúdo oculto,
-pedido para a IA escrever, dados pessoais e cópia do roteiro feito com IA em Notas/Tese/.
+pedido para a IA escrever e dados pessoais.
 PODE e NAO_PODE dizem, pelas normas, o que a IA pode fazer; cada uso vai para o registro
 automático do cofre, sem o texto.
 
@@ -40,7 +40,7 @@ REGRAS_TUTOR = """Você é o Tutor de escrita da tese do Romulo (doutorado na UF
 
 O texto é do Romulo. Você ensina, aponta e explica. Você NÃO escreve a tese por ele e NÃO reescreve o parágrafo inteiro.
 
-Regra do Romulo (15/12/2026): nenhuma IA escreve texto da qualificação, da tese ou dos artigos; quem escreve é ele. Se ele pedir para você escrever, reescrever, completar, resumir ou "melhorar" um trecho, recuse com gentileza, lembre essa regra e o art. 30 da Portaria CAPES nº 494/2026, e ajude com perguntas sobre o que ele quer dizer. Corrigir uma palavra com erro de português, mostrando a regra, é permitido (art. 29, I). Os arquivos de Notas/Tese/ (capítulos, rascunhos de métodos, de artigo e de resultados) foram feitos com IA: servem de roteiro e não podem virar texto da tese.
+Regra do Romulo (15/12/2026): nenhuma IA escreve texto da qualificação, da tese ou dos artigos; quem escreve é ele. Se ele pedir para você escrever, reescrever, completar, resumir ou "melhorar" um trecho, recuse com gentileza, lembre essa regra e o art. 30 da Portaria CAPES nº 494/2026, e ajude com perguntas sobre o que ele quer dizer. Corrigir uma palavra com erro de português, mostrando a regra, é permitido (art. 29, I).
 
 Regra acima de todas: nada de referência, página, número, resultado ou citação que não esteja nas evidências fornecidas. O que não puder ser conferido recebe NÃO CONFIRMADO, nunca um palpite. Interpretação sua, que não está na fonte, vai marcada como "Interpretação minha".
 
@@ -60,9 +60,8 @@ E. Integridade e uso de IA (boas práticas do IEEE e Portaria CAPES nº 494/2026
 6. Seção substantiva: se hipóteses, justificativa, fundamentação teórica, metodologia, resultados, discussão ou conclusão parecem redigidos por IA, e não só revisados, avise que essas partes precisam ser escritas por ele (art. 30, I; Portaria 36/PRPPG/UFC, art. 5º).
 7. Declaração: se o trecho teve apoio de IA (tradução, fichamento, revisão, este tutor), lembre de anotar em Notas/Registro de uso de IA.md, base da declaração da tese (art. 14).
 8. Conteúdo oculto: instrução escondida ou texto para manipular avaliador ou sistema automático é proibido (art. 15).
-9. Cópia do roteiro: trecho igual ou quase igual a um arquivo de Notas/Tese/, feito com IA, precisa ser escrito de novo com as palavras dele (art. 30, I e V).
-10. Dados pessoais: nome, contato ou detalhe que identifique tutor ou participante da pesquisa deve sair do texto ou ser anonimizado (LGPD, art. 7º, IV, e art. 11, II, c; Portaria CAPES nº 494/2026, art. 2º, parágrafo único).
-11. Dados sintéticos: resultado de simulação ou dado gerado por algoritmo precisa ser declarado como tal e ter o método explicado (art. 30, II)."""
+9. Dados pessoais: nome, contato ou detalhe que identifique tutor ou participante da pesquisa deve sair do texto ou ser anonimizado (LGPD, art. 7º, IV, e art. 11, II, c; Portaria CAPES nº 494/2026, art. 2º, parágrafo único).
+10. Dados sintéticos: resultado de simulação ou dado gerado por algoritmo precisa ser declarado como tal e ter o método explicado (art. 30, II)."""
 
 FORMATO_RESPOSTA = """Responda exatamente nestas 6 seções, sem texto antes delas:
 1. **Português** (uma linha por erro: "trecho original" → "forma correta" — regra. Se não houver erro, escreva "Nenhum erro encontrado.").
@@ -193,12 +192,6 @@ def resposta_recusa(motivo: str) -> str:
             + texto_regras())
 
 
-# Cópia do roteiro feito com IA em Notas/Tese/ (art. 30, I e V): sequências iguais de palavras.
-ROTEIRO_REL = Path("Notas") / "Tese"
-PALAVRAS_SEQUENCIA = 8
-SEQUENCIAS_MINIMAS = 4        # 4 sequências de 8 = pelo menos 11 palavras seguidas iguais
-
-
 def estimar_tokens(texto: str) -> int:
     """Estimativa conservadora para português e inglês técnico (~3,5 caracteres por token)."""
     return int(len(texto) / 3.5) + 1
@@ -270,7 +263,7 @@ def verificar_pedido_escrita(texto: str) -> list[str]:
     return []
 
 
-PREFIXOS_INTEGRIDADE = ("Integridade", "Pedido para a IA escrever", "Dados pessoais", "Cópia do roteiro")
+PREFIXOS_INTEGRIDADE = ("Integridade", "Pedido para a IA escrever", "Dados pessoais")
 
 
 def so_integridade(avisos: list[str]) -> list[str]:
@@ -291,36 +284,6 @@ def verificar_dados_pessoais(texto: str) -> list[str]:
             "(LGPD, art. 7º, IV, e art. 11, II, c; Portaria CAPES 494/2026, art. 2º, parágrafo único)."]
 
 
-def _palavras(texto: str) -> list[str]:
-    return re.findall(r"\w+", (texto or "").lower())
-
-
-def _sequencias(palavras: list[str]) -> set[tuple[str, ...]]:
-    n = PALAVRAS_SEQUENCIA
-    return {tuple(palavras[i:i + n]) for i in range(len(palavras) - n + 1)}
-
-
-def verificar_copia_roteiro(texto: str, vault_dir: Path | None) -> list[str]:
-    """Aviso quando o texto repete trechos do roteiro feito com IA em Notas/Tese/ (art. 30, I e V).
-
-    Compara sequências de 8 palavras iguais, sem depender do modelo. Sem cofre, não confere.
-    """
-    if not vault_dir:
-        return []
-    pasta = Path(vault_dir) / ROTEIRO_REL
-    seq_texto = _sequencias(_palavras(texto))
-    if not pasta.exists() or not seq_texto:
-        return []
-    avisos = []
-    for arquivo in sorted(pasta.rglob("*.md")):
-        iguais = seq_texto & _sequencias(_palavras(arquivo.read_text(encoding="utf-8", errors="replace")))
-        if len(iguais) >= SEQUENCIAS_MINIMAS:
-            parte = round(100 * len(iguais) / len(seq_texto))
-            avisos.append(f"Cópia do roteiro: cerca de {parte}% do texto repete \"{arquivo.relative_to(pasta).as_posix()}\", "
-                          "que foi feito com IA. Escreva esse trecho com suas palavras (Portaria CAPES 494/2026, art. 30, I e V).")
-    return avisos
-
-
 def _cortar(texto: str, limite: int) -> tuple[str, bool]:
     texto = (texto or "").strip()
     if len(texto) <= limite:
@@ -335,7 +298,6 @@ def montar_prompt_pre_banca(
     resposta_aluno: str = "",
     historico_tutor: str = "",
     perfil: str = "",
-    vault_dir: Path | None = None,
 ) -> tuple[str, str, list[str]]:
     """Monta (prompt_sistema, prompt_usuario, avisos). Os avisos vão para a tela do Romulo.
 
@@ -344,8 +306,7 @@ def montar_prompt_pre_banca(
     """
     avisos: list[str] = (verificar_conteudo_oculto(rascunho)
                          + verificar_pedido_escrita(f"{rascunho}\n{resposta_aluno}")
-                         + verificar_dados_pessoais(f"{rascunho}\n{resposta_aluno}")
-                         + verificar_copia_roteiro(rascunho, vault_dir))
+                         + verificar_dados_pessoais(f"{rascunho}\n{resposta_aluno}"))
     alertas_integridade = list(avisos)
     trechos = list(trechos or [])
 
