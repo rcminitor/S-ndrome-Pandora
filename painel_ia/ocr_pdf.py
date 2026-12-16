@@ -18,6 +18,32 @@ DPI = 250  # abaixo disso o OCR erra letras pequenas; acima, só fica mais lento
 REPO = Path(__file__).resolve().parent.parent
 
 
+def ler_imagens_das_paginas(pdf: Path, paginas: set[int]) -> dict[int, str]:
+    """Lê imagens visíveis das páginas indicadas (base 1), sem gravar no cofre."""
+    from rapidocr_onnxruntime import RapidOCR
+
+    motor = None
+    textos = {}
+    with pymupdf.open(pdf) as doc:
+        for numero in sorted(paginas):
+            if not 1 <= numero <= len(doc):
+                continue
+            pagina = doc[numero - 1]
+            linhas = []
+            for imagem in pagina.get_image_info():
+                area = (pymupdf.Rect(imagem["bbox"]) * pagina.rotation_matrix) & pagina.rect
+                if area.is_empty:
+                    continue
+                if motor is None:
+                    motor = RapidOCR(intra_op_num_threads=2, inter_op_num_threads=1)
+                pixels = pagina.get_pixmap(dpi=DPI, clip=area)
+                resultado, _ = motor(pixels.tobytes("png"))
+                linhas.extend(texto for _, texto, confianca in resultado or [] if confianca >= 0.90)
+            if linhas:
+                textos[numero] = "\n".join(linhas)
+    return textos
+
+
 def ocr_pdf(pdf: Path, motor) -> str:
     partes = []
     with pymupdf.open(pdf) as doc:

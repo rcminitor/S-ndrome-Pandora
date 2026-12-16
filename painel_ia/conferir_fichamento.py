@@ -14,6 +14,7 @@ porque não são afirmação do autor.
 """
 from __future__ import annotations
 
+import logging
 import re
 import unicodedata
 from collections import Counter
@@ -322,14 +323,17 @@ def deduzir_deslocamento(itens: list[Item], paginas_pdf: dict[int, str]) -> int 
     return delta if votos >= max(1, len(deltas) * 0.6) else None
 
 
-def conferir(itens: list[Item], paginas_pdf: dict[int, str], deslocamento: int) -> list[Resultado]:
+def conferir(itens: list[Item], paginas_pdf: dict[int, str], deslocamento: int,
+             imagens_ocr: dict[int, str] | None = None) -> list[Resultado]:
     """Confere cada item. paginas_pdf: {página do PDF (1, 2, ...): texto}."""
     norm = {p: normalizar(t) for p, t in paginas_pdf.items()}
+    imagens_ocr = imagens_ocr or {}
     idioma_pdf = idioma(" ".join(list(paginas_pdf.values())[:3]))
     resultados: list[Resultado] = []
     for it in itens:
         alvo_pdf = [p - deslocamento for p in it.paginas]
-        if alvo_pdf and not any(p in paginas_pdf for p in alvo_pdf):
+        if alvo_pdf and not any(p in paginas_pdf or (it.tipo == "numero" and p in imagens_ocr)
+                                for p in alvo_pdf):
             resultados.append(Resultado(it, "fora_do_pdf", [], "a página citada não existe no PDF "
                                         "(confira a página ou a correspondência entre página impressa e do PDF)"))
             continue
@@ -357,6 +361,12 @@ def conferir(itens: list[Item], paginas_pdf: dict[int, str], deslocamento: int) 
         else:
             if any(_numero_na_pagina(it.texto, paginas_pdf.get(p, "")) for p in alvo_pdf):
                 resultados.append(Resultado(it, "confere", list(it.paginas)))
+                continue
+            em_imagens = [p + deslocamento for p in alvo_pdf
+                          if _numero_na_pagina(it.texto, imagens_ocr.get(p, ""))]
+            if em_imagens:
+                resultados.append(Resultado(it, "confere", em_imagens,
+                                            f"localizado em imagem por OCR na {_fmt_paginas(em_imagens)}"))
                 continue
             outras = [p + deslocamento for p, t in sorted(paginas_pdf.items()) if _numero_na_pagina(it.texto, t)]
             if outras:
@@ -408,7 +418,8 @@ def relatorio(resultados: list[Resultado], deslocamento: int, origem_deslocament
         linhas += ["", f"{ROTULOS[situacao]} ({len(grupo)}):"]
         if situacao == "confere":
             linhas.append("- " + "; ".join(
-                f"linha {r.item.linha} {_curto(r.item.texto)}" for r in grupo[:40])
+                f"linha {r.item.linha} {_curto(r.item.texto)}" + (f" ({r.detalhe})" if r.detalhe else "")
+                for r in grupo[:40])
                 + (" ..." if len(grupo) > 40 else ""))
             continue
         for r in grupo:
@@ -425,7 +436,27 @@ def _curto(texto: str, limite: int = 70) -> str:
     return f"\"{t if len(t) <= limite else t[:limite].rsplit(' ', 1)[0] + '...'}\""
 
 
-def conferir_fichamento(texto_fichamento: str, paginas_pdf: dict[int, str], nome: str = "") -> dict:
+def _ler_imagens_para_numeros(itens: list[Item], paginas_pdf: dict[int, str],
+                              deslocamento: int, pdf: Path) -> dict[int, str]:
+    paginas_pendentes = set()
+    for item in itens:
+        if item.tipo != "numero":
+            continue
+        alvos = [pagina - deslocamento for pagina in item.paginas]
+        if not any(_numero_na_pagina(item.texto, paginas_pdf.get(p, "")) for p in alvos):
+            paginas_pendentes.update(p for p in alvos if p > 0)
+    if not paginas_pendentes:
+        return {}
+    try:
+        from ocr_pdf import ler_imagens_das_paginas
+        return ler_imagens_das_paginas(pdf, paginas_pendentes)
+    except (ImportError, OSError, RuntimeError):
+        logging.getLogger(__name__).warning("OCR indisponível para a conferência do PDF", exc_info=True)
+        return {}
+
+
+def conferir_fichamento(texto_fichamento: str, paginas_pdf: dict[int, str], nome: str = "",
+                        *, pdf: Path | None = None) -> dict:
     """Roda tudo: itens, correspondência de páginas, conferência e relatório."""
     itens = extrair_itens(texto_fichamento)
     declarado = deslocamento_declarado(texto_fichamento)
@@ -438,7 +469,8 @@ def conferir_fichamento(texto_fichamento: str, paginas_pdf: dict[int, str], nome
         deslocamento, origem = deduzido, "deduzida das citações diretas"
     else:
         deslocamento, origem = 0, "não declarada; usei página impressa = página do PDF"
-    resultados = conferir(itens, paginas_pdf, deslocamento)
+    imagens_ocr = _ler_imagens_para_numeros(itens, paginas_pdf, deslocamento, pdf) if pdf else {}
+    resultados = conferir(itens, paginas_pdf, deslocamento, imagens_ocr)
     return {
         "deslocamento": deslocamento,
         "origem_deslocamento": origem,
