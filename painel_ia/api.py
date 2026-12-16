@@ -4,6 +4,7 @@
 import re
 import sqlite3
 import threading
+from pathlib import Path
 
 import numpy as np
 import requests
@@ -14,10 +15,14 @@ from pydantic import BaseModel
 
 from config import BASE_DIR, DB_PATH, EMBED_MODEL, LLM_MODEL_ENV, OLLAMA_URL, PROMPT_SISTEMA_PATH, VAULT_DIR
 import cache_traducao
+import checagens_texto
+import conferir_fichamento
+import revisao_portugues
 import tutor_prompt
 from porteiro_gpu import GRANDE, reservar, situacao as situacao_gpu
 from indexar import gerar_embedding, indexar_tudo, init_db, limpar_texto_pdf
-from tese_tools import auditar_tese, gerar_ponte_iot_api, ler_capitulo, listar_capitulos, mapear_pdfs_para_fontes
+from tese_tools import (FICHAMENTOS_DIR, auditar_tese, carregar_fontes, gerar_ponte_iot_api, ler_capitulo,
+                        listar_capitulos, mapear_pdfs_para_fontes)
 
 def _post_gpu(nome: str, *args, **kwargs):
     """Chamada ao modelo grande só com a vez garantida pelo porteiro da GPU (uma grande por vez)."""
@@ -450,6 +455,14 @@ def api_pre_banca(req: PreBancaReq):
                 "avaliacao": tutor_prompt.resposta_recusa(
                     "o Tutor não escreve, não reescreve e não completa texto da qualificação, da tese ou dos artigos.")}
 
+    # Checagens feitas no código (estilo, frase sem fonte, citação no acervo): vão para a tela
+    # e para o modelo explicar; o modelo não decide se elas valem.
+    achados = _checar_texto(rascunho, usar_busca=False)
+    avisos.extend(achados["avisos"])
+    if achados["avisos"]:
+        prompt_usuario += ("\n\nAchados do código no texto do aluno (explique cada um com a regra e uma pergunta; "
+                           "não reescreva a frase):\n" + "\n".join(f"- {a}" for a in achados["avisos"][:10]))
+
     info = detectar_modelos_ollama()
     if not info["ollama_online"]:
         raise HTTPException(status_code=503, detail="Ollama não está respondendo.")
@@ -515,3 +528,175 @@ def api_copiar_nuvem(req: CopiaNuvemReq):
               "Não invente referência, página ou número.")
     return {"bloqueado": False, "avisos": [],
             "texto": f"{regras}\n\nCapítulo: {req.capitulo}\n\nTexto do autor:\n{rascunho}\n\nEvidências do acervo:\n{evidencias}"}
+
+
+# ---------------------------------------------------------------- fichamentos e checagens de texto
+# Nada aqui grava no cofre: só lê o fichamento, a nota da fonte e o PDF, e devolve o relatório.
+
+class FichamentoReq(BaseModel):
+    arquivo: str
+
+
+class PortuguesReq(BaseModel):
+    arquivo: str = ""
+    texto: str = ""
+    usar_modelo: bool = False
+
+
+class ChecarTextoReq(BaseModel):
+    texto: str
+    usar_busca: bool = True
+
+
+def _dentro_do_cofre(rel: str) -> Path | None:
+    """Caminho dentro do cofre; None se o link sair do cofre ou o arquivo não existir."""
+    if not rel:
+        return None
+    base = Path(VAULT_DIR).resolve()
+    alvo = (base / rel.split("|")[0].strip()).resolve()
+    if base not in alvo.parents or not alvo.is_file():
+        return None
+    return alvo
+
+
+def _arquivo_fichamento(nome: str) -> Path:
+    nome = (nome or "").strip()
+    if not nome or "/" in nome or "\\" in nome or not nome.endswith(".md"):
+        raise HTTPException(status_code=400, detail="Escolha um fichamento da lista.")
+    caminho = _dentro_do_cofre(f"Fichamentos/{nome}")
+    if not caminho:
+        raise HTTPException(status_code=404, detail=f"Não achei o fichamento {nome}.")
+    return caminho
+
+
+def _codigo_do_fichamento(texto: str) -> str:
+    m = re.search(r'^codigo:\s*"?([^"\r\n]+)"?', texto or "", re.MULTILINE)
+    return m.group(1).strip().upper() if m else ""
+
+
+def _pdf_do_fichamento(texto: str, fontes: dict | None = None) -> Path | None:
+    """PDF pelo link do fichamento; se faltar, pelo link da nota da fonte de mesmo código."""
+    pdf = _dentro_do_cofre(conferir_fichamento.caminho_pdf(texto))
+    if pdf:
+        return pdf
+    fonte = (fontes if fontes is not None else carregar_fontes()).get(_codigo_do_fichamento(texto), {})
+    return _dentro_do_cofre(fonte.get("pdf_rel", ""))
+
+
+@app.get("/fichamentos")
+def api_listar_fichamentos():
+    if not FICHAMENTOS_DIR.exists():
+        return {"fichamentos": []}
+    nomes = sorted(p.name for p in FICHAMENTOS_DIR.glob("*.md") if not p.name.startswith("00 "))
+    return {"fichamentos": nomes}
+
+
+@app.post("/fichamento/conferir")
+def api_conferir_fichamento(req: FichamentoReq):
+    """Confere citação direta, página e número do fichamento no PDF original."""
+    caminho = _arquivo_fichamento(req.arquivo)
+    texto = caminho.read_text(encoding="utf-8", errors="replace")
+    pdf = _pdf_do_fichamento(texto)
+    if not pdf:
+        raise HTTPException(status_code=404, detail="Não achei o PDF deste fichamento no cofre. "
+                                                    "Confira o link **PDF:** do fichamento ou da nota da fonte.")
+    try:
+        paginas = conferir_fichamento.ler_paginas_pdf(pdf)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Não consegui ler o PDF {pdf.name}: {exc}")
+    resultado = conferir_fichamento.conferir_fichamento(texto, paginas, caminho.stem)
+    resultado["pdf"] = pdf.name
+    return resultado
+
+
+def _propostas_do_modelo(texto: str) -> tuple[list[dict], str]:
+    info = detectar_modelos_ollama()
+    if not info["ollama_online"]:
+        raise HTTPException(status_code=503, detail="Ollama não está respondendo; use só as regras fixas.")
+    sistema, usuario = revisao_portugues.montar_prompt_modelo(texto)
+    resp = _post_gpu("revisão de português",
+        f"{OLLAMA_URL}/api/chat",
+        json={"model": info["llm_modelo"], "stream": False, "think": False, "keep_alive": "2m",
+              "messages": [{"role": "system", "content": sistema}, {"role": "user", "content": usuario}],
+              "options": {"temperature": 0.0, "num_ctx": tutor_prompt.NUM_CTX,
+                          "num_predict": tutor_prompt.NUM_PREDICT}},
+        timeout=300,
+    )
+    resp.raise_for_status()
+    return revisao_portugues.ler_resposta_modelo(resp.json()["message"]["content"]), info["llm_modelo"]
+
+
+@app.post("/fichamento/portugues")
+def api_portugues(req: PortuguesReq):
+    """Correção de português sem mudar o sentido nem aumentar o texto. Mostra antes e depois; não grava."""
+    texto = req.texto
+    if req.arquivo:
+        texto = _arquivo_fichamento(req.arquivo).read_text(encoding="utf-8", errors="replace")
+    if not (texto or "").strip():
+        raise HTTPException(status_code=400, detail="Escolha um fichamento ou cole um texto.")
+    propostas, modelo = None, "nenhum (só regras fixas)"
+    if req.usar_modelo:
+        try:
+            propostas, modelo = _propostas_do_modelo(texto)
+        except HTTPException:
+            raise
+        except Exception as exc:
+            raise HTTPException(status_code=503, detail=f"Erro ao consultar o modelo: {exc}")
+        tutor_prompt.registrar_uso(VAULT_DIR, acao="Revisão de português",
+                                   resultado="Correções pontuais propostas; o aluno decide",
+                                   modelo=modelo, capitulo=req.arquivo, palavras=len(texto.split()))
+    resultado = revisao_portugues.revisar(texto, propostas)
+    return {
+        "modelo": modelo,
+        "correcoes": resultado["correcoes"],
+        "avisos": resultado["avisos"],
+        "recusadas": resultado["recusadas"],
+        "caracteres_antes": resultado["caracteres_antes"],
+        "caracteres_depois": resultado["caracteres_depois"],
+        "relatorio": revisao_portugues.relatorio(resultado),
+    }
+
+
+def _checar_texto(texto: str, usar_busca: bool = True) -> dict:
+    fontes = carregar_fontes()
+    fichamentos = {}
+    if FICHAMENTOS_DIR.exists():
+        for p in FICHAMENTOS_DIR.glob("*.md"):
+            t = p.read_text(encoding="utf-8", errors="replace")
+            cod = _codigo_do_fichamento(t)
+            if cod:
+                fichamentos[cod] = t
+    cache: dict[str, tuple[dict, int | None]] = {}
+
+    def paginas_da_fonte(fonte: dict):
+        cod = str(fonte.get("codigo", "")).upper()
+        if cod not in cache:
+            fich = fichamentos.get(cod, "")
+            pdf = _dentro_do_cofre(fonte.get("pdf_rel", "")) or (_pdf_do_fichamento(fich, fontes) if fich else None)
+            try:
+                paginas = conferir_fichamento.ler_paginas_pdf(pdf) if pdf else {}
+            except Exception:
+                paginas = {}
+            cache[cod] = (paginas, conferir_fichamento.deslocamento_declarado(fich) if fich else None)
+        return cache[cod]
+
+    def buscar(frase: str) -> list[dict]:
+        vistos, saida = set(), []
+        for r in _executar_busca(frase, 6, "PDF")["resultados"]:
+            if r["codigo"] and r["codigo"] not in vistos:
+                vistos.add(r["codigo"])
+                f = fontes.get(r["codigo"].upper(), {})
+                saida.append({"codigo": r["codigo"], "titulo": r["titulo_artigo"], "pagina": r["pagina"],
+                              "procedencia": r["procedencia"], "tem_fichamento": bool(f.get("tem_fichamento"))})
+        return saida
+
+    return checagens_texto.checar_texto(texto, fontes, tutor_prompt.carregar_perfil(VAULT_DIR),
+                                        buscar if usar_busca else None, paginas_da_fonte)
+
+
+@app.post("/tese/checar-texto")
+def api_checar_texto(req: ChecarTextoReq):
+    """Estilo, frase sem fonte (com sugestão do acervo) e citações conferidas no acervo e no PDF. Sem modelo."""
+    if not req.texto.strip():
+        raise HTTPException(status_code=400, detail="Cole um texto para checar.")
+    return _checar_texto(req.texto, req.usar_busca)
