@@ -114,6 +114,7 @@
       <button class="tab-btn active" onclick="abrirAba('busca', this)">1. Busca & Estudo</button>
       <button class="tab-btn" onclick="abrirAba('escrever', this)">2. Escrever Tese (Dossiê + Pré-Banca)</button>
       <button class="tab-btn" onclick="abrirAba('auditoria', this)">3. Auditoria, ABNT & Ponte IoT/API</button>
+      <button class="tab-btn" onclick="abrirAba('fichamento', this)">4. Conferir Fichamento</button>
     </div>
 
     <!-- ABA 1: BUSCA E ESTUDO -->
@@ -176,7 +177,10 @@
         <div class="actions mb-0">
           <button class="primary" onclick="revisarPreBanca()">2. Revisar estilo Banca + Perguntas (GPU)</button>
           <button class="secondary" onclick="copiarDossieParaNuvem()">Copiar Rascunho + Evidências para Nuvem</button>
+          <button class="secondary" onclick="checarTexto()">Checar estilo, frase sem fonte e citações (0 tokens)</button>
+          <button class="secondary" onclick="portuguesRascunho()">Português: antes → depois (0 tokens)</button>
         </div>
+        <div id="checagemSaida" class="llm-output sub">As checagens sem modelo aparecem aqui. São avisos para você olhar: não provam uso de IA e não mudam o seu texto.</div>
       </div>
 
       <div class="grid">
@@ -191,6 +195,31 @@
             <input id="respostaTutor" type="text" class="flex-1" placeholder="Responda às perguntas do Tutor para continuar a reflexão..." onkeydown="if(event.key==='Enter') responderTutor()" />
             <button class="secondary" onclick="responderTutor()">Responder ao Tutor</button>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABA 4: CONFERIR FICHAMENTO -->
+    <div id="aba-fichamento" class="tab-pane">
+      <div class="card">
+        <div class="actions mt-0">
+          <select id="selFichamento" title="Escolha o fichamento" aria-label="Escolha o fichamento">
+            <option value="">Escolha o fichamento...</option>
+          </select>
+          <button class="primary" onclick="conferirFichamento()">Conferir citação, página e número no PDF (0 tokens)</button>
+          <button class="secondary" onclick="portuguesFichamento(false)">Português: regras fixas (0 tokens)</button>
+          <button class="secondary" onclick="portuguesFichamento(true)">Português: regras + modelo (GPU)</button>
+        </div>
+        <p class="sub">Nada é gravado no cofre. O painel só aponta; quem decide e corrige o fichamento é você.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="card-head"><strong>Conferência no PDF</strong><span id="fichPdf" class="sub"></span></div>
+          <div id="fichConferencia" class="llm-output sub">Escolha um fichamento e clique em "Conferir".</div>
+        </div>
+        <div class="card">
+          <div class="card-head"><strong>Português (antes → depois)</strong><span id="fichModelo" class="sub"></span></div>
+          <div id="fichPortugues" class="llm-output sub">A correção não muda o sentido nem aumenta o texto. Citação entre aspas e bloco de citação ficam de fora.</div>
         </div>
       </div>
     </div>
@@ -622,9 +651,71 @@
       return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
+    async function carregarFichamentos() {
+      try {
+        const r = await fetch('/fichamentos');
+        const d = await r.json();
+        const sel = document.getElementById('selFichamento');
+        d.fichamentos.forEach(n => { const o = document.createElement('option'); o.value = n; o.textContent = n.replace(/\.md$/, ''); sel.appendChild(o); });
+      } catch (e) { /* sem cofre: a lista fica vazia */ }
+    }
+
+    async function postJson(url, corpo) {
+      const resp = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.detail || resp.statusText);
+      return data;
+    }
+
+    async function conferirFichamento() {
+      const arquivo = document.getElementById('selFichamento').value;
+      if (!arquivo) return alert('Escolha um fichamento.');
+      const saida = document.getElementById('fichConferencia');
+      saida.textContent = 'Lendo o PDF e conferindo...';
+      try {
+        const d = await postJson('/fichamento/conferir', { arquivo });
+        document.getElementById('fichPdf').textContent = d.pdf;
+        saida.textContent = d.relatorio;
+      } catch (e) { saida.textContent = 'Erro: ' + e.message; }
+    }
+
+    async function portuguesFichamento(usar_modelo) {
+      const arquivo = document.getElementById('selFichamento').value;
+      if (!arquivo) return alert('Escolha um fichamento.');
+      const saida = document.getElementById('fichPortugues');
+      saida.textContent = usar_modelo ? 'Revisando com regras e modelo na GPU...' : 'Revisando com as regras fixas...';
+      try {
+        const d = await postJson('/fichamento/portugues', { arquivo, usar_modelo });
+        document.getElementById('fichModelo').textContent = d.modelo;
+        saida.textContent = d.relatorio;
+      } catch (e) { saida.textContent = 'Erro: ' + e.message; }
+    }
+
+    async function checarTexto() {
+      const texto = document.getElementById('rascunhoTese').value.trim();
+      if (!texto) return alert('Escreva ou cole um texto para checar.');
+      const saida = document.getElementById('checagemSaida');
+      saida.textContent = 'Checando...';
+      try {
+        const d = await postJson('/tese/checar-texto', { texto, usar_busca: true });
+        saida.textContent = d.avisos.length ? d.avisos.map(a => '⚠ ' + a).join('\n') : 'Nenhum aviso.';
+      } catch (e) { saida.textContent = 'Erro: ' + e.message; }
+    }
+
+    async function portuguesRascunho() {
+      const texto = document.getElementById('rascunhoTese').value.trim();
+      if (!texto) return alert('Escreva ou cole um texto para revisar.');
+      const saida = document.getElementById('checagemSaida');
+      try {
+        const d = await postJson('/fichamento/portugues', { texto, usar_modelo: false });
+        saida.textContent = d.relatorio;
+      } catch (e) { saida.textContent = 'Erro: ' + e.message; }
+    }
+
     carregarStatus();
     carregarCapitulos();
     carregarRegras();
+    carregarFichamentos();
   </script>
 </body>
 </html>
