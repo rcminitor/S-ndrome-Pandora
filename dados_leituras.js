@@ -19,15 +19,15 @@ window.DADOS_LEITURAS = [
   "titulo": "01_Buffington_2014_FUS_to_Pandora_copia_EuropePMC",
   "codigo": "",
   "status_cofre": "",
-  "ia_vezes": 0,
-  "ia_inicio": "",
-  "ia_fim": "",
-  "ia_status": "",
-  "relevantes": null,
-  "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
-  "baixadas": null,
+  "ia_vezes": 1,
+  "ia_inicio": "2026-12-16T19:09",
+  "ia_fim": "2026-12-16T19:13",
+  "ia_status": "ok",
+  "relevantes": 54,
+  "traduzidos": 0,
+  "referencias": 63,
+  "citadas": 55,
+  "baixadas": 1,
   "eu_li": "2026-09-27T23:28"
  },
  {
@@ -44,20 +44,5 @@ window.DADOS_LEITURAS = [
   "citadas": 14,
   "baixadas": 0,
   "eu_li": ""
- },
- {
-  "titulo": "2005_jablonka_jablonka-e-lamb-mj-evolution-in-four-dimensions-ge",
-  "codigo": "",
-  "status_cofre": "",
-  "ia_vezes": 0,
-  "ia_inicio": "",
-  "ia_fim": "",
-  "ia_status": "",
-  "relevantes": null,
-  "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
-  "baixadas": null,
-  "eu_li": "2026-09-26T10:40"
  }
 ];
