@@ -8,6 +8,8 @@
 import sys
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "painel_ia"))
 import checagens_texto as ct  # noqa: E402
@@ -74,6 +76,23 @@ class ConferirFichamento(unittest.TestCase):
     def test_pagina_errada_e_citacao_inexistente(self):
         self.assertEqual(self._situacao("Stress responses"), "outra_pagina")
         self.assertEqual(self._situacao("Diet alone"), "nao_encontrado")
+
+    def test_numero_em_imagem_na_pagina_citada(self):
+        texto = (
+            "página impressa = página do PDF + 100\n"
+            "- 412 gatos e 68 registros (Fig. 1, p. 104)."
+        )
+        pdf = Path("inventado.pdf")
+        ocr_pdf = SimpleNamespace(ler_imagens_das_paginas=Mock(return_value={4: "[n=412]"}))
+        with patch.dict(sys.modules, {"ocr_pdf": ocr_pdf}):
+            resultado = cf.conferir_fichamento(texto, PAGINAS, pdf=pdf)
+
+        ocr_pdf.ler_imagens_das_paginas.assert_called_once_with(pdf, {4})
+        itens = {item["texto"]: item for item in resultado["itens"]}
+        self.assertEqual(itens["412"]["situacao"], "confere")
+        self.assertEqual(itens["412"]["paginas_achadas"], [104])
+        self.assertIn("OCR", itens["412"]["detalhe"])
+        self.assertEqual(itens["68"]["situacao"], "nao_encontrado")
 
     def test_secao_de_leitura_propria_fica_de_fora(self):
         textos = [r["texto"] for r in self.res["itens"]]

@@ -604,7 +604,7 @@ def api_conferir_fichamento(req: FichamentoReq):
         paginas = conferir_fichamento.ler_paginas_pdf(pdf)
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Não consegui ler o PDF {pdf.name}: {exc}")
-    resultado = conferir_fichamento.conferir_fichamento(texto, paginas, caminho.stem)
+    resultado = conferir_fichamento.conferir_fichamento(texto, paginas, caminho.stem, pdf=pdf)
     resultado["pdf"] = pdf.name
     return resultado
 
