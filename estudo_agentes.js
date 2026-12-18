@@ -126,19 +126,20 @@
     if (!L.length) { alvo.innerHTML = blocoRevisao() + blocoAtalhos(); return; }
     const d = (iso) => iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4) : '';
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const ia = L.filter((x) => x.ia_status === 'ok').length, eu = L.filter((x) => x.eu_li).length;
+    const ia = L.filter((x) => x.ia_status === 'ok').length, eu = L.filter((x) => x.eu_li && x.eu_li_estado !== 'parte').length;
+    const parte = L.filter((x) => x.eu_li && x.eu_li_estado === 'parte').length;
     const lendo = L.filter((x) => x.ia_status === 'lendo').length;
     alvo.innerHTML = blocoRevisao() + blocoAtalhos() + `
       <div class="content-card" style="margin-bottom:18px">
         <div class="pn-card-head"><h3 class="card-title">Registro de leituras</h3>
-          <span class="pn-muted">${ia} lido(s) pela IA · ${eu} lido(s) por você${lendo ? ` · ${lendo} em leitura agora` : ''}</span></div>
+          <span class="pn-muted">${ia} lido(s) pela IA · ${eu} lido(s) inteiro(s) por você${parte ? ` · ${parte} em parte` : ''}${lendo ? ` · ${lendo} em leitura agora` : ''}</span></div>
         <div class="pn-table-wrap"><table class="week-table">
           <thead><tr><th>Artigo</th><th>IA</th><th>Trechos relevantes</th><th>Citações seguidas</th><th>Baixados</th><th>Você</th></tr></thead>
           <tbody>${L.map((x) => `<tr>
             <td>${esc(x.titulo)}</td>
             <td>${x.ia_status === 'lendo' ? '⏳ lendo desde ' + d(x.ia_inicio) : x.ia_status === 'ok' ? '✓ ' + d(x.ia_fim) + (x.ia_vezes > 1 ? ` (${x.ia_vezes}×)` : '') : x.ia_status === 'erro' ? '⚠ erro ' + d(x.ia_fim) : '—'}</td>
             <td>${x.relevantes ?? '—'}</td><td>${x.citadas ?? '—'}</td><td>${x.baixadas ?? '—'}</td>
-            <td>${x.eu_li ? '✓ ' + d(x.eu_li) : '—'}</td></tr>`).join('')}</tbody>
+            <td>${!x.eu_li ? '—' : x.eu_li_estado === 'parte' ? '◐ parte' + (x.eu_li_paginas ? ' (p. ' + esc(x.eu_li_paginas) + ')' : '') + ' · ' + d(x.eu_li) : '✓ inteiro · ' + d(x.eu_li)}</td></tr>`).join('')}</tbody>
         </table></div>
         <p class="pn-muted">Atualizado sozinho pelo painel do computador. Só títulos, datas e contagens — traduções, PDFs e notas ficam no PC.</p>
       </div>`;
@@ -296,11 +297,35 @@
   setInterval(() => { if (!ligado && visivel()) conectar(); }, 10000);
   aoAbrir();
 
-  // Acervo → "Estudar no painel": abre esta aba com o artigo já selecionado no painel local.
+  // Estudo mostra o painel do PC ou o guia de leitura (que antes era a aba Leitura).
+  function ver(qual) {
+    const guia = qual === 'guia';
+    const elGuia = document.getElementById('estudoGuia');
+    const elPainel = document.getElementById('estudoPainel');
+    if (elGuia) elGuia.hidden = !guia;
+    if (elPainel) elPainel.hidden = guia;
+    document.querySelectorAll('[data-estudo-ver]').forEach((b) => {
+      const on = b.dataset.estudoVer === qual;
+      b.classList.toggle('pn-btn-primary', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    document.dispatchEvent(new CustomEvent('pandora:estudo-ver', { detail: qual }));
+  }
+  window.pandoraEstudoVer = ver;
+  if (window.pandoraEstudoInicial) ver(window.pandoraEstudoInicial);   // veio por #tab-leitura
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-estudo-ver]');
+    if (b) ver(b.dataset.estudoVer);
+  });
+
+  // Acervo ou guia → "Estudar no painel": abre esta aba com o artigo já selecionado no painel local.
   window.pandoraEstudar = (caminho) => {
     artigoPendente = 'acervo:' + String(caminho || '').replace(/\\/g, '/').replace(/^PDF\//, '');
     if (window.pandoraIrPara) window.pandoraIrPara('tab-agentes');
+    ver('painel');
     if (ligado) mostrar(); else conectar();
+    const alvo = document.getElementById('estudoPainel');
+    if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   async function conectar() {

@@ -1,6 +1,10 @@
 /* ==========================================================================
-   Aba "Leitura" — apoio à leitura (ordem sugerida, páginas por tema,
-   controle pessoal de leitura e referências/lacunas).
+   Guia de leitura (dentro da aba Estudo; antes era a aba "Leitura") — ordem
+   sugerida, páginas por tema, referências/lacunas e a marcação do Romulo.
+   O grupo (A ler inteiro, B trechos, C consulta, D fora do foco) é só
+   orientação. Quem decide o que leu é ele: não li / li uma parte (páginas) /
+   li inteiro. A marcação fica no cofre, pelo painel do PC (/api/leitura/marcar);
+   sem o painel, o guia mostra a última marcação publicada (dados_leituras.js).
    Os metadados vêm de dados_leitura.js (público, sem trechos de artigos).
    Os começos de parágrafos e a abertura de PDF na página só aparecem quando
    o Painel de Estudo local está ligado (/api/ping → /api/leitura/trechos).
@@ -36,7 +40,10 @@
     D: 'D — fora do foco',
   };
   const GRUPO_ORDEM = { A: 1, B: 2, C: 3, D: 4 };
-  const ESTADOS_VALIDOS = new Set(['nao_lido', 'lendo', 'lido']);
+  const ESTADOS_VALIDOS = new Set(['nao_lido', 'lendo', 'lido']);   // marcação antiga, só no navegador
+  const ROTULO_MARCA = { nao_lido: 'Não li', parte: 'Li uma parte', inteiro: 'Li inteiro' };
+  const CLASSE_MARCA = { nao_lido: 'nao_lido', parte: 'lendo', inteiro: 'lido' };   // classes do painel.css
+  const CHAVE_MIGRADO = 'leitura:marcacao-levada-ao-cofre';
 
   let filtroDestino = 'todos';
   let filtroGrupo = 'todos';
@@ -46,6 +53,16 @@
   let painelLigado = false;
   let painelVerificado = false;
   let trechosLocais = {}; // chave -> [{indice, trecho, ...}]
+  let marcasCofre = null; // nome do PDF (minúsculo, sem .pdf) -> {estado, paginas_lidas, data}; vem do painel do PC
+
+  // Sem o painel: a última marcação publicada pelo próprio painel (dados_leituras.js, sem notas).
+  const marcasPublicas = Object.fromEntries((Array.isArray(window.DADOS_LEITURAS) ? window.DADOS_LEITURAS : [])
+    .filter((l) => l.pdf && l.eu_li)
+    .map((l) => [String(l.pdf).toLowerCase(), {
+      estado: l.eu_li_estado === 'parte' ? 'parte' : 'inteiro',
+      paginas_lidas: l.eu_li_paginas || '',
+      data: l.eu_li,
+    }]));
 
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({
     '&': '&amp;',
@@ -66,6 +83,14 @@
     } else {
       console.info('[Leitura]', msg);
     }
+  }
+
+  const nomePdf = (item) => String(item.arquivo || '').split(/[\\/]/).pop().replace(/\.pdf$/i, '').toLowerCase();
+
+  function marcaDe(item) {
+    const fonte = painelLigado && marcasCofre ? marcasCofre : marcasPublicas;
+    const m = fonte[nomePdf(item)];
+    return m && ROTULO_MARCA[m.estado] ? m : { estado: 'nao_lido', paginas_lidas: '' };
   }
 
   function chaveStorage(item) {
@@ -173,6 +198,7 @@
 
     painelLigado = await pingFn();
     if (painelLigado) {
+      await carregarMarcas();
       try {
         const resp = await fetch(`${basePainelLocal()}/api/leitura/trechos`, { signal: AbortSignal.timeout(3000) });
         if (resp.ok) {
@@ -186,8 +212,10 @@
       }
     } else {
       trechosLocais = {};
+      marcasCofre = null;
     }
     renderTudo();
+    levarMarcacaoAntigaAoCofre();
   }
 
   async function abrirPdfNaPagina(arquivo, pagina) {
@@ -264,12 +292,11 @@
   }
 
   function contadores() {
-    const c = { A: 0, B: 0, C: 0, D: 0, lidos: 0, lendo: 0 };
+    const c = { A: 0, B: 0, C: 0, D: 0, inteiro: 0, parte: 0 };
     PDFS.forEach((item) => {
       if (c[item.grupo] != null) c[item.grupo] += 1;
-      const p = lerProgresso(item);
-      if (p.estado === 'lido') c.lidos += 1;
-      else if (p.estado === 'lendo') c.lendo += 1;
+      const m = marcaDe(item);
+      if (c[m.estado] != null) c[m.estado] += 1;
     });
     return c;
   }
@@ -286,8 +313,8 @@
       <div class="leitura-status-local ${painelLigado ? 'is-on' : 'is-off'}" role="status">
         <div>
           ${painelLigado
-            ? '<strong>Painel de Estudo local ligado:</strong> trechos iniciais dos parágrafos carregados do cofre e abertura direta do PDF na página ativa.'
-            : '<strong>Painel de Estudo local desligado:</strong> mostrando apenas as páginas e temas. Ligue o Painel de Estudo no PC para ver o começo de cada parágrafo e abrir o PDF na página.'}
+            ? '<strong>Painel de Estudo local ligado:</strong> trechos iniciais dos parágrafos carregados do cofre, abertura do PDF na página e marcação de leitura gravada no cofre.'
+            : '<strong>Painel de Estudo local desligado:</strong> mostrando as páginas, os temas e a última marcação publicada. Ligue o Painel de Estudo no PC para marcar a leitura, ver o começo de cada parágrafo e abrir o PDF na página.'}
         </div>
         <button type="button" class="pn-btn pn-btn-sm" id="leituraReconectar" aria-label="Verificar conexão com o Painel de Estudo local">
           ${painelLigado ? 'Atualizar trechos' : 'Tentar conectar'}
@@ -312,16 +339,16 @@
           <span class="leitura-kpi-label">Fora do foco (D)</span>
         </div>
         <div class="leitura-kpi leitura-kpi-destaque">
-          <span class="leitura-kpi-num" id="leituraKpiLidos">${c.lidos} <small>/ ${PDFS.length}</small></span>
-          <span class="leitura-kpi-label">Já lidos (${c.lendo} lendo)</span>
+          <span class="leitura-kpi-num" id="leituraKpiLidos">${c.inteiro} <small>/ ${PDFS.length}</small></span>
+          <span class="leitura-kpi-label">Li inteiro (${c.parte} em parte)</span>
         </div>
       </div>
 
       <div class="leitura-progresso-acoes">
-        <span class="pn-muted">Progresso pessoal salvo neste navegador (<code>localStorage</code>).</span>
+        <span class="pn-muted">O grupo é só orientação; você marca se leu inteiro, uma parte ou nada. A marcação vai para a nota do artigo no cofre (precisa do painel do PC ligado). As caixinhas de parágrafo ficam neste navegador.</span>
         <div class="pn-actions pn-wrap">
-          <button type="button" class="pn-btn pn-btn-sm" id="leituraExportarBtn" aria-label="Exportar progresso de leitura em JSON">Exportar progresso (JSON)</button>
-          <button type="button" class="pn-btn pn-btn-sm" id="leituraImportarBtn" aria-label="Importar progresso de leitura de um arquivo JSON">Importar progresso (JSON)</button>
+          <button type="button" class="pn-btn pn-btn-sm" id="leituraExportarBtn" aria-label="Exportar progresso de leitura em JSON">Exportar parágrafos marcados (JSON)</button>
+          <button type="button" class="pn-btn pn-btn-sm" id="leituraImportarBtn" aria-label="Importar progresso de leitura de um arquivo JSON">Importar parágrafos marcados (JSON)</button>
           <input type="file" id="leituraImportarInput" accept="application/json,.json" hidden aria-label="Selecionar arquivo JSON de progresso">
         </div>
       </div>
@@ -350,7 +377,7 @@
     ];
 
     return `
-      <section class="filter-bar leitura-filtros" aria-label="Filtros da aba Leitura">
+      <section class="filter-bar leitura-filtros" aria-label="Filtros do guia de leitura">
         <div class="search-box">
           <span class="search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
           <input
@@ -406,17 +433,17 @@
       <section class="content-card leitura-ordem-sec" aria-labelledby="leituraOrdemTitulo">
         <div class="pn-card-head pn-mb-12">
           <div>
-            <h2 id="leituraOrdemTitulo" class="card-title">Ler inteiro — ordem sugerida <small class="pn-muted">(${grupoA.length})</small></h2>
-            <p class="pn-muted">Sequência do conceito para o método. Clique no estado para atualizar seu progresso ou vá direto ao cartão.</p>
+            <h2 id="leituraOrdemTitulo" class="card-title">Grupo A — o guia sugere ler inteiro <small class="pn-muted">(${grupoA.length})</small></h2>
+            <p class="pn-muted">Ordem sugerida, do conceito para o método. É orientação: você decide se lê tudo, uma parte ou nada, e marca aqui o que leu.</p>
           </div>
         </div>
         <ol class="leitura-ordem-lista">
           ${grupoA.map((item) => {
-            const prog = lerProgresso(item);
+            const marca = marcaDe(item);
             const cit = formatarCitacao(item);
             const pgIni = primeiraPaginaSugerida(item);
             return `
-              <li class="leitura-ordem-item is-${esc(prog.estado)}">
+              <li class="leitura-ordem-item is-${CLASSE_MARCA[marca.estado]}">
                 <span class="leitura-ordem-num" aria-label="Ordem ${esc(item.ordem)}">${esc(item.ordem)}</span>
                 <div class="leitura-ordem-corpo">
                   <div class="leitura-ordem-cab">
@@ -430,15 +457,8 @@
                   ${item.motivo ? `<p class="leitura-motivo">${esc(item.motivo)}</p>` : ''}
                 </div>
                 <div class="leitura-ordem-acoes">
-                  <select
-                    class="leitura-estado-select is-${esc(prog.estado)}"
-                    data-leitura-estado="${esc(item.chave)}"
-                    aria-label="Estado de leitura de ${esc(cit)}"
-                  >
-                    <option value="nao_lido" ${prog.estado === 'nao_lido' ? 'selected' : ''}>Não lido</option>
-                    <option value="lendo" ${prog.estado === 'lendo' ? 'selected' : ''}>Lendo</option>
-                    <option value="lido" ${prog.estado === 'lido' ? 'selected' : ''}>Lido</option>
-                  </select>
+                  ${seletorMarca(item, cit)}
+                  <button type="button" class="pn-btn pn-btn-sm" data-leitura-estudar="${esc(item.arquivo)}" aria-label="Estudar ${esc(cit)} no painel">Estudar no painel</button>
                   <button
                     type="button"
                     class="pn-btn pn-btn-sm"
@@ -455,8 +475,81 @@
     `;
   }
 
+  function seletorMarca(item, cit) {
+    const m = marcaDe(item);
+    const dica = painelLigado
+      ? 'A escolha é sua: o guia só orienta. Grava na nota do artigo no cofre.'
+      : 'Ligue o painel do PC para marcar (a marcação fica no cofre).';
+    return `
+      <select
+        class="leitura-estado-select is-${CLASSE_MARCA[m.estado]}"
+        data-leitura-estado="${esc(item.chave)}"
+        aria-label="O que você leu de ${esc(cit)}"
+        title="${esc(dica)}"
+        ${painelLigado ? '' : 'disabled'}
+      >
+        ${Object.entries(ROTULO_MARCA).map(([v, r]) => `<option value="${v}" ${m.estado === v ? 'selected' : ''}>${r}${v === 'parte' && m.estado === 'parte' && m.paginas_lidas ? ' (p. ' + esc(m.paginas_lidas) + ')' : ''}</option>`).join('')}
+      </select>`;
+  }
+
+  async function marcar(item, estado, paginas) {
+    if (!painelLigado) {
+      avisar('Ligue o painel do PC para marcar: a marcação fica no cofre.');
+      renderTudo();
+      return false;
+    }
+    try {
+      const r = await fetch(`${basePainelLocal()}/api/leitura/marcar`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ arquivo: item.arquivo, estado, paginas: paginas || '' }),
+        targetAddressSpace: 'loopback',
+      });
+      const json = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(json.erro || `O painel respondeu ${r.status}.`);
+      if (!marcasCofre) marcasCofre = {};
+      if (json.marca) marcasCofre[nomePdf(item)] = json.marca;
+      else delete marcasCofre[nomePdf(item)];
+      return true;
+    } catch (e) {
+      avisar(`Não consegui gravar a marcação: ${e.message}`);
+      return false;
+    } finally {
+      renderTudo();
+    }
+  }
+
+  async function carregarMarcas() {
+    try {
+      const r = await fetch(`${basePainelLocal()}/api/leitura/marcas`, { signal: AbortSignal.timeout(3000), targetAddressSpace: 'loopback' });
+      const json = r.ok ? await r.json() : null;
+      marcasCofre = json && json.ok && json.marcas && typeof json.marcas === 'object' ? json.marcas : null;
+    } catch (e) {
+      marcasCofre = null;
+    }
+  }
+
+  // Uma vez só: o que ele marcou antes no navegador (Lido/Lendo) vai para o cofre,
+  // se o cofre ainda não tiver marcação desse artigo. Lido → li inteiro; Lendo → li uma parte.
+  async function levarMarcacaoAntigaAoCofre() {
+    if (!painelLigado || !marcasCofre) return;
+    try { if (localStorage.getItem(CHAVE_MIGRADO)) return; } catch (e) { return; }
+    let levados = 0;
+    for (const item of PDFS) {
+      const antigo = lerProgresso(item);
+      if (antigo.estado === 'nao_lido' || marcasCofre[nomePdf(item)]) continue;
+      const ok = await marcar(item, antigo.estado === 'lido' ? 'inteiro' : 'parte', '');
+      if (!ok) return;                         // tenta de novo na próxima vez
+      salvarProgresso(item, 'nao_lido', antigo.marcados);
+      levados += 1;
+    }
+    try { localStorage.setItem(CHAVE_MIGRADO, new Date().toISOString()); } catch (e) { /* modo privado */ }
+    if (levados) avisar(`${levados} marcação(ões) antiga(s) do navegador levada(s) ao cofre. Confira e corrija se precisar.`);
+  }
+
   function renderCartao(item) {
     const prog = lerProgresso(item);
+    const marca = marcaDe(item);
     const marcadosSet = new Set(prog.marcados);
     const cit = formatarCitacao(item);
     const pgIni = primeiraPaginaSugerida(item);
@@ -528,7 +621,7 @@
       : '';
 
     return `
-      <article class="content-card leitura-card is-${esc(prog.estado)}" id="leitura-card-${esc(item.chave)}">
+      <article class="content-card leitura-card is-${CLASSE_MARCA[marca.estado]}" id="leitura-card-${esc(item.chave)}">
         <header class="leitura-card-head">
           <div class="leitura-card-titulos">
             <div class="leitura-badges">
@@ -543,19 +636,17 @@
             </h3>
           </div>
           <div class="leitura-card-controle">
-            <select
-              class="leitura-estado-select is-${esc(prog.estado)}"
-              data-leitura-estado="${esc(item.chave)}"
-              aria-label="Estado de leitura de ${esc(cit)}"
-            >
-              <option value="nao_lido" ${prog.estado === 'nao_lido' ? 'selected' : ''}>Não lido</option>
-              <option value="lendo" ${prog.estado === 'lendo' ? 'selected' : ''}>Lendo</option>
-              <option value="lido" ${prog.estado === 'lido' ? 'selected' : ''}>Lido</option>
-            </select>
+            ${seletorMarca(item, cit)}
           </div>
         </header>
 
-        ${item.motivo ? `<p class="leitura-motivo"><strong>Por que ler inteiro:</strong> ${esc(item.motivo)}</p>` : ''}
+        ${item.motivo ? `<p class="leitura-motivo"><strong>Orientação do guia:</strong> ${esc(item.motivo)}</p>` : ''}
+        ${marca.estado === 'parte' ? `
+        <div class="leitura-parte-bloco">
+          <label for="leituraPag-${esc(item.chave)}" class="leitura-subrotulo">Páginas do PDF que você leu:</label>
+          <input type="text" class="search-input" id="leituraPag-${esc(item.chave)}" value="${esc(marca.paginas_lidas || '')}" placeholder="ex.: 1-5, 9" ${painelLigado ? '' : 'disabled'}>
+          <button type="button" class="pn-btn pn-btn-sm" data-leitura-salvar-paginas="${esc(item.chave)}" ${painelLigado ? '' : 'disabled'}>Salvar páginas</button>
+        </div>` : ''}
         ${item.aviso ? `<p class="leitura-aviso-item">${esc(item.aviso)}</p>` : ''}
 
         ${paginasTemaHtml}
@@ -569,6 +660,12 @@
             data-leitura-pagina="${pgIni}"
             aria-label="Abrir PDF de ${esc(cit)} na página ${pgIni}"
           >Abrir PDF (p. ${pgIni})</button>
+          <button
+            type="button"
+            class="pn-btn pn-btn-sm"
+            data-leitura-estudar="${esc(item.arquivo)}"
+            aria-label="Estudar ${esc(cit)} no painel do computador"
+          >Estudar no painel</button>
           ${item.fichamento
             ? `<button
                 type="button"
@@ -742,6 +839,18 @@
       if (inp) inp.click();
       return;
     }
+    const btnEstudar = e.target.closest('[data-leitura-estudar]');
+    if (btnEstudar) {
+      if (typeof window.pandoraEstudar === 'function') window.pandoraEstudar(btnEstudar.dataset.leituraEstudar);
+      return;
+    }
+    const btnPag = e.target.closest('[data-leitura-salvar-paginas]');
+    if (btnPag) {
+      const item = PDFS.find((p) => p.chave === btnPag.dataset.leituraSalvarPaginas);
+      const inp = document.getElementById(`leituraPag-${btnPag.dataset.leituraSalvarPaginas}`);
+      if (item && inp) marcar(item, 'parte', inp.value).then((ok) => { if (ok) avisar('Páginas salvas no cofre.'); });
+      return;
+    }
     const btnAbrir = e.target.closest('[data-leitura-abrir]');
     if (btnAbrir) {
       abrirPdfNaPagina(btnAbrir.dataset.leituraAbrir, btnAbrir.dataset.leituraPagina);
@@ -789,9 +898,14 @@
     if (sel) {
       const item = PDFS.find((p) => p.chave === sel.dataset.leituraEstado);
       if (!item) return;
-      const atual = lerProgresso(item);
-      salvarProgresso(item, sel.value, atual.marcados);
-      renderTudo();
+      const chave = item.chave;
+      marcar(item, sel.value, sel.value === 'parte' ? marcaDe(item).paginas_lidas : '').then((ok) => {
+        if (ok && sel.value === 'parte') {
+          const inp = document.getElementById(`leituraPag-${chave}`);
+          if (inp) inp.focus();
+          avisar('Marcado: li uma parte. Informe as páginas que você leu e clique em “Salvar páginas”.');
+        }
+      });
       return;
     }
     const chk = e.target.closest('[data-leitura-marcar]');
@@ -817,14 +931,18 @@
     }
   });
 
-  // Só consulta o painel local quando a aba Leitura for aberta (ou se já carregar nela)
-  document.addEventListener('click', (e) => {
-    const alvo = e.target.closest('[data-tab="tab-leitura"], [data-goto="tab-leitura"]');
-    if (alvo) checarPainelECarregarTrechos(false);
+  // Só consulta o painel local quando o guia é aberto no Estudo (ou se a página já carregar nele)
+  document.addEventListener('pandora:estudo-ver', (e) => {
+    if (e.detail === 'guia') checarPainelECarregarTrechos(false);
+  });
+  // O painel do PC (dentro do Estudo) avisa quando você marca uma leitura por lá
+  window.addEventListener('message', (e) => {
+    if (e.origin !== basePainelLocal() || !e.data || e.data.tipo !== 'pandora:leitura-marcada') return;
+    if (painelLigado) carregarMarcas().then(renderTudo);
   });
 
   renderTudo();
-  if (location.hash === '#tab-leitura') {
+  if (location.hash === '#tab-leitura' || window.pandoraEstudoInicial === 'guia') {
     checarPainelECarregarTrechos(false);
   }
 })();

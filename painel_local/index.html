@@ -260,8 +260,8 @@ const api = async (url, corpo) => {
 let estado = {}, aba = 'ler', atual = null, secao = null, historico = [], sujo = false;
 const TEXTOS = {
   ler: ['Para ler', 'Clique num PDF e em “Ler com o agente”: ele traz só o relevante, as citações e baixa os artigos citados para a pasta “- citados”.'],
-  lido: ['Lidos', 'Material já estudado. As leituras do agente ficam junto de cada PDF.'],
-  acervo: ['Acervo do cofre', 'PDFs das pastas do cofre. Não são movidos: o agente trabalha numa cópia em Para ler, para não quebrar os links do Obsidian.'],
+  lido: ['Lidos', 'O que você marcou: li inteiro ou li uma parte. O PDF continua onde está; a marcação vai para a nota do artigo no cofre.'],
+  acervo: ['Acervo do cofre', 'PDFs das pastas do cofre. Não são movidos nem copiados: marque a sua leitura direto aqui.'],
   trad: ['Traduções', 'Artigos em inglês com tradução em português (no seu Google Drive). Ao abrir, a tradução aparece na tela; antes de citar, confira no PDF original.'],
 };
 // Lista de cada aba de leitura; "Traduções" são os artigos do acervo que têm tradução no Drive
@@ -323,8 +323,17 @@ function listar() {
   $('#lista').innerHTML = vis.length ? vis.map((i) => `
     <button class="item ${atual && atual.id === i.id ? 'on' : ''}" data-id="${esc(i.id)}" type="button">
       <span>${esc(i.nome)}</span>
-      <small>${seloFichamento(i.fonte)}${i.leitura ? '<span class="selo ok">lido pelo agente</span>' : ''}${i.reg && i.reg.humano ? '<span class="selo ok">lido por você</span>' : ''}${i.traducao_pdf ? '<span class="selo ok">traduzido</span>' : ''}${i.citado ? '<span class="selo">citado</span>' : ''}${esc(i.pasta)} · ${i.kb} KB</small>
+      <small>${seloFichamento(i.fonte)}${i.guia ? `<span class="selo" title="Orientação do guia de leitura">guia: ${esc(GUIA[i.guia] || i.guia)}</span>` : ''}${i.leitura ? '<span class="selo ok">lido pelo agente</span>' : ''}${seloMarca(i.reg && i.reg.humano)}${i.traducao_pdf ? '<span class="selo ok">traduzido</span>' : ''}${i.citado ? '<span class="selo">citado</span>' : ''}${esc(i.pasta)} · ${i.kb} KB</small>
     </button>`).join('') : '<div class="vazio">Nada aqui ainda.</div>';
+}
+
+const GUIA = { A: 'ler inteiro', B: 'ler trechos', C: 'consulta', D: 'fora do foco' };
+// Marcação dele; a antiga, sem estado, foi feita pelo botão "Eu li" e valia por inteiro
+const estadoMarca = (h) => !h ? 'nao_lido' : (h.estado === 'parte' ? 'parte' : 'inteiro');
+function seloMarca(h) {
+  const e = estadoMarca(h);
+  return e === 'inteiro' ? '<span class="selo ok">você leu inteiro</span>'
+    : e === 'parte' ? `<span class="selo ok">você leu uma parte${h.paginas_lidas ? ' (p. ' + esc(h.paginas_lidas) + ')' : ''}</span>` : '';
 }
 
 const dataBR = (iso) => iso ? new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
@@ -342,8 +351,9 @@ function blocoStatus(reg, fonte) {
     ia = `<span class="st-ia">🤖 <b>IA:</b> ${st}${reg.ia_vezes > 1 ? ` (${reg.ia_vezes}ª leitura)` : ''}${partes ? ` — ${partes}` : ''}${ult.reserva_paga ? ' · <b>usou a reserva paga</b>' : ''}</span>`;
   }
   const h = reg && reg.humano;
-  const eu = h ? `<span class="st-eu ok">👤 <b>Você:</b> leu em ${dataBR(h.data)}${h.nota ? ` — “${esc(h.nota)}”` : ''}</span>`
-               : '<span class="st-eu">👤 <b>Você:</b> ainda não registrou a sua leitura</span>';
+  const quanto = estadoMarca(h) === 'parte' ? `leu uma parte${h.paginas_lidas ? ' (p. ' + esc(h.paginas_lidas) + ')' : ''}` : 'leu inteiro';
+  const eu = h ? `<span class="st-eu ok">👤 <b>Você:</b> ${quanto} — marcado em ${dataBR(h.data)}${h.nota ? ` — “${esc(h.nota)}”` : ''}</span>`
+               : '<span class="st-eu">👤 <b>Você:</b> ainda não marcou a sua leitura</span>';
   return `<div class="st-bloco">${cofre}${ia}${eu}</div>`;
 }
 
@@ -351,16 +361,15 @@ async function abrir(id) {
   const lista = listaDaAba(aba);
   atual = lista.find((i) => i.id === id);
   listar();
-  const jaLi = atual.reg && atual.reg.humano;
+  const marca = atual.reg && atual.reg.humano;
+  const est = estadoMarca(marca);
   // Artigo em inglês com tradução no Drive: a leitura abre a tradução; o original fica a um clique
   const tradPdf = /^https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/view$/.test(atual.traducao_pdf || '') ? atual.traducao_pdf : '';
-  const mover = aba === 'ler' ? '<button class="btn ok" id="bEuLi" type="button">✓ Eu li este artigo</button>'
-    : aba === 'lido' ? `${jaLi ? '' : '<button class="btn ok" id="bEuLi" type="button">✓ Eu li este artigo</button>'}<button class="btn" id="bMover" type="button">↩ Voltar para Para ler</button>`
-    : '<button class="btn" id="bCopiar" type="button">Copiar para Para ler</button>';
+  const mover = '<button class="btn ok" id="bEuLi" type="button">✎ Marcar minha leitura</button>';
   $('#detalhe').innerHTML = `
     <h2>${esc(atual.nome)}</h2>
     ${blocoStatus(atual.reg, atual.fonte)}
-    <p>${seloFichamento(atual.fonte)}</p>
+    <p>${seloFichamento(atual.fonte)}${atual.guia ? ` <span class="selo" title="O guia só orienta; quem marca o que leu é você">guia de leitura: ${esc(GUIA[atual.guia] || atual.guia)}</span>` : ''}</p>
     <div class="acoes">
       <button class="btn pri" id="bLer" type="button">${atual.leitura ? 'Ler de novo' : 'Ler com o agente'}</button>
       <select class="btn" id="oProf" aria-label="Profundidade das citações">
@@ -373,9 +382,19 @@ async function abrir(id) {
       ${mover}
     </div>
     <div id="euLiBox" class="euli" hidden>
-      <label for="euLiNota"><b>Registrar a sua leitura</b> — uma nota curta (opcional; vai para a nota da fonte no cofre, não para o site):</label>
-      <textarea id="euLiNota" placeholder="Ex.: li inteiro; a Tabela 2 é o que importa para a tese."></textarea>
-      <div class="acoes"><button class="btn pri" id="euLiOk" type="button">Confirmar: eu li</button><button class="btn" id="euLiCancela" type="button">Cancelar</button></div>
+      <fieldset style="border:0;padding:0;margin:0 0 .5rem">
+        <legend><b>O que você leu deste artigo?</b> A escolha é sua; o guia só orienta.</legend>
+        <label><input type="radio" name="euLiEstado" value="nao_lido" ${est === 'nao_lido' ? 'checked' : ''}> Não li</label>
+        <label><input type="radio" name="euLiEstado" value="parte" ${est === 'parte' ? 'checked' : ''}> Li uma parte</label>
+        <label><input type="radio" name="euLiEstado" value="inteiro" ${est === 'inteiro' ? 'checked' : ''}> Li inteiro</label>
+      </fieldset>
+      <div id="euLiPagBox" ${est === 'parte' ? '' : 'hidden'}>
+        <label for="euLiPag">Páginas do PDF que você leu (ex.: 1-5, 9):</label>
+        <input id="euLiPag" class="busca" value="${esc((marca && marca.paginas_lidas) || '')}" placeholder="1-5, 9">
+      </div>
+      <label for="euLiNota">Nota curta (opcional; vai para a nota da fonte no cofre, não para o site):</label>
+      <textarea id="euLiNota" placeholder="Ex.: a Tabela 2 é o que importa para a tese.">${esc((marca && marca.nota) || '')}</textarea>
+      <div class="acoes"><button class="btn pri" id="euLiOk" type="button">Salvar marcação</button><button class="btn" id="euLiCancela" type="button">Cancelar</button></div>
     </div>
     <div class="acoes" id="cartBox">
       <button class="btn" id="bCartLeit" type="button" ${atual.leitura ? '' : 'disabled title="Leia com o agente primeiro"'}>🃏 Gerar cartões da leitura</button>
@@ -392,18 +411,19 @@ async function abrir(id) {
   $('#bLer').onclick = ler;
   $('#atualizarMateriais').onclick = () => carregarMateriais(id);
   carregarMateriais(id);
-  if ($('#bEuLi')) $('#bEuLi').onclick = () => { $('#euLiBox').hidden = false; $('#euLiNota').focus(); };
+  if ($('#bEuLi')) $('#bEuLi').onclick = () => { $('#euLiBox').hidden = false; const r = $('#euLiBox input[name=euLiEstado]:checked'); if (r) r.focus(); };
+  document.querySelectorAll('input[name=euLiEstado]').forEach((r) => { r.onchange = () => { $('#euLiPagBox').hidden = !(r.checked && r.value === 'parte'); }; });
   if ($('#euLiCancela')) $('#euLiCancela').onclick = () => { $('#euLiBox').hidden = true; };
   if ($('#euLiOk')) $('#euLiOk').onclick = async () => {
-    try { await api('/api/eu_li', { id: atual.id, nota: $('#euLiNota').value }); }
+    const escolha = (document.querySelector('input[name=euLiEstado]:checked') || {}).value;
+    if (!escolha) { alert('Escolha: não li, li uma parte ou li inteiro.'); return; }
+    let r;
+    try { r = await api('/api/leitura/marcar', { id: atual.id, estado: escolha, paginas: $('#euLiPag').value, nota: $('#euLiNota').value }); }
     catch (e) { alert(e.message); return; }
+    avisarSite();
     const f = atual.fonte;
-    atual = null; $('#detalhe').innerHTML = `<div class="vazio">✓ Leitura registrada. O artigo está em <b>Lidos</b>.<br>${f ? `No cofre: nota da fonte #${esc(f.codigo)}, MOC, Fila de leitura e Índice atualizados.` : 'Este artigo não está no inventário do cofre: o registro ficou no painel.'}<br>O site recebe o registro em seguida.</div>`; carregar();
-  };
-  if ($('#bMover')) $('#bMover').onclick = async () => {
-    try { await api('/api/mover', { id: atual.id, para: 'para_ler' }); }
-    catch (e) { alert(e.message); return; }
-    atual = null; $('#detalhe').innerHTML = '<div class="vazio">Movido.</div>'; carregar();
+    const txt = escolha === 'inteiro' ? 'li inteiro' : escolha === 'parte' ? `li uma parte${r.marca && r.marca.paginas_lidas ? ' (p. ' + esc(r.marca.paginas_lidas) + ')' : ''}` : 'não li (marcação apagada)';
+    atual = null; $('#detalhe').innerHTML = `<div class="vazio">✓ Marcação salva: <b>${txt}</b>. O PDF continua onde estava.<br>${f ? `No cofre: nota da fonte #${esc(f.codigo)}, MOC, Fila de leitura e Índice atualizados.` : 'Este artigo não está no inventário do cofre: a marcação ficou no painel.'}<br>O site recebe a marcação em seguida.</div>`; carregar();
   };
   const gerarCart = async (origem) => {
     $('#stCart').textContent = 'Gerando cartões…';
@@ -416,7 +436,6 @@ async function abrir(id) {
   if ($('#bCartLeit')) $('#bCartLeit').onclick = () => gerarCart('leitura');
   if ($('#bCartFich')) $('#bCartFich').onclick = () => gerarCart('fichamento');
   if ($('#bRevArt')) $('#bRevArt').onclick = () => { rev.filtro = atual.nome; aba = 'revisao'; marcarAba(); carregarRevisao(); };
-  if ($('#bCopiar')) $('#bCopiar').onclick = async () => { await api('/api/copiar_para_ler', { id: atual.id }); $('#bCopiar').textContent = 'Copiado ✓'; carregar(); };
   if (atual.leitura) $('#leitura').innerHTML = await api('/api/leitura?id=' + encodeURIComponent(atual.id));
   const h = await api('/api/historico?id=' + encodeURIComponent(atual.id));
   if (h.versoes.length) {
@@ -647,7 +666,7 @@ $('#vFila').onclick = async (e) => {
 };
 
 // Vindo do site (Acervo → "Estudar no painel"): ?artigo=acervo:<pasta>/<arquivo>.pdf abre o artigo.
-// Se ele estiver em Para ler ou Lidos, abre por lá, onde ficam "Eu li" e mover.
+// Se ele estiver em Para ler ou Lidos, abre por lá; a marcação de leitura vale em qualquer aba.
 async function abrirDoEndereco() {
   const alvo = new URLSearchParams(location.search).get('artigo');
   if (!alvo) return;
@@ -659,6 +678,11 @@ async function abrirDoEndereco() {
   }
 }
 setTimeout(abrirDoEndereco, 0);
+
+// Avisa a página do site (o painel aparece dentro da aba Estudo) para o guia de leitura recarregar as marcações.
+function avisarSite() {
+  try { if (window.parent !== window) window.parent.postMessage({ tipo: 'pandora:leitura-marcada' }, '*'); } catch (e) {}
+}
 
 async function carregarRevisaoContagem() { try { const d = await api('/api/revisao'); $('#nRev').textContent = d.resumo.hoje || ''; } catch (e) {} }
 carregar(); carregarRevisaoContagem();

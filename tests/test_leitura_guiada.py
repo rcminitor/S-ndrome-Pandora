@@ -1,4 +1,4 @@
-"""Testes da aba Leitura, exportador leitura_guiada.py e proteção de direitos autorais."""
+"""Testes do guia de leitura (dentro do Estudo), exportador leitura_guiada.py e proteção de direitos autorais."""
 from __future__ import annotations
 
 import json
@@ -88,18 +88,16 @@ class LeituraGuiadaTeste(unittest.TestCase):
             with self.assertRaises(ErroLeituraGuiada):
                 analisar_guia(cofre_vazio)
 
-    def test_aba_leitura_no_html_apos_estado_da_arte(self):
+    def test_guia_de_leitura_dentro_do_estudo(self):
+        """Pedido do Romulo (18/12/2026): a leitura fica dentro do Estudo, não numa aba separada."""
         html = (RAIZ / "index.html").read_text(encoding="utf-8")
-        self.assertIn('id="tab-leitura"', html)
-        self.assertIn('data-tab="tab-leitura"', html)
+        self.assertNotIn('data-tab="tab-leitura"', html)
+        self.assertNotIn('id="tab-leitura"', html)
         self.assertIn('src="dados_leitura.js?v=', html)
         self.assertIn('src="leitura.js', html)
-
-        pos_ea = html.index('data-tab="tab-estadoarte"')
-        pos_leitura = html.index('data-tab="tab-leitura"')
-        pos_normas = html.index('data-tab="tab-estudo"')
-        self.assertLess(pos_ea, pos_leitura)
-        self.assertLess(pos_leitura, pos_normas)
+        estudo = html[html.index('id="tab-agentes"'):html.index('id="tab-estadoarte"')]
+        self.assertIn('id="leituraConteudo"', estudo)
+        self.assertIn('data-estudo-ver="guia"', estudo)
 
         # Não recriar abas removidas
         self.assertNotIn('data-tab="tab-guia"', html)

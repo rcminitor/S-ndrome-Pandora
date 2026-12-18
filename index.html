@@ -31,7 +31,7 @@
       <ul class="nav-links">
         <li><a href="#tab-painel" data-goto="tab-painel">Painel</a></li>
         <li><a href="#tab-estadoarte" data-goto="tab-estadoarte">Estado da Arte</a></li>
-        <li><a href="#tab-leitura" data-goto="tab-leitura">Leitura</a></li>
+        <li><a href="#tab-agentes" data-goto="tab-agentes">Estudo</a></li>
         <li><a href="#tab-metas" data-goto="tab-metas">Metas</a></li>
         <li><a href="#tab-estudo" data-goto="tab-estudo">Normas</a></li>
         <li><a href="#tab-inventory" data-goto="tab-inventory">Acervo</a></li>
@@ -81,9 +81,6 @@
       </button>
       <button class="tab-btn" data-tab="tab-estadoarte" role="tab" aria-selected="false" title="Estado da Arte">
         Estado da Arte <span class="tab-badge" id="eaCount">0</span>
-      </button>
-      <button class="tab-btn" data-tab="tab-leitura" role="tab" aria-selected="false" title="Apoio à leitura">
-        Leitura <span class="tab-badge" id="leituraCount">0</span>
       </button>
       <button class="tab-btn" data-tab="tab-estudo" role="tab" aria-selected="false" title="Estudo & Normas">
         Normas
@@ -551,7 +548,11 @@
     <div class="tab-pane" id="tab-agentes" role="tabpanel">
       <div class="pn-toolbar"><div>
         <h3 class="card-title pn-m0">Estudo com agentes</h3>
-        <p class="pn-muted">Para ler · Lidos · Acervo · Minha tese com orientador — roda no seu computador, com os seus PDFs.</p>
+        <p class="pn-muted">Guia de leitura · Para ler · Lidos · Acervo · Minha tese com orientador — roda no seu computador, com os seus PDFs.</p>
+      </div>
+      <div class="pn-actions pn-wrap" role="group" aria-label="O que mostrar no Estudo">
+        <button class="pn-btn pn-btn-primary" type="button" data-estudo-ver="painel" aria-pressed="true">Painel de estudo</button>
+        <button class="pn-btn" type="button" data-estudo-ver="guia" aria-pressed="false">Guia de leitura <span class="tab-badge" id="leituraCount">0</span></button>
       </div></div>
       <div class="content-card pn-sec pn-sec-pink">
         <div class="pn-card-head"><h3 class="card-title">Cronômetro de foco</h3><span class="pn-muted" id="pomoCiclos">0 blocos concluídos hoje</span></div>
@@ -565,19 +566,21 @@
         </div>
       </div>
 
+      <!-- Guia de leitura (antes aba Leitura) — renderizado por leitura.js a partir de dados_leitura.js -->
+      <div id="estudoGuia" hidden>
+        <div id="leituraConteudo"></div>
+      </div>
+      <div id="estudoPainel">
       <div id="agIaLocal"></div>
       <div id="agRegistro"></div>
       <div id="agConteudo"><p class="pn-muted">Conectando ao painel do seu computador… Se esta mensagem não sumir, inicie o painel: execute <code>Iniciar painel.bat</code> em <code>C:\Users\rcmin\Projetos\S-ndrome-Pandora\</code>.</p></div>
+      </div>
     </div>
 
 
     <!-- PÁGINA: ESTADO DA ARTE — renderizada por estadoarte.js a partir de dados_estadoarte.js -->
     <div class="tab-pane" id="tab-estadoarte" role="tabpanel">
       <div id="eaConteudo"></div>
-    </div>
-    <!-- PÁGINA: LEITURA — renderizada por leitura.js a partir de dados_leitura.js -->
-    <div class="tab-pane" id="tab-leitura" role="tabpanel" aria-label="Apoio à leitura">
-      <div id="leituraConteudo"></div>
     </div>
     <!-- PÁGINA: ESTUDO & NORMAS -->
     <div class="tab-pane" id="tab-estudo" role="tabpanel">
@@ -993,11 +996,11 @@
   <script src="dados_leituras.js?v=20260928a"></script>
   <script src="dados_progresso.js?v=20260927a"></script>
   <script src="app.js?v=20261214b"></script>
-  <script src="painel.js?v=20261214a"></script>
+  <script src="painel.js?v=20261218b"></script>
   <script src="estadoarte.js?v=20261213a"></script>
-  <script src="leitura.js?v=20261218a" defer></script>
+  <script src="leitura.js?v=20261218b" defer></script>
   <script src="fichamentos.js?v=20260928c" defer></script>
-  <script src="estudo_agentes.js?v=20261215b" defer></script>
+  <script src="estudo_agentes.js?v=20261218b" defer></script>
   <script src="dados_traducoes.js?v=20261214a"></script>
 </body>
 </html>

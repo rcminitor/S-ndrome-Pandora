@@ -98,7 +98,9 @@ O site tem estas abas (em ordem):
 | `tab-inventory` | Acervo |
 | `tab-overview` | Visão Geral |
 
-Abas removidas (não recriar): Guia, Roteiro, Núcleos. Registro e PDFs continuam no HTML (o Registro alimenta o Painel; PDFs é atalho da aba Estudo).
+Abas removidas (não recriar): Guia, Roteiro, Núcleos, Leitura. Registro e PDFs continuam no HTML (o Registro alimenta o Painel; PDFs é atalho da aba Estudo).
+
+**Leitura fica dentro do Estudo (pedido do Romulo, 18/12/2026).** O guia de leitura (`leitura.js`) é o botão "Guia de leitura" da aba Estudo (`tab-agentes`); `#tab-leitura` redireciona para lá. O grupo A–D é só orientação. Quem marca o que leu é ele: não li / li uma parte (páginas) / li inteiro, gravado na nota da fonte no cofre por `/api/leitura/marcar`. O painel não copia PDFs para `1_Para_ler` nem move para `2_Lido`.
 
 ---
 

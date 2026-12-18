@@ -34,6 +34,29 @@ TRAVA = threading.Lock()
 # ordem de avanço — o painel nunca volta um status para trás
 ORDEM = ["ainda nao obtido", "arquivo obtido", "leitura em andamento", "leitura concluida",
          "fichamento incompleto", "fichamento concluido", "utilizado no texto"]
+STATUS_TEXTO = {"arquivo obtido": "arquivo obtido", "leitura em andamento": "leitura em andamento",
+                "leitura concluida": "leitura concluída"}
+
+
+def estado_leitura(humano: dict | None) -> str:
+    """Marcação do Romulo. A antiga (antes de 18/12/2026) não tinha estado: valia por inteiro."""
+    if not humano:
+        return "nao_lido"
+    return humano.get("estado") if humano.get("estado") in ("parte", "inteiro") else "inteiro"
+
+
+def status_da_marcacao(status_atual: str, estado: str) -> str | None:
+    """Novo status da nota conforme a marcação dele, ou None para não mexer.
+    Só anda entre "arquivo obtido" e "leitura concluida"; fichamento e uso no texto nunca mudam."""
+    atual = nivel(status_atual)
+    em, conc = ORDEM.index("leitura em andamento"), ORDEM.index("leitura concluida")
+    if atual > conc:
+        return None
+    if estado == "inteiro":
+        return "leitura concluida" if atual < conc else None
+    if estado == "parte":
+        return "leitura em andamento" if atual != em else None
+    return "arquivo obtido" if atual in (em, conc) else None
 
 
 def _norm(t: str) -> str:
@@ -173,24 +196,47 @@ class Cofre:
                               ("citadas", "citações"), ("baixadas", "baixados")) if ex.get(k) is not None)
             linhas.append(f"- 🤖 {data_br(ex.get('fim', ''))} — IA leu ({conta}) → [[{rel}|relatório]]")
         h = entrada.get("humano")
+        estado = estado_leitura(h)
         if h:
             nota = " ".join((h.get("nota") or "").split())          # nota em uma linha só
-            linhas.append(f"- 👤 {data_br(h['data'])} — **Romulo leu**" + (f". Nota: {nota}" if nota else ""))
+            quanto = ("**Romulo leu uma parte**" + (f" (p. {h['paginas_lidas']})" if h.get("paginas_lidas") else "")
+                      if estado == "parte" else "**Romulo leu inteiro**")
+            linhas.append(f"- 👤 {data_br(h['data'])} — {quanto}" + (f". Nota: {nota}" if nota else ""))
         conteudo = "## Leituras registradas no painel\n" + ("\n".join(linhas) or "- (nenhuma ainda)")
+        alvo = status_da_marcacao(fonte["status"], estado)
 
         def mudar(texto: str) -> str:
             texto = self._bloco(texto, "leituras", conteudo, antes_de="## Ligações")
-            if h and nivel(fonte["status"]) < ORDEM.index("leitura concluida"):
-                texto = re.sub(r'^status:.*$', 'status: "leitura concluida"', texto, count=1, flags=re.M)
-                texto = re.sub(r"^(\s*-\s*)status/[\w\-]+\s*$", r"\1status/leitura-concluida", texto, count=1, flags=re.M)
-                texto = re.sub(r"(\*\*Status:\*\*)[^\n]*", r"\1 leitura concluída (registrada no painel)", texto, count=1)
+            if alvo:
+                tag = alvo.replace(" ", "-")
+                texto = re.sub(r'^status:.*$', f'status: "{alvo}"', texto, count=1, flags=re.M)
+                texto = re.sub(r"^(\s*-\s*)status/[\w\-]+\s*$", lambda m: f"{m.group(1)}status/{tag}", texto, count=1, flags=re.M)
+                texto = re.sub(r"(\*\*Status:\*\*)[^\n]*", lambda m: f"{m.group(1)} {STATUS_TEXTO[alvo]} (registrada no painel)", texto, count=1)
             return texto
 
         with TRAVA:
             self._alterar(fonte["nota"], mudar)
-            if h:
+            if estado == "inteiro":
                 self._marcar_moc(fonte)
                 self._marcar_fila(fonte, h["data"])
+            else:                                   # parte ou desmarcado: tira o "lido" que o painel pôs
+                self._desmarcar_moc(fonte)
+                self._desmarcar_fila(fonte)
+
+    def _desmarcar_moc(self, fonte: dict) -> None:
+        for moc in self.notas.glob("MOC — *.md"):
+            self._alterar(moc, lambda texto: "\n".join(
+                l.replace(" 📖lido", "") if f"[[{fonte['stem']}" in l else l for l in texto.split("\n")))
+
+    def _desmarcar_fila(self, fonte: dict) -> None:
+        def mudar(texto: str) -> str:
+            linhas = texto.split("\n")
+            for i, l in enumerate(linhas):
+                if f"[[{fonte['stem']}" in l and l.lstrip().startswith("- [x]") and "📖 lido em" in l:
+                    l = re.sub(r" · 📖 lido em [\d/]+", "", l.replace("- [x]", "- [ ]", 1))
+                    linhas[i] = l
+            return "\n".join(linhas)
+        self._alterar(self.fila, mudar)
 
     def _marcar_moc(self, fonte: dict) -> None:
         for moc in self.notas.glob("MOC — *.md"):
@@ -222,15 +268,19 @@ class Cofre:
         fora = sorted(e["titulo"] for e in eu if e["titulo"].lower() not in por_stem)
         recentes = sorted(eu, key=lambda e: e["humano"]["data"], reverse=True)[:5]
 
+        parte = [e for e in eu if estado_leitura(e["humano"]) == "parte"]
+
         def nome(e):
             f = por_stem.get(e["titulo"].lower())
-            return f"[[{f['stem']}|{f['codigo']}]] {f['titulo'][:60]}" if f else f"{e['titulo'][:60]} *(fora do inventário)*"
+            base = f"[[{f['stem']}|{f['codigo']}]] {f['titulo'][:60]}" if f else f"{e['titulo'][:60]} *(fora do inventário)*"
+            return base + (" *(uma parte)*" if estado_leitura(e["humano"]) == "parte" else "")
 
         conteudo = (
             f"### Leituras registradas pelo painel\n"
             f"*Atualizado em {datetime.now():%d/%m/%Y %H:%M}.*\n\n"
             f"| | |\n|---|---|\n"
-            f"| Artigos lidos por você | {len(eu)} |\n"
+            f"| Artigos lidos por você (inteiros) | {len(eu) - len(parte)} |\n"
+            f"| Artigos lidos por você em parte | {len(parte)} |\n"
             f"| Artigos lidos pela IA | {len(ia)} |\n"
             f"| Lidos por você fora do inventário | {len(fora)} |\n\n"
             + ("**Últimas leituras suas:**\n" + "\n".join(f"- {data_br(e['humano']['data'])[:10]} — {nome(e)}" for e in recentes)

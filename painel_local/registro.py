@@ -8,7 +8,8 @@ Registro de leituras — o que a IA leu, o que você leu, e o que vai para o sit
   (relatório .md, dados .json e o registro da execução). Nada é sobrescrito.
 • dados_leituras.js (no repositório do site, PÚBLICO): só título, datas e
   contagens — sem tradução, sem PDF, sem as suas notas. É enviado ao GitHub
-  sozinho (git commit + push) a cada início/fim de leitura e a cada "Eu li".
+  sozinho (git commit + push) a cada início/fim de leitura e a cada marcação sua
+  (não li / li uma parte / li inteiro).
 """
 from __future__ import annotations
 
@@ -21,10 +22,38 @@ import threading
 from datetime import datetime
 from pathlib import Path
 
+from cofre import estado_leitura
+
 TRAVA = threading.Lock()
 TRAVA_SITE = threading.Lock()
 SITE = {"ok": None, "quando": "", "erro": "", "enviando": False}
 COFRE_ST = {"ok": None, "quando": "", "erro": ""}
+ESTADOS_LEITURA = ("nao_lido", "parte", "inteiro")
+
+
+def faixa_paginas(texto: str, total: int = 0) -> tuple[str, int]:
+    """"1-5, 9" → ("1–5, 9", 6). Páginas do PDF; vazio vale (parte sem páginas informadas)."""
+    pags: set[int] = set()
+    for pedaco in re.split(r"[,;]", texto or ""):
+        pedaco = pedaco.strip()
+        if not pedaco:
+            continue
+        m = re.fullmatch(r"(\d+)\s*(?:[-–—]|a|até)\s*(\d+)|(\d+)", pedaco)
+        if not m:
+            raise ValueError(f"Não entendi as páginas “{pedaco}”. Use, por exemplo: 1-5, 9")
+        ini, fim = (int(m.group(1)), int(m.group(2))) if m.group(1) else (int(m.group(3)),) * 2
+        if ini < 1 or fim < ini or fim - ini > 5000:
+            raise ValueError(f"Intervalo de páginas inválido: “{pedaco}”.")
+        if total and fim > total:
+            raise ValueError(f"O PDF tem {total} páginas; “{pedaco}” passa disso.")
+        pags.update(range(ini, fim + 1))
+    faixas, ordem = [], sorted(pags)
+    for p in ordem:
+        if faixas and p == faixas[-1][1] + 1:
+            faixas[-1][1] = p
+        else:
+            faixas.append([p, p])
+    return ", ".join(f"{a}–{b}" if a != b else str(a) for a, b in faixas), len(pags)
 
 
 class Registro:
@@ -122,14 +151,33 @@ class Registro:
             "baixadas": sum(1 for r in refs if r.get("arquivo")),
         }
 
-    def humano_li(self, pdf: Path, nota: str) -> None:
+    def marcar_leitura(self, pdf: Path, estado: str, paginas: str = "", nota: str = "") -> dict | None:
+        """A marcação é do Romulo: "inteiro", "parte" (com as páginas que ele leu) ou "nao_lido"
+        (apaga a marcação). O painel não deduz nada: grava o que ele escolheu."""
+        if estado not in ESTADOS_LEITURA:
+            raise ValueError("Escolha: não li, li uma parte ou li inteiro.")
+        total = self._paginas(pdf)
+        if estado == "inteiro":
+            h = {"data": self.agora(), "nota": nota.strip(), "estado": "inteiro", "paginas": total}
+        elif estado == "parte":
+            faixa, n = faixa_paginas(paginas, total)
+            h = {"data": self.agora(), "nota": nota.strip(), "estado": "parte", "paginas_lidas": faixa, "paginas": n}
+        else:
+            h = None
         with TRAVA:
             reg = self.carregar()
-            e = self._entrada(reg, pdf)
-            e["humano"] = {"data": self.agora(), "nota": nota.strip(), "paginas": self._paginas(pdf)}
+            self._entrada(reg, pdf)["humano"] = h
             self._salvar(reg)
         self._no_cofre(pdf)
-        self.publicar(f"Romulo leu {pdf.stem}")
+        rotulo = {"inteiro": "leu inteiro", "parte": "leu uma parte de", "nao_lido": "desmarcou a leitura de"}[estado]
+        self.publicar(f"Romulo {rotulo} {pdf.stem}")
+        return h
+
+    def marcas(self) -> dict[str, dict]:
+        """nome do PDF (sem .pdf, minúsculo) → marcação do Romulo, sem a nota."""
+        return {stem.lower(): {"estado": estado_leitura(e["humano"]), "paginas_lidas": e["humano"].get("paginas_lidas", ""),
+                               "paginas": e["humano"].get("paginas", 0), "data": e["humano"].get("data", "")}
+                for stem, e in self.carregar().items() if e.get("humano")}
 
     @staticmethod
     def _paginas(pdf: Path) -> int:
@@ -188,6 +236,9 @@ class Registro:
                 "ia_status": ult.get("status", ""),
                 **{k: ult.get(k) for k in ("relevantes", "traduzidos", "referencias", "citadas", "baixadas")},
                 "eu_li": (e["humano"] or {}).get("data", ""),          # a nota NÃO vai para o site
+                "eu_li_estado": estado_leitura(e["humano"]),
+                "eu_li_paginas": (e["humano"] or {}).get("paginas_lidas", ""),
+                "pdf": e["titulo"],
             })
         return sorted(saida, key=lambda x: x["eu_li"] or x["ia_inicio"], reverse=True)
 

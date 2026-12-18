@@ -207,7 +207,7 @@
       fichMap[s] = (fichMap[s] || 0) + 1;
     });
     leituras.forEach((l) => {
-      if (!l.eu_li) return;
+      if (!l.eu_li || l.eu_li_estado === 'parte') return;   // artigo lido = marcado como inteiro
       const s = getMondayISO(l.eu_li);
       leitMap[s] = (leitMap[s] || 0) + 1;
     });
@@ -301,6 +301,10 @@
     if (ALIAS_PAINEL[id]) { modoPainel(ALIAS_PAINEL[id]); id = 'tab-painel'; }
     else if (id === 'tab-painel' && !inicial) modoPainel('visao');
     if (id === 'tab-fichamentos') { id = 'tab-inventory'; modoAcervo('fichamentos'); }
+    else if (id === 'tab-leitura') {          // a aba Leitura virou o "Guia de leitura" dentro do Estudo
+      id = 'tab-agentes';
+      if (window.pandoraEstudoVer) window.pandoraEstudoVer('guia'); else window.pandoraEstudoInicial = 'guia';
+    }
     else if (id === 'tab-inventory' && !inicial) modoAcervo('fontes');
     const pane = document.getElementById(id);
     const btn = $(`.tab-btn[data-tab="${id}"]`);
@@ -333,7 +337,7 @@
     });
     window.addEventListener('hashchange', () => irPara(location.hash.slice(1)));
     const h0 = location.hash.slice(1);
-    irPara(h0 === 'tab-fichamentos' || ALIAS_PAINEL[h0] || (h0 && $(`.tab-btn[data-tab="${h0}"]`)) ? h0 : 'tab-painel', true);
+    irPara(h0 === 'tab-fichamentos' || h0 === 'tab-leitura' || ALIAS_PAINEL[h0] || (h0 && $(`.tab-btn[data-tab="${h0}"]`)) ? h0 : 'tab-painel', true);
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     if (location.hash) window.scrollTo(0, 0);
   }

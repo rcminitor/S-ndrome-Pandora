@@ -92,8 +92,8 @@ class Progresso:
             h = e.get("humano")
             if h:
                 s = sem(h["data"])
-                s["artigosLidos"] += 1
-                s["paginasLidas"] += int(h.get("paginas") or 0)
+                s["artigosLidos"] += h.get("estado") != "parte"     # artigo lido = marcado "inteiro" por ele
+                s["paginasLidas"] += int(h.get("paginas") or 0)     # parte: só as páginas que ele informou
             for ex in e.get("ia", []):
                 if ex.get("status") == "ok" and ex.get("fim"):
                     sem(ex["fim"])["leiturasIA"] += 1

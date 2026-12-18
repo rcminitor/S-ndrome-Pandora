@@ -14,10 +14,10 @@ Abre no navegador (http://localhost:8765) e roda os agentes no seu PC:
                 a cada 15 dias (backup_cofre.py) e resumo da semana toda segunda, por e-mail
                 e em Notas\\Resumos semanais (resumo_semanal.py).
   • Para ler  — clique num PDF: o agente lê, traz só o relevante, mostra as citações e baixa os artigos citados de acesso
-                aberto para "1_Para_ler\\<artigo> - citados".
-  • Lidos     — o que você marcou como lido (o PDF e a leitura vão para 2_Lido).
-  • Acervo    — os PDFs do cofre (PDF\\...). Não são movidos: "Copiar para Para ler"
-                faz uma cópia, para não quebrar os links do Obsidian.
+                aberto para "1_Para_ler\\<artigo> - citados" (a cópia só é feita quando você pede ao agente).
+  • Lidos     — o que você marcou: "li inteiro" ou "li uma parte" (com as páginas). O PDF não muda
+                de pasta; a marcação vai para a nota da fonte no cofre. Quem decide é você.
+  • Acervo    — os PDFs do cofre (PDF\\...). Não são movidos nem copiados.
   • Minha tese — editor das seções (arquivos .md em Notas\\Tese, visíveis no Obsidian)
                 + orientador que questiona, revisa e debate.
 
@@ -43,7 +43,7 @@ AGENTES = RAIZ / "agentes_crewai"
 sys.path.insert(0, str(AGENTES))
 import orientador  # noqa: E402  (lê o mesmo .env de agentes_crewai)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cofre import Cofre  # noqa: E402
+from cofre import Cofre, estado_leitura  # noqa: E402
 from registro import COFRE_ST, SITE, Registro  # noqa: E402
 from revisao import Revisao  # noqa: E402
 from progresso import Progresso  # noqa: E402
@@ -95,61 +95,11 @@ RAST = Rastreio(COFRE_OBJ, TESE, BIBLIOTECA)
 FILA.uso_no_texto = lambda: RAST._uso_no_texto(RAST._fontes())[0]     # citação ABNT no texto também conta
 
 
-PARA_LER_ALVO = 5   # "Para ler" se completa sozinho até 5 artigos, na ordem da Próxima leitura
-_ABASTECENDO = threading.Lock()
-
-
-def abastecer_para_ler(alvo: int = PARA_LER_ALVO) -> list[str]:
-    """Copia para Para ler os primeiros artigos da Próxima leitura (só os que estão no acervo do
-    cofre) até haver `alvo` PDFs ali. Copia, não move: o acervo e os links do Obsidian não mudam.
-    Ao marcar "Eu li", o PDF vai para Lidos e a vaga é preenchida pelo próximo da fila."""
-    if not _ABASTECENDO.acquire(blocking=False):
-        return []
-    try:
-        if not ACERVO.exists():
-            return []
-        tem = {p.name.lower() for p in PARA_LER.glob("*.pdf")}
-        vagas = alvo - len(tem)
-        if vagas <= 0:
-            return []
-        lidos = {p.name.lower() for p in LIDO.rglob("*.pdf")}
-        copiados = []
-        for item in FILA.calcular().get("sugeridas", []):
-            if vagas <= 0:
-                break
-            ident = item.get("id") or ""
-            if not ident.startswith("acervo:"):
-                continue
-            try:
-                pdf = resolver_id(ident)
-            except Exception:
-                continue
-            if pdf.name.lower() in tem or pdf.name.lower() in lidos:
-                continue
-            shutil.copy2(pdf, PARA_LER / pdf.name)
-            tem.add(pdf.name.lower()); copiados.append(pdf.name); vagas -= 1
-        if vagas > 0:
-            # Sem fontes pendentes suficientes: completa com artigos traduzidos que o agente
-            # ainda não leu (sem .leitura.md), para revisão.
-            trads = traducoes.carregar(RAIZ)
-            for pdf in sorted(ACERVO.rglob("*.pdf"), key=lambda p: str(p).lower()):
-                if vagas <= 0:
-                    break
-                if (not trads.get(pdf.stem) or pdf.name.lower() in tem or pdf.name.lower() in lidos
-                        or pdf.with_name(pdf.stem + ".leitura.md").exists()):
-                    continue
-                shutil.copy2(pdf, PARA_LER / pdf.name)
-                tem.add(pdf.name.lower()); copiados.append(pdf.name); vagas -= 1
-        return copiados
-    finally:
-        _ABASTECENDO.release()
-
-
 def atualizar_fila() -> None:
     """Recalcula (em segundo plano) o que é derivado do cofre: a Fila de leitura, a Matriz de
-    síntese e a Rastreabilidade da escrita; e completa o Para ler até 5 artigos."""
+    síntese e a Rastreabilidade da escrita. Não copia PDFs: o guia de leitura aponta para o acervo."""
     def rodar():
-        for tarefa in (FILA.escrever_obsidian, RAST.escrever_obsidian, abastecer_para_ler):
+        for tarefa in (FILA.escrever_obsidian, RAST.escrever_obsidian):
             try:
                 tarefa()
             except Exception:
@@ -168,10 +118,6 @@ def rotinas() -> None:
     time.sleep(90)                                  # deixa o painel e o OneDrive assentarem
     while True:
         if COFRE_OBJ.ativo:
-            try:
-                abastecer_para_ler()        # também ao ligar o PC: o Para ler volta a ter 5 artigos
-            except Exception:
-                pass
             try:
                 if BACKUP.precisa(24 * 15):
                     BACKUP.fazer("quinzenal")
@@ -354,6 +300,7 @@ def listar_pdfs(raiz: Path, rotulo: str) -> list[dict]:
     from collections import Counter
     cont = Counter(c["artigo"] for c in REV.carregar())
     trads = traducoes.carregar(RAIZ)   # relido a cada listagem: traduções novas aparecem sem reiniciar
+    guia = grupos_do_guia()
     for pdf in sorted(raiz.rglob("*.pdf"), key=lambda p: str(p).lower()):
         rel = pdf.relative_to(raiz)
         itens.append({
@@ -368,8 +315,29 @@ def listar_pdfs(raiz: Path, rotulo: str) -> list[dict]:
             "reg": REG.resumo(pdf.stem),
             "cartoes": cont.get(pdf.stem, 0),
             "fonte": fonte_publica(pdf.name),
+            "guia": guia.get(pdf.name.lower()),
         })
     return itens
+
+
+_GUIA = {"mtime": None, "grupos": {}}
+
+
+def grupos_do_guia() -> dict[str, str]:
+    """nome do PDF (minúsculo) → grupo do guia de leitura (A ler inteiro, B trechos, C consulta,
+    D fora do foco). É só orientação; lido de dados_leitura.js e relido quando ele muda."""
+    arq = RAIZ / "dados_leitura.js"
+    try:
+        mtime = arq.stat().st_mtime
+        if mtime != _GUIA["mtime"]:
+            import json
+            bruto = arq.read_text(encoding="utf-8-sig")
+            dados = json.loads(bruto[bruto.index("{"): bruto.rindex("}") + 1])
+            _GUIA.update(mtime=mtime, grupos={Path(p["arquivo"]).name.lower(): p.get("grupo", "")
+                                              for p in dados.get("pdfs", []) if p.get("arquivo")})
+    except (OSError, ValueError):
+        return {}
+    return _GUIA["grupos"]
 
 
 def fonte_publica(nome_pdf: str) -> dict | None:
@@ -457,12 +425,23 @@ def pagina():
     return send_file(Path(__file__).with_name("index.html"))
 
 
+def listas_de_leitura() -> dict:
+    """Para ler / Lidos / Acervo. "Lidos" vem da marcação dele, não da pasta: inclui o que ele
+    marcou no acervo e o que já estava em 2_Lido. "Para ler" deixa de mostrar o que ele leu inteiro."""
+    ler, lido, acervo = listar_pdfs(PARA_LER, "ler"), listar_pdfs(LIDO, "lido"), listar_pdfs(ACERVO, "acervo")
+    marca = lambda i: estado_leitura((i.get("reg") or {}).get("humano"))
+    vistos = {i["nome"].lower() for i in lido}
+    for i in acervo + ler:
+        if marca(i) != "nao_lido" and i["nome"].lower() not in vistos:
+            vistos.add(i["nome"].lower())
+            lido.append(i)
+    return {"para_ler": [i for i in ler if marca(i) != "inteiro"], "lido": lido, "acervo": acervo}
+
+
 @app.get("/api/estado")
 def estado():
     return jsonify({
-        "para_ler": listar_pdfs(PARA_LER, "ler"),
-        "lido": listar_pdfs(LIDO, "lido"),
-        "acervo": listar_pdfs(ACERVO, "acervo"),
+        **listas_de_leitura(),
         "secoes": [p.stem for p in sorted(TESE.glob("*.md"))],
         "pastas": {"para_ler": str(PARA_LER), "lido": str(LIDO), "acervo": str(ACERVO), "tese": str(TESE)},
         "ia": bool(CFG.get("LLM_API_KEY")),
@@ -633,65 +612,30 @@ def ver_job(jid):
     return jsonify({**j, "log": j["log"][-200:]})
 
 
-TRAVA_MOVIMENTO = threading.Lock()
+@app.get("/api/leitura/marcas")
+def leitura_marcas():
+    """Marcações do Romulo (sem as notas), para o guia de leitura do site mostrar o mesmo que o painel."""
+    return jsonify({"ok": True, "marcas": REG.marcas()})
 
 
-def mover_leitura(pdf: Path, origem: Path, destino: Path) -> Path:
-    """Copia o conjunto sem sobrescrever; só remove originais após copiar tudo."""
-    alvo_dir = destino / pdf.parent.relative_to(origem)
-    if alvo_dir.resolve() == pdf.parent.resolve():
-        return pdf
-    with TRAVA_MOVIMENTO:
-        arquivos = [p for p in (pdf, pdf.with_suffix(".leitura.md"),
-                                pdf.with_suffix(".leitura.json"),
-                                *(pdf.with_suffix(ext) for ext in (".mp3", ".m4a", ".wav", ".ogg"))) if p.exists()]
-        if any((alvo_dir / p.name).exists() for p in arquivos):
-            raise FileExistsError("Já existe um PDF ou relatório com esse nome no destino. Nenhum arquivo foi movido.")
-        alvo_dir.mkdir(parents=True, exist_ok=True)
-        criados = []
-        try:
-            for arq in arquivos:
-                alvo = alvo_dir / arq.name
-                with alvo.open("xb") as saida:
-                    criados.append(alvo)
-                    with arq.open("rb") as entrada:
-                        shutil.copyfileobj(entrada, saida)
-                shutil.copystat(arq, alvo)
-        except Exception:
-            for alvo in criados:
-                alvo.unlink()
-            raise
-        for arq in arquivos:
-            arq.unlink()
-    return alvo_dir / pdf.name
-
-
-@app.post("/api/mover")
-def mover():
+@app.post("/api/leitura/marcar")
+def leitura_marcar():
+    """Não li / li uma parte (páginas) / li inteiro — escolha dele, gravada no registro e na nota do cofre.
+    Aceita o id do painel ("acervo:...", "ler:...", "lido:...") ou o caminho do guia ("PDF/...")."""
     d = request.get_json()
-    pdf = resolver_id(d["id"])
-    destino = LIDO if d["para"] == "lido" else PARA_LER
-    origem_raiz = PARA_LER if d["id"].startswith("ler:") else LIDO
+    ident = str(d.get("id") or "")
+    if not ident:
+        arquivo = str(d.get("arquivo") or "").replace("\\", "/")
+        if not arquivo.startswith("PDF/"):
+            abort(400)
+        ident = "acervo:" + arquivo[len("PDF/"):]
+    pdf = resolver_id(ident)
     try:
-        mover_leitura(pdf, origem_raiz, destino)
-    except FileExistsError as e:
-        return jsonify({"erro": str(e)}), 409
-    return jsonify({"ok": True})
-
-
-@app.post("/api/eu_li")
-def eu_li():
-    """Você confirma que leu: registra data + nota (a nota fica só no seu PC) e move para Lidos."""
-    d = request.get_json()
-    pdf = resolver_id(d["id"])
-    if d["id"].startswith("ler:"):
-        try:
-            pdf = mover_leitura(pdf, PARA_LER, LIDO)
-        except FileExistsError as e:
-            return jsonify({"erro": str(e)}), 409
-    REG.humano_li(pdf, d.get("nota", ""))
+        marca = REG.marcar_leitura(pdf, str(d.get("estado") or ""), str(d.get("paginas") or ""), str(d.get("nota") or ""))
+    except ValueError as e:
+        return jsonify({"erro": str(e)}), 400
     atualizar_fila()
-    return jsonify({"ok": True})
+    return jsonify({"ok": True, "marca": REG.marcas().get(pdf.stem.lower()), "registro": marca is not None})
 
 
 @app.get("/api/historico")
@@ -896,15 +840,6 @@ def responder_cartao():
     REV.escrever_obsidian()
     REG.publicar_depois("sessão de revisão")
     return jsonify({"cartao": c})
-
-
-@app.post("/api/copiar_para_ler")
-def copiar_para_ler():
-    pdf = resolver_id(request.get_json()["id"])
-    alvo = PARA_LER / pdf.name
-    if not alvo.exists():
-        shutil.copy2(pdf, alvo)
-    return jsonify({"ok": True, "id": f"ler:{alvo.name}"})
 
 
 # ------------------------------------------------------------------ tese
