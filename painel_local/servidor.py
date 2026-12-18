@@ -314,8 +314,8 @@ def listar_pdfs(raiz: Path, rotulo: str) -> list[dict]:
             "citado": " - citados" in str(rel.parent),
             "reg": REG.resumo(pdf.stem),
             "cartoes": cont.get(pdf.stem, 0),
-            "fonte": fonte_publica(pdf.name),
-            "guia": guia.get(pdf.name.lower()),
+            "fonte": (fonte := fonte_publica(pdf.name)),
+            "guia": guia.get(pdf.name.lower()) or (guia.get(f"#{fonte['codigo']}") if fonte else None),
         })
     return itens
 
@@ -324,7 +324,7 @@ _GUIA = {"mtime": None, "grupos": {}}
 
 
 def grupos_do_guia() -> dict[str, str]:
-    """nome do PDF (minúsculo) → grupo do guia de leitura (A ler inteiro, B trechos, C consulta,
+    """nome do PDF (minúsculo) ou "#código" → grupo do guia de leitura (A ler inteiro, B trechos, C consulta,
     D fora do foco). É só orientação; lido de dados_leitura.js e relido quando ele muda."""
     arq = RAIZ / "dados_leitura.js"
     try:
@@ -333,8 +333,10 @@ def grupos_do_guia() -> dict[str, str]:
             import json
             bruto = arq.read_text(encoding="utf-8-sig")
             dados = json.loads(bruto[bruto.index("{"): bruto.rindex("}") + 1])
-            _GUIA.update(mtime=mtime, grupos={Path(p["arquivo"]).name.lower(): p.get("grupo", "")
-                                              for p in dados.get("pdfs", []) if p.get("arquivo")})
+            grupos = {Path(p["arquivo"]).name.lower(): p.get("grupo", "")
+                      for p in dados.get("pdfs", []) if p.get("arquivo")}
+            grupos.update({f"#{p['codigo']}": p.get("grupo", "") for p in dados.get("pdfs", []) if p.get("codigo")})
+            _GUIA.update(mtime=mtime, grupos=grupos)
     except (OSError, ValueError):
         return {}
     return _GUIA["grupos"]
@@ -614,8 +616,16 @@ def ver_job(jid):
 
 @app.get("/api/leitura/marcas")
 def leitura_marcas():
-    """Marcações do Romulo (sem as notas), para o guia de leitura do site mostrar o mesmo que o painel."""
-    return jsonify({"ok": True, "marcas": REG.marcas()})
+    """Marcações do Romulo (sem as notas), para o guia de leitura do site mostrar o mesmo que o painel.
+    Também por código da fonte ("#51"): uma cópia com outro nome de arquivo continua sendo o mesmo artigo."""
+    marcas = REG.marcas()
+    for stem, m in list(marcas.items()):
+        f = fonte_publica(stem + ".pdf")
+        if f and f.get("codigo"):
+            atual = marcas.get(f"#{f['codigo']}")
+            if not atual or m.get("data", "") > atual.get("data", ""):    # vale a marcação mais recente
+                marcas[f"#{f['codigo']}"] = m
+    return jsonify({"ok": True, "marcas": marcas})
 
 
 @app.post("/api/leitura/marcar")

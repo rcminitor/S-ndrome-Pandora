@@ -1,6 +1,6 @@
 // Gerado pelo Painel de Estudo (painel_local/leitura_guiada.py) a partir de Notas\Guia de leitura — qualificação e artigos.md do cofre.
 window.DADOS_LEITURA = {
- "atualizado": "2026-12-18T13:22",
+ "atualizado": "2026-12-18T19:50",
  "temas": [
   {
    "id": "T1",
@@ -70,6 +70,124 @@ window.DADOS_LEITURA = {
   }
  ],
  "pdfs": [
+  {
+   "codigo": "S4",
+   "chave": "S4",
+   "autor": "Amat et al.",
+   "ano": "2016",
+   "titulo": "Stress in owned cats: behavioural changes and welfare implications",
+   "grupo": "A",
+   "destinos": [
+    "Q",
+    "A1",
+    "A3"
+   ],
+   "arquivo": "PDF/Primeiras Leituras/01_Stress in owned cats_behavioural.pdf",
+   "fichamento": "S4 — Fichamento — Stress in owned cats",
+   "paginas_por_tema": [
+    {
+     "tema": "T2",
+     "paginas": [
+      {
+       "pdf": 1,
+       "impressa": "577"
+      },
+      {
+       "pdf": 3,
+       "impressa": "579"
+      }
+     ]
+    },
+    {
+     "tema": "T3",
+     "paginas": [
+      {
+       "pdf": 2,
+       "impressa": "578"
+      },
+      {
+       "pdf": 4,
+       "impressa": "580"
+      },
+      {
+       "pdf": 5,
+       "impressa": "581"
+      }
+     ]
+    },
+    {
+     "tema": "T6",
+     "paginas": [
+      {
+       "pdf": 3,
+       "impressa": "579"
+      }
+     ]
+    },
+    {
+     "tema": "T7",
+     "paginas": [
+      {
+       "pdf": 2,
+       "impressa": "578"
+      },
+      {
+       "pdf": 5,
+       "impressa": "581"
+      },
+      {
+       "pdf": 6,
+       "impressa": "582"
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 1,
+     "temas": [
+      "T7",
+      "T3"
+     ],
+     "resultado_numerico": false,
+     "impressa": "577"
+    },
+    {
+     "indice": 1,
+     "pdf": 2,
+     "temas": [
+      "T7",
+      "T3"
+     ],
+     "resultado_numerico": false,
+     "impressa": "578"
+    },
+    {
+     "indice": 2,
+     "pdf": 4,
+     "temas": [
+      "T7",
+      "T3"
+     ],
+     "resultado_numerico": true,
+     "impressa": "580"
+    },
+    {
+     "indice": 3,
+     "pdf": 6,
+     "temas": [
+      "T3",
+      "T7"
+     ],
+     "resultado_numerico": false,
+     "impressa": "582"
+    }
+   ],
+   "paginas_pdf": 10,
+   "ordem": 26,
+   "motivo": "Escolha do pesquisador (18/12/2026): passou do grupo B para leitura inteira."
+  },
   {
    "codigo": "M2",
    "chave": "M2",
@@ -3446,122 +3564,6 @@ window.DADOS_LEITURA = {
     }
    ],
    "paginas_pdf": 6
-  },
-  {
-   "codigo": "S4",
-   "chave": "S4",
-   "autor": "Amat et al.",
-   "ano": "2016",
-   "titulo": "Stress in owned cats: behavioural changes and welfare implications",
-   "grupo": "B",
-   "destinos": [
-    "Q",
-    "A1",
-    "A3"
-   ],
-   "arquivo": "PDF/Primeiras Leituras/01_Stress in owned cats_behavioural.pdf",
-   "fichamento": "S4 — Fichamento — Stress in owned cats",
-   "paginas_por_tema": [
-    {
-     "tema": "T2",
-     "paginas": [
-      {
-       "pdf": 1,
-       "impressa": "577"
-      },
-      {
-       "pdf": 3,
-       "impressa": "579"
-      }
-     ]
-    },
-    {
-     "tema": "T3",
-     "paginas": [
-      {
-       "pdf": 2,
-       "impressa": "578"
-      },
-      {
-       "pdf": 4,
-       "impressa": "580"
-      },
-      {
-       "pdf": 5,
-       "impressa": "581"
-      }
-     ]
-    },
-    {
-     "tema": "T6",
-     "paginas": [
-      {
-       "pdf": 3,
-       "impressa": "579"
-      }
-     ]
-    },
-    {
-     "tema": "T7",
-     "paginas": [
-      {
-       "pdf": 2,
-       "impressa": "578"
-      },
-      {
-       "pdf": 5,
-       "impressa": "581"
-      },
-      {
-       "pdf": 6,
-       "impressa": "582"
-      }
-     ]
-    }
-   ],
-   "paragrafos": [
-    {
-     "indice": 0,
-     "pdf": 1,
-     "temas": [
-      "T7",
-      "T3"
-     ],
-     "resultado_numerico": false,
-     "impressa": "577"
-    },
-    {
-     "indice": 1,
-     "pdf": 2,
-     "temas": [
-      "T7",
-      "T3"
-     ],
-     "resultado_numerico": false,
-     "impressa": "578"
-    },
-    {
-     "indice": 2,
-     "pdf": 4,
-     "temas": [
-      "T7",
-      "T3"
-     ],
-     "resultado_numerico": true,
-     "impressa": "580"
-    },
-    {
-     "indice": 3,
-     "pdf": 6,
-     "temas": [
-      "T3",
-      "T7"
-     ],
-     "resultado_numerico": false,
-     "impressa": "582"
-    }
-   ],
-   "paginas_pdf": 10
   },
   {
    "codigo": "80",

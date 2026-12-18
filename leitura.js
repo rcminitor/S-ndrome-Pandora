@@ -56,13 +56,15 @@
   let marcasCofre = null; // nome do PDF (minúsculo, sem .pdf) -> {estado, paginas_lidas, data}; vem do painel do PC
 
   // Sem o painel: a última marcação publicada pelo próprio painel (dados_leituras.js, sem notas).
-  const marcasPublicas = Object.fromEntries((Array.isArray(window.DADOS_LEITURAS) ? window.DADOS_LEITURAS : [])
-    .filter((l) => l.pdf && l.eu_li)
-    .map((l) => [String(l.pdf).toLowerCase(), {
-      estado: l.eu_li_estado === 'parte' ? 'parte' : 'inteiro',
-      paginas_lidas: l.eu_li_paginas || '',
-      data: l.eu_li,
-    }]));
+  const marcasPublicas = {};
+  (Array.isArray(window.DADOS_LEITURAS) ? window.DADOS_LEITURAS : [])
+    .filter((l) => l.eu_li)
+    .sort((a, b) => String(a.eu_li).localeCompare(String(b.eu_li)))      // a mais recente prevalece
+    .forEach((l) => {
+      const m = { estado: l.eu_li_estado === 'parte' ? 'parte' : 'inteiro', paginas_lidas: l.eu_li_paginas || '', data: l.eu_li };
+      if (l.pdf) marcasPublicas[String(l.pdf).toLowerCase()] = m;
+      if (l.codigo) marcasPublicas[`#${l.codigo}`] = m;
+    });
 
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({
     '&': '&amp;',
@@ -89,7 +91,8 @@
 
   function marcaDe(item) {
     const fonte = painelLigado && marcasCofre ? marcasCofre : marcasPublicas;
-    const m = fonte[nomePdf(item)];
+    // pelo nome do arquivo ou pelo código da fonte (uma cópia com outro nome é o mesmo artigo)
+    const m = fonte[nomePdf(item)] || (item.codigo ? fonte[`#${item.codigo}`] : null);
     return m && ROTULO_MARCA[m.estado] ? m : { estado: 'nao_lido', paginas_lidas: '' };
   }
 
