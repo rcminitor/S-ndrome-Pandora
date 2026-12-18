@@ -542,6 +542,60 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/Síndrome CIF",
+  "nome": "N100_Hawkins_Thesis_Stress_enrichment_shelter_cats",
+  "arquivo": "PDF/Síndrome CIF/N100_Hawkins_Thesis_Stress_enrichment_shelter_cats.pdf",
+  "kb": 57799
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "N92_Cameron_2004_Environmental_behavioural_FIC",
+  "arquivo": "PDF/Síndrome CIF/N92_Cameron_2004_Environmental_behavioural_FIC.pdf",
+  "kb": 71
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "N93_Chen_2026_Multi_nutrient_supplement_FIC",
+  "arquivo": "PDF/Síndrome CIF/N93_Chen_2026_Multi_nutrient_supplement_FIC.pdf",
+  "kb": 1445
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "N94_Lima_2026_Sindrome_de_Pandora_revisao",
+  "arquivo": "PDF/Síndrome CIF/N94_Lima_2026_Sindrome_de_Pandora_revisao.pdf",
+  "kb": 275
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "N95_Herron_2010_Feline_inappropriate_elimination",
+  "arquivo": "PDF/Síndrome CIF/N95_Herron_2010_Feline_inappropriate_elimination.pdf",
+  "kb": 187
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "N96_Frank_1999_Urine_spraying_pheromone",
+  "arquivo": "PDF/Síndrome CIF/N96_Frank_1999_Urine_spraying_pheromone.pdf",
+  "kb": 106
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "N97_McCune_1995_Paternity_early_socialisation_cats",
+  "arquivo": "PDF/Síndrome CIF/N97_McCune_1995_Paternity_early_socialisation_cats.pdf",
+  "kb": 1228
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "N98_Bain_2014_Feline_aggression_family_members",
+  "arquivo": "PDF/Síndrome CIF/N98_Bain_2014_Feline_aggression_family_members.pdf",
+  "kb": 924
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
+  "nome": "N99_McKeown_1988_Aggression_feline_housemates",
+  "arquivo": "PDF/Síndrome CIF/N99_McKeown_1988_Aggression_feline_housemates.pdf",
+  "kb": 501
+ },
+ {
+  "pasta": "PDF/Síndrome CIF",
   "nome": "Neurourology and Urodynamics - 2025 - Werneburg - Interstitial Cystitis Bladder Pain Syndrome  IC BPS  Diagnosis  Current",
   "arquivo": "PDF/Síndrome CIF/Neurourology and Urodynamics - 2025 - Werneburg - Interstitial Cystitis Bladder Pain Syndrome  IC BPS  Diagnosis  Current.pdf",
   "kb": 312

@@ -35,4 +35,9 @@ def carregar(raiz: Path) -> dict[str, str]:
         url = url_drive(item.get("traducao"))
         if url and item.get("nome"):
             mapa[item["nome"]] = url
+    # Cópia EuropePMC vinculada à mesma fonte 51 pelo pesquisador.
+    original = "tony-buffington-et-al-2014-from-fus-to-pandora-syndrome"
+    copia = "01_Buffington_2014_FUS_to_Pandora_copia_EuropePMC"
+    if original in mapa:
+        mapa.setdefault(copia, mapa[original])
     return mapa

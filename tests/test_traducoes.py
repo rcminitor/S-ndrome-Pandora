@@ -43,7 +43,9 @@ class TraducoesTeste(unittest.TestCase):
 
     def test_painel_local_monta_links_do_drive(self):
         mapa = traducoes.carregar(RAIZ)
-        self.assertEqual(len(mapa), len(self.dados["itens"]))
+        self.assertEqual(len(mapa), len(self.dados["itens"]) + 1)
+        self.assertEqual(mapa["01_Buffington_2014_FUS_to_Pandora_copia_EuropePMC"],
+                         mapa["tony-buffington-et-al-2014-from-fus-to-pandora-syndrome"])
         self.assertTrue(all(u.startswith("https://drive.google.com/file/d/") and u.endswith("/view")
                             for u in mapa.values()))
         self.assertIsNone(traducoes.url_drive("javascript:alert(1)"))

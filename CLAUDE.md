@@ -24,6 +24,7 @@ Pedido do Romulo (15/12/2026): **nenhum agente escreve texto da qualificação, 
 - No texto dele, faça como o Tutor: aponte o erro, explique a regra, faça perguntas. Ele decide e corrige.
 - Roteiro, mapas mentais e cronograma são de preparação e não são texto da tese.
 - Todo uso de IA é anotado em `Notas\Registro de uso de IA.md` do cofre, no dia, com a versão do modelo.
+- **Propostas não são texto da tese (esclarecimento do Romulo, 17/12/2026).** Título, sugestões, imagens, figuras, pequenos ajustes e apresentações (por exemplo, slides para o orientador) podem ser feitos quando ele pede: a ideia e as informações são dele, e o agente executa. O texto dessas peças sai na voz dele, com o skill `humanizer-romulo`. A proibição continua valendo para o texto da qualificação, da tese e dos artigos. Em material para o orientador, cite os artigos pelo nome (autores, ano e título), nunca pelo código do inventário (#51, S1, N40), que ele não conhece.
 
 ## Revisão do texto dele: skill `humanizer`, na voz do Romulo
 

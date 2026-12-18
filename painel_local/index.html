@@ -268,8 +268,34 @@ const TEXTOS = {
 const listaDaAba = (a) => ({ ler: estado.para_ler, lido: estado.lido, acervo: estado.acervo,
   trad: (estado.acervo || []).filter((i) => i.traducao_pdf) })[a] || [];
 
+// Reaproveita a fonte cadastrada também com o servidor já em execução.
+function vincularCopias(dados) {
+  const itens = [...(dados.para_ler || []), ...(dados.lido || []), ...(dados.acervo || [])];
+  const original = itens.find(i => String(i.fonte?.codigo) === '51');
+  const traducao = itens.find(i => i.nome.toLowerCase().replace(/\.pdf$/, '') === 'tony-buffington-et-al-2014-from-fus-to-pandora-syndrome' && i.traducao_pdf);
+  for (const item of itens) {
+    if (item.nome.toLowerCase().replace(/\.pdf$/, '') !== '01_buffington_2014_fus_to_pandora_copia_europepmc') continue;
+    if (!item.fonte && original) item.fonte = { ...original.fonte };
+    if (!item.traducao_pdf && traducao) item.traducao_pdf = traducao.traducao_pdf;
+  }
+}
+
+function situacaoFichamento(fonte) {
+  if (!fonte) return 'fichamento pendente de verificação · sem vínculo no cofre';
+  const status = (fonte.status || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  if (status.startsWith('fichamento concluido')) return 'fichamento concluído';
+  if (status.startsWith('fichamento incompleto')) return 'fichamento incompleto';
+  if (['ainda nao obtido', 'arquivo obtido', 'leitura em andamento', 'leitura concluida'].some(s => status.startsWith(s))) return 'fichamento pendente';
+  return 'situação do fichamento não confirmada';
+}
+
+function seloFichamento(fonte) {
+  return `<span class="selo cofre">${fonte ? '#' + esc(fonte.codigo) + ' · ' : ''}${esc(situacaoFichamento(fonte))}</span>`;
+}
+
 async function carregar() {
   estado = await api('/api/estado');
+  vincularCopias(estado);
   $('#nLer').textContent = estado.para_ler.length;
   $('#nLido').textContent = estado.lido.length;
   $('#nAcervo').textContent = estado.acervo.length;
@@ -297,7 +323,7 @@ function listar() {
   $('#lista').innerHTML = vis.length ? vis.map((i) => `
     <button class="item ${atual && atual.id === i.id ? 'on' : ''}" data-id="${esc(i.id)}" type="button">
       <span>${esc(i.nome)}</span>
-      <small>${i.fonte ? `<span class="selo cofre">#${esc(i.fonte.codigo)} · ${esc(i.fonte.status)}</span>` : ''}${i.leitura ? '<span class="selo ok">lido pelo agente</span>' : ''}${i.reg && i.reg.humano ? '<span class="selo ok">lido por você</span>' : ''}${i.traducao_pdf ? '<span class="selo ok">traduzido</span>' : ''}${i.citado ? '<span class="selo">citado</span>' : ''}${esc(i.pasta)} · ${i.kb} KB</small>
+      <small>${seloFichamento(i.fonte)}${i.leitura ? '<span class="selo ok">lido pelo agente</span>' : ''}${i.reg && i.reg.humano ? '<span class="selo ok">lido por você</span>' : ''}${i.traducao_pdf ? '<span class="selo ok">traduzido</span>' : ''}${i.citado ? '<span class="selo">citado</span>' : ''}${esc(i.pasta)} · ${i.kb} KB</small>
     </button>`).join('') : '<div class="vazio">Nada aqui ainda.</div>';
 }
 
@@ -334,6 +360,7 @@ async function abrir(id) {
   $('#detalhe').innerHTML = `
     <h2>${esc(atual.nome)}</h2>
     ${blocoStatus(atual.reg, atual.fonte)}
+    <p>${seloFichamento(atual.fonte)}</p>
     <div class="acoes">
       <button class="btn pri" id="bLer" type="button">${atual.leitura ? 'Ler de novo' : 'Ler com o agente'}</button>
       <select class="btn" id="oProf" aria-label="Profundidade das citações">
