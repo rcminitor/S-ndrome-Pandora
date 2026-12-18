@@ -2480,5 +2480,22 @@ window.DADOS_INVENTARIO = [
         "ano": "2005",
         "titulo": "Stress, enrichment and the welfare of domestic cats in rescue shelters",
         "nucleo": "Núcleo 2"
+    },
+    {
+        "fase": "Ler primeiro",
+        "fichamento": "N101 — Fichamento — Effects of stressors on behavior and physiology of cats.md",
+        "cautelas": "Tamanho amostral pequeno (n = 10 saudáveis, n = 18 FIC), reduzindo o poder estatístico (p. 6 / impr. p. 162). Escolha, intensidade e duração dos estressores: selecionados por inferência; podem não ter sido intensos ou específicos o bastante, ou a duração de 5 dias pode ter permitido habituação suficiente para mascarar respostas fisiológicas agudas (p. 6 / impr. p. 162). Estresse de coleta mascarando cortisol sérico: jejum noturno, contenção na caixa de transporte, transporte ao laboratório e anestesia podem ter elevado o cortisol basal e mascarado o efeito dos estressores experimentais (p. 6 / impr. p. 162). Medição periférica de citocinas: avaliou-se mRNA em linfócitos periféricos (e não citocinas centrais/SNC nem proteína circulante), e a queda de IL-6 nos saudáveis permaneceu inexplicada, podendo envolver erro de medição (p. 6 / impr. p. 162). Aclimatação prévia: todos os gatos viviam há pelo menos 1 ano na colônia em gaiolas enriquecidas; gatos recém-admitidos em ambientes novos podem responder de forma distinta (p. 6 / impr. p. 162).",
+        "codigo": "N101",
+        "grupo": "Estresse experimental, comportamentos de doença (sickness behaviors), leucograma (razão N:L), cortisol sérico e citocinas pró-inflamatórias em gatos saudáveis e com cistite intersticial felina (FIC)",
+        "tipoEstudo": "estudo experimental controlado em colônia (10 gatos saudáveis e 18 gatos com FIC expostos a estressores ambientais por 5 dias)",
+        "procedencia": "🟡 parcialmente confirmada — autoria, título, periódico, volume (143), ano (2013), páginas (157–163) e DOI (`http://dx.doi.org/10.1016/j.applanim.2012.10.014`) conferidos no PDF; número de fascículo não consta no PDF.",
+        "porQueLer": "[!note] Interpretação minha — não está no artigo Este artigo é o par experimental direto de 53 — Fichamento — Sickness behaviors in response to unusual external events (Stella et al., 2011) e conversa diretamente com 50 — Fichamento — Small adrenal glands in cats with FIC (Westropp et al., 2003) e 54 — Fichamento — Effects of stress in cats with FIC (Westropp et al., 2006). Ele reforça dois pilares da tese: (1) a vulnerabilidade fisiológica diferenciada dos gatos com FIC/Síndrome de Pandora frente a estressores rotineiros (linfopenia, elevação de N:L, TNF-α basal/estresse mais alto e tendência de queda do cortisol sérico coerente com o desacoplamento SNS/HHA); e (2) o valor do monitoramento comportamental contínuo e não invasivo como marcador precoce de estresse, argumento importante para a qualificação e para o Artigo 2 (VFC/autonômico como biomarcador não invasivo complementar ao cortisol sérico, que falhou em capturar o estresse agudo por causa do próprio procedimento de coleta).",
+        "comoUsar": "Núcleo: Núcleo 2 (proposto — ambiente, comportamento e manejo), com ponte direta ao Núcleo 1 (eixo HHA, cortisol, resposta inflamatória/leucograma na FIC). Seção / Destino: Qualificação (fundamentação sobre estresse ambiental, *sickness behaviors* e desacoplamento neuroendócrino) e Artigo 2 (limitação do cortisol sérico invasivo e justificativa para biomarcadores autonômicos/fisiológicos não invasivos em gatos com FIC). Argumento que sustenta: estressores cotidianos de manejo (imprevisibilidade e perda de controle) aumentam significativamente comportamentos de doença em gatos saudáveis e com FIC, mas produzem resposta hematológica de estresse (linfopenia e aumento de N:L) seletivamente em gatos com FIC, evidenciando sensibilização do sistema de resposta ao estresse; ademais, a coleta invasiva de cortisol sérico pode mascarar o efeito dos estressores.",
+        "arquivo": "PDF/Síndrome CIF/1-s2.0-S0168159112003097-main.pdf",
+        "referencia": "STELLA, Judi; CRONEY, Candace; BUFFINGTON, Tony. Effects of stressors on the behavior and physiology of domestic cats. *Applied Animal Behaviour Science*, v. 143, p. 157-163, 2013. DOI: 10.1016/j.applanim.2012.10.014.",
+        "status": "fichamento concluido",
+        "ano": "2013",
+        "titulo": "Effects of stressors on the behavior and physiology of domestic cats",
+        "nucleo": "Núcleo 2"
     }
 ];

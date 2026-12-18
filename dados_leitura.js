@@ -1,6 +1,6 @@
 // Gerado pelo Painel de Estudo (painel_local/leitura_guiada.py) a partir de Notas\Guia de leitura — qualificação e artigos.md do cofre.
 window.DADOS_LEITURA = {
- "atualizado": "2026-12-18T09:34",
+ "atualizado": "2026-12-18T13:22",
  "temas": [
   {
    "id": "T1",
@@ -2484,8 +2484,8 @@ window.DADOS_LEITURA = {
    "motivo": "Comportamentos de doença após eventos externos incomuns em gatos saudáveis e com FIC; base para variáveis de comorbidade."
   },
   {
-   "codigo": "",
-   "chave": "1-s2-0-s0168159112003097-main",
+   "codigo": "N101",
+   "chave": "N101",
    "autor": "Stella et al.",
    "ano": "2013",
    "titulo": "Effects of stressors on the behavior and physiology of domestic cats",
@@ -2495,8 +2495,8 @@ window.DADOS_LEITURA = {
     "Q",
     "A3"
    ],
-   "arquivo": "PDF/A_classificar/1-s2.0-S0168159112003097-main.pdf",
-   "fichamento": "",
+   "arquivo": "PDF/Síndrome CIF/1-s2.0-S0168159112003097-main.pdf",
+   "fichamento": "N101 — Fichamento — Effects of stressors on behavior and physiology of cats",
    "paginas_por_tema": [
     {
      "tema": "T2",
