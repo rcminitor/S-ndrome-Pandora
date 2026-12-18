@@ -876,7 +876,13 @@
   // Os PDFs NÃO são publicados no site: ficam só no cofre, no PC do Romulo.
   // Abrem pelo Painel de Estudo local (servidor.py, rota /pdf), que lê do cofre.
   // Sem o painel ligado, o leitor oferece o DOI ou a busca do artigo.
-  const PAINEL_LOCAL = 'http://127.0.0.1:8765';
+  const PAINEL_LOCAL = (() => {
+    try {
+      const q = new URLSearchParams(location.search).get('painel_local') || '';
+      if (/^http:\/\/(127\.0\.0\.1|localhost):\d{2,5}$/.test(q)) return q;
+    } catch (e) { /* ignora */ }
+    return 'http://127.0.0.1:8765';
+  })();
   function cofreUrl(caminho) {
     if (!caminho) return '';
     const rel = caminho.replace(/\\/g, '/').replace(/^PDF\//, '');
@@ -888,6 +894,10 @@
       return r.ok;
     } catch (e) { return false; }
   }
+  window.PAINEL_LOCAL_URL = PAINEL_LOCAL;
+  window.cofreUrl = cofreUrl;
+  window.painelLocalLigado = painelLocalLigado;
+  window.pandoraToast = toast;
   function linkPublico(caminho, nome) {
     const alvo = String(caminho || '').replace(/\\/g, '/');
     const item = (window.DADOS_INVENTARIO || []).find((a) => String(a.arquivo || '').replace(/\\/g, '/') === alvo);

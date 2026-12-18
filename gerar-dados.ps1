@@ -21,4 +21,14 @@ $ArgsExportacao = @(
 if (-not $Check) { $ArgsExportacao += '--write' }
 
 & $Python.Source @ArgsExportacao
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+$ArgsLeitura = @(
+    (Join-Path $PSScriptRoot 'painel_local\leitura_guiada.py'),
+    '--cofre', $Cofre,
+    '--painel', $PSScriptRoot
+)
+if ($Check) { $ArgsLeitura += '--check' }
+
+& $Python.Source @ArgsLeitura
 exit $LASTEXITCODE
