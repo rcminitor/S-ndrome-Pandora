@@ -111,6 +111,7 @@
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmt = (n, d = 1) => (n == null || isNaN(n) ? '—' : Number(n).toLocaleString('pt-BR', { maximumFractionDigits: d }));
   const hoje = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+  const diaLocal = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const parseData = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
   const dataBR = (s) => parseData(s).toLocaleDateString('pt-BR');
   const semanasEntre = (a, b) => (b - a) / (7 * 864e5);
@@ -937,7 +938,7 @@
   function initPomodoro() {
     const el = $('#pomoTempo'); if (!el) return;
     let resta = 25 * 60, timer = null, modo = 'foco';
-    const hojeK = 'pandora.pomo.' + new Date().toISOString().slice(0, 10);
+    const hojeK = 'pandora.pomo.' + diaLocal();
     let ciclos = +ler(hojeK, 0);
     const pinta = () => {
       el.textContent = String(Math.floor(resta / 60)).padStart(2, '0') + ':' + String(resta % 60).padStart(2, '0');
@@ -955,6 +956,219 @@
     $('#pomoPausa').addEventListener('click', () => { para(); modo = 'pausa'; resta = 5 * 60; $('#pomoIniciar').textContent = 'Iniciar pausa'; pinta(); });
     $('#pomoZerar').addEventListener('click', () => { para(); modo = 'foco'; resta = 25 * 60; $('#pomoIniciar').textContent = 'Iniciar'; pinta(); });
     pinta();
+  }
+
+  // ------------------------------------------------------------- Hoje
+  // Rotina combinada com o Romulo, igual à do Google Agenda: blocos de seg a sáb
+  // de 21/12/2026 até a véspera da qualificação; gatos todos os dias.
+  const ROTINA_INICIO = '2026-12-21', ROTINA_FIM = '2027-03-30';
+  const ROTINA_DIA = [
+    ['06:00', '07:30', 'gatos', 'Gatos'],
+    ['08:00', '09:30', 'escrita', 'Escrita 1'],
+    ['09:45', '11:15', 'escrita', 'Escrita 2'],
+    ['11:30', '12:30', 'leitura', 'Leitura 1'],
+    ['13:30', '15:00', 'escrita', 'Escrita 3'],
+    ['15:15', '16:45', 'escrita', 'Escrita 4'],
+    ['17:00', '18:00', 'leitura', 'Leitura 2'],
+    ['19:00', '20:00', 'gatos', 'Gatos'],
+    ['20:45', '21:45', 'leitura', 'Leitura 3: preparar a escrita de amanhã'],
+  ];
+  const META_FOCO = { escrita: 6 * 3600, leitura: 3 * 3600 };
+  const DURACAO_FOCO = { escrita: 90 * 60, leitura: 60 * 60 };
+  const NOME_FOCO = { escrita: 'Escrita', leitura: 'Leitura' };
+  const FOCO_KEY = 'pandora.foco.v1';          // { 'AAAA-MM-DD': { escrita: s, leitura: s } }
+  const FOCO_ATIVO_KEY = 'pandora.foco.ativo'; // { tipo, dia, inicio (ms), duracao (s) }
+  const hojeEstado = { tipo: null, palavras: undefined };
+  let hojeRelogio = null;
+
+  const minDoDia = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
+  const durTexto = (s) => {
+    const m = Math.floor(s / 60);
+    if (m < 60) return `${m} min`;
+    return `${Math.floor(m / 60)} h` + (m % 60 ? ` ${String(m % 60).padStart(2, '0')} min` : '');
+  };
+  const relogio = (s) => {
+    s = Math.max(0, Math.round(s));
+    return `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  };
+  const diasAte = (iso) => Math.round((parseData(iso) - hoje()) / 864e5);
+  const segundaLocal = () => { const d = hoje(); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return diaLocal(d); };
+
+  function blocosDeHoje(agora = new Date()) {
+    const dia = diaLocal(agora), min = agora.getHours() * 60 + agora.getMinutes();
+    const util = agora.getDay() !== 0 && ROTINA_INICIO <= dia && dia <= ROTINA_FIM;
+    return ROTINA_DIA
+      .filter(([, , tipo]) => tipo === 'gatos' ? dia <= ROTINA_FIM : util)
+      .map(([ini, fim, tipo, nome]) => {
+        const a = minDoDia(ini), b = minDoDia(fim);
+        return { ini, fim, tipo, nome, estado: b <= min ? 'feito' : a <= min ? 'agora' : 'depois' };
+      });
+  }
+
+  function etapaDaVez(dia) {
+    const pend = cronograma.filter((e) => !e.concluido).map((e) => ({ e, ini: e.inicio || gIni(e, cronograma.indexOf(e)) }));
+    const vencidas = pend.filter((x) => x.e.prazo < dia).map((x) => x.e);
+    const ativa = pend.filter((x) => x.ini <= dia && dia <= x.e.prazo).sort((a, b) => a.e.prazo.localeCompare(b.e.prazo))[0];
+    const proxima = pend.filter((x) => x.ini > dia).sort((a, b) => a.ini.localeCompare(b.ini))[0];
+    return { ativa: ativa && ativa.e, proxima, vencidas };
+  }
+
+  function focoDoDia(dia = diaLocal()) {
+    const t = lerObjeto(FOCO_KEY)[dia] || {};
+    return { escrita: +t.escrita || 0, leitura: +t.leitura || 0 };
+  }
+  function focoAtivo() {
+    const a = lerObjeto(FOCO_ATIVO_KEY);
+    return a.inicio && NOME_FOCO[a.tipo] && a.duracao > 0 ? a : null;
+  }
+  function decorrido(a) { return Math.min(a.duracao, Math.max(0, (Date.now() - a.inicio) / 1000)); }
+  // Guarda no dia o tempo do bloco (no máximo a duração dele) e encerra.
+  function encerrarFoco(a, aviso) {
+    const seg = Math.round(decorrido(a));
+    const t = lerObjeto(FOCO_KEY), d = t[a.dia] || {};
+    d[a.tipo] = (+d[a.tipo] || 0) + seg;
+    t[a.dia] = d;
+    gravar(FOCO_KEY, t);
+    try { localStorage.removeItem(FOCO_ATIVO_KEY); } catch (e) { /* modo privado */ }
+    clearInterval(hojeRelogio); hojeRelogio = null;
+    if (aviso) toast(`${NOME_FOCO[a.tipo]}: ${durTexto(seg)} contados.`);
+  }
+
+  function tipoSugerido(blocos) {
+    if (hojeEstado.tipo) return hojeEstado.tipo;
+    const b = blocos.find((x) => x.estado !== 'feito' && x.tipo !== 'gatos');
+    return b ? b.tipo : 'escrita';
+  }
+
+  function barraFoco(tipo, seg) {
+    const pct = Math.min(100, Math.round((seg / META_FOCO[tipo]) * 100));
+    return `<div class="pn-hoje-meta">
+        <span>${NOME_FOCO[tipo]}: <strong>${durTexto(seg)}</strong> de ${durTexto(META_FOCO[tipo])}</span>
+        <div class="pn-bar" role="progressbar" aria-label="${NOME_FOCO[tipo]} de hoje" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div style="width:${pct}%"></div></div>
+      </div>`;
+  }
+
+  function textoPalavras() {
+    const p = hojeEstado.palavras;
+    if (p === undefined) return 'Contando as palavras no painel local…';
+    if (!p) return 'Palavras: ligue o painel local (Iniciar painel.bat) para contar o que está em Notas\\Tese.';
+    const pag = p.semana && p.semana.semana === segundaLocal() ? (+p.semana.pagTese || 0) + (+p.semana.pagArtigo || 0) : 0;
+    return `Palavras em Notas\\Tese: <strong>${fmt(p.palavras, 0)}</strong> · nesta semana: <strong>${fmt(pag)}</strong> página(s) (cerca de ${fmt(pag * p.ppp, 0)} palavras).`;
+  }
+
+  function renderHoje() {
+    const el = $('#pnHoje'); if (!el) return;
+    const agora = new Date(), dia = diaLocal(agora);
+    const blocos = blocosDeHoje(agora);
+    const qualif = (cronograma.find((e) => e.id === 'crono-6') || {}).prazo || '2027-03-31';
+    const faltam = diasAte(qualif);
+    const { ativa, proxima, vencidas } = etapaDaVez(dia);
+    const foco = focoDoDia(dia), ativo = focoAtivo();
+    if (ativo && dia === ativo.dia) foco[ativo.tipo] += decorrido(ativo);
+    const tipo = ativo ? ativo.tipo : tipoSugerido(blocos);
+    const agoraB = blocos.find((b) => b.estado === 'agora'), depois = blocos.find((b) => b.estado === 'depois');
+    const dataLonga = agora.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: '2-digit' });
+
+    let etapaHtml;
+    if (ativa) {
+      const d = diasAte(ativa.prazo);
+      etapaHtml = `<p class="pn-hoje-etapa"><strong>${esc(ativa.nome)}</strong></p>
+        ${ativa.obs ? `<p class="pn-muted">${esc(ativa.obs)}</p>` : ''}
+        <p>Termina em ${dataBR(ativa.prazo)} (${d === 0 ? 'hoje' : d === 1 ? 'falta 1 dia' : `faltam ${d} dias`}).</p>`;
+    } else if (proxima) {
+      etapaHtml = `<p class="pn-hoje-etapa">Próxima: <strong>${esc(proxima.e.nome)}</strong></p><p class="pn-muted">Começa em ${dataBR(proxima.ini)}.</p>`;
+    } else {
+      etapaHtml = '<p class="pn-muted">Nenhuma etapa pendente no cronograma.</p>';
+    }
+    if (vencidas.length) {
+      etapaHtml += `<p class="pn-hoje-alerta">${vencidas.length === 1 ? 'Uma etapa passou do prazo' : `${vencidas.length} etapas passaram do prazo`} sem ser marcada como concluída: ${vencidas.map((e) => esc(e.nome)).join('; ')}.</p>`;
+    }
+
+    const agendaTopo = (dia < ROTINA_INICIO ? `A rotina de escrita começa em ${dataBR(ROTINA_INICIO)}. ` : '')
+      + (agoraB ? `Agora: <strong>${esc(agoraB.nome)}</strong>, até ${agoraB.fim}.`
+        : depois ? `Próximo: <strong>${esc(depois.nome)}</strong>, às ${depois.ini}.`
+        : dia > ROTINA_FIM ? 'A rotina da qualificação terminou.' : agora.getDay() === 0 ? 'Domingo livre.'
+        : dia < ROTINA_INICIO ? '' : 'Blocos de hoje encerrados.');
+
+    el.innerHTML = `
+      <div class="pn-card-head">
+        <h3 class="card-title" id="hojeTitulo">Hoje · ${esc(dataLonga)}</h3>
+        <span class="pn-hoje-prazo">${faltam > 0 ? `Faltam <strong>${faltam}</strong> dias para a qualificação (${dataBR(qualif)})`
+          : faltam === 0 ? '<strong>Hoje é o prazo da qualificação.</strong>' : `Prazo da qualificação: ${dataBR(qualif)}`}</span>
+      </div>
+      <div class="pn-hoje-grid">
+        <div>
+          <h4>Etapa da vez</h4>
+          ${etapaHtml}
+          <button class="pn-btn" data-goto="tab-metas" type="button">Ver o cronograma</button>
+          <h4>Foco de hoje</h4>
+          ${barraFoco('escrita', foco.escrita)}
+          ${barraFoco('leitura', foco.leitura)}
+          <div class="pn-hoje-timer">
+            <div class="pn-actions" role="group" aria-label="O que o bloco conta">
+              ${['escrita', 'leitura'].map((t) => `<button class="pn-btn${t === tipo ? ' pn-btn-primary' : ''}" type="button" data-hoje-tipo="${t}" aria-pressed="${t === tipo}"${ativo ? ' disabled' : ''}>${NOME_FOCO[t]}</button>`).join('')}
+            </div>
+            <span class="pn-hoje-relogio" id="hojeRelogio">${relogio(ativo ? ativo.duracao - decorrido(ativo) : DURACAO_FOCO[tipo])}</span>
+            <button class="pn-btn pn-btn-primary" type="button" data-hoje-acao="${ativo ? 'parar' : 'iniciar'}">${ativo ? 'Encerrar bloco' : `Iniciar bloco de ${durTexto(DURACAO_FOCO[tipo])}`}</button>
+          </div>
+          <p class="pn-muted pn-hoje-palavras">${textoPalavras()}</p>
+        </div>
+        <div>
+          <h4>Agenda do dia</h4>
+          <p>${agendaTopo}</p>
+          ${blocos.length ? `<ol class="pn-hoje-agenda">${blocos.map((b) => `
+            <li class="t-${b.tipo} ${b.estado}"${b.estado === 'agora' ? ' aria-current="time"' : ''}>
+              <span class="pn-hoje-hora">${b.ini}–${b.fim}</span><span>${esc(b.nome)}</span>
+              <span class="pn-hoje-tag">${b.estado === 'agora' ? 'agora' : b.estado === 'feito' ? 'passou' : ''}</span>
+            </li>`).join('')}</ol>` : ''}
+        </div>
+      </div>`;
+    if (ativo && !hojeRelogio) hojeRelogio = setInterval(tickHoje, 1000);
+  }
+
+  function tickHoje() {
+    const a = focoAtivo();
+    if (!a) { clearInterval(hojeRelogio); hojeRelogio = null; return renderHoje(); }
+    if (decorrido(a) >= a.duracao) {
+      encerrarFoco(a, false);
+      toast(`Bloco de ${NOME_FOCO[a.tipo].toLowerCase()} concluído: ${durTexto(a.duracao)}. Faça uma pausa.`);
+      return renderHoje();
+    }
+    const r = $('#hojeRelogio');
+    if (r) r.textContent = relogio(a.duracao - decorrido(a));
+  }
+
+  async function carregarPalavras() {
+    try {
+      const r = await fetch(`${PAINEL_LOCAL}/api/progresso`, { signal: AbortSignal.timeout(2500) });
+      hojeEstado.palavras = r.ok ? await r.json() : null;
+    } catch (e) { hojeEstado.palavras = null; }
+    const p = $('#pnHoje .pn-hoje-palavras');
+    if (p) p.innerHTML = textoPalavras();
+  }
+
+  function initHoje() {
+    const el = $('#pnHoje'); if (!el) return;
+    const a = focoAtivo();
+    if (a && decorrido(a) >= a.duracao) encerrarFoco(a, false);   // bloco que terminou com a página fechada
+    el.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-hoje-tipo]');
+      if (t) { hojeEstado.tipo = t.dataset.hojeTipo; return renderHoje(); }
+      const acao = e.target.closest('[data-hoje-acao]');
+      if (!acao) return;
+      const ativo = focoAtivo();
+      if (ativo) encerrarFoco(ativo, true);
+      else {
+        const tipo = tipoSugerido(blocosDeHoje());
+        gravar(FOCO_ATIVO_KEY, { tipo, dia: diaLocal(), inicio: Date.now(), duracao: DURACAO_FOCO[tipo] });
+        toast(`Bloco de ${NOME_FOCO[tipo].toLowerCase()} iniciado.`);
+      }
+      renderHoje();
+      const b = $('#pnHoje [data-hoje-acao]'); if (b) b.focus();
+    });
+    renderHoje();
+    carregarPalavras();
+    setInterval(() => { if (!hojeRelogio) renderHoje(); }, 60 * 1000);
   }
 
   const falhasPainel = new Set();
@@ -978,7 +1192,7 @@
   function renderTudo() {
     [
       ['histórico', renderTabela],
-      ['metas', renderGantt], ['cronograma', renderCronograma],
+      ['metas', renderGantt], ['cronograma', renderCronograma], ['hoje', renderHoje],
     ].forEach(([nome, tarefa]) => executarEtapa(nome, tarefa));
   }
 
@@ -988,7 +1202,7 @@
       ['PDFs', initPdfs], ['Pomodoro', initPomodoro], ['galeria', initGaleria],
       ['imagens', renderGaleria], ['registro semanal', initRegistro],
       ['configuração de metas', initMetas], ['cronograma interativo', initCronograma],
-      ['gantt', initGantt],
+      ['gantt', initGantt], ['hoje', initHoje],
     ].forEach(([nome, tarefa]) => executarEtapa(nome, tarefa));
     renderTudo();
   });

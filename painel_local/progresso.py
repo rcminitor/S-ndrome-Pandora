@@ -49,15 +49,31 @@ class Progresso:
     def _secoes(self) -> dict[str, int]:
         return {p.stem: contar_palavras(p.read_text(encoding="utf-8")) for p in sorted(self.tese.glob("*.md"))}
 
+    def _historico(self) -> dict[str, dict[str, int]]:
+        """{dia: {seção: palavras}}. Um arquivo ilegível (já apareceu um só com bytes
+        zerados) é guardado à parte, com a data, e o histórico recomeça vazio."""
+        if not self.arq.exists():
+            return {}
+        try:
+            hist = json.loads(self.arq.read_text(encoding="utf-8"))
+            if isinstance(hist, dict):
+                return hist
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            pass
+        self.arq.replace(self.arq.with_name(f"{self.arq.name}.ilegivel-{datetime.now():%Y%m%d-%H%M%S}"))
+        return {}
+
     def fotografar(self) -> dict[str, int]:
         """Guarda a contagem de palavras de hoje (a última do dia vale)."""
         atual = self._secoes()
-        hist = json.loads(self.arq.read_text(encoding="utf-8")) if self.arq.exists() else {}
+        hist = self._historico()
         hoje = date.today().isoformat()
         if hist.get(hoje) != atual:
             hist[hoje] = atual
             self.arq.parent.mkdir(parents=True, exist_ok=True)
-            self.arq.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding="utf-8")
+            tmp = self.arq.with_suffix(".tmp")          # grava inteiro e só então troca
+            tmp.write_text(json.dumps(hist, ensure_ascii=False, indent=1), encoding="utf-8")
+            tmp.replace(self.arq)
         return atual
 
     @staticmethod
@@ -66,7 +82,7 @@ class Progresso:
 
     def _palavras_por_semana(self) -> dict[str, dict[str, int]]:
         """{segunda-feira: {'tese': palavras no fim da semana, 'artigo': ...}}"""
-        hist = json.loads(self.arq.read_text(encoding="utf-8")) if self.arq.exists() else {}
+        hist = self._historico()
         fim_semana: dict[str, dict] = {}
         for dia in sorted(hist):
             fim_semana[segunda(date.fromisoformat(dia)).isoformat()] = hist[dia]   # o último dia da semana prevalece
