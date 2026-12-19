@@ -38,36 +38,39 @@
     ['Ferramentas e método', 'Imagens/Ferramentas-e-Metodo/Mendeley.jpeg', 'Mendeley'],
   ];
 
-  // Plano de trás para frente a partir da entrega da qualificação: último dia útil
-  // de maio (segunda, 31/05/2027), com a meta de entregar na sexta, 28/05.
-  // Chave nova (v2): o cronograma antigo (v1) continua guardado no navegador.
-  const CRONOGRAMA_KEY = 'pandora.cronograma.v2';
+  // Plano de trás para frente a partir do prazo da qualificação: quarta, 31/03/2027.
+  // Chave nova (v3): os cronogramas anteriores (v1, v2) continuam guardados no navegador.
+  const CRONOGRAMA_KEY = 'pandora.cronograma.v3';
   const etapa = (id, nome, cat, catNome, inicio, prazo, obs, extra = {}) =>
     ({ id, nome, cat, catNome, inicio, prazo, obs, concluido: false, dataConclusao: null, ...extra });
   const CRONOGRAMA_PADRAO = [
     etapa('crono-1', 'Revisão Bibliográfica Sistemática & Fichamentos', 'pesquisa', 'Pesquisa', '2026-07-01', '2026-10-31',
       'Núcleo 1 (Fisiologia/HHA) e Núcleo 2 (Tecnologia/Comportamento), atingindo as 34 fontes prioritárias.',
       { concluido: true, dataConclusao: '2026-09-25' }),
-    etapa('crono-2', 'Especificação e Arquitetura de Sensores IoT', 'iot', 'Projeto IoT', '2026-11-01', '2026-11-30',
-      'Dimensionamento de células de carga, microfone INMP441, AHT10 e placa ESP32-S3-CAM. Situação a confirmar.'),
-    etapa('crono-3', 'Montagem e Calibração dos Dispositivos (Bancada IoT)', 'iot', 'Projeto IoT', '2026-12-01', '2026-12-31',
-      'Prototipagem da caixa de areia instrumentada e da fonte de água com pesagem contínua. Situação a confirmar.'),
-    etapa('crono-q0', 'Qualificação: regras do PPGEE e sumário', 'artigo', 'Qualificação', '2026-12-21', '2027-01-03',
-      'Conferir formato e prazo de envio à banca no PPGEE; fechar o sumário do documento com o orientador.'),
-    etapa('crono-q1', 'Qualificação: introdução e revisão (rascunho)', 'artigo', 'Qualificação', '2027-01-04', '2027-01-31',
+    etapa('crono-q0', 'Qualificação: regras do PPGEE e sumário', 'artigo', 'Qualificação', '2026-12-21', '2027-01-02',
+      'Regimento PPGEE/UFC 2025: a qualificação não exige artigo (Art. 56). Conferir com quantos dias de antecedência o documento vai à banca; fechar o sumário com o orientador.'),
+    etapa('crono-q1', 'Qualificação: introdução e revisão (rascunho)', 'artigo', 'Qualificação', '2027-01-04', '2027-01-22',
       'Fichamentos e Estado da Arte já prontos: ler só as fontes desta parte.'),
-    etapa('crono-q2', 'Qualificação: metodologia e proposta (rascunho)', 'artigo', 'Qualificação', '2027-02-01', '2027-02-28',
-      'IoT, CNN e o experimento que vem depois da CEUA (maio de 2027). Carnaval: 08 a 10/02.'),
-    etapa('crono-q3', 'Artigo 1 (CMPB): rascunho completo', 'artigo', 'Artigo Científico', '2027-03-01', '2027-04-04',
-      'A confirmar: submetido até a qualificação ou levado como manuscrito (depende dos dados e da CEUA). Sexta-feira Santa: 26/03.'),
-    etapa('crono-q4', 'Qualificação: versão completa revisada', 'artigo', 'Qualificação', '2027-04-05', '2027-04-23',
-      'Juntar as partes e revisar. Versão completa em 23/04. Tiradentes: 21/04.'),
-    etapa('crono-q5', 'Leitura do orientador', 'artigo', 'Qualificação', '2027-04-26', '2027-05-14',
-      'Três semanas para o orientador ler a versão completa.'),
-    etapa('crono-q6', 'Ajustes finais, ABNT e entrega', 'artigo', 'Qualificação', '2027-05-17', '2027-05-28',
-      'Meta: entregar na sexta, 28/05. Corpus Christi: 27/05.'),
-    etapa('crono-6', 'Qualificação: prazo de entrega (UFC)', 'artigo', 'Qualificação', '2027-05-31', '2027-05-31',
-      'Último dia útil de maio (segunda, 31/05/2027).'),
+    etapa('crono-q2', 'Qualificação: metodologia e proposta (rascunho)', 'artigo', 'Qualificação', '2027-01-25', '2027-02-05',
+      'IoT, CNN e o experimento que vem depois da CEUA (maio de 2027).'),
+    etapa('crono-q3', 'Artigo 1 (CMPB): manuscrito para a qualificação', 'artigo', 'Artigo Científico', '2027-02-08', '2027-02-26',
+      'Vai à qualificação como manuscrito; a submissão fica para logo depois. Carnaval: 08 a 10/02.'),
+    etapa('crono-q4', 'Qualificação: versão completa revisada', 'artigo', 'Qualificação', '2027-03-01', '2027-03-05',
+      'Juntar as partes e o manuscrito e revisar. Versão completa em 05/03.'),
+    etapa('crono-q5', 'Leitura do orientador', 'artigo', 'Qualificação', '2027-03-08', '2027-03-16',
+      'Sete dias úteis para o orientador ler a versão completa.'),
+    etapa('crono-q6', 'Ajustes finais, ABNT e envio à banca', 'artigo', 'Qualificação', '2027-03-17', '2027-03-19',
+      'Envio à banca em 19/03 (ajustar ao prazo de antecedência do PPGEE).'),
+    etapa('crono-q7', 'Apresentação da qualificação', 'artigo', 'Qualificação', '2027-03-22', '2027-03-30',
+      'Slides e ensaio. Sexta-feira Santa: 26/03.'),
+    etapa('crono-6', 'Qualificação: prazo final (UFC)', 'artigo', 'Qualificação', '2027-03-31', '2027-03-31',
+      'Qualificação até quarta-feira, 31/03/2027.'),
+    etapa('crono-q8', 'Artigo 1 (CMPB): ajustes e submissão', 'artigo', 'Artigo Científico', '2027-04-01', '2027-04-16',
+      'Submissão logo depois da qualificação. A defesa exige artigo aceito em revista A1/A2 da Engenharias IV (Art. 55, V).'),
+    etapa('crono-2', 'Especificação e Arquitetura de Sensores IoT', 'iot', 'Projeto IoT', '2027-04-01', '2027-04-30',
+      'Dimensionamento de células de carga, microfone INMP441, AHT10 e placa ESP32-S3-CAM. Fase da tese, depois da qualificação.'),
+    etapa('crono-3', 'Montagem e Calibração dos Dispositivos (Bancada IoT)', 'iot', 'Projeto IoT', '2027-05-01', '2027-05-31',
+      'Prototipagem da caixa de areia instrumentada e da fonte de água com pesagem contínua. Fase da tese, depois da qualificação.'),
     etapa('crono-5', 'Coleta Experimental de Dados Comportamentais', 'pesquisa', 'Experimentos', '2027-06-01', '2027-07-31',
       'Depende da CEUA (maio de 2027); datas a confirmar. Registro contínuo de frequência de uso, permanência, peso e eventos externos.'),
     etapa('crono-7', 'Desenvolvimento do Pipeline de IA e Análise de Padrões', 'ia', 'Inteligência Artificial', '2027-06-01', '2027-07-31',
@@ -97,8 +100,8 @@
   }
 
   const METAS_PADRAO = {
-    iot:    { nome: '1. Elaborar os projetos IoT', unidade: 'tarefas', total: 12, feitoBase: 0, prazo: '2026-12-31', campo: 'tarefasIot' },
-    artigo: { nome: '2. Qualificação — escrever o artigo', unidade: 'páginas', total: 20, feitoBase: 0, prazo: '2027-05-31', campo: 'pagArtigo' },
+    iot:    { nome: '1. Elaborar os projetos IoT', unidade: 'tarefas', total: 12, feitoBase: 0, prazo: '2027-05-31', campo: 'tarefasIot' },
+    artigo: { nome: '2. Qualificação — escrever o artigo', unidade: 'páginas', total: 20, feitoBase: 0, prazo: '2027-03-31', campo: 'pagArtigo' },
     tese:   { nome: '3. Apresentar a tese', unidade: 'páginas', total: 150, feitoBase: 0, prazo: '2027-09-30', prazoLimite: '2028-05-31', campo: 'pagTese' },
   };
 
