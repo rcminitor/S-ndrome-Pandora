@@ -1,6 +1,6 @@
 // Gerado pelo Painel de Estudo (painel_local/leitura_guiada.py) a partir de Notas\Guia de leitura — qualificação e artigos.md do cofre.
 window.DADOS_LEITURA = {
- "atualizado": "2026-12-19T06:06",
+ "atualizado": "2026-12-19T06:16",
  "temas": [
   {
    "id": "T1",
@@ -67,6 +67,2878 @@ window.DADOS_LEITURA = {
   {
    "id": "A3",
    "nome": "Artigo 3 — CNN com fotos, ultrassom e anamnese (CBM)"
+  }
+ ],
+ "resumo": {
+  "grupos": [
+   {
+    "grupo": "A — ler inteiro",
+    "quantos": "26",
+    "o_que_fazer": "Leitura completa, na ordem da seção 2"
+   },
+   {
+    "grupo": "B — ler os trechos",
+    "quantos": "58",
+    "o_que_fazer": "Só as páginas e parágrafos da seção 4"
+   },
+   {
+    "grupo": "C — consulta pontual",
+    "quantos": "53",
+    "o_que_fazer": "Abrir quando o assunto aparecer na escrita"
+   },
+   {
+    "grupo": "D — fora do foco dos três artigos",
+    "quantos": "10",
+    "o_que_fazer": "Não ler agora"
+   }
+  ],
+  "lacunas": "nenhum PDF trata de variabilidade da frequência cardíaca ou ECG em gatos (o Artigo 2 está sem base); nenhum aplica análise de classe latente a diagnóstico; nada sobre RQA ou reconstrução de Takens; só um artigo (Evangelista et al., 2019, p. 9) toca no problema de não haver padrão-ouro."
+ },
+ "por_destino": [
+  {
+   "destino": "Q",
+   "itens": [
+    {
+     "codigo": "50",
+     "chave": "50",
+     "autor": "Westropp et al.",
+     "ano": "2003",
+     "titulo": "Small adrenal glands in cats with feline interstitial cystitis",
+     "grupo": "A",
+     "temas": [
+      {
+       "tema": "T2",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N67",
+     "chave": "N67",
+     "autor": "Zhang et al.",
+     "ano": "2026",
+     "titulo": "Retrospective survival analysis of feline lower urinary tract disease",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        1,
+        2,
+        9
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        5,
+        8,
+        9
+       ]
+      },
+      {
+       "tema": "T7",
+       "paginas": [
+        9,
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N60",
+     "chave": "N60",
+     "autor": "Piyarungsri et al.",
+     "ano": "2020",
+     "titulo": "Prevalence and risk factors of feline lower urinary tract disease in C",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        1,
+        4,
+        6
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        1,
+        2,
+        4
+       ]
+      },
+      {
+       "tema": "T7",
+       "paginas": [
+        2,
+        4,
+        6
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N81",
+     "chave": "N81",
+     "autor": "Wojtaś et al.",
+     "ano": "2023",
+     "titulo": "Hair cortisol levels in cats with and without behavioural problems",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T2",
+       "paginas": [
+        1,
+        2,
+        5
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        2,
+        4,
+        5
+       ]
+      },
+      {
+       "tema": "T6",
+       "paginas": [
+        1
+       ]
+      },
+      {
+       "tema": "T7",
+       "paginas": [
+        1,
+        2,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N42",
+     "chave": "N42",
+     "autor": "Lund et al.",
+     "ano": "2019",
+     "titulo": "Recurrent episodes of feline lower urinary tract disease with differen",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T7",
+       "paginas": [
+        4
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        1,
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "S3",
+     "chave": "S3",
+     "autor": "Buffington",
+     "ano": "2002",
+     "titulo": "External and internal influences on disease risk in cats",
+     "grupo": "A",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T2",
+       "paginas": [
+        4,
+        5
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        1,
+        3,
+        4
+       ]
+      },
+      {
+       "tema": "T7",
+       "paginas": [
+        1,
+        4,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N82",
+     "chave": "N82",
+     "autor": "Lamon et al.",
+     "ano": "2025",
+     "titulo": "Assessing chronic stress in cats: measuring hair cortisol using an ELI",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T2",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        1,
+        2,
+        5
+       ]
+      },
+      {
+       "tema": "T7",
+       "paginas": [
+        1,
+        2,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "27",
+     "chave": "27",
+     "autor": "Maden et al.",
+     "ano": "2026",
+     "titulo": "Serum and Urine Nerve Growth Factor and Glycosaminoglycan Levels in Ob",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        1,
+        2,
+        9
+       ]
+      },
+      {
+       "tema": "T2",
+       "paginas": [
+        1,
+        7,
+        10
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        2,
+        3,
+        9
+       ]
+      },
+      {
+       "tema": "T7",
+       "paginas": [
+        3,
+        9,
+        11
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "S1",
+     "chave": "S1",
+     "autor": "Foreman-Worsley et al.",
+     "ano": "2019",
+     "titulo": "A systematic review of social and environmental factors and their impl",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T2",
+       "paginas": [
+        7
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        1,
+        2,
+        5
+       ]
+      },
+      {
+       "tema": "T7",
+       "paginas": [
+        5,
+        6,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "49",
+     "chave": "49",
+     "autor": "Caudron et al.",
+     "ano": "2025",
+     "titulo": "Association between behavioral factors and recurrence rate in cats wit",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        1,
+        2
+       ]
+      },
+      {
+       "tema": "T2",
+       "paginas": [
+        2
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "tema": "T7",
+       "paginas": [
+        2,
+        3,
+        5
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        3,
+        4,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "17",
+     "chave": "17",
+     "autor": "He et al.",
+     "ano": "2022",
+     "titulo": "Prevalence, Risk Factors, Pathophysiology, Potential Biomarkers and Ma",
+     "grupo": "A",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        1,
+        2,
+        11
+       ]
+      },
+      {
+       "tema": "T2",
+       "paginas": [
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        1,
+        2,
+        10
+       ]
+      },
+      {
+       "tema": "T6",
+       "paginas": [
+        9
+       ]
+      },
+      {
+       "tema": "T7",
+       "paginas": [
+        2,
+        10,
+        11
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        8,
+        10,
+        11
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N61",
+     "chave": "N61",
+     "autor": "Dahmani et al.",
+     "ano": "2025",
+     "titulo": "Study of feline lower urinary tract disease in Blida, North of Algeria",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        1,
+        2,
+        4
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        1,
+        2,
+        7
+       ]
+      },
+      {
+       "tema": "T7",
+       "paginas": [
+        2,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N40",
+     "chave": "N40",
+     "autor": "Nivy et al.",
+     "ano": "2019",
+     "titulo": "A prospective randomized study of efficacy of 2 treatment protocols in",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        2
+       ]
+      },
+      {
+       "tema": "T2",
+       "paginas": [
+        2
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        1,
+        3,
+        4
+       ]
+      },
+      {
+       "tema": "T7",
+       "paginas": [
+        2,
+        5,
+        6
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        2,
+        4,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N92",
+     "chave": "N92",
+     "autor": "Cameron",
+     "ano": "2004",
+     "titulo": "A study of environmental and behavioural factors that may be associate",
+     "grupo": "A",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        1,
+        3
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T7",
+       "paginas": [
+        2,
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N62",
+     "chave": "N62",
+     "autor": "Jackson et al.",
+     "ano": "2023",
+     "titulo": "Incidence of feline idiopathic cystitis and urethral obstruction durin",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        1,
+        2,
+        5
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        2,
+        3,
+        5
+       ]
+      },
+      {
+       "tema": "T7",
+       "paginas": [
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        1,
+        3,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "19",
+     "chave": "19",
+     "autor": "Buffington",
+     "ano": "2011",
+     "titulo": "Idiopathic cystitis in domestic cats — beyond the lower urinary tract",
+     "grupo": "A",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        1,
+        2,
+        8
+       ]
+      },
+      {
+       "tema": "T2",
+       "paginas": [
+        3,
+        4,
+        6
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        3,
+        4,
+        7
+       ]
+      },
+      {
+       "tema": "T6",
+       "paginas": [
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "tema": "T7",
+       "paginas": [
+        3,
+        8
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        1,
+        3,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "S5",
+     "chave": "S5",
+     "autor": "Amat et al.",
+     "ano": "2009",
+     "titulo": "Potential risk factors associated with feline behaviour problems",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T3",
+       "paginas": [
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "tema": "T6",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T7",
+       "paginas": [
+        1,
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "43",
+     "chave": "43",
+     "autor": "Kruger et al.",
+     "ano": "2008",
+     "titulo": "Changing Paradigms of Feline Idiopathic Cystitis",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        9,
+        10,
+        16
+       ]
+      },
+      {
+       "tema": "T2",
+       "paginas": [
+        8,
+        9,
+        12
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        8,
+        15,
+        16
+       ]
+      },
+      {
+       "tema": "T7",
+       "paginas": [
+        11,
+        13,
+        17
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        2,
+        16,
+        17
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N58",
+     "chave": "N58",
+     "autor": "Reche et al.",
+     "ano": "1998",
+     "titulo": "Clinical study of lower urinary tract disease of domestic cats of São",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        1,
+        2,
+        5
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        1,
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "16",
+     "chave": "16",
+     "autor": "Macleod et al.",
+     "ano": "2025",
+     "titulo": "Understanding the current evidence base for the commonly recommended m",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        2,
+        3,
+        6
+       ]
+      },
+      {
+       "tema": "T2",
+       "paginas": [
+        3,
+        4,
+        8
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        3,
+        6,
+        9
+       ]
+      },
+      {
+       "tema": "T7",
+       "paginas": [
+        2,
+        4,
+        5
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        7,
+        8,
+        9
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N21",
+     "chave": "N21",
+     "autor": "Werneburg",
+     "ano": "2026",
+     "titulo": "Interstitial Cystitis/Bladder Pain Syndrome (IC/BPS) Diagnosis: Curren",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        2,
+        3,
+        5
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "tema": "T6",
+       "paginas": [
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "29",
+     "chave": "29",
+     "autor": "Weese",
+     "ano": "2019",
+     "titulo": "International Society for Companion Animal Infectious Diseases (ISCAID",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T3",
+       "paginas": [
+        4,
+        7,
+        9
+       ]
+      },
+      {
+       "tema": "T6",
+       "paginas": [
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T7",
+       "paginas": [
+        11
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        4,
+        6,
+        8
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "destino": "A1",
+   "itens": [
+    {
+     "codigo": "M3",
+     "chave": "M3",
+     "autor": "Rufibach",
+     "ano": "2010",
+     "titulo": "Use of Brier score to assess binary predictions",
+     "grupo": "A",
+     "temas": [
+      {
+       "tema": "T12",
+       "paginas": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "29",
+     "chave": "29",
+     "autor": "Weese",
+     "ano": "2019",
+     "titulo": "International Society for Companion Animal Infectious Diseases (ISCAID",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T3",
+       "paginas": [
+        4,
+        7,
+        9
+       ]
+      },
+      {
+       "tema": "T4",
+       "paginas": [
+        10,
+        11,
+        12
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        4,
+        13,
+        14
+       ]
+      },
+      {
+       "tema": "T6",
+       "paginas": [
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        4,
+        6,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N21",
+     "chave": "N21",
+     "autor": "Werneburg",
+     "ano": "2026",
+     "titulo": "Interstitial Cystitis/Bladder Pain Syndrome (IC/BPS) Diagnosis: Curren",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        2,
+        3,
+        5
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "tema": "T4",
+       "paginas": [
+        1,
+        3,
+        4
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        4
+       ]
+      },
+      {
+       "tema": "T6",
+       "paginas": [
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        3,
+        4
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        1,
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N67",
+     "chave": "N67",
+     "autor": "Zhang et al.",
+     "ano": "2026",
+     "titulo": "Retrospective survival analysis of feline lower urinary tract disease",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        1,
+        2,
+        9
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        5,
+        8,
+        9
+       ]
+      },
+      {
+       "tema": "T4",
+       "paginas": [
+        1,
+        2,
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N42",
+     "chave": "N42",
+     "autor": "Lund et al.",
+     "ano": "2019",
+     "titulo": "Recurrent episodes of feline lower urinary tract disease with differen",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T4",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        1,
+        2
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N58",
+     "chave": "N58",
+     "autor": "Reche et al.",
+     "ano": "1998",
+     "titulo": "Clinical study of lower urinary tract disease of domestic cats of São",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        1,
+        2,
+        5
+       ]
+      },
+      {
+       "tema": "T4",
+       "paginas": [
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        2,
+        3,
+        5
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        1,
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "28",
+     "chave": "28",
+     "autor": "Tallaksen et al.",
+     "ano": "2026",
+     "titulo": "Subclinical bacteriuria and pyuria in companion animals without signs",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T3",
+       "paginas": [
+        3,
+        5,
+        7
+       ]
+      },
+      {
+       "tema": "T4",
+       "paginas": [
+        2,
+        5,
+        6
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        2
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        5,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N61",
+     "chave": "N61",
+     "autor": "Dahmani et al.",
+     "ano": "2025",
+     "titulo": "Study of feline lower urinary tract disease in Blida, North of Algeria",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        1,
+        2,
+        4
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        1,
+        2,
+        7
+       ]
+      },
+      {
+       "tema": "T4",
+       "paginas": [
+        2,
+        3,
+        6
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N60",
+     "chave": "N60",
+     "autor": "Piyarungsri et al.",
+     "ano": "2020",
+     "titulo": "Prevalence and risk factors of feline lower urinary tract disease in C",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        1,
+        4,
+        6
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        1,
+        2,
+        4
+       ]
+      },
+      {
+       "tema": "T4",
+       "paginas": [
+        1,
+        2,
+        6
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N62",
+     "chave": "N62",
+     "autor": "Jackson et al.",
+     "ano": "2023",
+     "titulo": "Incidence of feline idiopathic cystitis and urethral obstruction durin",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        1,
+        2,
+        5
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        2,
+        3,
+        5
+       ]
+      },
+      {
+       "tema": "T4",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        1,
+        3,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "52",
+     "chave": "52",
+     "autor": "Abdel-Hamid et al.",
+     "ano": "2025",
+     "titulo": "Neutrophil-to-Lymphocyte Ratio as a Promising Non-Invasive Biomarker f",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        1,
+        2,
+        4
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        2,
+        4,
+        6
+       ]
+      },
+      {
+       "tema": "T4",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N40",
+     "chave": "N40",
+     "autor": "Nivy et al.",
+     "ano": "2019",
+     "titulo": "A prospective randomized study of efficacy of 2 treatment protocols in",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        2
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        1,
+        3,
+        4
+       ]
+      },
+      {
+       "tema": "T4",
+       "paginas": [
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        2,
+        4,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "S3",
+     "chave": "S3",
+     "autor": "Buffington",
+     "ano": "2002",
+     "titulo": "External and internal influences on disease risk in cats",
+     "grupo": "A",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        1,
+        3,
+        4
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "27",
+     "chave": "27",
+     "autor": "Maden et al.",
+     "ano": "2026",
+     "titulo": "Serum and Urine Nerve Growth Factor and Glycosaminoglycan Levels in Ob",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        1,
+        2,
+        9
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        2,
+        3,
+        9
+       ]
+      },
+      {
+       "tema": "T4",
+       "paginas": [
+        2,
+        4,
+        10
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        2,
+        3,
+        9
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        10
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        4,
+        7,
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N68",
+     "chave": "N68",
+     "autor": "Sargeant",
+     "ano": "2016",
+     "titulo": "Methods and Processes of Developing the STROBE-Vet Statement",
+     "grupo": "A",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        5
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        1,
+        2,
+        7
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        8
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N66",
+     "chave": "N66",
+     "autor": "Skinner",
+     "ano": "2026",
+     "titulo": "Azotaemia and outcomes in male cats with initial and recurrent urethra",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T3",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T4",
+       "paginas": [
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "tema": "T6",
+       "paginas": [
+        1
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        2,
+        6,
+        9
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        3,
+        4,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "34",
+     "chave": "34",
+     "autor": "Defauw",
+     "ano": "2011",
+     "titulo": "Risk factors and clinical presentation of cats with feline idiopathic",
+     "grupo": "A",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        1,
+        2,
+        8
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        2,
+        5,
+        8
+       ]
+      },
+      {
+       "tema": "T4",
+       "paginas": [
+        2,
+        7,
+        8
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        1,
+        5,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "M4",
+     "chave": "M4",
+     "autor": "Rubin",
+     "ano": "1976",
+     "titulo": "Inference and missing data",
+     "grupo": "A",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        4,
+        5,
+        8
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        2,
+        6,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N90",
+     "chave": "N90",
+     "autor": "Bradley et al.",
+     "ano": "2019",
+     "titulo": "Predicting early risk of chronic kidney disease in cats using routine",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T3",
+       "paginas": [
+        2,
+        3,
+        9
+       ]
+      },
+      {
+       "tema": "T4",
+       "paginas": [
+        2,
+        10,
+        11
+       ]
+      },
+      {
+       "tema": "T6",
+       "paginas": [
+        9
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        11
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        3,
+        4,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N65",
+     "chave": "N65",
+     "autor": "O’Neill",
+     "ano": "2023",
+     "titulo": "Commonly diagnosed disorders in domestic cats in the UK and their asso",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T3",
+       "paginas": [
+        4,
+        7,
+        8
+       ]
+      },
+      {
+       "tema": "T4",
+       "paginas": [
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "tema": "T6",
+       "paginas": [
+        3,
+        4,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N76",
+     "chave": "N76",
+     "autor": "Kaul et al.",
+     "ano": "2020",
+     "titulo": "Recurrence rate and long-term course of cats with feline lower urinary",
+     "grupo": "A",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        1,
+        2,
+        11
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        2,
+        3,
+        6
+       ]
+      },
+      {
+       "tema": "T4",
+       "paginas": [
+        2,
+        3,
+        11
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        2,
+        11
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        2,
+        6,
+        11
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "49",
+     "chave": "49",
+     "autor": "Caudron et al.",
+     "ano": "2025",
+     "titulo": "Association between behavioral factors and recurrence rate in cats wit",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T1",
+       "paginas": [
+        1,
+        2
+       ]
+      },
+      {
+       "tema": "T3",
+       "paginas": [
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "tema": "T4",
+       "paginas": [
+        1,
+        2,
+        5
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        2
+       ]
+      },
+      {
+       "tema": "T8",
+       "paginas": [
+        3,
+        4,
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "destino": "A2",
+   "itens": [
+    {
+     "codigo": "50",
+     "chave": "50",
+     "autor": "Westropp et al.",
+     "ano": "2003",
+     "titulo": "Small adrenal glands in cats with feline interstitial cystitis",
+     "grupo": "A",
+     "temas": [
+      {
+       "tema": "T2",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N82",
+     "chave": "N82",
+     "autor": "Lamon et al.",
+     "ano": "2025",
+     "titulo": "Assessing chronic stress in cats: measuring hair cortisol using an ELI",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T2",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "27",
+     "chave": "27",
+     "autor": "Maden et al.",
+     "ano": "2026",
+     "titulo": "Serum and Urine Nerve Growth Factor and Glycosaminoglycan Levels in Ob",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T2",
+       "paginas": [
+        1,
+        7,
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "54",
+     "chave": "54",
+     "autor": "Westropp et al.",
+     "ano": "2006",
+     "titulo": "Evaluation of the effects of stress in cats with idiopathic cystitis",
+     "grupo": "A",
+     "temas": [
+      {
+       "tema": "T2",
+       "paginas": [
+        1,
+        2,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N81",
+     "chave": "N81",
+     "autor": "Wojtaś et al.",
+     "ano": "2023",
+     "titulo": "Hair cortisol levels in cats with and without behavioural problems",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T2",
+       "paginas": [
+        1,
+        2,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "19",
+     "chave": "19",
+     "autor": "Buffington",
+     "ano": "2011",
+     "titulo": "Idiopathic cystitis in domestic cats — beyond the lower urinary tract",
+     "grupo": "A",
+     "temas": [
+      {
+       "tema": "T2",
+       "paginas": [
+        3,
+        4,
+        6
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        4,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "21",
+     "chave": "21",
+     "autor": "Jones et al.",
+     "ano": "2021",
+     "titulo": "Feline Idiopathic Cystitis: Pathogenesis, Histopathology and Comparati",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T2",
+       "paginas": [
+        4,
+        5,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "43",
+     "chave": "43",
+     "autor": "Kruger et al.",
+     "ano": "2008",
+     "titulo": "Changing Paradigms of Feline Idiopathic Cystitis",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T2",
+       "paginas": [
+        8,
+        9,
+        12
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "17",
+     "chave": "17",
+     "autor": "He et al.",
+     "ano": "2022",
+     "titulo": "Prevalence, Risk Factors, Pathophysiology, Potential Biomarkers and Ma",
+     "grupo": "A",
+     "temas": [
+      {
+       "tema": "T2",
+       "paginas": [
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N34",
+     "chave": "N34",
+     "autor": "Hatala et al.",
+     "ano": "2023",
+     "titulo": "Molecular effects of intermittent stress on primary feline uroepitheli",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T2",
+       "paginas": [
+        2,
+        5,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N71",
+     "chave": "N71",
+     "autor": "Buffington",
+     "ano": "2009",
+     "titulo": "Developmental Influences on Medically Unexplained Symptoms",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T2",
+       "paginas": [
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N88",
+     "chave": "N88",
+     "autor": "Eagan",
+     "ano": "2022",
+     "titulo": "Behaviour Real-Time Spatial Tracking Identification (BeRSTID) used for",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T11",
+       "paginas": [
+        2,
+        5,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N25",
+     "chave": "N25",
+     "autor": "Del Barrio et al.",
+     "ano": "2020",
+     "titulo": "Síndrome de Pandora: Muito Além da Cistite",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T2",
+       "paginas": [
+        2,
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "5",
+     "chave": "5",
+     "autor": "Zhao et al.",
+     "ano": "2025",
+     "titulo": "Remote Vital Sensing in Clinical Veterinary Medicine: A Comprehensive",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T9",
+       "paginas": [
+        7,
+        12
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        11,
+        12,
+        13
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N87",
+     "chave": "N87",
+     "autor": "Mozumder et al.",
+     "ano": "2024",
+     "titulo": "Automated Pipeline for Robust Cat Activity Detection Based on Deep Lea",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T11",
+       "paginas": [
+        1,
+        2,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "S3",
+     "chave": "S3",
+     "autor": "Buffington",
+     "ano": "2002",
+     "titulo": "External and internal influences on disease risk in cats",
+     "grupo": "A",
+     "temas": [
+      {
+       "tema": "T2",
+       "paginas": [
+        4,
+        5
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        5
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "destino": "A3",
+   "itens": [
+    {
+     "codigo": "N83",
+     "chave": "N83",
+     "autor": "Feighelstein et al.",
+     "ano": "2022",
+     "titulo": "Automated recognition of pain in cats",
+     "grupo": "A",
+     "temas": [
+      {
+       "tema": "T10",
+       "paginas": [
+        2,
+        3,
+        5
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N86",
+     "chave": "N86",
+     "autor": "Martvel et al.",
+     "ano": "2024",
+     "titulo": "Automated video-based pain recognition in cats using facial landmarks",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T10",
+       "paginas": [
+        1,
+        2,
+        8
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        2,
+        3,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N85",
+     "chave": "N85",
+     "autor": "Steagall",
+     "ano": "2023",
+     "titulo": "Fully automated deep learning models with smartphone applicability for",
+     "grupo": "A",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        4
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        1,
+        5,
+        6
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        1,
+        5,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "6",
+     "chave": "6",
+     "autor": "Xiao et al.",
+     "ano": "2025",
+     "titulo": "Review of applications of deep learning in veterinary diagnostics and",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        1,
+        3,
+        7
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        2,
+        5,
+        7
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        11,
+        12,
+        14
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        5,
+        6,
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N84",
+     "chave": "N84",
+     "autor": "Feighelstein et al.",
+     "ano": "2023",
+     "titulo": "Explainable automated pain recognition in cats",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T7",
+       "paginas": [
+        4
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        1,
+        2,
+        4
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "S6",
+     "chave": "S6",
+     "autor": "Evangelista",
+     "ano": "2019",
+     "titulo": "Facial expressions of pain in cats: the development and validation of",
+     "grupo": "A",
+     "temas": [
+      {
+       "tema": "T10",
+       "paginas": [
+        1,
+        2,
+        9
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        2,
+        3,
+        8
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        4,
+        7,
+        9
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N21",
+     "chave": "N21",
+     "autor": "Werneburg",
+     "ano": "2026",
+     "titulo": "Interstitial Cystitis/Bladder Pain Syndrome (IC/BPS) Diagnosis: Curren",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        1,
+        3,
+        4
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        4
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        1,
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "M3",
+     "chave": "M3",
+     "autor": "Rufibach",
+     "ano": "2010",
+     "titulo": "Use of Brier score to assess binary predictions",
+     "grupo": "A",
+     "temas": [
+      {
+       "tema": "T12",
+       "paginas": [
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "M6",
+     "chave": "M6",
+     "autor": "Guo et al.",
+     "ano": "2017",
+     "titulo": "On Calibration of Modern Neural Networks",
+     "grupo": "A",
+     "temas": [
+      {
+       "tema": "T10",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        2,
+        4,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N87",
+     "chave": "N87",
+     "autor": "Mozumder et al.",
+     "ano": "2024",
+     "titulo": "Automated Pipeline for Robust Cat Activity Detection Based on Deep Lea",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T7",
+       "paginas": [
+        1,
+        17
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        3,
+        10,
+        11
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        1,
+        2,
+        4
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        16
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "M4",
+     "chave": "M4",
+     "autor": "Rubin",
+     "ano": "1976",
+     "titulo": "Inference and missing data",
+     "grupo": "A",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        4,
+        5,
+        8
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        2,
+        6,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "27",
+     "chave": "27",
+     "autor": "Maden et al.",
+     "ano": "2026",
+     "titulo": "Serum and Urine Nerve Growth Factor and Glycosaminoglycan Levels in Ob",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        2,
+        4,
+        10
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        2,
+        3,
+        9
+       ]
+      },
+      {
+       "tema": "T7",
+       "paginas": [
+        3,
+        9,
+        11
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        10
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        4,
+        7,
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N88",
+     "chave": "N88",
+     "autor": "Eagan",
+     "ano": "2022",
+     "titulo": "Behaviour Real-Time Spatial Tracking Identification (BeRSTID) used for",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T7",
+       "paginas": [
+        1,
+        3,
+        4
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        4
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        2,
+        5,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "52",
+     "chave": "52",
+     "autor": "Abdel-Hamid et al.",
+     "ano": "2025",
+     "titulo": "Neutrophil-to-Lymphocyte Ratio as a Promising Non-Invasive Biomarker f",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T7",
+       "paginas": [
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N58",
+     "chave": "N58",
+     "autor": "Reche et al.",
+     "ano": "1998",
+     "titulo": "Clinical study of lower urinary tract disease of domestic cats of São",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        2,
+        3,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N90",
+     "chave": "N90",
+     "autor": "Bradley et al.",
+     "ano": "2019",
+     "titulo": "Predicting early risk of chronic kidney disease in cats using routine",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        2,
+        10,
+        11
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        1
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        3,
+        4,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "79",
+     "chave": "79",
+     "autor": "Hecht",
+     "ano": "2015",
+     "titulo": "Diagnostic Imaging of Lower Urinary Tract Disease",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        1,
+        8,
+        9
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N79",
+     "chave": "N79",
+     "autor": "Dulaney",
+     "ano": "2017",
+     "titulo": "Quantification of Urine Elimination Behaviors in Cats with a Video Rec",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "tema": "T7",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        1,
+        2,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "5",
+     "chave": "5",
+     "autor": "Zhao et al.",
+     "ano": "2025",
+     "titulo": "Remote Vital Sensing in Clinical Veterinary Medicine: A Comprehensive",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        4
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        3,
+        4,
+        7
+       ]
+      },
+      {
+       "tema": "T7",
+       "paginas": [
+        18,
+        22
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        15,
+        17,
+        18
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        11,
+        12,
+        13
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N68",
+     "chave": "N68",
+     "autor": "Sargeant",
+     "ano": "2016",
+     "titulo": "Methods and Processes of Developing the STROBE-Vet Statement",
+     "grupo": "A",
+     "temas": [
+      {
+       "tema": "T7",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N61",
+     "chave": "N61",
+     "autor": "Dahmani et al.",
+     "ano": "2025",
+     "titulo": "Study of feline lower urinary tract disease in Blida, North of Algeria",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        2,
+        3,
+        6
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T7",
+       "paginas": [
+        2,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "28",
+     "chave": "28",
+     "autor": "Tallaksen et al.",
+     "ano": "2026",
+     "titulo": "Subclinical bacteriuria and pyuria in companion animals without signs",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        2,
+        5,
+        6
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        5,
+        7
+       ]
+      }
+     ]
+    }
+   ]
   }
  ],
  "pdfs": [

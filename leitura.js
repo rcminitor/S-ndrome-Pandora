@@ -24,6 +24,8 @@
   const DESTINOS = Array.isArray(DADOS.destinos) ? DADOS.destinos : [];
   const REFS_FALTANTES = Array.isArray(DADOS.referencias_faltantes) ? DADOS.referencias_faltantes : [];
   const LACUNAS = Array.isArray(DADOS.lacunas) ? DADOS.lacunas : [];
+  const POR_DESTINO = Array.isArray(DADOS.por_destino) ? DADOS.por_destino : [];
+  const RESUMO = DADOS.resumo && typeof DADOS.resumo === 'object' ? DADOS.resumo : { grupos: [], lacunas: '' };
 
   const TEMA_NOME = Object.fromEntries(TEMAS.map((t) => [t.id, t.nome]));
   const DESTINO_ROTULO = {
@@ -45,6 +47,7 @@
   const CLASSE_MARCA = { nao_lido: 'nao_lido', parte: 'lendo', inteiro: 'lido' };   // classes do painel.css
   const CHAVE_MIGRADO = 'leitura:marcacao-levada-ao-cofre';
 
+  let visaoDestino = (POR_DESTINO[0] && POR_DESTINO[0].destino) || 'Q';
   let filtroDestino = 'todos';
   let filtroGrupo = 'todos';
   let filtroTema = 'todos';
@@ -360,6 +363,65 @@
         </div>
       </div>
     `;
+  }
+
+  // Por destino (seção 3 da nota): para cada trabalho — qualificação e os três artigos, com a revista —
+  // o que ler inteiro, o que ler só em trechos (com os temas e páginas daquele trabalho) e, pela ficha de
+  // cada PDF ("Serve a"), o que é só consulta e o que fica fora do foco. Para não gastar tempo à toa.
+  function renderPorDestino() {
+    if (!POR_DESTINO.length) return '';
+    const bloco = POR_DESTINO.find((b) => b.destino === visaoDestino) || POR_DESTINO[0];
+    const porChave = Object.fromEntries(PDFS.map((p) => [p.chave, p]));
+    const naTabela = new Set(bloco.itens.map((i) => i.chave));
+    const servem = PDFS.filter((p) => (p.destinos || []).includes(bloco.destino) && !naTabela.has(p.chave));
+    const consulta = servem.filter((p) => p.grupo === 'C');
+    const outrosAB = servem.filter((p) => p.grupo === 'A' || p.grupo === 'B');
+    const fora = PDFS.filter((p) => p.grupo === 'D');
+
+    const linha = (i) => {
+      const ficha = porChave[i.chave] || {};
+      const marca = ficha.arquivo ? marcaDe(ficha) : null;
+      const cit = formatarCitacao(i);
+      const temas = (i.temas || []).map((t) => `<span class="leitura-tema-chip" title="${esc(t.tema)} — ${esc(TEMA_NOME[t.tema] || t.tema)}"><strong>${esc(t.tema)}</strong> ${esc(TEMA_NOME[t.tema] || '')}: ${
+        t.paginas.map((n) => ficha.arquivo
+          ? `<button type="button" class="leitura-pag-btn" data-leitura-abrir="${esc(ficha.arquivo)}" data-leitura-pagina="${n}" aria-label="Abrir ${esc(cit)} na página ${n}">p. ${n}</button>`
+          : `p. ${n}`).join(', ')}</span>`).join('');
+      return `
+        <li class="leitura-destino-item ${marca ? 'is-' + CLASSE_MARCA[marca.estado] : ''}">
+          <div class="leitura-ordem-cab">
+            <strong>${esc(cit)}</strong> — ${esc(i.titulo)} <span class="leitura-codigo">(${esc(i.codigo)})</span>
+            ${ficha.ordem ? `<span class="leitura-ordem-badge">Ordem #${esc(ficha.ordem)}</span>` : ''}
+            ${ficha.paginas_pdf ? `<span class="leitura-meta-pill">${esc(ficha.paginas_pdf)} p.</span>` : ''}
+            ${marca && marca.estado !== 'nao_lido' ? `<span class="leitura-meta-pill">${esc(ROTULO_MARCA[marca.estado])}</span>` : ''}
+            ${i.chave ? `<a href="#leitura-card-${esc(i.chave)}" class="leitura-ordem-link" aria-label="Ver o cartão completo de ${esc(cit)}">ver cartão e trechos</a>` : ''}
+          </div>
+          <div class="leitura-temas-lista">${temas}</div>
+        </li>`;
+    };
+    const listaSimples = (itens) => itens.map((p) => `<li><a href="#leitura-card-${esc(p.chave)}">${esc(formatarCitacao(p))} — ${esc(p.titulo)}</a> <span class="leitura-codigo">(${esc(p.codigo || '—')})</span></li>`).join('');
+    const inteiro = bloco.itens.filter((i) => i.grupo === 'A');
+    const trechos = bloco.itens.filter((i) => i.grupo !== 'A');
+
+    return `
+      <section class="content-card leitura-destino-sec" aria-labelledby="leituraDestinoTitulo">
+        <h2 id="leituraDestinoTitulo" class="card-title">Por destino — o que ler para a qualificação e para cada artigo</h2>
+        ${RESUMO.grupos.length ? `
+        <div class="pn-table-wrap"><table class="week-table leitura-tabela">
+          <thead><tr><th>Classe</th><th>Quantos</th><th>O que fazer</th></tr></thead>
+          <tbody>${RESUMO.grupos.map((g) => `<tr><td><strong>${esc(g.grupo)}</strong></td><td>${esc(g.quantos)}</td><td>${esc(g.o_que_fazer)}</td></tr>`).join('')}</tbody>
+        </table></div>` : ''}
+        ${RESUMO.lacunas ? `<p class="leitura-aviso-item"><strong>O acervo não cobre:</strong> ${esc(RESUMO.lacunas)}</p>` : ''}
+        <div class="pill-filters" role="group" aria-label="Escolher a qualificação ou o artigo">
+          ${POR_DESTINO.map((b) => `<button type="button" class="filter-pill ${b.destino === bloco.destino ? 'active' : ''}" data-leitura-visao="${esc(b.destino)}" aria-pressed="${b.destino === bloco.destino}" title="${esc(DESTINO_NOME[b.destino] || b.destino)}">${esc(DESTINO_ROTULO[b.destino] || b.destino)}</button>`).join('')}
+        </div>
+        <h3 class="leitura-destino-nome">${esc(DESTINO_NOME[bloco.destino] || bloco.destino)}</h3>
+        <p class="pn-muted">Os temas e páginas abaixo são os que servem a este trabalho (seção 3 do guia). O guia só orienta: quem decide o que lê é você.</p>
+        ${inteiro.length ? `<h4>Ler inteiro (${inteiro.length})</h4><ol class="leitura-destino-lista">${inteiro.map(linha).join('')}</ol>` : ''}
+        ${trechos.length ? `<h4>Ler só os trechos destas páginas (${trechos.length})</h4><ol class="leitura-destino-lista">${trechos.map(linha).join('')}</ol>` : ''}
+        ${outrosAB.length ? `<details class="leitura-recolhivel"><summary class="leitura-recolhivel-sum">Também servem a este trabalho, fora da lista principal (${outrosAB.length})</summary><ul>${listaSimples(outrosAB)}</ul></details>` : ''}
+        ${consulta.length ? `<details class="leitura-recolhivel"><summary class="leitura-recolhivel-sum">Só consulta: abrir quando o assunto aparecer na escrita (${consulta.length})</summary><ul>${listaSimples(consulta)}</ul></details>` : ''}
+        ${fora.length ? `<details class="leitura-recolhivel"><summary class="leitura-recolhivel-sum">Não ler agora: fora do foco dos três artigos (${fora.length})</summary><ul>${listaSimples(fora)}</ul></details>` : ''}
+      </section>`;
   }
 
   function renderFiltros(totalFiltrado) {
@@ -783,6 +845,7 @@
 
     box.innerHTML = `
       ${renderTopo(c)}
+      ${renderPorDestino()}
       ${renderFiltros(filtrados.length)}
       ${renderSecaoLerInteiro()}
       <section class="leitura-cards-sec" aria-label="Cartões de PDFs">
@@ -834,6 +897,12 @@
 
   // Eventos delegados na aba Leitura
   box.addEventListener('click', (e) => {
+    const btnVisao = e.target.closest('[data-leitura-visao]');
+    if (btnVisao) {
+      visaoDestino = btnVisao.dataset.leituraVisao;
+      renderTudo();
+      return;
+    }
     const btnDest = e.target.closest('[data-leitura-destino]');
     if (btnDest) {
       filtroDestino = btnDest.dataset.leituraDestino;

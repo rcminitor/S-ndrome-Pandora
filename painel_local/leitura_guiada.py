@@ -380,6 +380,59 @@ def _extrair_lacunas(secao6: str) -> list[dict]:
     return saida
 
 
+_PAT_ARTIGO_DESTINO = re.compile(r"^(.*?)\s*\((\d{4}|\?)\)\s+—\s+\*(.*?)\*\s*\(([^()]+)\)\s*$")
+
+
+def _extrair_por_destino(secao3: str, destinos: list[dict], pdfs: list[dict]) -> list[dict]:
+    """Seção 3: uma tabela por destino (qualificação e artigos), com artigo, grupo e só os temas e
+    páginas que servem àquele destino. Cada linha é ligada à ficha do PDF pelo código."""
+    por_nome = {_norm_chave(d["nome"]): d["id"] for d in destinos}
+    chaves = {p["codigo"]: p["chave"] for p in pdfs if p.get("codigo")}
+    blocos = re.split(r"(?m)^###\s+", secao3)[1:]
+    if not blocos:
+        raise ErroLeituraGuiada("Seção 3 ('Por destino') sem subtítulos ### por destino.")
+    saida: list[dict] = []
+    for bloco in blocos:
+        titulo, _, corpo = bloco.partition("\n")
+        destino = por_nome.get(_norm_chave(titulo.strip()))
+        if not destino:
+            raise ErroLeituraGuiada(f"Destino da seção 3 não está nas siglas dos destinos: {titulo.strip()!r}")
+        linhas = _linhas_tabela(corpo)
+        if len(linhas) < 2 or [c.casefold() for c in linhas[0][:3]] != ["artigo", "grupo", "temas e páginas"]:
+            raise ErroLeituraGuiada(f"Tabela da seção 3 vazia ou com cabeçalho inesperado em {titulo.strip()!r}.")
+        itens: list[dict] = []
+        for celulas in linhas[1:]:
+            m = _PAT_ARTIGO_DESTINO.match(celulas[0])
+            if not m or len(celulas) < 3:
+                raise ErroLeituraGuiada(f"Linha fora do padrão na seção 3 ({titulo.strip()}): {celulas[0][:90]!r}")
+            codigo = m.group(4).strip()
+            temas: list[dict] = []
+            for parte in celulas[2].split(";"):
+                mt = re.match(r"^\s*(T\d+):\s*p\.\s*([\d,\s]+)$", parte)
+                if not mt:
+                    raise ErroLeituraGuiada(f"Temas fora do padrão na seção 3 ({codigo}): {parte!r}")
+                temas.append({"tema": mt.group(1), "paginas": [int(x) for x in re.findall(r"\d+", mt.group(2))]})
+            itens.append({
+                "codigo": codigo, "chave": chaves.get(codigo, ""), "autor": m.group(1).strip(),
+                "ano": m.group(2), "titulo": m.group(3).strip(), "grupo": celulas[1].strip(), "temas": temas,
+            })
+        saida.append({"destino": destino, "itens": itens})
+    return saida
+
+
+def _extrair_resumo(secao1: str) -> dict:
+    linhas = _linhas_tabela(secao1)
+    if len(linhas) < 2:
+        raise ErroLeituraGuiada("Tabela da seção 1 ('Resumo') vazia ou ausente.")
+    grupos = []
+    for c in linhas[1:]:
+        if len(c) < 3:
+            raise ErroLeituraGuiada(f"Linha incompleta no Resumo: {c}")
+        grupos.append({"grupo": c[0], "quantos": c[1], "o_que_fazer": c[2]})
+    m = re.search(r"(?m)^\*\*Lacunas que o acervo não cobre[^*]*\*\*\s*(.+)$", secao1)
+    return {"grupos": grupos, "lacunas": m.group(1).strip() if m else ""}
+
+
 def analisar_guia(cofre_dir: Path) -> tuple[dict, dict[str, list[dict]]]:
     """Lê a nota do guia e devolve (dados_publicaveis, trechos_locais_por_chave)."""
     caminho = Path(cofre_dir) / NOTA_RELATIVA
@@ -391,7 +444,9 @@ def analisar_guia(cofre_dir: Path) -> tuple[dict, dict[str, list[dict]]]:
 
     temas = _extrair_temas(texto)
     destinos = _extrair_destinos(texto)
+    secao1 = _secao_h2(texto, "1. Resumo")
     secao2 = _secao_h2(texto, "2. Ler inteiro")
+    secao3 = _secao_h2(texto, "3. Por destino")
     secao4 = _secao_h2(texto, "4. Ficha de leitura")
     secao5 = _secao_h2(texto, "5. Referências que faltam")
     secao6 = _secao_h2(texto, "6. Lacunas")
@@ -400,11 +455,15 @@ def analisar_guia(cofre_dir: Path) -> tuple[dict, dict[str, list[dict]]]:
     pdfs, trechos_locais = _extrair_fichas(secao4, ordem_a_fich, ordem_a_art)
     referencias_faltantes = _extrair_referencias_faltantes(secao5)
     lacunas = _extrair_lacunas(secao6)
+    por_destino = _extrair_por_destino(secao3, destinos, pdfs)
+    resumo = _extrair_resumo(secao1)
 
     dados = {
         "atualizado": datetime.now().isoformat(timespec="minutes"),
         "temas": temas,
         "destinos": destinos,
+        "resumo": resumo,
+        "por_destino": por_destino,
         "pdfs": pdfs,
         "referencias_faltantes": referencias_faltantes,
         "lacunas": lacunas,

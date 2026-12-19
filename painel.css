@@ -2200,3 +2200,10 @@
     grid-column: 1 / -1;
   }
 }
+
+/* Guia de leitura — visão por destino (qualificação e artigos) */
+.leitura-destino-sec h4 { margin: 1rem 0 .4rem; }
+.leitura-destino-nome { margin: .8rem 0 .2rem; }
+.leitura-destino-lista { display: grid; gap: .6rem; padding-left: 1.4rem; }
+.leitura-destino-item { padding: .4rem .2rem; border-bottom: 1px solid var(--border-glass); }
+.leitura-destino-item.is-lido { opacity: .7; }

@@ -57,6 +57,19 @@ class LeituraGuiadaTeste(unittest.TestCase):
                     f"Campos proibidos em parágrafo de {pdf.get('chave')}: {sorted(extras)}",
                 )
 
+    def test_por_destino_liga_cada_linha_a_uma_ficha(self):
+        """Seção 3 (qualificação e artigos): toda linha aponta para uma ficha publicada, sem trecho de texto."""
+        _, dados = ler_dados_leitura()
+        destinos = [b["destino"] for b in dados.get("por_destino", [])]
+        self.assertEqual(destinos, ["Q", "A1", "A2", "A3"])
+        chaves = {p["chave"] for p in dados["pdfs"]}
+        for bloco in dados["por_destino"]:
+            self.assertTrue(bloco["itens"], bloco["destino"])
+            for item in bloco["itens"]:
+                self.assertIn(item["chave"], chaves, item["codigo"])
+                self.assertNotIn("\u201c", json.dumps(item, ensure_ascii=False))
+        self.assertTrue(dados["resumo"]["grupos"])
+
     def test_estrutura_dados_leitura(self):
         bruto, dados = ler_dados_leitura()
         self.assertTrue(bruto.startswith("// Gerado pelo Painel de Estudo (painel_local/leitura_guiada.py)"))
