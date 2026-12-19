@@ -265,3 +265,6 @@ electronic health records = prontuários eletrônicos
 Index of Multiple Deprivation = Índice de Privação Múltipla
 veterinary surgeon = médico-veterinário
 veterinary practice = clínica veterinária
+live-in controls = controles coabitantes
+spit (comportamento felino) = bufar
+overweight = com sobrepeso
