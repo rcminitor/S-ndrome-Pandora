@@ -53,6 +53,7 @@ from backup_cofre import Backup  # noqa: E402
 from resumo_semanal import Resumo  # noqa: E402
 from estadoarte import EstadoArte  # noqa: E402
 from fichamentos import Fichamentos  # noqa: E402
+from leitura_comentada import LeituraComentada  # noqa: E402
 from leitura_guiada import ErroLeituraGuiada, ler_trechos_paragrafos  # noqa: E402
 from adicionar_pdf import AdicionadorPDF, ErroAdicao  # noqa: E402
 from caixa_entrada_pdf import caminho_seguro, listar_entrada  # noqa: E402
@@ -88,6 +89,8 @@ EA = EstadoArte(RAIZ, COFRE_OBJ)                # Estado da arte por critérios 
 REG.extras.append(("dados_estadoarte.js", EA.escrever_site))
 FICH = Fichamentos(RAIZ, BASE if COFRE.exists() else None)   # fichamentos do cofre → site
 REG.extras.append(("dados_fichamentos.js", FICH.escrever_site))
+LCOM = LeituraComentada(RAIZ, BASE if COFRE.exists() else None)   # leitura comentada pela IA → site
+REG.extras.append(("dados_leitura_comentada.js", LCOM.escrever_site))
 FILA = Fila(COFRE_OBJ, REG, TESE, {"ler": PARA_LER, "lido": LIDO, "acervo": ACERVO}, casar=contexto_cofre.no_acervo)
 
 
