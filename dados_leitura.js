@@ -1,6 +1,6 @@
 // Gerado pelo Painel de Estudo (painel_local/leitura_guiada.py) a partir de Notas\Guia de leitura — qualificação e artigos.md do cofre.
 window.DADOS_LEITURA = {
- "atualizado": "2026-12-18T19:50",
+ "atualizado": "2026-12-18T20:59",
  "temas": [
   {
    "id": "T1",
@@ -14843,23 +14843,6 @@ window.DADOS_LEITURA = {
    "paginas_pdf": 75
   },
   {
-   "codigo": "",
-   "chave": "first-page-pdf",
-   "autor": "",
-   "ano": "?",
-   "titulo": "Feline Eliminative Behavior — fragmento de 1 página (capítulo de livro, origem NÃO CONFIRMADA)",
-   "grupo": "D",
-   "destinos": [
-    "A1",
-    "Q"
-   ],
-   "arquivo": "PDF/A_classificar/first-page-pdf.pdf",
-   "fichamento": "",
-   "paginas_por_tema": [],
-   "paragrafos": [],
-   "paginas_pdf": 1
-  },
-  {
    "codigo": "37",
    "chave": "37",
    "autor": "Creech et al.",
@@ -14978,21 +14961,6 @@ window.DADOS_LEITURA = {
    ],
    "paragrafos": [],
    "paginas_pdf": 15
-  },
-  {
-   "codigo": "",
-   "chave": "1-s2-0-s0168159102001533-main",
-   "autor": "Hall et al.",
-   "ano": "2002",
-   "titulo": "Object play in adult domestic cats: the roles of habituation and disinhibition",
-   "grupo": "D",
-   "destinos": [],
-   "arquivo": "PDF/A_classificar/1-s2.0-S0168159102001533-main.pdf",
-   "fichamento": "",
-   "paginas_por_tema": [],
-   "paragrafos": [],
-   "paginas_pdf": 9,
-   "aviso": "⚠️ O PDF tem fonte sem mapeamento de texto: precisa de OCR antes de qualquer uso. Tema periférico (brincadeira com objetos)."
   },
   {
    "codigo": "11",
@@ -15522,43 +15490,6 @@ window.DADOS_LEITURA = {
    ],
    "paragrafos": [],
    "paginas_pdf": 23
-  },
-  {
-   "codigo": "",
-   "chave": "9781107025028-frontmatter-1",
-   "autor": "Turner",
-   "ano": "2014",
-   "titulo": "The Domestic Cat: the biology of its behaviour, 3. ed. — só páginas iniciais do livro",
-   "grupo": "D",
-   "destinos": [],
-   "arquivo": "PDF/A_classificar/9781107025028_frontmatter (1).pdf",
-   "fichamento": "",
-   "paginas_por_tema": [
-    {
-     "tema": "T3",
-     "paginas": [
-      {
-       "pdf": 1
-      },
-      {
-       "pdf": 4
-      }
-     ]
-    },
-    {
-     "tema": "T7",
-     "paginas": [
-      {
-       "pdf": 1
-      },
-      {
-       "pdf": 6
-      }
-     ]
-    }
-   ],
-   "paragrafos": [],
-   "paginas_pdf": 10
   }
  ],
  "referencias_faltantes": [

@@ -65,7 +65,8 @@ class LeituraGuiadaTeste(unittest.TestCase):
         self.assertEqual(len(dados.get("destinos", [])), 4)
 
         pdfs = dados.get("pdfs", [])
-        self.assertGreaterEqual(len(pdfs), 149)
+        # 147 desde 18/12/2026: 3 PDFs de A_classificar (grupo D) apagados a pedido do Romulo.
+        self.assertGreaterEqual(len(pdfs), 147)
         grupos = {g: [p for p in pdfs if p["grupo"] == g] for g in ("A", "B", "C", "D")}
         self.assertGreaterEqual(len(grupos["A"]), 24)
         self.assertEqual(
