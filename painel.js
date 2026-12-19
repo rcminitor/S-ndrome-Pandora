@@ -38,100 +38,45 @@
     ['Ferramentas e método', 'Imagens/Ferramentas-e-Metodo/Mendeley.jpeg', 'Mendeley'],
   ];
 
-  // Ordem obrigatória: IoT → qualificação (artigo) → defesa da tese.
-    const CRONOGRAMA_KEY = 'pandora.cronograma.v1';
+  // Plano de trás para frente a partir da entrega da qualificação: último dia útil
+  // de maio (segunda, 31/05/2027), com a meta de entregar na sexta, 28/05.
+  // Chave nova (v2): o cronograma antigo (v1) continua guardado no navegador.
+  const CRONOGRAMA_KEY = 'pandora.cronograma.v2';
+  const etapa = (id, nome, cat, catNome, inicio, prazo, obs, extra = {}) =>
+    ({ id, nome, cat, catNome, inicio, prazo, obs, concluido: false, dataConclusao: null, ...extra });
   const CRONOGRAMA_PADRAO = [
-    {
-      id: 'crono-1',
-      nome: 'Revisão Bibliográfica Sistemática & Fichamentos',
-      cat: 'pesquisa',
-      catNome: 'Pesquisa',
-      prazo: '2026-10-31',
-      obs: 'Núcleo 1 (Fisiologia/HHA) e Núcleo 2 (Tecnologia/Comportamento), atingindo as 34 fontes prioritárias.',
-      concluido: true,
-      dataConclusao: '2026-09-25'
-    },
-    {
-      id: 'crono-2',
-      nome: 'Especificação e Arquitetura de Sensores IoT',
-      cat: 'iot',
-      catNome: 'Projeto IoT',
-      prazo: '2026-11-30',
-      obs: 'Dimensionamento de células de carga, microfone INMP441, AHT10 e placa ESP32-S3-CAM.',
-      concluido: false,
-      dataConclusao: null
-    },
-    {
-      id: 'crono-3',
-      nome: 'Montagem e Calibração dos Dispositivos (Bancada IoT)',
-      cat: 'iot',
-      catNome: 'Projeto IoT',
-      prazo: '2026-12-31',
-      obs: 'Prototipagem da caixa de areia instrumentada e da fonte de água com pesagem contínua.',
-      concluido: false,
-      dataConclusao: null
-    },
-    {
-      id: 'crono-4',
-      nome: 'Redação da Seção Teórica e Metodologia do Artigo',
-      cat: 'artigo',
-      catNome: 'Artigo Científico',
-      prazo: '2027-02-28',
-      obs: 'Fundamentação: ruptura conceitual de FUS à Síndrome de Pandora e lacuna de sensoriamento contínuo.',
-      concluido: false,
-      dataConclusao: null
-    },
-    {
-      id: 'crono-5',
-      nome: 'Coleta Experimental de Dados Comportamentais',
-      cat: 'pesquisa',
-      catNome: 'Experimentos',
-      prazo: '2027-04-15',
-      obs: 'Registro contínuo de frequência de uso, tempo de permanência, peso e eventos externos.',
-      concluido: false,
-      dataConclusao: null
-    },
-    {
-      id: 'crono-6',
-      nome: 'Exame de Qualificação de Doutorado (UFC)',
-      cat: 'artigo',
-      catNome: 'Qualificação',
-      prazo: '2027-05-31',
-      obs: 'Apresentação do artigo submetido e qualificação formal do projeto de pesquisa perante a banca.',
-      concluido: false,
-      dataConclusao: null
-    },
-    {
-      id: 'crono-7',
-      nome: 'Desenvolvimento do Pipeline de IA e Análise de Padrões',
-      cat: 'ia',
-      catNome: 'Inteligência Artificial',
-      prazo: '2027-07-31',
-      obs: 'Modelos para classificação de eventos e detecção precoce de "sickness behaviors" em felinos.',
-      concluido: false,
-      dataConclusao: null
-    },
-    {
-      id: 'crono-8',
-      nome: 'Redação Completa da Tese de Doutorado',
-      cat: 'tese',
-      catNome: 'Tese',
-      prazo: '2027-08-31',
-      obs: 'Consolidação de todos os capítulos: introdução, revisão, metodologia experimental, resultados e discussão.',
-      concluido: false,
-      dataConclusao: null
-    },
-    {
-      id: 'crono-9',
-      nome: 'Depósito e Defesa da Tese de Doutorado',
-      cat: 'tese',
-      catNome: 'Defesa',
-      prazo: '2027-09-30',
-      prazoLimite: '2028-05-31',
-      obs: 'Homologação final e defesa pública perante a comissão examinadora do Programa na UFC.',
-      concluido: false,
-      dataConclusao: null
-    }
+    etapa('crono-1', 'Revisão Bibliográfica Sistemática & Fichamentos', 'pesquisa', 'Pesquisa', '2026-07-01', '2026-10-31',
+      'Núcleo 1 (Fisiologia/HHA) e Núcleo 2 (Tecnologia/Comportamento), atingindo as 34 fontes prioritárias.',
+      { concluido: true, dataConclusao: '2026-09-25' }),
+    etapa('crono-2', 'Especificação e Arquitetura de Sensores IoT', 'iot', 'Projeto IoT', '2026-11-01', '2026-11-30',
+      'Dimensionamento de células de carga, microfone INMP441, AHT10 e placa ESP32-S3-CAM. Situação a confirmar.'),
+    etapa('crono-3', 'Montagem e Calibração dos Dispositivos (Bancada IoT)', 'iot', 'Projeto IoT', '2026-12-01', '2026-12-31',
+      'Prototipagem da caixa de areia instrumentada e da fonte de água com pesagem contínua. Situação a confirmar.'),
+    etapa('crono-q0', 'Qualificação: regras do PPGEE e sumário', 'artigo', 'Qualificação', '2026-12-21', '2027-01-03',
+      'Conferir formato e prazo de envio à banca no PPGEE; fechar o sumário do documento com o orientador.'),
+    etapa('crono-q1', 'Qualificação: introdução e revisão (rascunho)', 'artigo', 'Qualificação', '2027-01-04', '2027-01-31',
+      'Fichamentos e Estado da Arte já prontos: ler só as fontes desta parte.'),
+    etapa('crono-q2', 'Qualificação: metodologia e proposta (rascunho)', 'artigo', 'Qualificação', '2027-02-01', '2027-02-28',
+      'IoT, CNN e o experimento que vem depois da CEUA (maio de 2027). Carnaval: 08 a 10/02.'),
+    etapa('crono-q3', 'Artigo 1 (CMPB): rascunho completo', 'artigo', 'Artigo Científico', '2027-03-01', '2027-04-04',
+      'A confirmar: submetido até a qualificação ou levado como manuscrito (depende dos dados e da CEUA). Sexta-feira Santa: 26/03.'),
+    etapa('crono-q4', 'Qualificação: versão completa revisada', 'artigo', 'Qualificação', '2027-04-05', '2027-04-23',
+      'Juntar as partes e revisar. Versão completa em 23/04. Tiradentes: 21/04.'),
+    etapa('crono-q5', 'Leitura do orientador', 'artigo', 'Qualificação', '2027-04-26', '2027-05-14',
+      'Três semanas para o orientador ler a versão completa.'),
+    etapa('crono-q6', 'Ajustes finais, ABNT e entrega', 'artigo', 'Qualificação', '2027-05-17', '2027-05-28',
+      'Meta: entregar na sexta, 28/05. Corpus Christi: 27/05.'),
+    etapa('crono-6', 'Qualificação: prazo de entrega (UFC)', 'artigo', 'Qualificação', '2027-05-31', '2027-05-31',
+      'Último dia útil de maio (segunda, 31/05/2027).'),
+    etapa('crono-5', 'Coleta Experimental de Dados Comportamentais', 'pesquisa', 'Experimentos', '2027-06-01', '2027-07-31',
+      'Depende da CEUA (maio de 2027); datas a confirmar. Registro contínuo de frequência de uso, permanência, peso e eventos externos.'),
+    etapa('crono-7', 'Desenvolvimento do Pipeline de IA e Análise de Padrões', 'ia', 'Inteligência Artificial', '2027-06-01', '2027-07-31',
+      'Modelos para classificação de eventos e detecção precoce de "sickness behaviors" em felinos.'),
+    etapa('crono-8', 'Redação Completa da Tese de Doutorado', 'tese', 'Tese', '2027-06-01', '2027-08-31',
+      'Consolidação de todos os capítulos: introdução, revisão, metodologia experimental, resultados e discussão.'),
+    etapa('crono-9', 'Depósito e Defesa da Tese de Doutorado', 'tese', 'Defesa', '2027-09-01', '2027-09-30',
+      'Homologação final e defesa pública perante a comissão examinadora do Programa na UFC.',
+      { prazoLimite: '2028-05-31' }),
   ];
 
   let cronograma = lerArray(CRONOGRAMA_KEY, CRONOGRAMA_PADRAO)
