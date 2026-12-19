@@ -1,6 +1,6 @@
 // Gerado pelo Painel de Estudo (painel_local/leitura_guiada.py) a partir de Notas\Guia de leitura — qualificação e artigos.md do cofre.
 window.DADOS_LEITURA = {
- "atualizado": "2026-12-18T20:59",
+ "atualizado": "2026-12-19T06:06",
  "temas": [
   {
    "id": "T1",
@@ -186,7 +186,8 @@ window.DADOS_LEITURA = {
    ],
    "paginas_pdf": 10,
    "ordem": 26,
-   "motivo": "Escolha do pesquisador (18/12/2026): passou do grupo B para leitura inteira."
+   "motivo": "Escolha do pesquisador (18/12/2026): passou do grupo B para leitura inteira.",
+   "citado_por": 4
   },
   {
    "codigo": "M2",
@@ -235,7 +236,8 @@ window.DADOS_LEITURA = {
    ],
    "paginas_pdf": 3,
    "ordem": 20,
-   "motivo": "Escore de Brier original; 3 páginas."
+   "motivo": "Escore de Brier original; 3 páginas.",
+   "citado_por": 1
   },
   {
    "codigo": "S3",
@@ -378,7 +380,8 @@ window.DADOS_LEITURA = {
    ],
    "paginas_pdf": 9,
    "ordem": 3,
-   "motivo": "Influências externas e internas sobre o risco de doença; texto-base do raciocínio de Buffington."
+   "motivo": "Influências externas e internas sobre o risco de doença; texto-base do raciocínio de Buffington.",
+   "citado_por": 12
   },
   {
    "codigo": "S2",
@@ -522,7 +525,8 @@ window.DADOS_LEITURA = {
    ],
    "paginas_pdf": 8,
    "ordem": 9,
-   "motivo": "Ensaio do MEMO, citado por cerca de 17 artigos; referência obrigatória sobre ambiente."
+   "motivo": "Ensaio do MEMO, citado por cerca de 17 artigos; referência obrigatória sobre ambiente.",
+   "citado_por": 17
   },
   {
    "codigo": "19",
@@ -723,7 +727,8 @@ window.DADOS_LEITURA = {
    ],
    "paginas_pdf": 13,
    "ordem": 2,
-   "motivo": "Texto que propõe olhar além da bexiga; sustenta as comorbidades que o Artigo 1 usa como variáveis."
+   "motivo": "Texto que propõe olhar além da bexiga; sustenta as comorbidades que o Artigo 1 usa como variáveis.",
+   "citado_por": 13
   },
   {
    "codigo": "51",
@@ -899,7 +904,8 @@ window.DADOS_LEITURA = {
    ],
    "paginas_pdf": 10,
    "ordem": 1,
-   "motivo": "Origem do termo e passagem FUS → FLUTD → FIC → Pandora; base da definição."
+   "motivo": "Origem do termo e passagem FUS → FLUTD → FIC → Pandora; base da definição.",
+   "citado_por": 5
   },
   {
    "codigo": "N92",
@@ -1018,7 +1024,8 @@ window.DADOS_LEITURA = {
    ],
    "paginas_pdf": 4,
    "ordem": 13,
-   "motivo": "Fatores ambientais e comportamentais com análise caso-controle; curto (4 p.)."
+   "motivo": "Fatores ambientais e comportamentais com análise caso-controle; curto (4 p.).",
+   "citado_por": 12
   },
   {
    "codigo": "34",
@@ -1167,7 +1174,8 @@ window.DADOS_LEITURA = {
    ],
    "paginas_pdf": 9,
    "ordem": 12,
-   "motivo": "Fatores de risco e apresentação clínica; lista de variáveis comparáveis às dos prontuários."
+   "motivo": "Fatores de risco e apresentação clínica; lista de variáveis comparáveis às dos prontuários.",
+   "citado_por": 11
   },
   {
    "codigo": "S6",
@@ -1297,7 +1305,8 @@ window.DADOS_LEITURA = {
    ],
    "paginas_pdf": 11,
    "ordem": 23,
-   "motivo": "Desenvolvimento e validação da Feline Grimace Scale; é a escala que os modelos de dor por imagem usam como rótulo."
+   "motivo": "Desenvolvimento e validação da Feline Grimace Scale; é a escala que os modelos de dor por imagem usam como rótulo.",
+   "citado_por": 4
   },
   {
    "codigo": "N83",
@@ -1391,7 +1400,8 @@ window.DADOS_LEITURA = {
    ],
    "paginas_pdf": 10,
    "ordem": 24,
-   "motivo": "Reconhecimento automático de dor em fotos de gatos; desenho mais próximo do Artigo 3."
+   "motivo": "Reconhecimento automático de dor em fotos de gatos; desenho mais próximo do Artigo 3.",
+   "citado_por": 3
   },
   {
    "codigo": "M6",
@@ -1658,7 +1668,8 @@ window.DADOS_LEITURA = {
    ],
    "paginas_pdf": 18,
    "ordem": 10,
-   "motivo": "Revisão ampla e recente (prevalência, fatores de risco, fisiopatologia, biomarcadores); cerca de 11 artigos do acervo citam."
+   "motivo": "Revisão ampla e recente (prevalência, fatores de risco, fisiopatologia, biomarcadores); cerca de 11 artigos do acervo citam.",
+   "citado_por": 11
   },
   {
    "codigo": "N76",
@@ -1819,7 +1830,8 @@ window.DADOS_LEITURA = {
    ],
    "paginas_pdf": 13,
    "ordem": 15,
-   "motivo": "Recidiva e evolução a longo prazo; desfecho útil para validar as classes latentes."
+   "motivo": "Recidiva e evolução a longo prazo; desfecho útil para validar as classes latentes.",
+   "citado_por": 7
   },
   {
    "codigo": "N36",
@@ -1951,7 +1963,8 @@ window.DADOS_LEITURA = {
    ],
    "paginas_pdf": 9,
    "ordem": 14,
-   "motivo": "Epidemiologia com razões de chance e modelo com AUC; modelo de como reportar fatores de risco."
+   "motivo": "Epidemiologia com razões de chance e modelo com AUC; modelo de como reportar fatores de risco.",
+   "citado_por": 8
   },
   {
    "codigo": "N64",
@@ -2444,7 +2457,8 @@ window.DADOS_LEITURA = {
    ],
    "paginas_pdf": 13,
    "ordem": 25,
-   "motivo": "Deep learning com app de smartphone sobre a Feline Grimace Scale; mostra validação e uso clínico."
+   "motivo": "Deep learning com app de smartphone sobre a Feline Grimace Scale; mostra validação e uso clínico.",
+   "citado_por": 2
   },
   {
    "codigo": "53",
@@ -2599,7 +2613,8 @@ window.DADOS_LEITURA = {
    ],
    "paginas_pdf": 7,
    "ordem": 7,
-   "motivo": "Comportamentos de doença após eventos externos incomuns em gatos saudáveis e com FIC; base para variáveis de comorbidade."
+   "motivo": "Comportamentos de doença após eventos externos incomuns em gatos saudáveis e com FIC; base para variáveis de comorbidade.",
+   "citado_por": 14
   },
   {
    "codigo": "N101",
@@ -2747,7 +2762,8 @@ window.DADOS_LEITURA = {
    ],
    "paginas_pdf": 7,
    "ordem": 8,
-   "motivo": "Indicado pelo orientador. Estresse experimental em gatos saudáveis e com FIC, com medidas de comportamento e de fisiologia; par direto de Stella et al. (2011)."
+   "motivo": "Indicado pelo orientador. Estresse experimental em gatos saudáveis e com FIC, com medidas de comportamento e de fisiologia; par direto de Stella et al. (2011).",
+   "citado_por": 4
   },
   {
    "codigo": "M5",
@@ -2952,7 +2968,8 @@ window.DADOS_LEITURA = {
    ],
    "paginas_pdf": 36,
    "ordem": 11,
-   "motivo": "Consenso mais recente (2025) sobre diagnóstico e manejo; define o que é exame mínimo e diagnóstico por exclusão."
+   "motivo": "Consenso mais recente (2025) sobre diagnóstico e manejo; define o que é exame mínimo e diagnóstico por exclusão.",
+   "citado_por": 5
   },
   {
    "codigo": "50",
@@ -3057,7 +3074,8 @@ window.DADOS_LEITURA = {
    ],
    "paginas_pdf": 4,
    "ordem": 5,
-   "motivo": "Achado adrenal (eixo HHA) muito citado (cerca de 20). Base neuroendócrina e ponte para o eixo autonômico do Artigo 2."
+   "motivo": "Achado adrenal (eixo HHA) muito citado (cerca de 20). Base neuroendócrina e ponte para o eixo autonômico do Artigo 2.",
+   "citado_por": 20
   },
   {
    "codigo": "N45",
@@ -3199,7 +3217,8 @@ window.DADOS_LEITURA = {
    ],
    "paginas_pdf": 13,
    "ordem": 4,
-   "motivo": "O artigo mais citado dentro do acervo (cerca de 21 artigos citam). Fisiopatologia e manejo."
+   "motivo": "O artigo mais citado dentro do acervo (cerca de 21 artigos citam). Fisiopatologia e manejo.",
+   "citado_por": 21
   },
   {
    "codigo": "54",
@@ -3318,7 +3337,8 @@ window.DADOS_LEITURA = {
    ],
    "paginas_pdf": 6,
    "ordem": 6,
-   "motivo": "Estresse em gatos com cistite idiopática; respostas fisiológicas que apoiam a hipótese autonômica."
+   "motivo": "Estresse em gatos com cistite idiopática; respostas fisiológicas que apoiam a hipótese autonômica.",
+   "citado_por": 15
   },
   {
    "codigo": "52",
@@ -3563,7 +3583,8 @@ window.DADOS_LEITURA = {
      "impressa": "138"
     }
    ],
-   "paginas_pdf": 6
+   "paginas_pdf": 6,
+   "citado_por": 5
   },
   {
    "codigo": "80",
@@ -3919,7 +3940,8 @@ window.DADOS_LEITURA = {
      "impressa": "1929"
     }
    ],
-   "paginas_pdf": 12
+   "paginas_pdf": 12,
+   "citado_por": 4
   },
   {
    "codigo": "N90",
@@ -4045,7 +4067,8 @@ window.DADOS_LEITURA = {
      "impressa": "2652"
     }
    ],
-   "paginas_pdf": 13
+   "paginas_pdf": 13,
+   "citado_por": 3
   },
   {
    "codigo": "N71",
@@ -4144,7 +4167,8 @@ window.DADOS_LEITURA = {
      "impressa": "142"
     }
    ],
-   "paginas_pdf": 6
+   "paginas_pdf": 6,
+   "citado_por": 2
   },
   {
    "codigo": "N72",
@@ -4262,7 +4286,8 @@ window.DADOS_LEITURA = {
      "impressa": "657"
     }
    ],
-   "paginas_pdf": 10
+   "paginas_pdf": 10,
+   "citado_por": 2
   },
   {
    "codigo": "70",
@@ -4683,7 +4708,8 @@ window.DADOS_LEITURA = {
      "impressa": "93"
     }
    ],
-   "paginas_pdf": 7
+   "paginas_pdf": 7,
+   "citado_por": 1
   },
   {
    "codigo": "57",
@@ -4818,7 +4844,8 @@ window.DADOS_LEITURA = {
      "impressa": "1096"
     }
    ],
-   "paginas_pdf": 26
+   "paginas_pdf": 26,
+   "citado_por": 6
   },
   {
    "codigo": "N77",
@@ -5502,7 +5529,8 @@ window.DADOS_LEITURA = {
      "resultado_numerico": false
     }
    ],
-   "paginas_pdf": 9
+   "paginas_pdf": 9,
+   "citado_por": 2
   },
   {
    "codigo": "N84",
@@ -5607,7 +5635,8 @@ window.DADOS_LEITURA = {
      "resultado_numerico": true
     }
    ],
-   "paginas_pdf": 16
+   "paginas_pdf": 16,
+   "citado_por": 2
   },
   {
    "codigo": "S1",
@@ -5697,7 +5726,8 @@ window.DADOS_LEITURA = {
      "resultado_numerico": true
     }
    ],
-   "paginas_pdf": 10
+   "paginas_pdf": 10,
+   "citado_por": 2
   },
   {
    "codigo": "40",
@@ -5882,7 +5912,8 @@ window.DADOS_LEITURA = {
      "impressa": "799"
     }
    ],
-   "paginas_pdf": 25
+   "paginas_pdf": 25,
+   "citado_por": 9
   },
   {
    "codigo": "N73",
@@ -6363,7 +6394,8 @@ window.DADOS_LEITURA = {
      "impressa": "1619"
     }
    ],
-   "paginas_pdf": 31
+   "paginas_pdf": 31,
+   "citado_por": 1
   },
   {
    "codigo": "N62",
@@ -6655,7 +6687,8 @@ window.DADOS_LEITURA = {
      "impressa": "24"
     }
    ],
-   "paginas_pdf": 12
+   "paginas_pdf": 12,
+   "citado_por": 5
   },
   {
    "codigo": "4",
@@ -6761,7 +6794,8 @@ window.DADOS_LEITURA = {
      "resultado_numerico": false
     }
    ],
-   "paginas_pdf": 12
+   "paginas_pdf": 12,
+   "citado_por": 1
   },
   {
    "codigo": "43",
@@ -6936,7 +6970,8 @@ window.DADOS_LEITURA = {
      "impressa": "30"
     }
    ],
-   "paginas_pdf": 26
+   "paginas_pdf": 26,
+   "citado_por": 8
   },
   {
    "codigo": "N82",
@@ -7133,7 +7168,8 @@ window.DADOS_LEITURA = {
      "impressa": "1780"
     }
    ],
-   "paginas_pdf": 9
+   "paginas_pdf": 9,
+   "citado_por": 1
   },
   {
    "codigo": "N94",
@@ -7265,7 +7301,8 @@ window.DADOS_LEITURA = {
      "resultado_numerico": false
     }
    ],
-   "paginas_pdf": 14
+   "paginas_pdf": 14,
+   "citado_por": 1
   },
   {
    "codigo": "N42",
@@ -7572,7 +7609,8 @@ window.DADOS_LEITURA = {
      "impressa": "240"
     }
    ],
-   "paginas_pdf": 14
+   "paginas_pdf": 14,
+   "citado_por": 2
   },
   {
    "codigo": "27",
@@ -7842,7 +7880,8 @@ window.DADOS_LEITURA = {
      "resultado_numerico": false
     }
    ],
-   "paginas_pdf": 11
+   "paginas_pdf": 11,
+   "citado_por": 1
   },
   {
    "codigo": "N87",
@@ -8083,7 +8122,8 @@ window.DADOS_LEITURA = {
      "impressa": "2120"
     }
    ],
-   "paginas_pdf": 7
+   "paginas_pdf": 7,
+   "citado_por": 2
   },
   {
    "codigo": "N65",
@@ -8324,7 +8364,8 @@ window.DADOS_LEITURA = {
      "resultado_numerico": false
     }
    ],
-   "paginas_pdf": 8
+   "paginas_pdf": 8,
+   "citado_por": 5
   },
   {
    "codigo": "N58",
@@ -8471,7 +8512,8 @@ window.DADOS_LEITURA = {
      "impressa": "73"
     }
    ],
-   "paginas_pdf": 6
+   "paginas_pdf": 6,
+   "citado_por": 9
   },
   {
    "codigo": "N59",
@@ -8593,7 +8635,8 @@ window.DADOS_LEITURA = {
      "impressa": "1048"
     }
    ],
-   "paginas_pdf": 5
+   "paginas_pdf": 5,
+   "citado_por": 2
   },
   {
    "codigo": "N66",
@@ -9376,7 +9419,8 @@ window.DADOS_LEITURA = {
      "resultado_numerico": true
     }
    ],
-   "paginas_pdf": 9
+   "paginas_pdf": 9,
+   "citado_por": 1
   },
   {
    "codigo": "M8",
@@ -9736,7 +9780,8 @@ window.DADOS_LEITURA = {
      "impressa": "56"
     }
    ],
-   "paginas_pdf": 18
+   "paginas_pdf": 18,
+   "citado_por": 3
   },
   {
    "codigo": "N21",
@@ -10026,7 +10071,8 @@ window.DADOS_LEITURA = {
      "resultado_numerico": true
     }
    ],
-   "paginas_pdf": 6
+   "paginas_pdf": 6,
+   "citado_por": 1
   },
   {
    "codigo": "6",
@@ -10176,7 +10222,8 @@ window.DADOS_LEITURA = {
      "resultado_numerico": true
     }
    ],
-   "paginas_pdf": 17
+   "paginas_pdf": 17,
+   "citado_por": 4
   },
   {
    "codigo": "N12",
@@ -10323,7 +10370,8 @@ window.DADOS_LEITURA = {
      "resultado_numerico": true
     }
    ],
-   "paginas_pdf": 14
+   "paginas_pdf": 14,
+   "citado_por": 4
   },
   {
    "codigo": "N67",
@@ -10432,7 +10480,8 @@ window.DADOS_LEITURA = {
      "resultado_numerico": true
     }
    ],
-   "paginas_pdf": 11
+   "paginas_pdf": 11,
+   "citado_por": 1
   },
   {
    "codigo": "5",
@@ -10582,7 +10631,8 @@ window.DADOS_LEITURA = {
      "resultado_numerico": true
     }
    ],
-   "paginas_pdf": 27
+   "paginas_pdf": 27,
+   "citado_por": 2
   },
   {
    "codigo": "8",
@@ -10706,7 +10756,8 @@ window.DADOS_LEITURA = {
     }
    ],
    "paragrafos": [],
-   "paginas_pdf": 29
+   "paginas_pdf": 29,
+   "citado_por": 1
   },
   {
    "codigo": "9",
@@ -10800,7 +10851,8 @@ window.DADOS_LEITURA = {
     }
    ],
    "paragrafos": [],
-   "paginas_pdf": 10
+   "paginas_pdf": 10,
+   "citado_por": 4
   },
   {
    "codigo": "2",
@@ -10984,7 +11036,8 @@ window.DADOS_LEITURA = {
     }
    ],
    "paragrafos": [],
-   "paginas_pdf": 10
+   "paginas_pdf": 10,
+   "citado_por": 1
   },
   {
    "codigo": "N98",
@@ -11175,7 +11228,8 @@ window.DADOS_LEITURA = {
     }
    ],
    "paragrafos": [],
-   "paginas_pdf": 7
+   "paginas_pdf": 7,
+   "citado_por": 2
   },
   {
    "codigo": "78",
@@ -11283,7 +11337,8 @@ window.DADOS_LEITURA = {
     }
    ],
    "paragrafos": [],
-   "paginas_pdf": 2
+   "paginas_pdf": 2,
+   "citado_por": 2
   },
   {
    "codigo": "13",
@@ -11371,7 +11426,8 @@ window.DADOS_LEITURA = {
     }
    ],
    "paragrafos": [],
-   "paginas_pdf": 8
+   "paginas_pdf": 8,
+   "citado_por": 1
   },
   {
    "codigo": "77",
@@ -11670,7 +11726,8 @@ window.DADOS_LEITURA = {
     }
    ],
    "paragrafos": [],
-   "paginas_pdf": 9
+   "paginas_pdf": 9,
+   "citado_por": 3
   },
   {
    "codigo": "58",
@@ -11758,7 +11815,8 @@ window.DADOS_LEITURA = {
     }
    ],
    "paragrafos": [],
-   "paginas_pdf": 14
+   "paginas_pdf": 14,
+   "citado_por": 1
   },
   {
    "codigo": "N48",
@@ -11805,7 +11863,8 @@ window.DADOS_LEITURA = {
     }
    ],
    "paragrafos": [],
-   "paginas_pdf": 6
+   "paginas_pdf": 6,
+   "citado_por": 2
   },
   {
    "codigo": "N22",
@@ -12049,7 +12108,8 @@ window.DADOS_LEITURA = {
     }
    ],
    "paragrafos": [],
-   "paginas_pdf": 10
+   "paginas_pdf": 10,
+   "citado_por": 1
   },
   {
    "codigo": "60",
@@ -12338,7 +12398,8 @@ window.DADOS_LEITURA = {
     }
    ],
    "paragrafos": [],
-   "paginas_pdf": 17
+   "paginas_pdf": 17,
+   "citado_por": 1
   },
   {
    "codigo": "N100",
@@ -12516,7 +12577,8 @@ window.DADOS_LEITURA = {
     }
    ],
    "paragrafos": [],
-   "paginas_pdf": 12
+   "paginas_pdf": 12,
+   "citado_por": 1
   },
   {
    "codigo": "N17",
@@ -12681,7 +12743,8 @@ window.DADOS_LEITURA = {
     }
    ],
    "paragrafos": [],
-   "paginas_pdf": 8
+   "paginas_pdf": 8,
+   "citado_por": 8
   },
   {
    "codigo": "7",
@@ -12798,7 +12861,8 @@ window.DADOS_LEITURA = {
     }
    ],
    "paragrafos": [],
-   "paginas_pdf": 33
+   "paginas_pdf": 33,
+   "citado_por": 2
   },
   {
    "codigo": "14",
@@ -13234,7 +13298,8 @@ window.DADOS_LEITURA = {
     }
    ],
    "paragrafos": [],
-   "paginas_pdf": 16
+   "paginas_pdf": 16,
+   "citado_por": 4
   },
   {
    "codigo": "N99",
@@ -13536,7 +13601,8 @@ window.DADOS_LEITURA = {
     }
    ],
    "paragrafos": [],
-   "paginas_pdf": 19
+   "paginas_pdf": 19,
+   "citado_por": 3
   },
   {
    "codigo": "N78",
@@ -13831,7 +13897,8 @@ window.DADOS_LEITURA = {
     }
    ],
    "paragrafos": [],
-   "paginas_pdf": 13
+   "paginas_pdf": 13,
+   "citado_por": 2
   },
   {
    "codigo": "S8",
@@ -13985,7 +14052,8 @@ window.DADOS_LEITURA = {
     }
    ],
    "paragrafos": [],
-   "paginas_pdf": 5
+   "paginas_pdf": 5,
+   "citado_por": 1
   },
   {
    "codigo": "30",
@@ -14296,7 +14364,8 @@ window.DADOS_LEITURA = {
     }
    ],
    "paragrafos": [],
-   "paginas_pdf": 7
+   "paginas_pdf": 7,
+   "citado_por": 2
   },
   {
    "codigo": "1",
@@ -14516,7 +14585,8 @@ window.DADOS_LEITURA = {
     }
    ],
    "paragrafos": [],
-   "paginas_pdf": 9
+   "paginas_pdf": 9,
+   "citado_por": 1
   },
   {
    "codigo": "N20",
@@ -14545,7 +14615,8 @@ window.DADOS_LEITURA = {
     }
    ],
    "paragrafos": [],
-   "paginas_pdf": 51
+   "paginas_pdf": 51,
+   "citado_por": 1
   },
   {
    "codigo": "55",
@@ -14616,7 +14687,8 @@ window.DADOS_LEITURA = {
     }
    ],
    "paragrafos": [],
-   "paginas_pdf": 17
+   "paginas_pdf": 17,
+   "citado_por": 3
   },
   {
    "codigo": "26",
@@ -14738,7 +14810,8 @@ window.DADOS_LEITURA = {
     }
    ],
    "paragrafos": [],
-   "paginas_pdf": 6
+   "paginas_pdf": 6,
+   "citado_por": 1
   },
   {
    "codigo": "73",
@@ -15347,7 +15420,8 @@ window.DADOS_LEITURA = {
     }
    ],
    "paragrafos": [],
-   "paginas_pdf": 8
+   "paginas_pdf": 8,
+   "citado_por": 2
   },
   {
    "codigo": "63",

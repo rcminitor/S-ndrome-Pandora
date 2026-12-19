@@ -328,12 +328,12 @@ def listar_pdfs(raiz: Path, rotulo: str) -> list[dict]:
     return itens
 
 
-_GUIA = {"mtime": None, "grupos": {}}
+_GUIA = {"mtime": None, "grupos": {}, "fichas": {}, "temas": {}, "destinos": {}}
 
 
-def grupos_do_guia() -> dict[str, str]:
-    """nome do PDF (minúsculo) ou "#código" → grupo do guia de leitura (A ler inteiro, B trechos, C consulta,
-    D fora do foco). É só orientação; lido de dados_leitura.js e relido quando ele muda."""
+def _carregar_guia() -> dict:
+    """Lê dados_leitura.js (público, sem trechos) e guarda por nome do PDF (minúsculo) e por "#código".
+    Relido quando o arquivo muda."""
     arq = RAIZ / "dados_leitura.js"
     try:
         mtime = arq.stat().st_mtime
@@ -341,13 +341,58 @@ def grupos_do_guia() -> dict[str, str]:
             import json
             bruto = arq.read_text(encoding="utf-8-sig")
             dados = json.loads(bruto[bruto.index("{"): bruto.rindex("}") + 1])
-            grupos = {Path(p["arquivo"]).name.lower(): p.get("grupo", "")
-                      for p in dados.get("pdfs", []) if p.get("arquivo")}
-            grupos.update({f"#{p['codigo']}": p.get("grupo", "") for p in dados.get("pdfs", []) if p.get("codigo")})
-            _GUIA.update(mtime=mtime, grupos=grupos)
-    except (OSError, ValueError):
+            fichas = {}
+            for p in dados.get("pdfs", []):
+                if p.get("arquivo"):
+                    fichas[Path(p["arquivo"]).name.lower()] = p
+                if p.get("codigo"):
+                    fichas[f"#{p['codigo']}"] = p
+            _GUIA.update(mtime=mtime, fichas=fichas,
+                         grupos={k: v.get("grupo", "") for k, v in fichas.items()},
+                         temas={t["id"]: t["nome"] for t in dados.get("temas", [])},
+                         destinos={d["id"]: d["nome"] for d in dados.get("destinos", [])})
+    except (OSError, ValueError, KeyError):
+        _GUIA.update(mtime=None, grupos={}, fichas={}, temas={}, destinos={})
+    return _GUIA
+
+
+def grupos_do_guia() -> dict[str, str]:
+    """nome do PDF (minúsculo) ou "#código" → grupo do guia de leitura (A ler inteiro, B trechos, C consulta,
+    D fora do foco). É só orientação."""
+    return _carregar_guia()["grupos"]
+
+
+_TRECHOS = {"mtime": None, "trechos": {}}
+
+
+def _trechos_do_guia() -> dict[str, list[dict]]:
+    """Começos de parágrafos da nota do guia no cofre (nunca vão para o site); relidos quando a nota muda."""
+    from leitura_guiada import NOTA_RELATIVA
+    try:
+        mtime = (BASE / NOTA_RELATIVA).stat().st_mtime
+    except OSError:
         return {}
-    return _GUIA["grupos"]
+    if mtime != _TRECHOS["mtime"]:
+        _TRECHOS.update(mtime=mtime, trechos=ler_trechos_paragrafos(BASE))
+    return _TRECHOS["trechos"]
+
+
+@app.get("/api/leitura/guia")
+def leitura_guia():
+    """A ficha do guia de leitura de um artigo do painel: destinos, grupo, temas e páginas, e os parágrafos
+    para marcar com o começo do texto (só aqui no PC). Tudo sai da nota do guia; o que não estiver lá não aparece."""
+    pdf = resolver_id(request.args.get("id", ""))
+    g = _carregar_guia()
+    f = fonte_publica(pdf.name)
+    ficha = g["fichas"].get(pdf.name.lower()) or (g["fichas"].get(f"#{f['codigo']}") if f else None)
+    if not ficha:
+        return jsonify({"ok": True, "ficha": None})
+    try:
+        trechos = {t["indice"]: t["trecho"] for t in _trechos_do_guia().get(ficha["chave"], [])}
+    except ErroLeituraGuiada:
+        trechos = {}
+    ficha = dict(ficha, paragrafos=[dict(p, trecho=trechos.get(p["indice"], "")) for p in ficha.get("paragrafos", [])])
+    return jsonify({"ok": True, "ficha": ficha, "temas": g["temas"], "destinos": g["destinos"]})
 
 
 def fonte_publica(nome_pdf: str) -> dict | None:

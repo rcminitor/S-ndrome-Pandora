@@ -212,6 +212,7 @@ def _extrair_fichas(
             paragrafos_pub: list[dict] = []
             paragrafos_loc: list[dict] = []
             aviso = ""
+            citado_por: int | None = None
 
             while i < len(linhas) and not linhas[i].startswith(("#### ", "### ", "## ")):
                 sub = linhas[i]
@@ -227,6 +228,10 @@ def _extrair_fichas(
                     m_f = re.search(r"\[\[([^\]]+)\]\]", sub)
                     if m_f:
                         fichamento = m_f.group(1).strip()
+                elif sub.startswith("- **Citado por "):
+                    m_c = re.match(r"- \*\*Citado por (\d+) PDFs? do acervo", sub)
+                    if m_c:
+                        citado_por = int(m_c.group(1))
                 elif sub.startswith("- **Por que ler inteiro:**"):
                     motivo = sub.split(":**", 1)[1].strip()
                 elif sub.startswith("- **Serve a:**"):
@@ -307,6 +312,8 @@ def _extrair_fichas(
                 item["motivo"] = motivo
             if aviso:
                 item["aviso"] = aviso
+            if citado_por is not None:
+                item["citado_por"] = citado_por
 
             pdfs.append(item)
             if paragrafos_loc:

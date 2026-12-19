@@ -97,6 +97,13 @@ textarea#editor { width: 100%; min-height: calc(100vh - 250px); resize: vertical
 [hidden] { display: none !important; }
 body.embed header h1 { display: none; }
 body.embed main { padding: 12px 4px; }
+.guia-artigo h3 { margin-top: 0; }
+.guia-artigo .guia-temas { margin: .2rem 0 .6rem; padding-left: 1.2rem; }
+.guia-artigo .guia-tabela { overflow-x: auto; }
+.guia-artigo table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.guia-artigo th, .guia-artigo td { text-align: left; vertical-align: top; padding: .35rem .5rem; border-bottom: 1px solid #ddd3; }
+.guia-artigo td:first-child { white-space: nowrap; }
+.guia-artigo code { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -370,6 +377,7 @@ async function abrir(id) {
     <h2>${esc(atual.nome)}</h2>
     ${blocoStatus(atual.reg, atual.fonte)}
     <p>${seloFichamento(atual.fonte)}${atual.guia ? ` <span class="selo" title="O guia só orienta; quem marca o que leu é você">guia de leitura: ${esc(GUIA[atual.guia] || atual.guia)}</span>` : ''}</p>
+    <section class="card guia-artigo" id="guiaArtigo" hidden aria-label="Guia de leitura deste artigo"></section>
     <div class="acoes">
       <button class="btn pri" id="bLer" type="button">${atual.leitura ? 'Ler de novo' : 'Ler com o agente'}</button>
       <select class="btn" id="oProf" aria-label="Profundidade das citações">
@@ -409,6 +417,7 @@ async function abrir(id) {
     <div id="job" hidden><p class="status" id="jobSt"></p><div class="log" id="jobLog"></div></div>
     <div class="leitura" id="leitura">${atual.leitura ? '<p class="status">Carregando leitura…</p>' : '<p class="vazio">Ainda não lido pelo agente.</p>'}</div>`;
   $('#bLer').onclick = ler;
+  carregarGuiaArtigo(id);
   $('#atualizarMateriais').onclick = () => carregarMateriais(id);
   carregarMateriais(id);
   if ($('#bEuLi')) $('#bEuLi').onclick = () => { $('#euLiBox').hidden = false; const r = $('#euLiBox input[name=euLiEstado]:checked'); if (r) r.focus(); };
@@ -443,6 +452,54 @@ async function abrir(id) {
     $('#oVersao').innerHTML = h.versoes.map((v, i) => `<option value="${v}">${i === 0 ? 'Mais recente — ' : ''}${v.slice(8, 10)}/${v.slice(5, 7)}/${v.slice(0, 4)} ${v.slice(11, 13)}:${v.slice(13, 15)}</option>`).join('');
     $('#oVersao').onchange = async (e) => { $('#leitura').innerHTML = await api(`/api/leitura?id=${encodeURIComponent(atual.id)}&versao=${e.target.value}`); };
   }
+}
+
+// Guia de leitura do artigo aberto: para que trabalho serve (qualificação e artigos), a classe, os temas
+// e o que ler, com os trechos por página. Tudo vem da nota do guia no cofre (/api/leitura/guia).
+const GUIA_O_QUE = { A: 'Ler inteiro', B: 'Ler só os trechos abaixo', C: 'Consulta pontual: só quando precisar', D: 'Fora do foco da qualificação e dos artigos' };
+const DEST_CURTO = { Q: 'Qualificação', A1: 'Artigo 1', A2: 'Artigo 2', A3: 'Artigo 3' };
+// citação que o próprio trecho faz: (Autor, 2001), (Autor et al., 2001a) ou [12], [3–5]
+const CITACAO_NO_TRECHO = /\((?:[^()]*?[A-Z][^()]*?,?\s*(?:19|20)\d{2}[a-z]?[^()]*)\)|\[\d+(?:\s*[,–-]\s*\d+)*\]/g;
+function citacaoAbnt(f, p) {
+  if (!f.autor || f.autor === '(?)') return '';
+  const etal = / et al\.?$/.test(f.autor);
+  const sobrenome = f.autor.replace(/ et al\.?$/, '').toUpperCase();
+  return `(${sobrenome}${etal ? ' et al.' : ''}, ${f.ano}${p && p.impressa ? ', p. ' + p.impressa : ''})`;
+}
+async function carregarGuiaArtigo(id) {
+  const box = $('#guiaArtigo'); if (!box) return;
+  let d;
+  try { d = await api('/api/leitura/guia?id=' + encodeURIComponent(id)); } catch (e) { return; }
+  if ($('#guiaArtigo') !== box) return;                       // já abriu outro artigo
+  if (!d.ficha) { box.hidden = false; box.innerHTML = '<h3>Guia de leitura</h3><p class="dica">Este PDF não está no guia de leitura.</p>'; return; }
+  const f = d.ficha, T = d.temas || {}, D = d.destinos || {};
+  const linkPag = (p) => `<a href="/pdf?id=${encodeURIComponent(id)}#page=${p.pdf}" target="_blank" rel="noopener" title="Abrir o PDF nesta página">p. ${p.pdf}${p.impressa ? ` (impr. ${esc(p.impressa)})` : ''}</a>`;
+  const tema = (t) => `<span class="selo" title="${esc(T[t] || t)}">${esc(t)}</span>`;
+  const destinos = (f.destinos || []).length
+    ? `<ul class="guia-temas">${f.destinos.map((x) => `<li><b>${esc(D[x] || DEST_CURTO[x] || x)}</b></li>`).join('')}</ul>`
+    : '<span class="dica">nenhum (fora dos três artigos e da qualificação)</span>';
+  const temas = (f.paginas_por_tema || []).map((pt) =>
+    `<li>${tema(pt.tema)} ${esc(T[pt.tema] || '')}: ${(pt.paginas || []).map(linkPag).join(', ')}</li>`).join('');
+  const linhas = (f.paragrafos || []).map((p) => {
+    const cita = (p.trecho || '').match(CITACAO_NO_TRECHO) || [];
+    return `<tr>
+      <td>${linkPag(p)}</td>
+      <td>${(p.temas || []).map(tema).join(' ')}${p.resultado_numerico ? ' <span class="selo">traz resultado numérico</span>' : ''}</td>
+      <td>${p.trecho ? `“${esc(p.trecho)}”` : '<span class="dica">sem o começo do trecho na nota</span>'}</td>
+      <td>${cita.length ? `<div><small>o trecho cita:</small> ${cita.map(esc).join('; ')}</div>` : ''}<div><small>para citar:</small> <code>${esc(citacaoAbnt(f, p))}</code></div></td>
+    </tr>`;
+  }).join('');
+  box.hidden = false;
+  box.innerHTML = `
+    <h3>Guia de leitura deste artigo</h3>
+    <p><b>Serve a (qualificação e artigos, com a revista):</b></p>${destinos}
+    <p><b>Classe:</b> ${esc(f.grupo)} — <b>${esc(GUIA_O_QUE[f.grupo] || '')}</b>${f.ordem ? ` · ordem sugerida nº ${esc(f.ordem)} de leitura inteira` : ''}${f.paginas_pdf ? ` · ${esc(f.paginas_pdf)} p. no PDF` : ''}${f.citado_por != null ? ` · citado por ${esc(f.citado_por)} PDF(s) do acervo (contagem automática)` : ''}</p>
+    ${f.motivo ? `<p><b>Orientação do guia:</b> ${esc(f.motivo)}</p>` : ''}
+    ${f.aviso ? `<p class="dica">${esc(f.aviso)}</p>` : ''}
+    ${temas ? `<p><b>Temas e páginas:</b></p><ul class="guia-temas">${temas}</ul>` : ''}
+    ${linhas ? `<p><b>Trechos para ler e marcar${f.grupo === 'A' ? ' (dentro da leitura inteira)' : ''}:</b></p>
+      <div class="guia-tabela"><table><thead><tr><th>Página</th><th>Temas</th><th>Começo do trecho</th><th>Citação</th></tr></thead><tbody>${linhas}</tbody></table></div>` : '<p class="dica">O guia não indica trechos para este artigo.</p>'}
+    <p class="dica">Página = página do PDF; a impressa foi detectada automaticamente: confira no PDF antes de citar. O guia só orienta: quem decide o que lê é você.</p>`;
 }
 
 async function carregarMateriais(id) {

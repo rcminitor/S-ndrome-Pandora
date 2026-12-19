@@ -260,3 +260,43 @@ class Publicacao(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GuiaDoArtigoNoPainel(unittest.TestCase):
+    """A tela do artigo no painel do PC mostra a ficha do guia (destinos, classe, temas, trechos por página)."""
+
+    def setUp(self):
+        arvore = ast.parse((RAIZ / "painel_local/servidor.py").read_text(encoding="utf-8"))
+        nomes = {"_carregar_guia", "leitura_guia"}
+        corpo = [n for n in arvore.body if isinstance(n, ast.FunctionDef) and n.name in nomes]
+        for n in corpo:
+            n.decorator_list = []
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        raiz = Path(self.tmp.name)
+        ficha = {"codigo": "S4", "chave": "S4", "autor": "Amat et al.", "ano": "2016", "titulo": "T", "grupo": "A",
+                 "destinos": ["Q", "A1"], "arquivo": "PDF/X/a.pdf", "citado_por": 4,
+                 "paragrafos": [{"indice": 0, "pdf": 2, "impressa": "578", "temas": ["T3"], "resultado_numerico": False}]}
+        (raiz / "dados_leitura.js").write_text("window.DADOS_LEITURA = " + __import__("json").dumps(
+            {"temas": [{"id": "T3", "nome": "Epidemiologia"}], "destinos": [{"id": "Q", "nome": "Qualificação"}],
+             "pdfs": [ficha]}) + ";", encoding="utf-8")
+
+        class Erro(Exception):
+            pass
+        self.ns = dict(Path=Path, RAIZ=raiz, jsonify=lambda d: d, request=Mock(), ErroLeituraGuiada=Erro,
+                       _GUIA={"mtime": None, "grupos": {}, "fichas": {}, "temas": {}, "destinos": {}},
+                       resolver_id=lambda i: Path("/cofre/PDF/X") / i, fonte_publica=lambda n: None,
+                       _trechos_do_guia=lambda: {"S4": [{"indice": 0, "trecho": "Começo do parágrafo"}]})
+        exec(compile(ast.Module(body=corpo, type_ignores=[]), "servidor_isolado", "exec"), self.ns)
+
+    def test_ficha_com_trecho_por_pagina(self):
+        self.ns["request"].args = {"id": "a.pdf"}
+        r = self.ns["leitura_guia"]()
+        self.assertEqual(r["ficha"]["destinos"], ["Q", "A1"])
+        self.assertEqual(r["ficha"]["citado_por"], 4)
+        self.assertEqual(r["ficha"]["paragrafos"][0]["trecho"], "Começo do parágrafo")
+        self.assertEqual(r["temas"]["T3"], "Epidemiologia")
+
+    def test_pdf_fora_do_guia(self):
+        self.ns["request"].args = {"id": "outro.pdf"}
+        self.assertIsNone(self.ns["leitura_guia"]()["ficha"])
