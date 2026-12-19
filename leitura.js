@@ -229,7 +229,11 @@
     const ligadoAgora = await pingFn();
     painelLigado = ligadoAgora;
     if (!ligadoAgora) {
-      avisar('O PDF fica só no seu cofre. Ligue o Painel de Estudo no PC para abrir direto na página.');
+      // Mesmo comportamento do resto do site: o PDF fica só no cofre; sem o painel, abre o DOI ou a busca do título.
+      const item = PDFS.find((p) => p.arquivo === arquivo);
+      const pub = typeof window.linkPublicoDoPdf === 'function' ? window.linkPublicoDoPdf(arquivo, item && item.titulo) : null;
+      avisar(`O PDF fica só no seu cofre. Ligue o Painel de Estudo no PC para abrir direto na p. ${pg}.${pub ? ' Abrindo a referência pública.' : ''}`);
+      if (pub && pub.url) window.open(pub.url, '_blank', 'noopener');
       return;
     }
     const urlBase = typeof window.cofreUrl === 'function'
@@ -775,8 +779,7 @@
         return String(a.autor || '').localeCompare(String(b.autor || ''), 'pt-BR');
       });
 
-    const focoId = document.activeElement && document.activeElement.id;
-    const selStart = focoId === 'leituraBusca' ? document.activeElement.selectionStart : null;
+    const foco = lembrarFoco();
 
     box.innerHTML = `
       ${renderTopo(c)}
@@ -792,12 +795,40 @@
       ${renderSecoesFinais()}
     `;
 
-    if (focoId === 'leituraBusca') {
-      const inp = document.getElementById('leituraBusca');
-      if (inp) {
-        inp.focus();
-        if (selStart != null) inp.setSelectionRange(selStart, selStart);
-      }
+    restaurarFoco(foco);
+  }
+
+  // Redesenhar troca todos os elementos. Para quem usa só o teclado não perder o lugar,
+  // guarda o controle focado (pelo id ou pelos atributos data-leitura-*, e a posição entre
+  // os iguais: o mesmo seletor aparece na lista do grupo A e no cartão) e devolve o foco a ele.
+  function lembrarFoco() {
+    const el = document.activeElement;
+    if (!el || el === box || !box.contains(el)) return null;
+    let seletor = el.id ? `#${CSS.escape(el.id)}` : '';
+    if (!seletor) {
+      seletor = [...el.attributes]
+        .filter((a) => a.name.startsWith('data-leitura-'))
+        .map((a) => `[${a.name}="${CSS.escape(a.value)}"]`)
+        .join('');
+    }
+    if (!seletor) return null;
+    const iguais = [...box.querySelectorAll(seletor)];
+    const pos = typeof el.selectionStart === 'number' ? el.selectionStart : null;
+    return { seletor, indice: Math.max(0, iguais.indexOf(el)), pos };
+  }
+
+  function restaurarFoco(foco) {
+    if (!foco) return;
+    const iguais = box.querySelectorAll(foco.seletor);
+    const el = iguais[foco.indice] || iguais[0];
+    if (!el) {                                   // o controle sumiu (ex.: "Limpar filtros"): volta para a busca
+      const busca = document.getElementById('leituraBusca');
+      if (busca) busca.focus();
+      return;
+    }
+    el.focus({ preventScroll: true });
+    if (foco.pos != null && typeof el.setSelectionRange === 'function') {
+      try { el.setSelectionRange(foco.pos, foco.pos); } catch (e) { /* select, checkbox */ }
     }
   }
 

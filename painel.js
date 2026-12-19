@@ -911,6 +911,7 @@
     const titulo = (item && item.titulo) || nome || '';
     return { url: 'https://scholar.google.com/scholar?q=' + encodeURIComponent(titulo), rotulo: 'Buscar o artigo ↗' };
   }
+  window.linkPublicoDoPdf = linkPublico;   // usado pelo guia de leitura (leitura.js) com o painel desligado
 
   // Artigo em inglês com tradução no Drive privado (dados_traducoes.js): abre a tradução.
   // Só os artigos em inglês têm entrada lá; os demais continuam abrindo o PDF original.
