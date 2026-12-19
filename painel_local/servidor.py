@@ -293,6 +293,12 @@ def seguro(rel: str, *raizes: Path) -> Path:
     abort(404)
 
 
+# Pedido do Romulo (19/12/2026): tradução não é acervo e duplicata não aparece. O "Acervo do cofre" lista só
+# os originais, os mesmos do site; a tradução aparece como selo e link no próprio artigo.
+from sincronizar_acervo import IGNORAR_PDF  # noqa: E402
+FORA_DO_ACERVO = IGNORAR_PDF | {"_Lixeira_Duplicatas", "_Recuperados_do_site"}
+
+
 def listar_pdfs(raiz: Path, rotulo: str) -> list[dict]:
     if not raiz.exists():
         return []
@@ -303,6 +309,8 @@ def listar_pdfs(raiz: Path, rotulo: str) -> list[dict]:
     guia = grupos_do_guia()
     for pdf in sorted(raiz.rglob("*.pdf"), key=lambda p: str(p).lower()):
         rel = pdf.relative_to(raiz)
+        if rotulo == "acervo" and rel.parts[0] in FORA_DO_ACERVO:
+            continue
         itens.append({
             "id": f"{rotulo}:{rel.as_posix()}",
             "nome": pdf.stem,
