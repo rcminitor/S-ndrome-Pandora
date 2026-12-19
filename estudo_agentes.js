@@ -297,19 +297,23 @@
   setInterval(() => { if (!ligado && visivel()) conectar(); }, 10000);
   aoAbrir();
 
-  // Estudo mostra o painel do PC ou o guia de leitura (que antes era a aba Leitura).
+  // Estudo mostra o painel do PC, o guia de leitura, o Ajudante do Tutor ou a leitura comentada pela IA.
   function ver(qual) {
-    const guia = qual === 'guia';
+    const modo = ['guia', 'ajudante', 'comentada'].includes(qual) ? qual : 'painel';
     const elGuia = document.getElementById('estudoGuia');
+    const elAjudante = document.getElementById('estudoAjudante');
     const elPainel = document.getElementById('estudoPainel');
-    if (elGuia) elGuia.hidden = !guia;
-    if (elPainel) elPainel.hidden = guia;
+    if (elGuia) elGuia.hidden = modo !== 'guia';
+    if (elAjudante) elAjudante.hidden = modo !== 'ajudante';
+    const elComentada = document.getElementById('estudoComentada');
+    if (elComentada) elComentada.hidden = modo !== 'comentada';
+    if (elPainel) elPainel.hidden = modo !== 'painel';
     document.querySelectorAll('[data-estudo-ver]').forEach((b) => {
-      const on = b.dataset.estudoVer === qual;
+      const on = b.dataset.estudoVer === modo;
       b.classList.toggle('pn-btn-primary', on);
       b.setAttribute('aria-pressed', String(on));
     });
-    document.dispatchEvent(new CustomEvent('pandora:estudo-ver', { detail: qual }));
+    document.dispatchEvent(new CustomEvent('pandora:estudo-ver', { detail: modo }));
   }
   window.pandoraEstudoVer = ver;
   if (window.pandoraEstudoInicial) ver(window.pandoraEstudoInicial);   // veio por #tab-leitura
@@ -317,6 +321,15 @@
     const b = e.target.closest('[data-estudo-ver]');
     if (b) ver(b.dataset.estudoVer);
   });
+
+  // Abre o Ajudante do Tutor já focado em um artigo (por código ou caminho do PDF).
+  window.pandoraAbrirAjudante = (identificador) => {
+    if (window.pandoraIrPara) window.pandoraIrPara('tab-agentes');
+    ver('ajudante');
+    document.dispatchEvent(new CustomEvent('pandora:ajudante-selecionar', { detail: identificador || '' }));
+    const alvo = document.getElementById('estudoAjudante');
+    if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   // Acervo ou guia → "Estudar no painel": abre esta aba com o artigo já selecionado no painel local.
   window.pandoraEstudar = (caminho) => {

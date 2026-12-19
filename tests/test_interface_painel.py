@@ -108,6 +108,20 @@ class InterfacePainel(unittest.TestCase):
         self.assertIn("/api/acervo/retirar", self.app)
         self.assertIn("Digite ${codigo} para confirmar", self.app)
 
+    def test_estudo_inclui_ajudante_do_tutor_com_pdf_proposta_e_comentarios(self):
+        ajudante = (RAIZ / "ajudante_tutor.js").read_text(encoding="utf-8")
+        estudo = (RAIZ / "estudo_agentes.js").read_text(encoding="utf-8")
+        self.assertIn('data-estudo-ver="ajudante"', self.html)
+        self.assertIn('id="estudoAjudante"', self.html)
+        self.assertIn('id="ajudanteConteudo"', self.html)
+        self.assertIn('src="ajudante_tutor.js', self.html)
+        self.assertIn("window.pandoraAbrirAjudante", estudo)
+        self.assertIn("window.PANDORA_ACERVO", ajudante)
+        self.assertIn("/estudo/ajudante", ajudante)
+        self.assertIn("Proposta de estudo", ajudante)
+        self.assertIn("Comentários sobre o artigo", ajudante)
+        self.assertIn("Leitura do PDF", ajudante)
+
 
 if __name__ == "__main__":
     unittest.main()

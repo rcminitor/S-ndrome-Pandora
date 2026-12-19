@@ -367,3 +367,87 @@ def montar_prompt_pre_banca(
         raise ValueError("O texto é grande demais para uma análise só. Mande um parágrafo ou uma seção curta por vez.")
 
     return sistema, usuario, avisos
+
+
+REGRAS_AJUDANTE_TUTOR = """Você é o Ajudante do Tutor da tese de doutorado do Romulo (UFC) sobre Síndrome de Pandora em felinos. Responda sempre em português do Brasil, com linguagem simples, objetiva e direta.
+
+Seu papel é preparar o terreno ANTES da escrita e apoiar o Tutor que já existe: você ajuda o Romulo a ler o PDF, propõe um roteiro de estudo do artigo e oferece comentários analíticos que ajudam no estudo e no planejamento dos artigos científicos e da qualificação.
+
+Regras inegociáveis:
+1. Você NÃO escreve parágrafos, seções, resumos prontos nem texto da qualificação, da tese ou dos artigos (regra do pesquisador; Portaria CAPES nº 494/2026, art. 30). Seu trabalho é propor o estudo, comentar criticamente o artigo e formular perguntas que preparem o Romulo para escrever e debater com o Tutor.
+2. Nada de referência, página, número, amostra, resultado ou citação que não esteja nas evidências fornecidas. Qualquer campo não confirmado nos trechos recebe literalmente NÃO CONFIRMADO.
+3. Separe claramente o que está no artigo (sempre citando [arquivo | p. X]) da sua leitura analítica, marcando sua leitura como "Interpretação minha".
+4. Se o artigo citar outro estudo como origem de um achado, avise que é fonte secundária e que é preciso ir ao estudo original.
+5. O agrupamento em Núcleo 1 (clínico/fisiológico) e Núcleo 2 (ambiente/comportamento/tecnologia) é proposto pela tese, não declarado pelos autores."""
+
+FORMATO_AJUDANTE_TUTOR = """Responda exatamente nestas 4 seções, sem texto antes delas:
+1. **Proposta de estudo deste PDF** (objetivo da leitura, quais páginas/seções priorizar com base nas evidências e o que conferir no PDF original).
+2. **Comentários para estudo** (o que este artigo explica de essencial, limitações ou cautelas metodológicas, e o que está NÃO CONFIRMADO nos trechos).
+3. **Como este artigo ajuda na criação dos artigos e da tese** (conexões com a Qualificação e com os Artigos 1, 2 e 3, possíveis comparações ou lacunas — apenas planejamento e ideias, sem redigir texto pronto; marque leituras analíticas como "Interpretação minha").
+4. **Preparação para o Tutor** (até 3 perguntas diretas que o Romulo deve responder com suas próprias palavras antes de levar o texto ao Tutor, e 1 única próxima ação)."""
+
+
+def montar_prompt_ajudante_tutor(
+    titulo: str,
+    codigo: str = "",
+    foco: str = "",
+    trechos: list[dict] | None = None,
+    comentarios_pesquisador: str = "",
+    guia_resumo: str = "",
+) -> tuple[str, str, list[str]]:
+    """Monta (prompt_sistema, prompt_usuario, avisos) para o Ajudante do Tutor no estudo de PDFs."""
+    entrada_usuario = f"{foco}\n{comentarios_pesquisador}"
+    avisos: list[str] = (
+        verificar_conteudo_oculto(entrada_usuario)
+        + verificar_pedido_escrita(entrada_usuario)
+        + verificar_dados_pessoais(entrada_usuario)
+    )
+    trechos = list(trechos or [])
+
+    sistema = (
+        REGRAS_AJUDANTE_TUTOR
+        + "\n\nO que a IA pode e não pode neste projeto, pelas normas:\n"
+        + texto_regras()
+    )
+
+    if len(trechos) > MAX_TRECHOS:
+        avisos.append(
+            f"Usei só os {MAX_TRECHOS} primeiros trechos indexados de {len(trechos)}, para caber na memória do modelo."
+        )
+        trechos = trechos[:MAX_TRECHOS]
+
+    blocos, cortados = [], 0
+    for t in trechos:
+        texto, cortado = _cortar(t.get("texto", ""), MAX_CHARS_TRECHO)
+        cortados += cortado
+        blocos.append(f"- [{t.get('arquivo', '?')} | p. {t.get('pagina', '?')}]: {texto}")
+    if cortados:
+        avisos.append(f"{cortados} trecho(s) foram encurtados; confira no PDF original antes de citar.")
+
+    guia_curto, _ = _cortar(guia_resumo, 1200)
+    coment_curto, _ = _cortar(comentarios_pesquisador, 1500)
+
+    def montar_usuario(blocos_usados: list[str]) -> str:
+        evid = "\n".join(blocos_usados) or (
+            "(Nenhum trecho indexado encontrado para este PDF. Baseie a proposta de estudo apenas no guia/metadados "
+            "fornecidos e marque qualquer resultado ou número como NÃO CONFIRMADO.)"
+        )
+        return (
+            f"Artigo selecionado: {('#' + codigo + ' — ') if codigo else ''}{titulo or 'Sem título'}\n"
+            f"Foco informado pelo pesquisador: {foco.strip() or 'Estudo geral e planejamento de artigos'}\n\n"
+            f"Orientação do guia de leitura / inventário:\n{guia_curto or '(Sem dados do guia)'}\n\n"
+            f"Comentários e anotações atuais do Romulo:\n{coment_curto or '(Nenhum comentário registrado ainda)'}\n\n"
+            f"Trechos recuperados do acervo local (PDF / fichamento):\n{evid}\n\n"
+            f"{FORMATO_AJUDANTE_TUTOR}"
+        )
+
+    usuario = montar_usuario(blocos)
+    while blocos and estimar_tokens(sistema) + estimar_tokens(usuario) > TOKENS_MAX_PROMPT:
+        blocos.pop()
+        usuario = montar_usuario(blocos)
+        if not any("Tirei trechos" in a for a in avisos):
+            avisos.append("Tirei trechos extras para caber na memória do modelo.")
+    if estimar_tokens(sistema) + estimar_tokens(usuario) > TOKENS_MAX_PROMPT:
+        raise ValueError("Os comentários enviados são grandes demais para uma análise só. Resuma suas notas.")
+
+    return sistema, usuario, avisos

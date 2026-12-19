@@ -2207,3 +2207,304 @@
 .leitura-destino-lista { display: grid; gap: .6rem; padding-left: 1.4rem; }
 .leitura-destino-item { padding: .4rem .2rem; border-bottom: 1px solid var(--border-glass); }
 .leitura-destino-item.is-lido { opacity: .7; }
+
+/* ==========================================================================
+   Ajudante do Tutor (aba Estudo — Leitura do PDF, Proposta e Comentários)
+   ========================================================================== */
+.aj-header-card {
+  margin-bottom: 18px;
+}
+
+.aj-status-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.aj-selector-bar {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.aj-search {
+  width: 100%;
+  padding-left: 14px !important;
+}
+
+.aj-select-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.aj-select {
+  flex: 1;
+  min-width: 260px;
+}
+
+.aj-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 1040px) {
+  .aj-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+.aj-pdf-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.aj-pdf-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.aj-pag-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.aj-pag-label input {
+  width: 72px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-glass);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-size: 0.86rem;
+}
+
+.aj-pdf-frame {
+  width: 100%;
+  height: 760px;
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  background: #ffffff;
+}
+
+.aj-pdf-aviso {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border-left: 3px solid #d97706;
+  background: rgba(217, 119, 6, 0.08);
+  font-size: 0.84rem;
+}
+
+.aj-pdf-offline {
+  padding: 20px;
+  border: 1px dashed var(--border-glass);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+}
+
+.aj-pdf-offline h4 {
+  margin: 0 0 8px;
+}
+
+.aj-side-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.aj-meta-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.aj-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-glass);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+}
+
+.aj-pill-ok {
+  border-color: #16a34a;
+  color: #16a34a;
+}
+
+.aj-pill-accent {
+  border-color: var(--accent, #4f46e5);
+  color: var(--accent, #4f46e5);
+}
+
+.aj-destinos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 0.88rem;
+}
+
+.aj-info-line {
+  margin: 6px 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.aj-warn-line {
+  padding: 8px 10px;
+  border-left: 3px solid #d97706;
+  background: rgba(217, 119, 6, 0.07);
+  border-radius: 0 6px 6px 0;
+}
+
+.aj-temas-wrap {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-glass);
+  font-size: 0.84rem;
+}
+
+.aj-tema-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.aj-roteiro {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-glass);
+}
+
+.aj-roteiro h4 {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+}
+
+.aj-roteiro ol {
+  margin: 0;
+  padding-left: 1.3rem;
+  display: grid;
+  gap: 6px;
+  font-size: 0.86rem;
+}
+
+.aj-ia-box {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-glass);
+}
+
+.aj-ia-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.aj-foco-input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.aj-ia-output {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-glass);
+  background: var(--bg-surface);
+  font-size: 0.86rem;
+}
+
+.aj-ia-avisos {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-left: 3px solid #d97706;
+  background: rgba(217, 119, 6, 0.08);
+  font-size: 0.82rem;
+}
+
+.aj-ia-texto {
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: inherit;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.aj-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.aj-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.aj-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-glass);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font: inherit;
+  resize: vertical;
+}
+
+.aj-small {
+  font-size: 0.82rem;
+}
+
+.aj-mt-8 {
+  margin-top: 8px;
+}
+
+/* Leitura comentada pela IA (aba Estudo) — leitura_comentada.js */
+.lc-cartao { margin-bottom: 10px; }
+.lc-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lc-ref { flex: 1 1 320px; min-width: 0; }
+.lc-corpo p { line-height: 1.55; }
+.lc-sub { margin: 14px 0 6px; font-size: 0.95rem; color: var(--text-main); }
+.lc-alerta { color: var(--orange-primary); }
+.lc-lista { margin: 0 0 8px; padding-left: 20px; line-height: 1.55; }
+.lc-lista li { margin-bottom: 4px; }
+.lc-tabela td { vertical-align: top; }
+.lc-rel-alta { background: var(--blue-surface); color: var(--blue-primary); }
+.lc-rel-baixa { opacity: 0.75; }
+.lc-pag {
+  border: 1px solid var(--border-glass);
+  background: var(--bg-glass-subtle);
+  color: var(--blue-primary);
+  border-radius: var(--radius-sm);
+  padding: 0 6px;
+  font: inherit;
+  font-size: 0.85em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.lc-pag:hover, .lc-pag:focus-visible { border-color: var(--border-focus); }

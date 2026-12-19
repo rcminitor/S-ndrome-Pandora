@@ -82,6 +82,16 @@ class PreBancaReq(BaseModel):
     trechos: list[TrechoItem] = []
 
 
+class AjudanteEstudoReq(BaseModel):
+    arquivo: str = ""
+    codigo: str = ""
+    titulo: str = ""
+    foco: str = ""
+    comentarios: str = ""
+    guia_resumo: str = ""
+    top_k: int = 4
+
+
 def detectar_modelos_ollama() -> dict:
     try:
         resp = requests.get(f"{OLLAMA_URL}/api/tags", timeout=3)
@@ -381,6 +391,157 @@ def estudar(req: EstudarReq):
                                    modelo=info["llm_modelo"], palavras=len(req.pergunta.split()))
         return {"modelo": info["llm_modelo"], "resposta": resp.json()["message"]["content"]}
     except Exception as exc:
+        raise HTTPException(status_code=503, detail=f"Erro ao consultar {info['llm_modelo']}: {exc}")
+
+
+def _buscar_trechos_do_artigo(arquivo: str, codigo: str, titulo: str, foco: str, top_k: int = 4) -> list[dict]:
+    """Busca trechos do PDF/fichamento do artigo no índice local; usa busca semântica quando há foco."""
+    if not DB_PATH.exists():
+        return []
+    nome_arq = Path(arquivo).name.lower() if arquivo else ""
+    cod = (codigo or "").strip().lower()
+    conn = sqlite3.connect(str(DB_PATH))
+    try:
+        rows = []
+        if nome_arq:
+            rows = conn.execute(
+                """
+                SELECT d.arquivo, d.caminho_relativo, d.categoria, c.pagina, c.texto, c.embedding
+                FROM chunks c
+                JOIN documentos d ON d.id = c.doc_id
+                WHERE LOWER(d.arquivo) = ? OR LOWER(d.caminho_relativo) LIKE ?
+                ORDER BY c.pagina ASC, c.id ASC
+                """,
+                (nome_arq, f"%{nome_arq}"),
+            ).fetchall()
+        if not rows and cod:
+            rows = conn.execute(
+                """
+                SELECT d.arquivo, d.caminho_relativo, d.categoria, c.pagina, c.texto, c.embedding
+                FROM chunks c
+                JOIN documentos d ON d.id = c.doc_id
+                WHERE d.categoria = 'Fichamento' AND LOWER(d.arquivo) LIKE ?
+                ORDER BY c.pagina ASC, c.id ASC
+                """,
+                (f"{cod} %",),
+            ).fetchall()
+    finally:
+        conn.close()
+
+    if not rows:
+        consulta = " ".join(p for p in (titulo, foco) if p).strip()
+        if not consulta:
+            return []
+        try:
+            busca = _executar_busca(consulta, max(1, min(top_k, 4)), None)
+            return busca.get("resultados", [])
+        except Exception:
+            return []
+
+    k = max(1, min(top_k, len(rows), 4))
+    selecionados = rows[:k]
+    if foco.strip() and len(rows) > k:
+        try:
+            q_emb = gerar_embedding(f"{titulo} {foco}".strip())
+            matriz = np.vstack([np.frombuffer(r[5], dtype=np.float32) for r in rows])
+            scores = matriz @ q_emb
+            top_idx = np.argsort(scores)[::-1][:k]
+            selecionados = [rows[int(i)] for i in top_idx]
+        except Exception:
+            selecionados = rows[:k]
+
+    return [
+        {
+            "arquivo": r[0],
+            "caminho_relativo": r[1],
+            "categoria": r[2],
+            "pagina": int(r[3]),
+            "texto": limpar_texto_pdf(r[4]),
+        }
+        for r in selecionados
+    ]
+
+
+@app.post("/estudo/ajudante")
+def api_ajudante_estudo(req: AjudanteEstudoReq):
+    """Ajudante do Tutor: gera proposta de estudo e comentários analíticos para um PDF do acervo."""
+    if not (req.titulo.strip() or req.arquivo.strip() or req.codigo.strip()):
+        raise HTTPException(status_code=400, detail="Selecione um artigo antes de consultar o Ajudante do Tutor.")
+
+    trechos = _buscar_trechos_do_artigo(req.arquivo, req.codigo, req.titulo, req.foco, req.top_k)
+
+    try:
+        prompt_sistema, prompt_usuario, avisos = tutor_prompt.montar_prompt_ajudante_tutor(
+            titulo=req.titulo,
+            codigo=req.codigo,
+            foco=req.foco,
+            trechos=trechos,
+            comentarios_pesquisador=req.comentarios,
+            guia_resumo=req.guia_resumo,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+    registro = {
+        "vault_dir": VAULT_DIR,
+        "acao": "Ajudante do Tutor",
+        "capitulo": f"#{req.codigo}" if req.codigo else (req.titulo[:40] or "PDF"),
+        "palavras": len(f"{req.foco} {req.comentarios}".split()),
+        "alertas": avisos,
+    }
+    if tutor_prompt.pede_escrita(avisos):
+        tutor_prompt.registrar_uso(resultado="Recusado: proteção da autoria", modelo="nenhum", **registro)
+        return {
+            "modelo": "bloqueio preventivo",
+            "avisos": avisos,
+            "trechos": trechos,
+            "resposta": tutor_prompt.resposta_recusa(
+                "o Ajudante do Tutor não escreve, não reescreve e não completa texto da qualificação, da tese ou dos artigos."
+            ),
+        }
+
+    info = detectar_modelos_ollama()
+    if not info["ollama_online"]:
+        raise HTTPException(status_code=503, detail="Ollama não está respondendo em 127.0.0.1:11434.")
+
+    try:
+        resp = _post_gpu(
+            "ajudante do tutor",
+            f"{OLLAMA_URL}/api/chat",
+            json={
+                "model": info["llm_modelo"],
+                "stream": False,
+                "think": False,
+                "keep_alive": "2m",
+                "messages": [
+                    {"role": "system", "content": prompt_sistema},
+                    {"role": "user", "content": prompt_usuario},
+                ],
+                "options": {
+                    "temperature": 0.2,
+                    "num_ctx": tutor_prompt.NUM_CTX,
+                    "num_predict": tutor_prompt.NUM_PREDICT,
+                },
+            },
+            timeout=240,
+        )
+        resp.raise_for_status()
+        corpo = resp.json()
+        if corpo.get("done_reason") == "length":
+            avisos.append("A resposta do Ajudante do Tutor chegou no limite de tamanho e pode estar incompleta.")
+        tutor_prompt.registrar_uso(
+            resultado="Proposta de estudo e comentários gerados (sem escrever texto da tese)",
+            modelo=info["llm_modelo"],
+            **registro,
+        )
+        return {
+            "modelo": info["llm_modelo"],
+            "avisos": avisos,
+            "trechos": trechos,
+            "resposta": corpo["message"]["content"],
+        }
+    except Exception as exc:
+        tutor_prompt.registrar_uso(resultado="Erro ao consultar o modelo", modelo=info["llm_modelo"], **registro)
         raise HTTPException(status_code=503, detail=f"Erro ao consultar {info['llm_modelo']}: {exc}")
 
 
