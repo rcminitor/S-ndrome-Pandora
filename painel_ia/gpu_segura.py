@@ -13,7 +13,7 @@ TOTAL_MB = 16311
 FOLGA_MONITOR_MB = 2500      # sempre livre para o Windows/monitor
 LIMITE_USO_OLLAMA_MB = TOTAL_MB - FOLGA_MONITOR_MB
 LIMITE_USO_MARKER_MB = 12000
-LIVRE_ANTES_MARKER_MB = 1500  # uso máximo permitido ANTES de iniciar uma carga pesada
+LIVRE_ANTES_MARKER_MB = 2200  # uso máximo permitido ANTES de iniciar uma carga pesada
 TEMP_MAX_C = 83
 MEMORIA_LIVRE_MIN_GB = 6.0   # RAM disponível + paginação livre; em 11/12/2026 o Windows ficou sem memória virtual (evento 10:26)
 

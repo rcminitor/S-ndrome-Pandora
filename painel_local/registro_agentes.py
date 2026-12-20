@@ -9,6 +9,14 @@ from acervo_ativo import codigos_ativos
 from leitura_comentada import _carregar_js, ler_comentarios
 
 
+def _data_arquivo(caminho: Path) -> str:
+    """Data de modificação do arquivo de registro; vazio se ele não existir."""
+    try:
+        return datetime.fromtimestamp(caminho.stat().st_mtime).date().isoformat()
+    except OSError:
+        return ""
+
+
 def integrar(saida, cofre, site):
     guia = Path(site) / "dados_leitura.js"
     if not guia.exists():
@@ -35,9 +43,11 @@ def integrar(saida, cofre, site):
                          ia_status="", relevantes=None, traduzidos=None, referencias=None,
                          citadas=None, baixadas=None, eu_li="", eu_li_estado="nao_lido", eu_li_paginas="")
             saida.append(linha)
+        origem = "Leitura/Leitura comentada IA/" + codigo + ".json"
         linha.update(ia_agentes_confirmada=True,
-                     ia_agentes_origem="Leitura/Leitura comentada IA/" + codigo + ".json",
+                     ia_agentes_origem=origem,
                      ia_agentes_data="",
+                     ia_agentes_data_arquivo=_data_arquivo(Path(cofre.raiz) / origem),
                      ia_agentes_ressalvas=bool(item.get("nao_confirmado") or item.get("divergencias_fichamento")))
     return avisos
 

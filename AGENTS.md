@@ -1,5 +1,16 @@
 # Painel "Síndrome de Pandora" — instruções para o Codex
 
+## Continuidade com Claude Code
+
+Antes de retomar o acervo, leia `CONTINUIDADE_AGENTES.md` e os registros em
+`C:/Users/rcmin/Projetos/S-ndrome-Pandora/_local/continuidade/`.
+Respeite a autorização vigente em `estado.json` e a última instrução do Romulo.
+Preparar o registro não autoriza executar Claude Code nem iniciar leitura.
+Pedido do Romulo para parar: registrar imediatamente a parada global com
+`python scripts/supervisor_simulado.py parar` e cessar o trabalho, sem delegar.
+Respeitar `_local/continuidade/PARAR_TODOS`; nunca limpar automaticamente.
+Histórico comum: ao começar, `python scripts/historico_agentes.py ler`; ao terminar cada tarefa, `registrar ... --cofre` (protocolo em `scripts/HISTORICO.md`). Só acrescenta, sem lock.
+
 Este repositório é o **site de acompanhamento da tese** do Romulo (UFC). Responda sempre em **português**.
 
 - **Este repo:** `C:\Users\rcmin\Projetos\S-ndrome-Pandora\` — HTML, CSS, JS, commit e deploy.
