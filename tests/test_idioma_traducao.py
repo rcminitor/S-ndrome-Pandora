@@ -1,7 +1,11 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "painel_ia"))
+pytest.importorskip("msvcrt", reason="tradutor do painel_ia só roda no Windows")
+pytest.importorskip("requests")
 import traduzir_artigo as T
 
 PT = ("A síndrome de Pandora é a denominação proposta para a cistite idiopática felina quando se "
