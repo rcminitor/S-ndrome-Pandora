@@ -1819,7 +1819,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N102 — Fichamento — IEU-Net texture and morphology kidney US.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1–10 (texto integral sem lista de referências no cache)"
  },
  {
   "titulo": "A dual-branch encoder context-aware fusion network for ultrasound image segmentation",
@@ -1840,7 +1843,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N103 — Fichamento — DECF-Net for ultrasound image segmentation.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1-13 (de 14 no PDF; p. 14 de referências não incluída no recorte extraído)"
  },
  {
   "titulo": "AUS-SAM: Automatic ultrasound SAM model with automatic point and mask prompts for ultrasound image segmentation",
@@ -1861,7 +1867,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N104 — Fichamento — AUS-SAM automatic ultrasound segmentation.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1–12 do PDF (pp. 1–12 impressas; total do PDF: 13 páginas, p. 13 com referências não incluída no cache extraído)"
  },
  {
   "titulo": "Lightweight Medical SAM with Self-prompting for Ultrasound Breast Tumor Segmentation",
@@ -1882,7 +1891,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N105 — Fichamento — Lightweight Medical SAM Self-prompting US.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1-11 (de 12 páginas do PDF; p. 12 omitida no cache extraído)"
  },
  {
   "titulo": "Ultrasonographical examination of feline adrenal glands: intra- and inter-observer variability",
@@ -1903,7 +1915,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N106 — Fichamento — Adrenal US intra and interobserver variability.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1–6 do PDF (pp. 937–942 impressas)"
  },
  {
   "titulo": "Automatic Prostate Volume Estimation in Transabdominal Ultrasound Images",
@@ -1924,7 +1939,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N107 — Fichamento — Automatic prostate volume in TAUS.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1-11 (de 12)"
  },
  {
   "titulo": "Adapting Vision Foundation Models for Real-time Ultrasound Image Segmentation",
@@ -1945,7 +1963,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N108 — Fichamento — Adapting Vision Foundation Models US.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1–9 do PDF (pp. 1–9 impressas; pp. 10–11 omitidas no cache de extração)"
  },
  {
   "titulo": "USEANet: Ultrasound-Specific Edge-Aware Multi-Branch Network for Lightweight Medical Image Segmentation",
@@ -1966,7 +1987,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N109 — Fichamento — USEANet edge-aware ultrasound segmentation.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1–5 (texto integral completo de 5 páginas, incluindo referências)"
  },
  {
   "titulo": "TinyUSFM: Towards Compact and Efficient Ultrasound Foundation Models",
@@ -1987,7 +2011,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N110 — Fichamento — TinyUSFM ultrasound foundation model.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1–13 do PDF (pp. 1–13 impressas; p. 14 com referências omitida no cache de extração)"
  },
  {
   "titulo": "IRSDE-Despeckle: A Physics-Grounded Diffusion Model for Generalizable Ultrasound Despeckling",
@@ -2008,7 +2035,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N111 — Fichamento — IRSDE-Despeckle US despeckling.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1-10 (de 18; texto extraído sem referências e apêndice)"
  },
  {
   "titulo": "EchoPilot: Training-Free Ultrasound Video Segmentation via Scale-Space Semantic Prompting and Reliability-Gated Memory",
@@ -2029,7 +2059,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N112 — Fichamento — EchoPilot Ultrasound Video Segmentation.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1-9 de 11 (pp. 10-11 de referências omitidas no cache)"
  },
  {
   "titulo": "An Edge-aware Prompt-enhanced SAM for Ultrasound Image Segmentation",
@@ -2050,7 +2083,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N113 — Fichamento — EP-SAM edge-aware ultrasound segmentation.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1–6 do PDF (total do PDF: 6 páginas; numeração impressa NÃO CONFIRMADA no texto extraído; lista de referências não incluída no cache)"
  },
  {
   "titulo": "Efficient Ultrasound Image Segmentation with Token-Conditioned Neural Cellular Automata",
@@ -2071,7 +2107,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N114 — Fichamento — LANCANet ultrasound segmentation.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1-12 (de 13; texto limpo sem seção de referências na p. 13)"
  },
  {
   "titulo": "BAP-MOS: Bandit-Based Adaptive Prompting for Boundary-Sensitive Multi-Organ Segmentation",
@@ -2092,7 +2131,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N115 — Fichamento — BAP-MOS Boundary-Adaptive Prompting.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1-8 (de 9 no PDF; p. 9 ausente no cache)"
  },
  {
   "titulo": "Zero-Shot Adaptation of Medical Vision Foundation Models for High-Frequency Micro-Ultrasound Prostate Segmentation",
@@ -2113,7 +2155,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N116 — Fichamento — Zero-Shot MedSAM Micro-US Prostate.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1-7 (de 7)"
  },
  {
   "titulo": "Open ultrasound foundation model for robust segmentation and clinical measurement across heterogeneous settings",
@@ -2134,7 +2179,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N117 — Fichamento — SonoBase e SonoCorpus em ultrassonografia.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1-25 (de 89 do PDF; extraído sem referências e apêndices)"
  },
  {
   "titulo": "A cloud-edge adaptive lightweight network with dynamic inference enables real-time ultrasound image segmentation",
@@ -2155,7 +2203,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N118 — Fichamento — CEA-Net cloud-edge dynamic US segmentation.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1–14 (de 16 do PDF; pp. 15–16 omitidas na extração)"
  },
  {
   "titulo": "UltraSAM: A foundational medical ultrasound segmentation model with limited training data",
@@ -2176,7 +2227,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N119 — Fichamento — UltraSAM medical US segmentation.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1-15 (de 16 no PDF)"
  },
  {
   "titulo": "Advances in Cytokines and Inflammatory Mechanisms in the Pathogenesis of Interstitial Cystitis/Bladder Pain Syndrome",
@@ -2222,7 +2276,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N120 — Fichamento — Wall tracking ejection fraction PLAX.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1-7 de 8 (p. 8 não extraída no cache)"
  },
  {
   "titulo": "A 23-µJ-per-Frame All-on-Chip TinyML U-Net Processor for Real-Time Autonomous Image Segmentation in Miniaturized Ultrasound Devices",
@@ -2243,7 +2300,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N121 — Fichamento — 23-uJ TinyML U-Net Processor for Ultrasound.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "pp. 1–10 do PDF (pp. 540–549 impressas; p. 11 do PDF não extraída)"
  },
  {
   "titulo": "MS-UMamba: An Improved Vision Mamba Unet for Fetal Abdominal Medical Image Segmentation",
@@ -2264,7 +2324,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N122 — Fichamento — MS-UMamba Fetal Abdominal Segmentation.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1–12 de 14 (cache sem referências)"
  },
  {
   "titulo": "EchoFAM: Frequency Prior-Driven Adaptation of SAM2 for Echocardiography Video Segmentation",
@@ -2285,7 +2348,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N123 — Fichamento — EchoFAM Frequency Prior SAM2 Echo.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1–9 (de 10 do PDF; p. 10 não consta no cache de extração)"
  },
  {
   "titulo": "Automated Pleuritis Diagnosis in Cats Using AI on AWS Cloud",
@@ -2306,7 +2372,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N124 — Fichamento — Automated Pleuritis Diagnosis in Cats.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1–5 (texto integral sem lista de referências no cache)"
  },
  {
   "titulo": "BWS-Net: An Optimal Deep Learning Architecture for the Anterior Bladder Wall Segmentation Using Ultrasound Imaging",
@@ -2327,7 +2396,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N125 — Fichamento — BWS-Net Anterior Bladder Wall US.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1-13 (integral)"
  },
  {
   "titulo": "Deep Learning for Medical Ultrasound Image Segmentation: A Systematic Review of the Current Research",
@@ -2348,7 +2420,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N126 — Fichamento — DL na segmentação em ultrassom.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1-12 (PDF; total do PDF: 14)"
  },
  {
   "titulo": "Enabling Real-Time Point-of-Care Ultrasound Segmentation: A GPU-Free Deployment in Resource-Limited Settings",
@@ -2369,7 +2444,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N127 — Fichamento — UltraSeg real-time POCUS.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1-14 (de 16 no PDF; pp. 15-16 omitidas no cache sem referências)"
  },
  {
   "titulo": "AI-assisted anatomical structure recognition and segmentation via mamba-transformer architecture in abdominal ultrasound images",
@@ -2390,7 +2468,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N128 — Fichamento — MaskHybrid mamba-transformer in abdominal US.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1-13 (de 14 do PDF; p. 14 de referências não extraída)"
  },
  {
   "titulo": "FS-SAM: Lightweight Cross-Domain Few-Shot Segmentation for Breast Ultrasound Image",
@@ -2411,7 +2492,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N129 — Fichamento — FS-SAM Few-Shot Segmentation US.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1-5 do PDF (7657-7661 impressas)"
  },
  {
   "titulo": "Semelhanças entre a doença idiopática do trato urinário inferior dos felinos e a cistite intersticial humana",
@@ -2457,7 +2541,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N130 — Fichamento — IA em ultrassonografia POCUS canina.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1-14 (pp. 1-13 texto integral; p. 14 apenas cabeçalho sem referências)"
  },
  {
   "titulo": "Deep learning for diagnostic and clinical decision support in companion animals: a systematic review of CNN- and LSTM-based approaches",
@@ -2478,7 +2565,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N131 — Fichamento — DL diagnostic support companion animals.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1–19 (pp. 1–7 em .claude/cache_extracao/N131_extraido.txt e pp. 7–19 conferidas diretamente no PDF integral)"
  },
  {
   "titulo": "GCAESeg: Grouped Channel Attention Enhanced network for thyroid nodule segmentation in ultrasound images",
@@ -2499,7 +2589,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N132 — Fichamento — GCAESeg thyroid nodule segmentation US.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1-6 do PDF (108-113 impressas)"
  },
  {
   "titulo": "Physics-Informed Neural Networks with Embedded Shape Priors for Ultrasound Image Segmentation",
@@ -2520,7 +2613,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N133 — Fichamento — PINNs with Shape Priors for US Segmentation.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1–5 (de 5)"
  },
  {
   "titulo": "Lightweight image segmentation for echocardiography",
@@ -2541,7 +2637,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N134 — Fichamento — Lightweight segmentation for echocardiography.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1–4 (PDF integral)"
  },
  {
   "titulo": "Mamba based anisotropic diffusion model for speckle noise reduction in ultrasound images",
@@ -2562,7 +2661,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N135 — Fichamento — Mamba anisotropic diffusion US despeckling.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1–9 (de 11 no PDF; texto extraído sem lista de referências)"
  },
  {
   "titulo": "Lightweight Mamba Model for 3D Tumor Segmentation in Automated Breast Ultrasounds",
@@ -2583,7 +2685,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N136 — Fichamento — LightSegMamba 3D tumor segmentation ABUS.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1-17 (de 19 do PDF; pp. 18-19 de referências não extraídas)"
  },
  {
   "titulo": "MCBL-UNet: A Hybrid Mamba-CNN Boundary Enhanced Light-weight UNet for Placenta Ultrasound Image Segmentation",
@@ -2604,7 +2709,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N137 — Fichamento — MCBL-UNet placenta US segmentation.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1–11 (11 de 12 páginas do PDF extraídas; p. 12 de referências omitida no cache)"
  },
  {
   "titulo": "MSL-Net: A lightweight self-supervised multi-task framework for IoMT-enabled medical image segmentation and landmark localization",
@@ -2625,7 +2733,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N138 — Fichamento — MSL-Net self-supervised multi-task.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1–11 (de 12 no PDF; p. 12 de referências ausente no cache)"
  },
  {
   "titulo": "Portable Ultrasound Bladder Volume Measurement Over Entire Volume Range Using a Deep Learning Artificial Intelligence Model in a Selected Cohort: A Proof of Principle Study",
@@ -2646,7 +2757,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N139 — Fichamento — Portable Ultrasound Bladder Volume AI.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1–6 de 7 (pp. impressas 1238–1242 confirmadas; p. 6 corresponde a 1243 por sequência de 1238–1244; p. 7/1244 de referências não extraída)"
  },
  {
   "titulo": "PSF-SRDN: Point Spread Function-Aware Speckle Reducing Diffusion Network",
@@ -2667,7 +2781,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N140 — Fichamento — PSF-SRDN speckle reducing diffusion.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1–6 (texto integral e referências)"
  },
  {
   "titulo": "Naka-SAM: A Cognition-Inspired Framework with Nakagami Prior for Ultrasound Segmentation",
@@ -2688,7 +2805,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N141 — Fichamento — Naka-SAM Nakagami Prior US Segmentation.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1–8 (de 8; pp. impressas 1529–1534 nas pp. 2–7 do PDF)"
  },
  {
   "titulo": "Robust and Label-Efficient Adrenal Gland Segmentation in Abdominal CT",
@@ -2709,7 +2829,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N142 — Fichamento — Adrenal Gland Segmentation in Abdominal CT.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1–4 (PDF)"
  },
  {
   "titulo": "MedSAM2: Segment Anything in 3D Medical Images and Videos",
@@ -2730,7 +2853,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N143 — Fichamento — MedSAM2 3D Medical Images and Videos.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1-12 (de 13; p. 13 não incluída na extração)"
  },
  {
   "titulo": "SegProtoNet: a two-stage deep learning framework for SCC-defined mastitis classification using teat ultrasonograms in buffalo",
@@ -2751,7 +2877,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N144 — Fichamento — SegProtoNet teat ultrasound mastitis.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1-16 (de 19 no PDF; pp. 17-19 com referências não incluídas no cache)"
  },
  {
   "titulo": "Training-Free Breast Ultrasound Image Segmentation With Retrieval-Based SAM2",
@@ -2772,7 +2901,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N145 — Fichamento — TFSeg SAM2 em US de mama.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1-11 do PDF (pp. 911-921 impressas; p. 12 do PDF não incluída no extrato)"
  },
  {
   "titulo": "TransUNet: Rethinking the U-Net architecture design for medical image segmentation through the lens of transformers",
@@ -2793,7 +2925,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N146 — Fichamento — TransUNet rethinking U-Net transformers.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1-10 (de 10 no PDF; referências bibliográficas omitidas no recorte extraído)"
  },
  {
   "titulo": "Unified Medical Image Segmentation with State Space Modeling Snake",
@@ -2814,7 +2949,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N147 — Fichamento — Unified Medical Image Segmentation Snake.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1–9 (de 12 no PDF; pp. 10–12 omitidas na extração limpa)"
  },
  {
   "titulo": "UniUltra: Interactive Parameter-Efficient SAM2 for Universal Ultrasound Segmentation",
@@ -2835,7 +2973,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N148 — Fichamento — UniUltra Interactive SAM2 for Ultrasound.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1–11 do PDF (impr. 8876–8886; p. 12 do PDF não consta no cache)"
  },
  {
   "titulo": "Use of a three-dimensional ultrasound device for noninvasive urine bladder volume measurement in dogs and cats",
@@ -2856,7 +2997,10 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N149 — Fichamento — 3D ultrasound bladder volume in dogs and cats.md",
-  "fichamento_data": "2026-12-19"
+  "fichamento_data": "2026-12-19",
+  "ia_fichamento_confirmada": true,
+  "ia_fichamento_data_registro": "2026-12-19",
+  "ia_fichamento_cobertura": "1-7 (de 8 no PDF)"
  },
  {
   "titulo": "Diagnosticando a cistite idiopática felina: Revisão",

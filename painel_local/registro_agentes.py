@@ -1,6 +1,9 @@
 """Integra evidências existentes de leitura comentada, sem criar eventos ou datas."""
 from collections import Counter
 from pathlib import Path
+import hashlib
+import json
+from datetime import datetime
 
 from acervo_ativo import codigos_ativos
 from leitura_comentada import _carregar_js, ler_comentarios
@@ -36,4 +39,39 @@ def integrar(saida, cofre, site):
                      ia_agentes_origem="Leitura/Leitura comentada IA/" + codigo + ".json",
                      ia_agentes_data="",
                      ia_agentes_ressalvas=bool(item.get("nao_confirmado") or item.get("divergencias_fichamento")))
+    return avisos
+
+
+def integrar_fichamentos(saida, cofre, site):
+    """Importa a auditoria local dos logs; nunca publica sessões ou transcrições."""
+    arquivo = cofre.raiz / "Leitura" / "Registros agentes conferidos.json"
+    if not arquivo.exists():
+        return []
+    dados = json.loads(arquivo.read_text(encoding="utf-8"))
+    if dados.get("schema_version") != 1:
+        raise ValueError("Versão desconhecida dos registros conferidos")
+    registros = dados.get("registros", [])
+    contagem = Counter(str(x.get("codigo", "")) for x in registros)
+    ativos = codigos_ativos(site, cofre.raiz)
+    avisos = []
+    for item in registros:
+        codigo = str(item.get("codigo", ""))
+        linha = next((x for x in saida if x["codigo"] == codigo), None)
+        if codigo not in ativos or linha is None or not linha.get("fichamento_confirmado"):
+            continue
+        ficha = cofre.raiz / "Fichamentos" / str(item.get("fichamento", ""))
+        valido = (contagem[codigo] == 1 and item.get("confirmado") is True
+                  and item.get("etapas_leitura") and item.get("resultados_leitura")
+                  and len(item.get("transcript_sha256", "")) == 64
+                  and ficha.parent == cofre.raiz / "Fichamentos" and ficha.is_file())
+        if not valido or hashlib.sha256(ficha.read_bytes()).hexdigest() != item.get("fichamento_sha256"):
+            avisos.append(f"{codigo}: evidência ausente, duplicada ou fichamento alterado")
+            continue
+        try:
+            data = datetime.fromisoformat(item["data_registro"].replace("Z", "+00:00")).date().isoformat()
+        except (KeyError, ValueError, TypeError):
+            avisos.append(f"{codigo}: data do registro inválida")
+            continue
+        linha.update(ia_fichamento_confirmada=True, ia_fichamento_data_registro=data,
+                     ia_fichamento_cobertura=item.get("paginas_declaradas") or "NÃO CONFIRMADO")
     return avisos

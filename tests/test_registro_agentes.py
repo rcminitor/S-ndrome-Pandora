@@ -1,4 +1,6 @@
 import copy
+import json
+import hashlib
 import sys
 import tempfile
 import unittest
@@ -6,10 +8,35 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "painel_local"))
-from registro_agentes import integrar
+from registro_agentes import integrar, integrar_fichamentos
 
 
 class RegistroAgentes(unittest.TestCase):
+    def test_auditoria_preserva_humano_e_rejeita_ficha_alterada(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = Path(tmp)
+            (r/'Leitura').mkdir()
+            (r/'Fichamentos').mkdir()
+            f = r/'Fichamentos'/'N102.md'
+            f.write_text('fichamento', encoding='utf-8')
+            item = dict(codigo='N102', confirmado=True, etapas_leitura=[1], resultados_leitura=[{'step':2}], transcript_sha256='a'*64, fichamento=f.name, fichamento_sha256=hashlib.sha256(f.read_bytes()).hexdigest(), data_registro='2026-12-19T22:10:00Z', paginas_declaradas='1–10; referências ausentes')
+            arq = r/'Leitura'/'Registros agentes conferidos.json'
+            arq.write_text(json.dumps({'schema_version':1,'registros':[item]}),encoding='utf-8')
+            base = dict(codigo='N102',fichamento_confirmado=True,eu_li='2026-12-19',eu_li_estado='parte',eu_li_paginas='1–3',relevantes=None)
+            saida = [copy.deepcopy(base)]
+            with patch('registro_agentes.codigos_ativos',return_value={'N102'}):
+                self.assertEqual(integrar_fichamentos(saida,Mock(raiz=r),r),[])
+                self.assertEqual(integrar_fichamentos(saida,Mock(raiz=r),r),[])
+                self.assertEqual(len(saida),1)
+                for k,v in base.items(): self.assertEqual(saida[0][k],v)
+                self.assertEqual(saida[0]['ia_fichamento_data_registro'],'2026-12-19')
+                self.assertNotIn('sessao',saida[0])
+                self.assertNotIn('transcript_sha256',saida[0])
+                f.write_text('alterado',encoding='utf-8')
+                nova = [copy.deepcopy(base)]
+                self.assertTrue(integrar_fichamentos(nova,Mock(raiz=r),r))
+                self.assertNotIn('ia_fichamento_confirmada',nova[0])
+
     def test_uniao_idempotente_sem_modificar_marcacoes_ou_inventar_dados(self):
         with tempfile.TemporaryDirectory() as tmp:
             site = Path(tmp)
