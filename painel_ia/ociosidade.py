@@ -9,6 +9,8 @@ class _LASTINPUTINFO(ctypes.Structure):
 
 def minutos_sem_entrada() -> float:
     """Minutos desde o último teclado/mouse da sessão atual (Windows). Sem sessão, devolve 0."""
+    if not hasattr(ctypes, "windll"):
+        return 0.0
     info = _LASTINPUTINFO()
     info.cbSize = ctypes.sizeof(info)
     if not ctypes.windll.user32.GetLastInputInfo(ctypes.byref(info)):
