@@ -319,7 +319,7 @@ def listar_pdfs(raiz: Path, rotulo: str) -> list[dict]:
             "nome": pdf.stem,
             "pasta": rel.parent.as_posix() if str(rel.parent) != "." else "",
             "kb": round(pdf.stat().st_size / 1024),
-            "leitura": pdf.with_name(pdf.stem + ".leitura.md").exists(),
+            "leitura": pdf.with_name(pdf.stem + ".leitura.md").exists() or bool(REG.versoes(pdf.stem)),
             "traducao": pdf.with_name(pdf.stem + ".traducao.md").exists(),
             "traducao_pdf": trads.get(pdf.stem),
             "citado": " - citados" in str(rel.parent),
@@ -528,6 +528,10 @@ def ver_leitura():
     pdf = resolver_id(request.args["id"])
     versao = request.args.get("versao")
     md = REG.arquivo_versao(pdf.stem, versao) if versao else pdf.with_name(pdf.stem + ".leitura.md")
+    if (not md or not md.exists()) and not versao:
+        versoes = REG.versoes(pdf.stem)
+        if versoes:
+            md = REG.arquivo_versao(pdf.stem, versoes[0])
     if not md or not md.exists():
         abort(404)
     return markdown.markdown(md.read_text(encoding="utf-8"), extensions=["extra", "sane_lists"])
