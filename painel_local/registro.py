@@ -268,6 +268,8 @@ class Registro:
                 linha.update(fichamento_confirmado=True,
                              fichamento_arquivo=ficha["arquivo"],
                              fichamento_data=ficha["data"])
+            from registro_agentes import integrar
+            self.avisos_agentes = integrar(saida, self.cofre, self.raiz_site)
         return sorted(saida, key=lambda x: x["eu_li"] or x["ia_inicio"], reverse=True)
 
     def sincronizar_inventario_site(self) -> bool:

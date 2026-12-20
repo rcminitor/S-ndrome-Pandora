@@ -19,7 +19,11 @@ window.DADOS_LEITURAS = [
   "pdf": "02_SMALL ADRENAL GLANDS IN CATS WITH FELINE INTERSTITIAL",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "50 — Fichamento — Small adrenal glands in cats with FIC.md",
-  "fichamento_data": "2026-09-26"
+  "fichamento_data": "2026-09-26",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/50.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Stress in owned cats: behavioural changes and welfare implications",
@@ -40,7 +44,11 @@ window.DADOS_LEITURAS = [
   "pdf": "01_Stress in owned cats_behavioural",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "S4 — Fichamento — Stress in owned cats.md",
-  "fichamento_data": "2026-09-26"
+  "fichamento_data": "2026-09-26",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/S4.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "From FUS to Pandora syndrome: Where are we, how did we get here, and where to now?",
@@ -61,7 +69,11 @@ window.DADOS_LEITURAS = [
   "pdf": "01_Buffington_2014_FUS_to_Pandora_copia_EuropePMC",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "51 — Fichamento — From FUS to Pandora syndrome.md",
-  "fichamento_data": "2026-09-05"
+  "fichamento_data": "2026-09-05",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/51.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Síndrome de Pandora: aspectos psiconeuroendócrinos",
@@ -82,7 +94,11 @@ window.DADOS_LEITURAS = [
   "pdf": "06_Síndrome de Pandora",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N31 — Fichamento — Aspectos psiconeuroendócrinos da Síndrome de Pandora.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N31.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "The Expanding Role of Artificial Intelligence in Companion Animal Care: A Systematic Review",
@@ -103,7 +119,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "1 — Fichamento — The Expanding Role of AI in Companion Animal Care.md",
-  "fichamento_data": "2026-09-26"
+  "fichamento_data": "2026-09-26",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/1.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Ethical considerations of artificial intelligence in veterinary medicine decision-making",
@@ -124,7 +144,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "11 — Fichamento — Ethical AI veterinary decisions.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/11.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": false
  },
  {
   "titulo": "The unmet potential of artificial intelligence in veterinary medicine",
@@ -145,7 +169,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "13 — Fichamento — The unmet potential of AI in veterinary medicine.md",
-  "fichamento_data": "2026-10-03"
+  "fichamento_data": "2026-10-03",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/13.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Meow-Omni 1: A Multimodal Large Language Model for Feline Ethology",
@@ -166,7 +194,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "14 — Fichamento — Meow-Omni 1.md",
-  "fichamento_data": "2026-09-26"
+  "fichamento_data": "2026-09-26",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/14.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "2025 iCatCare consensus guidelines on the diagnosis and management of lower urinary tract diseases in cats",
@@ -187,7 +219,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "15 — Fichamento — iCatCare 2025 guidelines LUT diseases in cats.md",
-  "fichamento_data": "2026-10-03"
+  "fichamento_data": "2026-10-03",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/15.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Understanding the current evidence base for the commonly recommended management strategies for recurrent feline idiopathic cystitis: a systematic review",
@@ -208,7 +244,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "16 — Fichamento — Evidence base management of recurrent FIC.md",
-  "fichamento_data": "2026-09-26"
+  "fichamento_data": "2026-09-26",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/16.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Prevalence, Risk Factors, Pathophysiology, Potential Biomarkers and Management of Feline Idiopathic Cystitis: An Update Review",
@@ -229,7 +269,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "17 — Fichamento — FIC update review.md",
-  "fichamento_data": "2026-09-26"
+  "fichamento_data": "2026-09-26",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/17.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "",
@@ -250,7 +294,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "19 — Fichamento — Idiopathic Cystitis Beyond LUT.md",
-  "fichamento_data": "2026-09-26"
+  "fichamento_data": "2026-09-26",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/19.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Artificial intelligence is beginning to create value for selected small animal veterinary applications while remaining immature for others",
@@ -271,7 +319,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "2 — Fichamento — AI maturity in small animal veterinary medicine.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/2.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "The adoption paradox for veterinary professionals in China: high use of artificial intelligence despite low familiarity",
@@ -292,7 +344,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "20 — Fichamento — AI adoption paradox China.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/20.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": false
  },
  {
   "titulo": "Feline Idiopathic Cystitis: Pathogenesis, Histopathology and Comparative Potential",
@@ -313,7 +369,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "21 — Fichamento — Patogênese e histopatologia da FIC.md",
-  "fichamento_data": "2026-09-30"
+  "fichamento_data": "2026-09-30",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/21.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "No viable bacterial communities reside in the urinary bladder of cats with feline idiopathic cystitis",
@@ -334,7 +394,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "24 — Fichamento — Comunidades bacterianas viáveis na FIC.md",
-  "fichamento_data": "2026-09-30"
+  "fichamento_data": "2026-09-30",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/24.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Advanced precision veterinary technologies and smart boluses: Innovations in drug delivery, health monitoring, and future perspectives",
@@ -355,7 +419,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "25 — Fichamento — Advanced precision veterinary technologies smart boluses.md",
-  "fichamento_data": "2026-09-26"
+  "fichamento_data": "2026-09-26",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/25.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Caracterização e análise comparativa do perfil do microbioma bacteriano urinário em gatos saudáveis e gatos com cistite idiopática felina.",
@@ -376,7 +444,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "26 — Fichamento — Urinary microbiome in healthy cats and FIC.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/26.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Serum and Urine Nerve Growth Factor and Glycosaminoglycan Levels in Obstructive and Non-Obstructive Feline Urolithiasis and Interstitial Cystitis",
@@ -397,7 +469,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "27 — Fichamento — Serum urine NGF GAG in FLUTD.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/27.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Subclinical bacteriuria and pyuria in companion animals without signs of lower urinary tract disease: prevalence and associations in a prospective cross-sectional study using multimodal analytics",
@@ -418,7 +494,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "28 — Fichamento — Subclinical bacteriuria pyuria companion animals.md",
-  "fichamento_data": "2026-10-03"
+  "fichamento_data": "2026-10-03",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/28.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "International Society for Companion Animal Infectious Diseases (ISCAID) guidelines for the diagnosis and management of bacterial urinary tract infections in dogs and cats",
@@ -439,7 +519,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "29 — Fichamento — ISCAID bacterial UTI guidelines.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/29.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Artificial intelligence and companion animals: Perspectives on digital healthcare for dogs, cats, and pet ownership",
@@ -460,7 +544,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "3 — Fichamento — AI and digital healthcare companion animals.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/3.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Estresse em gatos domésticos: impacto do ambiente urbano na saúde física e comportamental",
@@ -481,7 +569,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "30 — Fichamento — Estresse em gatos domésticos ambiente urbano.md",
-  "fichamento_data": "2026-09-26"
+  "fichamento_data": "2026-09-26",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/30.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Risk factors and clinical presentation of cats with feline idiopathic cystitis",
@@ -502,7 +594,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "34 — Fichamento — Risk factors and clinical presentation FIC.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/34.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Flt3L, a Cytokine and Growth Factor, Is Reduced in the Urine of Felines With Interstitial Cystitis",
@@ -523,7 +619,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "37 — Fichamento — Flt3L urine biomarker FIC.md",
-  "fichamento_data": "2026-10-03"
+  "fichamento_data": "2026-10-03",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/37.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "The role of sensors, big data and machine learning in modern animal farming",
@@ -544,7 +644,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "38 — Fichamento — Sensors big data and ML animal farming.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/38.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Anna: an open-source platform for real-time integration of machine learning classifiers with veterinary electronic health records",
@@ -565,7 +669,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "4 — Fichamento — Anna open-source platform ML classifiers EHR.md",
-  "fichamento_data": ""
+  "fichamento_data": "",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/4.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Feline Idiopathic Cystitis",
@@ -586,7 +694,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "40 — Fichamento — Feline Idiopathic Cystitis (VCNA 2015).md",
-  "fichamento_data": "2026-09-26"
+  "fichamento_data": "2026-09-26",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/40.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Low-dose radiation therapy for idiopathic or interstitial cystitis in male cats",
@@ -607,7 +719,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "41 — Fichamento — Low-dose RT for FIC in male cats.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/41.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Changing Paradigms of Feline Idiopathic Cystitis",
@@ -628,7 +744,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "43 — Fichamento — Changing Paradigms of Feline Idiopathic Cystitis.md",
-  "fichamento_data": "2026-09-26"
+  "fichamento_data": "2026-09-26",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/43.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Diagnosis and Management of Pseudomembranous Cystitis in Cat: A Case Report and Review of Literature",
@@ -649,7 +769,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "47 — Fichamento — Pseudomembranous cystitis in cat case report.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/47.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Association between behavioral factors and recurrence rate in cats with feline “idiopathic” cystitis",
@@ -670,7 +794,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "49 — Fichamento — Behavioral factors and recurrence in FIC.md",
-  "fichamento_data": "2026-09-26"
+  "fichamento_data": "2026-09-26",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/49.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Remote Vital Sensing in Clinical Veterinary Medicine: A Comprehensive Review of Recent Advances, Accomplishments, Challenges, and Future Perspectives",
@@ -691,7 +819,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "5 — Fichamento — Remote vital sensing in veterinary medicine.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/5.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Neutrophil-to-Lymphocyte Ratio as a Promising Non-Invasive Biomarker for Diagnosis of Feline Idiopathic Cystitis in Cats",
@@ -712,7 +844,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "52 — Fichamento — NLR biomarker diagnosis FIC.md",
-  "fichamento_data": "2026-09-28"
+  "fichamento_data": "2026-09-28",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/52.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Sickness behaviors in response to unusual external events in healthy cats and cats with feline interstitial cystitis",
@@ -733,7 +869,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "53 — Fichamento — Sickness behaviors in response to unusual external events.md",
-  "fichamento_data": "2026-09-05"
+  "fichamento_data": "2026-09-05",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/53.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Evaluation of the effects of stress in cats with idiopathic cystitis",
@@ -754,7 +894,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "54 — Fichamento — Effects of stress in cats with FIC.md",
-  "fichamento_data": "2026-09-26"
+  "fichamento_data": "2026-09-26",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/54.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "The Use of Triaxial Accelerometers and Machine Learning Algorithms for Behavioural Identification in Domestic Cats (Felis Catus): A Validation Study",
@@ -775,7 +919,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "55 — Fichamento — Triaxial Accelerometers ML Behavioural Identification Cats.md",
-  "fichamento_data": "2026-09-26"
+  "fichamento_data": "2026-09-26",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/55.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Cat and Dog Behavior Recognition Method Using Deep Learning Approach Based on Inertial Measurement Unit Sensor Data",
@@ -796,7 +944,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "57 — Fichamento — Cat and Dog Behavior Recognition IMU.md",
-  "fichamento_data": "2026-09-28"
+  "fichamento_data": "2026-09-28",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/57.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Ultrasonographic appearance of adrenal glands in healthy and sick cats",
@@ -817,7 +969,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "58 — Fichamento — Ultrasonographic appearance adrenal glands healthy sick cats.md",
-  "fichamento_data": "2026-10-02"
+  "fichamento_data": "2026-10-02",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/58.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Ultrasonographic evaluation of adrenal gland size in two body weight categories of healthy adult cats",
@@ -838,7 +994,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "59 — Fichamento — Ultrasonographic evaluation adrenal size body weight cats.md",
-  "fichamento_data": "2026-10-02"
+  "fichamento_data": "2026-10-02",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/59.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Review of applications of deep learning in veterinary diagnostics and animal health",
@@ -859,7 +1019,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "6 — Fichamento — Deep learning in veterinary diagnostics.md",
-  "fichamento_data": "2026-09-26"
+  "fichamento_data": "2026-09-26",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/6.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Iatrogenic adrenal atrophy following oral corticotherapy is not reliably identified ultrasonographically in cats",
@@ -880,7 +1044,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "60 — Fichamento — Atrofia adrenal iatrogênica em gatos.md",
-  "fichamento_data": "2026-10-02"
+  "fichamento_data": "2026-10-02",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/60.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Adrenal function in cats with hyperthyroidism",
@@ -901,7 +1069,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "61 — Fichamento — Adrenal function in cats with hyperthyroidism.md",
-  "fichamento_data": "2026-10-02"
+  "fichamento_data": "2026-10-02",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/61.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Weakly Supervised Detection of Pheochromocytomas and Paragangliomas in CT using Noisy Data",
@@ -922,7 +1094,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "63 — Fichamento — Weakly supervised detection of pheochromocytoma CT.md",
-  "fichamento_data": "2026-10-02"
+  "fichamento_data": "2026-10-02",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/63.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Histological classification of canine and feline lymphoma using a modular approach based on deep learning and advanced image processing",
@@ -943,7 +1119,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "64 — Fichamento — DL classification lymphoma canine feline histopathology.md",
-  "fichamento_data": "2026-10-02"
+  "fichamento_data": "2026-10-02",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/64.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Lower Urinary Tract Cancer",
@@ -964,7 +1144,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "69 — Fichamento — Lower urinary tract cancer.md",
-  "fichamento_data": "2026-09-30"
+  "fichamento_data": "2026-09-30",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/69.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": false
  },
  {
   "titulo": "Artificial intelligence in veterinary and animal science: applications, challenges, and future prospects",
@@ -985,7 +1169,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "7 — Fichamento — AI veterinary and animal science.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/7.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Urinalysis",
@@ -1006,7 +1194,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "70 — Fichamento — Urinalysis.md",
-  "fichamento_data": "2026-09-30"
+  "fichamento_data": "2026-09-30",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/70.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": false
  },
  {
   "titulo": "Urinary Tract Infections: Treatment/Comparative Therapeutics",
@@ -1027,7 +1219,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "71 — Fichamento — Infecções urinárias e terapêutica.md",
-  "fichamento_data": "2026-09-30"
+  "fichamento_data": "2026-09-30",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/71.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Castração e Bem-Estar Felino",
@@ -1048,7 +1244,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "72 — Fichamento — Castração e Bem-Estar Felino.md",
-  "fichamento_data": "2026-09-30"
+  "fichamento_data": "2026-09-30",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/72.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Relatório de Estágio Curricular Obrigatório: Clínica Médica de Pequenos Animais",
@@ -1069,7 +1269,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "73 — Fichamento — Estágio clínica pequenos animais.md",
-  "fichamento_data": "2026-10-02"
+  "fichamento_data": "2026-10-02",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/73.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Micturition Disorders",
@@ -1090,7 +1294,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "74 — Fichamento — Micturition Disorders.md",
-  "fichamento_data": "2026-10-03"
+  "fichamento_data": "2026-10-03",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/74.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Complementary and Integrative Therapies for Lower Urinary Tract Diseases",
@@ -1111,7 +1319,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "75 — Fichamento — Complementary and Integrative Therapies for LUTD.md",
-  "fichamento_data": "2026-10-03"
+  "fichamento_data": "2026-10-03",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/75.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Cystoscopy in Dogs and Cats",
@@ -1132,7 +1344,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "76 — Fichamento — Cystoscopy in Dogs and Cats.md",
-  "fichamento_data": "2026-10-03"
+  "fichamento_data": "2026-10-03",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/76.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Interventional Urology",
@@ -1153,7 +1369,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "77 — Fichamento — Interventional Urology.md",
-  "fichamento_data": "2026-10-03"
+  "fichamento_data": "2026-10-03",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/77.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Congenital Diseases of the Lower Urinary Tract",
@@ -1174,7 +1394,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "78 — Fichamento — Congenital Diseases of the Lower Urinary Tract.md",
-  "fichamento_data": "2026-10-03"
+  "fichamento_data": "2026-10-03",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/78.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Diagnostic Imaging of Lower Urinary Tract Disease",
@@ -1195,7 +1419,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "79 — Fichamento — Diagnostic Imaging of Lower Urinary Tract Disease.md",
-  "fichamento_data": "2026-10-03"
+  "fichamento_data": "2026-10-03",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/79.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Applications and Considerations of Artificial Intelligence in Veterinary Sciences: A Narrative Review",
@@ -1216,7 +1444,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "8 — Fichamento — Applications and Considerations of AI in Veterinary Sciences.md",
-  "fichamento_data": "2026-10-03"
+  "fichamento_data": "2026-10-03",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/8.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Urolithiasis",
@@ -1237,7 +1469,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "80 — Fichamento — Urolithiasis.md",
-  "fichamento_data": "2026-10-03"
+  "fichamento_data": "2026-10-03",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/80.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "The potential application of artificial intelligence in veterinary clinical practice and biomedical research",
@@ -1258,7 +1494,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "9 — Fichamento — AI in veterinary clinical practice and research.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/9.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Maximum Likelihood from Incomplete Data via the EM Algorithm",
@@ -1279,7 +1519,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "M1 — Fichamento — Algoritmo EM (Dempster 1977).md",
-  "fichamento_data": "2026-12-10"
+  "fichamento_data": "2026-12-10",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/M1.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Verification of forecasts expressed in terms of probability",
@@ -1300,7 +1544,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "M2 — Fichamento — Escore de Brier (Brier 1950).md",
-  "fichamento_data": "2026-12-10"
+  "fichamento_data": "2026-12-10",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/M2.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Use of Brier score to assess binary predictions",
@@ -1321,7 +1569,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "M3 — Fichamento — Carta sobre escore de Brier.md",
-  "fichamento_data": "2026-12-11"
+  "fichamento_data": "2026-12-11",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/M3.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Inference and missing data",
@@ -1342,7 +1594,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "M4 — Fichamento — Rubin 1976 (ausência de dados).md",
-  "fichamento_data": "2026-12-10"
+  "fichamento_data": "2026-12-10",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/M4.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Dealing with label switching in mixture models",
@@ -1363,7 +1619,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "M5 — Fichamento — Label switching (Stephens 2000).md",
-  "fichamento_data": "2026-12-11"
+  "fichamento_data": "2026-12-11",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/M5.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "On Calibration of Modern Neural Networks",
@@ -1384,7 +1644,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "M6 — Fichamento — Calibração de redes neurais (Guo 2017).md",
-  "fichamento_data": "2026-12-11"
+  "fichamento_data": "2026-12-11",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/M6.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "The No-U-Turn Sampler: adaptively setting path lengths in Hamiltonian Monte Carlo",
@@ -1405,7 +1669,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "M7 — Fichamento — NUTS (Hoffman e Gelman 2014).md",
-  "fichamento_data": "2026-12-11"
+  "fichamento_data": "2026-12-11",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/M7.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Practical Bayesian model evaluation using leave-one-out cross-validation and WAIC",
@@ -1426,7 +1694,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "M8 — Fichamento — LOO-CV e WAIC (Vehtari 2017).md",
-  "fichamento_data": "2026-12-11"
+  "fichamento_data": "2026-12-11",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/M8.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Owner-reported experiences of transitioning cats from outdoor to indoor living",
@@ -1447,7 +1719,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N02 — Fichamento — Transitioning cats indoors.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N02.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Artificial intelligence in animal anatomy: Exploring the technologies, applications, benefits, and challenges",
@@ -1468,7 +1744,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N04 — Fichamento — AI in animal anatomy.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N04.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Stress, enrichment and the welfare of domestic cats in rescue shelters",
@@ -1489,7 +1769,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N100 — Fichamento — Estresse enriquecimento e bem-estar gatos abrigo.md",
-  "fichamento_data": "2026-12-18"
+  "fichamento_data": "2026-12-18",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N100.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Effects of stressors on the behavior and physiology of domestic cats",
@@ -1510,7 +1794,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N101 — Fichamento — Effects of stressors on behavior and physiology of cats.md",
-  "fichamento_data": "2026-12-18"
+  "fichamento_data": "2026-12-18",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N101.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "IEU-Net: Sequence learning of internal texture and external morphology for sonographic kidney segmentation",
@@ -1909,7 +2197,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N12 — Fichamento — Citocinas e inflamação em IC BPS.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N12.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "A wall tracking method to estimate ejection fraction from the parasternal long axis view in point of care ultrasound",
@@ -2140,7 +2432,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N13 — Fichamento — Semelhanças entre DITUIF e CI.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N13.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Artificial intelligence models for point-of-care ultrasound diagnostics in dogs",
@@ -2581,7 +2877,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N15 — Fichamento — Diagnosticando a cistite idiopática felina.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N15.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Exploring Viewer Perceptions of Videos Depicting Cat-Dissented “Play” and Their Potential to Contribute to Harmful Interactions",
@@ -2602,7 +2902,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N17 — Fichamento — Percepções de brincadeira recusada por gatos.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N17.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Manejo Cat Friendly: implementação e avaliação em hospital veterinário sobre a percepção de médicos veterinários, graduandos e tutores",
@@ -2623,7 +2927,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N20 — Fichamento — Manejo Cat Friendly em hospital veterinário.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N20.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Interstitial Cystitis/Bladder Pain Syndrome (IC/BPS) Diagnosis: Current Limitations and a Pragmatic Clinical Diagnostic Definition",
@@ -2644,7 +2952,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N21 — Fichamento — Diagnóstico pragmático de IC BPS.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N21.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Cistite intersticial",
@@ -2665,7 +2977,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N22 — Fichamento — Cistite intersticial humana PROCLIM.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N22.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Parâmetros clínicos e biomarcadores sistêmicos e teciduais da resposta inflamatória em gatos com perda da integridade das mucosas oral, intestinal e uretral",
@@ -2686,7 +3002,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N23 — Fichamento — Biomarcadores inflamatórios em gatos.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N23.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Síndrome de Pandora: Muito Além da Cistite",
@@ -2707,7 +3027,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N25 — Fichamento — Síndrome de Pandora muito além da cistite.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N25.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Artificial Intelligence in Veterinary Education: Preparing the Workforce for Clinical Applications in Diagnostics and Animal Health",
@@ -2728,7 +3052,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N28 — Fichamento — IA na educação veterinária.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N28.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Seen but overlooked: animals as stakeholders in AI ethics discourses",
@@ -2749,7 +3077,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N29 — Fichamento — Animais como stakeholders na ética de IA.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N29.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Feline Uroepithelial Cell Culture as a Novel Model of Idiopathic Cystitis: Investigations on the Effects of Norepinephrine on Inflammatory Response, Oxidative Stress, and Barrier Function",
@@ -2770,7 +3102,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N33 — Fichamento — Uroepithelial cell culture norepinephrine FIC.md",
-  "fichamento_data": "2026-09-28"
+  "fichamento_data": "2026-09-28",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N33.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Molecular effects of intermittent stress on primary feline uroepithelial cell culture as an in vitro model of feline idiopathic cystitis",
@@ -2791,7 +3127,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N34 — Fichamento — Intermittent stress uroepithelial FIC in vitro.md",
-  "fichamento_data": "2026-09-28"
+  "fichamento_data": "2026-09-28",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N34.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Epidemiological study of feline idiopathic cystitis in Seoul, South Korea",
@@ -2812,7 +3152,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N36 — Fichamento — Epidemiological study FIC Seoul South Korea.md",
-  "fichamento_data": "2026-09-28"
+  "fichamento_data": "2026-09-28",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N36.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "A prospective randomized study of efficacy of 2 treatment protocols in preventing recurrence of clinical signs in 51 male cats with obstructive idiopathic cystitis",
@@ -2833,7 +3177,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N40 — Fichamento — Randomized study meloxicam preventing recurrence FIC.md",
-  "fichamento_data": "2026-09-28"
+  "fichamento_data": "2026-09-28",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N40.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Recurrent episodes of feline lower urinary tract disease with different causes: possible clinical implications",
@@ -2854,7 +3202,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N42 — Fichamento — Recurrent FLUTD different causes.md",
-  "fichamento_data": "2026-09-28"
+  "fichamento_data": "2026-09-28",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N42.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Feline idiopathic cystitis: current understanding of pathophysiology and management",
@@ -2875,7 +3227,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N45 — Fichamento — FIC fisiopatologia e manejo.md",
-  "fichamento_data": "2026-09-29"
+  "fichamento_data": "2026-09-29",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N45.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "CATastrophic myths part 1: Common misconceptions about the social behavior of domestic cats and implications for their health, welfare, and management",
@@ -2896,7 +3252,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N48 — Fichamento — CATastrophic myths part 1 social behavior.md",
-  "fichamento_data": "2026-10-03"
+  "fichamento_data": "2026-10-03",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N48.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "CATastrophic myths part 2: Common misconceptions about the environmental, nutritional, and genetic management of domestic cats and their welfare implications",
@@ -2917,7 +3277,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N49 — Fichamento — CATastrophic myths part 2 management.md",
-  "fichamento_data": "2026-10-03"
+  "fichamento_data": "2026-10-03",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N49.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Paws and Predictions: Interpreting Intraspecific Cat Social Interactions through Facial Signals",
@@ -2938,7 +3302,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N50 — Fichamento — Human perceptions cat-cat facial signals.md",
-  "fichamento_data": "2026-10-03"
+  "fichamento_data": "2026-10-03",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N50.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "The impact of nutrition on selected aspects of domestic cat behavior — a literature review",
@@ -2959,7 +3327,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N51 — Fichamento — Nutrition and cat behavior review Bakowski.md",
-  "fichamento_data": "2026-10-03"
+  "fichamento_data": "2026-10-03",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N51.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Detection of multidrug resistance and extended-spectrum/plasmid-mediated AmpC beta-lactamase genes in Enterobacteriaceae isolates from diseased cats in Italy",
@@ -2980,7 +3352,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N53 — Fichamento — Multidrug resistance Enterobacteriaceae cats Italy.md",
-  "fichamento_data": "2026-10-03"
+  "fichamento_data": "2026-10-03",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N53.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Preface: Urology: It's Gold for a Reason!",
@@ -3001,7 +3377,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N54 — Fichamento — Preface Urology Its Gold for a Reason.md",
-  "fichamento_data": "2026-10-03"
+  "fichamento_data": "2026-10-03",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N54.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Avaliação de proteinúria e hipertensão arterial em gatos jovens e adultos clinicamente saudáveis",
@@ -3022,7 +3402,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N57 — Fichamento — Proteinuria hipertensao gatos saudaveis Lusofona.md",
-  "fichamento_data": "2026-10-03"
+  "fichamento_data": "2026-10-03",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N57.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Clinical study of lower urinary tract disease of domestic cats of São Paulo",
@@ -3043,7 +3427,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N58 — Fichamento — Estudo clínico DTUI felina SP.md",
-  "fichamento_data": "2026-12-07"
+  "fichamento_data": "2026-12-07",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N58.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Histopatologia e morfometria da bexiga de gatos com doença idiopática do trato urinário inferior",
@@ -3064,7 +3452,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N59 — Fichamento — Histopatologia vesical em DITUI.md",
-  "fichamento_data": "2026-12-07"
+  "fichamento_data": "2026-12-07",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N59.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Prevalence and risk factors of feline lower urinary tract disease in Chiang Mai, Thailand",
@@ -3085,7 +3477,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N60 — Fichamento — FLUTD e fatores de risco Chiang Mai.md",
-  "fichamento_data": "2026-12-07"
+  "fichamento_data": "2026-12-07",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N60.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Study of feline lower urinary tract disease in Blida, North of Algeria: clinical and epidemiologic features",
@@ -3106,7 +3502,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N61 — Fichamento — FLUTD em Blida Argélia.md",
-  "fichamento_data": "2026-12-07"
+  "fichamento_data": "2026-12-07",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N61.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Incidence of feline idiopathic cystitis and urethral obstruction during COVID-19 human movement restrictions in Queensland, Australia",
@@ -3127,7 +3527,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N62 — Fichamento — Incidência FIC COVID Queensland.md",
-  "fichamento_data": "2026-12-07"
+  "fichamento_data": "2026-12-07",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N62.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Estudo retrospectivo da casuística de felinos domésticos no Hospital Veterinário da UFMG, no período de 2005 a 2014",
@@ -3148,7 +3552,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N63 — Fichamento — Casuística felina UFMG.md",
-  "fichamento_data": "2026-12-07"
+  "fichamento_data": "2026-12-07",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N63.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Avaliação clínica, laboratorial e ultrassonográfica de felinos com doença do trato urinário inferior",
@@ -3169,7 +3577,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N64 — Fichamento — Avaliação clínica laboratorial DTUIF.md",
-  "fichamento_data": "2026-12-07"
+  "fichamento_data": "2026-12-07",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N64.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Commonly diagnosed disorders in domestic cats in the UK and their associations with sex and age",
@@ -3190,7 +3602,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N65 — Fichamento — Transtornos comuns em gatos no Reino Unido.md",
-  "fichamento_data": "2026-12-07"
+  "fichamento_data": "2026-12-07",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N65.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Azotaemia and outcomes in male cats with initial and recurrent urethral obstruction: a multicentre, retrospective study of 601 cats (2020–2024)",
@@ -3211,7 +3627,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N66 — Fichamento — Azotemia e obstrução uretral.md",
-  "fichamento_data": "2026-12-07"
+  "fichamento_data": "2026-12-07",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N66.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Retrospective survival analysis of feline lower urinary tract disease in China using insurance data",
@@ -3232,7 +3652,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N67 — Fichamento — FLUTD dados de seguro China.md",
-  "fichamento_data": "2026-12-07"
+  "fichamento_data": "2026-12-07",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N67.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Methods and Processes of Developing the STROBE-Vet Statement",
@@ -3253,7 +3677,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N68 — Fichamento — STROBE Vet.md",
-  "fichamento_data": "2026-12-07"
+  "fichamento_data": "2026-12-07",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N68.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Demographics of dogs, cats, and rabbits attending veterinary practices in Great Britain as recorded in their electronic health records",
@@ -3274,7 +3702,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N69 — Fichamento — Demografia de animais em prontuários GB.md",
-  "fichamento_data": "2026-12-07"
+  "fichamento_data": "2026-12-07",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N69.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Prevalence of bacterial urinary tract infections in dogs and cats with lower urinary tract diseases and other illnesses: a systematic review and meta-analysis",
@@ -3295,7 +3727,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N70 — Fichamento — Meta análise UTI cães e gatos.md",
-  "fichamento_data": "2026-12-07"
+  "fichamento_data": "2026-12-07",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N70.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Developmental Influences on Medically Unexplained Symptoms",
@@ -3316,7 +3752,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N71 — Fichamento — Influências do desenvolvimento em sintomas inexplicados.md",
-  "fichamento_data": "2026-12-09"
+  "fichamento_data": "2026-12-09",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N71.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Stress and Feline Health",
@@ -3337,7 +3777,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N72 — Fichamento — Estresse e saúde felina.md",
-  "fichamento_data": "2026-12-09"
+  "fichamento_data": "2026-12-09",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N72.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Gross and histopathologic characterization of feline cystitis",
@@ -3358,7 +3802,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N73 — Fichamento — Caracterização macro e histopatológica da cistite felina.md",
-  "fichamento_data": "2026-12-09"
+  "fichamento_data": "2026-12-09",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N73.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "What Do We Know About Cyclooxygenases Expression in the Lower Urinary Tract of Dogs and Cats? A Systematic Review",
@@ -3379,7 +3827,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N75 — Fichamento — Ciclo-oxigenases no trato urinário inferior de cães e gatos.md",
-  "fichamento_data": "2026-12-09"
+  "fichamento_data": "2026-12-09",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N75.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Recurrence rate and long-term course of cats with feline lower urinary tract disease",
@@ -3400,7 +3852,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N76 — Fichamento — Recorrência e curso a longo prazo da DTUIF.md",
-  "fichamento_data": "2026-12-09"
+  "fichamento_data": "2026-12-09",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N76.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Cat owners' perceptions of multimodal environmental modification advice for obstructive feline idiopathic cystitis",
@@ -3421,7 +3877,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N77 — Fichamento — Percepção de tutores sobre MEMO na FIC obstrutiva.md",
-  "fichamento_data": "2026-12-09"
+  "fichamento_data": "2026-12-09",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N77.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Multi-Institutional, Retrospective Evaluation of Risk Factors Predicting Complications Associated With Perineal Urethrostomy in Cats With Urethral Obstruction (2009–2019): 140 Cases",
@@ -3442,7 +3902,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N78 — Fichamento — Complicações da uretrostomia perineal em gatos.md",
-  "fichamento_data": "2026-12-09"
+  "fichamento_data": "2026-12-09",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N78.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Quantification of Urine Elimination Behaviors in Cats with a Video Recording System",
@@ -3463,7 +3927,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N79 — Fichamento — Quantificação da micção felina por sistema de vídeo.md",
-  "fichamento_data": "2026-12-09"
+  "fichamento_data": "2026-12-09",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N79.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Water intake and consumption behavior of colony and privately-owned healthy domestic cats fed 100% dry, 50% dry and 50% wet, and 100% wet diets: a comparison of research and home environments",
@@ -3484,7 +3952,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N80 — Fichamento — Ingestão de água e umidade da dieta em gatos.md",
-  "fichamento_data": "2026-12-09"
+  "fichamento_data": "2026-12-09",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N80.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Hair cortisol levels in cats with and without behavioural problems",
@@ -3505,7 +3977,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N81 — Fichamento — Cortisol no pelo e problemas comportamentais.md",
-  "fichamento_data": "2026-12-09"
+  "fichamento_data": "2026-12-09",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N81.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Assessing chronic stress in cats: measuring hair cortisol using an ELISA",
@@ -3526,7 +4002,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N82 — Fichamento — Cortisol no pelo de gatos por ELISA.md",
-  "fichamento_data": "2026-12-09"
+  "fichamento_data": "2026-12-09",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N82.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Automated recognition of pain in cats",
@@ -3547,7 +4027,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N83 — Fichamento — Reconhecimento automático de dor em gatos.md",
-  "fichamento_data": "2026-12-09"
+  "fichamento_data": "2026-12-09",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N83.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Explainable automated pain recognition in cats",
@@ -3568,7 +4052,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N84 — Fichamento — Reconhecimento automático e explicável de dor em gatos.md",
-  "fichamento_data": "2026-12-09"
+  "fichamento_data": "2026-12-09",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N84.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Fully automated deep learning models with smartphone applicability for prediction of pain using the Feline Grimace Scale",
@@ -3589,7 +4077,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N85 — Fichamento — Aprendizado profundo e Feline Grimace Scale em smartphone.md",
-  "fichamento_data": "2026-12-09"
+  "fichamento_data": "2026-12-09",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N85.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Automated video-based pain recognition in cats using facial landmarks",
@@ -3610,7 +4102,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N86 — Fichamento — Reconhecimento de dor em gatos em vídeo por pontos faciais.md",
-  "fichamento_data": "2026-12-09"
+  "fichamento_data": "2026-12-09",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N86.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Automated Pipeline for Robust Cat Activity Detection Based on Deep Learning and Wearable Sensor Data",
@@ -3631,7 +4127,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N87 — Fichamento — Detecção de atividade de gatos com sensores vestíveis e CNN 1D.md",
-  "fichamento_data": "2026-12-09"
+  "fichamento_data": "2026-12-09",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N87.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Behaviour Real-Time Spatial Tracking Identification (BeRSTID) used for Cat Behaviour Monitoring in an Animal Shelter",
@@ -3652,7 +4152,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N88 — Fichamento — BeRSTID monitoramento de comer e beber em gatos de abrigo.md",
-  "fichamento_data": "2026-12-09"
+  "fichamento_data": "2026-12-09",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N88.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Automated analysis of feline posture using deep learning and geometric modeling",
@@ -3673,7 +4177,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N89 — Fichamento — Análise automática da postura felina.md",
-  "fichamento_data": "2026-12-09"
+  "fichamento_data": "2026-12-09",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N89.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Predicting early risk of chronic kidney disease in cats using routine clinical laboratory tests and machine learning",
@@ -3694,7 +4202,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N90 — Fichamento — Predição de risco de DRC em gatos por aprendizado de máquina.md",
-  "fichamento_data": "2026-12-09"
+  "fichamento_data": "2026-12-09",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N90.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "An artificial neural network-based model to predict chronic kidney disease in aged cats",
@@ -3715,7 +4227,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N91 — Fichamento — Rede neural para prever DRC em gatos idosos.md",
-  "fichamento_data": "2026-12-09"
+  "fichamento_data": "2026-12-09",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N91.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "A study of environmental and behavioural factors that may be associated with feline idiopathic cystitis",
@@ -3736,7 +4252,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N92 — Fichamento — Fatores ambientais e comportamentais na FIC.md",
-  "fichamento_data": "2026-12-18"
+  "fichamento_data": "2026-12-18",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N92.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "A randomized placebo-controlled study evaluating the efficacy of a multi-nutrient supplement on lower urinary tract health in male cats with feline idiopathic cystitis",
@@ -3757,7 +4277,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N93 — Fichamento — Suplemento multinutriente HT-3 em machos FIC.md",
-  "fichamento_data": "2026-12-18"
+  "fichamento_data": "2026-12-18",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N93.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Síndrome de Pandora em felinos: revisão de literatura",
@@ -3778,7 +4302,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N94 — Fichamento — Síndrome de Pandora revisão de literatura.md",
-  "fichamento_data": "2026-12-18"
+  "fichamento_data": "2026-12-18",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N94.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Advances in Understanding and Treatment of Feline Inappropriate Elimination",
@@ -3799,7 +4327,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N95 — Fichamento — Eliminação inadequada em felinos revisão.md",
-  "fichamento_data": "2026-12-18"
+  "fichamento_data": "2026-12-18",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N95.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Urine spraying in cats: presence of concurrent disease and effects of a pheromone treatment",
@@ -3820,7 +4352,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N96 — Fichamento — Marcação urinária doença concorrente e feromônio.md",
-  "fichamento_data": "2026-12-18"
+  "fichamento_data": "2026-12-18",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N96.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "The impact of paternity and early socialisation on the development of cats' behaviour to people and novel objects",
@@ -3841,7 +4377,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N97 — Fichamento — Paternidade e socialização precoce em gatos.md",
-  "fichamento_data": "2026-12-18"
+  "fichamento_data": "2026-12-18",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N97.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Feline Aggression Toward Family Members: A Guide for Practitioners",
@@ -3862,7 +4402,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N98 — Fichamento — Agressão felina contra familiares guia clínico.md",
-  "fichamento_data": "2026-12-18"
+  "fichamento_data": "2026-12-18",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N98.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Aggression in Feline Housemates: A Case Study",
@@ -3883,7 +4427,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N99 — Fichamento — Agressão entre gatos coabitantes estudo de caso.md",
-  "fichamento_data": "2026-12-18"
+  "fichamento_data": "2026-12-18",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/N99.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "A systematic review of social and environmental factors and their implications for indoor cat welfare",
@@ -3904,7 +4452,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "S1 — Fichamento — Social and environmental factors indoor cats.md",
-  "fichamento_data": "2026-09-26"
+  "fichamento_data": "2026-09-26",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/S1.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Trabalho de conclusao de curso (Suzane Guimaraes)",
@@ -3925,7 +4477,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "S11 — Fichamento — TCC Relato de caso cistite idiopática felino.md",
-  "fichamento_data": "2026-10-02"
+  "fichamento_data": "2026-10-02",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/S11.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Clinical evaluation of multimodal environmental modification (MEMO) in the management of cats with idiopathic cystitis",
@@ -3946,7 +4502,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "S2 — Fichamento — MEMO in cats with idiopathic cystitis.md",
-  "fichamento_data": "2026-09-26"
+  "fichamento_data": "2026-09-26",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/S2.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "External and internal influences on disease risk in cats",
@@ -3967,7 +4527,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "S3 — Fichamento — External and internal influences on disease risk.md",
-  "fichamento_data": "2026-09-26"
+  "fichamento_data": "2026-09-26",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/S3.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": false
  },
  {
   "titulo": "Potential risk factors associated with feline behaviour problems",
@@ -3988,7 +4552,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "S5 — Fichamento — Risk factors for feline behaviour problems.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/S5.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Facial expressions of pain in cats: the development and validation of a Feline Grimace Scale",
@@ -4009,7 +4577,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "S6 — Fichamento — Feline Grimace Scale development and validation.md",
-  "fichamento_data": ""
+  "fichamento_data": "",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/S6.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Lipidomic Signatures in Feline Disease: A PRISMA-Guided Systematic Review",
@@ -4030,7 +4602,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "S7 — Fichamento — Lipidomic Signatures in Feline Disease.md",
-  "fichamento_data": "2026-09-28"
+  "fichamento_data": "2026-09-28",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/S7.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Sindrome de Pandora: prevencao",
@@ -4051,7 +4627,11 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "S8 — Fichamento — Sindrome de Pandora prevencao.md",
-  "fichamento_data": "2026-09-27"
+  "fichamento_data": "2026-09-27",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/S8.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  },
  {
   "titulo": "Survey of veterinarians in the USA to evaluate trends in the treatment approach for non-obstructive FLUTD",
@@ -4072,6 +4652,32 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "S9 — Fichamento — Trends in treatment of non-obstructive FIC.md",
-  "fichamento_data": ""
+  "fichamento_data": "",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/S9.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
+ },
+ {
+  "titulo": "Rank-normalization, folding, and localization: an improved R-hat for assessing convergence of MCMC (with discussion)",
+  "codigo": "M10",
+  "status_cofre": "fichamento parcial (texto principal e réplica lidos; discussão em trechos)",
+  "pdf": "Vehtari_2021_Rhat_Bayesian_Analysis",
+  "ia_vezes": null,
+  "ia_inicio": "",
+  "ia_fim": "",
+  "ia_status": "",
+  "relevantes": null,
+  "traduzidos": null,
+  "referencias": null,
+  "citadas": null,
+  "baixadas": null,
+  "eu_li": "",
+  "eu_li_estado": "nao_lido",
+  "eu_li_paginas": "",
+  "ia_agentes_confirmada": true,
+  "ia_agentes_origem": "Leitura/Leitura comentada IA/M10.json",
+  "ia_agentes_data": "",
+  "ia_agentes_ressalvas": true
  }
 ];
