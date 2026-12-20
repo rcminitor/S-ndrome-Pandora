@@ -122,6 +122,16 @@ class InterfacePainel(unittest.TestCase):
         self.assertIn("Comentários sobre o artigo", ajudante)
         self.assertIn("Leitura do PDF", ajudante)
 
+    def test_registro_de_leituras_tem_subpainel_proprio_e_toggle_ocultar(self):
+        estudo = (RAIZ / "estudo_agentes.js").read_text(encoding="utf-8")
+        self.assertIn('data-estudo-ver="registro"', self.html)
+        self.assertIn('id="estudoRegistroLeituras"', self.html)
+        self.assertIn('id="registroLeiturasConteudo"', self.html)
+        self.assertIn("btnToggleRegistroTabela", estudo)
+        self.assertIn("agRegistroTabelaWrap", estudo)
+        self.assertIn("Ocultar tabela", estudo)
+        self.assertIn("Mostrar tabela", estudo)
+
 
 if __name__ == "__main__":
     unittest.main()

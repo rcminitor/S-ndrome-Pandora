@@ -115,15 +115,27 @@
           <button class="pn-btn" data-goto="tab-inventory" type="button">Acervo</button>
           <button class="pn-btn" data-goto="tab-pdfs" type="button">PDFs</button>
           <button class="pn-btn" data-goto="tab-fichamentos" type="button">Fichamentos</button>
+          <button class="pn-btn" data-estudo-ver="registro" type="button">Registro de leituras</button>
         </div>
       </div>`;
   }
 
   function registro() {
     const alvo = document.getElementById('agRegistro');
+    const alvoTabela = document.getElementById('registroLeiturasConteudo');
+    const badge = document.getElementById('registroLeiturasCount');
     const L = window.DADOS_LEITURAS || [];
-    if (!alvo) return;
-    if (!L.length) { alvo.innerHTML = blocoRevisao() + blocoAtalhos(); return; }
+    if (alvo) alvo.innerHTML = blocoRevisao() + blocoAtalhos();
+    if (badge) badge.textContent = String(L.length);
+    if (!alvoTabela) return;
+    if (!L.length) {
+      alvoTabela.innerHTML = `
+        <div class="content-card" style="margin-bottom:18px">
+          <div class="pn-card-head"><h3 class="card-title">Registro de leituras</h3></div>
+          <p class="pn-muted">Nenhuma leitura registrada ainda.</p>
+        </div>`;
+      return;
+    }
     const d = (iso) => iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4) : '';
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const ia = L.filter((x) => x.ia_status === 'ok').length, eu = L.filter((x) => x.eu_li && x.eu_li_estado !== 'parte').length;
@@ -133,11 +145,18 @@
     const agentes = L.filter((x) => x.ia_agentes_confirmada).length;
     const paraFichamento = L.filter((x) => x.ia_fichamento_confirmada).length;
     const iaUnicos = new Set(L.filter((x) => x.ia_status === 'ok' || x.ia_agentes_confirmada || x.ia_fichamento_confirmada).map((x) => x.codigo || x.pdf)).size;
-    alvo.innerHTML = blocoRevisao() + blocoAtalhos() + `
+    let tabelaOculta = false;
+    try { tabelaOculta = localStorage.getItem('pandora_registro_tabela_oculta') === '1'; } catch (e) {}
+    alvoTabela.innerHTML = `
       <div class="content-card" style="margin-bottom:18px">
-        <div class="pn-card-head"><h3 class="card-title">Registro de leituras</h3>
-          <span class="pn-muted">${iaUnicos} artigo(s) com leitura registrada pela IA (${agentes} leituras comentadas; ${paraFichamento} leituras para fichamento; ${ia} pelo painel, com sobreposição) · ${fichados} fichamento(s) confirmado(s) no cofre · ${eu} lido(s) inteiro(s) por você${parte ? ` · ${parte} em parte` : ''}${lendo ? ` · ${lendo} em leitura agora` : ''}</span></div>
-        <div class="pn-table-wrap"><table class="week-table">
+        <div class="pn-card-head" style="align-items:flex-start;gap:12px">
+          <div>
+            <h3 class="card-title">Registro de leituras</h3>
+            <span class="pn-muted">${iaUnicos} artigo(s) com leitura registrada pela IA (${agentes} leituras comentadas; ${paraFichamento} leituras para fichamento; ${ia} pelo painel, com sobreposição) · ${fichados} fichamento(s) confirmado(s) no cofre · ${eu} lido(s) inteiro(s) por você${parte ? ` · ${parte} em parte` : ''}${lendo ? ` · ${lendo} em leitura agora` : ''}</span>
+          </div>
+          <button class="pn-btn" id="btnToggleRegistroTabela" type="button" aria-expanded="${String(!tabelaOculta)}" aria-controls="agRegistroTabelaWrap">${tabelaOculta ? 'Mostrar tabela' : 'Ocultar tabela'}</button>
+        </div>
+        <div id="agRegistroTabelaWrap" class="pn-table-wrap"${tabelaOculta ? ' hidden' : ''}><table class="week-table">
           <thead><tr><th>Artigo</th><th>IA</th><th>Trechos relevantes</th><th>Citações seguidas</th><th>Baixados</th><th>Você</th></tr></thead>
           <tbody>${L.map((x) => `<tr>
             <td>${esc(x.titulo)}${x.fichamento_confirmado ? `<br><small>Fichamento concluído no cofre · ${x.fichamento_data ? 'data do fichamento: ' + esc(x.fichamento_data) : 'data do fichamento: NÃO CONFIRMADO'}</small>` : ''}</td>
@@ -145,8 +164,19 @@
             <td>${x.relevantes ?? '—'}</td><td>${x.citadas ?? '—'}</td><td>${x.baixadas ?? '—'}</td>
             <td>${!x.eu_li ? '—' : x.eu_li_estado === 'parte' ? '◐ parte' + (x.eu_li_paginas ? ' (p. ' + esc(x.eu_li_paginas) + ')' : '') + ' · ' + d(x.eu_li) : '✓ inteiro · ' + d(x.eu_li)}</td></tr>`).join('')}</tbody>
         </table></div>
-        <p class="pn-muted">Leituras comentadas e leituras para fichamento são vinculadas por código; não somamos duas vezes o mesmo artigo. Leitura registrada não significa leitura integral: a cobertura declarada pode excluir páginas, imagens ou referências. Leituras para fichamento foram confirmadas nos históricos dos agentes; a data exibida é a do registro da tarefa. Consulte o fichamento e “Leitura comentada (IA)” para limitações e pendências. Fichamento não equivale à sua leitura pessoal. “—” indica dado não informado. PDFs e notas pessoais ficam no PC.</p>
+        <p class="pn-muted" style="margin-top:12px">Leituras comentadas e leituras para fichamento são vinculadas por código; não somamos duas vezes o mesmo artigo. Leitura registrada não significa leitura integral: a cobertura declarada pode excluir páginas, imagens ou referências. Leituras para fichamento foram confirmadas nos históricos dos agentes; a data exibida é a do registro da tarefa. Consulte o fichamento e “Leitura comentada (IA)” para limitações e pendências. Fichamento não equivale à sua leitura pessoal. “—” indica dado não informado. PDFs e notas pessoais ficam no PC.</p>
       </div>`;
+    const btnToggle = document.getElementById('btnToggleRegistroTabela');
+    const wrapTabela = document.getElementById('agRegistroTabelaWrap');
+    if (btnToggle && wrapTabela) {
+      btnToggle.onclick = () => {
+        const ocultar = !wrapTabela.hidden;
+        wrapTabela.hidden = ocultar;
+        btnToggle.textContent = ocultar ? 'Mostrar tabela' : 'Ocultar tabela';
+        btnToggle.setAttribute('aria-expanded', String(!ocultar));
+        try { localStorage.setItem('pandora_registro_tabela_oculta', ocultar ? '1' : '0'); } catch (e) {}
+      };
+    }
   }
   registro();
 
@@ -301,16 +331,18 @@
   setInterval(() => { if (!ligado && visivel()) conectar(); }, 10000);
   aoAbrir();
 
-  // Estudo mostra o painel do PC, o guia de leitura, o Ajudante do Tutor ou a leitura comentada pela IA.
+  // Estudo mostra o painel do PC, o guia de leitura, o Ajudante do Tutor, a leitura comentada ou o registro de leituras.
   function ver(qual) {
-    const modo = ['guia', 'ajudante', 'comentada'].includes(qual) ? qual : 'painel';
+    const modo = ['guia', 'ajudante', 'comentada', 'registro'].includes(qual) ? qual : 'painel';
     const elGuia = document.getElementById('estudoGuia');
     const elAjudante = document.getElementById('estudoAjudante');
+    const elComentada = document.getElementById('estudoComentada');
+    const elRegistro = document.getElementById('estudoRegistroLeituras');
     const elPainel = document.getElementById('estudoPainel');
     if (elGuia) elGuia.hidden = modo !== 'guia';
     if (elAjudante) elAjudante.hidden = modo !== 'ajudante';
-    const elComentada = document.getElementById('estudoComentada');
     if (elComentada) elComentada.hidden = modo !== 'comentada';
+    if (elRegistro) elRegistro.hidden = modo !== 'registro';
     if (elPainel) elPainel.hidden = modo !== 'painel';
     document.querySelectorAll('[data-estudo-ver]').forEach((b) => {
       const on = b.dataset.estudoVer === modo;

@@ -549,13 +549,14 @@
     <div class="tab-pane" id="tab-agentes" role="tabpanel">
       <div class="pn-toolbar"><div>
         <h3 class="card-title pn-m0">Estudo com agentes</h3>
-        <p class="pn-muted">Painel de estudo · Guia de leitura · Ajudante do Tutor (leitura do PDF, proposta de estudo e comentários para artigos).</p>
+        <p class="pn-muted">Painel de estudo · Guia de leitura · Ajudante do Tutor · Leitura comentada (IA) · Registro de leituras.</p>
       </div>
       <div class="pn-actions pn-wrap" role="group" aria-label="O que mostrar no Estudo">
         <button class="pn-btn pn-btn-primary" type="button" data-estudo-ver="painel" aria-pressed="true">Painel de estudo</button>
         <button class="pn-btn" type="button" data-estudo-ver="guia" aria-pressed="false">Guia de leitura <span class="tab-badge" id="leituraCount">0</span></button>
         <button class="pn-btn" type="button" data-estudo-ver="ajudante" aria-pressed="false">Ajudante do Tutor (PDF) <span class="tab-badge" id="ajudanteCount">0</span></button>
         <button class="pn-btn" type="button" data-estudo-ver="comentada" aria-pressed="false">Leitura comentada (IA) <span class="tab-badge" id="comentadaCount">0</span></button>
+        <button class="pn-btn" type="button" data-estudo-ver="registro" aria-pressed="false">Registro de leituras <span class="tab-badge" id="registroLeiturasCount">0</span></button>
       </div></div>
       <div class="content-card pn-sec pn-sec-pink">
         <div class="pn-card-head"><h3 class="card-title">Cronômetro de foco</h3><span class="pn-muted" id="pomoCiclos">0 blocos concluídos hoje</span></div>
@@ -580,6 +581,10 @@
       <!-- Leitura comentada pela IA: impressão, pontos com página, como e onde usar — leitura_comentada.js -->
       <div id="estudoComentada" hidden>
         <div id="comentadaConteudo"></div>
+      </div>
+      <!-- Registro de leituras (IA + pessoal) — renderizado por estudo_agentes.js -->
+      <div id="estudoRegistroLeituras" hidden>
+        <div id="registroLeiturasConteudo"></div>
       </div>
       <div id="estudoPainel">
       <div id="agIaLocal"></div>
@@ -1011,7 +1016,7 @@
   <script src="estadoarte.js?v=20261213a"></script>
   <script src="leitura.js?v=20261219b" defer></script>
   <script src="fichamentos.js?v=20260928c" defer></script>
-  <script src="estudo_agentes.js?v=6ab37dbf9d" defer></script>
+  <script src="estudo_agentes.js?v=20261220a" defer></script>
   <script src="ajudante_tutor.js?v=20261219a" defer></script>
   <script src="dados_leitura_comentada.js?v=c60965d6b5"></script>
   <script src="leitura_comentada.js?v=20261219a" defer></script>
