@@ -225,7 +225,7 @@ class Registro:
         por_stem = {k.rsplit(".", 1)[0]: v for k, v in self.cofre.fontes_por_pdf().items()} if self.cofre else {}
         for e in self.carregar().values():
             ult = e["ia"][-1] if e["ia"] else {}
-            f = por_stem.get(e["titulo"].lower()) or {}
+            f = (self.cofre.fonte_do_pdf(e["titulo"] + ".pdf") if self.cofre else None) or por_stem.get(e["titulo"].lower()) or {}
             saida.append({
                 "titulo": f.get("titulo") or e["titulo"],
                 "codigo": f.get("codigo", ""),
@@ -240,6 +240,34 @@ class Registro:
                 "eu_li_paginas": (e["humano"] or {}).get("paginas_lidas", ""),
                 "pdf": e["titulo"],
             })
+        # Fichamento existente não comprova uma nova execução nem leitura humana.
+        # Só integra fontes ativas com status concluído e arquivo correspondente.
+        if self.cofre:
+            from fichamentos import ler_fichamentos
+            from acervo_ativo import codigos_ativos
+            from cofre import _norm
+            ativos = codigos_ativos(self.raiz_site, self.cofre.raiz)
+            fichas = {str(f["codigo"]): f for f in ler_fichamentos(self.cofre.raiz)}
+            for fonte in self.cofre.todas():
+                codigo = str(fonte["codigo"])
+                if codigo not in ativos or codigo not in fichas:
+                    continue
+                if not any(_norm(fonte["status"]) == s or _norm(fonte["status"]).startswith(s + " (")
+                           for s in ("fichamento concluido", "utilizado no texto")):
+                    continue
+                ficha = fichas[codigo]
+                linha = next((x for x in saida if x["codigo"] == codigo), None)
+                if linha is None:
+                    linha = dict(titulo=fonte["titulo"], codigo=codigo,
+                                 status_cofre=fonte["status"], pdf=Path(fonte["pdf"]).stem,
+                                 ia_vezes=None, ia_inicio="", ia_fim="", ia_status="",
+                                 relevantes=None, traduzidos=None, referencias=None,
+                                 citadas=None, baixadas=None, eu_li="",
+                                 eu_li_estado="nao_lido", eu_li_paginas="")
+                    saida.append(linha)
+                linha.update(fichamento_confirmado=True,
+                             fichamento_arquivo=ficha["arquivo"],
+                             fichamento_data=ficha["data"])
         return sorted(saida, key=lambda x: x["eu_li"] or x["ia_inicio"], reverse=True)
 
     def sincronizar_inventario_site(self) -> bool:
