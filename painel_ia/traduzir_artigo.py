@@ -35,6 +35,7 @@ from config import IGNORAR_PASTAS, OLLAMA_URL, PASTAS_PDF, VAULT_DIR
 from pos_traducao import corrigir
 from indexar import extrair_paginas_pdf
 import gpu_segura as gpu
+import ociosidade
 from porteiro_gpu import GRANDE, GpuOcupada, reservar
 
 # ───────────────────────── motor (Ollama) ─────────────────────────
@@ -53,7 +54,18 @@ def ja_em_portugues(texto: str) -> bool:
         return False
     en = sum(p in _EN for p in palavras) / len(palavras)
     pt = sum(p in _PT for p in palavras) / len(palavras)
-    return pt > 0.12 and pt > en * 3
+    # Artigo trilíngue (pt/en/es) tem inglês nas primeiras páginas: basta o português dominar.
+    return pt > 0.10 and pt > en * 1.5
+
+
+def bloco_ja_portugues(texto: str) -> bool:
+    """Bloco já escrito em português: nunca vai ao modelo (português→português reescreve o autor)."""
+    palavras = re.findall(r"[a-zçãõáéíóúâêô]+", texto.lower())
+    if len(palavras) < 8:
+        return False
+    en = sum(p in _EN for p in palavras) / len(palavras)
+    pt = sum(p in _PT for p in palavras) / len(palavras)
+    return pt > 0.15 and pt > en * 2
 
 
 def ler_glossario() -> str:
@@ -113,6 +125,8 @@ def validar_saida(original: str, saida: str, dados: dict) -> None:
               "o glossário pode estar sendo cortado", flush=True)
     if not saida:
         raise ErroSaida("resposta vazia do modelo")
+    if len(original) < 60 and len(saida) > 4 * len(original) + 120:
+        raise ErroSaida(f"resposta inventada ({len(saida)} caracteres para um original de {len(original)})", saida)
     if len(original) >= 200 and len(saida) < 0.5 * len(original):
         raise ErroSaida(f"tradução curta demais ({len(saida)} de {len(original)} caracteres)", saida)
     if ainda_em_ingles(saida):
@@ -130,6 +144,7 @@ def traduzir_pagina(texto: str, sistema: str, seed: int = 42) -> str:
         except (requests.RequestException, ValueError) as exc:
             raise ErroModelo(str(exc)) from exc
     saida = corrigir(dados.get("message", {}).get("content", "").strip())
+    saida = re.sub(r"</?think>", "", re.sub(r"\s*/no_think\b", "", saida)).strip()  # eco do comando do prompt
     validar_saida(texto, saida, dados)
     return saida
 
@@ -318,9 +333,14 @@ def _abre_referencias(b: str) -> bool:
 def _inicio_do_texto(brutos: list[str]) -> int:
     """Índice do primeiro bloco do texto do artigo (Abstract, Introduction...). Sem esse título,
     o primeiro parágrafo longo que não seja metadado."""
+    # Título "Abstract/Introduction" tardio (visto em 20/12/2026: bloco 119 de 128 e 82 de 180) não é o
+    # início do texto: tudo antes dele ficaria sem tradução. Nesse caso vale o primeiro parágrafo longo.
+    limite_titulo = max(15, len(brutos) // 4)
     for i, b in enumerate(brutos):
         if INICIO_TEXTO.match(b.splitlines()[0].strip()):
-            return i
+            if i <= limite_titulo:
+                return i
+            break
     for i, b in enumerate(brutos):
         if len(b) >= 400 and not METADADO.search(b) and not b.startswith("#"):
             return i
@@ -341,7 +361,9 @@ def dividir_blocos(md: str) -> list[dict]:
         sem_palavras = not re.search(r"[^\W\d_]{2,}", re.sub(PROT, "", b))  # "4224-0929", "12 (3)"
         metadado = i < inicio or (len(b) <= LIMITE_METADADO and bool(METADADO.search(b)))
         refs = em_refs or (i > len(brutos) // 2 and parece_referencias(b))
-        blocos.append({"o": b, "traduzir": not (refs or so_marcas or sem_palavras or metadado)})
+        # fragmento de figura ("Output", "t prompt", "ing"): o modelo inventa texto em cima dele
+        fragmento = len(re.sub(PROT, "", b).strip()) < 15 and not b.startswith("#")
+        blocos.append({"o": b, "traduzir": not (refs or so_marcas or sem_palavras or metadado or fragmento)})
     return blocos
 
 
@@ -610,8 +632,11 @@ def traduzir_blocos(stem: str, blocos: list[dict]) -> dict:
         if not b["traduzir"]:
             cache[k] = {"t": b["o"], "alertas": [], "origem": "original", "h": _hash(b["o"])}
             continue
-        if k in cache:
+        if k in cache and cache[k].get("origem") != "original":  # "original" antigo: refazer
             feitos += 1
+            continue
+        if bloco_ja_portugues(b["o"]):
+            cache[k] = {"t": b["o"], "alertas": [], "origem": "original", "h": _hash(b["o"])}
             continue
         gpu.verificar(gpu.LIMITE_USO_OLLAMA_MB)
         trad, alertas = traduzir_bloco(b["o"], sistema, glos)
@@ -729,7 +754,7 @@ def escrever_ao_lado(pdf: Path, blocos: list[dict], cache: dict) -> Path:
     for i, b in enumerate(blocos):
         c = cache[str(i)]
         origem = c.get("origem", "original")
-        if not b["traduzir"] or origem == "original":
+        if origem == "original" or (not b["traduzir"] and origem != "revisado"):
             partes += [f"<!-- bloco {i} · original -->", b["o"], ""]
             continue
         nota = f" · alerta: {'; '.join(c['alertas'])}" if c.get("alertas") else ""
@@ -864,7 +889,7 @@ def preparar(pdf: Path, est: dict) -> str | None:
     if not pag:
         est[pdf.stem] = {"estado": "sem texto (escaneado)", "data": str(date.today())}
         return "sem texto no PDF"
-    if ja_em_portugues(" ".join(t for _, t in pag[:3])):
+    if ja_em_portugues(" ".join(t for _, t in pag[:10])):
         est[pdf.stem] = {"estado": "português", "data": str(date.today())}
         return "já está em português"
     extrair_markdown(pdf)
@@ -893,6 +918,8 @@ def main() -> int:
     ap.add_argument("--pausa", type=float, default=PAUSA_PADRAO_MIN,
                     help="minutos de pausa entre artigos, com o modelo fora da placa (padrão 3)")
     ap.add_argument("--ate", metavar="HH:MM", help="não começa artigo novo depois deste horário")
+    ap.add_argument("--ocioso", type=float, default=0, metavar="MIN",
+                    help="só começa (e só pega artigo novo) com MIN minutos sem teclado/mouse")
     args = ap.parse_args()
     SAIDA.mkdir(exist_ok=True)
     est = ler_estado()
@@ -929,6 +956,10 @@ def main() -> int:
     if not lote:
         return 3  # nada pendente
     prontos = []
+    livre = lambda: ociosidade.esperar(args.ocioso, lambda: passou_da_hora(args.ate), descarregar_ollama)
+    if not livre():
+        print(f"Passou de {args.ate} sem o computador ficar parado; nada traduzido.", flush=True)
+        return 5
     vez = reservar("tradução de artigo (Marker + Ollama)", GRANDE)
     try:
         vez.__enter__()
@@ -939,7 +970,7 @@ def main() -> int:
         gpu.verificar(gpu.LIMITE_USO_MARKER_MB)
         print("FASE 1: extração com o Marker (o Ollama fica descarregado).", flush=True)
         for i, pdf in enumerate(lote, 1):
-            if passou_da_hora(args.ate):
+            if passou_da_hora(args.ate) or not livre():
                 print(f"Passou de {args.ate}: paro aqui; o resto fica para a próxima rodada.", flush=True)
                 break
             if i > 1:
@@ -960,7 +991,7 @@ def main() -> int:
         gpu.esperar_vram_livre()
         print("FASE 2: tradução no Ollama (o Marker já terminou).", flush=True)
         for i, pdf in enumerate(prontos, 1):
-            if passou_da_hora(args.ate):
+            if passou_da_hora(args.ate) or not livre():
                 print(f"Passou de {args.ate}: paro aqui; o Markdown já extraído fica pronto para a próxima rodada.", flush=True)
                 break
             if i > 1:
