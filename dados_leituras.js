@@ -1,6 +1,24 @@
 // Gerado pelo Painel de Estudo (painel_local/registro.py). Só títulos, datas e contagens.
 window.DADOS_LEITURAS = [
  {
+  "titulo": "Small adrenal glands in cats with feline interstitial cystitis",
+  "codigo": "50",
+  "status_cofre": "fichamento concluido",
+  "ia_vezes": 0,
+  "ia_inicio": "",
+  "ia_fim": "",
+  "ia_status": "",
+  "relevantes": null,
+  "traduzidos": null,
+  "referencias": null,
+  "citadas": null,
+  "baixadas": null,
+  "eu_li": "2026-12-19T10:40",
+  "eu_li_estado": "inteiro",
+  "eu_li_paginas": "",
+  "pdf": "02_SMALL ADRENAL GLANDS IN CATS WITH FELINE INTERSTITIAL"
+ },
+ {
   "titulo": "Stress in owned cats: behavioural changes and welfare implications",
   "codigo": "S4",
   "status_cofre": "fichamento concluido",
@@ -13,7 +31,10 @@ window.DADOS_LEITURAS = [
   "referencias": null,
   "citadas": null,
   "baixadas": null,
-  "eu_li": "2026-12-16T10:03"
+  "eu_li": "2026-12-16T10:03",
+  "eu_li_estado": "inteiro",
+  "eu_li_paginas": "",
+  "pdf": "01_Stress in owned cats_behavioural"
  },
  {
   "titulo": "01_Buffington_2014_FUS_to_Pandora_copia_EuropePMC",
@@ -28,7 +49,10 @@ window.DADOS_LEITURAS = [
   "referencias": 63,
   "citadas": 55,
   "baixadas": 1,
-  "eu_li": "2026-09-27T23:28"
+  "eu_li": "2026-09-27T23:28",
+  "eu_li_estado": "inteiro",
+  "eu_li_paginas": "",
+  "pdf": "01_Buffington_2014_FUS_to_Pandora_copia_EuropePMC"
  },
  {
   "titulo": "Síndrome de Pandora: aspectos psiconeuroendócrinos",
@@ -43,6 +67,9 @@ window.DADOS_LEITURAS = [
   "referencias": 17,
   "citadas": 14,
   "baixadas": 0,
-  "eu_li": ""
+  "eu_li": "",
+  "eu_li_estado": "nao_lido",
+  "eu_li_paginas": "",
+  "pdf": "06_Síndrome de Pandora"
  }
 ];

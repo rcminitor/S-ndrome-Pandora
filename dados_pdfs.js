@@ -1,6 +1,294 @@
 // Gerado pelo exportador transacional do acervo
 window.DADOS_PDFS = [
  {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "1-s2.0-S0169260726003068-main",
+  "arquivo": "PDF/Artigo 3 US/1-s2.0-S0169260726003068-main.pdf",
+  "kb": 2456
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "1-s2.0-S156849462500849X-main",
+  "arquivo": "PDF/Artigo 3 US/1-s2.0-S156849462500849X-main.pdf",
+  "kb": 2889
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "1-s2.0-S1746809426016332-main",
+  "arquivo": "PDF/Artigo 3 US/1-s2.0-S1746809426016332-main.pdf",
+  "kb": 5127
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "1-s2.0-S1746809426017386-main",
+  "arquivo": "PDF/Artigo 3 US/1-s2.0-S1746809426017386-main.pdf",
+  "kb": 6669
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "10.1177_1098612X14522049",
+  "arquivo": "PDF/Artigo 3 US/10.1177_1098612X14522049.pdf",
+  "kb": 1041
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "2502.07859v1",
+  "arquivo": "PDF/Artigo 3 US/2502.07859v1.pdf",
+  "kb": 10059
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "2503.24368v1",
+  "arquivo": "PDF/Artigo 3 US/2503.24368v1.pdf",
+  "kb": 5027
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "2509.08860v1",
+  "arquivo": "PDF/Artigo 3 US/2509.08860v1.pdf",
+  "kb": 589
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "2510.19239v2",
+  "arquivo": "PDF/Artigo 3 US/2510.19239v2.pdf",
+  "kb": 3680
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "2602.22717v1",
+  "arquivo": "PDF/Artigo 3 US/2602.22717v1.pdf",
+  "kb": 6188
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "2605.25944v1",
+  "arquivo": "PDF/Artigo 3 US/2605.25944v1.pdf",
+  "kb": 1878
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "2607.07240v1",
+  "arquivo": "PDF/Artigo 3 US/2607.07240v1.pdf",
+  "kb": 4563
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "2607.24529v1",
+  "arquivo": "PDF/Artigo 3 US/2607.24529v1.pdf",
+  "kb": 10904
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "2608.08191v1",
+  "arquivo": "PDF/Artigo 3 US/2608.08191v1.pdf",
+  "kb": 1180
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "2608.14796v1",
+  "arquivo": "PDF/Artigo 3 US/2608.14796v1.pdf",
+  "kb": 4188
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "2609.19230v2",
+  "arquivo": "PDF/Artigo 3 US/2609.19230v2.pdf",
+  "kb": 4984
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "41598_2026_Article_59234",
+  "arquivo": "PDF/Artigo 3 US/41598_2026_Article_59234.pdf",
+  "kb": 2639
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "A foundational medical ultrasound segmentation model with",
+  "arquivo": "PDF/Artigo 3 US/A foundational medical ultrasound segmentation model with.pdf",
+  "kb": 11179
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "A-wall-tracking-method-to-estimate-ejection-fraction-from-th_2025_WFUMB-Ultr",
+  "arquivo": "PDF/Artigo 3 US/A-wall-tracking-method-to-estimate-ejection-fraction-from-th_2025_WFUMB-Ultr.pdf",
+  "kb": 1995
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "A_23-J-per-Frame_All-on-Chip_TinyML_U-Net_Processor_for_Real-Time_Autonomous_Image_Segmentation_in_Miniaturized_Ultrasound_Devices",
+  "arquivo": "PDF/Artigo 3 US/A_23-J-per-Frame_All-on-Chip_TinyML_U-Net_Processor_for_Real-Time_Autonomous_Image_Segmentation_in_Miniaturized_Ultrasound_Devices.pdf",
+  "kb": 2452
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "An Improved Vision Mamba Unet",
+  "arquivo": "PDF/Artigo 3 US/An Improved Vision Mamba Unet.pdf",
+  "kb": 1424
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "ASMUS_005",
+  "arquivo": "PDF/Artigo 3 US/ASMUS_005.pdf",
+  "kb": 2743
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Automated_Pleuritis_Diagnosis_in_Cats_Using_AI_on_AWS_Cloud",
+  "arquivo": "PDF/Artigo 3 US/Automated_Pleuritis_Diagnosis_in_Cats_Using_AI_on_AWS_Cloud.pdf",
+  "kb": 503
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "BWS-Net_An_Optimal_Deep_Learning_Architecture_for_the_Anterior_Bladder_Wall_Segmentation_Using_Ultrasound_Imaging",
+  "arquivo": "PDF/Artigo 3 US/BWS-Net_An_Optimal_Deep_Learning_Architecture_for_the_Anterior_Bladder_Wall_Segmentation_Using_Ultrasound_Imaging.pdf",
+  "kb": 7133
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Deep_Learning_for_Medical_Ultrasound_Image_Segment",
+  "arquivo": "PDF/Artigo 3 US/Deep_Learning_for_Medical_Ultrasound_Image_Segment.pdf",
+  "kb": 1852
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Enabling Real-Time Point-of-Care Ultrasound Segmentation",
+  "arquivo": "PDF/Artigo 3 US/Enabling Real-Time Point-of-Care Ultrasound Segmentation.pdf",
+  "kb": 2337
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "frai-8-1618607",
+  "arquivo": "PDF/Artigo 3 US/frai-8-1618607.pdf",
+  "kb": 2456
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "FS-SAM_Lightweight_Cross-Domain_Few-Shot_Segmentation_for_Breast_Ultrasound_Image",
+  "arquivo": "PDF/Artigo 3 US/FS-SAM_Lightweight_Cross-Domain_Few-Shot_Segmentation_for_Breast_Ultrasound_Image.pdf",
+  "kb": 4414
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "fvets-13-1729114",
+  "arquivo": "PDF/Artigo 3 US/fvets-13-1729114.pdf",
+  "kb": 3548
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "fvets-13-1952589",
+  "arquivo": "PDF/Artigo 3 US/fvets-13-1952589.pdf",
+  "kb": 1221
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "GCAESeg--Grouped-Channel-Attention-Enhanced-network-for-_2025_Pattern-Recogn",
+  "arquivo": "PDF/Artigo 3 US/GCAESeg--Grouped-Channel-Attention-Enhanced-network-for-_2025_Pattern-Recogn.pdf",
+  "kb": 1198
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "ISBI26_PINN4UsSegmentation",
+  "arquivo": "PDF/Artigo 3 US/ISBI26_PINN4UsSegmentation.pdf",
+  "kb": 914
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Lightweight image segmentation for",
+  "arquivo": "PDF/Artigo 3 US/Lightweight image segmentation for.pdf",
+  "kb": 2441
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Mamba based anisotropic diffusion model for",
+  "arquivo": "PDF/Artigo 3 US/Mamba based anisotropic diffusion model for.pdf",
+  "kb": 1268
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "mathematics-13-02553-v2",
+  "arquivo": "PDF/Artigo 3 US/mathematics-13-02553-v2.pdf",
+  "kb": 7650
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "MCBL-UNet_A_Hybrid_Mamba-CNN_Boundary_Enhanced_Light-weight_UNet_for_Placenta_Ultrasound_Image_Segmentation",
+  "arquivo": "PDF/Artigo 3 US/MCBL-UNet_A_Hybrid_Mamba-CNN_Boundary_Enhanced_Light-weight_UNet_for_Placenta_Ultrasound_Image_Segmentation.pdf",
+  "kb": 6560
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "MSL-Net--A-lightweight-self-supervised-multi-task-framework-fo_2025_Internet",
+  "arquivo": "PDF/Artigo 3 US/MSL-Net--A-lightweight-self-supervised-multi-task-framework-fo_2025_Internet.pdf",
+  "kb": 2747
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Neurourology and Urodynamics - 2025 - Jeong - Portable Ultrasound Bladder Volume Measurement Over Entire Volume Range Using",
+  "arquivo": "PDF/Artigo 3 US/Neurourology and Urodynamics - 2025 - Jeong - Portable Ultrasound Bladder Volume Measurement Over Entire Volume Range Using.pdf",
+  "kb": 519
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "PSF-SRDN_Point_Spread_Function-Aware_Speckle_Reducing_Diffusion_Network",
+  "arquivo": "PDF/Artigo 3 US/PSF-SRDN_Point_Spread_Function-Aware_Speckle_Reducing_Diffusion_Network.pdf",
+  "kb": 1644
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "qt7hd8g739",
+  "arquivo": "PDF/Artigo 3 US/qt7hd8g739.pdf",
+  "kb": 1112
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Robust_and_Label-Efficient_Adrenal_Gland_Segmentation_in_Abdominal_CT",
+  "arquivo": "PDF/Artigo 3 US/Robust_and_Label-Efficient_Adrenal_Gland_Segmentation_in_Abdominal_CT.pdf",
+  "kb": 1215
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Segment Anything in 3D Medical",
+  "arquivo": "PDF/Artigo 3 US/Segment Anything in 3D Medical.pdf",
+  "kb": 9233
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "SegProtoNet",
+  "arquivo": "PDF/Artigo 3 US/SegProtoNet.pdf",
+  "kb": 1878
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Training-Free_Breast_Ultrasound_Image_Segmentation_With_Retrieval-Based_SAM2",
+  "arquivo": "PDF/Artigo 3 US/Training-Free_Breast_Ultrasound_Image_Segmentation_With_Retrieval-Based_SAM2.pdf",
+  "kb": 3464
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "TransUNet--Rethinking-the-U-Net-architecture-design-for-med_2024_Medical-Ima",
+  "arquivo": "PDF/Artigo 3 US/TransUNet--Rethinking-the-U-Net-architecture-design-for-med_2024_Medical-Ima.pdf",
+  "kb": 1590
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Unified Medical Image Segmentation with",
+  "arquivo": "PDF/Artigo 3 US/Unified Medical Image Segmentation with.pdf",
+  "kb": 7908
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "UniUltra_Interactive_Parameter-Efficient_SAM2_for_Universal_Ultrasound_Segmentation",
+  "arquivo": "PDF/Artigo 3 US/UniUltra_Interactive_Parameter-Efficient_SAM2_for_Universal_Ultrasound_Segmentation.pdf",
+  "kb": 5785
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Use of a three-dimensional ultrasound device for",
+  "arquivo": "PDF/Artigo 3 US/Use of a three-dimensional ultrasound device for.pdf",
+  "kb": 829
+ },
+ {
   "pasta": "PDF/Para conhecimento",
   "nome": "sanchezvizcaino2017-demographics",
   "arquivo": "PDF/Para conhecimento/sanchezvizcaino2017-demographics.pdf",
