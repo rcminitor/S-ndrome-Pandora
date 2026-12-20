@@ -514,6 +514,17 @@
         <div id="pnTimeline"></div>
       </div>
 
+      <!-- REGISTRO DE LEITURAS — resumo aqui; a tabela abre em janela própria (estudo_agentes.js) -->
+      <div class="content-card" id="registroLeiturasCard">
+        <div class="pn-card-head">
+          <div>
+            <h3 class="card-title">Registro de leituras</h3>
+            <p class="pn-muted" id="registroLeiturasResumo">Carregando…</p>
+          </div>
+          <button class="pn-btn pn-btn-primary" type="button" data-modal="modalRegistroLeituras">Abrir registro <span class="tab-badge" id="registroLeiturasCount">0</span></button>
+        </div>
+      </div>
+
       <!-- CALENDÁRIO CIENTÍFICO -->
       <div class="content-card">
         <h3 class="card-title">Calendário científico — 01/06/2026 a 31/05/2027</h3>
@@ -556,7 +567,6 @@
         <button class="pn-btn" type="button" data-estudo-ver="guia" aria-pressed="false">Guia de leitura <span class="tab-badge" id="leituraCount">0</span></button>
         <button class="pn-btn" type="button" data-estudo-ver="ajudante" aria-pressed="false">Ajudante do Tutor (PDF) <span class="tab-badge" id="ajudanteCount">0</span></button>
         <button class="pn-btn" type="button" data-estudo-ver="comentada" aria-pressed="false">Leitura comentada (IA) <span class="tab-badge" id="comentadaCount">0</span></button>
-        <button class="pn-btn" type="button" data-estudo-ver="registro" aria-pressed="false">Registro de leituras <span class="tab-badge" id="registroLeiturasCount">0</span></button>
       </div></div>
       <div class="content-card pn-sec pn-sec-pink">
         <div class="pn-card-head"><h3 class="card-title">Cronômetro de foco</h3><span class="pn-muted" id="pomoCiclos">0 blocos concluídos hoje</span></div>
@@ -581,10 +591,6 @@
       <!-- Leitura comentada pela IA: impressão, pontos com página, como e onde usar — leitura_comentada.js -->
       <div id="estudoComentada" hidden>
         <div id="comentadaConteudo"></div>
-      </div>
-      <!-- Registro de leituras (IA + pessoal) — renderizado por estudo_agentes.js -->
-      <div id="estudoRegistroLeituras" hidden>
-        <div id="registroLeiturasConteudo"></div>
       </div>
       <div id="estudoPainel">
       <div id="agIaLocal"></div>
@@ -840,6 +846,12 @@
   <!-- Scripts: Verified Inventory Data and App Logic -->
 
   <!-- JANELAS (MODAIS) -->
+  <div class="pn-modal pn-modal-wide" id="modalRegistroLeituras" role="dialog" aria-modal="true" aria-labelledby="tRegLeit" hidden>
+    <div class="pn-modal-box"><button class="pn-modal-close" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <h2 id="tRegLeit">Registro de leituras</h2>
+      <div id="registroLeiturasConteudo"></div>
+    </div>
+  </div>
   <div class="pn-modal" id="modalKpiAjuda" role="dialog" aria-modal="true" aria-labelledby="t1" hidden>
     <div class="pn-modal-box"><button class="pn-modal-close" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       <h2 id="t1">Como ler os KPIs</h2>
@@ -1016,7 +1028,7 @@
   <script src="estadoarte.js?v=20261213a"></script>
   <script src="leitura.js?v=20261219b" defer></script>
   <script src="fichamentos.js?v=20260928c" defer></script>
-  <script src="estudo_agentes.js?v=0814db69f4" defer></script>
+  <script src="estudo_agentes.js?v=8d9589cb23" defer></script>
   <script src="ajudante_tutor.js?v=20261219a" defer></script>
   <script src="dados_leitura_comentada.js?v=c60965d6b5"></script>
   <script src="leitura_comentada.js?v=20261219a" defer></script>
