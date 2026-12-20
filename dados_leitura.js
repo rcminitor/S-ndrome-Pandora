@@ -1,6 +1,6 @@
 // Gerado pelo Painel de Estudo (painel_local/leitura_guiada.py) a partir de Notas\Guia de leitura — qualificação e artigos.md do cofre.
 window.DADOS_LEITURA = {
- "atualizado": "2026-12-19T06:16",
+ "atualizado": "2026-12-20T00:43",
  "temas": [
   {
    "id": "T1",
@@ -78,12 +78,12 @@ window.DADOS_LEITURA = {
    },
    {
     "grupo": "B — ler os trechos",
-    "quantos": "58",
+    "quantos": "104",
     "o_que_fazer": "Só as páginas e parágrafos da seção 4"
    },
    {
     "grupo": "C — consulta pontual",
-    "quantos": "53",
+    "quantos": "55",
     "o_que_fazer": "Abrir quando o assunto aparecer na escrita"
    },
    {
@@ -2934,6 +2934,1121 @@ window.DADOS_LEITURA = {
        "paginas": [
         5,
         7
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N102",
+     "chave": "N102",
+     "autor": "Lo et al.",
+     "ano": "2026",
+     "titulo": "IEU-Net: Sequence learning of internal texture and external morphology f",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        5
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        7
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        4,
+        5,
+        6,
+        7
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        6
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        3,
+        7,
+        9
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N104",
+     "chave": "N104",
+     "autor": "He et al.",
+     "ano": "2026",
+     "titulo": "AUS-SAM: Automatic ultrasound SAM model with automatic point and mask pr",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        5
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        5
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        4,
+        5,
+        6,
+        7
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        11
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N105",
+     "chave": "N105",
+     "autor": "Zheng et al.",
+     "ano": "2026",
+     "titulo": "Lightweight Medical SAM with Self-prompting for Ultrasound Breast Tumor",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T5",
+       "paginas": [
+        10
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        3,
+        4,
+        5,
+        7
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N106",
+     "chave": "N106",
+     "autor": "Combes et al.",
+     "ano": "2014",
+     "titulo": "Ultrasonographical examination of feline adrenal glands: intra- and inte",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        2,
+        3,
+        5
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        3
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        3,
+        4,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N108",
+     "chave": "N108",
+     "autor": "Zhang et al.",
+     "ano": "2025",
+     "titulo": "Adapting Vision Foundation Models for Real-time Ultrasound Image Segment",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T5",
+       "paginas": [
+        8
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        4,
+        5,
+        6,
+        8
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N110",
+     "chave": "N110",
+     "autor": "Ma et al.",
+     "ano": "2026",
+     "titulo": "TinyUSFM: Towards Compact and Efficient Ultrasound Foundation Models",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T5",
+       "paginas": [
+        4,
+        5,
+        6,
+        13
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        1,
+        4,
+        5,
+        6
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        10
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        13
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N112",
+     "chave": "N112",
+     "autor": "Xiao et al.",
+     "ano": "2026",
+     "titulo": "EchoPilot: Training-Free Ultrasound Video Segmentation via Scale-Space S",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        3
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        5
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        3,
+        5,
+        6,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N113",
+     "chave": "N113",
+     "autor": "Li, Liu e Du",
+     "ano": "2026",
+     "titulo": "An Edge-aware Prompt-enhanced SAM for Ultrasound Image Segmentation",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        4
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        3,
+        6
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        1,
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        1,
+        3,
+        4
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N114",
+     "chave": "N114",
+     "autor": "Wang et al.",
+     "ano": "2026",
+     "titulo": "Efficient Ultrasound Image Segmentation with Token-Conditioned Neural Ce",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        10
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        3,
+        7,
+        11
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        3,
+        7,
+        11
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        7,
+        10
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        5,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N115",
+     "chave": "N115",
+     "autor": "Praveen et al.",
+     "ano": "2026",
+     "titulo": "BAP-MOS: Bandit-Based Adaptive Prompting for Boundary-Sensitive Multi-Or",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T5",
+       "paginas": [
+        6,
+        8
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        3,
+        4,
+        5,
+        6
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        4,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N116",
+     "chave": "N116",
+     "autor": "Abbas, Abbas e Adhikari",
+     "ano": "2026",
+     "titulo": "Zero-Shot Adaptation of Medical Vision Foundation Models for High-Freque",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        4,
+        5
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        4,
+        5
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N117",
+     "chave": "N117",
+     "autor": "Qin et al.",
+     "ano": "2026",
+     "titulo": "Open ultrasound foundation model for robust segmentation and clinical me",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        14
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        4,
+        29
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        4,
+        7,
+        8,
+        10
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        12
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        12
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N119",
+     "chave": "N119",
+     "autor": "Jiang et al.",
+     "ano": "2026",
+     "titulo": "UltraSAM: A foundational medical ultrasound segmentation model with limi",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T5",
+       "paginas": [
+        12,
+        15
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        4,
+        6,
+        7,
+        9
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        6,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N125",
+     "chave": "N125",
+     "autor": "Saini et al.",
+     "ano": "2026",
+     "titulo": "BWS-Net: An Optimal Deep Learning Architecture for the Anterior Bladder",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T5",
+       "paginas": [
+        3,
+        6,
+        8,
+        12
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        4,
+        6,
+        9,
+        10
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        4,
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N126",
+     "chave": "N126",
+     "autor": "Rainio et al.",
+     "ano": "2026",
+     "titulo": "Deep Learning for Medical Ultrasound Image Segmentation: A Systematic Re",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        2,
+        6,
+        7,
+        9
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        2,
+        7,
+        11
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        2,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        2
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N127",
+     "chave": "N127",
+     "autor": "Gao",
+     "ano": "2026",
+     "titulo": "Enabling Real-Time Point-of-Care Ultrasound Segmentation: A GPU-Free Dep",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T5",
+       "paginas": [
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        2,
+        3,
+        4,
+        7
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        10
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N130",
+     "chave": "N130",
+     "autor": "Martinez et al.",
+     "ano": "2026",
+     "titulo": "Artificial intelligence models for point-of-care ultrasound diagnostics",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        3
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        5,
+        8,
+        11,
+        12
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        5,
+        12
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        3,
+        5,
+        7
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        4,
+        12
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N131",
+     "chave": "N131",
+     "autor": "Guevara-Flores, López-Rojas e Vásquez–Coronel",
+     "ano": "2026",
+     "titulo": "Deep learning for diagnostic and clinical decision support in companion",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        5,
+        8
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        8,
+        12
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        8,
+        9,
+        12
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        5,
+        11,
+        13
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N134",
+     "chave": "N134",
+     "autor": "Kjelsrud et al.",
+     "ano": "2025",
+     "titulo": "Lightweight image segmentation for echocardiography",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        1,
+        2
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        1,
+        3
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N137",
+     "chave": "N137",
+     "autor": "Jiang et al.",
+     "ano": "2025",
+     "titulo": "MCBL-UNet: A Hybrid Mamba-CNN Boundary Enhanced Light-weight UNet for Pl",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T10",
+       "paginas": [
+        3,
+        4,
+        7,
+        8
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        9
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        7,
+        11
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N138",
+     "chave": "N138",
+     "autor": "Lu et al.",
+     "ano": "2025",
+     "titulo": "MSL-Net: A lightweight self-supervised multi-task framework for IoMT-ena",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T5",
+       "paginas": [
+        5,
+        6,
+        7,
+        10
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        4,
+        5,
+        6,
+        7
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        4,
+        8,
+        10
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        9,
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N139",
+     "chave": "N139",
+     "autor": "Jeong et al.",
+     "ano": "2025",
+     "titulo": "Portable Ultrasound Bladder Volume Measurement Over Entire Volume Range",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        2,
+        6
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        3,
+        4,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N141",
+     "chave": "N141",
+     "autor": "Chen et al.",
+     "ano": "2026",
+     "titulo": "Naka-SAM: A Cognition-Inspired Framework with Nakagami Prior for Ultraso",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T5",
+       "paginas": [
+        4,
+        5
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        4,
+        5,
+        6,
+        7
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N142",
+     "chave": "N142",
+     "autor": "Ciszewski et al.",
+     "ano": "2026",
+     "titulo": "Robust and Label-Efficient Adrenal Gland Segmentation in Abdominal CT",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T5",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N143",
+     "chave": "N143",
+     "autor": "Ma et al.",
+     "ano": "2025",
+     "titulo": "MedSAM2: Segment Anything in 3D Medical Images and Videos",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        5
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        2,
+        5,
+        7,
+        9
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        5,
+        7,
+        10,
+        11
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        9
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N144",
+     "chave": "N144",
+     "autor": "Zhang et al.",
+     "ano": "2026",
+     "titulo": "SegProtoNet: a two-stage deep learning framework for SCC-defined mastiti",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        11
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        3,
+        6,
+        9,
+        10
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        3,
+        6,
+        9,
+        10
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        3,
+        11
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        9,
+        15
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N145",
+     "chave": "N145",
+     "autor": "He et al.",
+     "ano": "2026",
+     "titulo": "Training-Free Breast Ultrasound Image Segmentation With Retrieval-Based",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        5
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        4,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        5,
+        7,
+        9
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N146",
+     "chave": "N146",
+     "autor": "Chen et al.",
+     "ano": "2024",
+     "titulo": "TransUNet: Rethinking the U-Net architecture design for medical image se",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T10",
+       "paginas": [
+        3,
+        6,
+        8,
+        9
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N148",
+     "chave": "N148",
+     "autor": "Li et al.",
+     "ano": "2026",
+     "titulo": "UniUltra: Interactive Parameter-Efficient SAM2 for Universal Ultrasound",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        9
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        5,
+        6,
+        7,
+        8
+       ]
+      },
+      {
+       "tema": "T11",
+       "paginas": [
+        5
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        6,
+        7,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "codigo": "N149",
+     "chave": "N149",
+     "autor": "Kaufmann et al.",
+     "ano": "2026",
+     "titulo": "Use of a three-dimensional ultrasound device for noninvasive urine bladd",
+     "grupo": "B",
+     "temas": [
+      {
+       "tema": "T4",
+       "paginas": [
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "tema": "T5",
+       "paginas": [
+        4,
+        5
+       ]
+      },
+      {
+       "tema": "T10",
+       "paginas": [
+        4
+       ]
+      },
+      {
+       "tema": "T12",
+       "paginas": [
+        6
        ]
       }
      ]
@@ -13507,6 +14622,4520 @@ window.DADOS_LEITURA = {
    "citado_por": 2
   },
   {
+   "codigo": "N102",
+   "chave": "N102",
+   "autor": "Lo et al.",
+   "ano": "2026",
+   "titulo": "IEU-Net: Sequence learning of internal texture and external morphology for sonographic kidney segmentation",
+   "grupo": "B",
+   "destinos": [
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/1-s2.0-S0169260726003068-main.pdf",
+   "fichamento": "N102 — Fichamento — IEU-Net texture and morphology kidney US",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 5
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 7
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 6
+      },
+      {
+       "pdf": 7
+      }
+     ]
+    },
+    {
+     "tema": "T11",
+     "paginas": [
+      {
+       "pdf": 6
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 7
+      },
+      {
+       "pdf": 9
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 4,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 1,
+     "pdf": 5,
+     "temas": [
+      "T10",
+      "T4"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 2,
+     "pdf": 3,
+     "temas": [
+      "T12"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 3,
+     "pdf": 6,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    }
+   ],
+   "paginas_pdf": 10
+  },
+  {
+   "codigo": "N103",
+   "chave": "N103",
+   "autor": "Yang et al.",
+   "ano": "2025",
+   "titulo": "A dual-branch encoder context-aware fusion network for ultrasound image segmentation",
+   "grupo": "B",
+   "destinos": [
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/1-s2.0-S156849462500849X-main.pdf",
+   "fichamento": "N103 — Fichamento — DECF-Net for ultrasound image segmentation",
+   "paginas_por_tema": [
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 7
+      },
+      {
+       "pdf": 8
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 7
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 3,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 1,
+     "pdf": 5,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 2,
+     "pdf": 7,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 3,
+     "pdf": 8,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    }
+   ],
+   "paginas_pdf": 14
+  },
+  {
+   "codigo": "N104",
+   "chave": "N104",
+   "autor": "He et al.",
+   "ano": "2026",
+   "titulo": "AUS-SAM: Automatic ultrasound SAM model with automatic point and mask prompts for ultrasound image segmentation",
+   "grupo": "B",
+   "destinos": [
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/1-s2.0-S1746809426016332-main.pdf",
+   "fichamento": "N104 — Fichamento — AUS-SAM automatic ultrasound segmentation",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 5
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 5
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 6
+      },
+      {
+       "pdf": 7
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 11
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 4,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 1,
+     "pdf": 5,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 2,
+     "pdf": 6,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 3,
+     "pdf": 7,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    }
+   ],
+   "paginas_pdf": 13
+  },
+  {
+   "codigo": "N105",
+   "chave": "N105",
+   "autor": "Zheng et al.",
+   "ano": "2026",
+   "titulo": "Lightweight Medical SAM with Self-prompting for Ultrasound Breast Tumor Segmentation",
+   "grupo": "B",
+   "destinos": [
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/1-s2.0-S1746809426017386-main.pdf",
+   "fichamento": "N105 — Fichamento — Lightweight Medical SAM Self-prompting US",
+   "paginas_por_tema": [
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 10
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 7
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 5
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 3,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 1,
+     "pdf": 4,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 2,
+     "pdf": 5,
+     "temas": [
+      "T12"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 3,
+     "pdf": 7,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    }
+   ],
+   "paginas_pdf": 12
+  },
+  {
+   "codigo": "N106",
+   "chave": "N106",
+   "autor": "Combes et al.",
+   "ano": "2014",
+   "titulo": "Ultrasonographical examination of feline adrenal glands: intra- and inter-observer variability",
+   "grupo": "B",
+   "destinos": [
+    "A3",
+    "Q"
+   ],
+   "arquivo": "PDF/Artigo 3 US/10.1177_1098612X14522049.pdf",
+   "fichamento": "N106 — Fichamento — Adrenal US intra and interobserver variability",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 1,
+       "impressa": "937"
+      },
+      {
+       "pdf": 2,
+       "impressa": "938"
+      },
+      {
+       "pdf": 3,
+       "impressa": "939"
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 2,
+       "impressa": "938"
+      },
+      {
+       "pdf": 3,
+       "impressa": "939"
+      },
+      {
+       "pdf": 5,
+       "impressa": "941"
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 3,
+       "impressa": "939"
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 3,
+       "impressa": "939"
+      },
+      {
+       "pdf": 4,
+       "impressa": "940"
+      },
+      {
+       "pdf": 5,
+       "impressa": "941"
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 1,
+     "temas": [
+      "T4"
+     ],
+     "resultado_numerico": true,
+     "impressa": "937"
+    },
+    {
+     "indice": 1,
+     "pdf": 2,
+     "temas": [
+      "T5",
+      "T4"
+     ],
+     "resultado_numerico": false,
+     "impressa": "938"
+    },
+    {
+     "indice": 2,
+     "pdf": 3,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": true,
+     "impressa": "939"
+    },
+    {
+     "indice": 3,
+     "pdf": 4,
+     "temas": [
+      "T12"
+     ],
+     "resultado_numerico": true,
+     "impressa": "940"
+    }
+   ],
+   "paginas_pdf": 6
+  },
+  {
+   "codigo": "N107",
+   "chave": "N107",
+   "autor": "Natali et al.",
+   "ano": "2025",
+   "titulo": "AUTOMATIC PROSTATE VOLUME ESTIMATION IN TRANSABDOMINAL ULTRASOUND IMAGES",
+   "grupo": "B",
+   "destinos": [
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/2502.07859v1.pdf",
+   "fichamento": "N107 — Fichamento — Automatic prostate volume in TAUS",
+   "paginas_por_tema": [
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 7
+      },
+      {
+       "pdf": 9
+      },
+      {
+       "pdf": 10
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 6
+      },
+      {
+       "pdf": 7
+      },
+      {
+       "pdf": 8
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 8
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 3,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 1,
+     "pdf": 7,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 2,
+     "pdf": 6,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 3,
+     "pdf": 8,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    }
+   ],
+   "paginas_pdf": 12
+  },
+  {
+   "codigo": "N108",
+   "chave": "N108",
+   "autor": "Zhang et al.",
+   "ano": "2025",
+   "titulo": "Adapting Vision Foundation Models for Real-time Ultrasound Image Segmentation",
+   "grupo": "B",
+   "destinos": [
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/2503.24368v1.pdf",
+   "fichamento": "N108 — Fichamento — Adapting Vision Foundation Models US",
+   "paginas_por_tema": [
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 8
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 6
+      },
+      {
+       "pdf": 8
+      }
+     ]
+    },
+    {
+     "tema": "T11",
+     "paginas": [
+      {
+       "pdf": 8
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 4,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 1,
+     "pdf": 5,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 2,
+     "pdf": 6,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 3,
+     "pdf": 8,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    }
+   ],
+   "paginas_pdf": 11
+  },
+  {
+   "codigo": "N109",
+   "chave": "N109",
+   "autor": "Gao, Wu e Ihnaini",
+   "ano": "2025",
+   "titulo": "USEANET: ULTRASOUND-SPECIFIC EDGE-AWARE MULTI-BRANCH NETWORK FOR LIGHTWEIGHT MEDICAL IMAGE SEGMENTATION",
+   "grupo": "B",
+   "destinos": [
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/2509.08860v1.pdf",
+   "fichamento": "N109 — Fichamento — USEANet edge-aware ultrasound segmentation",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 3
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 1
+      },
+      {
+       "pdf": 2
+      },
+      {
+       "pdf": 4
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 1
+      },
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 4
+      }
+     ]
+    },
+    {
+     "tema": "T11",
+     "paginas": [
+      {
+       "pdf": 2
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 2,
+     "temas": [
+      "T5",
+      "T11"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 1,
+     "pdf": 3,
+     "temas": [
+      "T4"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 2,
+     "pdf": 4,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 3,
+     "pdf": 1,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": false
+    }
+   ],
+   "paginas_pdf": 5
+  },
+  {
+   "codigo": "N110",
+   "chave": "N110",
+   "autor": "Ma et al.",
+   "ano": "2026",
+   "titulo": "TinyUSFM: Towards Compact and Efficient Ultrasound Foundation Models",
+   "grupo": "B",
+   "destinos": [
+    "Q",
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/2510.19239v2.pdf",
+   "fichamento": "N110 — Fichamento — TinyUSFM ultrasound foundation model",
+   "paginas_por_tema": [
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 6
+      },
+      {
+       "pdf": 13
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 1
+      },
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 6
+      }
+     ]
+    },
+    {
+     "tema": "T11",
+     "paginas": [
+      {
+       "pdf": 10
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 13
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 1,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 1,
+     "pdf": 4,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 2,
+     "pdf": 5,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 3,
+     "pdf": 6,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": false
+    }
+   ],
+   "paginas_pdf": 14
+  },
+  {
+   "codigo": "N111",
+   "chave": "N111",
+   "autor": "Chen, Wu e Luke",
+   "ano": "2026",
+   "titulo": "IRSDE-Despeckle: A Physics-Grounded Diffusion Model for Generalizable Ultrasound Despeckling",
+   "grupo": "B",
+   "destinos": [
+    "A3",
+    "Q"
+   ],
+   "arquivo": "PDF/Artigo 3 US/2602.22717v1.pdf",
+   "fichamento": "N111 — Fichamento — IRSDE-Despeckle US despeckling",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 3
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 6
+      },
+      {
+       "pdf": 7
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 6
+      },
+      {
+       "pdf": 7
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 3,
+     "temas": [
+      "T5",
+      "T4"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 1,
+     "pdf": 4,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 2,
+     "pdf": 5,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 3,
+     "pdf": 6,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": true
+    }
+   ],
+   "paginas_pdf": 18
+  },
+  {
+   "codigo": "N112",
+   "chave": "N112",
+   "autor": "Xiao et al.",
+   "ano": "2026",
+   "titulo": "EchoPilot: Training-Free Ultrasound Video Segmentation via Scale-Space Semantic Prompting and Reliability-Gated Mem",
+   "grupo": "B",
+   "destinos": [
+    "Q",
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/2605.25944v1.pdf",
+   "fichamento": "N112 — Fichamento — EchoPilot Ultrasound Video Segmentation",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 3
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 5
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 6
+      },
+      {
+       "pdf": 7
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 3,
+     "temas": [
+      "T10",
+      "T4"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 1,
+     "pdf": 5,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 2,
+     "pdf": 6,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 3,
+     "pdf": 7,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    }
+   ],
+   "paginas_pdf": 11
+  },
+  {
+   "codigo": "N113",
+   "chave": "N113",
+   "autor": "Li, Liu e Du",
+   "ano": "2026",
+   "titulo": "An Edge-aware Prompt-enhanced SAM for Ultrasound Image Segmentation",
+   "grupo": "B",
+   "destinos": [
+    "Q",
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/2607.07240v1.pdf",
+   "fichamento": "N113 — Fichamento — EP-SAM edge-aware ultrasound segmentation",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 4
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 6
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 1
+      },
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 5
+      }
+     ]
+    },
+    {
+     "tema": "T11",
+     "paginas": [
+      {
+       "pdf": 1
+      },
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 4
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 4
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 1,
+     "temas": [
+      "T10",
+      "T11"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 1,
+     "pdf": 3,
+     "temas": [
+      "T5",
+      "T10",
+      "T11"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 2,
+     "pdf": 4,
+     "temas": [
+      "T10",
+      "T11",
+      "T4"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 3,
+     "pdf": 5,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    }
+   ],
+   "paginas_pdf": 6
+  },
+  {
+   "codigo": "N114",
+   "chave": "N114",
+   "autor": "Wang et al.",
+   "ano": "2026",
+   "titulo": "Efficient Ultrasound Image Segmentation with Token-Conditioned Neural Cellular Automata",
+   "grupo": "B",
+   "destinos": [
+    "Q",
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/2607.24529v1.pdf",
+   "fichamento": "N114 — Fichamento — LANCANet ultrasound segmentation",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 10
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 7
+      },
+      {
+       "pdf": 11
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 7
+      },
+      {
+       "pdf": 11
+      }
+     ]
+    },
+    {
+     "tema": "T11",
+     "paginas": [
+      {
+       "pdf": 7
+      },
+      {
+       "pdf": 10
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 7
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 3,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 1,
+     "pdf": 5,
+     "temas": [
+      "T12"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 2,
+     "pdf": 7,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 3,
+     "pdf": 10,
+     "temas": [
+      "T11",
+      "T4"
+     ],
+     "resultado_numerico": true
+    }
+   ],
+   "paginas_pdf": 13
+  },
+  {
+   "codigo": "N115",
+   "chave": "N115",
+   "autor": "Praveen et al.",
+   "ano": "2026",
+   "titulo": "BAP-MOS: Bandit-Based Adaptive Prompting for Boundary-Sensitive Multi-Organ Segmentation",
+   "grupo": "B",
+   "destinos": [
+    "A3",
+    "Q"
+   ],
+   "arquivo": "PDF/Artigo 3 US/2608.08191v1.pdf",
+   "fichamento": "N115 — Fichamento — BAP-MOS Boundary-Adaptive Prompting",
+   "paginas_por_tema": [
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 6
+      },
+      {
+       "pdf": 8
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 6
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 6
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 3,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 1,
+     "pdf": 4,
+     "temas": [
+      "T10",
+      "T12"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 2,
+     "pdf": 5,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 3,
+     "pdf": 6,
+     "temas": [
+      "T5",
+      "T12"
+     ],
+     "resultado_numerico": true
+    }
+   ],
+   "paginas_pdf": 9
+  },
+  {
+   "codigo": "N116",
+   "chave": "N116",
+   "autor": "Abbas, Abbas e Adhikari",
+   "ano": "2026",
+   "titulo": "Zero-Shot Adaptation of Medical Vision Foundation Models for High-Frequency Micro-Ultrasound Prostate Segmentation",
+   "grupo": "B",
+   "destinos": [
+    "A3",
+    "Q"
+   ],
+   "arquivo": "PDF/Artigo 3 US/2608.14796v1.pdf",
+   "fichamento": "N116 — Fichamento — Zero-Shot MedSAM Micro-US Prostate",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 5
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 5
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 2
+      },
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 5
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 2,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 1,
+     "pdf": 3,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 2,
+     "pdf": 4,
+     "temas": [
+      "T10",
+      "T4"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 3,
+     "pdf": 5,
+     "temas": [
+      "T10",
+      "T4"
+     ],
+     "resultado_numerico": true
+    }
+   ],
+   "paginas_pdf": 7
+  },
+  {
+   "codigo": "N117",
+   "chave": "N117",
+   "autor": "Qin et al.",
+   "ano": "2026",
+   "titulo": "Open ultrasound foundation model for robust segmentation and clinical measurement across heterogeneous settings",
+   "grupo": "B",
+   "destinos": [
+    "Q",
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/2609.19230v2.pdf",
+   "fichamento": "N117 — Fichamento — SonoBase e SonoCorpus em ultrassonografia",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 14
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 29
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 7
+      },
+      {
+       "pdf": 8
+      },
+      {
+       "pdf": 10
+      }
+     ]
+    },
+    {
+     "tema": "T11",
+     "paginas": [
+      {
+       "pdf": 12
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 12
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 4,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 1,
+     "pdf": 7,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 2,
+     "pdf": 8,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 3,
+     "pdf": 10,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    }
+   ],
+   "paginas_pdf": 89
+  },
+  {
+   "codigo": "N118",
+   "chave": "N118",
+   "autor": "Li e Tan",
+   "ano": "2026",
+   "titulo": "A cloud-edge adaptive lightweight network with dynamic inference enables real-time ultrasound image segmentation",
+   "grupo": "B",
+   "destinos": [
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/41598_2026_Article_59234.pdf",
+   "fichamento": "N118 — Fichamento — CEA-Net cloud-edge dynamic US segmentation",
+   "paginas_por_tema": [
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 6
+      },
+      {
+       "pdf": 13
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 6
+      },
+      {
+       "pdf": 7
+      }
+     ]
+    },
+    {
+     "tema": "T11",
+     "paginas": [
+      {
+       "pdf": 10
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 7
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 3,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 1,
+     "pdf": 4,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 2,
+     "pdf": 6,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 3,
+     "pdf": 7,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    }
+   ],
+   "paginas_pdf": 16
+  },
+  {
+   "codigo": "N119",
+   "chave": "N119",
+   "autor": "Jiang et al.",
+   "ano": "2026",
+   "titulo": "UltraSAM: A foundational medical ultrasound segmentation model with limited training data",
+   "grupo": "B",
+   "destinos": [
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/A foundational medical ultrasound segmentation model with.pdf",
+   "fichamento": "N119 — Fichamento — UltraSAM medical US segmentation",
+   "paginas_por_tema": [
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 12
+      },
+      {
+       "pdf": 15
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 6
+      },
+      {
+       "pdf": 7
+      },
+      {
+       "pdf": 9
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 6
+      },
+      {
+       "pdf": 7
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 4,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 1,
+     "pdf": 6,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 2,
+     "pdf": 7,
+     "temas": [
+      "T10",
+      "T12"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 3,
+     "pdf": 9,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    }
+   ],
+   "paginas_pdf": 16
+  },
+  {
+   "codigo": "N121",
+   "chave": "N121",
+   "autor": "Song, Guler e Chandrakasan",
+   "ano": "2026",
+   "titulo": "A 23-µJ-per-Frame All-on-Chip TinyML U-Net Processor for Real-Time Autonomous Image Segmentation in Miniaturized Ul",
+   "grupo": "B",
+   "destinos": [
+    "A3",
+    "Q"
+   ],
+   "arquivo": "PDF/Artigo 3 US/A_23-J-per-Frame_All-on-Chip_TinyML_U-Net_Processor_for_Real-Time_Autonomous_Image_Segmentation_in_Miniaturized_Ultrasound_Devices.pdf",
+   "fichamento": "N121 — Fichamento — 23-uJ TinyML U-Net Processor for Ultrasound",
+   "paginas_por_tema": [
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 2,
+       "impressa": "541"
+      },
+      {
+       "pdf": 3,
+       "impressa": "542"
+      },
+      {
+       "pdf": 4,
+       "impressa": "543"
+      },
+      {
+       "pdf": 8,
+       "impressa": "547"
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 2,
+       "impressa": "541"
+      },
+      {
+       "pdf": 4,
+       "impressa": "543"
+      },
+      {
+       "pdf": 5,
+       "impressa": "544"
+      },
+      {
+       "pdf": 7,
+       "impressa": "546"
+      }
+     ]
+    },
+    {
+     "tema": "T11",
+     "paginas": [
+      {
+       "pdf": 2,
+       "impressa": "541"
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 3,
+       "impressa": "542"
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 2,
+     "temas": [
+      "T5",
+      "T10",
+      "T11"
+     ],
+     "resultado_numerico": true,
+     "impressa": "541"
+    },
+    {
+     "indice": 1,
+     "pdf": 5,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false,
+     "impressa": "544"
+    },
+    {
+     "indice": 2,
+     "pdf": 3,
+     "temas": [
+      "T5",
+      "T12"
+     ],
+     "resultado_numerico": false,
+     "impressa": "542"
+    },
+    {
+     "indice": 3,
+     "pdf": 4,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false,
+     "impressa": "543"
+    }
+   ],
+   "paginas_pdf": 11
+  },
+  {
+   "codigo": "N122",
+   "chave": "N122",
+   "autor": "Xu et al.",
+   "ano": "2025",
+   "titulo": "MS-UMamba: An Improved Vision Mamba Unet for Fetal Abdominal Medical Image Segmentation",
+   "grupo": "B",
+   "destinos": [
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/An Improved Vision Mamba Unet.pdf",
+   "fichamento": "N122 — Fichamento — MS-UMamba Fetal Abdominal Segmentation",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 6
+      },
+      {
+       "pdf": 10
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 2
+      },
+      {
+       "pdf": 8
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 2
+      },
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 7
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 2,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 1,
+     "pdf": 4,
+     "temas": [
+      "T10",
+      "T4"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 2,
+     "pdf": 5,
+     "temas": [
+      "T10",
+      "T4"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 3,
+     "pdf": 6,
+     "temas": [
+      "T4"
+     ],
+     "resultado_numerico": false
+    }
+   ],
+   "paginas_pdf": 14
+  },
+  {
+   "codigo": "N123",
+   "chave": "N123",
+   "autor": "Li et al.",
+   "ano": "?",
+   "titulo": "EchoFAM: Frequency Prior-Driven Adaptation of SAM2 for Echocardiography Video Segmentation",
+   "grupo": "B",
+   "destinos": [
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/ASMUS_005.pdf",
+   "fichamento": "N123 — Fichamento — EchoFAM Frequency Prior SAM2 Echo",
+   "paginas_por_tema": [
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 2
+      },
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 8
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 2
+      },
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 6
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 2,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 1,
+     "pdf": 4,
+     "temas": [
+      "T5"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 2,
+     "pdf": 5,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 3,
+     "pdf": 6,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    }
+   ],
+   "paginas_pdf": 10
+  },
+  {
+   "codigo": "N125",
+   "chave": "N125",
+   "autor": "Saini et al.",
+   "ano": "2026",
+   "titulo": "BWS-Net: An Optimal Deep Learning Architecture for the Anterior Bladder Wall Segmentation Using Ultrasound Imaging",
+   "grupo": "B",
+   "destinos": [
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/BWS-Net_An_Optimal_Deep_Learning_Architecture_for_the_Anterior_Bladder_Wall_Segmentation_Using_Ultrasound_Imaging.pdf",
+   "fichamento": "N125 — Fichamento — BWS-Net Anterior Bladder Wall US",
+   "paginas_por_tema": [
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 3,
+       "impressa": "8776"
+      },
+      {
+       "pdf": 6,
+       "impressa": "8779"
+      },
+      {
+       "pdf": 8,
+       "impressa": "8781"
+      },
+      {
+       "pdf": 12,
+       "impressa": "8785"
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 4,
+       "impressa": "8777"
+      },
+      {
+       "pdf": 6,
+       "impressa": "8779"
+      },
+      {
+       "pdf": 9,
+       "impressa": "8782"
+      },
+      {
+       "pdf": 10,
+       "impressa": "8783"
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 4,
+       "impressa": "8777"
+      },
+      {
+       "pdf": 10,
+       "impressa": "8783"
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 3,
+     "temas": [
+      "T5"
+     ],
+     "resultado_numerico": true,
+     "impressa": "8776"
+    },
+    {
+     "indice": 1,
+     "pdf": 4,
+     "temas": [
+      "T10",
+      "T12"
+     ],
+     "resultado_numerico": true,
+     "impressa": "8777"
+    },
+    {
+     "indice": 2,
+     "pdf": 6,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": false,
+     "impressa": "8779"
+    },
+    {
+     "indice": 3,
+     "pdf": 9,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false,
+     "impressa": "8782"
+    }
+   ],
+   "paginas_pdf": 13
+  },
+  {
+   "codigo": "N126",
+   "chave": "N126",
+   "autor": "Rainio et al.",
+   "ano": "2026",
+   "titulo": "Deep Learning for Medical Ultrasound Image Segmentation: A Systematic Review of the Current Research",
+   "grupo": "B",
+   "destinos": [
+    "A3",
+    "Q"
+   ],
+   "arquivo": "PDF/Artigo 3 US/Deep_Learning_for_Medical_Ultrasound_Image_Segment.pdf",
+   "fichamento": "N126 — Fichamento — DL na segmentação em ultrassom",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 2
+      },
+      {
+       "pdf": 6
+      },
+      {
+       "pdf": 7
+      },
+      {
+       "pdf": 9
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 2
+      },
+      {
+       "pdf": 7
+      },
+      {
+       "pdf": 11
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 2
+      },
+      {
+       "pdf": 6
+      },
+      {
+       "pdf": 7
+      },
+      {
+       "pdf": 8
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 2
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 2,
+     "temas": [
+      "T5",
+      "T10",
+      "T12"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 1,
+     "pdf": 6,
+     "temas": [
+      "T10",
+      "T4"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 2,
+     "pdf": 7,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 3,
+     "pdf": 8,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    }
+   ],
+   "paginas_pdf": 14
+  },
+  {
+   "codigo": "N127",
+   "chave": "N127",
+   "autor": "Gao",
+   "ano": "2026",
+   "titulo": "Enabling Real-Time Point-of-Care Ultrasound Segmentation: A GPU-Free Deployment in Resource-Limited Settings",
+   "grupo": "B",
+   "destinos": [
+    "A3",
+    "Q"
+   ],
+   "arquivo": "PDF/Artigo 3 US/Enabling Real-Time Point-of-Care Ultrasound Segmentation.pdf",
+   "fichamento": "N127 — Fichamento — UltraSeg real-time POCUS",
+   "paginas_por_tema": [
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 2
+      },
+      {
+       "pdf": 3
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 2
+      },
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 7
+      }
+     ]
+    },
+    {
+     "tema": "T11",
+     "paginas": [
+      {
+       "pdf": 10
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 6
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 2,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 1,
+     "pdf": 3,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 2,
+     "pdf": 4,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 3,
+     "pdf": 6,
+     "temas": [
+      "T12"
+     ],
+     "resultado_numerico": true
+    }
+   ],
+   "paginas_pdf": 16
+  },
+  {
+   "codigo": "N128",
+   "chave": "N128",
+   "autor": "Chang et al.",
+   "ano": "2025",
+   "titulo": "AI-assisted anatomical structure recognition and segmentation via mamba-transformer architecture in abdominal ultra",
+   "grupo": "B",
+   "destinos": [
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/frai-8-1618607.pdf",
+   "fichamento": "N128 — Fichamento — MaskHybrid mamba-transformer in abdominal US",
+   "paginas_por_tema": [
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 4,
+       "impressa": "04"
+      },
+      {
+       "pdf": 7,
+       "impressa": "07"
+      },
+      {
+       "pdf": 12
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 4,
+       "impressa": "04"
+      },
+      {
+       "pdf": 5,
+       "impressa": "05"
+      },
+      {
+       "pdf": 7,
+       "impressa": "07"
+      },
+      {
+       "pdf": 9,
+       "impressa": "09"
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 3,
+       "impressa": "03"
+      },
+      {
+       "pdf": 11
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 3,
+     "temas": [
+      "T12"
+     ],
+     "resultado_numerico": true,
+     "impressa": "03"
+    },
+    {
+     "indice": 1,
+     "pdf": 4,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": false,
+     "impressa": "04"
+    },
+    {
+     "indice": 2,
+     "pdf": 5,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false,
+     "impressa": "05"
+    },
+    {
+     "indice": 3,
+     "pdf": 7,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false,
+     "impressa": "07"
+    }
+   ],
+   "paginas_pdf": 14
+  },
+  {
+   "codigo": "N129",
+   "chave": "N129",
+   "autor": "Chen et al.",
+   "ano": "2026",
+   "titulo": "FS-SAM: Lightweight Cross-Domain Few-Shot Segmentation for Breast Ultrasound Image",
+   "grupo": "B",
+   "destinos": [
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/FS-SAM_Lightweight_Cross-Domain_Few-Shot_Segmentation_for_Breast_Ultrasound_Image.pdf",
+   "fichamento": "N129 — Fichamento — FS-SAM Few-Shot Segmentation US",
+   "paginas_por_tema": [
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 1,
+       "impressa": "7657"
+      },
+      {
+       "pdf": 2,
+       "impressa": "7658"
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 1,
+       "impressa": "7657"
+      },
+      {
+       "pdf": 2,
+       "impressa": "7658"
+      },
+      {
+       "pdf": 3,
+       "impressa": "7659"
+      },
+      {
+       "pdf": 4,
+       "impressa": "7660"
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 3,
+       "impressa": "7659"
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 1,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": false,
+     "impressa": "7657"
+    },
+    {
+     "indice": 1,
+     "pdf": 2,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": false,
+     "impressa": "7658"
+    },
+    {
+     "indice": 2,
+     "pdf": 3,
+     "temas": [
+      "T12"
+     ],
+     "resultado_numerico": true,
+     "impressa": "7659"
+    },
+    {
+     "indice": 3,
+     "pdf": 4,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true,
+     "impressa": "7660"
+    }
+   ],
+   "paginas_pdf": 5
+  },
+  {
+   "codigo": "N130",
+   "chave": "N130",
+   "autor": "Martinez et al.",
+   "ano": "2026",
+   "titulo": "Artificial intelligence models for point-of-care ultrasound diagnostics in dogs",
+   "grupo": "B",
+   "destinos": [
+    "A3",
+    "Q"
+   ],
+   "arquivo": "PDF/Artigo 3 US/fvets-13-1729114.pdf",
+   "fichamento": "N130 — Fichamento — IA em ultrassonografia POCUS canina",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 3,
+       "impressa": "03"
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 5,
+       "impressa": "05"
+      },
+      {
+       "pdf": 8,
+       "impressa": "08"
+      },
+      {
+       "pdf": 11
+      },
+      {
+       "pdf": 12
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 5,
+       "impressa": "05"
+      },
+      {
+       "pdf": 12
+      }
+     ]
+    },
+    {
+     "tema": "T11",
+     "paginas": [
+      {
+       "pdf": 3,
+       "impressa": "03"
+      },
+      {
+       "pdf": 5,
+       "impressa": "05"
+      },
+      {
+       "pdf": 7,
+       "impressa": "07"
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 4,
+       "impressa": "04"
+      },
+      {
+       "pdf": 12
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 3,
+     "temas": [
+      "T4"
+     ],
+     "resultado_numerico": false,
+     "impressa": "03"
+    },
+    {
+     "indice": 1,
+     "pdf": 4,
+     "temas": [
+      "T12"
+     ],
+     "resultado_numerico": true,
+     "impressa": "04"
+    },
+    {
+     "indice": 2,
+     "pdf": 5,
+     "temas": [
+      "T5",
+      "T10",
+      "T11"
+     ],
+     "resultado_numerico": true,
+     "impressa": "05"
+    },
+    {
+     "indice": 3,
+     "pdf": 7,
+     "temas": [
+      "T11"
+     ],
+     "resultado_numerico": true,
+     "impressa": "07"
+    }
+   ],
+   "paginas_pdf": 14
+  },
+  {
+   "codigo": "N131",
+   "chave": "N131",
+   "autor": "Guevara-Flores, López-Rojas e Vásquez–Coronel",
+   "ano": "2026",
+   "titulo": "Deep learning for diagnostic and clinical decision support in companion animals: a systematic review of CNN- and LS",
+   "grupo": "B",
+   "destinos": [
+    "A3",
+    "Q"
+   ],
+   "arquivo": "PDF/Artigo 3 US/fvets-13-1952589.pdf",
+   "fichamento": "N131 — Fichamento — DL diagnostic support companion animals",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 5,
+       "impressa": "05"
+      },
+      {
+       "pdf": 8,
+       "impressa": "08"
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 8,
+       "impressa": "08"
+      },
+      {
+       "pdf": 12
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 8,
+       "impressa": "08"
+      },
+      {
+       "pdf": 9,
+       "impressa": "09"
+      },
+      {
+       "pdf": 12
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 5,
+       "impressa": "05"
+      },
+      {
+       "pdf": 11
+      },
+      {
+       "pdf": 13
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 5,
+     "temas": [
+      "T12",
+      "T4"
+     ],
+     "resultado_numerico": false,
+     "impressa": "05"
+    },
+    {
+     "indice": 1,
+     "pdf": 8,
+     "temas": [
+      "T5",
+      "T10",
+      "T4"
+     ],
+     "resultado_numerico": true,
+     "impressa": "08"
+    },
+    {
+     "indice": 2,
+     "pdf": 9,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false,
+     "impressa": "09"
+    },
+    {
+     "indice": 3,
+     "pdf": 11,
+     "temas": [
+      "T12"
+     ],
+     "resultado_numerico": true
+    }
+   ],
+   "paginas_pdf": 19
+  },
+  {
+   "codigo": "N132",
+   "chave": "N132",
+   "autor": "Kang et al.",
+   "ano": "2025",
+   "titulo": "GCAESeg: Grouped Channel Attention Enhanced network for thyroid nodule segmentation in ultrasound images",
+   "grupo": "B",
+   "destinos": [
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/GCAESeg--Grouped-Channel-Attention-Enhanced-network-for-_2025_Pattern-Recogn.pdf",
+   "fichamento": "N132 — Fichamento — GCAESeg thyroid nodule segmentation US",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 4,
+       "impressa": "111"
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 1,
+       "impressa": "108"
+      },
+      {
+       "pdf": 3,
+       "impressa": "110"
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 1,
+       "impressa": "108"
+      },
+      {
+       "pdf": 3,
+       "impressa": "110"
+      },
+      {
+       "pdf": 5,
+       "impressa": "112"
+      },
+      {
+       "pdf": 6,
+       "impressa": "113"
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 6,
+       "impressa": "113"
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 1,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": false,
+     "impressa": "108"
+    },
+    {
+     "indice": 1,
+     "pdf": 3,
+     "temas": [
+      "T5"
+     ],
+     "resultado_numerico": false,
+     "impressa": "110"
+    },
+    {
+     "indice": 2,
+     "pdf": 4,
+     "temas": [
+      "T4"
+     ],
+     "resultado_numerico": false,
+     "impressa": "111"
+    },
+    {
+     "indice": 3,
+     "pdf": 5,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true,
+     "impressa": "112"
+    }
+   ],
+   "paginas_pdf": 7
+  },
+  {
+   "codigo": "N133",
+   "chave": "N133",
+   "autor": "Sel e Jafari",
+   "ano": "?",
+   "titulo": "Physics-Informed Neural Networks with Embedded Shape Priors for Ultrasound Image Segmentation",
+   "grupo": "B",
+   "destinos": [
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/ISBI26_PINN4UsSegmentation.pdf",
+   "fichamento": "N133 — Fichamento — PINNs with Shape Priors for US Segmentation",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 3
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 4
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 3
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 4
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 3,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 1,
+     "pdf": 4,
+     "temas": [
+      "T5"
+     ],
+     "resultado_numerico": true
+    }
+   ],
+   "paginas_pdf": 5
+  },
+  {
+   "codigo": "N134",
+   "chave": "N134",
+   "autor": "Kjelsrud et al.",
+   "ano": "2025",
+   "titulo": "Lightweight image segmentation for echocardiography",
+   "grupo": "B",
+   "destinos": [
+    "A3",
+    "Q"
+   ],
+   "arquivo": "PDF/Artigo 3 US/Lightweight image segmentation for.pdf",
+   "fichamento": "N134 — Fichamento — Lightweight segmentation for echocardiography",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 1
+      },
+      {
+       "pdf": 2
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 1
+      },
+      {
+       "pdf": 3
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 1
+      },
+      {
+       "pdf": 2
+      },
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 4
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 1,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 1,
+     "pdf": 3,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 2,
+     "pdf": 2,
+     "temas": [
+      "T10",
+      "T4"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 3,
+     "pdf": 4,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    }
+   ],
+   "paginas_pdf": 4
+  },
+  {
+   "codigo": "N135",
+   "chave": "N135",
+   "autor": "Pham et al.",
+   "ano": "?",
+   "titulo": "Mamba based anisotropic diffusion model for speckle noise reduction in ultrasound images",
+   "grupo": "B",
+   "destinos": [
+    "Q",
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/Mamba based anisotropic diffusion model for.pdf",
+   "fichamento": "N135 — Fichamento — Mamba anisotropic diffusion US despeckling",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 3
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 6
+      },
+      {
+       "pdf": 7
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 6
+      },
+      {
+       "pdf": 7
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 3,
+     "temas": [
+      "T5",
+      "T4"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 1,
+     "pdf": 4,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 2,
+     "pdf": 5,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 3,
+     "pdf": 6,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    }
+   ],
+   "paginas_pdf": 11
+  },
+  {
+   "codigo": "N136",
+   "chave": "N136",
+   "autor": "Kim et al.",
+   "ano": "2025",
+   "titulo": "Lightweight Mamba Model for 3D Tumor Segmentation in Automated Breast Ultrasounds",
+   "grupo": "B",
+   "destinos": [
+    "Q",
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/mathematics-13-02553-v2.pdf",
+   "fichamento": "N136 — Fichamento — LightSegMamba 3D tumor segmentation ABUS",
+   "paginas_por_tema": [
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 8
+      },
+      {
+       "pdf": 10
+      },
+      {
+       "pdf": 12
+      }
+     ]
+    },
+    {
+     "tema": "T11",
+     "paginas": [
+      {
+       "pdf": 16
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 16
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 5,
+     "temas": [
+      "T12"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 1,
+     "pdf": 8,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 2,
+     "pdf": 10,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 3,
+     "pdf": 12,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    }
+   ],
+   "paginas_pdf": 19
+  },
+  {
+   "codigo": "N137",
+   "chave": "N137",
+   "autor": "Jiang et al.",
+   "ano": "2025",
+   "titulo": "MCBL-UNet: A Hybrid Mamba-CNN Boundary Enhanced Light-weight UNet for Placenta Ultrasound Image Segmentation",
+   "grupo": "B",
+   "destinos": [
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/MCBL-UNet_A_Hybrid_Mamba-CNN_Boundary_Enhanced_Light-weight_UNet_for_Placenta_Ultrasound_Image_Segmentation.pdf",
+   "fichamento": "N137 — Fichamento — MCBL-UNet placenta US segmentation",
+   "paginas_por_tema": [
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 7
+      },
+      {
+       "pdf": 8
+      }
+     ]
+    },
+    {
+     "tema": "T11",
+     "paginas": [
+      {
+       "pdf": 9
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 7
+      },
+      {
+       "pdf": 11
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 3,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 1,
+     "pdf": 4,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 2,
+     "pdf": 7,
+     "temas": [
+      "T10",
+      "T12"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 3,
+     "pdf": 8,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    }
+   ],
+   "paginas_pdf": 12
+  },
+  {
+   "codigo": "N138",
+   "chave": "N138",
+   "autor": "Lu et al.",
+   "ano": "2025",
+   "titulo": "MSL-Net: A lightweight self-supervised multi-task framework for IoMT-enabled medical image segmentation and landmar",
+   "grupo": "B",
+   "destinos": [
+    "A3",
+    "Q"
+   ],
+   "arquivo": "PDF/Artigo 3 US/MSL-Net--A-lightweight-self-supervised-multi-task-framework-fo_2025_Internet.pdf",
+   "fichamento": "N138 — Fichamento — MSL-Net self-supervised multi-task",
+   "paginas_por_tema": [
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 6
+      },
+      {
+       "pdf": 7
+      },
+      {
+       "pdf": 10
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 6
+      },
+      {
+       "pdf": 7
+      }
+     ]
+    },
+    {
+     "tema": "T11",
+     "paginas": [
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 8
+      },
+      {
+       "pdf": 10
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 9
+      },
+      {
+       "pdf": 10
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 4,
+     "temas": [
+      "T10",
+      "T11"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 1,
+     "pdf": 5,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 2,
+     "pdf": 6,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 3,
+     "pdf": 7,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    }
+   ],
+   "paginas_pdf": 12
+  },
+  {
+   "codigo": "N139",
+   "chave": "N139",
+   "autor": "Jeong et al.",
+   "ano": "2025",
+   "titulo": "Portable Ultrasound Bladder Volume Measurement Over Entire Volume Range Using a Deep Learning Artificial Intelligen",
+   "grupo": "B",
+   "destinos": [
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/Neurourology and Urodynamics - 2025 - Jeong - Portable Ultrasound Bladder Volume Measurement Over Entire Volume Range Using.pdf",
+   "fichamento": "N139 — Fichamento — Portable Ultrasound Bladder Volume AI",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 2,
+       "impressa": "1239"
+      },
+      {
+       "pdf": 3,
+       "impressa": "1240"
+      },
+      {
+       "pdf": 4,
+       "impressa": "1241"
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 2,
+       "impressa": "1239"
+      },
+      {
+       "pdf": 3,
+       "impressa": "1240"
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 2,
+       "impressa": "1239"
+      },
+      {
+       "pdf": 6,
+       "impressa": "1243"
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 3,
+       "impressa": "1240"
+      },
+      {
+       "pdf": 4,
+       "impressa": "1241"
+      },
+      {
+       "pdf": 6,
+       "impressa": "1243"
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 2,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": true,
+     "impressa": "1239"
+    },
+    {
+     "indice": 1,
+     "pdf": 3,
+     "temas": [
+      "T5"
+     ],
+     "resultado_numerico": true,
+     "impressa": "1240"
+    },
+    {
+     "indice": 2,
+     "pdf": 4,
+     "temas": [
+      "T4"
+     ],
+     "resultado_numerico": true,
+     "impressa": "1241"
+    },
+    {
+     "indice": 3,
+     "pdf": 6,
+     "temas": [
+      "T10",
+      "T12"
+     ],
+     "resultado_numerico": false,
+     "impressa": "1243"
+    }
+   ],
+   "paginas_pdf": 7
+  },
+  {
+   "codigo": "N140",
+   "chave": "N140",
+   "autor": "Guha et al.",
+   "ano": "2025",
+   "titulo": "PSF-SRDN: Point Spread Function-Aware Speckle Reducing Diffusion Network",
+   "grupo": "B",
+   "destinos": [
+    "Q",
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/PSF-SRDN_Point_Spread_Function-Aware_Speckle_Reducing_Diffusion_Network.pdf",
+   "fichamento": "N140 — Fichamento — PSF-SRDN speckle reducing diffusion",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 3,
+       "impressa": "1620"
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 2,
+       "impressa": "1619"
+      },
+      {
+       "pdf": 3,
+       "impressa": "1620"
+      },
+      {
+       "pdf": 4,
+       "impressa": "1621"
+      },
+      {
+       "pdf": 5,
+       "impressa": "1622"
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 3,
+       "impressa": "1620"
+      },
+      {
+       "pdf": 4,
+       "impressa": "1621"
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 2,
+     "temas": [
+      "T5"
+     ],
+     "resultado_numerico": false,
+     "impressa": "1619"
+    },
+    {
+     "indice": 1,
+     "pdf": 3,
+     "temas": [
+      "T5",
+      "T4"
+     ],
+     "resultado_numerico": false,
+     "impressa": "1620"
+    },
+    {
+     "indice": 2,
+     "pdf": 4,
+     "temas": [
+      "T5"
+     ],
+     "resultado_numerico": true,
+     "impressa": "1621"
+    },
+    {
+     "indice": 3,
+     "pdf": 5,
+     "temas": [
+      "T5"
+     ],
+     "resultado_numerico": true,
+     "impressa": "1622"
+    }
+   ],
+   "paginas_pdf": 6
+  },
+  {
+   "codigo": "N141",
+   "chave": "N141",
+   "autor": "Chen et al.",
+   "ano": "2026",
+   "titulo": "Naka-SAM: A Cognition-Inspired Framework with Nakagami Prior for Ultrasound Segmentation",
+   "grupo": "B",
+   "destinos": [
+    "Q",
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/qt7hd8g739.pdf",
+   "fichamento": "N141 — Fichamento — Naka-SAM Nakagami Prior US Segmentation",
+   "paginas_por_tema": [
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 4,
+       "impressa": "1531"
+      },
+      {
+       "pdf": 5,
+       "impressa": "1532"
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 4,
+       "impressa": "1531"
+      },
+      {
+       "pdf": 5,
+       "impressa": "1532"
+      },
+      {
+       "pdf": 6,
+       "impressa": "1533"
+      },
+      {
+       "pdf": 7,
+       "impressa": "1534"
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 5,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true,
+     "impressa": "1532"
+    },
+    {
+     "indice": 1,
+     "pdf": 4,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": false,
+     "impressa": "1531"
+    },
+    {
+     "indice": 2,
+     "pdf": 6,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true,
+     "impressa": "1533"
+    },
+    {
+     "indice": 3,
+     "pdf": 7,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true,
+     "impressa": "1534"
+    }
+   ],
+   "paginas_pdf": 8
+  },
+  {
+   "codigo": "N142",
+   "chave": "N142",
+   "autor": "Ciszewski et al.",
+   "ano": "2026",
+   "titulo": "Robust and Label-Efficient Adrenal Gland Segmentation in Abdominal CT",
+   "grupo": "B",
+   "destinos": [
+    "A3",
+    "Q"
+   ],
+   "arquivo": "PDF/Artigo 3 US/Robust_and_Label-Efficient_Adrenal_Gland_Segmentation_in_Abdominal_CT.pdf",
+   "fichamento": "N142 — Fichamento — Adrenal Gland Segmentation in Abdominal CT",
+   "paginas_por_tema": [
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 1
+      },
+      {
+       "pdf": 2
+      },
+      {
+       "pdf": 3
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 1
+      },
+      {
+       "pdf": 2
+      },
+      {
+       "pdf": 3
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 1,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 1,
+     "pdf": 2,
+     "temas": [
+      "T5"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 2,
+     "pdf": 3,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    }
+   ],
+   "paginas_pdf": 4
+  },
+  {
+   "codigo": "N143",
+   "chave": "N143",
+   "autor": "Ma et al.",
+   "ano": "2025",
+   "titulo": "MedSAM2: Segment Anything in 3D Medical Images and Videos",
+   "grupo": "B",
+   "destinos": [
+    "A3",
+    "Q"
+   ],
+   "arquivo": "PDF/Artigo 3 US/Segment Anything in 3D Medical.pdf",
+   "fichamento": "N143 — Fichamento — MedSAM2 3D Medical Images and Videos",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 5
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 2
+      },
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 7
+      },
+      {
+       "pdf": 9
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 7
+      },
+      {
+       "pdf": 10
+      },
+      {
+       "pdf": 11
+      }
+     ]
+    },
+    {
+     "tema": "T11",
+     "paginas": [
+      {
+       "pdf": 9
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 2,
+     "temas": [
+      "T5"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 1,
+     "pdf": 11,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 2,
+     "pdf": 5,
+     "temas": [
+      "T10",
+      "T4"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 3,
+     "pdf": 7,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": false
+    }
+   ],
+   "paginas_pdf": 13
+  },
+  {
+   "codigo": "N144",
+   "chave": "N144",
+   "autor": "Zhang et al.",
+   "ano": "2026",
+   "titulo": "SegProtoNet: a two-stage deep learning framework for SCC-defined mastitis classification using teat ultrasonograms",
+   "grupo": "B",
+   "destinos": [
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/SegProtoNet.pdf",
+   "fichamento": "N144 — Fichamento — SegProtoNet teat ultrasound mastitis",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 11
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 6
+      },
+      {
+       "pdf": 9
+      },
+      {
+       "pdf": 10
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 6
+      },
+      {
+       "pdf": 9
+      },
+      {
+       "pdf": 10
+      }
+     ]
+    },
+    {
+     "tema": "T11",
+     "paginas": [
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 11
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 9
+      },
+      {
+       "pdf": 15
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 3,
+     "temas": [
+      "T5",
+      "T10",
+      "T11"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 1,
+     "pdf": 9,
+     "temas": [
+      "T10",
+      "T12"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 2,
+     "pdf": 6,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 3,
+     "pdf": 10,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    }
+   ],
+   "paginas_pdf": 19
+  },
+  {
+   "codigo": "N145",
+   "chave": "N145",
+   "autor": "He et al.",
+   "ano": "2026",
+   "titulo": "Training-Free Breast Ultrasound Image Segmentation With Retrieval-Based SAM2",
+   "grupo": "B",
+   "destinos": [
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/Training-Free_Breast_Ultrasound_Image_Segmentation_With_Retrieval-Based_SAM2.pdf",
+   "fichamento": "N145 — Fichamento — TFSeg SAM2 em US de mama",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 5,
+       "impressa": "915"
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 4,
+       "impressa": "914"
+      },
+      {
+       "pdf": 7,
+       "impressa": "917"
+      },
+      {
+       "pdf": 8,
+       "impressa": "918"
+      },
+      {
+       "pdf": 9,
+       "impressa": "919"
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 5,
+       "impressa": "915"
+      },
+      {
+       "pdf": 7,
+       "impressa": "917"
+      },
+      {
+       "pdf": 9,
+       "impressa": "919"
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 4,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false,
+     "impressa": "914"
+    },
+    {
+     "indice": 1,
+     "pdf": 5,
+     "temas": [
+      "T12",
+      "T4"
+     ],
+     "resultado_numerico": false,
+     "impressa": "915"
+    },
+    {
+     "indice": 2,
+     "pdf": 7,
+     "temas": [
+      "T10",
+      "T12"
+     ],
+     "resultado_numerico": true,
+     "impressa": "917"
+    },
+    {
+     "indice": 3,
+     "pdf": 8,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true,
+     "impressa": "918"
+    }
+   ],
+   "paginas_pdf": 12
+  },
+  {
+   "codigo": "N146",
+   "chave": "N146",
+   "autor": "Chen et al.",
+   "ano": "2024",
+   "titulo": "TransUNet: Rethinking the U-Net architecture design for medical image segmentation through the lens of transformers",
+   "grupo": "B",
+   "destinos": [
+    "A3",
+    "Q"
+   ],
+   "arquivo": "PDF/Artigo 3 US/TransUNet--Rethinking-the-U-Net-architecture-design-for-med_2024_Medical-Ima.pdf",
+   "fichamento": "N146 — Fichamento — TransUNet rethinking U-Net transformers",
+   "paginas_por_tema": [
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 6
+      },
+      {
+       "pdf": 8
+      },
+      {
+       "pdf": 9
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 5
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 3,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 1,
+     "pdf": 5,
+     "temas": [
+      "T12"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 2,
+     "pdf": 6,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 3,
+     "pdf": 9,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    }
+   ],
+   "paginas_pdf": 10
+  },
+  {
+   "codigo": "N147",
+   "chave": "N147",
+   "autor": "Zhang et al.",
+   "ano": "2025",
+   "titulo": "Unified Medical Image Segmentation with State Space Modeling Snake",
+   "grupo": "B",
+   "destinos": [
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/Unified Medical Image Segmentation with.pdf",
+   "fichamento": "N147 — Fichamento — Unified Medical Image Segmentation Snake",
+   "paginas_por_tema": [
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 12
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 6
+      },
+      {
+       "pdf": 12
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 5,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 1,
+     "pdf": 4,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 2,
+     "pdf": 6,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 3,
+     "pdf": 12,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": false
+    }
+   ],
+   "paginas_pdf": 12
+  },
+  {
+   "codigo": "N148",
+   "chave": "N148",
+   "autor": "Li et al.",
+   "ano": "2026",
+   "titulo": "UniUltra: Interactive Parameter-Efficient SAM2 for Universal Ultrasound Segmentation",
+   "grupo": "B",
+   "destinos": [
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/UniUltra_Interactive_Parameter-Efficient_SAM2_for_Universal_Ultrasound_Segmentation.pdf",
+   "fichamento": "N148 — Fichamento — UniUltra Interactive SAM2 for Ultrasound",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 9,
+       "impressa": "8884"
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 5,
+       "impressa": "8880"
+      },
+      {
+       "pdf": 6,
+       "impressa": "8881"
+      },
+      {
+       "pdf": 7,
+       "impressa": "8882"
+      },
+      {
+       "pdf": 8,
+       "impressa": "8883"
+      }
+     ]
+    },
+    {
+     "tema": "T11",
+     "paginas": [
+      {
+       "pdf": 5,
+       "impressa": "8880"
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 6,
+       "impressa": "8881"
+      },
+      {
+       "pdf": 7,
+       "impressa": "8882"
+      },
+      {
+       "pdf": 8,
+       "impressa": "8883"
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 5,
+     "temas": [
+      "T10",
+      "T11"
+     ],
+     "resultado_numerico": true,
+     "impressa": "8880"
+    },
+    {
+     "indice": 1,
+     "pdf": 6,
+     "temas": [
+      "T12"
+     ],
+     "resultado_numerico": false,
+     "impressa": "8881"
+    },
+    {
+     "indice": 2,
+     "pdf": 7,
+     "temas": [
+      "T10",
+      "T12"
+     ],
+     "resultado_numerico": true,
+     "impressa": "8882"
+    },
+    {
+     "indice": 3,
+     "pdf": 8,
+     "temas": [
+      "T10",
+      "T12"
+     ],
+     "resultado_numerico": true,
+     "impressa": "8883"
+    }
+   ],
+   "paginas_pdf": 12
+  },
+  {
+   "codigo": "N149",
+   "chave": "N149",
+   "autor": "Kaufmann et al.",
+   "ano": "2026",
+   "titulo": "Use of a three-dimensional ultrasound device for noninvasive urine bladder volume measurement in dogs and cats",
+   "grupo": "B",
+   "destinos": [
+    "A3",
+    "Q"
+   ],
+   "arquivo": "PDF/Artigo 3 US/Use of a three-dimensional ultrasound device for.pdf",
+   "fichamento": "N149 — Fichamento — 3D ultrasound bladder volume in dogs and cats",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 2
+      },
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 5
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 4
+      },
+      {
+       "pdf": 5
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 4
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 6
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 3,
+     "temas": [
+      "T4"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 1,
+     "pdf": 2,
+     "temas": [
+      "T4"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 2,
+     "pdf": 4,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 3,
+     "pdf": 5,
+     "temas": [
+      "T5",
+      "T4"
+     ],
+     "resultado_numerico": false
+    }
+   ],
+   "paginas_pdf": 8
+  },
+  {
    "codigo": "8",
    "chave": "8",
    "autor": "Akbarein et al.",
@@ -17786,6 +23415,195 @@ window.DADOS_LEITURA = {
    ],
    "paragrafos": [],
    "paginas_pdf": 75
+  },
+  {
+   "codigo": "N120",
+   "chave": "N120",
+   "autor": "Vega et al.",
+   "ano": "2025",
+   "titulo": "A wall tracking method to estimate ejection fraction from the parasternal long axis view in point of care ultrasoun",
+   "grupo": "C",
+   "destinos": [
+    "A3"
+   ],
+   "arquivo": "PDF/Artigo 3 US/A-wall-tracking-method-to-estimate-ejection-fraction-from-th_2025_WFUMB-Ultr.pdf",
+   "fichamento": "N120 — Fichamento — Wall tracking ejection fraction PLAX",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 5
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 2
+      },
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 7
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 2
+      },
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 5
+      },
+      {
+       "pdf": 7
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 2,
+     "temas": [
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 1,
+     "pdf": 3,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 2,
+     "pdf": 5,
+     "temas": [
+      "T4"
+     ],
+     "resultado_numerico": true
+    },
+    {
+     "indice": 3,
+     "pdf": 7,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": false
+    }
+   ],
+   "paginas_pdf": 8
+  },
+  {
+   "codigo": "N124",
+   "chave": "N124",
+   "autor": "Aumarm et al.",
+   "ano": "2026",
+   "titulo": "Automated Pleuritis Diagnosis in Cats Using AI on AWS Cloud",
+   "grupo": "C",
+   "destinos": [
+    "A3",
+    "A1"
+   ],
+   "arquivo": "PDF/Artigo 3 US/Automated_Pleuritis_Diagnosis_in_Cats_Using_AI_on_AWS_Cloud.pdf",
+   "fichamento": "N124 — Fichamento — Automated Pleuritis Diagnosis in Cats",
+   "paginas_por_tema": [
+    {
+     "tema": "T4",
+     "paginas": [
+      {
+       "pdf": 1
+      },
+      {
+       "pdf": 5
+      }
+     ]
+    },
+    {
+     "tema": "T5",
+     "paginas": [
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 4
+      }
+     ]
+    },
+    {
+     "tema": "T10",
+     "paginas": [
+      {
+       "pdf": 3
+      },
+      {
+       "pdf": 4
+      }
+     ]
+    },
+    {
+     "tema": "T12",
+     "paginas": [
+      {
+       "pdf": 5
+      }
+     ]
+    }
+   ],
+   "paragrafos": [
+    {
+     "indice": 0,
+     "pdf": 1,
+     "temas": [
+      "T4"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 1,
+     "pdf": 3,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 2,
+     "pdf": 4,
+     "temas": [
+      "T5",
+      "T10"
+     ],
+     "resultado_numerico": false
+    },
+    {
+     "indice": 3,
+     "pdf": 5,
+     "temas": [
+      "T12",
+      "T4"
+     ],
+     "resultado_numerico": false
+    }
+   ],
+   "paginas_pdf": 5
   },
   {
    "codigo": "37",

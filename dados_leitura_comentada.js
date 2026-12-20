@@ -1,7 +1,7 @@
 // Gerado pelo Painel de Estudo (painel_local/leitura_comentada.py) a partir de Leitura\Leitura comentada IA\ do cofre.
 window.DADOS_LEITURA_COMENTADA = {
- "atualizado": "2026-12-19T16:20",
- "total_acervo": 147,
+ "atualizado": "2026-12-20T00:44",
+ "total_acervo": 195,
  "secoes": [
   "Introdução",
   "Revisão de literatura",
@@ -10553,6 +10553,2265 @@ window.DADOS_LEITURA_COMENTADA = {
    "ano": "2013"
   },
   {
+   "codigo": "N102",
+   "referencia_curta": "Lo et al. (2026)",
+   "titulo": "IEU-Net: Sequence learning of internal texture and external morphology for sonographic kidney segmentation",
+   "tipo_estudo": "Estudo metodológico de desenvolvimento e validação retrospectiva/multicêntrica de arquitetura deep learning (IEU-Net) para segmentação semântica 2D de US renal humana (datasets CT2US n=4.586, UBC n=534, KMUH n=76, TRUSTED-US n=59)",
+   "paginas_pdf": 10,
+   "mapa_paginas": "p. 1–10 do PDF = p. 1–10 impressas (Computer Methods and Programs in Biomedicine 285, 2026, art. 109557)",
+   "relevancia": "alta",
+   "impressao": "Artigo muito bem alinhado ao Artigo 3 (segmentação de US de bexiga e adrenais felinas) por atacar diretamente o viés de textura das CNNs em ultrassonografia com ruído speckle e baixo contraste. A ideia central da IEU-Net — encadear uma nnU-Net padrão (Estágio 1, textura interna) a uma nnU-Net modificada que recebe exclusivamente a máscara binária predita (Estágio 2, morfologia externa, sem remoção de pixels zero) — entrega DSC de 0,8832 em coorte clínica pequena (KMUH, 76 imagens) com latência de 6,24 ms/imagem e ~4 GB de VRAM, além de melhorar todos os 8 backbones testados. O limite crítico para a tese é que o estudo é em rim humano (órgão maior e morfologia mais constante que bexiga em repleção variável ou adrenais milimétricas felinas) e sofre forte domain shift sem adaptação (DSC cai para 0,3905 no TRUSTED-US), além de apresentar inconsistências editoriais internas (denominador de KMUH, duplicação de linhas na Tabela V e citação trocada da nnU-Net).",
+   "pontos_principais": [
+    {
+     "ponto": "A IEU-Net propõe aprendizado sequencial em dois estágios para reduzir o viés de textura de CNNs em US: o Estágio 1 (nnU-Net original) aprende textura interna sobre imagens US RGB, enquanto o Estágio 2 (nnU-Net modificada) recebe exclusivamente a máscara binária do Estágio 1 convertida para 3 canais idênticos (I_3C), sem a imagem US original e sem remoção de pixels zero no pré-processamento.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "O treinamento alterna congelamento/descongelamento das sub-redes via perda L_IEU = α L_t + (1 - α) L_m (com L_Dice + L_CE em cada fase; α=1 no Estágio 1 e α=0 no Estágio 2), evitando esquecimento catastrófico e forçando o Estágio 2 a aprender apenas refinamento morfológico.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "O pré-treinamento usou 5.120 imagens públicas (4.586 do CT2US — sendo 82 + 309 clínicas e 4.195 sintéticas do KITS19 — e 534 do UBC de 8 sistemas de US no Canadá), divididas em 80% treino (4.096) e 20% validação (1.024); o ajuste fino e teste principal usaram validação cruzada 5-fold na coorte clínica KMUH (76 imagens longitudinais de Hitachi ARIETTA 70, 4 MHz).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Todas as imagens foram redimensionadas para 256 × 256 (bilinear para US, nearest-neighbor para máscaras), normalizadas por Z-score apenas no Estágio 1, treinadas com SGD (lr=0,01, weight decay=0,00003, PolyLR 0,9, até 1.000 épocas, batch 16 ou 8, early stopping de 5 épocas no Estágio 1 e 10 no Estágio 2), sem pós-processamento morfológico na inferência.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "Em KMUH (Tabela II), a IEU-Net elevou o DSC de 0,8258 (Estágio 1, baseline nnU-Net, DP=0,01) para 0,8832 (Estágio 2, DP=0,01; IC 95%: [0,8810; 0,8854]), ganho de +6,95%, superando todas as 8 redes comparadas (p < 0,001 no teste de Wilcoxon; Cohen's dz entre 0,934 e 2,439 na Tabela III).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "O aprendizado sequencial mostrou-se agnóstico ao backbone: elevou o DSC de todos os outros modelos avaliados, de +1,26% (MobileViT) e +2,42% (SegFormer) até +19,16% (Attention U-Net: 0,7217 → 0,8600) e +20,13% (TransUNet: 0,6658 → 0,7998).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "O pipeline completo soma 54,09 M parâmetros (33,47 M + 20,62 M) e 31,72 G FLOPs (16,66 G + 15,06 G), com latência média de 0,00624 s/imagem (0,00352 s + 0,00272 s) e ~4 GB de VRAM em GPU NVIDIA RTX 4080 (Tabela IV).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "Na validação clínica e análise de falhas em KMUH, o erro médio percentual foi de 7,93% para área renal (r = -0,952 com DSC) e 14,52% para eixo longo (r = -0,629); houve 0 casos com DSC < 0,50, 1 caso (1,4%) com DSC < 0,70 e 12 casos (16,7%) com HD95 > 50 pixels, associados a sombra acústica de costelas, gás intestinal ou IMC alto.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "Na avaliação externa no dataset TRUSTED-US (n=59), a inferência direta caiu para DSC = 0,3905 devido a domain shift entre equipamentos; adaptar apenas o Estágio 2 elevou o DSC para 0,7519, e validação cruzada no TRUSTED-US atingiu 0,8913 contra 0,8521 da nnU-Net.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    }
+   ],
+   "como_usar": [
+    "Fundamentar o problema do viés de textura de CNNs em ultrassonografia sob ruído speckle e baixo contraste na revisão do Artigo 3.",
+    "Usar a estratégia de dois estágios (textura → refinamento morfológico exclusivo sobre máscara binária) como referência arquitetural e hipótese de ablação para reduzir fragmentação de contornos em bexiga e adrenais felinas com coorte pequena.",
+    "Citar a queda de DSC na avaliação externa direta (0,3905 em TRUSTED-US) e a recuperação via adaptação do Estágio 2 (0,7519) para justificar fine-tuning local e validação entre equipamentos no protocolo do Artigo 3.",
+    "Embasar a viabilidade computacional em GPU local (~4 GB VRAM, 6,24 ms/imagem em 256×256) e a correlação entre DSC e precisão biométrica (área e eixo longo)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Demonstrar como arquiteturas sequenciais baseadas em nnU-Net mitigam o viés de textura em US clínica e refinam contornos fragmentados.",
+     "exemplo": "Na revisão de arquiteturas CNN/nnU-Net em US abdominal, apresentar a abordagem da IEU-Net (pp. 2, 4–6) destacando a separação entre extração de textura (Estágio 1) e refinamento morfológico sobre máscaras binárias (Estágio 2) e o ganho consistente em múltiplos backbones.",
+     "paginas_pdf": [
+      2,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar escolhas de pré-processamento, protocolo 5-fold com semente fixa, uso de nnU-Net como baseline e eventual estágio de refinamento morfológico.",
+     "exemplo": "Ao descrever o baseline nnU-Net e o pipeline de treinamento/validação em coorte felina limitada, comparar com o protocolo de pré-treino multicêntrico + fine-tuning 5-fold (pp. 3, 5–6) e avaliar a necessidade de preservar zeros no pré-processamento caso se teste refinamento de máscaras.",
+     "paginas_pdf": [
+      3,
+      5,
+      6
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir generalização interequipamento (domain shift), impacto de artefatos acústicos (gás/sombra) e relação entre DSC e erros biométricos.",
+     "exemplo": "Na discussão de limites e aplicabilidade clínica, confrontar os erros em casos com artefatos acústicos severos (p. 7), a correlação entre DSC e erro de área/eixo longo (p. 8) e o domain shift observado em TRUSTED-US (p. 9) com os desafios específicos da parede vesical e das adrenais felinas.",
+     "paginas_pdf": [
+      7,
+      8,
+      9
+     ]
+    }
+   ],
+   "cuidados": [
+    "Estudo exclusivamente em ultrassonografia renal humana; não há dados em felinos, bexiga urinária ou glândulas adrenais, e a bexiga apresenta grande variação morfológica conforme repleção, enquanto adrenais felinas são estruturas milimétricas.",
+    "Divergência interna de faixa de melhoria: Resumo (p. 1) e Conclusão (p. 9) citam ganhos de 3,64% a 20,13% para outros backbones, mas a Tabela II (p. 6) e a Discussão (p. 7) mostram 1,26% (MobileViT) e 2,42% (SegFormer).",
+    "Possível erro editorial na Tabela V (p. 7): os valores de IoU e HD95 de EfficientViT, MobileViT, PVTv2 e SegFormer são idênticos aos de U-Net, U-Net++, TransUNet e Attention U-Net, respectivamente; não citar esses números sem errata.",
+    "Inconsistência de denominador na coorte KMUH: a p. 3 indica 76 imagens (2 por paciente = 38 pacientes), mas a Tabela I (p. 4) traz percentuais de n=40 (14=35%, 21=52,5%, 24=60%) e a p. 7 calcula percentuais sobre n=72 (1/72=1,4%, 12/72=16,7%, 9/72=12,5%, 5/72=6,9%).",
+    "Erro de referência no PDF: na p. 2 o texto cita '[8]' para 'Isensee et al. introduced nnU-Net', porém a referência [8] na p. 10 é Ronneberger et al. (2015, U-Net); Isensee et al. não consta na lista de referências.",
+    "Ausência de quantificação de incerteza, de consenso multi-anotador em KMUH e de estudo prospectivo de leitores (reader study), reconhecidos pelos próprios autores (p. 9)."
+   ],
+   "dialoga_com": [
+    "N103",
+    "N106",
+    "N125",
+    "N130",
+    "N142",
+    "N146"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento informa que o texto extraído no cache (.claude/cache_extracao/N102_extraido.txt) não continha a lista de referências bibliográficas [1]–[37] e marca [8], [27], [28], [29] e [37] como NÃO CONFIRMADO; no PDF completo conferido (p. 10), a lista de 37 referências está integralmente presente — revelando inclusive que os autores citaram erroneamente [8] (Ronneberger et al., 2015) no lugar de Isensee et al. para nnU-Net."
+   ],
+   "nao_confirmado": [
+    "Número de fascículo e local de publicação não constam no PDF.",
+    "Referência original de Isensee et al. (nnU-Net) ausente na lista de referências da p. 10 (erro de citação dos autores)."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral conferido nas 10 páginas do PDF (incluindo as 37 referências na p. 10); figuras qualitativas (Figs. 1–6) avaliadas pelas legendas e texto, sem inspeção visual direta. Artigo-chave de alta relevância para a arquitetura e discussão de domain shift no Artigo 3.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/1-s2.0-S0169260726003068-main.pdf",
+   "autor": "Lo et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N103",
+   "referencia_curta": "Yang et al. (2025)",
+   "titulo": "A dual-branch encoder context-aware fusion network for ultrasound image segmentation",
+   "tipo_estudo": "Estudo experimental computacional de desenvolvimento arquitetural híbrido CNN–Transformer (DECF-Net), comparação com 9 modelos e 2 redes leves e ablação em 3 datasets de US humana (MTNS, BUSI n=647, TN3k n=3.493)",
+   "paginas_pdf": 14,
+   "mapa_paginas": "p. 1–14 do PDF = p. 1–14 impressas (Applied Soft Computing 182, 2025, art. 113538)",
+   "relevancia": "média",
+   "impressao": "Propõe a DECF-Net, um codificador paralelo híbrido (CNN com SoftPool e ConvMixer + PVT v2-B3 com extração progressiva PFE), acoplado a fusão complementar (SFF) e ponte de atenção espacial–canal nas skip connections (SCAB). O trabalho é útil para o Artigo 3 como referência de design modular para bordas borradas sob ruído speckle e baixo contraste — destacando-se o ganho de +2,72 p.p. em Dice pelo uso de SoftPool em vez de max pooling e a superioridade da ordem SAB → CAB nas skip connections. Contudo, a relevância direta é média porque a rede é estritamente binária, pesada (52,78 M parâmetros; até 132,72 G FLOPs em 352×352), não avalia métricas de distância de contorno (como HD95/ASD), não informa o n total do dataset privado MTNS nem o split de BUSI, e apresenta contradições textuais frente às próprias tabelas (BUSI e TN3k) além de erro tipográfico na fórmula de especificidade.",
+   "pontos_principais": [
+    {
+     "ponto": "A DECF-Net combina um codificador paralelo de dois ramos (PDE): ramo Transformer com PVT v2-B3 pré-treinado no ImageNet + módulo Progressive Feature Extraction (PFE, com LFE e blocos FEB) e ramo CNN tipo U-Net com SoftPool 2×2 nos três primeiros estágios e bloco ConvMixer de 7 camadas no estágio profundo.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "A interação entre os ramos é feita pelo módulo Supplementary Feature Fusion (SFF) via Cross Aggregation Module (CAM) com caminhos espelhados de contração (SoftPool) e expansão (upsampling bilinear) + soma pixel a pixel; as skip connections passam pelo Spatial Channel Attention Bridge (SCAB) na ordem SAB (convolução dilatada 7×7) seguido de CAB.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "O treinamento utilizou perda conjunta L_Total = L_Dice + L_BCE, PyTorch em GPU RTX 3090 (24 GB), batch size 8, 200 épocas, otimizador AdamW (lr inicial 1e-4 reduzida pela metade a cada 10 épocas sem melhora no Dice, mínimo 1e-6) e aumento de dados moderado (desfoque gaussiano 25×25, color jitter, flips H/V p=0,5).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "Foram usados três datasets humanos de US: MTNS (nódulos tireoidianos malignos, hospital de Shandong, redimensionado para 224×224; n não informado), BUSI (647 imagens benignas/malignas de mama, excluindo 133 normais, redimensionadas para 352×352) e TN3k (3.493 imagens de 2.421 pacientes: 2.303 treino, 576 validação, 614 teste, em 224×224).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "No MTNS (Tabela 1), a DECF-Net atingiu Dice 0,8592, IoU 0,7603, Precision 0,8968, Sensitivity 0,8472 e Specificity 0,9969, superando SSFormer (Dice 0,8283) e U-Net clássica (Dice 0,7110).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "No BUSI (Tabela 2), atingiu Dice 0,8124 e IoU 0,7213 (vs. SSFormer Dice 0,7879; TransUNet 0,7519; U-Net 0,5726); no TN3k (Tabela 3), atingiu Dice 0,8476 e IoU 0,7639 (margem estreita de +0,0010 sobre SSFormer com 0,8466 e +0,0022 sobre TransFuse com 0,8454).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "ponto": "Nos estudos de ablação em MTNS (Tabelas 4–7), o baseline com SoftPool+ConvMixer obteve Dice 0,8022 e a rede completa 0,8592 (+5,70 p.p.); remover o PFE reduziu o Dice para 0,8027 (vs. 0,8180 com PLD), remover o SoftPool reduziu para 0,8320 (-2,72 p.p.) com maior instabilidade de treino, e inverter SCAB para CAB+SAB reduziu para 0,8312.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "11"
+    },
+    {
+     "ponto": "Em eficiência computacional (Tabelas 8–10), a DECF-Net possui 52,78 M parâmetros, 53,74 G FLOPs e 0,0186 s/imagem em 224×224 (MTNS), saltando para 132,72 G FLOPs em 352×352 (BUSI), contra redes leves como PMFSNet (0,99 M; 2,21–5,41 G FLOPs; Dice 0,8023 em MTNS e 0,6916 em BUSI) e BATFormer (2,07–2,96 M).",
+     "pagina_pdf": 12,
+     "pagina_impressa": "12"
+    },
+    {
+     "ponto": "Os autores reconhecem três limitações principais — baixa transferibilidade entre modalidades, restrição à segmentação binária e alto custo computacional/paramétrico — e apontam State Space Models (Mamba) como direção futura para substituir o ramo Transformer com complexidade linear.",
+     "pagina_pdf": 12,
+     "pagina_impressa": "12"
+    }
+   ],
+   "como_usar": [
+    "Citar na revisão do Artigo 3 como representante de arquiteturas híbridas paralelas CNN–Transformer desenhadas especificamente para bordas borradas e ruído speckle em ultrassonografia.",
+    "Aproveitar os achados de ablação de SoftPool (vs. max pooling) e da ordem espacial→canal (SAB+CAB) nas skip connections como ideias modulares de baixo risco para experimentos de segmentação de bexiga e adrenais felinas.",
+    "Usar a comparação de custo computacional (52,78 M parâmetros, até 132,72 G FLOPs) e a restrição binária da DECF-Net para justificar a busca por arquiteturas mais leves ou multiclasse no pipeline multimodal do Artigo 3."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Contextualizar arquiteturas híbridas paralelas CNN–Transformer em segmentação ultrassonográfica e seus ganhos frente a U-Net pura.",
+     "exemplo": "Na revisão de arquiteturas híbridas para US, sintetizar a estratégia de ramo duplo da DECF-Net (pp. 2–6) e o ganho frente a U-Net/TransUNet em lesões com bordas borradas (pp. 8–9), ressaltando a motivação para modelos leves e SSM/Mamba (p. 12).",
+     "paginas_pdf": [
+      2,
+      3,
+      8,
+      12
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Embasar eventuais testes de ablação com SoftPool em downsampling e atenção espacial-antes-de-canal em skip connections.",
+     "exemplo": "Ao justificar modificações no codificador/skip connections de um backbone U-Net ou híbrido para preservar contornos da parede vesical e das adrenais, referenciar os resultados de ablação do SoftPool e da ordem SAB+CAB no MTNS (pp. 5–6, 11).",
+     "paginas_pdf": [
+      5,
+      6,
+      11
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir o trade-off entre acurácia de híbridos pesados CNN–Transformer e viabilidade clínica/multiclasse em sistemas com restrição de VRAM.",
+     "exemplo": "Na discussão de custo computacional e aplicabilidade clínica, contrastar os 52,78 M parâmetros e 132,72 G FLOPs (352×352) e a limitação binária da DECF-Net (p. 12) com as exigências de segmentação multiclasse/múltiplos órgãos no Artigo 3.",
+     "paginas_pdf": [
+      12,
+      13
+     ]
+    }
+   ],
+   "cuidados": [
+    "Sem dados veterinários, de bexiga ou de adrenais (apenas nódulos tireoidianos e lesões mamárias humanas); além disso, restringe-se à segmentação binária.",
+    "Não reporta métricas de distância de contorno (HD95, ASD) nem testes de significância estatística ou desvios-padrão nas tabelas de comparação, e não explicita separação por paciente em todos os datasets.",
+    "Contradição texto vs. tabela em BUSI (p. 8): o texto afirma melhoria de 1,01% em Sensitivity sobre SSFormer e menciona 'four evaluation metrics' ao listar cinco, mas na Tabela 2 a Sensitivity da DECF-Net (0,8623) é inferior à da SSFormer (0,8724), e a Specificity (0,9643) é inferior à da SGUNet (0,9759).",
+    "Contradição texto vs. tabela em TN3k (p. 9): o texto afirma melhor desempenho nas cinco métricas, mas na Tabela 3 a Precision da DECF-Net (0,8404) é inferior às de TransFuse (0,8537) e SSFormer (0,8519).",
+    "Erro tipográfico na Eq. (21) da p. 7: Specificity está escrita como TP / (TN + FP) em vez de TN / (TN + FP).",
+    "Pequenas inconsistências editoriais: Sensitivity da DECF-Net no MTNS aparece como 0,8472 nas Tabelas 1 e 9 e 0,8473 nas Tabelas 4–7; PMFSNet aparece grafada como PNFSNet no texto da p. 12; parâmetros do BATFormer constam como 2,07 M (Tabs. 8–9) e 2,96 M (Tab. 10).",
+    "Tamanho amostral (n) e divisão treino/validação/teste do dataset MTNS e divisão exata das 647 imagens do BUSI não são informados no artigo (p. 7)."
+   ],
+   "dialoga_com": [
+    "N102",
+    "N109",
+    "N122",
+    "N126",
+    "N137",
+    "N146"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento indica que a p. 14 do PDF (referências) não estava no recorte extraído do cache; no PDF completo conferido (p. 14), todas as referências [28]–[56] constam integralmente.",
+    "O fichamento não registrou o erro tipográfico na Eq. (21) da p. 7 do PDF, onde Specificity aparece definida como TP / (TN + FP)."
+   ],
+   "nao_confirmado": [
+    "Número de fascículo e local de publicação não constam no PDF.",
+    "Tamanho amostral (n) e particionamento treino/validação/teste do dataset MTNS não constam no PDF.",
+    "Particionamento treino/validação/teste das 647 imagens selecionadas do dataset BUSI não consta no PDF.",
+    "Link de código-fonte oficial não consta no PDF (Data availability informa apenas disponibilidade mediante solicitação)."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral conferido nas 14 páginas do PDF (incluindo todas as 56 referências nas pp. 13–14); figuras (Figs. 1–14) avaliadas pelo texto e legendas, sem inspeção visual direta. Relevância média como referência de arquitetura híbrida CNN–Transformer e módulos de ablação (SoftPool, SCAB) para o Artigo 3.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/1-s2.0-S156849462500849X-main.pdf",
+   "autor": "Yang et al.",
+   "ano": "2025"
+  },
+  {
+   "codigo": "N104",
+   "referencia_curta": "He et al. (2026)",
+   "titulo": "AUS-SAM: Automatic ultrasound SAM model with automatic point and mask prompts for ultrasound image segmentation",
+   "tipo_estudo": "Estudo experimental computacional de adaptação automática do SAM para segmentação de US médica (AUS-SAM), comparado a 16 modelos em 3 datasets públicos humanos (BUSI n=780, UNS n=5.635, STU n=42 zero-shot)",
+   "paginas_pdf": 13,
+   "mapa_paginas": "p. 1–13 do PDF = p. 1–13 impressas (Biomedical Signal Processing and Control 127, 2026, art. 111079)",
+   "relevancia": "alta",
+   "impressao": "Trabalho de alta relevância para o Artigo 3 por resolver dois gargalos críticos do Segment Anything Model (SAM) em ultrassonografia clínica: a dependência de prompts manuais e a segmentação falso-positiva de ruído speckle e sombra acústica. O AUS-SAM combina ViT-B com LoRA + ramo CNN congelado (EfficientNetV2-S pré-treinado para detectar presença/ausência do alvo) via Cross-Branch Attention, seguido de decodificação em dois estágios com módulos HFE/LFR que geram automaticamente point prompts positivos/negativos e mask prompt limiarizado (τ=0,95). Conseguiu probabilidade zero de falso positivo em mamas normais do BUSI e boa generalização zero-shot no STU (Dice 88,13%, p=0,027), com exequibilidade em GPU local (256×256, ViT-B). Os limites para a tese são o foco exclusivo em US humana (mama e plexo braquial, sem estruturas císticas como bexiga ou órgãos subcentimétricos como adrenais), ausência de valores absolutos de VRAM/GFLOPs/FPS na avaliação de eficiência e falta de explicitação de split por paciente.",
+   "pontos_principais": [
+    {
+     "ponto": "O AUS-SAM utiliza um codificador de ramo duplo: ViT-B pré-treinado do SAM congelado com ajuste LoRA nas projeções Q e V, acoplado a um ramo CNN (EfficientNetV2-S) pré-treinado para classificar presença/ausência do alvo e mantido congelado na segmentação, com fusão via Cross-Branch Attention (CBA).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Na decodificação em dois estágios, o Estágio 1 gera uma máscara preliminar g via pixel decoder apoiado por High-level Feature Enhancement (HFE: 5 ramos paralelos com SE e convoluções atrosas d=1,3,5) e Low-level Feature Refinement (LFR: AvgPool/MaxPool 2×2 e 8×8 + SE nas skip connections).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "No Estágio 2, se a CNN classifica presença de alvo (φ=1), os η=10 pontos de maior confiança em g viram point prompts positivos; se φ=0, os η=10 pontos de menor confiança viram prompts negativos (sem zerar diretamente a máscara para tolerar erros classificatórios), combinados a um mask prompt obtido por limiarização de g em τ=0,95.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "A função de perda combina L1 (BCE no Estágio 1) e L2 = λ L_focal + (1-λ) L_dice no Estágio 2 (α_t=0,8, γ=2, λ=0,2); o treino usou PyTorch em RTX 4090 (24 GB), Adam, batch size 10, lr inicial 1e-4 com cosine annealing, 300 épocas (BUSI) e 100 épocas (UNS), com imagens 256×256 (split 8:2) e STU mantido em 128×128.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "No BUSI completo (780 imagens, Tabela 1), o AUS-SAM atingiu Dice 81,82%, IoU 75,84%, HD 29,71, Accuracy 96,49%, Recall 84,13% e Precision 85,51%, superando o 2º melhor (TransUNet, Dice 78,45%) em +3,37 p.p. em Dice e +3,49 p.p. em IoU, com probabilidade zero de segmentar erroneamente imagens normais (p. 8).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "No BUSI sem imagens normais (Tabela 2), atingiu Dice 80,15% e IoU 72,73% (contra 78,30% e 70,21% do SAMed); no UNS (5.635 imagens de plexo braquial, Tabela 3), obteve melhor desempenho em 5/6 métricas (Dice 74,27%, HD 10,16, IoU 71,10%, Accuracy 99,15%, Precision 86,53%), com Recall 83,36% abaixo do SAMed (87,82%).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "Na ablação no BUSI (Tabelas 4–7), cada módulo contribuiu progressivamente (Dice 78,25% baseline → 79,76% +CBA → 81,12% +HFE → 81,82% completo) e a combinação de point + mask prompts superou ausência de prompt (+3,71 p.p. em Dice), apenas point prompt (+1,44 p.p.) e apenas mask prompt (+2,80 p.p.), com ótimos em η=10 e τ=0,95.",
+     "pagina_pdf": 10,
+     "pagina_impressa": "10"
+    },
+    {
+     "ponto": "Na ablação de backbone (Tabela 8), ViT-H (636 M parâmetros, ~7× maior que ViT-B com 91 M) elevou o Dice apenas de 81,82% para 82,11%, levando os autores a selecionar ViT-B como melhor compromisso para datasets pequenos de US.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "11"
+    },
+    {
+     "ponto": "Na validação zero-shot no STU (n=42, pesos do BUSI, Tabela 9), o AUS-SAM atingiu Dice 88,13%, IoU 79,79%, Accuracy 97,59% e Recall 93,82% (p=0,027 contra o 2º melhor), superando redes clássicas e outros SAMs; na avaliação de eficiência (Fig. 12), teve o maior nº de parâmetros treináveis, mas ficou em 2º lugar em GFLOPs e FPS.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "11"
+    }
+   ],
+   "como_usar": [
+    "Embasar na revisão do Artigo 3 a evolução de adaptações do SAM para ultrassom sem prompts manuais (SAMUS → AutoSAMUS/US-SAM → AUS-SAM).",
+    "Usar o mecanismo de classificador auxiliar congelado + point prompts negativos para discutir como evitar segmentações espúrias em exames felinos com sombra acústica/gás ou quando a glândula adrenal não está visível no quadro.",
+    "Citar a ablação de backbone (ViT-B vs. ViT-L/ViT-H) para justificar o uso de modelos compactos/médios em coortes veterinárias pequenas sem perda relevante de Dice.",
+    "Considerar a estrutura de perda combinada (Dice dominante com λ=0,2 para Focal Loss, α_t=0,8, γ=2) em alvos pequenos com desbalanceamento de classe, como as adrenais felinas."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Posicionar modelos fundacionais (SAM) com geração automática de prompts na segmentação ultrassonográfica e seu papel na redução de falsos positivos.",
+     "exemplo": "Na subseção sobre Foundation Models em US, contrastar SAMs dependentes de prompt manual (SAMUS, MedSAM) com o AUS-SAM (pp. 2–5), destacando como o ramo CNN congelado e os prompts automáticos (ponto + máscara) eliminam falsos positivos em imagens normais do BUSI (p. 8).",
+     "paginas_pdf": [
+      2,
+      3,
+      5,
+      8
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Fundamentar escolhas de backbone (ViT-B vs. variantes maiores), ponderação de perdas Dice + Focal para alvos pequenos e estratégias anti-falso-positivo.",
+     "exemplo": "Ao definir a função de perda para estruturas com forte desbalanceamento fundo/alvo (adrenais felinas) e o tamanho de backbone viável em GPU de 16 GB, referenciar a ablação de α_t=0,8, γ=2, λ=0,2 (p. 10) e a comparação ViT-B vs. ViT-H (pp. 10–11).",
+     "paginas_pdf": [
+      6,
+      10,
+      11
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir capacidade de generalização zero-shot de modelos SAM adaptados frente a U-Net clássica e os custos de parâmetros treináveis.",
+     "exemplo": "Na discussão de generalização entre equipamentos/domínios, comparar os ganhos zero-shot no STU (pp. 10–11) com as limitações de transparência computacional (Fig. 12 sem valores absolutos, pp. 11–12) e ausência de validação em órgãos císticos ou endócrinos veterinários.",
+     "paginas_pdf": [
+      10,
+      11,
+      12
+     ]
+    }
+   ],
+   "cuidados": [
+    "Avaliado apenas em US mamário e de plexo braquial humano; não há evidência em bexiga urinária (conteúdo anecóico com reforço acústico) nem em glândulas adrenais felinas.",
+    "Não explicita separação estrita por paciente (patient-level split) na divisão 8:2 de BUSI e UNS, o que pode inflar métricas caso haja múltiplos quadros do mesmo paciente.",
+    "A avaliação de eficiência (Seção 4.6, Fig. 12, pp. 11–12) apresenta apenas gráfico radar normalizado, omitindo valores numéricos absolutos de VRAM, parâmetros treináveis, GFLOPs e FPS.",
+    "Pequenas discrepâncias texto vs. tabela: na p. 7 (BUSI sem normais), o texto afirma ganhos de +1,89% Dice e +2,63% IoU, mas contra o 2º melhor real na Tabela 2 (SAMed: 78,30% e 70,21%) os ganhos são +1,85% e +2,52%; na p. 10 cita [45] para STU (em vez de [46]) e +0,14% em Recall (na Tabela 9 é +0,15% sobre SAMUS 93,67%).",
+    "Sem link de código-fonte oficial no PDF."
+   ],
+   "dialoga_com": [
+    "N105",
+    "N108",
+    "N113",
+    "N119",
+    "N129",
+    "N148"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento informa que a p. 13 do PDF (referências) foi omitida no cache extraído e marca as referências completas como NÃO CONFIRMADO; no PDF completo conferido (p. 13), todas as 51 referências bibliográficas [1]–[51] estão presentes integralmente."
+   ],
+   "nao_confirmado": [
+    "Número de fascículo não consta no PDF (periódico usa volume 127 e identificador de artigo 111079).",
+    "Valores numéricos absolutos de VRAM (GB), parâmetros treináveis, GFLOPs e FPS da Fig. 12 não constam no PDF.",
+    "Repositório público de código-fonte não consta no PDF.",
+    "Critério de separação por paciente no split 8:2 de BUSI e UNS não consta no PDF."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral conferido nas 13 páginas do PDF (incluindo as 51 referências nas pp. 12–13); figuras (Figs. 1–12) avaliadas pelo texto e legendas, sem inspeção visual direta. Forte referência para adaptação automática de SAM em ultrassom no Artigo 3.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/1-s2.0-S1746809426016332-main.pdf",
+   "autor": "He et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N105",
+   "referencia_curta": "Zheng et al. (2026)",
+   "titulo": "Lightweight Medical SAM with Self-prompting for Ultrasound Breast Tumor Segmentation",
+   "tipo_estudo": "Estudo experimental computacional de destilação de conhecimento e self-prompting sobre SAM-Med2D (Tiny-SAM / SPL-SAM) para segmentação automática de US mamária humana (Dataset A público n=593 após limpeza; Dataset B privado multicêntrico n=3.513)",
+   "paginas_pdf": 12,
+   "mapa_paginas": "p. 1–12 do PDF = p. 1–12 impressas (Biomedical Signal Processing and Control 127, 2026, art. 111184)",
+   "relevancia": "alta",
+   "impressao": "Artigo muito útil para o Artigo 3 por atacar simultaneamente os dois principais entraves práticos de foundation models (SAM-Med2D) em ultrassonografia: custo computacional (~20× menos parâmetros totais, 14,49 M vs. 270,99 M; ~3,3× mais rápido, 5,15 vs. 1,55 FPS; treinado em GPU de 12 GB VRAM) e dependência de prompts manuais (via caixa global da imagem inteira + Self-prompt Generator com TwoWayTransformer). Além disso, traz lições operacionais preciosas para a curadoria e o pré-processamento do Artigo 3: a exclusão de 104 amostras com máscaras conflitantes no dataset público e a evidência empírica de que filtros clássicos (CLAHE, equalização de histograma, Sobel, Laplaciano) amplificaram ruído speckle e não melhoraram a segmentação. Os alertas críticos são a queda acentuada de desempenho em alvos pequenos (<5% da imagem: Dice 0,7694 e Hd95 24,43 no Dataset B — escala típica das adrenais felinas), Hd95 pior que o Tiny-SAM com box prompt manual, e erros editoriais graves nas Tabelas 6 e 7.",
+   "pontos_principais": [
+    {
+     "ponto": "No Estágio 1, o modelo realiza destilação de conhecimento desacoplada a partir do professor SAM-Med2D: congela o prompt encoder e o decodificador originais e treina apenas um Tiny-SAM Encoder leve (1 MBConv + 3 estágios Transformer com profundidades [2,2,6] e atenção DCMHA) usando perda L_D = 1,0·L_MSE (soft labels) + 0,5·L_Dice (hard labels) com 75% de Random Image Masking (RIM).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "No Estágio 2 (Self-prompting Decoder), congela o Tiny-SAM Encoder e o prompt encoder, utiliza uma bounding box padrão cobrindo toda a imagem (gerada automaticamente na inferência) e emprega um Self-prompt Generator (TwoWayTransformer de profundidade 2) com fusão multiescala via blocos SE e perda L = L_Dice + 0,5·L_CE + 1,0·L_Focal (α_t=0,25, γ=2,0).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Os experimentos usaram 4.106 imagens de US mamária (256×256, PyTorch, GTX Titan X 12 GB, batch size 8, Adam lr=1e-4, weight decay 1e-3): Dataset A público (Baheya/BUSI, reduzido para 593 imagens — 397 benignas, 196 malignas — após excluir 90 benignas e 14 malignas por máscaras conflitantes; 80/20 na Fase 1) e Dataset B privado multicêntrico (Ruijin Hospital, 3.513 imagens em Resona 7 e Stork; 20% fine-tuning / 80% validação na Fase 2).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Na comparação geral, o modelo automático atingiu Dice 0,8509 (Hd95 17,81) no Dataset A (Tabela 1) e Dice 0,8576 (Hd95 20,37) no Dataset B (Tabela 2), superando SAM-Med2D com box prompt (0,8125 e 0,8336), Tiny-SAM com box prompt (0,8478 e 0,8424), U-Net (0,7864 e 0,8319), TransUnet (0,8020 e 0,8438) e DeSam (0,8165 e 0,8481) em Dice, porém com Hd95 pior que os métodos com box prompt.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Na estratificação por tamanho relativo do tumor (Tabelas 5–6), o desempenho caiu em lesões pequenas (<5% da área da imagem), especialmente no Dataset B (Small: Dice 0,7694, Hd95 24,43 vs. Medium: 0,8609 e Large >20%: 0,8891).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "Na ablação da destilação (Tabela 7), a combinação RIM + DCMHA elevou o Dice de 0,7953 (sem ambos) para 0,8576 (só RIM: 0,8363; só DCMHA: 0,8218) e reduziu Hd95 de 23,09 para 20,37.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "Em custo computacional a 256×256 (Tabela 8), o Tiny-SAM Encoder reduziu os parâmetros em ~50× (5,74 M vs. 266,94 M do SAM-Med2D Encoder) e o modelo completo reduziu em ~20× (14,49 M vs. 270,99 M; 5.927,75 M vs. 65.369,83 M FLOPs), elevando a velocidade em ~3,3× (5,149 vs. 1,55 FPS), superando também U-Net (3,14 FPS) e TransUnet (3,27 FPS).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "ponto": "Os autores testaram equalização de histograma, CLAHE, Sobel e Laplaciano como pré-processamento e os descartaram do pipeline final porque não trouxeram melhora consistente e, em alguns casos, introduziram artefatos ou amplificaram ruído speckle (p. 10).",
+     "pagina_pdf": 10,
+     "pagina_impressa": "10"
+    },
+    {
+     "ponto": "O código-fonte foi disponibilizado publicamente em https://github.com/darwein/SPL-SAM (pp. 1, 5), e os autores reconhecem como limitações o escopo restrito à US mamária, a ausência de pistas espaciais na caixa global padrão e a persistência de falhas em sombras acústicas, bordas borradas e halos hiperecoicos.",
+     "pagina_pdf": 10,
+     "pagina_impressa": "10"
+    }
+   ],
+   "como_usar": [
+    "Fundamentar a destilação desacoplada de SAM médico + self-prompting leve (14,49 M parâmetros, treinável em GPU de 12 GB) como caminho viável para implantação em hardware local no Artigo 3.",
+    "Citar o achado empírico da p. 10 contra o uso indiscriminado de filtros clássicos (CLAHE, equalização de histograma, Sobel, Laplaciano) em imagens de ultrassom antes de redes profundas.",
+    "Justificar a etapa rigorosa de auditoria/limpeza de anotações conflitantes no dataset do Artigo 3 (espelhando a remoção de 104 amostras inconsistentes no Dataset A, p. 4).",
+    "Discutir o desafio de alvos pequenos (<5% da área da imagem) e a degradação de Hd95 em modelos sem prompt espacial prévio ao abordar a segmentação das glândulas adrenais felinas."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Apresentar abordagens leves de destilação de SAM com self-prompting como alternativa ao alto custo computacional de SAM-Med2D e à dependência de prompts manuais.",
+     "exemplo": "Na revisão sobre compressão de Foundation Models em US, resumir a destilação desacoplada com 75% RIM + DCMHA e o decodificador self-prompting do SPL-SAM/Tiny-SAM (pp. 3–5, 9), contrastando a redução de 20× em parâmetros com a queda de Dice em alvos <5% (p. 7).",
+     "paginas_pdf": [
+      3,
+      4,
+      7,
+      9
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar a auditoria de qualidade de máscaras antes do treino e a decisão de não aplicar filtros clássicos de realce de contraste/bordas sem validação empírica.",
+     "exemplo": "Na subseção de curadoria e pré-processamento de imagens US, citar a exclusão de amostras com anotações conflitantes (p. 4) e a evidência de que CLAHE, Sobel e Laplaciano podem amplificar ruído speckle em US (p. 10).",
+     "paginas_pdf": [
+      4,
+      5,
+      10
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir o compromisso entre automação sem prompt, precisão de contorno (Hd95) e segmentação de estruturas pequenas (adrenais felinas).",
+     "exemplo": "Na discussão sobre precisão biométrica e tamanho do órgão, contrastar o bom Dice global (0,8576) com a queda em lesões <5% (Dice 0,7694, Hd95 24,43, p. 7) e o fato de o Hd95 automático superar negativamente o Tiny-SAM com box prompt (pp. 5–6).",
+     "paginas_pdf": [
+      5,
+      6,
+      7,
+      10
+     ]
+    }
+   ],
+   "cuidados": [
+    "Erro editorial grave na Tabela 6 (p. 7, Dataset B por tamanho): todas as 5 linhas dos baselines (SAM-Med2D, Tiny-SAM, U-net, TransUnet, Desam) repetem exatamente os mesmos valores da Tabela 5 (Dataset A), alterando apenas a linha 'Ours'; não citar os baselines da Tabela 6.",
+    "Inconsistência de título na Tabela 7 (p. 7): o cabeçalho indica 'Dataset A', mas a linha completa (RIM + DCMHA: Dice 0,8576, Acc 0,9625, Pre 0,8682, Recall 0,8770, Spe 0,9781, Hd95 20,3694) é idêntica aos resultados de 'Ours' no Dataset B (Tabela 2, p. 6).",
+    "Erros tipográficos nas fórmulas e referências: as Eqs. (6) e (7) na p. 5 omitem o sinal negativo em L_CE e L_Focal; na p. 4 relata '487 benign cases' no BUSI original (que possui 437 benignas); na p. 8 cita [35] como preprint de 'Medical SAM3', mas na p. 12 a ref. [35] é Dong et al. (2026) sobre SAM 2 na IEEE TBME.",
+    "Validação restrita a tumores mamários humanos; ausência de dados veterinários, de bexiga ou de adrenais, e desempenho reduzido em alvos <5% da imagem (escala típica das adrenais felinas).",
+    "Não informa separação explícita por paciente nos splits nem testes estatísticos/desvios-padrão nas tabelas comparativas."
+   ],
+   "dialoga_com": [
+    "N104",
+    "N108",
+    "N110",
+    "N119",
+    "N127",
+    "N129",
+    "N148"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento informa que a p. 12 (referências) foi omitida no cache extraído e marca todas as referências como NÃO CONFIRMADO; no PDF completo conferido (pp. 11–12), as 36 referências [1]–[36] estão presentes integralmente — revelando inclusive que a ref. [35] na p. 12 trata de SAM 2 (Dong et al., IEEE TBME 2026) e não do preprint 'Medical SAM3' citado no texto da p. 8.",
+    "O fichamento não registrou a omissão do sinal negativo nas Eqs. (6) e (7) (p. 5) nem a divergência de contagem inicial de benignos do BUSI ('487' na p. 4)."
+   ],
+   "nao_confirmado": [
+    "Número de fascículo não consta no PDF (periódico usa volume 127 e art. 111184).",
+    "Número de épocas de treinamento em cada estágio não consta no PDF.",
+    "Critério de separação por paciente nos splits dos Datasets A e B não consta no PDF."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral conferido nas 12 páginas do PDF (incluindo as 36 referências nas pp. 11–12); figuras (Figs. 1–8) avaliadas pelas legendas e texto, sem inspeção visual direta. Muito relevante para o Artigo 3 pela leveza do modelo, código público (SPL-SAM) e lições de pré-processamento em US, exigindo cautela com os erros editoriais das Tabelas 6 e 7.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/1-s2.0-S1746809426017386-main.pdf",
+   "autor": "Zheng et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N106",
+   "referencia_curta": "Combes et al. (2014)",
+   "titulo": "Ultrasonographical examination of feline adrenal glands: intra- and inter-observer variability",
+   "tipo_estudo": "Estudo observacional prospectivo de repetibilidade intraobservador e reprodutibilidade interobservador de medidas ultrassonográficas das glândulas adrenais em 6 gatos clinicamente saudáveis (3 observadores × 3 exames/dia)",
+   "paginas_pdf": 6,
+   "mapa_paginas": "p. 1 do PDF = p. 937 impressa; p. 2 = p. 938; p. 3 = p. 939; p. 4 = p. 940; p. 5 = p. 941; p. 6 = p. 942 (Journal of Feline Medicine and Surgery 16(12), 2014)",
+   "relevancia": "alta",
+   "impressao": "Artigo fundamental para a qualificação e especialmente para o Artigo 3 (segmentação e morfometria de US de bexiga e adrenais em gatos), pois estabelece diretamente na espécie-alvo (felinos domésticos) os valores de referência e a variabilidade humana intra e interobservador na ultrassonografia adrenal. O achado mais impactante para a tese é que mesmo ultrassonografistas experientes (dois diplomados ECVDI e uma residente finalista) obtiveram apenas 31% de concordância interobservador na avaliação subjetiva da forma adrenal — abaixo do acaso (33%) — e maior variabilidade no comprimento, na largura transversal e no polo cranial da adrenal direita (em contato com fígado e veia cava caudal), enquanto as alturas polares (sagital ou transversal) foram as medidas mais estáveis. Isso justifica diretamente o uso de segmentação automática e extração objetiva de medidas no Artigo 3 e orienta quais planos e métricas biométricas priorizar no protocolo de anotação. O principal limite é o tamanho amostral pequeno (n=6) restrito a gatos saudáveis em um único aparelho calibrado.",
+   "pontos_principais": [
+    {
+     "ponto": "Foram avaliados 6 gatos domésticos clinicamente saudáveis (2 machos castrados, 4 fêmeas castradas; idade 3,0–9,0 anos, média 5,7; peso 3,0–5,0 kg, média 4,2), sem sedação, em decúbito dorsal, usando sonda microconvexa multifrequencial ajustada em 8 MHz (Philips iU22) com configurações idênticas.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "937"
+    },
+    {
+     "ponto": "Três ultrassonografistas experientes (2 diplomados ECVDI e 1 residente de último ano), cegos quanto à identidade dos gatos, examinaram ambas as adrenais 3 vezes no mesmo dia (intervalo >1 h), registrando 7 medidas lineares (comprimento sagital; alturas cranial/caudal nos planos sagital e transversal; larguras cranial/caudal no plano transversal) e 4 descritores qualitativos (forma, ecogenicidade, estratificação e focos hiperecoicos).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "938"
+    },
+    {
+     "ponto": "As médias globais (Tabela 1) foram: comprimento sagital de 11,1 mm (IC 95%: 9,8–12,5) à direita e 10,8 mm (9,1–12,4) à esquerda; altura cranial sagital de 3,6 mm (D) e 3,3 mm (E); altura caudal sagital de 3,0 mm (D) e 3,3 mm (E); larguras transversais cranianas de 4,3 mm (D) e 4,6 mm (E) e caudais de 3,6 mm (D) e 4,2 mm (E).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "939"
+    },
+    {
+     "ponto": "O comprimento apresentou a maior variabilidade (LA interobservador de 9,1–13,1 mm à direita e 7,9–13,6 mm à esquerda; LA entre gatos de 7,9–14,4 mm e 6,9–14,6 mm), enquanto as alturas nos planos sagital e transversal mostraram os menores componentes de variância intra e interobservador (chegando a σ²i = 0 para altura caudal sagital D, altura cranial transversal D e altura cranial sagital E na Tabela 2).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "939"
+    },
+    {
+     "ponto": "As medidas de largura transversal tiveram variabilidade muito superior às de altura (LA interobservador de 2,7–6,0 mm cranial D e 3,2–5,9 mm cranial E, chegando a 6 mm, enquanto a altura nunca atingiu 5 mm), atribuída às bordas medial/lateral mal definidas em contato com aorta/veia cava caudal e à dificuldade de obter plano transversal verdadeiro devido à angulação lateral do polo cranial.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "940"
+    },
+    {
+     "ponto": "Na adrenal direita, a altura do polo cranial apresentou limites de concordância intraobservador substancialmente mais amplos do que a altura caudal em ambos os planos (LA sagital cranial D: 2,8–4,5 mm vs. caudal D: 2,3–3,7 mm), explicados pela ecogenicidade semelhante e contato íntimo com o lobo caudado do fígado e a veia cava caudal.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "941"
+    },
+    {
+     "ponto": "Nos descritores qualitativos (Tabela 3), a concordância intra/interobservador foi satisfatória a muito boa para estratificação (93% / 89%), ecogenicidade (93% / 74%) e focos hiperecoicos (81% / 78%), mas a concordância interobservador para forma da glândula foi muito ruim (31%), abaixo do esperado ao acaso (33%).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "941"
+    }
+   ],
+   "como_usar": [
+    "Justificar na Introdução do Artigo 3 e da Qualificação a necessidade de segmentação automática e descritores morfológicos objetivos para adrenais felinas, citando a concordância interobservador de apenas 31% para forma visual.",
+    "Embasar a escolha do plano sagital e das alturas dos polos cranial e caudal como desfechos biométricos primários no protocolo de anotação e validação do Artigo 3, por apresentarem a menor variabilidade humana.",
+    "Sinalizar o polo cranial da adrenal direita (aderido ao fígado e à veia cava caudal) e cortes transversais oblíquos como regiões anatomicamente críticas de baixa nitidez de borda na discussão de erros de segmentação.",
+    "Usar as dimensões médias (comprimento ~10,8–11,1 mm; altura ~3,0–3,6 mm) para dimensionar a escala milimétrica do alvo em pixels e o desbalanceamento fundo/alvo nas imagens de US abdominal felina."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Introdução",
+     "para_que": "Demonstrar a subjetividade da avaliação morfológica manual e a variabilidade observador-dependente na ultrassonografia adrenal felina.",
+     "exemplo": "Na problematização da US adrenal em felinos, citar que mesmo especialistas experientes obtêm apenas 31% de concordância interobservador na classificação visual da forma adrenal (pp. 4–5 do PDF) e maior variabilidade em comprimento e largura transversal (pp. 3–5).",
+     "paginas_pdf": [
+      1,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Fundamentar o protocolo padronizado de aquisição/anotação das adrenais felinas (plano sagital e priorização de alturas polares cranial/caudal).",
+     "exemplo": "Ao definir o protocolo de anotação e as métricas biométricas extraídas das máscaras de adrenais, justificar o foco no plano sagital e na altura dorsoventral dos polos cranial e caudal com base na menor variância intra/interobservador relatada por Combes et al. (pp. 2–3, 5).",
+     "paginas_pdf": [
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Contextualizar os limites anatômicos de erro de segmentação (especialmente polo cranial da adrenal direita) frente à variabilidade humana de referência.",
+     "exemplo": "Na análise de erros do modelo nas adrenais, comparar o desvio biométrico automático aos limites de concordância humanos (pp. 3–4) e relacionar eventuais falhas na adrenal direita ao contato íntimo e isoecogenicidade com o lobo caudado do fígado e a veia cava caudal (p. 5).",
+     "paginas_pdf": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Integrar a confiabilidade ultrassonográfica das adrenais felinas como ponte entre a fisiopatologia do eixo HHA na Síndrome de Pandora e a avaliação por imagem.",
+     "exemplo": "No capítulo de revisão sobre biomarcadores de imagem das adrenais felinas, apresentar os valores normais em gatos saudáveis (Tabela 1, p. 3) e a necessidade de padronização rigorosa de protocolo/equipamento (p. 5).",
+     "paginas_pdf": [
+      1,
+      3,
+      5
+     ]
+    }
+   ],
+   "cuidados": [
+    "Amostra pequena (n=6) composta exclusivamente por gatos clinicamente saudáveis, não abrangendo gatos com estresse crônico, Síndrome de Pandora ou endocrinopatias adrenais.",
+    "Contradição interna menor: a concordância intraobservador para forma da adrenal é citada como 80% no texto (p. 940 / PDF p. 4) e como 79% na Tabela 3 (p. 941 / PDF p. 5); usar o valor da Tabela 3 ou citar qualitativamente.",
+    "O método declara avaliação das covariáveis comportamento do gato e dificuldade de localização via teste t pareado (pp. 938–939 / PDF pp. 2–3), porém os resultados desse teste não são reportados na seção Results.",
+    "Todos os exames foram realizados no mesmo aparelho (Philips iU22, 8 MHz) com ajustes idênticos, não capturando variabilidade entre equipamentos ou operadores iniciantes."
+   ],
+   "dialoga_com": [
+    "N102",
+    "N107",
+    "N130",
+    "N142",
+    "N149"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Resultados numéricos do teste t pareado para as covariáveis 'comportamento do gato' e 'dificuldade em localizar a adrenal' (descritos no método nas pp. 2–3 do PDF, mas ausentes na seção Results)."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral conferido nas 6 páginas do PDF (pp. 937–942 impressas, incluindo todas as 8 referências na p. 6); imagens ultrassonográficas (Figs. 1–4) e gráfico de limites de concordância (Fig. 5) avaliados pelas legendas e texto, sem inspeção visual direta. Referência veterinária central de alta relevância para Q e A3.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/10.1177_1098612X14522049.pdf",
+   "autor": "Combes et al.",
+   "ano": "2014"
+  },
+  {
+   "codigo": "N107",
+   "referencia_curta": "Natali et al. (2025)",
+   "titulo": "AUTOMATIC PROSTATE VOLUME ESTIMATION IN TRANSABDOMINAL ULTRASOUND IMAGES",
+   "tipo_estudo": "Estudo prospectivo de viabilidade (preprint arXiv) de pipeline automático baseado em nnU-Net 2D por plano (axial e sagital) para segmentação e estimativa de volume prostático em vídeos (sweeps) de US transabdominal humana (n=100 recrutados; 62 selecionados; teste n=10 vs. MRI)",
+   "paginas_pdf": 12,
+   "mapa_paginas": "p. 1–12 do PDF sem numeração impressa distinta (preprint arXiv:2502.07859v1, 11 fev. 2025)",
+   "relevancia": "média",
+   "impressao": "Preprint útil como referência de fluxo ponta a ponta (varredura em vídeo → segmentação nnU-Net 2D dedicada por plano → seleção automática do quadro de maior área → ajuste de elipsoide e cálculo volumétrico → validação contra variabilidade interobservador e padrão-ouro de MRI). Para o Artigo 3, a contribuição mais aproveitável é o desenho metodológico de comparar o desempenho do segmentador (Dice, Dice Mid-Plane e HD Mid-Plane) diretamente com a variabilidade entre múltiplos avaliadores humanos, além da lição prática sobre a alta taxa de exclusão por qualidade de aquisição (38/100 pacientes) e degradação no plano sagital por sombras acústicas. Entretanto, sua relevância é média e exige cautela por ser um preprint v1 em próstata humana com conjunto de teste muito pequeno (10 pacientes), centro/aparelho único e inconsistências numéricas relevantes entre resumo, resultados e conclusões (incluindo sinal do viés volumétrico e unidade de HD na p. 7).",
+   "pontos_principais": [
+    {
+     "ponto": "Coorte prospectiva de 100 homens (idade mediana 67 anos; percentis 95: 55 e 81,2) no Netherlands Cancer Institute (IRB IRBd22-319), submetidos a sweeps de US transabdominal (TAUS) nos planos axial e sagital imediatamente após MRI (operadores cegos à MRI), usando scanner único BK3000 com transdutor convexo 6C2 (6–2 MHz, preset vesical).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Após controle manual de qualidade, 38 pacientes foram excluídos por artefatos grandes, sombras acústicas ou manuseio/ajustes inadequados; a Tabela 1 lista 52 pacientes no treino (101 vídeos: 44 pac./51 vídeos/1.516 quadros axiais e 42 pac./50 vídeos/1.420 quadros sagitais, amostrados a cada 5º quadro, CV 4-fold por paciente) e 10 pacientes no teste (20 vídeos: 1.561 quadros axiais e 1.627 sagitais, todos os quadros).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "Foram treinados dois modelos nnU-Net 2D independentes (ModelAx e ModelSag) com perda Dice + Cross-Entropy, 1.000 épocas, SGD (lr=0,0001 com decaimento logarítmico), sobre anotações manuais feitas em 3D Slicer 5.6.2; para estimativa de volume, seleciona-se a máscara de maior área (mid-plane) em cada sweep, ajusta-se uma elipse ao perímetro para extrair D_frontal, D_longitudinal (axial) e D_sagittal (sagital) e aplica-se PV = D_frontal × D_longitudinal × D_sagittal × π/6.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "No conjunto de teste (Tabela 2), ModelAx superou ModelSag em todas as métricas: Dice 0,76 ± 0,16 vs. 0,68 ± 0,21; Dice Mid-Plane 0,91 ± 0,06 vs. 0,83 ± 0,10; HD Mid-Plane 6,21 ± 4,33 mm vs. 7,93 ± 4,27 mm, refletindo maior impacto de sombras acústicas do osso pélvico no plano sagital.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "O desempenho dos modelos ficou muito próximo da variabilidade interobservador de 3 técnicos médicos frente ao clínico de referência (Tabela 2): Inter-observerAx obteve Dice 0,77 ± 0,23, Dice Mid-Plane 0,90 ± 0,12 e HD Mid-Plane 6,08 ± 3,79 mm; Inter-observerSag obteve 0,70 ± 0,28, 0,84 ± 0,17 e 7,76 ± 4,11 mm.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "Em relação ao volume de referência na MRI nos 10 pacientes de teste, o erro relativo teve mediana de 0,08 (intervalo de concordância percentil 95: -0,03 a 0,19; erro relativo médio entre 5% e 15%); porém o viés absoluto aparece com divergência entre o Resumo (-5,5 mL; LoA -13,7 a 13,5 mL) e as Conclusões (5 mL; percentis 95: -18 a 14 mL).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "ponto": "Os autores atribuem o erro volumétrico residual principalmente às diferenças entre modalidades (TAUS vs. MRI) e às limitações geométricas da fórmula do elipsoide, sugerindo detecção automática prévia para operadores menos experientes, data augmentation para sombras acústicas e reconstrução tomográfica 3D em trabalhos futuros.",
+     "pagina_pdf": 10,
+     "pagina_impressa": "10"
+    }
+   ],
+   "como_usar": [
+    "Usar como referência metodológica para o desenho de validação do Artigo 3: treinar modelos nnU-Net 2D dedicados por plano anatômico e comparar o erro da rede diretamente contra a variabilidade interobservador humana.",
+    "Citar o uso de sweeps de vídeo com seleção automática da máscara de maior área (mid-plane) como alternativa para reduzir subjetividade na escolha manual do corte máximo em US transabdominal (ex.: cálculo de volume vesical).",
+    "Discutir a alta taxa de exclusão por controle de qualidade (38% dos pacientes) como argumento para triagem rigorosa de qualidade de imagem e treinamento/padronização de aquisição na rotina veterinária."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar o uso de nnU-Net 2D como baseline reprodutível por plano anatômico e a estratégia de comparar a segmentação automática com a variabilidade interobservador.",
+     "exemplo": "Ao estruturar a validação do segmentador de bexiga/adrenais, espelhar a prática de usar nnU-Net padrão por plano anatômico com split estrito por indivíduo (pp. 5–6) e incluir benchmark de variabilidade interobservador nas mesmas métricas de sobreposição e contorno (pp. 7–8).",
+     "paginas_pdf": [
+      5,
+      6,
+      7,
+      8
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir o impacto de sombras acústicas por plano de corte, perdas por controle de qualidade e limitações da fórmula do elipsoide em US transabdominal.",
+     "exemplo": "Na discussão sobre desafios práticos da US abdominal e estimativa volumétrica (ex.: bexiga), citar a degradação de desempenho no plano sagital por sombras acústicas (pp. 8–10), a exclusão de 38% dos pacientes no controle de qualidade (pp. 4, 7, 10) e as limitações geométricas da fórmula do elipsoide (p. 10).",
+     "paginas_pdf": [
+      4,
+      7,
+      8,
+      10
+     ]
+    }
+   ],
+   "cuidados": [
+    "Preprint arXiv v1 ainda não revisado por pares (submetido a Radiology: Artificial Intelligence) e restrito à próstata humana em centro único com aparelho único (BK3000) e conjunto de teste muito pequeno (n=10 pacientes).",
+    "Inconsistências numéricas internas importantes: (1) p. 3 cita 102 vídeos sagitais + 102 axiais (204), p. 7 cita 138 vídeos excluídos de 38 pacientes e 101 selecionados de 62 (mas lista 44+14+9=67 e Tabela 1 soma 121 vídeos), e p. 10 cita 103 vídeos excluídos; (2) p. 7 reporta HD '0.62 ± 0.43 e 0.89 ± 0.42 mm' (provável erro de escala cm vs. mm diante de 6,21 e 7,93 mm na Tabela 2, p. 8).",
+    "Contradição sobre o sinal/direção do viés volumétrico: Resumo (p. 2) reporta -5,5 mL (-13,7 a 13,5 mL); Seção 3.3 (p. 9) descreve tendência à subestimativa pela TAUS; p. 10 reporta 5 mL (-18, 14 mL) e p. 11 chama de 'average overestimation over MRI-computed volumes of 5 mL'. Citar apenas qualitativamente ou registrando as divergências.",
+    "Na p. 5, o texto chama erroneamente a avaliação com 3 técnicos médicos adicionais de 'intraobserver agreement', enquanto a p. 7 e a Tabela 2 (p. 8) a tratam corretamente como 'Inter-observer variability'."
+   ],
+   "dialoga_com": [
+    "N102",
+    "N106",
+    "N125",
+    "N139",
+    "N149"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento informa que a p. 12 do PDF (referências) não estava no cache extraído e marca as referências [8], [9], [13], [14], [15], [17], [20], [21] como NÃO CONFIRMADO; no PDF completo conferido (pp. 11–12), todas as 21 referências [1]–[21] estão integralmente presentes (incluindo Isensee et al., 2021 [17] para nnU-Net e Natali et al., 2024 [15] para Nano-DeTr)."
+   ],
+   "nao_confirmado": [
+    "DOI e publicação definitiva revisada por pares não constam no PDF (preprint arXiv:2502.07859v1).",
+    "Contagem exata de vídeos excluídos e direção definitiva do viés volumétrico (prejudicados por contradições internas no manuscrito)."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral conferido nas 12 páginas do PDF (incluindo todas as 21 referências nas pp. 11–12); figuras (Figs. 1–5) avaliadas pelo texto e legendas, sem inspeção visual direta. Relevância média pela inspiração metodológica de sweeps + nnU-Net por plano + comparação interobservador, mas requer cautela por ser preprint v1 com inconsistências numéricas.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/2502.07859v1.pdf",
+   "autor": "Natali et al.",
+   "ano": "2025"
+  },
+  {
+   "codigo": "N108",
+   "referencia_curta": "Zhang et al. (2025)",
+   "titulo": "Adapting Vision Foundation Models for Real-time Ultrasound Image Segmentation",
+   "tipo_estudo": "Estudo experimental computacional (preprint arXiv) de adaptação eficiente de modelos fundacionais de visão (Hiera-L/SAM2 com adaptadores bottleneck + DINOv2 ViT-S-14 congelado via feature interleaving + decodificador hierárquico) em 7 datasets de US 2D humano (cardíaco e tireoide)",
+   "paginas_pdf": 11,
+   "mapa_paginas": "p. 1 do PDF = p. 1 (título sem numeração impressa); p. 2–11 do PDF = p. 2–11 impressas (preprint arXiv:2503.24368v1, 31 mar. 2025)",
+   "relevancia": "alta",
+   "impressao": "Preprint de alta relevância para o Artigo 3 por combinar dois pontos críticos do cenário veterinário: excelente desempenho sob supervisão muito limitada (superando nnU-Net em ~23,6% de DSC em média nos regimes de 1% e 10% dos dados cardíacos) e forte generalização entre datasets (ganho >4 p.p. sobre o 2º melhor ao testar em DDTI modelos treinados em TN3K), mantendo inferência em tempo real (~30 FPS em PyTorch; ~77 FPS com TensorRT em 224×224). A arquitetura — adaptadores bottleneck residuais no Hiera-L (SAM2) + entrelaçamento por canal com características congeladas do DINOv2 (ViT-S-14) + decodificador hierárquico — dispensa prompts manuais e é diretamente inspiradora para coortes pequenas de US felina. Os principais alertas são a resolução fixa de 224×224 (arriscada para adrenais felinas milimétricas), a especificidade moderada em quadros sem órgão-alvo (75,27% no dataset in-house vs. 99,50% do SAMUS), a ausência de validação em bexiga/adrenais ou espécie felina, e uma anomalia matemática nos valores de F1-score da Tabela 5.",
+   "pontos_principais": [
+    {
+     "ponto": "A arquitetura adapta o codificador hierárquico Hiera-L (d_hiera=256, do SAM2) inserindo adaptadores bottleneck residuais (r=d/4, GELU) após as skip connections dos blocos MViTv2, mantendo o restante congelado, e entrelaça fatia a fatia ao longo dos canais (feature interleaving) características congeladas do DINOv2 (ViT-S-14, d_dino=384, projetadas linearmente) antes de um decodificador hierárquico coarse-to-fine (canais 256, 128, 64).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Avaliado em 7 datasets de US 2D (todos redimensionados para 224×224): cardíacos CAMUS (1.200/400/400 de 500 pacientes) e CardiacUDA (484/105/145 de 149 pacientes); tireoide TN3K (2.303/576/614), DDTI (637 teste cross-dataset), Stanford (10.358/3.453/3.453), TG3K (2.580/646/359) e in-house (17.388/2.700/3.280), treinados por 300 épocas em NVIDIA L40s (48 GB) com DiceCELoss (MONAI) e Adam (warmup 0→1e-4 + cosine decay).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Sob supervisão limitada em US cardíaco (Tabela 1), o modelo superou nnU-Net em ~23,6% de DSC em média nos regimes de 1% e 10%: no CAMUS atingiu 81,96% (1%) e 90,30% (10%) vs. 67,02% e 89,36% do nnU-Net; no CardiacUDA atingiu 65,84% (1%) e 82,38% (10%) vs. 35,48% e 49,49% do nnU-Net (com 100%, nnU-Net ficou acima em CardiacUDA: 90,39% vs. 87,44%).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "Nos 5 datasets de tireoide (Tabela 2), ficou em 1º lugar na maioria das métricas: TN3K (DSC 86,01%, HD95 15,43 px), TG3K (83,04%, 12,55 px), in-house (82,59%, 17,11 px) e generalização cross-dataset em DDTI com pesos do TN3K (81,52% vs. 77,48% do SAMUS e 73,26% do nnU-Net); em Stanford atingiu 97,33% (atrás de SwinUNETR 97,63%, mas melhor HD95: 2,23 vs. 2,52 px).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "Nas comparações com SOTA específicos, atingiu no CAMUS (ventrículo esquerdo, Tabela 3) DSC 93,80% e IoU 88,49% (acima do MemSAM 93,31%), mas com pior HD95 (4,80 vs. 3,82 mm) e ASD (1,90 vs. 1,57 mm); no TN3K (Tabela 4), obteve DSC 86,01% e IoU 78,13% (acima de SHAN 84,61%), porém com HD95 muito maior (15,42 vs. 4,05 px).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "Na avaliação em nível de imagem no dataset in-house com quadros sem tireoide (limiar IoU > 0,25, Tabela 5), obteve o maior Recall (98,41%), mas Precision (87,21%) e Specificity (75,27%) inferiores às do SAMUS (99,71% e 99,50%) e nnU-Net (91,97% e 86,02%).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "Na ablação no CAMUS (Tabela 6), o maior salto veio do decodificador hierárquico (78,23% → 90,85% DSC; HD 30,98 → 9,42 px) e do adaptador Hiera (90,85% → 91,89% DSC; HD 9,42 → 6,84 px), enquanto adicionar DINOv2 (91,90%) e feature interleaving (92,01%, HD 6,75 px) trouxe ganho marginal no CAMUS, atuando sobretudo na expressividade semântica.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "O método atingiu velocidade de inferência em tempo real de ~30 FPS em PyTorch e ~77 FPS com TensorRT em uma única GPU (imagens 224×224), sem depender de prompts manuais.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    }
+   ],
+   "como_usar": [
+    "Fundamentar no Artigo 3 a adaptação eficiente de Vision Foundation Models (Hiera/SAM2 + DINOv2 congelado) como estratégia superior ao nnU-Net em regimes de poucos dados rotulados (1%–10%) e domain shift entre centros.",
+    "Aproveitar a decomposição da ablação (Tabela 6) para desenhar experimentos enxutos na GPU RTX 5060 Ti (16 GB), testando primeiro Hiera-Adapter + decodificador hierárquico antes de arcar com o custo adicional do encoder DINOv2.",
+    "Citar os achados de resolução fixa (224×224), erros de distância de fronteira (HD95/ASD frente a MemSAM/SHAN) e especificidade moderada em quadros sem alvo (75,27%) para justificar ROI/maior resolução e triagem de presença de órgão nas adrenais felinas."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar como a combinação de codificadores fundacionais hierárquicos (Hiera/SAM2) e auto-supervisionados (DINOv2) resolve limitações de escala única do SAM e escassez de rótulos em US.",
+     "exemplo": "Na revisão sobre Vision Foundation Models em ultrassom, apresentar a estratégia de adaptadores bottleneck em Hiera + DINOv2 congelado via feature interleaving (pp. 2–4), destacando o ganho de ~23,6% sobre nnU-Net em baixa supervisão (p. 6) e a inferência a ~77 FPS com TensorRT (p. 8).",
+     "paginas_pdf": [
+      2,
+      3,
+      4,
+      6,
+      8
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Embasar estratégias de fine-tuning com poucos rótulos (adaptadores bottleneck com congelamento de backbones) e ablação modular no protocolo do Artigo 3.",
+     "exemplo": "Ao propor experimentos de eficiência de dados (p. ex., curvas com frações do conjunto de treino felino) e fine-tuning com adaptadores em GPU de 16 GB, referenciar a formulação do Hiera adapter (p. 3) e a tabela de ablação do CAMUS (p. 8).",
+     "paginas_pdf": [
+      3,
+      4,
+      5,
+      8
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir o compromisso entre sobreposição global (DSC), precisão de contorno (HD95/ASD) e falsos positivos em quadros sem órgão-alvo.",
+     "exemplo": "Na discussão de modos de falha e aplicação clínica, contrastar o excelente DSC global com o HD95/ASD inferior ao MemSAM/SHAN (p. 8) e a especificidade de 75,27% em imagens sem glândula (pp. 7–8), ponderando o impacto do redimensionamento para 224×224 em estruturas pequenas como adrenais felinas.",
+     "paginas_pdf": [
+      5,
+      7,
+      8
+     ]
+    }
+   ],
+   "cuidados": [
+    "Preprint arXiv (2503.24368v1) ainda não revisado por pares, sem seção dedicada de limitações e sem link de código-fonte público.",
+    "Anomalia matemática na Tabela 5 (p. 8): os valores de F1-Score reportados não correspondem à média harmônica de Precision e Recall da própria tabela (ex.: Ours Precision 87,21% e Recall 98,41% dariam F1 = 92,47%, mas a tabela reporta 99,20%; UNet 64,75% e 93,92% reportam F1 = 96,86%). Não citar o F1 da Tabela 5.",
+    "Pequena divergência interna: HD95 do modelo proposto no TN3K aparece como 15,43 px na Tabela 2 (p. 6) e 15,42 px na Tabela 4 (p. 8).",
+    "Redimensionamento fixo para 224×224 pixels pode comprometer a segmentação de estruturas milimétricas como as adrenais felinas; além disso, o estudo cobre apenas US cardíaco e de tireoide humano (sem bexiga, adrenais ou felinos).",
+    "Não informa número total de parâmetros, FLOPs ou consumo de VRAM, nem especifica exatamente qual GPU foi usada no benchmark de 30/77 FPS (os treinos usaram NVIDIA L40s de 48 GB, p. 5)."
+   ],
+   "dialoga_com": [
+    "N104",
+    "N105",
+    "N110",
+    "N119",
+    "N127",
+    "N143",
+    "N148"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento informa que as pp. 10–11 do PDF (referências) foram omitidas no cache extraído e marca os títulos/autores completos como NÃO CONFIRMADO; no PDF completo conferido (pp. 9–11), todas as 52 referências bibliográficas [1]–[52] estão presentes integralmente.",
+    "O fichamento não detectou a inconsistência matemática nos valores de F1-Score da Tabela 5 (p. 8), que não coincidem com a média harmônica da Precision e do Recall reportados na mesma tabela."
+   ],
+   "nao_confirmado": [
+    "DOI e publicação definitiva em periódico/conferência não constam no PDF (preprint arXiv:2503.24368v1; cabeçalho LNCS indica 'Title Suppressed Due to Excessive Length').",
+    "Número de parâmetros, FLOPs, consumo de VRAM e modelo exato da GPU utilizada no benchmark de inferência (~30 / ~77 FPS) não constam no PDF.",
+    "Repositório público de código-fonte e detalhes institucionais de coleta do dataset in-house não constam no PDF."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral conferido nas 11 páginas do PDF (incluindo as 52 referências nas pp. 9–11); figuras (Figs. 1–5) avaliadas pelo texto e legendas, sem inspeção visual direta. Muito relevante para o Artigo 3 pelo ganho em baixa supervisão (1%–10%) e generalização cross-dataset, com cautela quanto à Tabela 5 e à resolução 224×224.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/2503.24368v1.pdf",
+   "autor": "Zhang et al.",
+   "ano": "2025"
+  },
+  {
+   "codigo": "N109",
+   "referencia_curta": "Gao, Wu e Ihnaini (2025)",
+   "titulo": "USEANET: ULTRASOUND-SPECIFIC EDGE-AWARE MULTI-BRANCH NETWORK FOR LIGHTWEIGHT MEDICAL IMAGE SEGMENTATION",
+   "tipo_estudo": "Estudo experimental computacional (preprint arXiv submetido ao IEEE) de rede leve específica para US (USEANet, 3,64 M parâmetros, 0,79 G FLOPs) avaliada em 5 datasets públicos humanos de mama e tireoide (total 7.041 imagens) contra 9 baselines e ablação no BUSI",
+   "paginas_pdf": 5,
+   "mapa_paginas": "p. 1–5 do PDF sem numeração impressa distinta (preprint arXiv:2509.08860v1, 9 set. 2025)",
+   "relevancia": "média",
+   "impressao": "Preprint curto e prático de relevância média para o Artigo 3, focado no equilíbrio entre leveza computacional (3,64 M parâmetros e 0,79 G FLOPs a 256×256, com código aberto no GitHub) e desenho voltado explicitamente aos artefatos ultrassonográficos (speckle, baixo contraste e bordas ambíguas). A combinação de Multi-Branch Feature Processor (redução de ruído, realce de bordas Laplaciano e contraste via SE), Edge-Aware Attention e gating de decodificador por diferença primeiro plano–fundo (P_fg − P_bg) é leve o bastante para integrar um pipeline multimodal na RTX 5060 Ti e demonstra por que redes ultraleves desenhadas para dermatoscopia (MALUNet, EGEUNet, PMFSNet) falham em US. Contudo, a relevância é moderada porque o texto superestima a vitória geral (na Tabela 1, o XboundFormer supera a USEANet em 3 dos 5 datasets: BUS-BRA, DDTI e TN3K), faltam métricas de contorno (HD95/ASD), testes estatísticos, split explícito por paciente e validação fora de mama/tireoide humana.",
+   "pontos_principais": [
+    {
+     "ponto": "A USEANet utiliza backbone leve PVT-B0 (rotulado pvtv2b0 na Fig. 1; canais {32, 64, 160, 256}) com convoluções separáveis em profundidade (LConv) e quatro módulos: Multi-Branch Feature Processor (MBFP), Efficient Channel Attention + Edge-Aware Attention (ECA/EAA), Hierarchical Feature Aggregation (HFA) e Ultrasound-Aware Decoder Enhancement (UADE).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "ponto": "O MBFP processa em paralelo três ramos — redução de ruído residual, realce de bordas com kernels Laplacianos (α=0,1) e realce de contraste via atenção de canal tipo SENet — fundidos por pesos adaptativos Softmax; o EAA reforça bordas via gradiente Laplaciano (β=0,1) e o UADE aplica gating multiplicativo residual a partir da diferença de predições duais (P_fg − P_bg) nos níveis s ∈ {2,3,4}.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Avaliada em 5 datasets públicos humanos (split aleatório 70:15:15, imagens 256×256): BUSI (780), BUS-BRA (1.875), Breast-Lesions-USG (256), DDTI (637) e TN3K (3.493); treino em PyTorch 2.3.0 / RTX 3090 (24 GB), Adam lr=1e-4, ReduceLROnPlateau, batch size 32, gradient clipping 1,0, até 250 épocas (early stopping paciência 50 por F1), com supervisão multiescala (weighted BCE + IoU loss).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Na Tabela 1, a USEANet (3,64 M parâmetros; 0,79 G FLOPs) obteve o melhor resultado em 2 de 5 datasets — BUSI (IoU 67,01; F1 79,20; Acc 96,85; +8,69 IoU sobre UNet) e Breast-Lesions-USG (IoU 70,32; F1 81,98; Acc 97,74) — ficando atrás do XboundFormer (29,63 M; 6,54 G FLOPs) em BUS-BRA (80,63 vs. 81,56 IoU), DDTI (81,72 vs. 83,29 IoU) e TN3K (74,81 vs. 75,83 IoU), mas usando 8,1× menos parâmetros.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Redes ultraleves otimizadas para lesões cutâneas sofreram forte degradação nos datasets de US (Tabela 1): no BUSI, UNext atingiu IoU 53,40 (1,47 M), EGEUNet 45,98 (0,05 M), PMFSNet 43,73 (0,33 M) e MALUNet 41,98 (0,18 M), confirmando a necessidade de desenho específico para ultrassonografia.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Na ablação no BUSI (Tabela 2), remover qualquer componente degradou o IoU em relação aos 67,01 da USEANet completa: sem agregação multiescala (64,02; -2,99 IoU, maior queda), sem módulos específicos de US (64,16; -2,85), sem atenção (64,22; -2,79) e sem multi-branch (64,59; -2,42).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "O código-fonte oficial está disponível em https://github.com/chouheiwa/USEANet (p. 1), facilitando eventual reprodução como baseline leve em experimentos de US.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    }
+   ],
+   "como_usar": [
+    "Citar na revisão do Artigo 3 para demonstrar que redes ultraleves desenhadas para dermatoscopia (MALUNet, EGEUNet, PMFSNet) degradam fortemente em US e que módulos específicos de borda/ruído/contraste em backbones leves (3,64 M params) oferecem melhor equilíbrio.",
+    "Avaliar a USEANet (código público) como baseline leve de baixo consumo de VRAM para contraste com nnU-Net e modelos SAM na segmentação de bexiga e adrenais felinas.",
+    "Aproveitar o resultado de ablação (Tabela 2) que aponta a agregação multiescala como o componente de maior impacto (-2,99 IoU) para justificar fusão multirresolução em órgãos de tamanhos díspares (bexiga vs. adrenais)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Contrastar redes leves genéricas/dermatoscópicas com arquiteturas leves adaptadas especificamente às propriedades acústicas da ultrassonografia.",
+     "exemplo": "Na subseção de redes leves para US, sintetizar o desenho da USEANet (MBFP + EAA + UADE sobre PVT-B0, pp. 1–3) e usar a Tabela 1 (p. 4) para ilustrar a queda de desempenho de EGEUNet/MALUNet/PMFSNet em US e o trade-off frente a XboundFormer.",
+     "paginas_pdf": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir o compromisso entre eficiência paramétrica (3,64 M) e precisão de contorno em modelos leves frente a Transformers pesados em US clínica.",
+     "exemplo": "Na discussão de custo computacional para integração multimodal, contrapor a leveza da USEANet (3,64 M params, 0,79 G FLOPs, p. 4) à vantagem remanescente do XboundFormer em 3 de 5 datasets e à ausência de métricas de distância de contorno (HD95/ASD) no estudo original.",
+     "paginas_pdf": [
+      3,
+      4
+     ]
+    }
+   ],
+   "cuidados": [
+    "Preprint arXiv curto (5 páginas, submetido ao IEEE) ainda sem revisão por pares e sem seção explícita de limitações.",
+    "Divergência texto vs. Tabela 1: o Resumo (p. 1) e a Seção 3.3 (p. 3) afirmam que a USEANet supera os métodos existentes nos cinco datasets, mas na Tabela 1 (p. 4) o XboundFormer vence em BUS-BRA, DDTI e TN3K (e o TransFuse também vence em BUS-BRA). Usar sempre os números exatos da Tabela 1.",
+    "Não reporta métricas de distância de contorno (HD95, ASD), velocidade real em FPS/latência, testes estatísticos, desvios-padrão, política de data augmentation, pesos λ_s da função de perda nem separação por paciente no split aleatório 70:15:15.",
+    "Pequenas inconsistências de relato: o texto (pp. 1–2) cita PVT-B0 ([8], PVT v1) enquanto a Fig. 1 (p. 2) grafa pvtv2b0; o último autor aparece como 'Baha lhnaini' (com 'l' minúsculo) na p. 1 (e-mail bihnaini@kean.edu).",
+    "Sem dados em felinos, bexiga urinária ou glândulas adrenais (apenas lesões mamárias e tireoidianas humanas)."
+   ],
+   "dialoga_com": [
+    "N103",
+    "N105",
+    "N113",
+    "N127",
+    "N134",
+    "N137"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "DOI e veículo final publicado no IEEE não constam no PDF (preprint arXiv:2509.08860v1).",
+    "Número de pacientes dos 5 datasets, critério de separação por paciente, política de data augmentation e valores dos pesos λ_s da perda multiescala não constam no PDF.",
+    "Limitações explícitas do método proposto não constam no PDF.",
+    "Grafia exata da inicial do sobrenome do último autor ('lhnaini' vs. 'Ihnaini') não confirmável além do texto extraído e e-mail bihnaini@kean.edu."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral conferido nas 5 páginas do PDF (incluindo as 16 referências na p. 5); figuras (Figs. 1–2) avaliadas pelo texto e legendas, sem inspeção visual direta. Relevância média como referência de arquitetura ultraleve específica para US com código aberto.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/2509.08860v1.pdf",
+   "autor": "Gao, Wu e Ihnaini",
+   "ano": "2025"
+  },
+  {
+   "codigo": "N110",
+   "referencia_curta": "Ma et al. (2026)",
+   "titulo": "TinyUSFM: Towards Compact and Efficient Ultrasound Foundation Models",
+   "tipo_estudo": "Estudo experimental computacional de destilação de modelo fundacional leve de ultrassonografia (TinyUSFM) com curadoria de coreset (200K de 3M-US) e benchmark público unificado (UniUS-Bench: 60.940 imagens, 62.409 anotações, 15 órgãos, 8 tarefas de classificação e 10 de segmentação)",
+   "paginas_pdf": 14,
+   "mapa_paginas": "p. 1 do PDF = p. 1 impressa; pp. 2–14 do PDF = pp. 2–14 impressas (IEEE Transactions and Journals Template; arXiv:2510.19239v2 [eess.IV], 14 Apr 2026)",
+   "relevancia": "alta",
+   "impressao": "Artigo muito sólido para o Artigo 3 e para a Qualificação por demonstrar que um modelo fundacional ultrassonográfico compacto (5,5M parâmetros e 2,16 GFLOPs no encoder; 6,2M e 3,45 GFLOPs na segmentação) pode igualar quase inteiramente o desempenho de um modelo grande (USFM, 86,5M/101,2M) quando destilado com curadoria de coreset (200K imagens) e preservação explícita dos domínios espacial e de frequência. A principal ponte para a ultrassonografia de bexiga e adrenais felinas na Síndrome de Pandora é dupla: viabilidade de execução em GPU local (RTX 5060 Ti 16 GB) dentro de uma arquitetura multimodal e a lição de que curar quadros de alta qualidade/diversidade supera o treino em volumes brutos ruidosos. Contudo, todo o pré-treino e o benchmark são exclusivamente humanos (sem bexiga nem adrenais entre os 15 órgãos), trabalham em 224×224 px (risco de diluir adrenais felinas milimétricas sem recorte prévio de ROI) e limitam-se a imagens 2D estáticas.",
+   "pontos_principais": [
+    {
+     "ponto": "Arquitetura e compacidade: TinyUSFM usa um ViT-Tiny modificado com o mesmo número de cabeças de atenção do professor USFM (86,5M parâmetros, 33,72 GFLOPs) para alinhamento um-para-um, reduzindo o encoder para 5,5M parâmetros (6,36%) e 2,16 GFLOPs (6,40%), e o modelo de segmentação para 6,2M parâmetros e 3,45 GFLOPs (contra 101,2M e 53,07 GFLOPs do USFM).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    },
+    {
+     "ponto": "Seleção de coreset guiada por características e gradientes: aplica K-means hierárquico em dois níveis sobre embeddings do USFM (órgãos e variações entre dispositivos) combinado com escore de qualidade de gradientes das 10 primeiras épocas do pré-treino (estabilidade e magnitude, α = 0,5) e ranqueamento dual com distância ao centroide (β = 0,5) para selecionar 200K imagens de 3M-US.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Destilação dinâmica guiada por consistência e MIM separado por domínio: perturba cada imagem separadamente no domínio espacial (mascaramento de patches pela intensidade média, razão 0,75) e no domínio da frequência (filtro rejeita-faixa no espectro de magnitude preservando fase e região central 10×10, razão 0,4), ponderando a perda MSE das cabeças de atenção pela similaridade cosseno normalizada s_cons das vistas do professor e aplicando reconstrução estilo MAE na camada intermediária (λ = 1,0; η = 0,5).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Benchmark UniUS-Bench: construído integralmente com bases públicas humanas (60.940 imagens e 62.409 anotações em 15 órgãos), abrangendo 8 datasets de classificação (CUBS, UF1990, TN3K, STMUS, AUL, BUSI, MMOTU, Fetal Planes) e 10 de segmentação (Luminous, KidneyUS, GIST514, DDTI, MMOTU, BUSBRA, Ultrasound Nerve Seg., LUSS, FH-PS-AoP, CAMUS), com partição oficial ou estratificada 7:1:2.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "Eficiência da curadoria de dados (ablação de coreset): o subconjunto curado de 200K (~10% da base 3M-US) superou o treinamento na base completa (>2,1M imagens) em +1,37% na classificação (84,91% vs. 83,54%) e +1,77% na segmentação (85,78% vs. 84,01%) com menos de 10% do tempo de treino em A100, superando também amostragem aleatória (+2,54%/+2,67%), feature-only (+1,03%/+1,08%) e gradient-only (+1,87%/+1,44%).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "Camada ótima de reconstrução e comparação de destilação: a reconstrução MIM atingiu pico na 8ª camada (84,91% acurácia / 85,78% Dice) e degradou quando aplicada na camada profunda (83,57% / 84,34%); a destilação dinâmica guiada por consistência superou destilação baseada em features (81,07% / 81,60%), relacional/TinyMIM (83,49% / 83,64%) e baseada em atenção sem consistência (83,59% / 83,96%).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "Implantação em GPU única: em uma RTX 2080 Ti (batch size = 16), TinyUSFM operou com latência média inferior a 1 ms/imagem e consumo total de memória GPU inferior a 1 GB; com batch size = 64, registrou 0,39 ms/imagem na classificação e 0,46 ms/imagem na segmentação.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "ponto": "Desempenho em classificação no UniUS-Bench (Tab. IV): TinyUSFM alcançou 84,91% de acurácia média, ficando a apenas 0,60% do professor USFM (85,51%), superando URFM (84,16%), EfficientNet (81,14%), MobileViT (81,02%), ResNet50 (78,50%), ViT-B (77,44%) e ViT-Tiny vanilla (75,46%, ganho de +9,45%).",
+     "pagina_pdf": 10,
+     "pagina_impressa": "10"
+    },
+    {
+     "ponto": "Desempenho em segmentação no UniUS-Bench (Tab. V): TinyUSFM obteve 85,78% de Dice médio (contra 86,46% do USFM, diferença de −0,68%), superando URFM (84,77%), RWKV-UNet (84,73%), VM-UNet (83,96%), SeaFormer (83,07%), SegFormer (82,99%) e ViT-Tiny+FPN (78,06%, ganho de +7,72%), com 93,46±3,97% em cápsula renal (KidneyUS) e maior variância em pulmão (69,57±30,91%) e estômago (80,30±21,58%).",
+     "pagina_pdf": 11,
+     "pagina_impressa": "11"
+    },
+    {
+     "ponto": "Validação externa e escopo limitado: o método venceu o 1º lugar no MICCAI2025 IUGC Challenge (referências [60]–[61]), mas os autores declaram que o trabalho limita-se a ultrassonografia 2D, deixando 3D, Doppler, elastografia, detecção de lesões e realce de imagem para trabalhos futuros.",
+     "pagina_pdf": 13,
+     "pagina_impressa": "13"
+    }
+   ],
+   "como_usar": [
+    "Fundamentar a escolha ou comparação de backbones leves específicos de ultrassom (em vez de redes pesadas ou pré-treinadas apenas em ImageNet) para compor o ramo de imagem do modelo multimodal do Artigo 3.",
+    "Embasar a estratégia de curadoria e filtragem de qualidade de quadros ultrassonográficos hospitalares antes do treino em coortes veterinárias menores, apoiando-se no achado de que 200K imagens curadas superaram >2,1M sem curadoria.",
+    "Sustentar a relevância de representações conjuntas espacial-espectrais (estruturas + padrão speckle) na segmentação de contornos sutis como parede vesical e glândulas adrenais."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Contextualizar a transição de modelos fundacionais pesados para modelos fundacionais leves específicos de ultrassonografia e justificar a viabilidade computacional em clínica veterinária.",
+     "exemplo": "Na subseção de modelos fundacionais em ultrassonografia, contrapor USFM (86,5M–101,2M parâmetros) ao TinyUSFM (5,5M–6,2M parâmetros; pp. 1, 9–11), destacando o ganho de +7,72% em Dice sobre ViT-Tiny e o consumo < 1 GB de VRAM em GPU única (p. 9).",
+     "paginas_pdf": [
+      1,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar critérios de curadoria de imagens (remoção de quadros redundantes/ruidosos) e a necessidade de recorte de ROI em estruturas subcentimétricas frente ao redimensionamento padrão para 224×224.",
+     "exemplo": "Ao descrever o pré-processamento e a seleção de quadros de bexiga e adrenais felinas, referenciar a dinâmica de otimização de modelos leves discutida nas pp. 7 e 12 (coreset de 200K superando a base completa) e o limite da resolução 224×224 usada na p. 6.",
+     "paginas_pdf": [
+      6,
+      7,
+      12
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir generalização entre equipamentos/operadores, ausência de dados veterinários e de bexiga/adrenais nos benchmarks fundacionais atuais e potencial de implantação point-of-care.",
+     "exemplo": "Na discussão sobre lacuna de domínio e aplicabilidade clínica, apontar que o UniUS-Bench reúne 15 órgãos humanos sem bexiga ou adrenais (Tab. I, p. 6) e restringe-se a US 2D estático (p. 13), reforçando a contribuição da coorte felina própria.",
+     "paginas_pdf": [
+      6,
+      12,
+      13
+     ]
+    }
+   ],
+   "cuidados": [
+    "Preprint arXiv (v2 de 14 abr. 2026 em template IEEE) sem publicação definitiva em periódico revisado por pares ou DOI confirmados no PDF.",
+    "Não há dados veterinários nem segmentação de bexiga urinária ou glândulas adrenais nos 15 órgãos do UniUS-Bench; a transferência para anatomia felina exige validação empírica.",
+    "Redimensionamento de todas as entradas para 224×224 px (p. 6) pode degradar a delimitação de adrenais felinas milimétricas caso não seja combinado com detecção/recorte de ROI.",
+    "Não são reportados testes de significância estatística (p-valores) entre modelos nas Tabelas II–V, apenas médias e desvios-padrão.",
+    "Pequenas inconsistências redacionais internas: a base 3M-US é referida como '>2M' (p. 2), '>2,1M' (p. 7) e '2.2M' (Fig. 1, p. 3), e os ganhos de S-MIM e F-MIM isolados na p. 8 não trazem tabela numérica explícita."
+   ],
+   "dialoga_com": [
+    "N108",
+    "N117",
+    "N119",
+    "N126",
+    "N127",
+    "N148"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento registrou que a p. 14 (referências [27]–[61]) estava omitida no cache de extração; na leitura direta do PDF original todas as 14 páginas estão íntegras e legíveis, incluindo as referências [1]–[61] nas pp. 13–14."
+   ],
+   "nao_confirmado": [
+    "DOI e periódico final de publicação não constam no PDF (preprint arXiv:2510.19239v2 em template IEEE).",
+    "URL de repositório público com código-fonte ou pesos pré-treinados do TinyUSFM e do UniUS-Bench não consta no PDF.",
+    "Testes de significância estatística (p-valores) entre os modelos comparados não constam no PDF."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral conferido nas pp. 1–14 do PDF original (incluindo a p. 14 de referências, ausente no cache anterior). Figuras 1–6 avaliadas a partir das legendas e rótulos textuais extraídos, sem inspeção visual de pixels. Peça-chave do acervo do Artigo 3 para modelos fundacionais leves em ultrassonografia.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/2510.19239v2.pdf",
+   "autor": "Ma et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N111",
+   "referencia_curta": "Chen, Wu e Luke (2026)",
+   "titulo": "IRSDE-Despeckle: A Physics-Grounded Diffusion Model for Generalizable Ultrasound Despeckling",
+   "tipo_estudo": "Estudo experimental computacional de modelo de difusão contínuo (IRSDE) para despeckling de ultrassonografia B-mode, treinado com ~8.000 pares simulados fisicamente (RM humana + MUST, sonda L11-5v, 128×128) e avaliado em teste simulado out-of-distribution (UMD, 400 imagens), 4 transdutores simulados e 256 exames clínicos reais (BrEaST Lesions USG)",
+   "paginas_pdf": 18,
+   "mapa_paginas": "p. 1 do PDF = p. 1 (sem número impresso no rodapé); pp. 2–18 do PDF = pp. 2–18 impressas (pp. 10–12 referências; pp. 13–18 Apêndice A.1–A.3; arXiv:2602.22717v1 [cs.CV], 26 Feb 2026)",
+   "relevancia": "média",
+   "impressao": "Estudo bem conduzido e muito instrutivo para o Artigo 3 não tanto como pré-processamento pronto para adotar, mas como alerta metodológico sobre despeckling generativo em ultrassonografia diagnóstica. O IRSDE-Despeckle supera com folga 14 baselines em dados simulados UMD (PSNR 23,03 dB e SSIM 0,69 no ensemble 5-fold) e demonstra que a variância de ensemble rastreia o erro de reconstrução (r = 0,60), mas expõe três riscos diretos para a segmentação de bexiga e adrenais felinas: (1) alucinação de bordas espúrias ou sombras inexistentes em transições difusas; (2) forte domain shift entre transdutores (−2,82 dB em sonda convexa C5-2v e −3,87 dB em setorial P4-2v); e (3) no Apêndice A.2 (p. 15), em US clínico real (BrEaST), o modelo obteve os piores valores médios de CNR (0,54), ENL (3,63) e Speckle SNR (4,79 dB), liderando apenas em BRISQUE (27,11). Além disso, opera em 128×128 px com ~1 s/imagem em RTX 4090.",
+   "pontos_principais": [
+    {
+     "ponto": "Natureza física do speckle e formulação IRSDE: diferentemente de ruído gaussiano aditivo, o speckle em US é multiplicativo e dependente da estrutura tecidual; o método adapta Image Restoration SDE com processo direto de reversão à média (Eqs. 1–3) que conduz a imagem HQ x0 ao estado terminal xT ~ N(μ, λ²) ancorado na observação LQ μ.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Geração de pares sintéticos fisicamente fundamentados: fatias 2D e patches extraídos com SAM2 de 4 bases públicas de RM humana (MRNet, Duke Liver v2, BrainMetShare-3, Duke Breast Cancer MRI) são convertidos em US B-mode via MATLAB UltraSound Toolbox (MUST) simulando sonda linear L11-5v, ondas planas em 15 ângulos em [−7π/32, 7π/32], dispersores de Rayleigh, beamforming delay-and-sum e compressão logarítmica de 40 dB em 128×128 px (~8.000 pares de treino).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Arquitetura e protocolo de treino: U-Net condicional ao tempo de 4 níveis (64 a 512 canais), blocos residuais com Swish e GroupNorm (32 grupos), self-attention no gargalo 16×16, normalização por amostra (média 0, variância 1), T = 100 passos, 400.000 iterações e batch size 4; avaliado em 400 imagens simuladas do dataset held-out Uterine Myoma MRI (UMD) e em US real (BrEaST Lesions USG).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Desempenho no teste simulado UMD (Tab. 1): IRSDE Despeckle (modelo único) alcançou PSNR 20,95 dB, SSIM 0,60 e LPIPS 0,30, e o Ensemble 5-fold atingiu PSNR 23,03 dB, SSIM 0,69 e LPIPS 0,17, superando amplamente o melhor baseline natural (DnCNN-3-Deblocking: 16,33 dB / 0,48 / 0,30) e baselines de US (Speckle2Self: 15,68 / 0,44 / 0,31; US Denoising GAN: 12,44 / 0,23 / 0,59).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "Alucinações generativas e incerteza epistêmica: em regiões ambíguas ou transições de borda nítida para difusa, o modelo pode fabricar bordas espúrias ou estruturas semelhantes a sombras; a variância preditiva entre modelos do ensemble 5-fold correlacionou-se positivamente com o MSE por imagem no UMD (correlação de Pearson r = 0,60; Fig. 6, p. 8).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "Sensibilidade severa a mudança de transdutor (Tab. 2): treinado apenas em sonda linear L11-5v (PSNR 24,11±3,16 dB; SSIM 0,56±0,10; LPIPS 0,39±0,11), o modelo manteve desempenho em L12-3v linear (23,92 dB), mas caiu −2,82 dB na sonda convexa C5-2v (21,29 dB; SSIM 0,47; LPIPS 0,51) e −3,87 dB na sonda setorial P4-2v (20,24 dB; SSIM 0,43; LPIPS 0,48).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "ponto": "Custo computacional e redução de passos de amostragem (Tab. 3): em uma RTX 4090 (imagens 128×128), T = 100 exige 1,04 s/imagem (1,1 s citado na p. 7) com PSNR 20,95; T = 50 reduz o tempo para 0,52 s (PSNR 20,49, SSIM 0,58), mas T = 20 (0,21 s) e T = 10 (0,11 s) derrubam PSNR para 17,90 e 14,17 dB e SSIM para 0,42 e 0,22.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "ponto": "Resultados sem referência em US clínico real (Apêndice A.2, Tab. A.1, p. 15): nos 256 exames de BrEaST Lesions USG, o IRSDE Despeckle teve o melhor BRISQUE (27,11±10,85), porém os menores valores médios de CNR (0,54±0,32), ENL (3,63±2,10) e Speckle SNR (4,79±2,83 dB) frente a baselines como Speckle2Self (CNR 0,88) e IMDN (ENL 10,08; SNR 8,76 dB), o que os autores atribuem a comportamento menos suavizador e às limitações das métricas sem referência.",
+     "pagina_pdf": 15,
+     "pagina_impressa": "15"
+    },
+    {
+     "ponto": "Detalhamento das bases utilizadas (Apêndice A.3, p. 18): MRNet (1.370 exames de joelho), Duke Liver v2 (2.146 séries de 105 pacientes), BrainMetShare-3 (156 estudos cerebrais), Duke Breast Cancer MRI (922 pacientes), UMD (300 pacientes com mioma uterino) e BrEaST Lesions USG (256 exames clínicos de mama).",
+     "pagina_pdf": 18,
+     "pagina_impressa": "18"
+    }
+   ],
+   "como_usar": [
+    "Embasar a decisão metodológica no Artigo 3 sobre aplicar ou não pré-processamento de despeckling generativo antes da segmentação da bexiga e das adrenais felinas, pesando preservação de bordas contra risco de alucinação de pseudolesões ou supressão de sedimento urinário.",
+    "Citar a queda de desempenho entre sondas (linear vs. convexa/setorial) para justificar o registro de metadados de transdutor/aparelho e o aumento de dados/validação estratificada na coorte veterinária retrospectiva.",
+    "Usar a correlação entre variância de ensemble 5-fold e erro (r = 0,60) como referência de quantificação de incerteza epistêmica para sinalizar quadros ambíguos na rotina clínica."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar por que filtros assumindo ruído gaussiano aditivo são inadequados ao speckle multiplicativo da US e por que eventual despeckling generativo exige teste ablativo na tarefa downstream de segmentação.",
+     "exemplo": "Na subseção de pré-processamento de imagens US, referenciar a natureza multiplicativa do speckle (p. 1) e alertar que modelos de difusão podem alucinar bordas ou sombras em regiões difusas (pp. 6–8) e sofrer domain shift de 2,82–3,87 dB entre transdutores (pp. 7, 9).",
+     "paginas_pdf": [
+      1,
+      6,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir os limites de métricas sem referência (CNR, ENL, SNR, BRISQUE) e o valor da incerteza epistêmica via ensemble em imagens ultrassonográficas clínicas.",
+     "exemplo": "Na discussão sobre controle de qualidade e generalização entre aparelhos veterinários, contrastar o desempenho em US simulado (Tab. 1, p. 6) com os resultados sem referência em US clínico real (Tab. A.1, p. 15) e o uso da variância 5-fold (r = 0,60; pp. 7–8).",
+     "paginas_pdf": [
+      6,
+      7,
+      8,
+      15
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Situar modelos de difusão fisicamente fundamentados no estado da arte de restauração/despeckling ultrassonográfico e suas restrições práticas (latência ~1 s em 128×128 e 2D estático).",
+     "exemplo": "No tópico de pré-processamento e redução de speckle em US, resumir o pipeline IRSDE + MUST (pp. 3–5) e seus gargalos de latência (Tab. 3, p. 9) e transferência entre sondas (Tab. 2, p. 9).",
+     "paginas_pdf": [
+      3,
+      4,
+      5,
+      9
+     ]
+    }
+   ],
+   "cuidados": [
+    "Preprint arXiv (2602.22717v1, 26 fev. 2026) ainda sem revisão por pares ou DOI confirmados no PDF; duas referências do próprio texto ainda trazem notas editoriais pendentes ('Bibliographic metadata not fully verified' e 'Check IEEE Xplore...', pp. 10–11).",
+    "Contraste relevante entre texto principal e apêndice: enquanto a Fig. 4 (p. 7) destaca visualmente maior CNR em um caso de BrEaST, a Tabela A.1 (p. 15) mostra que na média global do BrEaST o IRSDE teve o menor CNR (0,54), ENL (3,63) e Speckle SNR (4,79 dB) entre todos os métodos comparados.",
+    "Inconsistências técnicas internas: Algoritmo 1 (p. 4) escreve perda L2 (||·||_2^2) enquanto a Eq. (4) (p. 4) define perda L1 (||·||_1); a Seção 2.4 (p. 5) informa lr = 2e-4 e logo depois taxa inicial 1e-4; o tempo em T=100 aparece como 1,1 s (p. 7) e 1,04 s (Tab. 3, p. 9).",
+    "Resolução fixa muito baixa (128×128 px), dados exclusivamente humanos (RM simulada para US) e nenhuma avaliação em tarefa downstream de segmentação ou classificação diagnóstica."
+   ],
+   "dialoga_com": [
+    "N135",
+    "N140",
+    "N126",
+    "N110",
+    "N130"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento leu apenas as pp. 1–10 do cache de extração e marcou como NÃO CONFIRMADO os valores numéricos de CNR, ENL, Speckle SNR e BRISQUE no BrEaST (Apêndice A.2) e o tamanho das bases originais; na leitura completa das pp. 1–18 do PDF original, esses dados constam na Tabela A.1 (p. 15) e no Apêndice A.3 (p. 18), revelando inclusive que o IRSDE teve os menores valores médios de CNR/ENL/SNR no BrEaST."
+   ],
+   "nao_confirmado": [
+    "DOI e periódico final de publicação não constam no PDF (preprint arXiv:2602.22717v1).",
+    "Impacto do despeckling em tarefas clínicas downstream (como segmentação de órgãos/lesões ou classificação diagnóstica) não foi avaliado no estudo.",
+    "Link público definitivo para código e dados não consta no PDF (Seção Data availability, p. 10, informa apenas que serão disponibilizados após publicação)."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral conferido nas pp. 1–18 do PDF original, incluindo Referências (pp. 10–12) e Apêndices A.1–A.3 (pp. 13–18), que estavam ausentes no cache usado pelo fichamento. Figuras 1–7 e A.1–A.3 avaliadas pelas legendas e texto sem inspeção visual de pixels. Artigo útil principalmente como alerta metodológico sobre pré-processamento generativo e domain shift de transdutor no Artigo 3.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/2602.22717v1.pdf",
+   "autor": "Chen, Wu e Luke",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N112",
+   "referencia_curta": "Xiao et al. (2026)",
+   "titulo": "EchoPilot: Training-Free Ultrasound Video Segmentation via Scale-Space Semantic Prompting and Reliability-Gated Memory",
+   "tipo_estudo": "Estudo experimental computacional de framework training-free e plug-and-play para segmentação de vídeo ultrassonográfico (VOS) com 1 clique positivo + nome da categoria anatômica no primeiro quadro, avaliado em 3 datasets humanos (CAMUS, Breast Lesion e novo dataset Placenta com 671 quadros anotados)",
+   "paginas_pdf": 11,
+   "mapa_paginas": "p. 1 do PDF = p. 1 impressa (sem número no cabeçalho); pp. 2–11 do PDF = pp. 2–11 impressas (pp. 10–11 referências; arXiv:2605.25944v1 [cs.CV], 25 May 2026)",
+   "relevancia": "alta",
+   "impressao": "Proposta criativa e diretamente relevante para o Artigo 3 (especialmente se o banco de ultrassonografia incluir cine-loops ou se houver necessidade de acelerar a anotação de máscaras de bexiga e adrenais com interação mínima). O EchoPilot resolve dois gargalos práticos de modelos tipo SAM2 em ultrassom sem nenhum fine-tuning: ambiguidade de escala de um único clique (via critério livre de parâmetros S.E.E.D. usando VLM congelado + DINOv3) e deriva temporal por atualização gananciosa de memória (via porta unilateral de confiabilidade com custo zero de forward passes extras). Com pesos MedSAM2, eleva CAMUS para 95,31% Dice (ASD 0,83) e reduz ASD pela metade em Breast Lesion (55,87→28,20). Entretanto, o desempenho permanece baixo em estruturas de bordas fracas como placenta fetal (38,87% Dice), o que alerta que estruturas retroperitoneais sutis como adrenais felinas dificilmente dispensarão adaptação supervisionada.",
+   "pontos_principais": [
+    {
+     "ponto": "Configuração training-free com interação esparsa mínima: orquestra três modelos fundacionais mantidos congelados — VLM médico BioMedCLIP (ViT-B), VFM DINOv3 (ViT-Plus) e segmentador de vídeo (SAM2 ou MedSAM2) — exigindo apenas 1 ponto positivo p0 e o nome da categoria anatômica C no primeiro quadro I0.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Estágio I — Scale-Space Semantic Prompting com critério S.E.E.D.: gera K recortes centrais em escalas decrescentes σk em torno de p0, extrai mapas de atribuição espacial condicionados ao texto nas últimas L camadas do VLM (L=3 na Fig. 2) e seleciona a janela ótima k* maximizando o produto normalizado da similaridade semântica S_sem e da densidade energia-entropia espacial S_spa (Eqs. 1–4).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Refinamento geométrico de prompts via VFM: dentro da janela selecionada B_k*, calcula a similaridade cosseno densa ancorada em p0 com features DINOv3 e extrai até 3 máximos locais por NMS (raio r = 6 px) como prompts positivos auxiliares {p1, p2, p3}, sem necessidade de prompts negativos explícitos.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Estágio II — Reliability-Gated Memory Update: reutiliza o mapa de características do codificador de memória do SAM2/MedSAM2 sem passagens forward adicionais, aplica masked average pooling para obter o descritor f_t e só escreve no banco de memória se cos(f_t, f_0) > τ (porta unilateral com τ = 0,5 padrão).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "Datasets e protocolo experimental: avaliado em CAMUS, Breast Lesion e um novo dataset dinâmico de placenta fetal (671 quadros anotados) sorteando 1 clique positivo aleatório na máscara ground-truth do primeiro quadro com 3 sementes fixas ({2025, 2026, 42}), medindo Dice (D), Average Surface Distance (A) e mean F-boundary score (F).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "Resultados com pesos SAM2 (Tab. 1): EchoPilot superou SAM2, MA-SAM2 e SAM2Long nos três datasets — CAMUS D = 34,09% (vs. 28,41% base; A 56,84→28,86), Breast Lesion D = 63,38% (vs. 56,00%; A 56,54→22,98) e Placenta D = 39,74% (vs. 16,74%; +23,0% absolutos, A 267,24→84,96).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "Resultados com pesos MedSAM2 (Tab. 1): EchoPilot atingiu 95,31% Dice e ASD 0,83 em CAMUS (vs. 90,83% / 2,29 do MedSAM2 e 67,15% do MedSAM 3 ajustado), 68,44% Dice e ASD 28,20 em Breast Lesion (vs. 61,24% / 86,12) e 38,87% Dice e ASD 63,40 em Placenta (vs. 33,52% / 129,56).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "Ablação do Estágio I (Tab. 2): usar apenas VFM sem âncora semântica VLM mostrou-se instável (queda de −12,51% em Dice no CAMUS com MedSAM2: 90,83%→78,32%), enquanto acoplar BioMedCLIP (95,31% CAMUS) ou UniMedCLIP (84,69% CAMUS; 68,64% Breast Lesion) estabilizou os ganhos.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "Ablação do Estágio II (Fig. 4): ativar a porta de memória em Breast Lesion (MedSAM2) reduziu ASD pela metade (55,87→28,20); o desempenho manteve-se estável para τ ∈ [0,1, 0,5], mas τ = 0,9 gerou taxa de rejeição > 60% e degradou o Dice.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    }
+   ],
+   "como_usar": [
+    "Fundamentar o uso de pipelines training-free com interação mínima (1 clique + rótulo anatômico) como acelerador de pré-anotação semi-automática de exames ultrassonográficos felinos antes da revisão pelo especialista.",
+    "Aproveitar o conceito de porta de confiabilidade baseada em similaridade cosseno com um quadro-âncora para filtrar quadros degradados por artefatos respiratórios ou sombra acústica em cine-loops.",
+    "Ilustrar, na discussão do Artigo 3, a diferença drástica de desempenho de métodos training-free entre cavidades bem delimitadas (CAMUS 95,31% — análogo à bexiga repleta) e estruturas de bordas difusas (Placenta 38,87% — alerta para adrenais felinas)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Apresentar abordagens training-free com modelos fundacionais multimodais (VLM + VFM + SAM2/MedSAM2) em ultrassonografia e discutir por que um único ponto gera ambiguidade de escala no speckle.",
+     "exemplo": "Na seção sobre segmentação ultrassonográfica com modelos fundacionais, explicar o problema da ambiguidade de escala e da atualização gananciosa de memória (pp. 1–2, 6) e resumir os ganhos do EchoPilot em CAMUS, Breast Lesion e Placenta (Tab. 1, p. 7).",
+     "paginas_pdf": [
+      1,
+      2,
+      6,
+      7
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Discutir estratégias de assistência à anotação ou filtragem de quadros em cine-loops caso o banco do HV-UECE inclua vídeos, distinguindo o que se aplica a imagens estáticas (Estágio I) e a sequências temporais (Estágio II).",
+     "exemplo": "Ao descrever o protocolo de anotação e controle de qualidade de quadros, referenciar o critério S.E.E.D. (pp. 4–5) e a porta unilateral de confiabilidade com limiar τ ∈ [0,1, 0,5] (pp. 6, 9) como alternativa sem custo extra de treinamento.",
+     "paginas_pdf": [
+      4,
+      5,
+      6,
+      9
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Justificar por que abordagens puramente training-free tendem a não bastar para estruturas pequenas e de baixo contraste como adrenais felinas, reforçando a necessidade de fine-tuning supervisionado.",
+     "exemplo": "Na discussão comparativa com métodos training-free, contrastar o Dice de 95,31% em CAMUS com 38,87% em Placenta (Tab. 1, p. 7) e lembrar que BioMedCLIP e MedSAM2 não foram validados em termos anatômicos veterinários.",
+     "paginas_pdf": [
+      7,
+      8
+     ]
+    }
+   ],
+   "cuidados": [
+    "Preprint arXiv (2605.25944v1, 25 maio 2026) sem publicação revisada por pares ou DOI confirmados no PDF.",
+    "Não informa número de vídeos/pacientes avaliados em CAMUS, Breast Lesion ou Placenta (apenas 671 quadros anotados em Placenta), nem métricas quantitativas de velocidade (FPS), latência ou VRAM.",
+    "Desempenho absoluto ainda muito baixo em estruturas de bordas fracas (Placenta: 38,87% Dice e ASD 63,40 mesmo com MedSAM2; p. 7) e dependência da qualidade da âncora semântica do VLM (UniMedCLIP caiu −6,14% em CAMUS com MedSAM2; Tab. 2, p. 8).",
+    "Conjunto exato de fatores de escala σk e número K usados nos experimentos não é especificado no texto corrido (apenas ilustrado na Fig. 2, p. 4).",
+    "O Estágio II (memória temporal) só se aplica a vídeos/cine-loops, não a quadros estáticos isolados."
+   ],
+   "dialoga_com": [
+    "N143",
+    "N145",
+    "N148",
+    "N115",
+    "N116",
+    "N123"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento registrou que as pp. 10–11 (referências [1]–[30]) estavam omitidas no cache de extração; na leitura direta do PDF original todas as 11 páginas estão íntegras e legíveis, confirmando integralmente as 30 referências."
+   ],
+   "nao_confirmado": [
+    "DOI e conferência/periódico final de publicação não constam no PDF (preprint arXiv:2605.25944v1).",
+    "Número de vídeos e pacientes em CAMUS, Breast Lesion e Placenta (consta apenas 671 quadros anotados em Placenta).",
+    "Métricas quantitativas de tempo de inferência (FPS/latência) e consumo de memória GPU não constam no PDF.",
+    "Grade completa de escalas σk e valor exato de K usados nos experimentos não estão especificados no texto corrido."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral conferido nas pp. 1–11 do PDF original (incluindo as pp. 10–11 de referências ausentes no cache anterior). Figuras 1–4 avaliadas por legendas e texto sem inspeção visual de pixels. Referência importante no acervo do Artigo 3 para segmentação training-free de vídeo ultrassonográfico.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/2605.25944v1.pdf",
+   "autor": "Xiao et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N113",
+   "referencia_curta": "Li, Liu e Du (2026)",
+   "titulo": "An Edge-aware Prompt-enhanced SAM for Ultrasound Image Segmentation",
+   "tipo_estudo": "Estudo experimental computacional de adaptação do Segment Anything Model (EP-SAM) com módulo consciente de bordas (EAM) e módulo de aprimoramento de prompts (PEM) para segmentação de ultrassonografia 2D, avaliado em 6 datasets humanos (3 in-domain: BUSI, TN3K, CAMUS-MYO; 3 cross-domain não vistos: UDIAT, DDTI, HMC-QU)",
+   "paginas_pdf": 6,
+   "mapa_paginas": "p. 1–6 do PDF sem numeração impressa distinta (preprint arXiv:2607.07240v1 [cs.CV], 8 Jul 2026, formato duas colunas IEEE)",
+   "relevancia": "alta",
+   "impressao": "Artigo enxuto e tecnicamente muito pertinente para o Artigo 3, pois ataca diretamente o problema do 'edge drift' (desvio de contorno) do SAM em ultrassonografia — justamente o principal desafio na delimitação de paredes vesicais espessadas/irregulares e das glândulas adrenais felinas. A força do EP-SAM está em acoplar o codificador de imagem ao codificador de prompts via bordas supervisionadas por Canny sobre a máscara ground-truth (EAM) e geração adaptativa de mask prompts a partir dos 4 blocos intermediários do transformer (PEM), alcançando média de 85,50% Dice sem prompt e 86,95% com 1 ponto, além de liderar a generalização em 3 datasets não vistos. As ressalvas para uso na tese incluem o redimensionamento para 256×256 com features em H/8×W/8 (que pode diluir adrenais subcentimétricas sem recorte prévio de ROI), a ausência total de métricas de eficiência (parâmetros treináveis, VRAM, FPS) e uma contradição interna na p. 4 sobre o congelamento do mask decoder.",
+   "pontos_principais": [
+    {
+     "ponto": "Problema do 'edge drift' e sinergia de módulos no SAM: adaptações anteriores tratam image encoder, prompt encoder e mask decoder de modo isolado ou dependem de filtros externos (Sobel/Canny na entrada); o EP-SAM acopla SAM-B (ViT-B com Mona adapters inseridos nos blocos transformer) ao Edge-Aware Module (EAM) e ao Prompt Enhanced Module (PEM).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    },
+    {
+     "ponto": "Edge-Aware Module (EAM): atua sobre 4 mapas intermediários g_i (H/8 × W/8) dos Global Transformer Blocks por meio de Edge-Aware Blocks com refinamento convolucional residual e gating espacial para suprimir textura speckle; cada estágio projeta um mapa de probabilidade de borda E_i supervisionado contra bordas Canny extraídas da máscara ground-truth.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Prompt Enhanced Module (PEM) e perda composta: concatena g_i com as saídas do EAM, reduz canais (1×1), redimensiona bilinearmente para H/2 × W/2 e funde 4 hipóteses de máscara grosseira {m1..m4} por gating dinâmico com softmax para alimentar o prompt encoder original do SAM como mask prompt; perda total L_total = L_edge + L_coarse + L_final usando perda híbrida BCE ponderada + Dice (α = 0,8).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Protocolo experimental e datasets: avaliação in-domain em BUSI (mama, split 7:1:2), TN3K (tireoide, split TRFE) e CAMUS-MYO (miocárdio, 10% validação do treino) e cross-domain sem fine-tuning em UDIAT, DDTI e HMC-QU; imagens em 256×256, Adam (lr = 1e-4), batch size 8, 400 épocas em 1 RTX 4090 (24 GB), avaliando Dice (%) e Hausdorff Distance máxima (HD).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Desempenho in-domain sem prompt (Tab. I): EP-SAM atingiu média de 85,50% Dice e 22,86 HD (TN3K 83,65%/28,65; BUSI 85,39%/23,90; CAMUS 87,47%/16,02), superando 15 baselines sem prompt, incluindo UN-SAM (84,89%/23,91), SAMUS (84,16%/24,89), H2Former (83,76%/25,01) e U-Net (81,33%/28,20).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Desempenho in-domain com point prompt (Tab. I): EP-SAM alcançou média de 86,95% Dice e 22,18 HD (TN3K 85,48%/27,26; BUSI 87,70%/22,63; CAMUS 87,66%/16,65), superando SAMUS-point (85,89%/23,48), MSA-point (81,56%/23,29) e a média do CC-SAM guiado por LLM (86,82%/22,48, embora CC-SAM lidere isoladamente em CAMUS com 88,25%).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Generalização cross-domain (Fig. 3, pp. 4–5): nos três conjuntos não vistos (DDTI, UDIAT e HMC-QU), o EP-SAM obteve o maior Dice tanto no modo sem prompt quanto com 1 ponto (valores numéricos exatos das barras não constam em tabela).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Ablações de módulos, blocos e adaptadores (Tabs. II–III, pp. 5–6): no TN3K/BUSI, partir do baseline (81,18%/81,61%) adicionando EAM elevou para 82,40%/82,75%, PEM isolado para 83,10%/84,84% e EAM+PEM para 83,65%/85,39%; no PEM (BUSI), fundir g1–g4 (85,39%/23,90 HD) superou qualquer bloco isolado (melhor: g4 com 84,88%/25,68 HD); Mona adapters superaram adaptadores lineares (81,61% vs. 80,23% no BUSI).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    }
+   ],
+   "como_usar": [
+    "Embasar a inclusão de supervisão explícita de bordas derivada da máscara ground-truth (e não de filtros heurísticos sobre a imagem ruidosa) para reduzir edge drift na segmentação da parede vesical e das adrenais felinas.",
+    "Sustentar a arquitetura de auto-prompting (máscara grosseira interna alimentando o prompt encoder) como meio de obter segmentação totalmente automática sem perder a capacidade de refinamento com 1 clique clínico.",
+    "Comparar Mona adapters vs. adaptadores lineares ou LoRA no ajuste eficiente de backbones fundacionais em coortes veterinárias de tamanho moderado."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Classificar as famílias de adaptação do SAM para ultrassonografia (decoder, encoder, prompt e edge-aware) e introduzir o problema de 'edge drift' em bordas borradas.",
+     "exemplo": "Na seção de adaptação de modelos fundacionais (SAM) para US, retomar a taxonomia de 3 níveis da p. 2 e explicar como o EP-SAM conecta EAM e PEM para superar a cegueira de borda dos adaptadores padrão (pp. 1–4).",
+     "paginas_pdf": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar a combinação de perda híbrida BCE+Dice (α = 0,8) com termo auxiliar de borda (Canny sobre ground-truth) e a escolha da resolução de entrada frente ao tamanho das adrenais.",
+     "exemplo": "Ao definir a função de perda e a supervisão de contornos do Artigo 3, referenciar Eqs. (3)–(4) (p. 4) e discutir a ablação de EAM+PEM (Tab. II, pp. 5–6), ponderando o limite de features H/8 em imagens 256×256 para estruturas subcentimétricas.",
+     "paginas_pdf": [
+      3,
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir generalização cross-domain sem fine-tuning e lacunas de transparência computacional (parâmetros, VRAM, FPS) na literatura recente de SAM ultrassonográfico.",
+     "exemplo": "Na discussão sobre robustez entre equipamentos e viabilidade clínica, citar os resultados cross-domain em DDTI/UDIAT/HMC-QU (pp. 4–5) junto à necessidade apontada pelos próprios autores de bordas multiescala e implantação leve (p. 6).",
+     "paginas_pdf": [
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "cuidados": [
+    "Preprint arXiv (2607.07240v1, 8 jul. 2026) sem publicação revisada por pares ou DOI confirmados no PDF.",
+    "Contradição interna na p. 4 sobre o mask decoder: a Seção III-B e a Seção IV-A.3 afirmam que o mask decoder permanece congelado/inalterado, enquanto a Seção III-C afirma que a perda otimiza conjuntamente EAM, PEM e o SAM mask decoder.",
+    "Não informa número de parâmetros treináveis, GFLOPs, consumo de VRAM, velocidade de inferência (FPS), nem o número absoluto de imagens/pacientes dos 6 datasets, nem testes de significância estatística.",
+    "Os resultados cross-domain (DDTI, UDIAT, HMC-QU) aparecem apenas no gráfico de barras da Fig. 3 (p. 4), sem tabela numérica exata.",
+    "Usa entrada fixa de 256×256 com features g_i em H/8×W/8, o que pode ser grosseiro para adrenais felinas pequenas sem recorte prévio de ROI; além disso, não há dados veterinários nem de bexiga/adrenais."
+   ],
+   "dialoga_com": [
+    "N104",
+    "N105",
+    "N109",
+    "N115",
+    "N119",
+    "N148"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento registrou que a lista de referências não constava no cache de extração (encerrando em Acknowledgment na p. 6); na leitura direta do PDF original, todas as 36 referências ([1]–[36]) constam integralmente na p. 6."
+   ],
+   "nao_confirmado": [
+    "DOI e conferência/periódico final de publicação não constam no PDF (preprint arXiv:2607.07240v1).",
+    "Número de parâmetros treináveis, GFLOPs, VRAM, tempo de inferência (FPS) e link para código-fonte/material suplementar não constam no PDF.",
+    "Valores numéricos exatos de Dice na avaliação cross-domain (DDTI, UDIAT, HMC-QU; apenas gráfico de barras na Fig. 3, p. 4) e tamanhos amostrais absolutos dos 6 datasets não constam no PDF.",
+    "Estado exato de treinamento do mask decoder (congelado vs. otimizado conjuntamente) permanece ambíguo devido à contradição interna na p. 4."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral conferido nas pp. 1–6 do PDF original (incluindo as 36 referências da p. 6 ausentes no cache anterior). Figuras 1–4 avaliadas a partir de legendas e texto sem inspeção visual de pixels. Artigo de referência direta para adaptação edge-aware do SAM em ultrassonografia no Artigo 3.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/2607.07240v1.pdf",
+   "autor": "Li, Liu e Du",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N114",
+   "referencia_curta": "Wang et al. (2026)",
+   "titulo": "Efficient Ultrasound Image Segmentation with Token-Conditioned Neural Cellular Automata",
+   "tipo_estudo": "Estudo experimental computacional de rede leve de segmentação ultrassonográfica 2D (LANCANet / LiteAdaNCA-Net) com adaptadores de Neural Cellular Automata condicionados por tokens (Token FiLM), avaliado em 3 datasets internos humanos (HC18, CCA, PSFHS) e 2 coortes externas africanas sob domain shift (KEN-FH, AFR-FH), com testes t pareados e benchmark de eficiência em CPU",
+   "paginas_pdf": 13,
+   "mapa_paginas": "p. 1 do PDF = p. 1 impressa; pp. 2–13 do PDF = pp. 2–13 impressas (IEEE Transactions and Journals Template; arXiv:2607.24529v1 [eess.IV], 27 Jul 2026)",
+   "relevancia": "alta",
+   "impressao": "Artigo muito bem estruturado (com validação externa multicêntrica/multiaparelho e testes estatísticos pareados) e útil para o Artigo 3 por explorar uma alternativa arquitetural compacta fora do eixo puro CNN/Transformer/SAM: usar Neural Cellular Automata (NCA) condicionados por tokens estruturais globais (Token FiLM) como adaptadores de refinamento iterativo nos níveis profundos do encoder. O LANCANet (6,70M parâmetros, treinado do zero em 448×448) lidera em HC18 (96,62% DSC), CCA (92,86% DSC) e na estrutura pequena e difícil do PSFHS (sínfise púbica: 79,00% DSC), análoga ao desafio de adrenais felinas pequenas sob speckle. Ainda assim, três ressalvas críticas precisam guiar seu uso: não há ganho estatisticamente significativo sobre SegFormer com pré-treino ImageNet no DSC global (p = 0,39; SegFormer inclusive vence nos dois datasets externos KEN-FH e AFR-FH), a velocidade em CPU é baixa (3,49 FPS / 27,69 GFLOPs) e não há dados veterinários nem de bexiga/adrenais.",
+   "pontos_principais": [
+    {
+     "ponto": "Arquitetura LANCANet (LiteAdaNCA-Net): encoder de 5 níveis com blocos Lite ConvMixer (depthwise/pointwise) nos 3 níveis superiores e NCA Token Guided Blocks nos 2 níveis inferiores, seguidos de Lite Transformer Block; decoder de 5 níveis com blocos de fusão por convolução em grupo (Group = 2) e upsampling bilinear; perda conjunta Dice + Cross-Entropy em entrada 448×448.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Token Adapter (Cell→Token→Cell): extrai tokens estruturais via adaptive pooling e scaled dot-product attention, resume-os por mean pooling e MLP para gerar parâmetros γ e β de modulação FiLM (S' = S ⊙ (1 + γ) + β) que condicionam T iterações de atualização local NCA (Med-NCA; T = 2 padrão).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Datasets e validação externa sob domain shift: avaliado internamente em HC18 (cabeça fetal, 999 imagens anunciadas; split listado 650/50/249), CCA (artéria carótida comum, 1.100 imagens de 11 sujeitos; 690/80/330) e PSFHS (sínfise púbica + cabeça fetal, 3.743 imagens; 2.930/290/523), e externamente sem fine-tuning em KEN-FH (57 exames, 24 pacientes, 6 aparelhos GE/Mindray no Quênia) e AFR-FH (5 países africanos, 25 exames/coorte).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Resultados internos em HC18 e CCA (Tab. I): treinado do zero, LANCANet obteve o melhor desempenho em todas as métricas — HC18: DSC 96,62% (dp 3,09), Jaccard 93,62%, HD95 14,41, ASD 5,22; CCA: DSC 92,86% (dp 5,03), Jaccard 87,00%, HD95 9,71, ASD 3,64 (p < 0,01 contra todos os 9 competidores em CCA).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "Resultados internos em PSFHS (Tab. II): LANCANet obteve o melhor DSC (79,00%) e Jaccard (66,74%) na estrutura menor e mais desafiadora (sínfise púbica, PS), enquanto na cabeça fetal (FH) obteve 85,63% DSC (atrás de MobileNet 88,67% e UNeXt 88,62%).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "Validação externa sem fine-tuning (Tab. III): treinado em HC18, LANCANet atingiu 89,63% DSC em KEN-FH e 90,64% DSC em AFR-FH (2º melhor DSC/Jaccard), superado pelo SegFormer pré-treinado em ImageNet (92,90% em KEN-FH; 93,01% em AFR-FH).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "Eficiência computacional em CPU e significância global (Tabs. V–VI): em AMD EPYC 9654P, LANCANet apresentou 6,70M parâmetros, 27,69 GFLOPs, 3,49 FPS, maior DSC médio global (87,59%) e 2º melhor HD95 (25,75); testes t pareados globais mostraram ganho significativo (p < 0,01) sobre 8 baselines, mas diferença não significativa frente ao SegFormer (p = 0,39 em DSC; p = 0,24 em HD95).",
+     "pagina_pdf": 10,
+     "pagina_impressa": "10"
+    },
+    {
+     "ponto": "Ablações modulares e de iterações NCA (Tabs. VII–VIII): remover o NCA Token Guided Block derrubou CCA de 92,86% (HD95 9,71) para 91,15% (HD95 29,01); variar T em PSFHS mostrou pico em T = 4 (DSC médio 84,17%, HD95 24,16, com PS 78,18% e FH 90,15%), caindo em T = 8 (82,91%) por sobre-refinamento, sem alterar parâmetros/GFLOPs mas elevando latência até 302,02 ms.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "11"
+    }
+   ],
+   "como_usar": [
+    "Embasar a exploração de módulos leves de refinamento local guiados por contexto global (Token FiLM + NCA) para estruturas pequenas e de baixo contraste, em analogia à sínfise púbica no PSFHS vs. adrenais felinas.",
+    "Sustentar a importância de realizar testes estatísticos pareados (teste t pareado) e validação externa multiaparelho na avaliação de modelos de segmentação ultrassonográfica do Artigo 3.",
+    "Usar a comparação entre LANCANet (do zero) e SegFormer (ImageNet) para justificar testar explicitamente pré-treinamento externo vs. treino do zero na coorte veterinária do HV-UECE."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Apresentar arquiteturas híbridas leves baseadas em Neural Cellular Automata (NCA) como alternativa às CNNs puras e Transformers pesados na segmentação ultrassonográfica.",
+     "exemplo": "Na subseção de redes leves para ultrassonografia, contrapor modelos puramente convolucionais (UNeXt, EGE-UNet, CMUNeXt) ao uso de NCA como adaptador de refinamento no LANCANet (pp. 2–5, Tab. V na p. 10).",
+     "paginas_pdf": [
+      2,
+      3,
+      5,
+      10
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Referenciar o protocolo de avaliação com quatro métricas complementares (DSC, Jaccard, HD95, ASD), resolução 448×448 e testes pareados de significância estatística.",
+     "exemplo": "Ao estruturar o protocolo de avaliação quantitativa e estatística da segmentação de bexiga e adrenais, apoiar-se nas métricas de região e contorno da p. 6 e no modelo de comparação pareada das Tabelas IV e VI (p. 10).",
+     "paginas_pdf": [
+      6,
+      10
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir o compromisso real entre acurácia, GFLOPs/FPS em CPU e o papel do pré-treinamento (ImageNet) sob mudança de domínio entre equipamentos.",
+     "exemplo": "Na discussão sobre generalização e implantação clínica, contrastar o desempenho externo do LANCANet treinado do zero com o SegFormer pré-treinado em KEN-FH/AFR-FH (Tab. III, p. 7; p. 11) e o trade-off de 3,49 FPS em CPU (Tab. V, p. 10).",
+     "paginas_pdf": [
+      7,
+      10,
+      11
+     ]
+    }
+   ],
+   "cuidados": [
+    "Preprint arXiv (2607.24529v1, 27 jul. 2026 em template IEEE) sem publicação definitiva ou DOI confirmados no PDF.",
+    "Várias inconsistências redacionais/numéricas internas: (1) p. 5 diz 'four ultrasound datasets' listando cinco; (2) HC18 informa 999 imagens, mas 650+50+249 = 949 (p. 5); (3) Tab. I (p. 7) traz HD95 de LB-Unet em HC18 como '2.94 (37.46)' sem destaque, aparente erro tipográfico; (4) p. 9 menciona média em 'three ultrasound datasets' para Tab. V enquanto Tab. VI (p. 10) refere média nos cinco datasets; (5) latência de T = 4 aparece como 286,34 ms na Tab. VIII e 274,70 ms no texto (p. 11).",
+    "Apesar de descrito como leve, consome 27,69 GFLOPs e atinge apenas 3,49 FPS em CPU (muito abaixo de UNeXt 33,85 FPS ou LB-Unet 38,40 FPS), sem reporte de FPS em GPU.",
+    "Não há ganho estatisticamente significativo sobre SegFormer no DSC global (p = 0,39) e o SegFormer superou o LANCANet nos dois conjuntos externos; além disso, não há dados veterinários nem de bexiga/adrenais."
+   ],
+   "dialoga_com": [
+    "N110",
+    "N121",
+    "N127",
+    "N134",
+    "N137",
+    "N147"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento registrou que a p. 13 (referências) foi omitida no cache de extração; na leitura direta do PDF original todas as 13 páginas estão íntegras, confirmando as 43 referências bibliográficas nas pp. 12–13. Ademais, identificou-se na p. 5 que o texto afirma 'four ultrasound datasets' listando cinco conjuntos."
+   ],
+   "nao_confirmado": [
+    "DOI e periódico final de publicação não constam no PDF (preprint arXiv:2607.24529v1).",
+    "URL exata do repositório GitHub citado no resumo (p. 1) e na Seção IV-C (p. 6) não consta impressa no texto extraído (possivelmente hiperlink embutido).",
+    "Velocidade de inferência (FPS) em GPU e consumo de VRAM não constam no PDF (apenas benchmark em CPU AMD EPYC 9654P)."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral conferido nas pp. 1–13 do PDF original (incluindo as 43 referências das pp. 12–13 ausentes no cache anterior). Figuras 1–9 avaliadas a partir das legendas e rótulos textuais sem inspeção visual de pixels. Referência relevante no acervo do Artigo 3 para arquiteturas leves com refinamento iterativo (NCA) e validação externa multiaparelho.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/2607.24529v1.pdf",
+   "autor": "Wang et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N115",
+   "referencia_curta": "Praveen et al. (2026)",
+   "titulo": "BAP-MOS: Bandit-Based Adaptive Prompting for Boundary-Sensitive Multi-Organ Segmentation",
+   "tipo_estudo": "Estudo experimental computacional de framework em malha fechada (BAP-MOS) que combina TPE (loop externo) e multi-armed bandit UCB-Tuned por órgão (loop interno) para seleção adaptativa de prompts (box/point/both) no ajuste exclusivo do mask decoder de SAM/MedSAM, avaliado em TRUS prostático multiorgânico (245 fatias: 1 fantoma + 2 coortes clínicas, 4 órgãos incluindo bexiga) e corpus externo PFUS1 (14.852 quadros, 110 pacientes, bexiga)",
+   "paginas_pdf": 9,
+   "mapa_paginas": "p. 1–9 do PDF sem numeração impressa distinta (preprint arXiv:2608.08191v1 [cs.CV], 8 Aug 2026, submetido ao IEEE; pp. 8–9 contêm referências [1]–[40])",
+   "relevancia": "alta",
+   "impressao": "Artigo muito valioso para o Artigo 3 e para a Qualificação, pois traz evidência empírica cristalina de um ponto metodológico central para ultrassonografia de bexiga e adrenais: o Dice sozinho mascara erros severos de contorno (na Tab. II, o Dice variou apenas 2,5% entre agendamentos de prompt enquanto HD95 variou 98% e MSD 95%). Além disso, o estudo avalia explicitamente a bexiga urinária (tanto em TRUS multiorgânico quanto em PFUS1 externo, onde BAP-MOS+MedSAM elevou o Dice vesical para 0,849 vs. 0,710 de FPN), demonstra que treinar apenas o mask decoder (~4M parâmetros) economiza ~2× de tempo frente ao modelo completo (~93M) e revela que o MedSAM puro perdeu para a U-Net em TRUS porque apenas 6,01% de seu pré-treino é ultrassonografia. Como limitação operacional para inferência autônoma, os prompts são derivados das máscaras ground-truth e a busca TPE exige 56,8 GPU-horas.",
+   "pontos_principais": [
+    {
+     "ponto": "Dice oculta erros de contorno (Motivação, Tab. II): em TRUS multiorgânico, variar agendamentos fixos de Box:Point:Both alterou o Dice em apenas +2,5% (0,956 a 0,980), enquanto a distância de superfície média (MSD) variou +95% e o HD95 variou +98%, provando que métricas de superfície são indispensáveis para avaliar interfaces entre órgãos adjacentes.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Decoder-only (~4M params) vs. full-model (~93M params) (Tab. I): em órgão único e em box multiorgânico, ajustar apenas o mask decoder igualou ou superou o modelo completo em cerca de metade do tempo (30 vs. 64 min; Dice 0,9735 vs. 0,9721; HD95 4,21 vs. 4,75 mm), mas prompts apenas pontuais degradaram fortemente o contorno em decoder-only multiorgânico (HD95 32,89 mm vs. 5,34 mm).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Arquitetura em dois loops (TPE + UCB-Tuned por órgão): o loop externo (TPE via Optuna, 100 trials) otimiza x = (τ, α, r_min, W, K) minimizando o MSD médio de validação no órgão primário; o loop interno mantém um bandit UCB-Tuned independente por órgão selecionando {box, point, both} por blocos de K batches com recompensa composta limitada R_o combinando Dice (peso 0,3), MSD (0,5) e HD95 (0,2).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Anel de prompts negativos escalado ao órgão e perda com contorno: para prompts pontuais, 1 ponto positivo e 3 negativos são amostrados em um anel exterior de raio r_o = max(r_min, floor(α√A_o)) proporcional à raiz da área do órgão (Eqs. 5–6), adaptando-se a escalas anatômicas distintas; o mask decoder é otimizado com perda combinando CE + Dice + Boundary Loss (L_BL via mapas de distância assinada, Eq. 7).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Benchmarks com bexiga urinária (Seção V-A): benchmark interno TRUS reúne 1 fantoma (91 fatias) e 2 coortes clínicas (76 e 78 fatias; espaçamento 0,159072 mm/pixel; 4 classes: Bexiga, Próstata/PTV, Reto, Uretra; split 70/15/15); validação externa PFUS1 reúne 14.852 quadros sagitais medianos de 110 pacientes (77/17/16 pacientes) com avaliação reportada na bexiga.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "Desempenho no TRUS e na validação externa PFUS1 (Tab. III): BAP-MOS (SAM) obteve Dice 0,982±0,001, HD95 0,482±0,016 mm e MSD 0,204±0,023 mm (~48% menos HD95 e ~45% menos MSD que U-Net 0,932/0,369 mm; −8,5% HD95 e −7,7% MSD vs. SAM fixo); BAP-MOS (MedSAM) recuperou o MedSAM de 2,736→0,577 mm em HD95 e 0,868→0,229 mm em MSD, e no PFUS1 atingiu Dice vesical de 0,849±0,007 (vs. 0,710 de FPN).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "Diagnóstico do domain mismatch do MedSAM: MedSAM puro ficou abaixo da U-Net em TRUS (Dice 0,941 vs. 0,965; HD95 2,736 vs. 0,932 mm) porque ultrassonografia representa apenas 6,01% dos pares imagem–máscara do pré-treino do MedSAM (dominado por TC/RM e restrito a tarefas de alvo único em vistas padrão).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "Eficiência da busca TPE e preferências aprendidas (Tabs. IV–V): TPE convergiu no trial 61 para (τ=26, α=0,108, r_min=10, W=50, K=70) com objetivo 0,1917 mm e menor custo (56,8 GPU-h vs. 66,7 Random, 95,7 Greedy, 136,7 Heuristic); nas seeds 42–44, o bandit preferiu Box (39,72%, Q=0,981) e Both (39,46%, Q=0,981) frente a Point isolado (20,81%, Q=0,925), com tempo de 112,9–257,4 min por execução.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    }
+   ],
+   "como_usar": [
+    "Fundamentar a obrigatoriedade de reportar métricas de distância de superfície (MSD e HD95) em conjunto com Dice na avaliação de segmentação da bexiga e das adrenais felinas no Artigo 3.",
+    "Embasar a comparação empírica entre SAM, MedSAM e U-Net/nnU-Net na coorte felina, citando que apenas 6,01% do pré-treino do MedSAM corresponde a imagens de ultrassonografia.",
+    "Aproveitar o conceito de ajuste exclusivo do mask decoder (~4M parâmetros) e de anel negativo escalado pela raiz da área do órgão (α√A_o) para lidar com a forte diferença de escala entre bexiga e glândulas adrenais."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar a escolha das métricas de avaliação (Dice + HD95 + MSD) e da função de perda com componente de contorno (CE + Dice + Boundary Loss) para preservar a geometria da parede vesical e das adrenais.",
+     "exemplo": "Na definição das métricas e da função de perda do Artigo 3, referenciar o resultado da Tabela II (p. 3: variação de +2,5% em Dice vs. +98% em HD95 e +95% em MSD) e a perda combinada com mapas de distância assinada (Eq. 7, p. 5).",
+     "paginas_pdf": [
+      3,
+      5
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Contextualizar prompting adaptativo sensível a bordas em modelos fundacionais e explicar por que MedSAM não garante superioridade automática sobre SAM ou U-Net em ultrassonografia.",
+     "exemplo": "Na revisão sobre adaptação de SAM/MedSAM para US, citar a análise da p. 6 sobre a baixa proporção de ultrassom no pré-treino do MedSAM (6,01%) e o ganho de BAP-MOS sobre U-Net, nnU-Net e MedSAM na bexiga (Tab. III, p. 6).",
+     "paginas_pdf": [
+      1,
+      2,
+      6
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir o risco de data leakage ou dependência de prompts derivados de ground-truth em pipelines de modelos promptáveis e a necessidade de um detector automático para inferência clínica real.",
+     "exemplo": "Na discussão sobre tradução clínica de modelos promptáveis, apontar que o BAP-MOS deriva caixas/pontos de máscaras ground-truth (p. 5) e demanda 56,8 GPU-h na busca TPE (Tab. IV, p. 7), justificando estratégias totalmente automáticas ou de dois estágios no Artigo 3.",
+     "paginas_pdf": [
+      5,
+      7,
+      8
+     ]
+    }
+   ],
+   "cuidados": [
+    "Preprint arXiv (2608.08191v1, 8 ago. 2026) submetido ao IEEE, ainda sem aceitação revisada por pares ou DOI confirmados no PDF.",
+    "Os prompts (box e anel negativo de pontos) são construídos a partir das máscaras ground-truth (p. 5); em inferência clínica totalmente automática sobre novos gatos seria indispensável um detector/localizador prévio para evitar vazamento de informação.",
+    "Custo computacional elevado da otimização TPE (56,80 GPU-horas em 100 trials, Tab. IV, p. 7) e 2–4 horas por execução do controlador (Tab. V, p. 8) em GPUs H100/A100/A40.",
+    "Benchmark interno TRUS é muito pequeno (apenas 245 fatias somando 1 fantoma e 2 casos clínicos; 39 fatias no total de teste); validação externa PFUS1 avaliou apenas o backbone MedSAM na bexiga, sem testar SAM ou outros órgãos, e sem testes de significância estatística (p-valores).",
+    "Dados exclusivamente humanos (região prostática e assoalho pélvico); sem validação em medicina veterinária ou glândulas adrenais."
+   ],
+   "dialoga_com": [
+    "N104",
+    "N113",
+    "N116",
+    "N119",
+    "N125",
+    "N139",
+    "N148"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento registrou que a p. 9 (referências [37]–[40]) não constava no cache de extração; na leitura direta do PDF original todas as 9 páginas estão íntegras, confirmando as 40 referências completas nas pp. 8–9."
+   ],
+   "nao_confirmado": [
+    "DOI e periódico/conferência definitiva do IEEE não constam no PDF (preprint arXiv:2608.08191v1).",
+    "Formulação matemática explícita do termo L_BL e do escalonamento α(t) na Eq. (7) (p. 5) não está detalhada no texto (remete ao código-fonte no GitHub).",
+    "Testes formais de significância estatística (p-valores) entre os métodos comparados na Tabela III não constam no PDF."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral conferido nas pp. 1–9 do PDF original (incluindo a p. 9 de referências ausente no cache anterior). Figuras 1–5 avaliadas pelas legendas e texto sem inspeção visual de pixels. Artigo de destaque no acervo do Artigo 3 pela discussão metodológica sobre Dice vs. MSD/HD95 e pela avaliação direta em bexiga urinária.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/2608.08191v1.pdf",
+   "autor": "Praveen et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N116",
+   "referencia_curta": "Abbas, Abbas e Adhikari (2026)",
+   "titulo": "Zero-Shot Adaptation of Medical Vision Foundation Models for High-Frequency Micro-Ultrasound Prostate Segmentation",
+   "tipo_estudo": "Estudo experimental computacional de adaptação zero-shot (training-free) de MedSAM congelado acoplado a pós-processamento geométrico (CLAHE + dilatação + suavização de contorno por Fourier) em micro-ultrassonografia de alta frequência (29 MHz, 75 pacientes / 2.621 fatias axiais, conjunto de teste retido de 20 pacientes com 4 anotadores humanos)",
+   "paginas_pdf": 7,
+   "mapa_paginas": "p. 1–7 do PDF sem numeração impressa distinta (preprint arXiv:2608.14796v1 [cs.CV], 14 Aug 2026, formato duas colunas IEEE; p. 7 inclui declaração de IA generativa e 16 referências)",
+   "relevancia": "alta",
+   "impressao": "Artigo muito direto e prático para o Artigo 3 e para a Qualificação por fornecer evidência mecanística de dois princípios úteis na ultrassonografia veterinária com ruído speckle: (1) prompts por cliques pontuais colapsam sob speckle denso (melhor Dice = 0,350; p < 0,00001), tornando prompts de bounding box indispensáveis em fluxos semi-automáticos; e (2) pós-processamento geométrico simples sem retreinamento (CLAHE + dilatação + Fourier M=4, s=1,05) elevou o MedSAM zero-shot de Dice 0,749 para 0,865 e reduziu HD95 em 45% (217,2→120,1 px), com desvio-padrão inter-paciente 38–52% menor que anotadores humanos não especialistas. Entretanto, o truncamento de Fourier em 4 modos assume contorno convexo/suave (adequado à bexiga distendida, mas arriscado para adrenais felinas bilobadas) e os localizadores totalmente automáticos ainda caíram para Dice ~0,69.",
+   "pontos_principais": [
+    {
+     "ponto": "Coorte e desenho zero-shot: avalia MedSAM congelado (ViT-B/16, entrada 256×256, ~0,8 s/fatia em laptop com MPS) em 75 pacientes (2.621 fatias axiais de 1372×962 px, 29 MHz ExactVu; Zenodo 10475293), com teste retido de 20 pacientes contendo anotações independentes de 1 urologista especialista (referência) e 3 grupos não especialistas.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "ponto": "Pipeline training-free de pós-processamento (scikit-image): aplica CLAHE (clip limit 0,03, grade 8×8) na entrada em escala de cinza, dilatação binária 3 iterações (cruz 4-conectividade) na máscara bruta e suavização de contorno por DFT mantendo M = 4 modos de baixa frequência com expansão uniforme s = 1,05 a partir do centroide para compensar sombra acústica lateral.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Ablação de pós-processamento no teste (n = 20, Tab. I): Raw MedSAM (oracle bbox) obteve Dice 0,749±0,043 e HD95 217,2±36,9 px; +CLAHE+dilatação elevou para 0,842±0,028 e 160,4±22,0 px; +Fourier s=1,0 para 0,850±0,031 e 137,0±28,9 px; +Fourier s=1,05 atingiu 0,865±0,029 e 120,1±26,1 px (−45% HD95 total); na coorte completa (n = 75), atingiu Dice 0,859±0,037 e HD95 127,0±36,9 px, melhorando 74/75 pacientes.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Comparação com anotadores humanos não especialistas (n = 20, Tab. II): sem diferença estatisticamente significativa em Dice médio (Wilcoxon com Holm–Bonferroni, p_adj > 0,19) frente a mestrando (0,883±0,047, p_adj=0,35), clínico com US limitada (0,874±0,056, p_adj=0,60) e estudante de medicina (0,833±0,061, p_adj=0,19), mas com redução de 38–52% no desvio-padrão inter-paciente (SD 0,029 vs. 0,047–0,061).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Colapso mecanístico de prompts pontuais sob speckle (Seção IV-C e Fig. 5): ponto central obteve Dice 0,018; grade de 5 pontos 0,131; grade densa 3×3 (9 pts) 0,070; 25 pontos aleatórios 0,060; pontos + 4 negativos externos 0,255; melhor híbrido (ponto + bbox folgada com padding 100 px) atingiu apenas 0,350 (p < 0,00001 vs. bbox justa), mostrando que mais cliques pioram a segmentação sob speckle homogêneo.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Avaliação de localizadores automáticos sem prompt manual (Tab. III): prior estatístico derivado dos 55 pacientes de treino alcançou Dice 0,691±0,056 e modelo em cascata de dois passos (Two-Pass Cascade) alcançou 0,698±0,058, ainda bem abaixo do teto manual (0,880±0,023 reportado nessa tabela) e do modelo supervisionado 3D MicroSegNet (0,939).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Implicações para arquiteturas interativas e limitações declaradas: os autores argumentam que a falha de cliques pontuais decorre da física de interferência de onda do speckle e persiste em SAM 2 e LiteMedSAM; reconhecem como limites centrais a dependência de bounding box manual, a avaliação em fabricante único (ExactVu 29 MHz) e o poder amostral (n = 20) insuficiente para equivalência formal.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    }
+   ],
+   "como_usar": [
+    "Justificar tecnicamente o uso de prompts de bounding box (ou detector automático de ROI) em vez de cliques pontuais no protocolo de anotação assistida e segmentação de bexiga e adrenais felinas.",
+    "Embasar a ideia de usar MedSAM congelado com pós-processamento geométrico leve como baseline zero-shot de baixo custo no Artigo 3 antes de recorrer a fine-tuning supervisionado.",
+    "Usar o argumento de consistência (menor desvio-padrão inter-paciente frente a anotadores humanos) para defender a padronização automática de medições morfométricas ultrassonográficas."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar a exclusão de prompts puramente pontuais em favor de caixas delimitadoras (bounding boxes) ou detecção automática de ROI na preparação/anotação da bexiga e adrenais felinas.",
+     "exemplo": "No protocolo de anotação assistida ou definição de baseline zero-shot, citar a ablação da Seção IV-C (p. 4: Dice ≤ 0,350 para pontos, p < 0,00001) e explicar por que o truncamento de Fourier M = 4 (p. 3) não deve ser aplicado indiscriminadamente a adrenais bilobadas.",
+     "paginas_pdf": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Apresentar evidência sobre adaptação zero-shot de MedSAM em ultrassonografia com speckle denso e a lacuna entre prompts oracle e localizadores totalmente automáticos.",
+     "exemplo": "Na revisão de modelos fundacionais zero-shot em US, sintetizar os ganhos de pós-processamento geométrico (Tab. I, p. 3), a consistência frente a humanos (Tab. II, p. 4) e a queda dos localizadores automáticos para Dice ~0,69 (Tab. III, p. 5).",
+     "paginas_pdf": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir o valor clínico da redução da variabilidade inter-paciente/inter-observador em ultrassonografia (conectando com variabilidade de medidas adrenais em felinos, N106).",
+     "exemplo": "Na discussão sobre reprodutibilidade clínica, destacar que mesmo sem superar o teto supervisionado (MicroSegNet 0,939), a inferência determinística reduziu o desvio-padrão inter-paciente em 38–52% (pp. 4–6).",
+     "paginas_pdf": [
+      4,
+      5,
+      6
+     ]
+    }
+   ],
+   "cuidados": [
+    "Preprint arXiv (2608.14796v1, 14 ago. 2026) sem publicação revisada por pares ou DOI confirmados no PDF; link de código na p. 7 é ainda placeholder anônimo ('github.com/anonymous/medsam-microus').",
+    "Divergência numérica interna no conjunto de teste (n = 20): o teto Oracle Bounding Box do pipeline final aparece como 0,865 ± 0,029 nas Tabelas I–II e Fig. 5 (pp. 3–4, 6), mas como 0,880 ± 0,023 na Tabela III e texto da Seção IV-D/V-f (pp. 5–6).",
+    "Suavização de contorno por Fourier com apenas M = 4 modos e expansão s = 1,05 assume geometria lisa/convexa (próstata axial) e pode distorcer estruturas bilobadas ou irregulares como adrenais felinas ou paredes vesicais com irregularidade focal.",
+    "Avaliado apenas em micro-ultrassonografia de 29 MHz de fabricante único (ExactVu) em próstata humana; o nome do teste estatístico para p < 0,00001 na comparação de prompts não é especificado."
+   ],
+   "dialoga_com": [
+    "N106",
+    "N112",
+    "N115",
+    "N119",
+    "N143",
+    "N148"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento informou que a lista de referências não constava no cache extraído após a declaração de IA generativa na p. 7; na leitura direta do PDF original, todas as 16 referências bibliográficas ([1]–[16]) e as seções Code/Data availability constam integralmente na p. 7."
+   ],
+   "nao_confirmado": [
+    "DOI e conferência/periódico final de publicação não constam no PDF (preprint arXiv:2608.14796v1).",
+    "Nome exato do teste estatístico utilizado para o valor p < 0,00001 na comparação entre prompts pontuais e bounding box (pp. 2, 4) não consta no PDF.",
+    "Causa da diferença entre o teto Oracle Bounding Box reportado como 0,865 ± 0,029 (Tabs. I–II) e 0,880 ± 0,023 (Tab. III) no conjunto de teste (n = 20) não é esclarecida no texto."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral conferido nas pp. 1–7 do PDF original (incluindo as 16 referências da p. 7 ausentes no cache anterior). Figuras 1–5 avaliadas pelas legendas e texto sem inspeção visual de pixels. Artigo de alta utilidade prática no acervo do Artigo 3 pela ablação mecanística de prompts sob speckle e análise de consistência inter-paciente.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/2608.14796v1.pdf",
+   "autor": "Abbas, Abbas e Adhikari",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N117",
+   "referencia_curta": "Qin et al. (2026)",
+   "titulo": "Open ultrasound foundation model for robust segmentation and clinical measurement across heterogeneous settings",
+   "tipo_estudo": "Estudo metodológico de curadoria de corpus aberto (SonoCorpus: 53 datasets públicos, 456.963 imagens/quadros/fatias, 1.626.085 máscaras, 24 aplicações clínicas, 17 países) e desenvolvimento/validação retrospectiva multi-dataset de modelo fundacional interativo para ultrassonografia B-mode (SonoBase, baseado em SAM2 com encoder híbrido em pirâmide), avaliado em 8 benchmarks, 7 datasets externos, transferência densa, cross-species (camundongo) e adaptação few-shot",
+   "paginas_pdf": 89,
+   "mapa_paginas": "pp. 1–37 do PDF = pp. 1–37 impressas do manuscrito principal (pp. 1–19 texto e Tabs. 1–5; pp. 19–22 Discussion; pp. 22–30 Methods e Availability; pp. 30–37 References); pp. 38–89 do PDF = pp. 1–52 impressas do Supplementary Information (Seções S1–S18, Tabelas S1–S39, incluindo inventário dos 53 datasets nas pp. 41–43 e checklists CLAIM/REFINE nas pp. 85–88; arXiv:2609.19230v2 [cs.CV], 15 Oct 2026)",
+   "relevancia": "alta",
+   "impressao": "Referência mais abrangente e rigorosa do acervo sobre modelos fundacionais abertos para ultrassonografia, com valor estratégico direto para o Artigo 3 e para a Qualificação. O SonoBase (executável em 12–16 GB de VRAM, compatível com a RTX 5060 Ti 16 GB do projeto) demonstra que pré-treinamento específico em ultrassom em larga escala (SonoCorpus) supera consistentemente SAM2, MedSAM2 e MedSAM3 em todos os 15 datasets, iguala especialistas dedicados (nnU-Net ResEnc-M), resolve 81% das falhas catastróficas dos baselines, transfere entre espécies sem retreinamento (tumor cerebral em camundongo, ganho de 5,5× sob ponto) e se adapta em few-shot com apenas 5–10 casos ajustando só o mask decoder. Ao mesmo tempo, evidencia três diretrizes críticas para o Artigo 3: (1) a invariância entre fabricantes exige box prompts (spread de 1,4 pp vs. 42,7 pp com point prompt no KidneyUS); (2) medidas quantitativas derivadas podem apresentar viés sistemático de borda que demanda calibração; e (3) nenhuma das 53 bases do SonoCorpus contempla glândulas adrenais ou pacientes felinos.",
+   "pontos_principais": [
+    {
+     "ponto": "SonoCorpus e partição em três níveis: reúne 53 datasets públicos em modo B (40 em 2D [18,1% dos quadros], 8 em vídeo [76,7%] e 5 em 3D [5,2%]), somando 456.963 imagens/quadros e 1.626.085 máscaras em 24 aplicações e 17 países, com deduplicação por hash MD5 de pixels brutos e divisão em Pretrain (38 datasets, 364k quadros), Benchmark (8 datasets, 15k quadros teste) e External (7 datasets retidos do treino, 11k quadros, 90% teste / 10% few-shot).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Arquitetura híbrida do SonoBase: substitui o codificador do SAM2 por uma pirâmide de 3 ramos — Hiera-B+ (baixa resolução, pesos SAM2) + ConvNeXt-S e ConvNeXt-T (média/alta resolução, pesos DINOv2) — conectados por unidades de Cross-Branch Attention (atenção deformável multiescala) em 4 estágios; o encoder híbrido (84,0 mIoU) superou o melhor ramo único (Hiera-B+, 81,5 mIoU) e 3 ramos homogêneos (82,0–82,5 mIoU).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "Desempenho em Benchmark e External (Tabs. 1–2): nos 8 benchmarks, SonoBase obteve 74,4% / 78,4% mIoU (ponto/box) vs. SAM2 28,1%/52,4%, MedSAM2 37,3%/54,0% e especialista dedicado nnU-Net ResEnc-M (sem prompt) 76,3% mIoU; nos 7 externos sob domain shift natural (ACOUSLIC, BUS-BRA, DDTI, FUGC, KidneyUS, LUMINOUS, MMOTU-3d), alcançou 64,5% / 79,8% mIoU vs. MedSAM2 34,4%/71,5% e SAM2 27,7%/73,1%.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "Pré-treinamento em US supera geração do backbone (Tabs. 3–4): zero-shot, SAM2 e SAM3.1 empatam em 0,823 macro Dice nos 15 datasets; após fine-tuning idêntico no SonoCorpus, SB-SAM3 sobe para 0,869 e SonoBase lidera em 13/15 com 0,897; nos 14 datasets sem vazamento frente ao MedSAM3 (que recebe texto+box), SonoBase (só box) lidera nos 14 (0,896 vs. 0,776 Dice).",
+     "pagina_pdf": 10,
+     "pagina_impressa": "10"
+    },
+    {
+     "ponto": "Validade em medidas clínicas e necessidade de calibração (pp. 10–14, Fig. 3): HC18 atingiu MAE de 1,81 mm (box, r=0,999; GA MAE 1,20 dias, 0% falso encaminhamento); CAMUS atingiu FE MAE de 6,63% (box, viés +5,53%, caindo para 4,95% após recalibração linear; reclassificação ICD ≤35% de 13,0% vs. 18–42% nos baselines); RegPro 3D atingiu volume prostático MAE 3,62 mL (erro 9,27%, box); no ACOUSLIC (sonda portátil em Serra Leoa/Tanzânia), viés interno de ~3,5% no contorno foi removido por recalibração linear (empate em 13,9/13,9/13,8 mm, p=0,998).",
+     "pagina_pdf": 12,
+     "pagina_impressa": "12"
+    },
+    {
+     "ponto": "Resgate de falhas catastróficas e eficiência interativa: nos 5.223 casos de teste, ao menos um baseline falhou (IoU < 10 sob ponto) em 1.324 casos (25,3%) e o SonoBase recuperou IoU > 50 em 1.073 (81,0%; 20,5% do total); nos datasets externos com box, cruza 80% mIoU com 1 clique corretivo (6 s) vs. 5 cliques (14 s) do MedSAM2; propagação por memória em vídeo no CAMUS manteve IoU inter-quadros médio de 0,964.",
+     "pagina_pdf": 14,
+     "pagina_impressa": "14"
+    },
+    {
+     "ponto": "Transferência densa, generalização entre espécies e dependência do prompt na robustez por subgrupo (pp. 15–18, Fig. 6): como backbone congelado do US-RF-DETR, atingiu 54,5 mAP em detecção (8 datasets) e 67,3 mAP em segmentação de instâncias (6 datasets) vs. 36,5/54,3 (SAM2) e 34,3/48,8 (MedSAM2); em tumor cerebral de camundongo (n = 1.203 quadros), alcançou 47,0%/64,2% mIoU (5,5× sobre SAM2 no ponto); no KidneyUS (5 fabricantes), a variação foi de apenas 1,4 pp com box prompt contra 42,7 pp com point prompt.",
+     "pagina_pdf": 18,
+     "pagina_impressa": "18"
+    },
+    {
+     "ponto": "Adaptação few-shot apenas do mask decoder (Tab. 5, pp. 18–19): no desfecho primário pré-especificado (ACOUSLIC box, N = 5), SonoBase atingiu AC MAE de 17,17±5,52 mm vs. 29,80±16,83 mm do MedSAM2 (p = 2,6×10⁻²⁰), saturando entre N = 5 e N = 10; no FUGC (box), subiu de 65,8% (N=0) para 76,6% (N=5) e 81,9% (N=20).",
+     "pagina_pdf": 19,
+     "pagina_impressa": "19"
+    },
+    {
+     "ponto": "Viabilidade de hardware, ciência aberta e conformidade (pp. 21, 29): executa em GPU com 12–16 GB de VRAM (inclusive placas portáteis NVIDIA Jetson), reportado segundo checklists CLAIM 2024 e REFINE (pp. 85–88), com liberação aberta de manifest/checksums no Zenodo (10.5281/zenodo.22770825), código no GitHub (MIT) e pesos + estados do otimizador no HuggingFace (CC BY-NC 4.0).",
+     "pagina_pdf": 29,
+     "pagina_impressa": "29"
+    }
+   ],
+   "como_usar": [
+    "Fundamentar a adoção do SonoBase (pesos abertos, 12–16 GB VRAM) como candidato principal de modelo fundacional ultrassonográfico e extrator congelado de features ou segmentador adaptado por few-shot (5–10 casos, apenas mask decoder) para bexiga e adrenais felinas no Artigo 3.",
+    "Justificar o uso de box prompts (gerados por detector automático ou anotação rápida) em vez de cliques pontuais para garantir invariância entre fabricantes/aparelhos no HV-UECE (1,4 pp vs. 42,7 pp no KidneyUS).",
+    "Sustentar a hipótese de transferência cross-species de representações físicas de ultrassom (camundongo → felinos) e a necessidade de calibrar/validar medições morfométricas derivadas (espessura parietal vesical e dimensões adrenais) contra eventuais vieses direcionais de contorno."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Apresentar o estado da arte em modelos fundacionais abertos específicos para ultrassonografia (SonoCorpus/SonoBase) e explicar por que o pré-treinamento específico em US supera modelos genéricos (SAM2/SAM3) e multimodais médicos (MedSAM2/MedSAM3).",
+     "exemplo": "Na síntese do estado da arte de foundation models em ultrassonografia, contrapor o desempenho de SonoBase vs. SAM2/MedSAM2/MedSAM3/nnU-Net (Tabs. 1–4, pp. 7–10) e citar a transferência entre espécies em camundongo (p. 15, Fig. 6b na p. 20).",
+     "paginas_pdf": [
+      7,
+      8,
+      10,
+      15,
+      20
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Embasar o protocolo de adaptação few-shot (ajuste exclusivo do mask decoder com 5–10 exemplos), a deduplicação por hash MD5, o split rigoroso no nível de paciente e o uso de box prompts + detecção automática.",
+     "exemplo": "Ao descrever o controle de vazamento de dados (MD5 + split por paciente, pp. 22–23) e a estratégia de fine-tuning na RTX 5060 Ti 16 GB (12–16 GB VRAM, p. 21; few-shot apenas no mask decoder, pp. 18–19, 28), citar o protocolo aberto do SonoBase.",
+     "paginas_pdf": [
+      18,
+      19,
+      21,
+      22,
+      23,
+      28
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir a dependência do tipo de prompt na robustez entre fabricantes, a existência de vieses sistemáticos em medidas clínicas derivadas e a lacuna de dados veterinários/adrenais mesmo no maior corpus aberto de US.",
+     "exemplo": "Na discussão sobre generalização e morfometria clínica, citar o spread entre fabricantes no KidneyUS (1,4 pp box vs. 42,7 pp point; p. 18, Fig. 6c na p. 20), o viés direcional na FE/AC (pp. 11–12) e a ausência de adrenais/felinos nas 53 bases do SonoCorpus (pp. 41–42).",
+     "paginas_pdf": [
+      11,
+      12,
+      18,
+      20,
+      41
+     ]
+    }
+   ],
+   "cuidados": [
+    "Preprint arXiv (2609.19230v2, 15 out. 2026) ainda sem publicação definitiva em periódico revisado por pares ou DOI de artigo (apenas DOI de dataset no Zenodo para o manifest).",
+    "Nenhuma das 53 bases do SonoCorpus cobre glândulas adrenais ou clínica felina/veterinária (única avaliação não humana é tumor cerebral em camundongo na Seção S11, p. 71); há PFUS (assoalho pélvico), mas não dataset dedicado de bexiga felina.",
+    "Pesos pré-treinados estão sob licença CC BY-NC 4.0 (uso não comercial, p. 29) e o corpus restringe-se exclusivamente a modo B (sem Doppler ou elastografia, pp. 21–22).",
+    "Medidas quantitativas derivadas podem apresentar viés direcional sistemático antes de recalibração (ex.: +5,53% na FE no CAMUS; contorno ~3,5% interno na AC do ACOUSLIC, pp. 11–12), e o modelo não inclui quantificação nativa de incerteza (p. 22).",
+    "A invariância a fabricantes depende criticamente do box prompt (1,4 pp no KidneyUS vs. 42,7 pp com point prompt, pp. 18, 20), exigindo detector prévio ou caixa manual."
+   ],
+   "dialoga_com": [
+    "N110",
+    "N112",
+    "N115",
+    "N116",
+    "N119",
+    "N143",
+    "N148"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento leu apenas as pp. 1–25 do cache de extração e deixou pendentes as pp. 26–89 (continuação de Methods, disponibilidade/licenças, referências e Supplementary Information S1–S18); na inspeção direta do PDF original confirmaram-se os links/licenças oficiais (Zenodo 10.5281/zenodo.22770825, GitHub MIT, HuggingFace CC BY-NC 4.0 na p. 29), o protocolo completo de MedSAM3/SB-SAM3/few-shot (pp. 26–28) e a ausência de datasets de glândulas adrenais ou felinos no inventário completo (pp. 41–42)."
+   ],
+   "nao_confirmado": [
+    "DOI definitivo de publicação em periódico revisado por pares não consta no PDF (preprint arXiv:2609.19230v2; apenas DOI do manifest de dados no Zenodo)."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Artigo principal lido integralmente nas pp. 1–30 do PDF (Abstract, Introduction, Results, Discussion, Methods, Data/Code Availability e início de References); estrutura completa do Supplementary Information (Seções S1–S18, Tabelas S1–S39, pp. 38–89) mapeada e inspecionada, com verificação textual nas pp. 38–89 para cobertura de órgãos/espécies (bexiga, adrenais, felinos, camundongo). Figuras 1–6 avaliadas por legendas e texto sem inspeção visual de pixels. Peça central do acervo do Artigo 3 para modelos fundacionais abertos em ultrassonografia.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/2609.19230v2.pdf",
+   "autor": "Qin et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N118",
+   "referencia_curta": "Li e Tan (2026)",
+   "titulo": "A cloud-edge adaptive lightweight network with dynamic inference enables real-time ultrasound image segmentation",
+   "tipo_estudo": "Estudo metodológico e experimental computacional de segmentação de imagens de ultrassom 2D com arquitetura leve e inferência dinâmica nuvem-borda, validado por validação cruzada 5-fold em dois datasets públicos humanos (BUSI, n = 780 imagens de mama; TN3K, n = 3.493 imagens de nódulos tireoidianos) com implantação em GPU nuvem (RTX 3090) e dispositivo de borda (Jetson Nano)",
+   "paginas_pdf": 16,
+   "mapa_paginas": "p. 1–16 do PDF = p. 1–16 impressas em Scientific Reports (2026) 16:26943",
+   "relevancia": "média",
+   "impressao": "O artigo propõe a CEA-Net, uma rede encoder-decoder ultraleve (0,83 M parâmetros; 2,1 G FLOPs) com atenção canal-espacial em série e roteamento dinâmico baseado em percepção de complexidade para distribuir a inferência entre borda (saída precoce em 3 estágios) e nuvem (decodificação completa em 4 estágios com atenção). Os resultados em validação cruzada 5-fold nos benchmarks humanos BUSI (Dice 88,3 ± 0,5%) e TN3K (Dice 86,9 ± 0,4%) superam baselines pesados (U-Net, TransUNet, Swin-UNet, UNETR++) e redes leves recentes (UNeXt, USEANet, Wave-GMS), enquanto o modo colaborativo reduz a latência em 29,7% (11,8 ms para 8,3 ms) com perda de 1,2 ponto percentual no Dice. Para o Artigo 3 da tese (segmentação e classificação multimodal de US de bexiga e adrenais em felinos), a principal ponte não é a infraestrutura nuvem-borda em si, mas o desenho do codificador compacto (convoluções separáveis em profundidade + blocos residuais invertidos), a atenção canal-espacial econômica (MLP compartilhada 1/16) e a função de perda composta com termo sensível a bordas e supervisão profunda, que dialogam diretamente com o cenário de amostras veterinárias limitadas, ruído speckle e alvos pequenos/de baixo contraste como as adrenais felinas. Os limites críticos são a ausência total de dados veterinários ou de bexiga/adrenais, a opacidade de vários hiperparâmetros cujas equações ficaram mascaradas como marcadores gráficos na extração textual do PDF, e uma acurácia de roteamento de 91,2% que deixa 8,8% dos casos em rotas subótimas.",
+   "pontos_principais": [
+    {
+     "ponto": "A CEA-Net organiza cinco componentes integrados: codificador leve com 4 estágios de downsampling (canais [32, 64, 128, 256]), módulo de percepção de complexidade por GAP + MLP de 2 camadas + Sigmoid, roteador inteligente com limiar θ, unidade de inferência dupla (saída precoce em 3 estágios na borda vs. 4 estágios completos na nuvem) e decodificador com atenção canal-espacial em série.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "O codificador leve combina dois blocos residuais invertidos (razão de expansão de canais = 6) e uma convolução separável em profundidade (stride = 2) por estágio, comprimindo o modelo para 0,83 M parâmetros (redução de 97,3% frente aos 31,0 M da U-Net) e 2,1 G FLOPs.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "O decodificador aplica atenção de canal (GAP e GMP paralelos com MLP compartilhada e gargalo de 1/16) seguida em série por atenção espacial (max e average pooling ao longo dos canais + convolução + Sigmoid), adicionando apenas 0,08 M parâmetros ao codificador leve.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "A função de perda combina Dice loss (maior peso para mitigar desbalanceamento entre lesão pequena e fundo), Binary Cross-Entropy (BCE), perda sensível a bordas baseada em gradiente morfológico (dilatação menos erosão) e supervisão profunda multiescala nos estágios 2, 3 e 4 do decodificador.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "A validação usou dois datasets públicos humanos redimensionados para 256×256×3 (confirmado na p. 13): BUSI (780 imagens de US mamário; divisão primária 7:1,5:1,5) e TN3K (3.493 imagens de nódulos tireoidianos; divisão primária 8:1:1), avaliados em validação cruzada 5-fold com AdamW, batch size 16 e 200 épocas.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "No BUSI (5-fold CV), a CEA-Net alcançou Dice de 88,3 ± 0,5%, IoU de 79,2 ± 0,6%, Precision de 89,3 ± 0,5% e Recall de 87,8 ± 0,5%, superando U-Net (82,7 ± 0,6%), Swin-UNet (87,1 ± 0,5%), MedNeXt (87,4 ± 0,5%), USEANet (87,6 ± 0,5%) e Wave-GMS (87,9 ± 0,4%).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "No TN3K (5-fold CV), a CEA-Net atingiu Dice de 86,9 ± 0,4%, IoU de 77,0 ± 0,5%, Precision de 87,5 ± 0,6% e Recall de 86,4 ± 0,4%, apresentando queda entre domínios (BUSI para TN3K) de apenas 1,4 ponto percentual no Dice, contra 2,8 pontos percentuais da TransUNet.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "ponto": "Na avaliação de eficiência em RTX 3090 (batch = 1), a CEA-Net em modo nuvem puro atingiu 11,8 ms (85 FPS) e 89,4 ms em CPU i9-10900K; no Jetson Nano otimizado com TensorRT, alcançou 52,3 ms (19 FPS, 512 MB, 5,4 W) com batch = 1 e 367,8 ms (22 FPS, 2.015 MB, 8,3 W) com batch = 8.",
+     "pagina_pdf": 10,
+     "pagina_impressa": "10"
+    },
+    {
+     "ponto": "Na ablação progressiva no BUSI (Tabela 4), cada componente elevou o Dice: U-Net base 79,2 ± 0,9% (31,0 M) -> +Codificador leve 83,5 ± 0,7% (0,75 M) -> +Atenção 85,8 ± 0,6% (0,83 M) -> +Inferência dinâmica 87,1 ± 0,6% -> CEA-Net completo (com perda multiobjetivo e supervisão profunda) 88,3 ± 0,5%.",
+     "pagina_pdf": 10,
+     "pagina_impressa": "10"
+    },
+    {
+     "ponto": "No modo colaborativo nuvem-borda no BUSI (limiar θ = 0,7), 63,8% das amostras simples saíram na borda (Dice 88,9 ± 0,5%; 6,5 ms) e 36,2% das complexas foram à nuvem (Dice 84,2 ± 0,8%; 11,8 ms), resultando em Dice médio ponderado de 87,1 ± 0,6%, latência de 8,3 ms (120 FPS; −29,7% de latência com −1,2 p.p. de Dice vs. nuvem pura) e acurácia de roteamento de 91,2 ± 1,0%.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "11"
+    },
+    {
+     "ponto": "Em casos complexos roteados à nuvem, apenas o mapa intermediário do codificador (16×16×C4, cerca de 1/3 dos valores da entrada 256×256×3) é transmitido; os autores reconhecem que ruído severo pode degradar o escore de confiança (8,8% de rotas subótimas) e que privacidade e variação dinâmica de banda de rede permanecem limitações em aberto.",
+     "pagina_pdf": 13,
+     "pagina_impressa": "13"
+    }
+   ],
+   "como_usar": [
+    "Embasar a escolha de backbones leves (convoluções separáveis em profundidade + blocos residuais invertidos) e atenção canal-espacial de baixo custo de parâmetros no Artigo 3, argumentando que compressão arquitetural bem desenhada reduz risco de sobreajuste em casuísticas veterinárias restritas sem sacrificar bordas de baixo contraste.",
+    "Sustentar a adoção de funções de perda compostas (Dice + BCE + termo sensível a bordas + supervisão profunda) para lidar com o forte desbalanceamento fundo/objeto típico de glândulas adrenais felinas e parede vesical em imagens B-mode.",
+    "Discutir perspectivas futuras de implantação clínica (triagem em tempo real em ultrassom portátil/point-of-care veterinário) usando o conceito de inferência adaptativa por complexidade de imagem."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Situar redes leves com atenção canal-espacial e perda sensível a bordas como alternativa viável a arquiteturas pesadas (U-Net/Transformers) na segmentação de ultrassonografia sob ruído speckle e baixo contraste.",
+     "exemplo": "Na revisão de arquiteturas leves para US, contrapor a contagem de parâmetros e o desempenho da CEA-Net (0,83 M; 88,3% no BUSI e 86,9% no TN3K) frente a redes pesadas como TransUNet (105,3 M) e Swin-UNet (89,4 M), destacando o conflito acurácia-eficiência sob speckle e sombra acústica (pp. 2–3, 8–10).",
+     "paginas_pdf": [
+      2,
+      3,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar tecnicamente o uso de blocos leves, atenção canal-espacial econômica e função de perda combinada (Dice + BCE + fronteira) para estruturas pequenas e de bordas difusas em US abdominal felino.",
+     "exemplo": "Na justificativa da arquitetura e da função de perda do ramo de US, citar o racional de Li e Tan (2026) sobre o peso dominante da Dice loss contra desbalanceamento foreground-background e o ganho de +2,3 p.p. da atenção canal-espacial com apenas 0,08 M parâmetros extras (pp. 6–7, 10).",
+     "paginas_pdf": [
+      6,
+      7,
+      10
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir desdobramentos futuros de implantação em ultrassom portátil veterinário e limitações de roteamento sob ruído severo.",
+     "exemplo": "Ao discutir aplicabilidade clínica e trabalhos futuros do pipeline multimodal, apontar a inferência colaborativa nuvem-borda como horizonte para aparelhos portáteis (19 FPS em Jetson Nano; −29,7% de latência no modo colaborativo), ponderando a taxa de 8,8% de rotas subótimas sob ruído severo e a ausência de validação em órgãos felinos (pp. 10–11, 13).",
+     "paginas_pdf": [
+      10,
+      11,
+      13
+     ]
+    }
+   ],
+   "cuidados": [
+    "Validação restrita a dois datasets humanos públicos de mama (BUSI) e tireoide (TN3K); não há dados em medicina veterinária, felinos, bexiga urinária ou glândulas adrenais.",
+    "Na extração textual do PDF, equações inline e display aparecem como marcadores gráficos (inline-eq-IEq... e display-eq-Equ...), impossibilitando confirmar diretamente no texto extraído valores como taxa de aprendizado inicial/final, ângulo de rotação, kernels exatos e pesos λ da função de perda.",
+    "Há discrepância interna não explicada entre o Dice da U-Net no BUSI na Tabela 1 (82,7 ± 0,6%, p. 8) e o Dice da 'Baseline (U-Net Structure)' na ablação da Tabela 4 (79,2 ± 0,9%, p. 10).",
+    "O modelo resolve apenas segmentação unimodal 2D, sem fusão multimodal nem validação de transferência para classificação clínica; além disso, na Tabela 3 (p. 10), as latências do Jetson Nano aparecem posicionadas sob a coluna intitulada 'CPU Latency (ms)' apesar de o texto (p. 9) mencionar otimização com TensorRT."
+   ],
+   "dialoga_com": [
+    "N109",
+    "N121",
+    "N125",
+    "N127",
+    "N146"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento registrou pp. 15–16 como ausentes na extração anterior; no PDF completo conferido (16 páginas), pp. 15–16 contêm as referências 31–61, Author contributions, declaração de ausência de conflitos de interesse ('The authors declare no competing interests') e licença CC BY 4.0.",
+    "O fichamento não destacou a discrepância interna do artigo entre o Dice da U-Net no BUSI na Tabela 1 (82,7 ± 0,6%, p. 8) e o valor de 79,2 ± 0,9% para a U-Net baseline na Tabela 4 (p. 10)."
+   ],
+   "nao_confirmado": [
+    "Mês/dia exato de publicação (constam apenas Received: 2 February 2026; Accepted: 18 June 2026; ano 2026, pp. 1 e 14).",
+    "Valores numéricos de hiperparâmetros e equações renderizados como objetos gráficos (inline-eq/display-eq) no PDF: dimensões intermediárias exatas do codificador, tamanho do kernel na atenção espacial e no gradiente morfológico, ângulo de rotação no data augmentation, taxas de aprendizado inicial/final do AdamW e pesos λ1–λ4 da Eq. 3."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral extraído das 16 páginas físicas do PDF conferido; figuras e equações embutidas como gráficos (marcadores inline-eq/display-eq) não foram inspecionadas visualmente. Artigo útil no acervo do Artigo 3 como referência de arquitetura leve, atenção econômica e perda sensível a bordas em US.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/41598_2026_Article_59234.pdf",
+   "autor": "Li e Tan",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N119",
+   "referencia_curta": "Jiang et al. (2026)",
+   "titulo": "UltraSAM: A foundational medical ultrasound segmentation model with limited training data",
+   "tipo_estudo": "Estudo metodológico e experimental de adaptação de modelo fundacional (SAM ViT-B) para segmentação de ultrassonografia médica sob regime de poucos dados anotados, avaliado em 10 datasets públicos humanos (16.820 casos de 10 centros e múltiplos fabricantes) em quatro protocolos: validação interna, externa cross-center, zero-shot em 6 órgãos não vistos e eficiência de dados frente a modelos pré-treinados",
+   "paginas_pdf": 16,
+   "mapa_paginas": "p. 1–16 do PDF = p. 1–16 impressas em Expert Systems With Applications 299 (2026) 130223",
+   "relevancia": "alta",
+   "impressao": "Jiang et al. (2026) propõem o UltraSAM, uma adaptação eficiente em parâmetros do SAM (ViT-B) voltada especificamente para a física da ultrassonografia em cenários de escassez de anotações. Ao acoplar um ramo CNN no domínio da frequência (FFTConv), um injetor de atenção cruzada espacial-frequencial camada a camada (FFTI) e adaptadores LoRA (rank 4) em Q e V (17,37 M parâmetros treináveis, ~2,7% do SAM), o modelo é treinado com apenas centenas de amostras (780 imagens de treino no conjunto Mix de mama + tireoide) e supera 9 métodos específicos por tarefa e 6 modelos fundacionais baseados em SAM em validação interna, externa cross-center e zero-shot em seis órgãos não vistos (ganhos de +2,07% a +59,45% no Dice frente a variantes SAM). Para o Artigo 3 da tese (US de bexiga e adrenais em felinos com casuística hospitalar limitada), o estudo é altamente estratégico por duas razões complementares: primeiro, valida que PEFT/LoRA + domínio da frequência (FFT) mitiga ruído speckle e variações entre aparelhos com poucas centenas de máscaras; segundo, evidencia uma assimetria crucial de transferibilidade — ótimo desempenho zero-shot em estruturas com bordas geométricas claras (cabeça fetal 92,35%, rim 85,47%, análogo favorável à bexiga urinária), mas queda acentuada em alvos pequenos/de baixo contraste com alta divergência morfológica (tireoide zero-shot 39,24%, alerta direto para as glândulas adrenais felinas). Os principais limites são a ausência de dados veterinários, a dependência de prompt manual por ponto positivo, o alto custo de inferência do backbone ViT-B e pequenas inconsistências numéricas internas entre texto e tabelas.",
+   "pontos_principais": [
+    {
+     "ponto": "O UltraSAM parte do codificador ViT-B do SAM pré-treinado no SA-1B (mantendo prompt encoder e mask decoder) e introduz três módulos: ramo FFTConv (Transformada Rápida de Fourier seguida de bloco Conv-BN-ReLU e 3 estágios Conv 3×3 + max-pooling stride 2), injetor FFTI (cross-attention com features ViT como Query e FFT como Key/Value) e LoRA (rank r = 4 nas projeções Q e V), somando 17,37 M parâmetros treináveis (~2,7% dos 636,01 M do SAM e 43% dos 39,95 M do SAMUS).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "O treinamento emprega perda combinada de Dice + Binary Cross-Entropy, otimizador Adam (momentum 0,9, lr inicial 1e-4, batch size 8, 400 épocas) e simulação interativa com 1 prompt de ponto positivo amostrado aleatoriamente no foreground anotado.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "A avaliação reúne 16.820 casos de 10 centros em 10 datasets públicos humanos (Tabela 1): treino/validação/teste internos (6:2:2) em BUSI (388/129/130) e DDTI (392/132/132) e no combinado Mix (780/261/262); teste externo cross-center em Dataset B (163) e TN3k (3.493); e teste zero-shot em 6 órgãos não vistos — cabeça fetal HC (995), fígado CLUST (2.372), coração CAMUS (1.800), rim Kidney-US (488), próstata Micro-US (2.621) e tireoide TG3k (3.585).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "Na ablação em validação cruzada 5-fold (Tabela 2), cada módulo produziu ganho incremental: no Mix, o Dice subiu de 72,61 ± 4,28% (baseline) para 80,38 ± 0,96% (+CNN), 85,55 ± 2,97% (+FFTConv), 86,62 ± 3,08% (+FFTI) e 86,80 ± 3,25% (+LoRA, ganho total +14,19 p.p.); no BUSI alcançou 87,90 ± 4,68% (+4,24 p.p.) e no DDTI 89,76 ± 2,89% (+4,60 p.p.).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "No teste interno (Tabelas 3–4), treinado no Mix, o UltraSAM alcançou Dice de 79,85% (IoU 70,80%) no BUSI e 85,15% (IoU 75,72%) no DDTI; em transferência cruzada BUSI->DDTI, atingiu Dice de 62,06%, superando em 22,78 p.p. o melhor método específico por tarefa (UNet++, 39,28%).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "No teste externo cross-center com treino Mix (Tabelas 5–6), obteve Dice de 79,06% (IoU 69,69%) no Dataset B e 73,38% (IoU 62,13%) no TN3k (+6,15 p.p. acima do treino isolado em DDTI, 67,23%), superando os 9 modelos específicos e os 6 modelos baseados em SAM.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "ponto": "Na generalização zero-shot nos 6 órgãos não vistos (Tabelas 7–8), o UltraSAM atingiu Dice de 92,35% em cabeça fetal (HC), 73,39% em fígado (CLUST), 85,47% em rim (Kidney-US), 74,60% em coração (CAMUS), 74,31% em próstata (Micro-US) e 39,24% em tireoide (TG3k), com ganhos de +2,07% (fetal) a +59,45% (cardíaco) frente a modelos baseados em SAM.",
+     "pagina_pdf": 12,
+     "pagina_impressa": "12"
+    },
+    {
+     "ponto": "Comparado ao SAMUS pré-treinado em mais de 30.000 imagens de 6 órgãos (Tabela 9), o UltraSAM (usando cerca de 2% desse volume de treino) superou o SAMUS em cabeça fetal (92,35% vs. 89,60%), fígado (73,39% vs. 73,20%) e rim (85,47% vs. 77,81%), mas ficou abaixo em coração (74,60% vs. 83,37%), próstata (74,31% vs. 77,53%) e tireoide (39,24% vs. 89,86%).",
+     "pagina_pdf": 13,
+     "pagina_impressa": "13"
+    },
+    {
+     "ponto": "Os autores explicam a queda na tireoide zero-shot (39,24%) pelo baixo contraste de bordas e divergência morfológica com risco de transferência negativa, destacando que o treino misto multiorgânico (Mix) eleva a portabilidade de domínio.",
+     "pagina_pdf": 12,
+     "pagina_impressa": "12"
+    },
+    {
+     "ponto": "As limitações declaradas incluem dependência de prompt manual (sugerindo acoplar detectores leves como YOLO para triagem totalmente automática), desempenho subótimo em alvos de baixo contraste/alta variabilidade e tamanho elevado do modelo em tempo de inferência apesar da redução de parâmetros treináveis.",
+     "pagina_pdf": 15,
+     "pagina_impressa": "15"
+    }
+   ],
+   "como_usar": [
+    "Justificar no Artigo 3 a viabilidade de adaptar modelos fundacionais (SAM + LoRA + informações no domínio da frequência/FFT) em cenários veterinários com poucas centenas de imagens anotadas, onde o treinamento completo do zero ou em milhões de máscaras é inviável.",
+    "Embasar a estratégia de treinamento combinado (bexiga + adrenais, análogo ao Mix) e a decisão de não depender de zero-shot puro para as glândulas adrenais felinas, usando a queda na tireoide (39,24%) como evidência empírica de risco de transferência negativa em estruturas pequenas e de baixo contraste.",
+    "Fundamentar a necessidade de automação de prompts (ou comparação entre modelos prompt-based e modelos totalmente automáticos) caso o pipeline do Artigo 3 vise uso clínico sem clique manual."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Introdução",
+     "para_que": "Contextualizar os gargalos da segmentação ultrassonográfica (variabilidade interobservador, ruído speckle, heterogeneidade entre aparelhos e escassez de anotações) e o papel de modelos fundacionais adaptados à física do US.",
+     "exemplo": "Na introdução do Artigo 3, retomar os três obstáculos listados por Jiang et al. (2026) — baixa adaptabilidade interdomínio, custo proibitivo de anotação e queda cross-device/cross-center — e o porquê de extensões genéricas do SAM (MedSAM, SAM-Med2D) degradarem em US sem incorporar propriedades espectrais do sinal acústico (pp. 1–2).",
+     "paginas_pdf": [
+      1,
+      2
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Mapear estratégias de adaptação eficiente em parâmetros (PEFT/LoRA) e fusão espacial-frequencial (FFT) para segmentação de US com dados limitados.",
+     "exemplo": "Na revisão sobre modelos fundacionais em US, comparar o UltraSAM (Jiang et al., 2026 — 17,37 M parâmetros treináveis via LoRA r=4 + FFTConv/FFTI, treinável com centenas de amostras) com modelos treinados em larga escala (MedSAM, SAM-Med2D, SAMUS) e diferenciar explicitamente este trabalho do homônimo Ultrasam de Meyer et al. (2025) (pp. 3–6, 12–13).",
+     "paginas_pdf": [
+      3,
+      4,
+      5,
+      6,
+      12,
+      13
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Sustentar escolhas de protocolo de adaptação com poucos dados (PEFT/LoRA, treinamento conjunto de múltiplas estruturas e perda Dice + BCE) e critérios de avaliação cross-domain.",
+     "exemplo": "Ao desenhar o protocolo experimental do ramo de US do Artigo 3, referenciar o ganho do treinamento conjunto Mix (+6,15 p.p. no teste externo TN3k frente ao treino em órgão único) e a lógica de usar características de frequência (FFT) para amortecer variações de equipamento/speckle (pp. 4–6, 9, 13–14).",
+     "paginas_pdf": [
+      4,
+      5,
+      6,
+      9,
+      13,
+      14
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Interpretar diferenças de desempenho esperadas entre bexiga urinária (alto contraste luminal) e glândulas adrenais felinas (pequenas e de baixo contraste), além da questão do prompt manual.",
+     "exemplo": "Na discussão dos resultados de segmentação do Artigo 3, usar o contraste zero-shot do UltraSAM entre cabeça fetal/rim (92,35%/85,47%) e tireoide (39,24%) para discutir transferência positiva vs. negativa e justificar por que estruturas diminutas de baixo contraste exigem ajuste fino específico no domínio felino e geração automática de prompts ou redes sem prompt (pp. 12, 14–15).",
+     "paginas_pdf": [
+      12,
+      14,
+      15
+     ]
+    }
+   ],
+   "cuidados": [
+    "O estudo é 100% baseado em ultrassonografia humana; não inclui dados veterinários, felinos, bexiga urinária nem glândulas adrenais.",
+    "Há contradições numéricas internas no artigo: a média Dice zero-shot nos 6 órgãos é citada como 73,23% na p. 10 (valor coerente com a média aritmética das Tabelas 7–8) e como 76,70% na p. 12; o Dice do rim aparece como 85,48% no texto (p. 11) vs. 85,47% nas Tabelas 7–9; o do coração como 74,61% (p. 11) vs. 74,60% nas Tabelas 7–9; e o tamanho do treino Mix é 780 imagens na Tabela 1 (p. 6) vs. 'approximately 600 annotations' na p. 13.",
+    "Inconsistência metodológica descritiva: a p. 6 afirma que apenas FFTI e LoRA são atualizados durante o treino (congelando o resto), enquanto a p. 4 descreve o FFTConv como um ramo CNN treinável.",
+    "Requer prompt de ponto positivo por imagem na inferência (não é totalmente automático) e mantém o custo total de parâmetros do ViT-B em inferência; além disso, deve ser explicitamente diferenciado do modelo homônimo 'Ultrasam' de Meyer et al. (2025), citado na p. 3."
+   ],
+   "dialoga_com": [
+    "N104",
+    "N105",
+    "N113",
+    "N116",
+    "N123",
+    "N141",
+    "N143",
+    "N148"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento indicava p. 16 ausente no recorte extraído; no PDF completo conferido (16 páginas), a p. 16 contém o restante da lista de referências (van den Heuvel et al., 2018 até Zhou et al., 2018).",
+    "O fichamento registrou corretamente as divergências internas de Rim, Coração e média zero-shot, bem como a menção a '~600 anotações' vs. 780 imagens no Mix; adiciona-se que na p. 14 há ainda um parágrafo de discussão quase duplicado sobre inferência em tempo real e uso em dispositivos portáteis."
+   ],
+   "nao_confirmado": [
+    "Link público de código-fonte/repositório (não consta no PDF; a seção Data availability na p. 15 informa apenas 'Data will be made available on request').",
+    "Número total de parâmetros em inferência e latência/FPS medidos em hardware (os autores mencionam 'real-time inference' e 'relatively large' inference-time parameter size nas pp. 14–15, mas não reportam medições de tempo de inferência ou FLOPs)."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral das 16 páginas físicas do PDF conferido; figuras qualitativas (Figs. 1–10) não inspecionadas visualmente. Referência-chave no acervo do Artigo 3 para adaptação de modelos fundacionais em US com poucos dados.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/A foundational medical ultrasound segmentation model with.pdf",
+   "autor": "Jiang et al.",
+   "ano": "2026"
+  },
+  {
    "codigo": "N12",
    "como_usar": [
     "Usar apenas como referência comparada de medicina humana (IC/BPS) para ilustrar o estado atual da discussão sobre mecanismos inflamatórios (barreira de GAG, piroptose, mastócitos, inflamação neurogênica e citocinas IL-1β, IL-6 e TNF-α), sempre acompanhado de fontes primárias felinas de FIC/Síndrome de Pandora.",
@@ -10686,6 +12945,1199 @@ window.DADOS_LEITURA_COMENTADA = {
    "grupo": "B",
    "arquivo": "PDF/Síndrome CIF/biomolecules-16-00138-v2.pdf",
    "autor": "Xiao et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N120",
+   "referencia_curta": "Vega et al. (2025)",
+   "titulo": "A wall tracking method to estimate ejection fraction from the parasternal long axis view in point of care ultrasound",
+   "tipo_estudo": "Estudo de desenvolvimento e validação diagnóstica clínica de um método automatizado de rastreamento parietal em ecocardiografia POCUS (janela PLAX) em 613 pacientes humanos adultos (coorte prospectiva n = 172 + coorte retrospectiva multicêntrica n = 441 de 12 clínicas, além de n = 40 clipes segregados para calibração), utilizando o software comercial ExoAI 2.1.0",
+   "paginas_pdf": 8,
+   "mapa_paginas": "p. 1–8 do PDF = p. 1–8 impressas em WFUMB Ultrasound Open 3 (2025) 100097",
+   "relevancia": "baixa",
+   "impressao": "Vega et al. (2025) propõem um método automatizado para estimar a fração de ejeção do ventrículo esquerdo (LVEF) a partir da janela paraesternal eixo longo (PLAX) em POCUS, substituindo medidas lineares únicas (Teichholz) pelo rastreamento completo das paredes visíveis ao longo do ciclo cardíaco e cálculo do encurtamento fracional em três seções, convertido por regressão linear empírica calibrada em 40 exames. Em 613 pacientes humanos adultos, o método atingiu RMSE de 8,9% e R = 0,78 (superando Teichholz: RMSE 11,9%, R = 0,69, p < 0,01) e acurácia de 85% para EF < 30% e 87% para EF < 50%, desempenho comparável ao de janelas apicais únicas (A2C e A4C). Para o Artigo 3 da tese (US de bexiga e adrenais em felinos), a transferência técnica direta é baixa, pois trata-se de ecocardiografia humana apoiada em software comercial fechado (ExoAI 2.1.0, sem divulgação da arquitetura da rede neural nem métricas de segmentação como Dice/IoU, com forte conflito de interesse industrial). Ainda assim, o artigo oferece um argumento conceitual útil: em vez de redes end-to-end opacas, segmentar explicitamente o contorno anatômico, calibrar medidas de pixel para centímetros e amostrar múltiplas seções ao longo da parede produz biomarcadores geométricos auditáveis e mais robustos a alterações parietais heterogêneas — lógica análoga à medição multiponto da parede vesical e dos polos adrenais.",
+   "pontos_principais": [
+    {
+     "ponto": "Os autores criticam algoritmos de deep learning ponta a ponta (end-to-end) que preveem LVEF sem segmentar ou medir estruturas anatômicas por carecerem de explicabilidade clínica, dificultando verificar quando a predição está correta.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "ponto": "A avaliação utilizou duas coortes humanas adultas totalizando 613 pacientes (Tabela 1): Dataset 1 prospectivo (n = 172; idade média 65,4 ± 13,6 anos; LVEF padrão-ouro 37,5 ± 13,1%; adquiridos com Phillips Lumify S4-1 ou Exo Iris) e Dataset 2 retrospectivo multicêntrico de 12 clínicas em Edmonton (n = 441; idade média 67,3 ± 15,3 anos; LVEF 45,1 ± 8,8%).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "ponto": "O método transforma as medições do espaço de pixels para centímetros (permitindo uso em diferentes profundidades), rastreia toda a porção visível da parede ventricular no clipe, divide os calipers em três seções e calcula o encurtamento fracional (FS1, FS2, FS3) entre diástole e sístole finais, obtendo uma métrica adimensional.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "ponto": "Os coeficientes da equação linear empírica (EF = 36,75*FS1 + 88,48*FS2 + 26,013*FS3 + 3,74) foram calibrados em 40 clipes PLAX segregados (anotação manual em 10%–20% dos quadros com rastreamento pelo ExoAI 2.1.0), alcançando R = 0,95 no ajuste; na avaliação principal, o ExoAI operou de forma totalmente automatizada.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Para lidar com desbalanceamento de classes na classificação binária (EF < 30% e EF < 50%), os autores aplicaram bootstrapping de 1.000 iterações sorteando 62 instâncias por classe (tamanho amostral mínimo calculado para IC 95% e margem de erro 0,1) e teste de McNemar.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Na avaliação contínua (Tabela 2), PLAX 3 seções (n = 398) obteve RMSE de 8,9%, viés de −2,3%, DP de 8,6% e R = 0,78, superando significativamente PLAX Teichholz (n = 398; RMSE 11,9%, viés 5,8%, DP 10,4%, R = 0,69; p < 0,01) e aproximando-se de Apical 2 (n = 433; RMSE 8,5%, R = 0,78) e Apical 4 (n = 547; RMSE 8,1%, R = 0,73).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Na classificação de disfunção grave (EF < 30%, Tabela 3), PLAX 3 seções atingiu acurácia de 85%, especificidade de 86%, sensibilidade de 81% e VPN de 90%, contra 80%, 96%, 48% e 79% no Teichholz; para EF < 50%, alcançou acurácia de 87%, especificidade de 71%, sensibilidade de 95% e VPN de 88%, contra 80%, 82%, 79% e 66% no Teichholz (p < 0,01 no teste de McNemar).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Cinco dos oito autores (incluindo primeiro autor e autor sênior) declaram vínculo empregatício e suporte financeiro da Exo Imaging, Inc., fabricante do software ExoAI e do aparelho Exo Iris utilizados no estudo.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    }
+   ],
+   "como_usar": [
+    "Reforçar no Artigo 3 o argumento de explicabilidade clínica: priorizar segmentação anatômica explícita seguida de extração de medidas geométricas auditáveis em múltiplas seções (em vez de caixas-pretas end-to-end) para parede vesical e glândulas adrenais felinas.",
+    "Embasar a necessidade prática de conversão explícita de pixels para centímetros na etapa de morfometria ultrassonográfica para garantir comparabilidade entre exames com diferentes profundidades e transdutores."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar a separação entre segmentação anatômica explícita e extração morfométrica calibrada em centímetros (medição multiponto em vez de medida linear única).",
+     "exemplo": "Na justificativa do pipeline de pós-processamento morfométrico do Artigo 3, citar Vega et al. (2025) para argumentar contra modelos puramente end-to-end não explicáveis e defender a conversão pixel->cm associada à amostragem em múltiplas seções da parede anatômica (pp. 2–3, 6).",
+     "paginas_pdf": [
+      2,
+      3,
+      6
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir o valor de biomarcadores geométricos interpretáveis e a dependência do desempenho final em relação à qualidade de aquisição e da etapa de segmentação.",
+     "exemplo": "Na discussão do Artigo 3, retomar a limitação reconhecida por Vega et al. (2025) de que o desempenho morfométrico depende diretamente do alinhamento correto do plano ultrassonográfico e da precisão do modelo de segmentação subjacente (p. 7).",
+     "paginas_pdf": [
+      6,
+      7
+     ]
+    }
+   ],
+   "cuidados": [
+    "Domínio totalmente distinto (ecocardiografia humana de função sistólica em adultos com idade média ~66 anos); não há dados em veterinária, felinos, bexiga ou adrenais.",
+    "Forte conflito de interesse comercial: cinco dos oito autores são funcionários da Exo Imaging, Inc., que financiou o estudo e a publicação; o algoritmo central (ExoAI 2.1.0) é proprietário e fechado, sem descrição da arquitetura neural, perda, treino ou métricas de segmentação (Dice/IoU).",
+    "Inconsistência textual interna: na p. 4 o texto relata faixas de acurácia de 80%–85% para casos anormais e 80%–87% para gravemente anormais, invertendo o que consta na Tabela 3 (p. 5: 80%–85% para EF < 30% [gravemente anormal] e 80%–87% para EF < 50% [anormal]).",
+    "Divergência não explicada no número de clipes PLAX: a soma das duas coortes descritas na p. 2 é 412 clipes PLAX (143 + 269), mas a Tabela 2 (p. 5) avalia 398 imagens PLAX."
+   ],
+   "dialoga_com": [
+    "N123",
+    "N127",
+    "N130",
+    "N134"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento registrou p. 8 do PDF como ausente na extração anterior; no PDF completo conferido (8 páginas), a p. 8 contém as referências [15]–[35] (confirmando os dados completos de Vega et al., 2024 [22], Vega et al., 2025 [27], Teichholz 1976 [29], Quiñones 1981 [28], entre outras)."
+   ],
+   "nao_confirmado": [
+    "Arquitetura interna da rede neural de segmentação/rastreamento do software comercial ExoAI 2.1.0, função de perda e métricas de acurácia de contorno (Dice/IoU) (não informados no PDF).",
+    "Motivo da redução de 412 clipes PLAX descritos na Seção 2.1 (143 + 269, p. 2) para 398 clipes PLAX reportados na Tabela 2 (p. 5)."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral das 8 páginas físicas do PDF conferido; figuras (Figs. 1–5) não inspecionadas visualmente. Artigo de relevância secundária no acervo do Artigo 3, aproveitável principalmente pelo argumento de explicabilidade geométrica pós-segmentação.",
+   "grupo": "C",
+   "arquivo": "PDF/Artigo 3 US/A-wall-tracking-method-to-estimate-ejection-fraction-from-th_2025_WFUMB-Ultr.pdf",
+   "autor": "Vega et al.",
+   "ano": "2025"
+  },
+  {
+   "codigo": "N121",
+   "referencia_curta": "Song, Guler e Chandrakasan (2026)",
+   "titulo": "A 23-µJ-per-Frame All-on-Chip TinyML U-Net Processor for Real-Time Autonomous Image Segmentation in Miniaturized Ultrasound Devices",
+   "tipo_estudo": "Estudo de engenharia de hardware/co-design algoritmo-hardware (ASIC CMOS 28 nm, 0,81 mm²) com exploração do espaço de projeto (DSE em 9.390 configurações), simulação pós-síntese e validação em silício para U-Net binarizada de precisão mista (46 camadas, entrada 128×128), validada em dois datasets clínicos humanos de US (bexiga: 741 imagens de 434 pacientes; cabeça fetal: 999 imagens)",
+   "paginas_pdf": 11,
+   "mapa_paginas": "p. 1–11 do PDF = p. 540–550 impressas em IEEE Transactions on Biomedical Circuits and Systems, vol. 20, no. 4, ago. 2026",
+   "relevancia": "média",
+   "impressao": "Song, Guler e Chandrakasan (2026) apresentam o primeiro processador ASIC U-Net totalmente integrado em chip (0,81 mm² em CMOS 28 nm, 128 kB de SRAM, sem memória externa) dedicado à segmentação ultrassonográfica autônoma em tempo real para adesivos/sondas miniaturizadas alimentadas por bateria. Combinando caminhos de precisão mista (convoluções binárias com primeira camada e skip connections de 4 bits), DSE sistemática (9.390 pontos), formato de memória intercalado, reuso de halo, fusão de camadas em hardware (3,16× menos pico de memória) e compressão sem perdas (1,38×, totalizando 4,36× de redução), o chip executa uma U-Net de 46 camadas em imagens 128×128 a 13,4 fps consumindo 23,0 µJ/quadro (ou 21,5 fps a 26,7 µJ/quadro), com autonomia estimada de 188 a 362 dias em bateria moeda de 745 mWh. Para o Artigo 3 da tese, o ponto de conexão mais forte é a validação direta em segmentação de bexiga urinária em planos sagital e transverso (Dice de 85,2%, queda de apenas 3,0% frente ao ponto flutuante) para estimativa volumétrica pelo método da dupla área, além de demonstrar que manter maior precisão nas skip connections (4 bits) é crucial para preservar acurácia clínica em U-Nets ultracompactas. Os limites para a tese são claros: trata-se primordialmente de um trabalho de circuitos integrados em humanos, dependente do modelo algorítmico prévio dos mesmos autores (Song et al., 2023 [15]), e a resolução reduzida (128×128) com binarização provavelmente seria arriscada para estruturas milimétricas de baixo contraste como as glândulas adrenais felinas.",
+   "pontos_principais": [
+    {
+     "ponto": "Os autores quantificam o gargalo energético de adesivos ultrassonográficos vestíveis: a aquisição de um quadro consome ~45 µJ (ASIC de 0,66 mW/elemento, 32 canais, 15 cm), enquanto aceleradores convencionais de segmentação consomem ~5 mJ/quadro (mais de 100× acima da aquisição) e aceleradores BNN de classificação sofrem severa subutilização em camadas depthwise/pointwise (3,125% em [14] e 1,6% em [16]).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "541"
+    },
+    {
+     "ponto": "A arquitetura adota precisão mista em uma U-Net de 46 camadas: convoluções binárias (±1) acopladas a primeira camada de 4 bits, skip connections (SCs) de 4 bits, BatchNorm explícito (não absorvível em pesos binários) e PReLU, preservando detalhes espaciais finos essenciais à acurácia médica.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "544"
+    },
+    {
+     "ponto": "A validação clínica utilizou dois conjuntos humanos de US (p. 3): bexiga urinária (741 imagens sagitais e transversas de 434 pacientes, anotadas por 5 médicos; separação por paciente com 74 pares no teste e 80–20 no restante; estimativa de volume pelo método da dupla área) e cabeça fetal (999 imagens abertas; 138 no teste e 80–20 no treino/validação).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "542"
+    },
+    {
+     "ponto": "A exploração do espaço de projeto (DSE) avaliou 9.390 configurações (buffer total <= 4 kbits), identificando 276 pontos Pareto-ótimos (alocações subótimas incorrem em até 7× mais acessos à SRAM e 5× maior latência em 1 kbit) e selecionando 8 PEs com 880 bits totais de registradores e 128 kB de SRAM on-chip (64 kB instruções/parâmetros + 4×16 kB feature maps/SCs).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "543"
+    },
+    {
+     "ponto": "Cada unidade MAC processa 16 entradas binárias × 16 pesos binários por ciclo, alcançando 56,3% (9/16) de utilização em camadas depthwise 3×3 e 100% em camadas pointwise (múltiplos de 16).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "543"
+    },
+    {
+     "ponto": "A fusão de operações no datapath das skip connections (CAVG: −5× acessos; pooling espacial: −9× acessos; upsampling: −5× acessos) reduz o pico de memória on-chip em 3,16×, e a compressão diferencial sem perdas (compatível com PReLU) adiciona redução de 1,38× (4,36× no total), eliminando completamente memória DRAM externa.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "546"
+    },
+    {
+     "ponto": "Em simulação pós-síntese (40 MHz), o reuso de halo adiciona 0,8% de sobrecarga mas reduz 2,0% da energia total; o formato de memória intercalado (reordenação dinâmica entre camadas DW e PW) adiciona 1,2% de sobrecarga e evita um aumento de 137% (2,37×) no consumo energético da carga de trabalho.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "547"
+    },
+    {
+     "ponto": "Na acurácia de segmentação (entrada 128×128), o modelo binarizado atingiu Dice de 85,2% na bexiga (−3,0% frente à linha de base em ponto flutuante) e acurácia de 91,5% na cabeça fetal (−4,5% no Dice frente ao ponto flutuante).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "547"
+    },
+    {
+     "ponto": "Nas medições em silício (chip 0,81 mm² em 28 nm CMOS, Tabela II), o processador operou a 13,4 fps com 23,0 µJ/quadro (310 µW ativos; 85,2 µW em repouso; 0,60 V; 25 MHz) no modo Energy-Efficient e a 21,5 fps com 26,7 µJ/quadro (575 µW ativos; 165 µW em repouso; 0,69 V; 40 MHz) no modo High-Throughput — 3,7× mais eficiente energeticamente que classificadores BNN [16].",
+     "pagina_pdf": 9,
+     "pagina_impressa": "548"
+    },
+    {
+     "ponto": "Com bateria moeda de 745 mWh (incluindo SPI Flash na inicialização), a autonomia estimada chega a 188 dias em monitoramento contínuo a 21,5 fps ou 362 dias em monitoramento intermitente de bexiga (2 inferências a cada 10 minutos).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "548"
+    }
+   ],
+   "como_usar": [
+    "Referenciar no Artigo 3 a fronteira tecnológica de TinyML/edge AI aplicada especificamente à segmentação ultrassonográfica de bexiga em planos sagital e transverso (Dice 85,2% em 128×128), reforçando a viabilidade futura de monitoramento vesical autônomo e privado em dispositivos portáteis.",
+    "Embasar a discussão sobre trade-offs de compressão/precisão mista: manter maior precisão nas skip connections é decisivo para preservar bordas anatômicas em U-Nets leves, enquanto binarização extrema e baixa resolução (128×128) impõem perdas (3,0%–4,5% no Dice) potencialmente críticas para órgãos diminutos como adrenais felinas."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Demonstrar o avanço de arquiteturas U-Net compactas e quantizadas/binarizadas aplicadas à segmentação vesical em tempo real e processamento on-device.",
+     "exemplo": "Na revisão sobre segmentação vesical e eficiência computacional em US, citar Song, Guler e Chandrakasan (2026) como marco de co-design U-Net/hardware (46 camadas, skip connections de 4 bits, Dice 85,2% na bexiga em planos sagital/transverso a 13,4–21,5 fps e 23 µJ/quadro), destacando a superação da dependência de nuvem (pp. 1–3, 8–9).",
+     "paginas_pdf": [
+      1,
+      2,
+      3,
+      8,
+      9
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Contrastar a viabilidade de modelos ultracompactos para bexiga urinária com os riscos de perda de resolução/precisão para estruturas milimétricas como glândulas adrenais felinas, além de projetar desdobramentos em sondas portáteis.",
+     "exemplo": "Na discussão do Artigo 3, ponderar que embora uma U-Net binarizada 128×128 retenha Dice de 85,2% na bexiga humana (−3,0% vs. ponto flutuante), a queda de 3,0%–4,5% pela binarização e a resolução reduzida desaconselham quantização extrema quando o alvo inclui glândulas adrenais felinas de poucos milímetros; apontar ainda o processamento on-probe como perspectiva futura (pp. 3, 8–10).",
+     "paginas_pdf": [
+      3,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Ilustrar a convergência entre sensores biomédicos miniaturizados/vestíveis e IA embarcada (TinyML) para monitoramento contínuo não invasivo do trato urinário.",
+     "exemplo": "No eixo tecnológico da Qualificação (Núcleo 2), apresentar o processador de Song et al. (2026) como evidência de que o monitoramento vesical ultrassonográfico autônomo em tempo real já alcança escala de microjoules (23 µJ/quadro; até 362 dias em bateria moeda), reforçando o horizonte de monitoramento contínuo não invasivo em saúde (pp. 1–2, 9–10).",
+     "paginas_pdf": [
+      1,
+      2,
+      9,
+      10
+     ]
+    }
+   ],
+   "cuidados": [
+    "Artigo primariamente de engenharia de circuitos integrados (ASIC CMOS 28 nm), e não de desenvolvimento algorítmico clínico; o modelo U-Net binarizado e a validação clínica de volume vesical provêm da referência anterior [15] (Song et al., 2023, Scientific Reports).",
+    "Validação restrita a dois datasets humanos (bexiga e cabeça fetal); não há dados em medicina veterinária, felinos ou glândulas adrenais.",
+    "A binarização reduziu o Dice em 3,0% na bexiga e 4,5% na cabeça fetal em entrada 128×128; além disso, a seleção automática de quadros foi deixada fora do escopo do trabalho (p. 3).",
+    "Na extração textual do PDF, o conteúdo numérico da Tabela I (p. 9 / p. 548 impressa, comparação detalhada com aceleradores prévios) está inserido como gráfico/imagem e não aparece como texto legível."
+   ],
+   "dialoga_com": [
+    "N118",
+    "N125",
+    "N127",
+    "N139",
+    "N149"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento marcou a p. 11 do PDF (p. 550 impressa) e a lista de referências [1]–[29] como ausentes na extração anterior; no PDF completo conferido (11 páginas), a p. 10 (p. 549 impressa) contém integralmente as referências [1]–[29] (incluindo Song et al., 2023 [15], Sci. Rep. 13:16450) e a p. 11 (p. 550 impressa) contém as biografias dos autores, confirmando o intervalo impresso p. 540–550."
+   ],
+   "nao_confirmado": [
+    "Valores numéricos completos das linhas e colunas da Tabela I (p. 9 do PDF / p. 548 impressa), que está embutida como imagem sem camada de texto no PDF."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral das 11 páginas físicas do PDF conferido; figuras (Figs. 1–13) e Tabela I (imagem na p. 9) não inspecionadas visualmente. Referência importante no acervo do Artigo 3 para TinyML e segmentação vesical em tempo real.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/A_23-J-per-Frame_All-on-Chip_TinyML_U-Net_Processor_for_Real-Time_Autonomous_Image_Segmentation_in_Miniaturized_Ultrasound_Devices.pdf",
+   "autor": "Song, Guler e Chandrakasan",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N122",
+   "referencia_curta": "Xu et al. (2025)",
+   "titulo": "MS-UMamba: An Improved Vision Mamba Unet for Fetal Abdominal Medical Image Segmentation",
+   "tipo_estudo": "Preprint (arXiv:2506.12441v1) de estudo metodológico/experimental computacional propondo rede híbrida CNN–Vision Mamba (MS-UMamba) para segmentação semântica multiclasse (6 estruturas anatômicas) em dataset hospitalar privado de 696 imagens de ultrassonografia abdominal fetal humana (14–28 semanas gestacionais), com comparação contra 6 baselines e estudo de ablação",
+   "paginas_pdf": 14,
+   "mapa_paginas": "p. 1 do PDF sem numeração impressa; p. 2–14 do PDF = p. 2–14 impressas (arXiv:2506.12441v1 [cs.CV], 14 Jun 2025)",
+   "relevancia": "média",
+   "impressao": "Xu et al. (2025) propõem a MS-UMamba, uma arquitetura híbrida CNN–Vision Mamba em formato U que combina um bloco de ramo duplo com atenção de Monte Carlo no ramo convolucional (SS-MCAT-SSM) e um módulo de fusão dinâmica multiescala com atenção espacial e de canal nas skip connections (ADFF), otimizada com Focal Loss + Dice Loss. Em um conjunto privado de 696 imagens de ultrassonografia abdominal fetal (6 estruturas), o modelo atingiu mIoU de 67,62% e mDC de 79,82%, superando VM-UNet (+1,97% mIoU; +1,54% mDC), Swin-Transformer, DeepLabv3+, SegMenter, Segformer e UperNet. Para o Artigo 3 da tese (US abdominal felino de bexiga e adrenais), o estudo tem valor conceitual moderado: os três desafios listados (bordas borradas/ambíguas, sobreposição entre órgãos adjacentes e estruturas pequenas de morfologia variável) espelham o cenário abdominal felino, e a ablação mostra que uma fusão ingênua nas skip connections (DFF) pode derrubar o desempenho (mIoU 53,54%), exigindo fusão ponderada por atenção (ADFF). Contudo, trata-se de um preprint com lacunas severas de reprodutibilidade (ausência de hiperparâmetros de treino, contagem de parâmetros, FLOPs, latência, testes estatísticos e definição das siglas das estruturas) e uma contradição interna direta entre a Introdução e a Conclusão, onde os autores admitem explicitamente desempenho fraco em estruturas anatômicas pequenas e modelo muito pesado — alerta importante contra a adoção direta para as glândulas adrenais felinas.",
+   "pontos_principais": [
+    {
+     "ponto": "Os autores sistematizam três gargalos da segmentação multiclasse em ultrassonografia abdominal: ambiguidade, borramento e deformação das bordas; sobreposição completa de pixels entre órgãos adjacentes; e estruturas pequenas e altamente semelhantes com grande variação de tamanho, posição e forma.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "ponto": "A arquitetura MS-UMamba emprega Patch Embedding (H/4 × W/4 × 96), codificador de 4 estágios (3 blocos SS-MCAT-SSM + patch merging por estágio), decodificador de 4 estágios (2 módulos VSS + patch expanding por estágio), módulos ADFF nas skip connections e projeção final por convolução 1×1.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "O bloco SS-MCAT-SSM divide os canais ao meio (channel-split), processando metade em um ramo CNN com McatBottleneck (Conv 1×1, atenção de Monte Carlo Am, Conv 3×3, Conv 1×1 e conexão residual) e metade em um ramo Mamba, recombinados via channel-concat e channel-shuffle.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "O módulo ADFF (Attention-Based Dynamic Feature Fusion) integra um ramo de atenção espacial (soma de Conv 1×1 do encoder e decoder + Sigmoid) com um ramo de atenção de canal (concatenação, BatchNorm, Global Average + Global Max Pooling, MLP compartilhado e Sigmoid) multiplicados elemento a elemento.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "A função de perda combina Focal Loss e Dice Loss para mitigar desbalanceamento de amostras, sobreposição anatômica e alvos pequenos, mas sem informar no texto os pesos entre os termos nem os hiperparâmetros α e γ.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "O conjunto de dados é privado (Shenzhen Maternal and Child Health Hospital), composto por 696 imagens de US abdominal fetal (14–28 semanas gestacionais) com 6 estruturas anotadas (SP, SL, AW, LV, ST, UV&PV); o treinamento utilizou 4 GPUs NVIDIA RTX 3090 com data augmentation (espelhamento horizontal p = 0,5, escala aleatória, padding cinza e transformações de cor).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "Na comparação quantitativa (Tabela 2), a MS-UMamba obteve mIoU de 67,62%, mDC de 79,82%, mSE de 84,78%, mSP de 99,31% e mPRE de 76,11%, superando VM-UNet (65,65% mIoU; 78,28% mDC), Swin-Transformer (65,29% / 77,75%), DeepLabv3+ (64,25% / 76,96%), SegMenter (64,36% / 76,90%), Segformer (62,56% / 75,69%) e UperNet (61,15% / 74,13%).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "ponto": "Na análise por estrutura (Tabela 3), o melhor desempenho ocorreu na estrutura maior LV (IoU 77,17%; DC 87,12%; SE 90,77%), enquanto estruturas menores tiveram desempenho substancialmente inferior: SL (IoU 51,89%; DC 68,33%; PRE 60,28%) e UV (IoU 55,03%; DC 70,99%; PRE 61,36%).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "ponto": "Na ablação sobre VM-UNet (Tabela 4), adicionar apenas MCAT elevou o mIoU/mDC para 66,84%/79,20% e apenas ADFF para 66,72%/79,10%, enquanto o módulo DFF básico causou queda severa (mIoU 53,54%; mDC 66,98%); a combinação MCAT + ADFF atingiu 67,62%/79,82%.",
+     "pagina_pdf": 10,
+     "pagina_impressa": "10"
+    },
+    {
+     "ponto": "Na Conclusão, os autores reconhecem explicitamente três limitações: desempenho ruim na segmentação de estruturas anatômicas pequenas, escassez severa de amostras e quantidade de parâmetros e profundidade muito elevadas, apontando aprendizado semi-supervisionado e técnicas lightweight como trabalhos futuros.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "11"
+    }
+   ],
+   "como_usar": [
+    "Posicionar híbridos CNN–Mamba com fusão multiescala por atenção (como MS-UMamba) na revisão de arquiteturas para US abdominal multiclasse do Artigo 3, mostrando o ganho sobre Vision Mamba puro (VM-UNet) e o risco de fusões mal calibradas nas skip connections (queda do DFF).",
+    "Utilizar a própria limitação admitida pelos autores (baixo desempenho em estruturas pequenas + modelo muito pesado) para justificar por que arquiteturas Mamba pesadas exigem cautela e métricas de borda dedicadas ao segmentar glândulas adrenais felinas."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Contextualizar a família de modelos híbridos CNN–Mamba em ultrassonografia abdominal multiclasse e contrastar seus ganhos e gargalos com CNNs, Transformers e redes leves.",
+     "exemplo": "Na revisão arquitetural do Artigo 3, apresentar a MS-UMamba (Xu et al., 2025) como exemplo de híbrido CNN–Mamba com atenção multiescala nas skip connections (ADFF) que supera o VM-UNet em US abdominal multiclasse (+1,97% mIoU; +1,54% mDC), mas destacando a queda de desempenho nas estruturas menores SL e UV (DC 68,33% e 70,99%) e o elevado custo paramétrico admitido pelos autores (pp. 2, 9–11).",
+     "paginas_pdf": [
+      2,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar o desenho cuidadoso das skip connections e o uso combinado de Focal + Dice Loss em segmentação de US com bordas borradas e desbalanceamento de classe.",
+     "exemplo": "Ao fundamentar a função de perda e o desenho de fusão de características do ramo de US, citar a combinação Focal + Dice Loss (p. 7) e o resultado de ablação de Xu et al. (2025) mostrando que a fusão dinâmica sem atenção de canal otimizada (DFF) degrada fortemente o mIoU (53,54% vs. 67,62% com ADFF, p. 10).",
+     "paginas_pdf": [
+      6,
+      7,
+      10
+     ]
+    }
+   ],
+   "cuidados": [
+    "Trata-se de preprint no arXiv (14 jun. 2025) sem revisão por pares confirmada, avaliado apenas em um conjunto privado humano de 696 imagens de único hospital (sem validação externa, sem dados veterinários, sem bexiga ou adrenais).",
+    "Contradição interna direta: na p. 2 os autores afirmam que a MS-UMamba exibe desempenho notável 'particularly in the segmentation of small targets', mas na Conclusão (p. 11) admitem literalmente 'poor performance in segmenting small anatomical structures'.",
+    "Inconsistências numéricas e de relato: (a) texto da p. 9 relata mSP 99,30% e mPRE 76,09%, enquanto as Tabelas 2 (p. 9) e 4 (p. 10) trazem 99,31% e 76,11%; (b) na Tabela 1 (p. 8), a soma Treino+Validação+Teste excede as 696 imagens declaradas em cinco das seis classes (SP = 888, SL = 719, AW = 788, LV = 782, UV&PV = 784; apenas ST = 696) sem explicação.",
+    "Baixa reprodutibilidade: não informa resolução de entrada, otimizador, taxa de aprendizado, batch size, número de épocas, pesos da perda, contagem de parâmetros, FLOPs, latência, testes de significância estatística nem o significado por extenso das siglas SL, AW, LV, ST e UV&PV para esse dataset."
+   ],
+   "dialoga_com": [
+    "N128",
+    "N136",
+    "N137",
+    "N147"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento registrou pp. 13–14 como ausentes no cache anterior; no PDF completo conferido (14 páginas), pp. 12–14 contêm as 33 referências completas (incluindo Gu & Dao 2023 [16], Ma et al. 2024 U-Mamba [17], Xing et al. 2024 SegMamba [18], Ruan et al. 2024 VM-UNet [19], Yue & Li 2024 MedMamba [32] e Yang et al. 2024 D-Net [33])."
+   ],
+   "nao_confirmado": [
+    "DOI e publicação em periódico ou conferência revisada por pares (consta apenas arXiv:2506.12441v1 [cs.CV], 14 Jun 2025).",
+    "Hiperparâmetros de treinamento (resolução de entrada H×W, otimizador, taxa de aprendizado, batch size, épocas, pesos α/γ e pesos entre Focal Loss e Dice Loss), número de parâmetros, FLOPs e tempo de inferência.",
+    "Significado por extenso das siglas SL, AW, LV, ST e UV&PV na Tabela 1 e o motivo de a soma Treino+Validação+Teste superar 696 em cinco das seis classes."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral das 14 páginas físicas do PDF conferido diretamente no arquivo original; figuras (Figs. 1–4) não inspecionadas visualmente. Preprint útil no acervo do Artigo 3 como contraste da família Mamba híbrida em US abdominal, mas exige uso cauteloso pelas lacunas metodológicas e contradições internas.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/An Improved Vision Mamba Unet.pdf",
+   "autor": "Xu et al.",
+   "ano": "2025"
+  },
+  {
+   "codigo": "N123",
+   "referencia_curta": "Li et al. (s.d.)",
+   "titulo": "EchoFAM: Frequency Prior-Driven Adaptation of SAM2 for Echocardiography Video Segmentation",
+   "tipo_estudo": "Estudo metodológico e experimental de adaptação eficiente em parâmetros (+1,0% = 2,19 M parâmetros sobre backbone SAM2 totalmente congelado) orientada por priors no domínio da frequência temporal para segmentação de vídeos ecocardiográficos, treinado em CAMUS (1.000 casos) e validado em zero-shot cross-domain em HMC-QU (109 casos) e CardiacUDC (10 casos), contra 11 baselines",
+   "paginas_pdf": 10,
+   "mapa_paginas": "p. 1 do PDF sem numeração impressa; p. 2–10 do PDF = p. 2–10 impressas (sem cabeçalho de periódico/evento ou ano no PDF; arquivo nomeado ASMUS_005.pdf)",
+   "relevancia": "média",
+   "impressao": "Li et al. (s.d.) diagnosticam de forma mecanística por que o SAM2 falha sistematicamente em ultrassonografia ecocardiográfica zero-shot — fenômeno que batizam de prompt-invariant collapse (Dice médio 0,230 para SAM2 e 0,081 para MedSAM): o ruído speckle reduz a discriminabilidade entre objeto e fundo no espaço de embeddings, fazendo a borda de alto contraste do setor acústico dominar e inundar a máscara predita independentemente de onde o prompt seja clicado. Para corrigir o espaço de embeddings mantendo o backbone SAM2 100% congelado, propõem o EchoFAM, que adiciona apenas 2,19 M parâmetros treináveis (+1,0%) em dois módulos: Frequency Adapter (FA, +0,6%, correção residual guiada por bandas espectrais temporais via FFT) e Memory-Aware Temporal Gate (MATG, +0,4%, porta temporal consciente de fase com banco FIFO K = 16). Treinado apenas no CAMUS, o EchoFAM atingiu média macro de Dice de 0,810 (superando 11 baselines, com ganhos de +0,202 e +0,199 em CardiacUDC LV/LA sobre o 2º colocado SAMUS). Para o Artigo 3 da tese (US de bexiga e adrenais em felinos), o diagnóstico de prompt-invariant collapse e a estratégia de adaptador residual ultraleve (~1% de parâmetros com inicialização próxima da identidade) são altamente elucidativos; contudo, há uma barreira estrutural importante: os priors de frequência do EchoFAM exigem sequências de vídeo completas com movimento periódico cíclico (sístole-diástole cardíaca), não sendo diretamente aplicáveis a imagens 2D estáticas (single-frame) de bexiga ou adrenais — limitação admitida pelos próprios autores.",
+   "pontos_principais": [
+    {
+     "ponto": "Os autores definem o modo de falha sistemático do SAM2 zero-shot em ecocardiografia como prompt-invariant collapse: independentemente do ponto de prompt (cavidade, miocárdio ou fundo), a máscara inunda todo o setor acústico porque o ruído speckle colapsa a discriminabilidade no espaço de embeddings e torna a borda geométrica do setor o sinal dominante.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "ponto": "Para cada vídeo ecocardiográfico, o EchoFAM aplica janela de Hanning e FFT temporal em cada pixel (h, w) sobre três bandas — baixa Bl = [1, T/8] (ritmo sistólico-diastólico), média Bm = [T/8, T/4] (aceleração intracíclica) e alta Bh = [T/4, T/2] (ruído/speckle) — derivando o mapa tridimensional f(h, w) = [SNR = E(Bl)/E(Bh), E_bar(Bl), E_bar(Bm)], pré-computado offline em cache .pt.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "O Frequency Adapter (FA, +0,6% parâmetros) aplica correção residual dependente da posição aos embeddings congelados do SAM2 via MLP com ativação Tanh e Conv 1×1 inicializada próxima de zero (w0 = 0,1), preservando o mapeamento identidade no início do treino.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "O Memory-Aware Temporal Gate (MATG, +0,4% parâmetros) mantém um banco de memória FIFO (K = 16, cold-start no primeiro quadro) consultado por atenção cruzada multi-cabeça e combina contexto histórico, resumo estatístico das frequências e codificação posicional senoidal para gerar um peso escalar α_t em [0, 1], acompanhado de perda de consistência temporal L1 entre quadros adjacentes.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "A avaliação empregou três datasets públicos humanos de fabricantes distintos (apenas casos com anotação em todos os quadros): CAMUS (1.000 casos, 2C e 4C, divisão 8:1:1, único dataset de treino) e dois conjuntos exclusivamente zero-shot cross-domain — HMC-QU (109 casos, 4C, Myo) e CardiacUDC (10 casos, 4C, LV e LA).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "O treinamento utilizou SAM2 congelado em 1024×1024, AdamW (lr = 1e-4, batch size 4, 100 épocas, cosine annealing) em NVIDIA RTX A5500, com estratégia unificada de ponto positivo no centro geométrico da máscara e ponto negativo amostrado aleatoriamente na borda do setor acústico.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "Na comparação com 11 métodos (Tabela 1), modelos fundacionais zero-shot colapsaram (SAM 0,458; SAM2 0,230; MedSAM 0,081) e modelos supervisionados estagnaram em média macro de 0,591–0,611 (UNet++, nnUNet, TransAttUNet, UMamba, UKAN); o EchoFAM (2,19 M parâmetros treináveis) atingiu a maior média global (0,810), com CAMUS LV 0,928, Myo 0,851, LA 0,920, HMC-QU Myo 0,631 e CardiacUDC LV 0,763 / LA 0,769 (+0,202 e +0,199 acima do 2º colocado SAMUS).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "Na ablação modular (Tabela 2), sobre o baseline SAM2 congelado (Avg 0,230), adicionar FA (+0,6% parâmetros) elevou o Avg para 0,716 (CAMUS 0,878; HMC-QU 0,589; CardiacUDC 0,680), e somar MATG (+0,4% parâmetros, total +1,0%) elevou para 0,810 (CAMUS 0,900; HMC-QU 0,631 [+0,042]; CardiacUDC 0,766 [+0,086]).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "Os autores reconhecem explicitamente que a dependência de sequências de vídeo completas para pré-computar características de frequência limita a aplicabilidade do EchoFAM em cenários estritos de quadro único (single-frame).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    }
+   ],
+   "como_usar": [
+    "Usar o conceito de prompt-invariant collapse para justificar no Artigo 3 por que SAM/SAM2/MedSAM em modo zero-shot puro falham em ultrassonografia (inundando o setor acústico sob ruído speckle) e exigem adaptação específica ao domínio ultrassonográfico.",
+    "Embasar a opção por adaptadores residuais leves sobre backbones congelados (~1% de parâmetros adicionais) para conter sobreajuste em casuísticas veterinárias restritas, diferenciando explicitamente priors espectrais temporais (vídeo cardíaco periódico) de priors espaciais 2D aplicáveis a imagens estáticas de bexiga e adrenais."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Explicar mecanisticamente a falha de modelos fundacionais (SAM2/MedSAM) em US zero-shot e contrastar estratégias de adaptação via domínio da frequência.",
+     "exemplo": "Na revisão sobre modelos fundacionais em US do Artigo 3, apresentar o conceito de prompt-invariant collapse descrito por Li et al. (SAM2 zero-shot Dice 0,230; MedSAM 0,081, pp. 2–3, 6) e comparar a adaptação no domínio da frequência temporal do EchoFAM (+1,0% parâmetros = 2,19 M, Avg Dice 0,810, pp. 6, 8) com a abordagem de frequência espacial 2D do UltraSAM (N119).",
+     "paginas_pdf": [
+      2,
+      3,
+      6,
+      8
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir os limites de transferência de métodos baseados em vídeo/periodicidade temporal para acervos retrospectivos estáticos de ultrassonografia abdominal felina.",
+     "exemplo": "Na discussão metodológica do Artigo 3, apontar que embora priors temporais periódicos ofereçam alta robustez cross-device em ecocardiografia (EchoFAM, p. 8), eles pressupõem vídeos completos com movimento cíclico e não se aplicam diretamente a imagens estáticas 2D de bexiga e adrenais felinas, reforçando a escolha de arquiteturas espaciais ou espectrais 2D no estudo atual.",
+     "paginas_pdf": [
+      4,
+      8
+     ]
+    }
+   ],
+   "cuidados": [
+    "O método depende de sequências completas de vídeo com movimento periódico (ciclo sistólico-diastólico cardíaco) para pré-computar a FFT temporal; não é diretamente aplicável a quadros estáticos 2D (single-frame) nem a órgãos sem periodicidade pulsátil própria como bexiga e adrenais.",
+    "Domínio exclusivamente ecocardiográfico humano; além disso, o conjunto externo CardiacUDC possui apenas 10 casos (p. 5), e os prompts nos testes zero-shot usam o centro geométrico derivado da máscara-alvo e um ponto na borda do setor (p. 6).",
+    "Metadados bibliográficos incompletos no PDF: ano de publicação, nome do evento/periódico e DOI não constam impressos no documento (embora o arquivo se chame ASMUS_005.pdf e cite referências de 2025). Além disso, há uma duplicação nas referências [23] e [24] (ambas Wu et al., 2025, Medical SAM Adapter, p. 10) e uma inconsistência de redação na p. 6 sobre como Avg é calculado (texto diz 'through different views per dataset', legenda da Tabela 1 diz 'unweighted macro-average over the six displayed dataset–structure combinations')."
+   ],
+   "dialoga_com": [
+    "N112",
+    "N119",
+    "N120",
+    "N143",
+    "N148"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento registrou p. 10 do PDF como ausente na extração anterior; no PDF completo conferido diretamente (10 páginas), a p. 10 contém as referências [14]–[28] (incluindo duplicata entre [23] e [24], ambas Wu et al., 2025, Medical SAM Adapter) e confirma que ano, veículo de publicação e DOI de fato não constam impressos no PDF."
+   ],
+   "nao_confirmado": [
+    "Ano exato de publicação, nome oficial do evento/periódico e DOI (não constam impressos no PDF; apenas referências de até 2025 e o nome do arquivo ASMUS_005.pdf).",
+    "Tempo de inferência (FPS/ms) e especificação demográfica/clínica dos pacientes nos três datasets públicos."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral das 10 páginas físicas do PDF conferido diretamente no arquivo original; figuras (Figs. 1–3) não inspecionadas visualmente. Referência valiosa no acervo do Artigo 3 pela explicação do prompt-invariant collapse em SAM2 sob ruído speckle e pelo contraste entre priors temporais (vídeo) e estáticos (2D).",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/ASMUS_005.pdf",
+   "autor": "Li et al.",
+   "ano": "?"
+  },
+  {
+   "codigo": "N124",
+   "referencia_curta": "Aumarm et al. (2026)",
+   "titulo": "Automated Pleuritis Diagnosis in Cats Using AI on AWS Cloud",
+   "tipo_estudo": "Artigo de conferência (IEEE ICT&KE 2026) de estudo retrospectivo de aprendizado de máquina tabular (SVM, KNN, Naïve Bayes e Random Forest) com seleção de atributos via Sequential Forward Floating Search (SFFS) e implantação na AWS (Amazon S3 e SageMaker), baseado em dados clínicos/radiográficos de 181 gatos do Kasetsart University Veterinary Medicine Hospital",
+   "paginas_pdf": 5,
+   "mapa_paginas": "p. 1–5 do PDF sem numeração impressa de páginas dos anais (2026 24th International Conference on ICT and Knowledge Engineering — ICT&KE, IEEE)",
+   "relevancia": "baixa",
+   "impressao": "Aumarm et al. (2026) aplicam algoritmos clássicos de aprendizado de máquina (SVM, KNN, Naïve Bayes e Random Forest) sobre atributos radiográficos tabulares de 181 gatos para predição de pleurite, utilizando seleção de atributos SFFS (reduzindo para 3 variáveis — Mediastinum, Lung Nodule e Pleural Effusion Severity — com informação mútua de 0,895) e fluxo em nuvem AWS (Amazon S3 + SageMaker). Embora trate de medicina felina e reporte alta acurácia com SVM após seleção de atributos (acurácia 0,95; precisão 0,94; recall 0,93; F1 0,92 vs. 0,78/0,76/0,75/0,76 sem seleção), o artigo tem baixa relevância técnica para o Artigo 3 da tese por dois motivos centrais: primeiro, apesar de citar radiografia, ultrassonografia e CNNs na revisão, o método não processa imagens brutas (nem US nem RX), operando exclusivamente sobre 9 variáveis radiográficas previamente codificadas em tabela; segundo, o manuscrito apresenta lacunas metodológicas graves (ausência de descrição do grupo controle, do esquema de divisão treino/teste ou validação cruzada, de hiperparâmetros e de aprovação ética) e múltiplos erros editoriais internos (atributo duplicado na Tabela I, discrepância no número de algoritmos anunciados vs. avaliados, troca de legendas de figuras e afirmação de superioridade do SVM apesar de o KNN registrar F1 = 0,94 na Tabela III). Seu uso potencial na tese limita-se a ilustrar, de forma crítica, o contraste entre abordagens veterinárias tabulares preliminares e pipelines multimodais automatizados com visão computacional.",
+   "pontos_principais": [
+    {
+     "ponto": "A amostra compreende dados de 181 gatos coletados no Kasetsart University Veterinary Medicine Hospital (Tailândia), sem especificação no texto de quantos animais pertencem ao grupo controle/negativo, critérios de referência diagnóstica ou características demográficas.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    },
+    {
+     "ponto": "A Tabela I lista 9 atributos radiográficos torácicos (com os itens 2 e 3 duplicados como 'Mediastinum (X-Ray'): Cardiac evaluation (VHS > 8.0), Mediastinum (duplicado), Lung Interstitial pattern, Lung Alveolar pattern, Lung Bronchial pattern, Lung Nodule, Fluid distribution e Pleural effusion severity.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "A seleção de atributos por Sequential Forward Floating Search (SFFS) selecionou três variáveis — Mediastinum, Lung Nodule e Pleural Effusion Severity — atingindo escore de relevância por informação mútua de 0,895.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Sem seleção de atributos (Tabela II), os quatro classificadores avaliados obtiveram: SVM (Acc 0,78; Pre 0,76; Rec 0,75; F1 0,76), KNN (0,73 / 0,72 / 0,70 / 0,71), Naïve Bayes (0,12 / 0,12 / 1,00 / 0,21) e Random Forest (0,55 / 0,51 / 0,48 / 0,49).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Com os três atributos selecionados pelo SFFS (Tabela III), o desempenho reportado foi: SVM (Acc 0,95; Pre 0,94; Rec 0,93; F1 0,92), KNN (Acc 0,89; Pre 0,89; Rec 1,00; F1 0,94), Naïve Bayes (0,45 / 0,30 / 0,80 / 0,43) e Random Forest (0,71 / 0,66 / 0,22 / 0,33).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "A arquitetura de implantação utilizou Amazon S3 para armazenamento de dados e artefatos e Amazon SageMaker (via Jupyter Notebook) para treinamento e implantação do modelo, propondo MLOps e detecção de data drift como trabalhos futuros.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Os autores reconhecem a necessidade de validação futura com conjuntos maiores e mais diversos, dados clínicos prospectivos e avaliação em cenários veterinários reais para verificar generalização e aplicabilidade prática.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    }
+   ],
+   "como_usar": [
+    "Usar apenas de forma secundária e crítica para contrastar estudos veterinários felinos baseados em atributos de imagem codificados manualmente (ML tabular clássico) com a proposta do Artigo 3 de extração visual direta em ultrassonografia integrada a dados clínicos.",
+    "Citar o SFFS com informação mútua apenas como referência secundária de seleção de atributos em casuísticas felinas pequenas, sem adotar o estudo como padrão de rigor metodológico."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Contrastar o estágio atual de aplicações de ML tabular em clínica felina (baseadas em atributos radiográficos manuais) com a lacuna de pipelines automatizados de visão computacional e fusão multimodal em ultrassonografia.",
+     "exemplo": "Na revisão sobre IA em diagnóstico felino, mencionar brevemente Aumarm et al. (2026) como exemplo de estudo recente em gatos (n = 181) ainda dependente de atributos radiográficos tabulares manualmente codificados e classificadores clássicos (SVM com seleção SFFS, pp. 3–4), reforçando a lacuna metodológica para modelos profundos diretos sobre imagens de US.",
+     "paginas_pdf": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Ilustrar a importância de seleção de variáveis e de rigor no relato metodológico (definição de classes, validação cruzada e prevenção de vazamento) em estudos clínicos veterinários com prontuários/atributos tabulares.",
+     "exemplo": "Ao discutir rigor metodológico em modelagem clínica felina tabular, apontar a relevância da seleção parcimoniosa de atributos em coortes pequenas (Aumarm et al., 2026, p. 4) e a necessidade de relatar explicitamente divisão treino/teste, definição de grupos e validação externa (p. 5).",
+     "paginas_pdf": [
+      4,
+      5
+     ]
+    }
+   ],
+   "cuidados": [
+    "Não utiliza ultrassonografia nem visão computacional sobre imagens brutas; opera apenas sobre 9 atributos radiográficos tabulares de tórax felino.",
+    "Omissões metodológicas severas: não informa proporção de casos positivos vs. negativos nos 181 gatos, critério padrão-ouro para pleurite, divisão treino/validação/teste ou validação cruzada, hiperparâmetros dos classificadores, testes estatísticos nem aprovação ética.",
+    "Múltiplos erros editoriais e contradições internas no PDF: (a) Seção I (p. 1) cita Random Forest, SVM e CART e Seção III.D (p. 4) anuncia 'six machine learning algorithms', mas apenas 4 algoritmos constam nas Tabelas II–III (sem CART); (b) atributos 2 e 3 da Tabela I (p. 3) são duplicados ('Mediastinum (X-Ray'); (c) p. 3 aponta Fig. 4 como Bronchial Pattern, mas a legenda da Fig. 4 (p. 4) repete Cardiac Evaluation; (d) texto da Seção III.E (p. 4) chama a Table III ('WITH SELECTED FEATURES') de 'without selected features'; (e) afirma que SVM teve o melhor desempenho geral (F1 = 0,92), embora KNN tenha F1 = 0,94 e Recall = 1,00 na Tabela III; (f) artefato 'line 1: 4th Given Name' na p. 1 e referências [3] e [7] duplicadas (ambas Banzato et al., 2021) na p. 5."
+   ],
+   "dialoga_com": [
+    "N130",
+    "N131"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento registrou a lista de referências [1]–[13] como ausente no cache anterior; no PDF completo conferido (5 páginas), a p. 5 contém integralmente as referências [1]–[13] (confirmando Banzato et al. 2021 em [3] e duplicado em [7], Müller et al. 2022 [4], Hung et al. 2022 [8] e Pudil et al. 1994 [12])."
+   ],
+   "nao_confirmado": [
+    "Local de realização da conferência ICT&KE 2026 e numeração de páginas nos anais (não constam no PDF).",
+    "Número de gatos positivos vs. controles dentro da amostra de 181 gatos, protocolo de particionamento treino/teste ou validação cruzada, hiperparâmetros dos modelos e aprovação em comitê de ética animal."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral das 5 páginas físicas do PDF conferido; figuras (Figs. 1–6) não inspecionadas visualmente. Artigo de conferência de baixa prioridade técnica para o Artigo 3 devido à natureza tabular, ausência de US e fragilidades metodológicas/editoriais.",
+   "grupo": "C",
+   "arquivo": "PDF/Artigo 3 US/Automated_Pleuritis_Diagnosis_in_Cats_Using_AI_on_AWS_Cloud.pdf",
+   "autor": "Aumarm et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N125",
+   "referencia_curta": "Saini et al. (2026)",
+   "titulo": "BWS-Net: An Optimal Deep Learning Architecture for the Anterior Bladder Wall Segmentation Using Ultrasound Imaging",
+   "tipo_estudo": "Estudo metodológico e experimental clínico em aprendizado profundo propondo a arquitetura leve BWS-Net para segmentação da parede anterior da bexiga e estimativa automática de espessura parietal em US modo B (512×512), validada por validação cruzada 5-fold no nível de paciente em 8.592 imagens de 64 pacientes humanos com patologias do trato urinário inferior (Mayo Clinic), com ablação arquitetural/de perda e comparação estatística contra 8 arquiteturas SOTA",
+   "paginas_pdf": 13,
+   "mapa_paginas": "p. 1–13 do PDF = p. 8774–8786 impressas em IEEE Journal of Biomedical and Health Informatics, vol. 30, no. 10, out. 2026",
+   "relevancia": "alta",
+   "impressao": "Saini et al. (2026) apresentam a BWS-Net, uma rede encoder-decoder otimizada especificamente para segmentar a parede anterior da bexiga urinária em ultrassonografia modo B e automatizar a estimativa de sua espessura — tarefa diretamente análoga a um dos principais alvos do Artigo 3 da tese (segmentação e morfometria da parede vesical em gatos com Síndrome de Pandora/CIF). A arquitetura combina camadas convolucionais separáveis por blueprint sem restrição (BSConv-U, 16–128 filtros com GELU e Layer Normalization), módulos de atenção adaptativa multiescala (AA: convolução 5×5 paralela a 3×3 dilatada com taxa 3 + ponderação por canal) no bottleneck e nas 4 skip connections, e uma função de perda sensível a bordas (BFD Loss: Dice + Focal + BCE sobre gradientes Sobel, pesos 1,0 / 1,0 / 0,5). Em validação cruzada 5-fold por paciente (8.592 imagens de 64 pacientes com disfunções do trato urinário inferior), a BWS-Net obteve Dice de 0,82 (0,02), HD95 de 3,5 (2,4) mm e RMSE de espessura parietal de 0,67 ± 0,35 mm, empatando estatisticamente com o nnU-Net (Dice 0,83; p = 0,310 t-test / 0,340 Wilcoxon) enquanto reduz em ~11× os FLOPs frente ao nnU-Net e em 94–96% frente aos demais baselines (13,85 GMac vs. 162,12–401,52 GMac), rodando em 4,2 ms/quadro (~238 FPS, 1,2 GB VRAM). Os principais limites são a ausência de validação externa multicêntrica, o uso de US humano de pesquisa em onda plana (Verasonics Vantage 256, 3,57 MHz), a restrição a 2D e discrepâncias numéricas internas entre a Seção IV-A e as Tabelas I–II.",
+   "pontos_principais": [
+    {
+     "ponto": "A coorte clínica institucional (Mayo Clinic, IRB# 11-001953 e IRB# 21-011734) incluiu 64 pacientes voluntários (18 mulheres, 46 homens; idade 67,04 ± 14,49 anos; IMC 27,88 ± 5,19 kg/m²) com patologia estabelecida do trato urinário inferior, gerando 8.592 imagens B-mode distintas (100–200/paciente, 3,57 MHz, Verasonics Vantage 256 + transdutor C5-2v, redimensionadas para 512×512).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "8776"
+    },
+    {
+     "ponto": "A rotulagem de referência ajusta polinômios quadráticos paralelos às bordas superior e inferior da parede anterior (Eq. 1); validação independente contra delineamento manual de radiologista em 41 sujeitos atingiu Dice de 0,92 ± 0,05 e HD95 de 1,47 ± 0,5 mm.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "8777"
+    },
+    {
+     "ponto": "A BWS-Net utiliza 9 camadas BSConv-U no encoder e 9 no decoder (16 a 128 filtros, ativação GELU e Layer Normalization), acopladas a módulos de atenção adaptativa (AA) no bottleneck e nas 4 skip connections que combinam em paralelo convoluções 5×5 e dilatadas 3×3 (taxa 3) com ponderação adaptativa por canal via GAP + MLP + Sigmoid.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "8779"
+    },
+    {
+     "ponto": "A função de perda BFD combina Dice Loss, Focal Loss e perda de borda via Binary Cross-Entropy entre gradientes de Sobel da máscara predita e do ground truth (Eqs. 15–16), com pesos ótimos (λ1, λ2, λ3) = (1,0; 1,0; 0,5); na ablação da Tabela I, remover o termo de borda (λ3 = 0) degradou o Dice de 0,82 para 0,78 e piorou o HD95 de 3,5 (2,4) mm para 6,2 (2,7) mm.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "8782"
+    },
+    {
+     "ponto": "Em GPU NVIDIA L40, a BWS-Net atingiu inferência média de 4,2 ms por quadro 512×512 (~238 FPS), consumindo ~1,2 GB de VRAM na inferência e pico de ~10 GB no treino (~6 min/época; batch size 8; Adam; lr 0,001 -> 0,0001; até 300 épocas com early stopping; data augmentation 3×).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "8779"
+    },
+    {
+     "ponto": "Na validação cruzada 5-fold no nível de paciente (80% treino, 10% validação, 10% teste sem sobreposição de sujeitos), a BWS-Net alcançou (Tabela II) Dice 0,82 (0,02), MCC 0,82 (0,01), F1 0,83 (0,02), Pr 0,82 (0,03), Se 0,85 (0,01), JI 0,74 (0,03) e HD95 3,5 (2,4) mm.",
+     "pagina_pdf": 10,
+     "pagina_impressa": "8783"
+    },
+    {
+     "ponto": "Na estimativa automática de espessura da parede vesical anterior (Fig. 6), a média predita foi 5,39 ± 0,66 mm frente a 5,64 ± 1,21 mm no ground truth, com RMSE de 0,67 ± 0,35 mm.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8781"
+    },
+    {
+     "ponto": "Na ablação arquitetural (Fig. 7), substituir BSConv-U por convoluções padrão reduziu Dice/MCC de 0,82 para 0,77 (−6%), F1 de 0,83 para 0,77 (−7%), Se de 0,85 para 0,76 (−10%) e JI de 0,74 para 0,68 (−8%); remover as AA-skip connections também reduziu todas as métricas e piorou o HD95.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8781"
+    },
+    {
+     "ponto": "Na comparação SOTA (Tabelas II e III), a BWS-Net utilizou apenas 13,85 GMac (redução de 94–96% ou 16–29× frente aos 219,88–401,52 GMac de U-Net, TransU-Net, ResU-Net, R2-U-Net, Attention-U-Net, SwinU-Net e Dual Self-Distillation-U-Net, superando-os em todas as métricas) e empatou estatisticamente com o nnU-Net (Dice 0,83 vs. 0,82; p = 0,310 t-test / 0,340 Wilcoxon) usando ~11× menos FLOPs (162,12 GMac).",
+     "pagina_pdf": 10,
+     "pagina_impressa": "8783"
+    },
+    {
+     "ponto": "A visualização de mapas de ativação (Fig. 8) confirma que os módulos AA filtram progressivamente o ruído speckle de fundo e concentram a ativação no contorno curvo da parede vesical anterior; os autores apontam como limitações a ausência de dataset externo público, o foco exclusivo em 2D B-mode e a pendência de implantação embarcada.",
+     "pagina_pdf": 12,
+     "pagina_impressa": "8785"
+    }
+   ],
+   "como_usar": [
+    "Usar a BWS-Net como referência central no Artigo 3 para segmentação totalmente automática (sem prompts manuais) da parede vesical em US modo B e medição automatizada de espessura parietal em milímetros.",
+    "Embasar a escolha de componentes arquiteturais e de treinamento leves e orientados a borda (BSConv-U + LayerNorm + GELU + atenção adaptativa multiescala nas skip connections + perda BFD com termo de gradiente Sobel + validação cruzada por paciente com métrica HD95).",
+    "Contrastar o trade-off acurácia vs. custo computacional frente ao nnU-Net (desempenho equivalente com 11× menos FLOPs e apenas ~1,2 GB VRAM na inferência), justificando a viabilidade do pipeline do Artigo 3 em GPU local (RTX 5060 Ti 16 GB) e em futuro uso clínico."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Introdução",
+     "para_que": "Fundamentar a relevância clínica da segmentação automática da parede vesical e da medição automatizada de espessura parietal em US modo B frente às limitações da avaliação manual.",
+     "exemplo": "Na introdução do Artigo 3, citar Saini et al. (2026) para mostrar que a segmentação automatizada da parede vesical em US modo B permite estimar espessura parietal com erro submilimétrico (RMSE 0,67 ± 0,35 mm) sob ruído speckle e visibilidade parcial, mitigando a variabilidade manual (pp. 1–3, 8).",
+     "paginas_pdf": [
+      1,
+      2,
+      3,
+      8
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Posicionar a BWS-Net como referência de estado da arte em segmentação leve de parede vesical em US, comparada a U-Net, Transformers e nnU-Net.",
+     "exemplo": "Na revisão de arquiteturas para segmentação vesical em US, apresentar a BWS-Net (13,85 GMac, Dice 0,82, HD95 3,5 mm, 238 FPS) como evidência de que redes leves customizadas com BSConv-U e atenção nas skip connections atingem desempenho estatisticamente indistinguível do nnU-Net (Dice 0,83; p = 0,340) com 11× menos FLOPs e redução de 94–96% frente a U-Net/Transformers (pp. 6, 10–11).",
+     "paginas_pdf": [
+      6,
+      10,
+      11
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Sustentar a adoção de perda composta com termo de borda via operador Sobel (Dice + Focal + Sobel-BCE), validação cruzada no nível de paciente e inclusão da métrica HD95 e erro de espessura parietal.",
+     "exemplo": "Na metodologia do ramo de segmentação do Artigo 3, referenciar o ganho empírico da BFD Loss de Saini et al. (2026) — queda do HD95 de 6,2 mm para 3,5 mm ao incluir o termo Sobel com λ3 = 0,5 (Tabela I, p. 9) — bem como a separação estrita por paciente no 5-fold CV (pp. 6–7) e a avaliação morfométrica por RMSE de espessura (p. 8).",
+     "paginas_pdf": [
+      6,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir generalização entre equipamentos (onda plana de pesquisa vs. US clínico veterinário), diferenças de escala anatômica (parede vesical humana ~5,6 mm vs. bexiga e adrenais felinas) e a necessidade de validação externa.",
+     "exemplo": "Na discussão do Artigo 3, contrastar os achados em parede vesical humana (~5,64 mm) adquirida em sistema de pesquisa Verasonics com a realidade da US veterinária convencional em felinos (paredes mais finas e adrenais milimétricas), retomando a limitação apontada por Saini et al. (2026) sobre a carência de datasets públicos externos de parede vesical (pp. 3, 8, 12).",
+     "paginas_pdf": [
+      3,
+      8,
+      12
+     ]
+    }
+   ],
+   "cuidados": [
+    "Estudo em pacientes humanos idosos (67,04 ± 14,49 anos, maioria masculina) usando equipamento de pesquisa em onda plana (Verasonics Vantage 256, 3,57 MHz) e focado apenas na parede anterior da bexiga; sem dados em felinos, medicina veterinária ou glândulas adrenais, e sem validação externa multicêntrica.",
+    "Discrepância numérica interna entre o texto da Seção IV-A (p. 7: Dice 0,82 ± 0,11; F1 0,82 ± 0,12; Pr 0,84 ± 0,06; Se 0,88 ± 0,09; HD95 3,5 ± 0,35 mm) e o Resumo/Tabelas I–II (pp. 1, 9–10: Dice 0,82 (0,02); F1 0,83 (0,02); Pr 0,82 (0,03); Se 0,85 (0,01); HD95 3,5 (2,4) mm) — possivelmente desvio entre imagens individuais vs. entre folds, mas não explicitado pelo artigo; ao citar, priorizar a Tabela II ou sinalizar a divergência.",
+    "Pequena imprecisão algébrica na descrição da Eq. (11) (p. 5): o texto diz 'Dividing (3) by (10)', mas a expressão 1/V + 1/F² resulta da divisão inversa (10) por (3). Há também alternância terminológica entre 'hybrid attention (HA)' (pp. 2, 6) e 'adaptive attention (AA)' (pp. 6–11).",
+    "Código-fonte não disponibilizado em repositório público no artigo."
+   ],
+   "dialoga_com": [
+    "N118",
+    "N121",
+    "N127",
+    "N139",
+    "N146",
+    "N149"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Repositório público de código-fonte da BWS-Net e número exato de parâmetros em milhões (o artigo reporta FLOPs em GMac = 13,85, tempo de inferência e uso de VRAM, mas não a contagem explícita de parâmetros em M)."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral das 13 páginas físicas do PDF conferido, complementado pela inspeção visual das páginas 9 e 10 do PDF original para confirmação direta das Tabelas I, II e III (embutidas como imagens). Referência central no acervo do Artigo 3 para segmentação leve de parede vesical e estimativa de espessura parietal em US modo B.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/BWS-Net_An_Optimal_Deep_Learning_Architecture_for_the_Anterior_Bladder_Wall_Segmentation_Using_Ultrasound_Imaging.pdf",
+   "autor": "Saini et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N126",
+   "referencia_curta": "Rainio et al. (2026)",
+   "titulo": "Deep Learning for Medical Ultrasound Image Segmentation: A Systematic Review of the Current Research",
+   "tipo_estudo": "Revisão sistemática (PRISMA 2020) de 296 artigos recentes (PubMed, 01/04/2024 a 30/09/2025) sobre segmentação de imagens ultrassonográficas médicas em humanos com aprendizado profundo",
+   "paginas_pdf": 14,
+   "mapa_paginas": "p. 1–14 do PDF sem numeração impressa distinta (exibe apenas o código '123' da editora Springer no rodapé)",
+   "relevancia": "alta",
+   "impressao": "Revisão sistemática muito recente e quantitativamente robusta (296 estudos publicados entre abril de 2024 e setembro de 2025) que funciona como mapa panorâmico do estado da arte em segmentação ultrassonográfica por deep learning. Embora exclua explicitamente estudos veterinários e não humanos, entrega três argumentos estratégicos para o Artigo 3 (segmentação de bexiga e adrenais em ultrassonografia felina): (1) confirma que arquiteturas CNN em U (U-Net, nnU-Net e variantes) seguem dominantes (48,3% de todos os artigos) e alcançam Dice sem diferença estatisticamente significativa frente a ViTs, híbridos CNN/ViT ou SAMs, os quais recebem conjuntos de dados significativamente maiores; (2) evidencia que a segmentação de órgãos abdominais é minoritária (10,8%, centrada em próstata, rim e fígado) e que bexiga e adrenais sequer figuram entre os alvos principais, reforçando a lacuna de aplicação; e (3) lista falhas recorrentes de relato e avaliação (ausência de distância de Hausdorff em milímetros, dependência de acurácia por pixel, omissão de requisitos computacionais, falta de XAI e de verificação do impacto do data augmentation) que servem diretamente como checklist metodológico para o Artigo 3.",
+   "pontos_principais": [
+    {
+     "ponto": "Busca sistemática segundo PRISMA 2020 realizada apenas no PubMed em 18/10/2025 com os termos 'ultrasound' e 'segmentation' (janela 01/04/2024–30/09/2025), resultando em 670 registros iniciais e 296 artigos incluídos após excluir estudos sem DL ou sem dados ultrassonográficos médicos reais em humanos.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "sem numeração impressa"
+    },
+    {
+     "ponto": "A segmentação de tumores de mama foi a aplicação mais frequente (74/296; 25,0%), seguida por segmentação de órgãos (32/296; 10,8%: multiórgãos 6, próstata 6, rim 5, fígado 5), cardiologia (29/296; 9,8%) e angiologia (29/296; 9,8%); bexiga e adrenais não aparecem entre as subcategorias predominantes.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "sem numeração impressa"
+    },
+    {
+     "ponto": "CNNs foram estudadas em 175/296 artigos (59,1%), com variação significativa entre categorias clínicas (qui-quadrado, p = 0,0019); arquiteturas em formato de U somaram pelo menos 143 artigos (48,3% do total e 81,7% das CNNs), destacando-se U-Net (23) e nnU-Net (12) entre os 58 estudos que aplicaram CNNs já estabelecidas.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "sem numeração impressa"
+    },
+    {
+     "ponto": "Arquiteturas recentes já se consolidaram em menor proporção: Vision Transformers (22/296; 7,4%, liderados por Swin-Unet, SegFormer e Swin Transformer), híbridos CNN/ViT (22/296; 7,4%, 72,7% com U-Net na parte CNN), SAM/SAM 2 (20/296; 6,8%, com SAM 2 em 2 estudos), modelos generativos/híbridos (10/296; 3,4%) e outros métodos (47/296; 15,9%, incluindo SSM/Mamba e KAN).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "sem numeração impressa"
+    },
+    {
+     "ponto": "Quanto à origem e modalidade dos dados, 158 estudos (53,4%) usaram bases privadas, 114 (38,5%) bases públicas existentes, 22 (7,4%) ambas e 2 publicaram novos datasets; predominou o modo B 2D, enquanto 30 estudos usaram US 3D e 18 usaram vídeo (16,2% juntos), além de 12 (4,1%) com sondas endocavitárias.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "sem numeração impressa"
+    },
+    {
+     "ponto": "O número de instâncias variou de 26 a 282.000 (média ± DP: 4.932 ± 18.352; mediana: 1.098); estudos com datasets públicos tiveram significativamente mais instâncias que privados (Mann–Whitney U, p = 8,8e−5), e estudos com ViTs e híbridos CNN/ViT usaram significativamente mais instâncias que CNNs (p = 0,031), embora sem ajuste para fatores de confusão.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "sem numeração impressa"
+    },
+    {
+     "ponto": "No pré-processamento 2D, imagens foram frequentemente redimensionadas para 128×128, 256×256 ou 512×512 pixels; quando empregado, o data augmentation restringiu-se a transformações simples (rotações < 10° ou 15°, flips horizontais/verticais, zoom, translações, escala de intensidade e desfoque gaussiano).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "sem numeração impressa"
+    },
+    {
+     "ponto": "O Dice score foi a métrica predominante (252/296; 85,1%), com média ± DP de 0,862 ± 0,097, mediana de 0,887 e amplitude de 0,426 a 0,991; não houve diferença significativa de Dice entre dados públicos e privados (p = 0,959), CNNs vs. ViTs ou híbridos CNN/ViT (p = 0,112), nem CNNs vs. SAMs (p = 0,198), tampouco correlação com o número de instâncias (Spearman = −0,00991; p = 0,879).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "sem numeração impressa"
+    },
+    {
+     "ponto": "As principais lacunas identificadas nos estudos revisados incluem escassez de dados sobre hardware, memória e tempo de inferência, baixo uso de XAI, dependência de acurácia por pixel em alguns trabalhos, relato de Hausdorff em pixels em vez de milímetros, indefinição sobre reescalamento das máscaras à resolução original antes das métricas e ausência de verificação do ganho real do data augmentation.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "sem numeração impressa"
+    }
+   ],
+   "como_usar": [
+    "Contextualizar o estado da arte da segmentação ultrassonográfica por deep learning (2024–2025) na Introdução e Revisão de Literatura do Artigo 3 e da Qualificação.",
+    "Justificar empiricamente a escolha de arquiteturas CNN em U (ex.: U-Net/nnU-Net) como baseline sólido em bases clínicas privadas menores frente a ViTs/SAMs que exigem mais dados sem ganho sistemático comprovado de Dice entre estudos.",
+    "Adotar as lacunas apontadas pelos autores (pp. 11–12) como checklist metodológico no Artigo 3: reportar Dice, IoU e distância de Hausdorff em mm, explicitar se a avaliação ocorre na resolução original, fazer ablação do data augmentation, reportar tempo de inferência/hardware e incluir XAI."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Introdução",
+     "para_que": "Demonstrar o panorama atual da segmentação em ultrassonografia por DL, a predominância de estudos em mama humana e a lacuna em órgãos abdominais específicos e em medicina veterinária.",
+     "exemplo": "Na Introdução do Artigo 3, usar os números de Rainio et al. (2026) das pp. 2 e 6–7 para contrastar o volume de pesquisa em US humana (296 estudos em 18 meses, com 25,0% em mama e apenas 10,8% em órgãos) com a exclusão de estudos não humanos e a ausência de foco em bexiga e adrenais felinas.",
+     "paginas_pdf": [
+      2,
+      6,
+      7
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Fundamentar a escolha de arquiteturas em U como baseline, o protocolo de redimensionamento/augmentation e o conjunto de métricas de avaliação (Dice, IoU, Hausdorff em mm) e relato computacional.",
+     "exemplo": "Na Metodologia do Artigo 3, apoiar a seleção da arquitetura baseline e do protocolo de avaliação nas pp. 6–9 e 11–12: justificar o uso de arquitetura em U frente a ViTs/SAMs em base clínica privada, detalhar o cálculo de Hausdorff em milímetros e explicitar se as máscaras preditas são reescaladas à resolução original antes da avaliação.",
+     "paginas_pdf": [
+      6,
+      8,
+      9,
+      11,
+      12
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Estruturar o subcapítulo de segmentação ultrassonográfica por aprendizado profundo com taxonomia atualizada das 6 famílias de modelos e seus desafios específicos no modo B.",
+     "exemplo": "Na Revisão de Literatura da Qualificação, organizar a evolução das arquiteturas (CNNs/U-Net, ViTs, híbridos CNN/ViT, SAM/SAM 2 e generativos) com as proporções de uso das pp. 5–7 e destacar os artefatos próprios da US (speckle, sombras anecoicas, baixa resolução) apontados na p. 2.",
+     "paginas_pdf": [
+      2,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Comparar o desempenho obtido na segmentação de bexiga e adrenais felinas com a faixa de Dice observada na literatura médica recente e discutir requisitos computacionais e interpretabilidade.",
+     "exemplo": "Na Discussão do Artigo 3, situar os valores de Dice alcançados pelo modelo frente à distribuição da revisão (média 0,862, mediana 0,887, amplitude 0,426–0,991 na p. 9) e destacar como o relato de custo computacional, XAI e Hausdorff em mm responde às lacunas críticas apontadas nas pp. 11–12.",
+     "paginas_pdf": [
+      9,
+      11,
+      12
+     ]
+    }
+   ],
+   "cuidados": [
+    "Revisão restrita exclusivamente a ultrassonografia médica em humanos (estudos não humanos foram excluídos na triagem, p. 2); não extrapolar diretamente os valores de Dice para anatomia ou exames veterinários felinos.",
+    "Busca feita em uma única base (PubMed), com viés para periódicos médicos em detrimento de conferências técnicas de visão computacional/DL (p. 11).",
+    "Triagem e extração divididas entre múltiplos autores sem dupla triagem independente integral (p. 11), e comparações de tamanho amostral e Dice entre famílias de modelos não foram ajustadas para fatores de confusão como órgão-alvo ou complexidade da tarefa (p. 8).",
+    "Inconsistência editorial menor no próprio artigo: o texto na p. 9 afirma que a Tabela 2 resume sete estudos de exemplo, mas a Tabela 2 na p. 10 lista oito estudos."
+   ],
+   "dialoga_com": [
+    "N119",
+    "N125",
+    "N130",
+    "N131",
+    "N146"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento indica leitura das pp. 1–12 e registra que as pp. 13–14 (referências) não constavam no texto extraído de seu cache; na conferência integral do texto extraído do PDF (14 páginas), as pp. 13–14 estão presentes com a lista completa de referências (itens 15 a 73)."
+   ],
+   "nao_confirmado": [
+    "Volume, fascículo, paginação impressa definitiva e cidade/país da editora não constam no PDF (artigo em versão online first/copyright 2026)."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Artigo-âncora de revisão sistemática (2026) no acervo do Artigo 3 para mapear arquiteturas e boas práticas de avaliação em segmentação de US. Texto integral das 14 páginas do PDF conferido; figuras (Figs. 1–6) não foram inspecionadas visualmente, apenas suas legendas e dados descritos no texto e nas Tabelas 1–2.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/Deep_Learning_for_Medical_Ultrasound_Image_Segment.pdf",
+   "autor": "Rainio et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N127",
+   "referencia_curta": "Gao (2026)",
+   "titulo": "Enabling Real-Time Point-of-Care Ultrasound Segmentation: A GPU-Free Deployment in Resource-Limited Settings",
+   "tipo_estudo": "Preprint experimental de adaptação arquitetural e benchmarking comparativo (10 datasets públicos de US em modo B: 8 internos e 2 de validação externa zero-shot, comparando 13 modelos de 0,038M a 105,32M parâmetros)",
+   "paginas_pdf": 16,
+   "mapa_paginas": "p. 1–16 do PDF sem numeração impressa distinta (preprint arXiv:2606.15176v1)",
+   "relevancia": "alta",
+   "impressao": "Preprint técnico muito bem estruturado que defende e valida empiricamente a tese de que modelos ultraleves (<1M parâmetros, UltraSeg-130K e UltraSeg-500K) conseguem igualar ou superar redes pesadas (UNet de 31M e TransUNet de 105M) em segmentação ultrassonográfica 2D, com ganho expressivo em generalização zero-shot entre equipamentos/instituições (UDIAT e DDTI) e execução em tempo real sem GPU. Para o Artigo 3 (segmentação de bexiga e adrenais em ultrassonografia felina), o estudo oferece argumentos fortes para a viabilidade clínica em consultórios veterinários e hospitais-escola sem servidores GPU, além de ideias técnicas diretamente transferíveis: supervisão profunda conjunta de região e borda (BceDiceLoss + borda), expansão do campo receptivo com convoluções dilatadas sem custo extra de parâmetros e adaptação dual-class. Como limites críticos, trata-se de preprint de autor único ainda sem revisão por pares, com inconsistências internas nos números de FPS em CPU entre Resumo, Introdução, Seção 3.4 e Tabela 6, sem avaliação de bexiga ou adrenais (e apenas um dataset animal de glioma murino) e com redimensionamento fixo em 256×256 que pode ser insuficiente para estruturas milimétricas como adrenais felinas.",
+   "pontos_principais": [
+    {
+     "ponto": "Formula o paradoxo de 'hardware acessível, inteligência inacessível' em POCUS: modelos tradicionais (UNet, nnUNet, TransUNet >30M parâmetros) e fundacionais interativos (SAM/MedSAM) exigem GPUs dedicadas ou nuvem, inviabilizando o uso em clínicas de recursos limitados.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "sem numeração impressa"
+    },
+    {
+     "ponto": "Adapta a arquitetura codificador–decodificador UltraSeg (5 níveis) em duas variantes principais escaladas apenas por canais: UltraSeg-130K (0,13M parâmetros; 0,15G FLOPs) e UltraSeg-500K (0,50M parâmetros; 0,54G FLOPs), modificando as taxas de dilatação do Enhanced Dilated Block (EDB) de [1, 2, 3] para [2, 4, 6] para ampliar o campo receptivo efetivo de ~50 para ~100 pixels sem adicionar parâmetros.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "sem numeração impressa"
+    },
+    {
+     "ponto": "Emprega função de perda conjunta de região e borda (L_total = L_region + L_boundary + L_gt) com BceDiceLoss final, supervisão profunda de borda em 3 níveis (pesos 0,1; 0,2; 0,3) e de região em 4 níveis (pesos 0,1; 0,2; 0,3; 0,4), além de adaptação dual-class (PSFHS) via PGF adaptativa multiclasse, supervisão profunda assimétrica (3 canais em camadas profundas, 2 nas rasas) e bordas unificadas via operador Canny.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "sem numeração impressa"
+    },
+    {
+     "ponto": "Avalia 10 datasets públicos de US modo B (imagens redimensionadas para 256×256, treino do zero com Adam, batch size 4, 3 seeds): 8 de desenvolvimento (BUSI 780, TN3K 3.493, CCA 1.100, HC18 999, USKidney 4.586, URI-CADS 1.985, PSFHS 4.074, Mouse-GL261 1.856) e 2 de validação externa zero-shot (UDIAT 163 e DDTI 637).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "sem numeração impressa"
+    },
+    {
+     "ponto": "Na média dos 8 datasets internos (Tabela 6), UltraSeg-500K atingiu Dice de 88,82% e UltraSeg-130K de 88,25%, superando ou equiparando UNet (88,42%, 31,04M) e TransUNet (88,21%, 105,32M), com liderança em BUSI (72,33% vs. 71,59% do TransUNet e 70,58% da UNet) e em Mouse-GL261 (77,62% vs. 75,41% da UNet).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "sem numeração impressa"
+    },
+    {
+     "ponto": "Na generalização zero-shot externa (Tabela 3), UltraSeg-130K e UltraSeg-500K alcançaram respectivamente Dice 73,34% e 72,38% em UDIAT (treinado em BUSI) e 73,66% e 73,23% em DDTI (treinado em TN3K), superando amplamente UNet (64,53% e 57,96%) e Att-UNet (64,65% e 58,19%), e igualando ou superando TransUNet em DDTI (73,18%).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "sem numeração impressa"
+    },
+    {
+     "ponto": "Na segmentação simultânea de 2 classes (PSFHS, Tabela 4), UltraSeg-500K obteve Dice médio de 94,74% (sínfise 93,18%, cabeça fetal 96,31%) e HD95 de 8,26, próximo a TransUNet (95,06%, HD95 8,11) e UNet (95,03%, HD95 8,74); em subgrupo maligno de BUSI (n=40, Tabela 5), UltraSeg-500K superou TransUNet em 2,21 pontos percentuais (72,87% vs. 70,66%).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "sem numeração impressa"
+    },
+    {
+     "ponto": "Em dispositivo móvel recondicionado (Samsung Galaxy A53, ~USD 130), UltraSeg-130K rodou a 34,8 FPS e UltraSeg-500K a 16,1 FPS (contra 0,12 FPS do TransUNet e 0,27 FPS da UNet); em CPU single-core, a Tabela 6 reporta 51,7 FPS e 27,8 FPS em Intel i5-14600K (mas há divergência interna com o Resumo e a Seção 3.4).",
+     "pagina_pdf": 10,
+     "pagina_impressa": "sem numeração impressa"
+    },
+    {
+     "ponto": "Estudos de ablação confirmaram que remover o EDB derruba o Dice em 1,3–3,1% e que a dilatação [2, 4, 6] supera [1, 2, 3] em BUSI e TN3K (Tabela 7); expandir canais para UltraSeg-4.38M melhorou TN3K, USKidney e PSFHS, mas piorou BUSI (71,32% vs. 72,33%, Tabela 8), indicando que maior capacidade pode degradar bases menores.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "sem numeração impressa"
+    }
+   ],
+   "como_usar": [
+    "Fundamentar a escolha de modelos leves (ou comparação entre modelos leves e pesados) no Artigo 3 visando implantação clínica em consultórios veterinários e hospitais-escola sem GPU dedicada.",
+    "Empregar o argumento de regularização implícita de modelos compactos para discutir prevenção de overfitting e generalização entre aparelhos de ultrassom (domain shift) em amostras veterinárias modestas.",
+    "Usar a perda conjunta região–borda, as convoluções dilatadas multiescala e a extensão dual-class (PSFHS) como referência técnica caso o Artigo 3 segmente simultaneamente lúmen e parede vesical ou estruturas adjacentes."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Introdução",
+     "para_que": "Justificar a necessidade de eficiência computacional e autonomia offline em ultrassonografia clínica descentralizada (POCUS e clínica veterinária).",
+     "exemplo": "Na Introdução do Artigo 3, retomar o paradoxo 'hardware acessível, inteligência inacessível' discutido por Gao (2026) nas pp. 1–2 para motivar a avaliação de modelos leves executáveis sem infraestrutura de GPU na rotina ultrassonográfica felina.",
+     "paginas_pdf": [
+      1,
+      2
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Inspirar e justificar decisões arquiteturais (supervisão explícita de bordas, campo receptivo dilatado e eventual desenho multiclasse) e métricas de eficiência (parâmetros, FLOPs e FPS em CPU).",
+     "exemplo": "Na Metodologia do Artigo 3, referenciar as pp. 3–5 e 10–11 ao justificar a inclusão de perda sensível a bordas (para contornos sutis de parede vesical e adrenais), a comparação de custo computacional (Params, FLOPs e FPS em CPU) e o protocolo de avaliação com múltiplas seeds.",
+     "paginas_pdf": [
+      3,
+      4,
+      5,
+      10,
+      11
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir o compromisso entre capacidade paramétrica, overfitting em datasets menores e generalização entre aparelhos/centros.",
+     "exemplo": "Na Discussão do Artigo 3, contrastar o desempenho de redes compactas e pesadas usando as evidências das pp. 8, 10 e 12–13 (generalização zero-shot em UDIAT/DDTI e queda de desempenho de UltraSeg-4.38M em BUSI), ponderando também a limitação do redimensionamento 256×256 para estruturas felinas milimétricas.",
+     "paginas_pdf": [
+      8,
+      10,
+      12,
+      13
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Integrar o eixo de redes ultraleves e deployment em borda (edge/CPU) no panorama de IA aplicada à ultrassonografia médica.",
+     "exemplo": "Na Revisão de Literatura da Qualificação, posicionar o UltraSeg (pp. 2–4, 10) como contraponto leve aos modelos pesados (TransUNet, nnU-Net) e fundacionais interativos (SAM/MedSAM), destacando seus limites em cenários multimodais e retrospectivos apontados nas pp. 13–14.",
+     "paginas_pdf": [
+      2,
+      3,
+      10,
+      13,
+      14
+     ]
+    }
+   ],
+   "cuidados": [
+    "Preprint arXiv de autor único (13/06/2026), ainda sem revisão por pares nem DOI definitivo.",
+    "Contradição interna relevante no throughput em CPU e no processador testado: o Resumo (p. 1) informa 89,7 FPS (130K) e 44,6 FPS (500K); a Introdução (p. 2) e a Tabela 6 (p. 10) informam 51,7 FPS e 27,8 FPS em Intel i5-14600K; a Seção 3.4 (p. 8) informa 51,7 FPS e 27,9 FPS em Intel i9-14900K. Citar FPS de CPU apenas de forma qualitativa ou registrando a inconsistência.",
+    "Pequenas inconsistências metodológicas/textuais adicionais: a p. 5 cita IoU como métrica suplementar, mas IoU não aparece nas Tabelas 2–8; a p. 5 descreve ensemble dos 3 checkpoints na validação externa enquanto o rodapé da Tabela 5 (p. 9) menciona 'optimal checkpoints'; a p. 8 refere 'BUSI' ao comentar a Fig. 2c quando o teste externo mostrado é UDIAT.",
+    "Não avaliou bexiga urinária nem glândulas adrenais, e o único dataset não humano (Mouse-GL261) é de glioma cerebral murino; além disso, o redimensionamento fixo para 256×256 pode perder detalhe milimétrico necessário para parede vesical e adrenais felinas."
+   ],
+   "dialoga_com": [
+    "N121",
+    "N126",
+    "N134",
+    "N137",
+    "N146"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento registrou leitura das pp. 1–14 por ausência das pp. 15–16 em seu cache; na leitura integral do texto extraído do PDF (16 páginas), as pp. 15–16 estão presentes com a lista completa de referências ([9]–[41]).",
+    "O fichamento atribuiu à p. 7 a divergência textual 'marginally underperforms TransUNet on BUSI' ao comentar a Fig. 2c, mas no PDF extraído essa frase encontra-se na p. 8 (logo após a Tabela 4)."
+   ],
+   "nao_confirmado": [
+    "DOI e periódico definitivo (preprint arXiv:2606.15176v1 sem registro de publicação em periódico no PDF).",
+    "Desvios-padrão das 3 execuções independentes e valores de IoU (remetidos ao Supplementary Document não incluído no PDF)."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Preprint-chave do eixo de modelos ultraleves/GPU-free para POCUS no acervo do Artigo 3. Texto integral das 16 páginas do PDF conferido; figuras (Figs. 1–4) não foram inspecionadas visualmente, apenas suas legendas, textos e tabelas (Tabelas 1–8).",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/Enabling Real-Time Point-of-Care Ultrasound Segmentation.pdf",
+   "autor": "Gao",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N128",
+   "referencia_curta": "Chang et al. (2025)",
+   "titulo": "AI-assisted anatomical structure recognition and segmentation via mamba-transformer architecture in abdominal ultrasound images",
+   "tipo_estudo": "Estudo retrospectivo unicêntrico de desenvolvimento e validação interna de modelo híbrido Mamba-Transformer (MaskHybrid) para detecção e segmentação simultânea de 9 classes anatômicas/lesões em 34.711 imagens de US abdominal humano (2.063 pacientes)",
+   "paginas_pdf": 14,
+   "mapa_paginas": "p. 1 do PDF = p. 01 impressa; ...; p. 14 do PDF = p. 14 impressa (artigo eletrônico 1618607 em Frontiers in Artificial Intelligence, v. 8)",
+   "relevancia": "média",
+   "impressao": "Artigo relevante do eixo de arquiteturas híbridas State Space Model (Mamba-2) + Transformer para segmentação multiorgânica simultânea em ultrassonografia abdominal modo B adquirida em múltiplos fabricantes (Toshiba, Hitachi, GE, Canon, Siemens). Demonstra que substituir o backbone Swin-T por um backbone híbrido Mamba-Transformer (MaskHybrid sobre MaskDINO) melhora o mAP15 (74,13% vs. 72,60%) e acelera a inferência em mais de 2,5 vezes (0,120 s vs. 0,304 s), com ganhos expressivos em estruturas pequenas/vasculares de bordas pouco definidas. Para o Artigo 3 (bexiga e adrenais felinas), o trabalho oferece boa referência arquitetural e alerta prático sobre erros de orientação esquerda–direita da sonda e artefato de gás intestinal; contudo, sua utilidade direta é moderada porque é um estudo em humanos sem bexiga ou adrenais, sem validação externa, sem código aberto e avaliado primariamente com limiar frouxo de IoU (mAP15 = 0,15), enquanto a métrica COCO padrão (IoU 0,5–0,95) atingiu apenas 40,94%.",
+   "pontos_principais": [
+    {
+     "ponto": "Coorte retrospectiva unicêntrica (CSMUH, Taiwan, abril/2013 a maio/2024) com 34.711 imagens de US abdominal modo B de 2.063 pacientes humanos (56,8% masculinos, 43,2% femininos) adquiridas em 5 fabricantes (Toshiba, Hitachi, GE, Canon e Siemens), divididas por paciente em treino (1.240 casos / 21.039 imagens), validação (408 / 6.775) e teste (415 / 6.897).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "03"
+    },
+    {
+     "ponto": "Anotação semi-automática por especialistas (8–20 anos de experiência) marcando segmentos de linha intersectantes convertidos em contornos poligonais via algoritmo GrabCut, totalizando 56.223 marcações em 9 classes (veia hepática, veia cava inferior, veia porta, vesícula biliar, rim, pâncreas, baço, cisto hepático e tumor hepático).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "04"
+    },
+    {
+     "ponto": "O MaskHybrid estende o MaskDINO com backbone híbrido estilo MambaVision (Mamba-T: 2 estágios residuais convolucionais + 2 estágios com 4 blocos tipo Mamba-2 seguidos de 4 blocos transformer), encoder de 6 camadas (substituindo uma camada intermediária por Mamba-2 na variante híbrida) e decoder puramente transformer de 9 camadas (mantido sem Mamba para preservar interação par-a-par em poucos tokens).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "05"
+    },
+    {
+     "ponto": "Pré-processamento com redimensionamento para 1.024×1.024 pixels, flip horizontal aleatório e large-scale jittering (LSJ); treinamento limitado a 10 épocas com batch size 2 em GPU NVIDIA RTX A6000 (lr = 1e-4, early stopping) devido ao consumo de memória do baseline Swin-T.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "07"
+    },
+    {
+     "ponto": "A métrica principal adotada foi mAP15 (Mask AP com limiar de IoU = 0,15 e confiança = 0,3) justificada por anotações parciais no ground truth; no teste, MaskHybrid alcançou 74,13% contra 72,60% do MaskDINO (Swin-T) e 70,68% do MaskDINO (ResNet-50), e 40,94% na média de AP para IoU de 0,5 a 0,95.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "07"
+    },
+    {
+     "ponto": "Órgãos maiores obtiveram AP no teste substancialmente superior (rim 95,47%, vesícula biliar 91,79%, pâncreas 89,36%, baço 86,19%) em comparação a estruturas vasculares menores e lesões (veia porta 70,67%, veia cava inferior 66,87%, veia hepática 60,71%, cisto hepático 55,48%, tumor 50,62%), com Swin-T liderando em veia cava inferior (67,13%) e tumor (53,39%).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "07"
+    },
+    {
+     "ponto": "Na ablação (Tabela 3), combinar backbone Mamba-T com encoder MaskDINO rendeu o maior mAP15 global (74,13%), enquanto usar também o encoder híbrido MaskHybrid reduziu levemente o mAP15 (73,63%), mas obteve maior AP na veia porta (70,92%) e melhor visualização qualitativa em casos selecionados.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "09"
+    },
+    {
+     "ponto": "O tempo médio de inferência do MaskHybrid foi de 0,120 ± 0,013 s por imagem (0,122 ± 0,014 s com encoder híbrido), mais de 2,5 vezes mais rápido que o MaskDINO Swin-T (0,304 ± 0,019 s) e próximo ao MaskDINO ResNet (0,117 ± 0,013 s).",
+     "pagina_pdf": 12,
+     "pagina_impressa": "12"
+    },
+    {
+     "ponto": "Principais limitações relatadas: exclusão prévia de imagens com muito gás intestinal, omissões nas anotações de especialistas no ground truth, confusão anatômica (fígado vs. baço) por ausência de informação de eixo/orientação esquerda–direita da sonda e ausência de validação em base externa.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "11"
+    }
+   ],
+   "como_usar": [
+    "Citar na Revisão de Literatura ou Discussão do Artigo 3 como exemplo de arquitetura híbrida Mamba-Transformer aplicada à US abdominal multi-fabricante com ganho expressivo de latência sobre Transformers puros.",
+    "Usar a discussão sobre mAP15 vs. IoU 0,5–0,95 (40,94%) para justificar por que o Artigo 3 adota métricas estritas de contorno (Dice, IoU, HD95 em mm) indispensáveis à biometria da parede vesical e das adrenais felinas.",
+    "Empregar os achados de erro por orientação esquerda–direita da sonda e exclusão de gás intestinal (p. 11) para fundamentar controles de protocolo de aquisição e critérios de qualidade de janela acústica no Artigo 3."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Contextualizar arquiteturas híbridas State Space Model (Mamba) + Transformer em segmentação ultrassonográfica abdominal multiorgânica.",
+     "exemplo": "Na Revisão de Literatura do Artigo 3, apresentar o MaskHybrid de Chang et al. (2025) (pp. 5–7, 12) como abordagem de modelagem de dependências de longo alcance em US abdominal de múltiplos fabricantes, destacando o ganho de 2,5x em velocidade frente ao Swin-T.",
+     "paginas_pdf": [
+      5,
+      7,
+      12
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar protocolo rigoroso de anotação manual, padronização de orientação do transdutor (adrenal esquerda vs. direita) e escolha de métricas de contorno estritas.",
+     "exemplo": "Na Metodologia do Artigo 3, contrastar o uso de GrabCut e limiar IoU = 0,15 em Chang et al. (2025) (pp. 3, 6–7) com a exigência de máscaras revisadas e métricas de borda (Dice/HD95 em mm) para biometria felina, além de citar o erro de eixo esquerda–direita (p. 11) ao definir o protocolo de registro de lateralidade.",
+     "paginas_pdf": [
+      3,
+      6,
+      7,
+      11
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir o desafio de segmentar estruturas pequenas/vasculares em US abdominal sob artefatos como gás intestinal e sem validação externa.",
+     "exemplo": "Na Discussão do Artigo 3, usar a queda de AP entre órgãos grandes (86–95%) e estruturas menores (50–71%) na p. 7 e a exclusão de gás intestinal na p. 11 para discutir por que as adrenais felinas representam desafio maior que a bexiga urinária.",
+     "paginas_pdf": [
+      7,
+      11
+     ]
+    }
+   ],
+   "cuidados": [
+    "Estudo em humanos voltado a órgãos abdominais superiores e lesões hepáticas; não inclui bexiga urinária nem glândulas adrenais.",
+    "A métrica principal mAP15 (IoU = 0,15) é excessivamente permissiva para biometria clínica de precisão; na faixa COCO padrão (IoU 0,5–0,95), o modelo alcançou 40,94% (p. 7) e não há relato de Dice, HD95 ou testes estatísticos de significância.",
+    "Coorte retrospectiva unicêntrica sem validação externa, sem código aberto (dados e modelos restritos pelo IRB, p. 12) e treinamento curto (10 épocas, batch size 2) por limitação de memória do baseline Swin-T (p. 7).",
+    "Imagens com muito gás intestinal foram excluídas na triagem inicial (p. 11), superestimando o desempenho em condições reais adversas de varredura abdominal."
+   ],
+   "dialoga_com": [
+    "N122",
+    "N126",
+    "N136",
+    "N137",
+    "N147"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento registrou leitura das pp. 1–13 por ausência da p. 14 (final das referências) no seu recorte extraído; na conferência integral do texto extraído do PDF (14 páginas), a p. 14 está presente com as 7 referências finais."
+   ],
+   "nao_confirmado": [
+    "Idade, IMC e comorbidades dos 2.063 pacientes não são informados no PDF.",
+    "Valores exatos dos baselines em IoU 0,5–0,95 (remetidos à Supplementary Table 1) e testes estatísticos de significância para mAP não constam no PDF."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Artigo complementar do eixo Mamba-Transformer em US abdominal multi-fabricante no acervo do Artigo 3. Texto integral das 14 páginas do PDF conferido; figuras (Figs. 1–6) não foram inspecionadas visualmente, apenas legendas, texto e tabelas (Tabelas 1–4).",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/frai-8-1618607.pdf",
+   "autor": "Chang et al.",
+   "ano": "2025"
+  },
+  {
+   "codigo": "N129",
+   "referencia_curta": "Chen et al. (2026)",
+   "titulo": "FS-SAM: Lightweight Cross-Domain Few-Shot Segmentation for Breast Ultrasound Image",
+   "tipo_estudo": "Artigo de conferência (ICASSP 2026) propondo framework leve de segmentação few-shot interdomínio (CD-FSS) com SAM (FS-SAM), avaliado na transferência BUSI (780 imagens) → dataset clínico privado (995 imagens) em regimes 1-shot e 5-shot",
+   "paginas_pdf": 5,
+   "mapa_paginas": "p. 1 do PDF = p. 7657 impressa; p. 2 = p. 7658; p. 3 = p. 7659; p. 4 = p. 7660; p. 5 = p. 7661 (ICASSP 2026)",
+   "relevancia": "média",
+   "impressao": "Artigo curto e objetivo de conferência (ICASSP 2026) que combina segmentação few-shot interdomínio (CD-FSS) com refinamento de bordas via SAM sem custo adicional de treinamento do SAM, por meio de três módulos: CCE (correspondência suporte–consulta), MSAE (atenção esparsa multiescala Top-K) e DPPS (seleção automática de pontos de prompt maximizando distância euclidiana mínima à classe oposta). Para o Artigo 3 (bexiga e adrenais em ultrassonografia felina), o trabalho é conceitualmente valioso como inspiração para cenários de poucos rótulos e mudança de equipamento/centro, especialmente para a estratégia de auto-prompting espacial (DPPS) sem depender de prompts manuais ou textuais. Entretanto, sua relevância é média porque foi avaliado apenas em ultrassonografia mamária humana, reporta exclusivamente mIoU (em torno de 59,5%–62,2%, ainda insuficiente para morfometria precisa sem revisão), omite totalmente métricas de custo computacional (parâmetros, FLOPs, FPS) apesar de se declarar 'lightweight', não nomeia a variante leve do SAM empregada e não apresenta seção de limitações nem código aberto.",
+   "pontos_principais": [
+    {
+     "ponto": "Formula o problema de Cross-Domain Few-Shot Segmentation (CD-FSS) em ultrassonografia mamária frente à escassez de anotações pixel a pixel, domain shift entre equipamentos/centros, baixo SNR e dependência de prompts explícitos ou fine-tuning custoso no SAM.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "7657"
+    },
+    {
+     "ponto": "O módulo Cross-image Correlation Enhancement (CCE) calcula a matriz de similaridade cosseno normalizada por softmax entre características de suporte e consulta e aplica reconstrução ponderada com conexão residual para reforçar o alinhamento semântico e atenuar baixo SNR.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "7658"
+    },
+    {
+     "ponto": "O módulo Multi-Scale Adaptive Enhancement (MSAE) aplica average pooling com duas janelas distintas às características de baixo nível e atenção cruzada esparsa via dois operadores Top-K ponderados por pesos aprendíveis α e β para lidar com variações de escala e aparência.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "7658"
+    },
+    {
+     "ponto": "A estratégia Distance-aware Point Prompting Strategy (DPPS), usada somente na inferência, binariza e processa morfologicamente a máscara inicial e seleciona pontos de prompt de foreground e background maximizando a distância euclidiana mínima à classe oposta para alimentar o SAM, fundindo a saída com peso θ.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "7658"
+    },
+    {
+     "ponto": "Avaliado na transferência BUSI (780 imagens de 600 pacientes: 437 benignas, 210 malignas, 133 normais) para um dataset clínico privado (995 imagens anotadas por múltiplos especialistas), com validação cruzada 4-fold e média sobre 5 seeds, usando backbone ResNet-50 (baseline SSP) e treino por 36.000 episódios com SGD (batch size 8, lr inicial 0,001) em 1 GPU NVIDIA A6000.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "7659"
+    },
+    {
+     "ponto": "No cenário CD-FSS BUSI → privado (Fig. 3), o FS-SAM obteve mIoU de 59,54% em 1-shot (+4,07 p.p. sobre DR-Adapter [55,47%] e +8,81 p.p. sobre SSP [50,73%]) e 62,24% em 5-shot (+1,80 p.p. sobre DR-Adapter [60,44%] e +5,90 p.p. sobre SSP [56,34%]), com maior estabilidade entre splits nos gráficos radar.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "7659"
+    },
+    {
+     "ponto": "No estudo de ablação (Tabela 1), o baseline atingiu 54,17% mIoU; isoladamente, MSAE gerou o maior ganho (58,96%), seguido por DPPS (57,85%) e CCE (56,51%); a combinação CCE + DPPS alcançou 63,44% e o modelo completo (CCE + MSAE + DPPS) atingiu 63,73% mIoU.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "7660"
+    }
+   ],
+   "como_usar": [
+    "Citar na Revisão de Literatura do Artigo 3 como estratégia recente de adaptação do SAM para ultrassonografia sob regime few-shot e domain shift sem retreinar o SAM e sem prompts manuais.",
+    "Usar a ideia do DPPS (seleção de pontos de prompt pela distância euclidiana máxima à borda oposta a partir de uma máscara grosseira) como referência conceitual para automação de prompts em pipelines baseados em SAM.",
+    "Discutir criticamente os limites do regime few-shot puro (~60% mIoU) frente às exigências de precisão morfológica da segmentação de bexiga e adrenais felinas."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Apresentar abordagens recentes que combinam aprendizado few-shot e modelos fundacionais (SAM) para contornar escassez de rótulos e mudança de domínio em ultrassonografia.",
+     "exemplo": "Na Revisão de Literatura do Artigo 3, resumir o FS-SAM (pp. 1–2 do PDF) como estratégia de auto-prompting geométrico (DPPS) acoplada a matching suporte–consulta (CCE) e atenção esparsa multiescala (MSAE), contrastando-o com adaptações que exigem fine-tuning completo do SAM.",
+     "paginas_pdf": [
+      1,
+      2
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Contextualizar os limites atuais da segmentação few-shot interdomínio em US quando comparada ao treinamento supervisionado ou híbrido para biometria clínica.",
+     "exemplo": "Na Discussão do Artigo 3, utilizar os valores de mIoU de Chen et al. (2026) nas pp. 3–4 (59,54% em 1-shot e 62,24% em 5-shot) para argumentar por que abordagens few-shot puras ainda servem melhor como pré-anotação assistida ou ponto de partida do que como substituto direto de segmentação precisa para espessura de parede vesical e dimensões adrenais.",
+     "paginas_pdf": [
+      3,
+      4
+     ]
+    }
+   ],
+   "cuidados": [
+    "Avaliado exclusivamente em ultrassonografia mamária humana (BUSI e base privada); sem evidência em órgãos abdominais ou medicina veterinária.",
+    "Embora se denomine 'lightweight', o artigo não reporta número de parâmetros, FLOPs, uso de memória ou tempo de inferência/FPS, nem identifica qual variante leve do SAM foi usada.",
+    "Hiperparâmetros importantes estão ausentes no texto (peso de fusão θ da Eq. 10, valores de K1 e K2 do Top-K, tamanhos das janelas de average pooling e detalhes de aquisição do dataset privado), comprometendo a reprodutibilidade.",
+    "Inconsistência metodológica não explicada entre os resultados principais da Fig. 3 (59,54% 1-shot; 62,24% 5-shot) e a ablação da Tabela 1 (modelo completo com 63,73% mIoU, sem informar a qual regime/split se refere); ademais, não reporta Dice, HD95, testes estatísticos nem seção de limitações."
+   ],
+   "dialoga_com": [
+    "N104",
+    "N105",
+    "N108",
+    "N113",
+    "N115",
+    "N119"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Local físico de realização da conferência ICASSP 2026 não consta no PDF.",
+    "Variante específica do 'lightweight SAM', peso de fusão θ (Eq. 10), valores de K1/K2, parâmetros/FLOPs/FPS, instituição/aparelhos do dataset privado e testes estatísticos não constam no PDF."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Artigo curto (5 páginas) de conferência IEEE ICASSP 2026 no bloco de SAM/Few-Shot em US do Artigo 3. Texto integral das 5 páginas conferido; figuras (Figs. 1–4) não foram inspecionadas visualmente, apenas legendas, valores extraídos dos gráficos e Tabela 1.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/FS-SAM_Lightweight_Cross-Domain_Few-Shot_Segmentation_for_Breast_Ultrasound_Image.pdf",
+   "autor": "Chen et al.",
    "ano": "2026"
   },
   {
@@ -10847,6 +14299,2433 @@ window.DADOS_LEITURA_COMENTADA = {
    "arquivo": "PDF/Síndrome CIF/Cistite intersticial felina_01.pdf",
    "autor": "Reche et al.",
    "ano": "2004"
+  },
+  {
+   "codigo": "N130",
+   "referencia_curta": "Martinez et al. (2026)",
+   "titulo": "Artificial intelligence models for point-of-care ultrasound diagnostics in dogs",
+   "tipo_estudo": "Estudo prospectivo observacional veterinário (5 cães militares saudáveis + 20 cães clínicos / 21 conjuntos de imagem; 220 vídeos curados) de classificação binária por CNNs em 5 sítios de POCUS/eFAST canino",
+   "paginas_pdf": 14,
+   "mapa_paginas": "p. 1 do PDF = p. 01 impressa; ...; p. 14 do PDF = p. 14 impressa (Frontiers in Veterinary Science, v. 13, art. 1729114)",
+   "relevancia": "alta",
+   "impressao": "Estudo prospectivo veterinário recém-publicado (março de 2026) que aplica transfer learning com CNNs à ultrassonografia POCUS canina e fornece lições metodológicas diretamente úteis para o Artigo 3 (segmentação ultrassonográfica de bexiga e adrenais em felinos). O resultado mais estratégico para a nossa tese está na janela cistocólica (CC, região da bexiga): modelos pré-treinados em bases médicas genéricas (USCL e RadImageNet completo) falharam em atingir os critérios mínimos, sendo necessário pré-treinamento específico em 17.665 imagens de US de bexiga/pelve (BLD-US RIN) — e, ainda assim, a classificação pura sofreu com baixa especificidade e AUROC modesta (0,66) devido à variação de tamanho/posição vesical e à confusão entre líquido intravesical e fluido livre. Isso justifica empiricamente tanto o pré-treinamento específico por domínio quanto a escolha do Artigo 3 por segmentação explícita (recomendada pelos próprios autores na p. 12) e validação rigorosa por sujeito (LOSO) para evitar vazamento de quadros. Como limites, o estudo é apenas em cães de médio/grande porte (22–55 kg), amostra pequena, aparelho único, tarefa de classificação de efusões/PTX (sem felinos, sem adrenais e sem segmentação) e possui patente depositada por três coautores.",
+   "pontos_principais": [
+    {
+     "ponto": "Coorte prospectiva canina com 5 cães de trabalho militar (MWDs) saudáveis (30–43 kg, mediana 36 kg) e 20 cães de tutores (22–55 kg; amostra final 23–39,2 kg, mediana 29,6 kg; 21 conjuntos de imagem) recrutados na Texas A&M entre maio/2024 e agosto/2025, excluindo raças braquicefálicas.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "03"
+    },
+    {
+     "ponto": "Todos os exames foram adquiridos em aparelho único (Sonosite Edge, transdutor C11 8–5 MHz, modo B, clipes de 15 s a 30 fps nos planos sagital e transverso); de 414 vídeos capturados (283 clínicos + 131 MWDs), 220 foram mantidos após curadoria por especialista diplomado (~20 anos de experiência).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "03"
+    },
+    {
+     "ponto": "Validação cruzada estratificada Leave-One-Subject-Out (LOSO) k-fold por sujeito (k = 3 para DH, SR-HRU-HR5 e CC; k = 2 para PCS e CTS), com subamostragem sequencial e balanceamento em treino/validação, avaliando sobre 100% dos quadros do sujeito retido para impedir vazamento de dados entre quadros do mesmo vídeo.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "04"
+    },
+    {
+     "ponto": "Avaliou transfer learning com USCL ResNet-18 (>23.000 imagens US), RIN ResNet-50 e RIN DenseNet-121 (RadImageNet: 1,35M imagens médicas, 389.885 de US); especificamente para o sítio cistocólico (CC), pré-treinou uma ResNet-50 em 17.665 imagens de US de bexiga, útero e ovários do RadImageNet (BLD-US RIN, 92% de acurácia) e, para o CTS, testou MobileNetV3 pré-treinada em US suíno de PTX.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "05"
+    },
+    {
+     "ponto": "Os melhores modelos atingiram ou superaram as metas de recall ≥ 80% e acurácia ≥ 75% nos cinco sítios: DH com RIN DenseNet-121 (recall 98 ± 2%, acurácia 97 ± 3%, AUROC 0,995), CTS com MobileNetV3 (81 ± 6%, 88 ± 1%, AUROC 0,94), PCS com USCL-ResNet (87 ± 10%, 85 ± 9%, AUROC 0,92) e SR-HRU-HR5 com RIN ResNet-50 (83 ± 11%, 78 ± 2%, AUROC 0,85).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "07"
+    },
+    {
+     "ponto": "No sítio cistocólico (CC, região da bexiga), nenhum modelo pré-treinado genérico (USCL-ResNet-18, RIN ResNet-50 ou RIN DenseNet-121) atingiu os critérios mínimos; apenas a BLD-US RIN ResNet-50 (Freeze, LR 1E-05, balanced loss, 10% amostragem) atingiu recall de 84 ± 8% e acurácia de 77 ± 7%, mas com AUROC baixa de 0,66.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "08"
+    },
+    {
+     "ponto": "Análises de explicabilidade com GradCAM (50 predições por fold LOSO) mostraram atenção adequada a regiões de efusão/linha pleural, mas no sítio CC revelaram redução de especificidade pela dificuldade em distinguir líquido peritoneal livre do conteúdo líquido da bexiga diante da variação de tamanho e posicionamento vesical.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "11"
+    },
+    {
+     "ponto": "Os autores destacam explicitamente como direção futura o desenvolvimento de modelos de segmentação de imagem para delimitar fronteiras da alteração e elevar a explicabilidade e a confiança clínica, além da validação em múltiplas plataformas de ultrassom e ampliação de controles negativos.",
+     "pagina_pdf": 12,
+     "pagina_impressa": "12"
+    }
+   ],
+   "como_usar": [
+    "Fundamentar a transição de classificação de quadros para segmentação explícita na ultrassonografia veterinária da bexiga no Artigo 3, usando o resultado do sítio CC (AUROC 0,66) e a recomendação explícita dos autores na p. 12.",
+    "Apoiar o uso de transfer learning específico por domínio anatômico (ex.: pré-treinamento em US urológico/abdominal) frente a pesos médicos genéricos no Artigo 3.",
+    "Empregar o desenho LOSO por paciente (sem divisão aleatória de quadros do mesmo animal) e o uso de GradCAM como referências metodológicas de rigor e explicabilidade na ultrassonografia veterinária."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Introdução",
+     "para_que": "Situar o estado recente da IA em ultrassonografia veterinária de pequenos animais e justificar por que a região vesical exige segmentação anatômica dedicada em vez de classificação simples.",
+     "exemplo": "Na Introdução do Artigo 3, citar Martinez et al. (2026) (pp. 8–9, 11–12) para evidenciar que, mesmo em estudo prospectivo veterinário recente com CNNs, a janela vesical (CC) foi o ponto mais desafiador (AUROC 0,66) pela variação de repleção e contraste fluido-fluido, motivando modelos de segmentação explícita.",
+     "paginas_pdf": [
+      8,
+      9,
+      11,
+      12
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar o particionamento estrito por paciente (evitando vazamento de quadros de vídeo), o pré-treinamento específico por domínio e o uso de GradCAM para interpretabilidade.",
+     "exemplo": "Na Metodologia do Artigo 3, referenciar a estratégia LOSO k-fold por sujeito (p. 4), o ganho do pré-treinamento específico em bexiga (BLD-US RIN, pp. 5, 8) e a inspeção via GradCAM (p. 6) ao detalhar o protocolo de validação e explicabilidade do modelo felino.",
+     "paginas_pdf": [
+      4,
+      5,
+      6,
+      8
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir desafios comuns da US veterinária (amostra pequena, desbalanceamento de classes, aparelho único, alta variância entre sujeitos e variabilidade anatômica da bexiga).",
+     "exemplo": "Na Discussão do Artigo 3, comparar os desafios encontrados na coorte felina com as limitações relatadas por Martinez et al. (2026) na p. 11 (amostra de 25 cães, aparelho Sonosite único, variabilidade entre folds LOSO e variação de tamanho/posição vesical).",
+     "paginas_pdf": [
+      11,
+      12
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Compor o bloco de evidências veterinárias recentes sobre aprendizado profundo em ultrassonografia de pequenos animais.",
+     "exemplo": "Na Revisão de Literatura da Qualificação, incluir Martinez et al. (2026) (pp. 1–2, 7–9) como exemplo recente de IA em US veterinária de emergência canina, destacando a lacuna persistente em felinos, glândulas adrenais e biometria vesical.",
+     "paginas_pdf": [
+      1,
+      2,
+      7,
+      8,
+      9
+     ]
+    }
+   ],
+   "cuidados": [
+    "População exclusivamente canina (cães de médio/grande porte de 22–55 kg, excluindo braquicefálicos); não inclui gatos, adrenais nem avaliação de espessamento parietal vesical.",
+    "Amostra pequena de sujeitos (5 saudáveis + 20 clínicos, variando de 2 a 17 sujeitos por sítio na Tabela 1), forte desequilíbrio de classes e alta variância entre folds LOSO.",
+    "Todos os exames foram adquiridos em um único equipamento e transdutor (Sonosite Edge, C11), sem validação externa interaparelhos.",
+    "Conflito de interesse declarado (p. 13): três coautores (SHT, EV e EJS) são coinventores de patente depositada sobre automação de POCUS em aplicações veterinárias (US 19/220,913, depositada em 28/05/2025), e os dados são restritos em base governamental (U.S. Army Institute of Surgical Research)."
+   ],
+   "dialoga_com": [
+    "N124",
+    "N125",
+    "N126",
+    "N131",
+    "N149"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento registrou que a p. 14 continha apenas o cabeçalho sem referências no seu cache extraído; na conferência integral do texto extraído do PDF (14 páginas), a p. 14 está completa com todas as 35 referências bibliográficas."
+   ],
+   "nao_confirmado": [],
+   "leitura_completa": true,
+   "observacoes": "Artigo veterinário recente (março/2026) de alto valor metodológico para o Artigo 3, sobretudo pelo paralelo direto na janela vesical (CC) e validação LOSO por animal. Texto integral das 14 páginas do PDF conferido; figuras (Figs. 1–12, incluindo mapas GradCAM e gráficos de otimização) não foram inspecionadas visualmente, apenas legendas, texto e Tabela 1.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/fvets-13-1729114.pdf",
+   "autor": "Martinez et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N131",
+   "referencia_curta": "Guevara-Flores, López-Rojas e Vásquez–Coronel (2026)",
+   "titulo": "Deep learning for diagnostic and clinical decision support in companion animals: a systematic review of CNN- and LSTM-based approaches",
+   "tipo_estudo": "Revisão sistemática (PRISMA 2020 + PICO-CS) de 57 estudos primários (Scopus e Web of Science, 2021–2026, Open Access) sobre CNNs e LSTMs para apoio diagnóstico e decisão clínica em cães e gatos",
+   "paginas_pdf": 19,
+   "mapa_paginas": "p. 1 do PDF = p. 01 impressa; ...; p. 19 do PDF = p. 19 impressa (Frontiers in Veterinary Science, v. 13, art. 1952589)",
+   "relevancia": "alta",
+   "impressao": "Revisão sistemática muito recente (outubro de 2026) que mapeia especificamente o uso de CNNs e LSTMs no diagnóstico e apoio à decisão clínica em cães e gatos, constituindo evidência de alto valor para justificar a lacuna clínica e o desenho metodológico do Artigo 3 e da Qualificação. Em 57 estudos primários de 2021–2026, a revisão comprova três pontos cruciais: (1) apenas 3 estudos usaram ultrassonografia — todos em cães ([19] catarata, [49] POCUS de emergência = N130, [74] doença renal crônica) — e nenhum realizou segmentação em US nem estudou felinos, bexiga ou adrenais; (2) a literatura veterinária sofre de fragilidades metodológicas severas, com apenas 10,5% (6/57) usando validação externa independente e apenas 12,3% (7/57) relatando particionamento ao nível do paciente (risco grave de data leakage); e (3) há forte concentração geográfica em países de alta renda e omissão recorrente de requisitos de hardware e latência. Como cautelas, a revisão filtrou apenas artigos Open Access em inglês no Scopus/WoS, não registrou protocolo prévio e apresenta erros editoriais internos de indexação em algumas linhas das Tabelas 2 e 4.",
+   "pontos_principais": [
+    {
+     "ponto": "Revisão sistemática aderente a PRISMA 2020 e PICO-CS (sem registro prévio de protocolo), executada em 23/04/2026 no Scopus e Web of Science (2021–2026, inglês, Open Access, periódicos revisados por pares): de 225 registros (153 Scopus, 72 WoS), após 67 duplicatas e triagem independente pelos 3 autores, foram incluídos 57 estudos primários.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "05"
+    },
+    {
+     "ponto": "Identificou 11 domínios clínicos, com concentração em Oncologia (28,1%), Cardiologia (15,8%) e Pneumologia (12,3%) e predominância de cães sobre gatos (felinos representados com maior consistência apenas em Cardiologia e Pneumologia).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "05"
+    },
+    {
+     "ponto": "Apenas 3 dos 57 estudos empregaram ultrassonografia — todos em cães e em tarefas de classificação/detecção, nenhum em segmentação ou em felinos: POCUS canino de emergência com DenseNet-121 (97,0% acurácia, [49] = N130), catarata canina em US modo B com DenseNet-161 (92,0%, [19]) e doença renal crônica canina com YOLOv8-n (85,0%, [74]).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "08"
+    },
+    {
+     "ponto": "CNNs predominaram em modalidades espaciais (ResNet presente em 6 de 7 modalidades), enquanto LSTMs/RNNs foram empregadas exclusivamente em sinais temporais (EEG, acelerômetros, áudio e cinemática); a distribuição dos tamanhos amostrais foi bimodal entre baixo (<500) e alto (>1.000), refletindo escassez de repositórios públicos centralizados.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "08"
+    },
+    {
+     "ponto": "Classificação binária apresentou os maiores picos (acurácia 0,82–0,99; AUC 0,69–0,99; F1 0,85–0,99; sensibilidade 0,82–0,97), caindo em tarefas multiclasse (acurácia 0,78–0,99; F1 0,68–0,95; Macro-F1 0,68–0,94) com baixo uso de MCC; segmentação (apenas em radiografias, WSI e fotos clínicas) variou de 0,58 a 0,97 em Dice/DSC e 0,58 a 0,95 em IoU.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "09"
+    },
+    {
+     "ponto": "Na auditoria de risco de viés adaptada do PROBAST+AI (6 critérios Q1–Q6, escore 0–12; TRIPOD+AI usado separadamente para relato), 55 estudos (96,5%) tiveram escore composto 9–12, mas apenas 6 (10,5%) realizaram validação externa independente (51 ou 89,5% apenas interna) e apenas 7 (12,3%) relataram particionamento explícito ao nível do paciente (50 ou 87,7% não relataram).",
+     "pagina_pdf": 11,
+     "pagina_impressa": "11"
+    },
+    {
+     "ponto": "Embora a atenção primária seja o contexto mais visado, diversos modelos dependeram de GPU dedicada, nuvem ou HPC e muitos omitiram hardware e tempo de inferência; a produção científica concentrou-se em países de alta renda, com participação esparsa de economias emergentes (incluindo o Brasil).",
+     "pagina_pdf": 12,
+     "pagina_impressa": "12"
+    },
+    {
+     "ponto": "Na discussão, os autores ressaltam que arquiteturas multimodais impõem desafios adicionais de representação, alinhamento e fusão (citando Baltrušaitis et al. [87]), e que a transposição clínica exige estudos multicêntricos prospectivos, validação externa, relato padronizado de latência/hardware, calibração, MCC e avaliação regulatória.",
+     "pagina_pdf": 13,
+     "pagina_impressa": "13"
+    }
+   ],
+   "como_usar": [
+    "Fundamentar quantitativamente a lacuna de pesquisa do Artigo 3 e da Qualificação: escassez de estudos de DL em felinos, ausência de segmentação em ultrassonografia veterinária e ausência de estudos em bexiga/adrenais no corpus 2021–2026.",
+    "Justificar rigor metodológico no Artigo 3 e no Artigo 2/1 (particionamento estrito ao nível do paciente, uso de MCC/calibração em classes desbalanceadas, relato de hardware/latência e aderência a TRIPOD+AI e PROBAST+AI).",
+    "Apoiar a discussão sobre os desafios de fusão multimodal (US + dados clínicos/anamnese) e sobre a desigualdade geográfica de produção científica veterinária com IA (escassa participação do Brasil)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Introdução",
+     "para_que": "Evidenciar a lacuna em aprendizado profundo aplicado à ultrassonografia felina e à segmentação ultrassonográfica veterinária, bem como a concentração em cães e radiografia/histopatologia.",
+     "exemplo": "Na Introdução do Artigo 3, citar Guevara-Flores et al. (2026) (pp. 5, 8–10) para mostrar que, em 57 estudos veterinários de 2021–2026, apenas 3 envolveram ultrassonografia (todos caninos e de classificação/detecção), sem nenhum estudo de segmentação ultrassonográfica ou de bexiga/adrenais em gatos.",
+     "paginas_pdf": [
+      5,
+      8,
+      9,
+      10
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar o particionamento estrito ao nível do paciente, a escolha de métricas adequadas (Dice/IoU na segmentação; MCC e calibração na classificação multimodal) e a aderência a TRIPOD+AI/PROBAST+AI.",
+     "exemplo": "Na Metodologia do Artigo 3, referenciar a auditoria de risco de viés nas pp. 4, 11 e 13–14 (89,5% sem validação externa e 87,7% sem relato de divisão por paciente) para fundamentar a prevenção de data leakage por animal, o relato de hardware/latência e o uso de métricas robustas a desbalanceamento.",
+     "paginas_pdf": [
+      4,
+      11,
+      13,
+      14
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Estruturar o panorama da IA (CNNs e LSTMs) em medicina veterinária de pequenos animais e conectar a lacuna espacial (US) e temporal (sinais fisiológicos/ECG/comportamento).",
+     "exemplo": "Na Revisão de Literatura da Qualificação, usar a síntese de Guevara-Flores et al. (2026) nas pp. 5–9 e 12–13 para contextualizar o domínio de CNNs em imagem e LSTMs em sinais temporais em pequenos animais, destacando a baixa representatividade felina e de economias emergentes como o Brasil.",
+     "paginas_pdf": [
+      5,
+      8,
+      9,
+      12,
+      13
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir desafios de fusão multimodal, requisitos computacionais para atenção primária veterinária e necessidade de validação externa multicêntrica.",
+     "exemplo": "Na Discussão do Artigo 3, dialogar com as pp. 12–15 de Guevara-Flores et al. (2026) sobre barreiras de implantação em clínicas veterinárias com recursos limitados, complexidade de fusão multimodal e próximos passos rumo à validação externa prospectiva.",
+     "paginas_pdf": [
+      12,
+      13,
+      14,
+      15
+     ]
+    }
+   ],
+   "cuidados": [
+    "Busca restrita a Scopus e Web of Science, somente periódicos Open Access em inglês (2021–2026), excluindo artigos fechados e anais de conferências (onde há grande produção técnica de visão computacional), sem registro prévio de protocolo.",
+    "Há inconsistências editoriais internas nas tabelas de síntese do próprio artigo (não reproduzir mapeamentos individuais sem checar a fonte primária): na Tabela 2 (p. 7), a ref. (19) (catarata por US) aparece em Cardiology e a ref. (73) (ansiedade de separação por sensores) aparece em Ophthalmology; na Tabela 4 (p. 10), a ref. (48) (radiografias) figura como 'Clinical photographs' e a ref. (61) (claudicação) figura como 'Ocular clinical photographs', além de constar com autor 'Unknown' na p. 17.",
+    "O escore composto PROBAST+AI adaptado classificou 96,5% dos estudos como 'Alta Qualidade' mesmo com 89,5% sem validação externa e 87,7% sem divisão por paciente relatada — usar preferencialmente os percentuais desagregados de Q3 e Q5 em vez do escore composto."
+   ],
+   "dialoga_com": [
+    "N124",
+    "N126",
+    "N127",
+    "N130"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Strings exatas de busca e pontuações individuais Q1–Q6 dos 57 estudos (Tabela 8) não integram o PDF de 19 páginas, estando no Supplementary Material online indicado na p. 15."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Revisão sistemática-âncora em medicina veterinária de pequenos animais (outubro/2026) no acervo da tese, dialogando diretamente com N130 (incluído como ref. [49]). Texto integral das 19 páginas do PDF conferido; figuras (Figs. 1–5) não foram inspecionadas visualmente, apenas legendas, texto e Tabelas 1–6.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/fvets-13-1952589.pdf",
+   "autor": "Guevara-Flores, López-Rojas e Vásquez–Coronel",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N132",
+   "referencia_curta": "Kang et al. (2025)",
+   "titulo": "GCAESeg: Grouped Channel Attention Enhanced network for thyroid nodule segmentation in ultrasound images",
+   "tipo_estudo": "Artigo experimental propondo rede multimodal visual-linguística (CLIP + U-Net com Grouped Channel Attention) para segmentação de nódulos tireoidianos em US humano (PKTN: 1.005 imagens; validação de generalização em TN3K)",
+   "paginas_pdf": 7,
+   "mapa_paginas": "p. 1 do PDF = p. 108 impressa; p. 2 = p. 109; p. 3 = p. 110; p. 4 = p. 111; p. 5 = p. 112; p. 6 = p. 113; p. 7 = p. 114 (Pattern Recognition Letters, v. 198, 2025)",
+   "relevancia": "média",
+   "impressao": "Artigo técnico conciso que combina um ramo visual-linguístico baseado em CLIP (ECFE) com um codificador-decodificador convolucional em U (EVFE), atenção por canais agrupada (GCA) e cabeça de fusão progressiva (EPH) para segmentar lesões pequenas e de bordas ambíguas em ultrassonografia sob ruído speckle. Embora avaliado exclusivamente em nódulos tireoidianos humanos (sem bexiga, adrenais ou veterinária), o estudo entrega um insight prático valioso na sua ablação (Tabela 2, p. 6): o ramo puramente visual com GCA e cabeça de fusão (5,84M parâmetros e 36,04G FLOPs) alcança praticamente o mesmo desempenho do modelo multimodal completo com CLIP (87,57% vs. 87,83% mIoU no PKTN) com ~21x menos parâmetros e ~7,8x menos FLOPs. Para o Artigo 3 (segmentação de bexiga e adrenais felinas), isso sugere aproveitar mecanismos leves de atenção por canais agrupada (GCA) em redes em U para preservar contornos de estruturas pequenas sem carregar o custo de um backbone CLIP de 122M parâmetros, reservando a multimodalidade para a fusão com dados clínicos/anamnese.",
+   "pontos_principais": [
+    {
+     "ponto": "Propõe a arquitetura GCAESeg (código em https://github.com/Acekang/GCAESegNet) sobre o baseline ClipTNSeg, composta por quatro módulos: Enhanced Clip Feature Extractor (ECFE), Enhanced Vision Feature Extractor (EVFE), Grouped Channel Attention (GCA) e Enhanced Prediction Head (EPH).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "108"
+    },
+    {
+     "ponto": "O módulo GCA particiona os canais em 4 a 16 grupos, aplica global average pooling por grupo e duas camadas totalmente conectadas (ReLU e Sigmoid) para recalibrar dinamicamente cada grupo de canais antes da fusão, visando suprimir ruído speckle e conflito modal.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "110"
+    },
+    {
+     "ponto": "O ECFE extrai ativações das camadas [3, 7, 9] do CLIP ViT-B/16 com modulação afim condicionada por texto (γ, β = MLP(CLIP_text(t))) e bloco Transformer, enquanto o EVFE usa estrutura simétrica em U de 6 níveis (blocos residuais Conv3×3 + SiLU + GroupNorm, 32 a 128 canais) com GCA de 16 grupos no gargalo e 4 grupos na saída.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "110"
+    },
+    {
+     "ponto": "O EPH concatena 64 canais do ECFE e 32 do EVFE (96 canais), comprime para 64 canais e aplica dois estágios de refinamento com GCA (g = 8), normalização de 32 grupos (GN), SiLU e conexão residual antes da Conv1×1 + Sigmoid para gerar a máscara binária.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "111"
+    },
+    {
+     "ponto": "Avaliado no dataset clínico PKTN (1.005 imagens padronizadas de nódulos tireoidianos do Peking University First Hospital, 2019–2022; split estratificado 70/15/15%) e no dataset público TN3K; imagens recortadas para 352×352, treino em 1 GPU Nvidia Titan XP com Adam (lr 1e-4 a 1e-6 com cosine annealing), batch size 12, 80.000 iterações e Dice loss.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "112"
+    },
+    {
+     "ponto": "No PKTN (Tabela 1), GCAESeg obteve mIoU 87,83%, mDice 92,62% e IoUFG 78,08%, superando o baseline ClipTNSeg (86,85% / 91,91% / 76,52%), LViT (86,32% / 91,24% / 75,76%), Attention Unet (85,97% / 91,04% / 75,06%) e Unet (85,16% / 90,42% / 73,60%); no TN3K, o ganho sobre ClipTNSeg foi discreto (mIoU 81,41% vs. 81,29%; mDice 87,96% vs. 87,83%; IoUFG 69,39% vs. 69,05%).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "112"
+    },
+    {
+     "ponto": "Na ablação no PKTN (Tabela 2), o modelo completo (Exp. 6) soma 122,45M parâmetros e 281,98G FLOPs (87,83% mIoU), enquanto apenas EVFE (Exp. 3: 5,91M params, 45,42G FLOPs) atingiu 87,33% mIoU e EVFE + EPH (Exp. 4 na tabela: 5,84M params, 36,04G FLOPs) atingiu 87,57% mIoU — demonstrando alto custo computacional do ramo CLIP para ganho marginal de +0,26 p.p. em mIoU.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "113"
+    },
+    {
+     "ponto": "Os autores reconhecem como limitações a validação restrita a dois datasets (sem dados multicêntricos de dispositivos variados), a alta complexidade (122,45M parâmetros e 281,98G FLOPs), a dependência de anotações manuais custosas e a ausência de metadados clínicos.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "113"
+    }
+   ],
+   "como_usar": [
+    "Citar na Revisão de Literatura ou Discussão do Artigo 3 o mecanismo de Grouped Channel Attention (GCA) como estratégia leve de recalibração de canais para estruturas pequenas e bordas ambíguas sob ruído speckle (análogo às adrenais felinas).",
+    "Usar a ablação da Tabela 2 (p. 6: 5,84M vs. 122,45M parâmetros para ganho de apenas 0,26 p.p. em mIoU) para fundamentar a análise de custo-benefício arquitetural no Artigo 3, evitando adicionar codificadores CLIP pesados na etapa de segmentação pura."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Exemplificar arquiteturas híbridas com atenção por canais agrupada e codificadores visual-linguísticos (CLIP) em segmentação ultrassonográfica de pequenas estruturas.",
+     "exemplo": "Na Revisão de Literatura do Artigo 3, mencionar o GCAESeg (Kang et al., 2025, pp. 1–4) no bloco de arquiteturas com atenção para lesões pequenas e bordas pouco definidas em US, destacando a recalibração por grupos de canais (GCA).",
+     "paginas_pdf": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir o custo-benefício entre adicionar backbones multimodais pré-treinados pesados (CLIP) e empregar ramos visuais compactos com atenção na segmentação de órgãos pequenos.",
+     "exemplo": "Na Discussão do Artigo 3, utilizar os dados de ablação da Tabela 2 (p. 6) de Kang et al. (2025) — comparando 5,84M parâmetros (87,57% mIoU) contra 122,45M parâmetros (87,83% mIoU) — e o ganho marginal no TN3K (p. 5) para justificar escolhas arquiteturais parcimoniosas.",
+     "paginas_pdf": [
+      5,
+      6
+     ]
+    }
+   ],
+   "cuidados": [
+    "Avaliado apenas em nódulos tireoidianos humanos (PKTN e TN3K); não envolve bexiga, adrenais nem exames veterinários, e os resultados dos modelos comparados na Tabela 1 foram copiados do artigo de base (ClipTNSeg), sem testes de significância estatística.",
+    "Ganho de generalização no TN3K muito pequeno (+0,12 p.p. em mIoU e +0,13 p.p. em mDice frente ao ClipTNSeg) com custo computacional muito elevado no modelo completo (122,45M parâmetros; 281,98G FLOPs).",
+    "Inconsistências internas no próprio artigo: na p. 6, o texto descreve o Experimento 4 como '(ECFE + EVFE activated)', mas a Tabela 2 marca EVFE + EPH (5,84M parâmetros), enquanto ECFE + EVFE aparece na linha 5 (122,53M parâmetros); na p. 4, o texto logo após as Eqs. 15–16 escreve 'where LN is the LayerNorm' embora as equações usem 'GN' (GroupNorm).",
+    "O prompt textual exato 't' usado no CLIP_text(t), o número de pacientes do PKTN e o número/divisão de imagens no TN3K não são informados no artigo."
+   ],
+   "dialoga_com": [
+    "N103",
+    "N109",
+    "N126",
+    "N127"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento registrou leitura das pp. 1–6 (sem a p. 7 de referências e com rodapé da p. 6 inferido); na leitura integral do texto extraído do PDF (7 páginas), o rodapé da p. 6 confirma '113' e a p. 7 está presente com as referências [9]–[29]."
+   ],
+   "nao_confirmado": [
+    "Número de fascículo e local/cidade de publicação não constam no PDF.",
+    "Prompt textual exato 't' no CLIP_text(t), número de pacientes no PKTN, proporção benignos/malignos, tamanho/divisão do TN3K e testes estatísticos não constam no PDF."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Artigo complementar de segmentação de US com atenção por canais agrupada (Pattern Recognition Letters, 2025) útil principalmente pela ablação de custo-benefício (5,84M vs. 122,45M parâmetros). Texto integral das 7 páginas do PDF conferido; figuras (Figs. 1–4) não foram inspecionadas visualmente, apenas legendas, equações, texto e Tabelas 1–2.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/GCAESeg--Grouped-Channel-Attention-Enhanced-network-for-_2025_Pattern-Recogn.pdf",
+   "autor": "Kang et al.",
+   "ano": "2025"
+  },
+  {
+   "codigo": "N133",
+   "referencia_curta": "Sel e Jafari (NÃO CONFIRMADO)",
+   "titulo": "Physics-Informed Neural Networks with Embedded Shape Priors for Ultrasound Image Segmentation",
+   "tipo_estudo": "Artigo metodológico experimental (5 páginas, sem metadados editoriais no PDF) propondo regularização por Statistical Shape Model (SSM) externo em espaço SDF como termo de perda (PINN) sobre DeepLabv3-ResNet50, avaliado em EchoNet-Dynamic (10.036 vídeos) e CAMUS (500 exames)",
+   "paginas_pdf": 5,
+   "mapa_paginas": "p. 1–5 do PDF sem numeração impressa distinta",
+   "relevancia": "média",
+   "impressao": "Artigo curto e elegante do MIT (RLE) que propõe incorporar um Statistical Shape Model (SSM) construído a partir de um atlas anatômico externo (Cardiac Atlas Project) como termo suave na função de perda de uma rede de segmentação padrão (DeepLabv3-ResNet50), preservando paridade arquitetural exata e zero custo computacional adicional na inferência. O resultado mais expressivo surge quando o modelo treinado com ruído speckle é avaliado em regime zero-shot em outro centro (CAMUS): o baseline colapsa (DSC 0,61/0,52), enquanto o modelo com shape-prior mantém 0,86/0,90 (+56,6% de ganho médio). Para o Artigo 3 (segmentação de bexiga e adrenais felinas), a formulação de perda em Signed Distance Field (SDF) + PCA e o modelo físico de simulação de speckle (Gama + PSF gaussiana) são boas referências técnicas para regularização anatômica leve e testes de estresse sob ruído; porém, a transposição direta esbarra na inexistência de um atlas 3D público para bexiga/adrenais felinas, na forte deformabilidade vesical por repleção/pressão da sonda e na sensibilidade das pequenas adrenais a erros de estimação de pose.",
+   "pontos_principais": [
+    {
+     "ponto": "Constrói um Statistical Shape Model (SSM) externo a partir de modos clínicos ortogonais do Cardiac Atlas Project (baseados em 300 pacientes com infarto do miocárdio e 1.991 sujeitos assintomáticos): 300 superfícies 3D amostradas em ED e ES, fatiadas em corte apical 4 câmaras 2D (grade 112×112), convertidas em Signed Distance Fields (SDFs), alinhadas por similaridade e reduzidas via PCA para K = 12 modos ortonormais.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "sem numeração impressa"
+    },
+    {
+     "ponto": "Mantém o baseline DeepLabv3-ResNet50 exatamente inalterado, somando à perda BCE uma perda física L_shape-prior = α1·L_recon + α2·L_lat (α1 = 1; α2 = 0,05): os logits l(x) são escalados em SDF aproximado (D_p = τ·l(x), τ = 4), projetados analiticamente no subespaço do SSM, penalizando desvios L1 de reconstrução e coeficientes latentes além do percentil 99,5 (hinge loss), com projeção desacoplada na inferência (zero overhead).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "sem numeração impressa"
+    },
+    {
+     "ponto": "Integra simulação física de ruído speckle multiplicativo (I = I0 × Ns) com Ns amostrado de distribuição Gama (número de looks L ∈ [0,6, 1], média 1, variância 1/L) convoluído por kernel gaussiano 2D (σ ∈ [1,2, 2,2]) para simular a point-spread function (PSF) do sistema de ultrassom.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "sem numeração impressa"
+    },
+    {
+     "ponto": "Avaliado em EchoNet-Dynamic (treino N=7.465, validação N=1.288, teste N=1.276; SGD, lr 1e-5, batch size 20, 50 épocas) e em validação externa zero-shot no CAMUS (N=500 exames clínicos) usando Dice Similarity Coefficient (DSC) em diástole final (ED) e sístole final (ES).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "sem numeração impressa"
+    },
+    {
+     "ponto": "No cenário intradomínio limpo (EN-D → EN-D), baseline e Shape-Prior empatam (DSC 0,90/0,93; Δ% +0,0%); com speckle intradomínio (EN-D c/ speckle → EN-D c/ speckle), o Shape-Prior melhora +1,1% (0,89/0,92 vs. 0,88/0,91).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "sem numeração impressa"
+    },
+    {
+     "ponto": "Na transferência zero-shot limpa (EN-D → CAMUS), o Shape-Prior eleva o DSC de 0,86/0,90 para 0,87/0,91 (+1,0% na Tabela 1; 1,1% no texto); com speckle em ambos, eleva de 0,80/0,82 para 0,83/0,88 (+5,4%).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "sem numeração impressa"
+    },
+    {
+     "ponto": "No cenário mais adverso (treino em EN-D com speckle → teste zero-shot em CAMUS limpo), o baseline colapsa em 38% (DSC 0,61/0,52), enquanto o Shape-Prior preserva 0,86/0,90 (+56,6% de ganho médio na Tabela 1), evitando que a rede use o ruído speckle como pista decisória.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "sem numeração impressa"
+    },
+    {
+     "ponto": "Limitações declaradas pelos autores: dependência de estimação precisa de pose (centroide, orientação e escala) para alinhar predições ao espaço canônico do SSM; ausência de modelagem de deformações não lineares por pressão/ângulo da sonda ou física de formação da imagem; e ausência de validação end-to-end sobre o cálculo clínico de fração de ejeção.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "sem numeração impressa"
+    }
+   ],
+   "como_usar": [
+    "Citar na Revisão de Literatura do Artigo 3 como abordagem de regularização anatômica via função de perda (PINN / shape-prior em SDF) sem aumento de custo na inferência.",
+    "Empregar o modelo físico de ruído speckle multiplicativo (distribuição Gama + PSF gaussiana, p. 3) como protocolo de data augmentation ou teste de robustez a ruído no Artigo 3.",
+    "Discutir criticamente os limites de shape priors rígidos em órgãos deformáveis (bexiga urinária sob variação de repleção e compressão da sonda) e estruturas pequenas sujeitas a erro de pose (adrenais felinas), especialmente na ausência de atlas 3D felino externo."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Integrar a linha de restrições anatômicas e physics-informed neural networks (PINNs) para combater ruído speckle e domain shift em ultrassonografia.",
+     "exemplo": "Na Revisão de Literatura do Artigo 3, apresentar o framework de Sel e Jafari (pp. 2–4) como exemplo de regularização suave por shape-prior em espaço SDF que melhora generalização zero-shot sob speckle sem alterar a arquitetura nem o custo de inferência.",
+     "paginas_pdf": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Inspirar protocolo físico de simulação/injeção de speckle multiplicativo (Gama + PSF gaussiana) para testes de robustez ou augmentation em modo B.",
+     "exemplo": "Na Metodologia do Artigo 3, referenciar a Seção 2.3 (p. 3) caso sejam realizados experimentos de robustez a ruído speckle sintético (modelo multiplicativo Gama com convolução gaussiana simulando PSF).",
+     "paginas_pdf": [
+      3
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Ponderar aplicabilidade e barreiras de priors anatômicos em US veterinária de bexiga e adrenais frente à ecocardiografia humana.",
+     "exemplo": "Na Discussão do Artigo 3, usar as limitações da p. 4 (dependência de pose canônica e deformações não lineares por pressão/ângulo da sonda) e a necessidade de atlas externo (p. 2) para explicar os cuidados ao adotar shape priors em bexiga deformável e adrenais felinas pequenas.",
+     "paginas_pdf": [
+      2,
+      4
+     ]
+    }
+   ],
+   "cuidados": [
+    "Metadados bibliográficos incompletos no PDF: ano de publicação, evento/periódico, paginação oficial e DOI não constam no documento (NÃO CONFIRMADO; apenas o nome do arquivo sugere ISBI 2026).",
+    "Avaliado apenas em ecocardiografia humana 2D (ventrículo esquerdo em EchoNet-Dynamic e CAMUS, grade 112×112), sem avaliação em órgãos abdominais, bexiga, adrenais ou medicina veterinária.",
+    "Não reporta métricas de contorno (HD95/ASD), testes estatísticos inferenciais (p-valores) nem código-fonte aberto.",
+    "Pequena divergência de arredondamento interna na p. 4: Tabela 1 traz '+1.0%' para EN-D → CAMUS enquanto o texto da Seção 3.3 cita '1.1%' (e a p. 2 cita 'as high as 56%' vs. '56.6%' nas pp. 1 e 4)."
+   ],
+   "dialoga_com": [
+    "N111",
+    "N120",
+    "N123",
+    "N135",
+    "N140",
+    "N141"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Ano de publicação, nome do evento/periódico, local de publicação, volume/fascículo, paginação oficial e DOI não constam no PDF.",
+    "Testes estatísticos inferenciais (p-valores) e disponibilidade de código-fonte não constam no PDF."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Artigo curto (5 páginas) do eixo de PINNs / shape priors / física de speckle no acervo do Artigo 3. Texto integral das 5 páginas do PDF conferido; figuras (Figs. 1–2) não foram inspecionadas visualmente, apenas legendas, equações, texto e Tabela 1.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/ISBI26_PINN4UsSegmentation.pdf",
+   "autor": "Sel e Jafari",
+   "ano": "?"
+  },
+  {
+   "codigo": "N134",
+   "referencia_curta": "Kjelsrud et al. (2025)",
+   "titulo": "Lightweight image segmentation for echocardiography",
+   "tipo_estudo": "Estudo experimental metodológico de ablação incremental e avaliação de generalização cruzada em segmentação semântica de ecocardiografia 2D (datasets CAMUS, N=500 pacientes / 2.000 imagens; HUNT4, N=311 exames rotulados / 1.056 imagens divididas em 846/105/105)",
+   "paginas_pdf": 4,
+   "mapa_paginas": "p. 1–4 do PDF sem numeração impressa distinta (preprint arXiv:2509.03631v1)",
+   "relevancia": "alta",
+   "impressao": "Artigo curto e extremamente pragmático que desmonta o pipeline do nnU-Net via ablação sistemática em ecocardiografia 2D (CAMUS e HUNT4) para responder quais componentes realmente sustentam o desempenho de segmentação. Os resultados mostram que BatchNorm, ativação Mish, pós-processamento por componentes conexos (CCA), data augmentation puramente afim, perda média (Dice+CE) e Deep Supervision (lambda=0,3) permitem que uma U-Net de apenas 2M parâmetros iguale estatisticamente o nnU-Net de 33M parâmetros (p=0,87 no Dice; p=0,56 em Hausdorff), sendo 16x menor e 4x mais rápida (1,35 ms vs. 5,40 ms/frame). Para o Artigo 3 (segmentação de bexiga e adrenais felinas em US), o trabalho oferece argumento sólido contra superparametrização em bases clínicas moderadas e alerta crucial sobre como divergências de anotação entre centros/datasets dominam a perda de generalização — sobretudo em estruturas de parede fina como o miocárdio (análogo à parede vesical felina). O principal limite é o foco exclusivo em câmaras cardíacas humanas 256x256, sem validação em órgãos abdominais pequenos de baixo contraste como adrenais felinas nem teste real em hardware embarcado.",
+   "pontos_principais": [
+    {
+     "ponto": "Avaliação conduzida em dois datasets de ecocardiografia 2D: CAMUS (500 pacientes, 2.000 pares imagem-anotação 256x256 em scanners GE Vivid E95; divisão 80/10/10 = 1.600/200/200) para desenvolvimento/ajuste e HUNT4Echo (311 exames rotulados de 2.462 exames LV-focused; divisão 80/10/10 = 846/105/105) para generalização cruzada.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    },
+    {
+     "ponto": "CAMUS e HUNT4 não podem ser combinados diretamente no treinamento devido a diferenças de convenção de anotação (miocárdio anotado significativamente mais espesso no CAMUS) e maior padronização de aquisição no HUNT4.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    },
+    {
+     "ponto": "Baselines comparados no CAMUS (Tabela I e IV): U-Net 1 (2M parâmetros, canais 32->128->16, perda Dice, sem normalização nem augmentation) obteve Dice 0,90/0,82/0,86 e 42 outliers anatômicos; nnU-Net (33M parâmetros, InstanceNorm, Dice+CE, augmentations completos) obteve Dice 0,93/0,86/0,89 e 6 outliers.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Na ablação do próprio nnU-Net, remover data augmentation reduziu significativamente o desempenho (Dice 0,92/0,85/0,88; Hausdorff 10,01/10,36/10,92; p<0,05 exceto Dice LA), mostrando que augmentation tem impacto maior que Deep Supervision isolada no nnU-Net.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "ponto": "Na U-Net 1, o esquema de augmentation puramente afim — Shift(-0,1, 0,1), Scale(-0,2, 0,1), Rotate(-10, 10) — superou as 5 configurações estilo nnU-Net (Configs I–V), elevando Dice de 0,92/0,84/0,87 para 0,93/0,85/0,88 e reduzindo outliers anatômicos de 26 para 12 (p<0,05); já a Config V (mais agressiva) degradou drasticamente o desempenho (Dice 0,82/0,58/0,69; 66 outliers).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Deep Supervision (convoluções 1x1 com upscaling nearest neighbor e peso lambda=0,3 nas perdas auxiliares) combinada a augmentations afins melhorou significativamente Dice e Hausdorff, produzindo mapas intermediários mais consistentes anatomicamente; já aumentar o tamanho da rede (até 31M) ou adicionar conexões residuais/convoluções transpostas foi descartado por não trazer ganho.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "ponto": "O modelo final Lightweight U-Net (U-Net 1 + BatchNorm + Mish + CCA + Affine + avg(Dice, CE) + Deep Supervision, 2M parâmetros) alcançou Dice 0,93/0,85/0,89 e Hausdorff 7,49/9,93/9,22 no CAMUS, estatisticamente equivalente ao nnU-Net pelo teste de Wilcoxon (p=0,87 para Dice; p=0,56 para Hausdorff).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "O modelo leve reduziu o número de parâmetros em 16x (2M vs. 33M) e o tempo médio de inferência por frame em 4x (1,35 ms vs. 5,40 ms em PyTorch numa GPU NVIDIA GeForce RTX 3070 Ti Laptop).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Na avaliação cross-dataset (Tabela VIII), ambos os modelos tiveram queda similar fora do domínio, sobretudo no miocárdio (treino CAMUS -> teste HUNT4: MYO 0,68 LW U-Net vs. 0,70 nnU-Net; treino HUNT4 -> teste CAMUS: MYO 0,66 vs. 0,68), evidenciando que variabilidade de dataset e anotação limita a generalização mais do que a capacidade do modelo.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    }
+   ],
+   "como_usar": [
+    "Fundamentar a escolha de arquiteturas CNN/U-Net compactas (~2M parâmetros) com BatchNorm, Mish, perda Dice+CE e Deep Supervision como baseline forte e eficiente no Artigo 3, evitando superparametrização em bases veterinárias retrospectivas.",
+    "Embasar o desenho de ablação incremental do Artigo 3 (testando separadamente augmentation afim vs. fotométrico, Deep Supervision e pós-processamento CCA) em vez de apenas trocar backbones.",
+    "Justificar a criação de protocolo rigoroso e padronizado de anotação da parede vesical e das adrenais felinas, usando a queda de generalização do miocárdio entre CAMUS e HUNT4 como evidência empírica do impacto de convenções de rotulagem."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar o desenho de uma U-Net leve e a estratégia de ablação incremental (normalização, augmentation afim moderado, perda combinada Dice+CE e Deep Supervision).",
+     "exemplo": "Na seção de metodologia de segmentação do Artigo 3, cite a ablação de Kjelsrud et al. (2025) nas pp. 2–4 (Tabelas VI–VII) para estruturar o baseline compacto (~2M parâmetros) e definir o plano de ablação controlada de data augmentation e Deep Supervision em imagens de US felino.",
+     "paginas_pdf": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir o papel da padronização de anotação e da variabilidade entre aparelhos/protocolos na generalização externa frente ao aumento de complexidade arquitetural.",
+     "exemplo": "Na discussão do Artigo 3, relacione os resultados de generalização cruzada CAMUS/HUNT4 (p. 1 e p. 4, Tabela VIII) às variações de ganho, profundidade e critério de delimitação da parede vesical e das adrenais entre exames felinos.",
+     "paginas_pdf": [
+      1,
+      4
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Sustentar que validação rigorosa e engenharia de pipeline em U-Nets leves podem equiparar modelos pesados como nnU-Net em ultrassonografia.",
+     "exemplo": "Na revisão de literatura da Qualificação sobre redes leves para US, contraponha o custo do nnU-Net padrão (33M parâmetros, 5,40 ms/frame) ao ganho de eficiência da U-Net leve (2M parâmetros, 1,35 ms/frame) reportado nas pp. 1, 3 e 4.",
+     "paginas_pdf": [
+      1,
+      3,
+      4
+     ]
+    }
+   ],
+   "cuidados": [
+    "Preprint do arXiv (set. 2025) sem confirmação de revisão por pares ou DOI no PDF.",
+    "Estudo restrito a ecocardiografia humana 2D (LV, MYO, LA) em resolução fixa 256x256; conclusões sobre sufficiency de augmentations afins e descarte de maior capacidade não podem ser extrapoladas automaticamente para adrenais felinas (milimétricas e baixo contraste) sem ablação própria.",
+    "O pós-processamento CCA assume uma única instância por estrutura na imagem (p. 2), premissa que exige cautela em bexigas felinas com sedimento, coágulos ou cortes que exibam artefatos ou ambas as adrenais.",
+    "A viabilidade em scanners portáteis é inferida a partir de benchmarks em GPU RTX 3070 Ti Laptop (p. 3–4), sem medição real em hardware embarcado."
+   ],
+   "dialoga_com": [
+    "N121",
+    "N127",
+    "N137",
+    "N138",
+    "N125"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "DOI não consta no PDF.",
+    "Registro de publicação posterior em periódico ou conferência revisada por pares não consta no PDF."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral das 4 páginas do PDF conferido; figuras 1, 2 e 3 (segmentações intermediárias e boxplots) avaliadas apenas pelas legendas e texto, sem inspeção visual direta. Referência metodológica de alta utilidade para o desenho experimental enxuto e a ablação do Artigo 3.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/Lightweight image segmentation for.pdf",
+   "autor": "Kjelsrud et al.",
+   "ano": "2025"
+  },
+  {
+   "codigo": "N135",
+   "referencia_curta": "Pham et al. (ano NÃO CONFIRMADO)",
+   "titulo": "Mamba based anisotropic diffusion model for speckle noise reduction in ultrasound images",
+   "tipo_estudo": "Estudo experimental metodológico de desenvolvimento e validação comparativa de modelo híbrido física-aprendizado profundo (PDE hiperbólico-parabólica + MambaIRv2) para redução de ruído speckle sintético em imagens de US 2D (datasets BUSI, n=788; AULI, n=560)",
+   "paginas_pdf": 11,
+   "mapa_paginas": "p. 1–11 do PDF correspondem às p. 1–11 impressas (numeração impressa visível a partir da p. 2)",
+   "relevancia": "média",
+   "impressao": "O artigo propõe um arcabouço híbrido guiado por física para despeckling em ultrassonografia 2D que embute duas redes leves MambaIRv2 (M1 como indicador de nível de cinza e M2 como detector de bordas) dentro de um solver discretizado da PDE acoplada hiperbólico-parabólica de Majee et al. (2022), evitando tanto o ajuste manual de hiperparâmetros quanto a resolução explícita da equação auxiliar. Avaliado em BUSI (mama) e AULI (fígado) com speckle sintético em três níveis (15%, 30%, 40%), o modelo supera cinco baselines modernos na maioria das combinações de PSNR, SSIM e PieAPP. Para o Artigo 3, o interesse está na ideia de usar priors físicos preservadores de borda como potencial pré-processamento de US abdominal felino (especialmente na interface parede vesical-lúmen e contorno das adrenais). Contudo, a aplicabilidade imediata é limitada porque o método só foi testado em ruído simulado treinado com MSE puro, exige 40 iterações de difusão sem reportar tempo de inferência/FLOPs, não avalia impacto em tarefas downstream (como segmentação) e traz uma inconsistência numérica na p. 7 ao reportar ganhos médios de PSNR.",
+   "pontos_principais": [
+    {
+     "ponto": "O ruído speckle é modelado como ruído multiplicativo dependente de sinal I0 = I + sqrt(I)*N(0, sigma^2) (Eq. 1), e o modelo parte da PDE acoplada hiperbólico-parabólica de Majee et al. (2022) para evitar a suavização excessiva de estruturas finas típica de esquemas puramente parabólicos como o SRAD.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "A função de controle de difusão g(It) é fatorada como o produto de duas redes MambaIRv2 separadas — g(It) = M1(It) * M2(It), restritas a [0, 1] — eliminando a necessidade de sintonizar manualmente os parâmetros alpha, i e beta e de resolver explicitamente a equação auxiliar da variável de borda u.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "A discretização usa diferenças finitas e o esquema theta-ponderado (Eq. 6) por 40 iterações com passo Delta_t = 0,25 (tempo total T = 10, gamma = 1, theta = 0,4), com compartilhamento de parâmetros entre iterações e treinamento end-to-end minimizando MSE (AdamW, lr 5e-4 a 1e-5 em cosine annealing, 100 épocas, batch 8).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Cada aproximador adota mambairv2_light com 3 Attention State Space Groups (ASSGs: 2 ASSBs no primeiro grupo e 1 ASSB em cada um dos dois seguintes), dimensão de embedding 32, janela 8 e upscale fixo em 1 para preservar a resolução 224x224.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "Avaliação em BUSI (788 imagens 2D de US mamário) e AULI (560 imagens 2D de US hepático), redimensionadas para 224x224, com divisão aleatória 70%/15%/15% e ruído sintético nos níveis sigma = 0,15, 0,3 e 0,4; comparação contra U-Tunnel-Net, USNet, LAD-CNN, HCTSpeckle e SRAD-ResUNet.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "No BUSI (Tabela 1), o método atingiu PSNR/SSIM/PieAPP de 30,25/0,848/0,94 (sigma=0,15), 28,56/0,797/1,22 (sigma=0,3) e 26,06/0,702/1,56 (sigma=0,4), liderando PieAPP em todos os níveis e PSNR/SSIM em sigma=0,4.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "No AULI (Tabela 2), atingiu PSNR/SSIM/PieAPP de 35,71/0,934/0,79 (sigma=0,15), 33,36/0,902/1,09 (sigma=0,3) e 31,82/0,879/1,38 (sigma=0,4), superando os concorrentes nas três métricas em sigma=0,3 e liderando SSIM em todos os níveis.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "Na análise de sensibilidade em BUSI (sigma=0,3), usar duas redes Mamba (M1, M2) superou uma única rede estimando g diretamente (PSNR 28,56 vs. 28,51; SSIM 0,797 vs. 0,794; PieAPP 1,22 vs. 1,33; Tabela 3), e o desempenho convergiu em 40 passos (igual a 50 passos; Tabela 4).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "Os autores declaram explicitamente na Conclusão que a avaliação em tarefas downstream e a extensão a outras modalidades ficam para trabalhos futuros; o código-fonte é disponibilizado em github.com/duypham01/Mamba-Diff-US.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    }
+   ],
+   "como_usar": [
+    "Contextualizar abordagens híbridas physics-informed (PDE anisotrópica + Mamba) na revisão de pré-processamento e redução de speckle em ultrassonografia do Artigo 3 e da Qualificação.",
+    "Justificar cautela antes de aplicar despeckling por MSE como etapa obrigatória pré-segmentação, apontando que o próprio estudo não validou o método em tarefas downstream nem sob ruído speckle real.",
+    "Eventualmente testar o código público (Mamba-Diff-US) em experimento de ablação controlada (com vs. sem despeckling) no pipeline de segmentação de bexiga e adrenais felinas, caso a preservação de bordas se mostre gargalo."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Apresentar o estado da arte em despeckling híbrido (PDE hiperbólico-parabólica + modelos de espaço de estados Mamba) como alternativa interpretável a filtros clássicos e CNNs puras.",
+     "exemplo": "Na subseção sobre física do ultrassom e ruído speckle da Qualificação, contraste métodos clássicos como SRAD, redes puras e a abordagem híbrida PDE+Mamba descrita nas pp. 2–5, destacando o ganho em preservação de bordas sem ajuste manual de parâmetros.",
+     "paginas_pdf": [
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar a decisão metodológica de não assumir que despeckling prévio melhora automaticamente a segmentação sem ablação própria no domínio felino.",
+     "exemplo": "Na metodologia do Artigo 3, ao definir o pré-processamento das imagens de bexiga e adrenais, cite Pham et al. (pp. 6–9) para apontar que ganhos em PSNR/SSIM/PieAPP sob speckle sintético não garantem ganho downstream e que o modelo demanda 40 passos iterativos sem custo computacional reportado.",
+     "paginas_pdf": [
+      6,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir o risco de algoritmos de despeckling treinados em MSE apagarem microtexturas clinicamente relevantes na Síndrome de Pandora (sedimento intraluminal, celularidade vesical).",
+     "exemplo": "Na discussão do Artigo 3, use a formulação de perda MSE e os limites declarados na p. 9 para discutir por que técnicas de despeckling precisam ser avaliadas conjuntamente com métricas clínicas e de segmentação de parede vesical.",
+     "paginas_pdf": [
+      5,
+      9
+     ]
+    }
+   ],
+   "cuidados": [
+    "Inconsistência numérica na p. 7: o texto afirma ganho médio em PSNR de 0,37 dB sobre HCTSpeckle no BUSI e 0,59 dB sobre SRAD-ResUNet no AULI, mas pelas Tabelas 1 e 2 as diferenças nos três níveis de sigma dão média de +0,087 dB no BUSI (+0,37; -0,25; +0,14) e +0,58 dB no AULI (+0,19; +0,59; +0,96); 0,37 dB e 0,59 dB correspondem apenas a níveis isolados (sigma=0,15 e sigma=0,3, respectivamente).",
+    "Metadados bibliográficos ausentes no PDF: ano de publicação, periódico/conferência, volume e DOI não constam (embora o artigo cite trabalhos de 2025 nas pp. 9–11).",
+    "Validação restrita a ruído speckle sintético aditivo/multiplicativo (Eq. 1) em US humano de mama e fígado; não há avaliação em speckle real não pareado nem em tarefas downstream (p. 9).",
+    "Ausência de contagem de parâmetros, FLOPs, tempo de inferência (40 iterações de duas redes MambaIRv2) e testes de significância estatística."
+   ],
+   "dialoga_com": [
+    "N111",
+    "N140",
+    "N133",
+    "N122",
+    "N136"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento anterior registrou leitura apenas das pp. 1–9 (sem a lista de referências das pp. 10–11, que estavam ausentes no cache de extração). A leitura integral direta do PDF (11 páginas) confirmou todas as 28 referências bibliográficas nas pp. 9–11 (incluindo citações de 2025 como MambaIRv2 CVPR 2025, Sivaanpu 2025 e Zhang et al. MICCAI 2025), mantendo-se porém não confirmados o ano, periódico/evento e DOI do próprio artigo."
+   ],
+   "nao_confirmado": [
+    "Ano de publicação não consta no PDF (embora cite trabalhos de 2025).",
+    "Periódico/evento, volume, fascículo e DOI não constam no PDF.",
+    "Contagem de parâmetros, FLOPs, tempo de inferência e testes estatísticos não constam no PDF."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral das 11 páginas extraído diretamente do PDF original (o arquivo .txt pré-extraído continha caracteres de controle que impediam leitura direta como texto); figuras 1 e 2 não inspecionadas visualmente. Relevância média por atuar em despeckling sem validação downstream, mas útil como contraponto physics-informed em US.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/Mamba based anisotropic diffusion model for.pdf",
+   "autor": "Pham et al.",
+   "ano": "?"
+  },
+  {
+   "codigo": "N136",
+   "referencia_curta": "Kim et al. (2025)",
+   "titulo": "Lightweight Mamba Model for 3D Tumor Segmentation in Automated Breast Ultrasounds",
+   "tipo_estudo": "Estudo experimental metodológico de desenvolvimento, comparação contra baselines 3D/Mamba e ablação para segmentação semântica volumétrica (3D) em ABUS humano (dataset público TDSC-2023 ABUS, ~200 casos)",
+   "paginas_pdf": 19,
+   "mapa_paginas": "p. 1–19 do PDF correspondem às p. 1–19 impressas (1 of 19 a 19 of 19 no periódico Mathematics 2025, 13, 2553)",
+   "relevancia": "média",
+   "impressao": "O artigo propõe o LightSegMamba, um modelo 3D compacto baseado em Mamba (apenas 3,08M parâmetros, redução de 95,43% sobre os 67,36M do SegMamba) que combina um módulo 3D DASPP (pirâmide de convoluções atrous depthwise separable com taxas 3, 6 e 9 + GAP) e o módulo Tri-Oriented Spatial Mamba (ToM) em um codificador de apenas 2 estágios para segmentação tumoral em 3D ABUS (TDSC-2023, ~200 casos). Em um cenário de amostra pequena, o modelo supera 3D U-Net, SegResNet, DeepLabV3 (ResNet34/50/152) e outros modelos Mamba (SegMamba, nnMamba, LightM-UNet), atingindo DSC 0,8062 e IoU 0,6831 no split 80:10:10. Para o Artigo 3 (US de bexiga e adrenais felinas), a principal contribuição conceitual é demonstrar empiricamente que, sob restrição amostral (~200 casos), redes excessivamente profundas degradam (4 estágios com 47,85M e DeepLabV3-ResNet152 com 161,21M performam pior que o modelo de 2 estágios), reforçando a adoção de arquiteturas Mamba/multiescala compactas. Entretanto, a transferência direta é limitada porque o trabalho opera em volumes 3D pré-recortados (128x128x128) centrados na lesão via box-shift crop, não reporta latência/FLOPs nem métricas de distância de borda (HD95), não traz testes estatísticos e apresenta inconsistências numéricas entre texto e tabelas.",
+   "pontos_principais": [
+    {
+     "ponto": "Avaliado no dataset público TDSC-ABUS (MICCAI 2023 Challenge, Harbin Medical University Cancer Hospital), contendo aproximadamente 200 casos de pacientes em volumes 3D de alta resolução (843x546x270 a 865x682x354 pixels; espaçamento no plano de 0,200 mm e 0,073 mm; interfatias ~0,475674 mm), anotados manualmente por 10 radiologistas em revisão cruzada.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Pré-processamento utiliza recorte 3D centrado no tumor (box-shift crop) com tamanho mínimo 128x128x128 (sem conversão para voxels isotrópicos, que distorcia severamente os tumores segundo a p. 16) e data augmentation probabilístico baseado no SegMamba (Tabela 1 lista 10 transformações: rotação, escala, ruído/blur gaussiano, brilho, contraste, baixa resolução, gamma invertido, gamma e espelhamento).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Arquitetura LightSegMamba usa codificador-decodificador 3D com camada stem (Conv 7x7x7, stride 2) e apenas 2 blocos DASPPMamba (mapa final do codificador 192 x D/4 x H/4 x W/4), cada um integrando 3D DASPP (6 ramos paralelos com DWS Conv 1x1x1, GAP e DWS Conv 3x3x3 com taxas de dilatação 3, 6 e 9 + skip), LayerNorm, Tri-Oriented Spatial Mamba (ToM: varredura forward, reverse e inter-slice) e MLP 3D.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "Treinamento em PyTorch 2.5.0 / CUDA 12.4 (RTX 3090 Ti) com recortes aleatórios 128x128x128, batch size 2, perda Binary Cross-Entropy (BCE), otimizador SGD com momento de Nesterov e escalonador polinomial; dois protocolos de partição: 70:20:10 (baselines e ablações) e 80:10:10 (comparação entre modelos Mamba).",
+     "pagina_pdf": 10,
+     "pagina_impressa": "10"
+    },
+    {
+     "ponto": "Na comparação com baselines (split 70:20:10, Tabela 2), LightSegMamba (3,08M parâmetros) alcançou DSC 0,7985, IoU 0,6724, precisão 0,7932 e recall 0,8336, superando SegMamba (DSC 0,7898; 67,36M; redução de 95,43% em parâmetros), SegResNet (0,7728; 4,70M), DeepLabV3-ResNet34 (0,7624; 74,68M), SEBlock+3D U-Net (0,7607; 1,40M), 3D U-Net (0,7007; 4,77M) e DeepLabV3-ResNet152 (0,6798; 161,21M).",
+     "pagina_pdf": 12,
+     "pagina_impressa": "12"
+    },
+    {
+     "ponto": "Na comparação entre modelos Mamba (split 80:10:10, Tabela 3), LightSegMamba atingiu DSC 0,8062 e IoU 0,6831 (precisão 0,8032; recall 0,8332; 3,08M parâmetros), superando SegMamba (DSC 0,8022; IoU 0,6775; 67,36M), nnMamba (DSC 0,7481; IoU 0,6086; maior recall 0,8922) e LightM-UNet (DSC 0,6710; IoU 0,5225).",
+     "pagina_pdf": 14,
+     "pagina_impressa": "14"
+    },
+    {
+     "ponto": "Estudo de ablação (Tabela 4, split 70:20:10): remover o bloco DASPP reduziu o DSC de 0,7985 para 0,7654 (IoU 0,6724 -> 0,6331), enquanto remover o ToM reduziu o DSC para 0,7835 (IoU 0,6525), confirmando contribuição complementar de ambos os módulos com maior impacto do DASPP.",
+     "pagina_pdf": 14,
+     "pagina_impressa": "14"
+    },
+    {
+     "ponto": "Ablação por profundidade de estágios (Tabela 5): 2 estágios (3,08M parâmetros) obtiveram melhor desempenho (DSC 0,7985; IoU 0,6724) do que 3 estágios (12,09M; DSC 0,7958; IoU 0,6712) e 4 estágios (47,85M; DSC 0,7924; IoU 0,6662), mostrando retorno decrescente com o aumento da capacidade em base pequena.",
+     "pagina_pdf": 15,
+     "pagina_impressa": "15"
+    },
+    {
+     "ponto": "Os autores destacam como limitações o tamanho restrito do dataset (~200 imagens), o batch size 2 imposto por hardware, a não utilização de voxels isotrópicos (anisotropia entre eixos) e a necessidade futura de validação clínica mais ampla, maior interpretabilidade e otimização para tempo real.",
+     "pagina_pdf": 16,
+     "pagina_impressa": "16"
+    }
+   ],
+   "como_usar": [
+    "Embasar a tese de que, em bases de ultrassonografia de porte reduzido (~200 casos), modelos compactos de poucos estágios com contexto multiescala (como DASPP) e Mamba evitam sobreajuste e superam redes muito profundas.",
+    "Usar a ablação de estágios (2 vs. 3 vs. 4 estágios, Tabela 5) e a queda de DeepLabV3-ResNet152 (Tabela 2) como justificativa empírica na discussão sobre capacidade de modelo vs. tamanho amostral no Artigo 3.",
+    "Diferenciar o cenário de 3D ABUS com recorte centrado na lesão (box-shift crop) do cenário de US abdominal felino 2D/cine-loop do Artigo 3, justificando a necessidade de adaptação 2D e detecção automática de ROI."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Contextualizar arquiteturas leves baseadas em Mamba (SSM) com módulos atrous multiescala aplicadas à ultrassonografia com dados limitados.",
+     "exemplo": "Na seção de revisão sobre arquiteturas Mamba em US da Qualificação, apresente o LightSegMamba (pp. 8–10, 12, 14) destacando a redução de 95,43% em parâmetros frente ao SegMamba e o papel do módulo DASPP na captura de estruturas de tamanhos variados.",
+     "paginas_pdf": [
+      8,
+      9,
+      12,
+      14
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir o impacto do tamanho amostral limitado sobre a profundidade ótima de redes de segmentação em ultrassonografia.",
+     "exemplo": "Na discussão do Artigo 3, contraste o desempenho decrescente ao escalar de 2 para 4 estágios no LightSegMamba (p. 15, Tabela 5) e em DeepLabV3-ResNet152 (p. 12, Tabela 2) com os resultados obtidos no conjunto de US felino.",
+     "paginas_pdf": [
+      12,
+      15,
+      16
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar por que pipelines 3D com recorte centrado em máscara prévia não se transferem diretamente à rotina de US 2D abdominal felino sem adaptação.",
+     "exemplo": "Na metodologia do Artigo 3, cite o protocolo de box-shift crop 128x128x128 em 3D ABUS (pp. 5–6) para contrastar com a necessidade de segmentação direta em quadros 2D clínicos de bexiga e adrenais felinas sem bounding box manual prévio.",
+     "paginas_pdf": [
+      5,
+      6
+     ]
+    }
+   ],
+   "cuidados": [
+    "Inconsistências numéricas internas na p. 14: nnMamba aparece com 15,55M parâmetros na Tabela 3 e 15,94M no texto corrido; LightM-UNet aparece com 1,87M na Tabela 3 e 0,38M no texto corrido.",
+    "Inconsistências menores no manuscrito: a p. 5 menciona 12 métodos de augmentation mas a Tabela 1 (p. 6) lista 10; a sigla DASPP é expandida de três formas distintas (deep spatial pyramid pooling p. 1; Deeper Atrous Spatial Pyramid Pooling pp. 2, 9; Dilated Atrous Spatial Pyramid Pooling p. 17).",
+    "Apesar de enfatizar eficiência e potencial em tempo real, o artigo não reporta tempo de inferência, FLOPs, memória GPU, métricas de contorno (HD95/ASSD), testes estatísticos (p-valores), número de épocas nem link de repositório de código.",
+    "Aplica recorte centrado no tumor baseado no ground truth (box-shift crop), o que simplifica artificialmente a localização frente à inferência clínica em imagem completa; não há dados em bexiga, adrenais ou felinos."
+   ],
+   "dialoga_com": [
+    "N122",
+    "N128",
+    "N137",
+    "N147",
+    "N134"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento anterior registrou leitura das pp. 1–17 sem as pp. 18–19 de referências; a leitura integral das 19 páginas confirmou todas as 47 referências (incluindo Gu & Dao 2023 [28], SegMamba Xing et al. MICCAI 2024 [29], nnMamba Gong et al. ISBI 2025 [36], LightM-UNet Liao et al. 2024 [37] e TDSC-ABUS Luo et al. 2025 [40])."
+   ],
+   "nao_confirmado": [
+    "Tempo de inferência, FLOPs, memória de pico em GPU e testes de significância estatística não constam no PDF.",
+    "Número total de épocas, taxa de aprendizado inicial do LightSegMamba e contagem absoluta de volumes em cada subconjunto após o split não constam no PDF.",
+    "Repositório público de código-fonte não consta no PDF."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral das 19 páginas conferido (incluindo referências); figuras 1–9 avaliadas pelas legendas e descrições textuais, sem inspeção visual direta. Relevância média por ser focado em 3D ABUS humano recortado, mas útil como evidência empírica de modelos Mamba compactos em datasets pequenos.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/mathematics-13-02553-v2.pdf",
+   "autor": "Kim et al.",
+   "ano": "2025"
+  },
+  {
+   "codigo": "N137",
+   "referencia_curta": "Jiang et al. (2025)",
+   "titulo": "MCBL-UNet: A Hybrid Mamba-CNN Boundary Enhanced Light-weight UNet for Placenta Ultrasound Image Segmentation",
+   "tipo_estudo": "Estudo experimental metodológico de proposição arquitetural, comparação contra 13 modelos (leves e não-leves) e ablações exaustivas em segmentação semântica 2D de ultrassonografia humana (datasets multicêntricos PLA n=5.318, GS n=3.311, placenta ambígua n=320 e público TN3K n=3.493)",
+   "paginas_pdf": 12,
+   "mapa_paginas": "p. 1–12 do PDF correspondem às p. 1–12 impressas da versão aceita pelo IEEE JBHI",
+   "relevancia": "alta",
+   "impressao": "Artigo muito bem estruturado (aceito no IEEE JBHI 2025) que propõe o MCBL-UNet, uma U-Net híbrida Mamba-CNN de 6 camadas extremamente compacta (1,306M parâmetros e 1,263G FLOPs em 416x416) voltada especificamente para imagens ultrassonográficas com bordas borradas e ruído complexo. A arquitetura combina realce direcional de bordas (BEM com convoluções assimétricas 3x1 e 1x3 + DWConv), contexto global via Parallel Vision Mamba e atenção multidimensional (MGCM-E/D), atenção paralela espacial-canal em skip connections (PCSAM) e reamostragem adaptativa (ADM e CUM). Validado em quatro conjuntos de US 2D (incluindo 320 casos de bordas borradas e o benchmark público TN3K de nódulos tireoidianos), o modelo supera 13 concorrentes — inclusive redes pesadas como VM-UNet (27,43M) e UCTransNet (66,89M). Para o Artigo 3 (US de bexiga e adrenais felinas), o trabalho é altamente relevante tanto como candidato a backbone leve no pipeline multimodal (rodando com folga em GPU local) quanto pelo alerta honesto dos autores na p. 9: alvos extremamente pequenos ou irregulares ainda sofrem perda de contorno ou missed detections — ponto crítico para as adrenais felinas. Faltam métricas de distância de contorno (HD95), testes estatísticos, separação explícita por paciente e disponibilização de código.",
+   "pontos_principais": [
+    {
+     "ponto": "Esqueleto compacto de U-Net de 6 camadas com canais {8, 16, 24, 32, 48, 64}, totalizando 1,306M parâmetros e 1,263G FLOPs (24 FPS) na resolução 416x416 em GPU NVIDIA GeForce RTX 3090 (PyTorch 2.0.1+cu118).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Integra cinco módulos especializados: BEM (ramos vertical Conv 3x1 + DWConv 3x3 e horizontal Conv 1x3 + DWConv 3x3 para bordas), MGCM (BEM + Parallel Vision Mamba com N=4 grupos + atenção 4D MDAM, com razão expansão-compressão m=8 nos modos MGCM-E no encoder e MGCM-D no decoder), PCSAM (SAM + CAM em paralelo nos skips), ADM (downsampling com LN, DWConv, SE e Conv 3x3 stride 2) e CUM (upsampling adaptativo por kernel k=5 via pixel shuffle).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Avaliado em quatro conjuntos de US 2D humano (divisão aleatória 80/10/10, perda BceDice com pesos iguais, 300 épocas, batch 8, AdamW lr=0,001 com CosineAnnealingLR): PLA (5.318 imagens) e GS (3.311 imagens) + validação ambígua (320 imagens), multicêntricos de 65 instituições na China (SonoScape, Mindray, GE, Samsung), e TN3K público (3.493 imagens de nódulos tireoidianos).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "No dataset PLA (Tabela I), MCBL-UNet atingiu Dice 90,714, mIoU 83,007, Acc 98,008, Spe 98,909 e Sen 90,528, superando o melhor modelo não-leve em Dice (VM-UNet: Dice 90,544, mIoU 82,723, 27,43M Params, 10,858G FLOPs, 48 FPS) com redução de 21x em parâmetros e 8x em FLOPs, e superando UNext (Dice 90,241, 74 FPS) nas 5 métricas.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "Nos datasets de generalização (Tabela II), atingiu Dice 96,577 e mIoU 93,381 no GS (superando UNext nas 5 métricas) e liderou todas as 5 métricas no TN3K (Dice 88,140, mIoU 78,795, Acc 97,157, Spe 98,486, Sen 87,478; +2,281 Dice sobre o melhor não-leve e +2,177 sobre o melhor leve).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "Na ablação estrutural no PLA (Tabela III), a adição progressiva de MGCM, PCSAM, ADM e CUM elevou o Dice do baseline de 88,04 (mIoU 78,64) para 90,71 (mIoU 83,00), com acréscimo total de +1,257M parâmetros e +1,115G FLOPs.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "ponto": "Ablações individuais no PLA confirmaram ganhos de cada módulo: PCSAM paralelo (Dice 88,60) superou CBAM (87,21), SE (87,79) e CA (88,16) (Tabelas IV–V); BEM (Dice 89,29) superou filtro Sobel (84,81) (Tabela VI); ADM (Dice 89,48) superou pooling padrão (88,04) e strided conv (88,06) (Tabela VII); CUM (Dice 88,99) superou interpolação bilinear (88,04) (Tabela VIII).",
+     "pagina_pdf": 10,
+     "pagina_impressa": "10"
+    },
+    {
+     "ponto": "Na validação dedicada a 320 imagens com bordas borradas (Tabela IX), MCBL-UNet obteve Dice 92,41 e mIoU 85,89 (Sen 94,86), superando VM-UNet (Dice 91,78; mIoU 84,82) e UNext (Dice 91,61; mIoU 84,52).",
+     "pagina_pdf": 11,
+     "pagina_impressa": "11"
+    },
+    {
+     "ponto": "Os autores reconhecem duas limitações explícitas: (1) a velocidade atual de 24 FPS limita varredura rápida ou vídeo contínuo em tempo real (p. 11); e (2) falhas ainda ocorrem quando bordas se fundem ao fundo, sob ruído/artefatos intensos (falsos positivos) e em alvos extremamente pequenos ou irregulares (perda de contorno ou missed detections, p. 9).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    }
+   ],
+   "como_usar": [
+    "Fundamentar o uso de arquiteturas híbridas Mamba-CNN leves com módulos de realce de bordas (como BEM) e upsampling adaptativo (como CUM) na segmentação da parede vesical felina em US 2D.",
+    "Embasar a justificativa de cautela e necessidade de estratégias específicas (ex.: recorte de ROI ou modelos guiados por prompt) para as glândulas adrenais felinas, citando o reconhecimento explícito de falhas em alvos extremamente pequenos (p. 9).",
+    "Comparar o compromisso parâmetros/FLOPs vs. FPS (1,31M / 1,26G / 24 FPS vs. VM-UNet 48 FPS e UNext 74 FPS) na seção de eficiência computacional da Qualificação e do Artigo 3."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Apresentar o estado da arte em redes híbridas Mamba-CNN leves sensíveis a bordas para ultrassonografia 2D.",
+     "exemplo": "Na revisão do Artigo 3 sobre arquiteturas leves para US com bordas borradas, destaque os cinco módulos do MCBL-UNet (pp. 3–7) e seus resultados em PLA, TN3K e no conjunto de bordas borradas (pp. 7–8, 11, Tabelas I, II e IX).",
+     "paginas_pdf": [
+      3,
+      4,
+      7,
+      8,
+      11
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Orientar a escolha de blocos de realce de borda (convoluções assimétricas) e função de perda BceDice no desenho de segmentadores compactos para bexiga felina.",
+     "exemplo": "Na metodologia do Artigo 3, tome o módulo BEM (pp. 3–4, Tabela VI p. 10) e a perda BceDice (p. 7, Eq. 22) como referência de design para lidar com transições suaves de ecogenicidade na parede vesical.",
+     "paginas_pdf": [
+      3,
+      4,
+      7,
+      10
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir os limites de redes leves puramente automáticas diante de estruturas diminutas (adrenais felinas) e a diferença entre baixo custo em FLOPs e alta taxa de FPS.",
+     "exemplo": "Na discussão do Artigo 3, relacione as falhas qualitativas descritas na p. 9 (alvos diminutos/irregulares e baixo contraste) e a limitação de 24 FPS na p. 11 aos desafios específicos de segmentar adrenais milimétricas em US abdominal felino.",
+     "paginas_pdf": [
+      7,
+      9,
+      11
+     ]
+    }
+   ],
+   "cuidados": [
+    "Não reporta métricas de distância de superfície/contorno (HD95, ASSD), essenciais para biometria de espessura de parede vesical e diâmetro adrenal, nem testes estatísticos pareados (p-valores) entre os 14 modelos.",
+    "A divisão 80/10/10 nos datasets é descrita como aleatória por imagem, sem confirmar separação estrita por paciente (risco de vazamento entre frames do mesmo exame).",
+    "Pequenas inconsistências editoriais na versão aceita: Sen do PCSAM consta como 88,09 na Tabela IV (linha h) e 88,17 na Tabela V (p. 9); a legenda da Tabela VIII (p. 11) repete 'DOWNSAMPLING' embora avalie CUM (upsampling).",
+    "Não informa repositório de código-fonte nem pesos pré-treinados, e o PDF corresponde à versão aceita antes da editoração final (sem volume/fascículo definitivos). Sem dados em veterinária, bexiga ou adrenais."
+   ],
+   "dialoga_com": [
+    "N122",
+    "N128",
+    "N134",
+    "N136",
+    "N147"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento anterior registrou leitura apenas das pp. 1–11 (p. 12 de referências omitida no cache); a leitura integral direta do PDF (12 páginas) confirmou todas as 47 referências na p. 11–12 (incluindo VM-UNet [13], VM-UNetV2 [14], MALUNet [20], UltraLight VM-UNet [39] e TN3K Gong et al. MICCAI 2022 [47])."
+   ],
+   "nao_confirmado": [
+    "Volume, fascículo e paginação definitiva no IEEE JBHI não constam no PDF (versão aceita do autor).",
+    "Repositório público de código-fonte e confirmação de separação por paciente (patient-level split) não constam no PDF.",
+    "Métricas de distância de contorno (HD95/ASSD) e testes de significância estatística não constam no PDF."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral das 12 páginas extraído diretamente do PDF original (o arquivo .txt pré-extraído continha caracteres de controle que impediam leitura direta); figuras 1–15 não inspecionadas visualmente. Alta relevância técnica para o Artigo 3 por combinar Mamba+CNN leve e foco explícito em bordas borradas em US 2D.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/MCBL-UNet_A_Hybrid_Mamba-CNN_Boundary_Enhanced_Light-weight_UNet_for_Placenta_Ultrasound_Image_Segmentation.pdf",
+   "autor": "Jiang et al.",
+   "ano": "2025"
+  },
+  {
+   "codigo": "N138",
+   "referencia_curta": "Lu et al. (2025)",
+   "titulo": "MSL-Net: A lightweight self-supervised multi-task framework for IoMT-enabled medical image segmentation and landmark localization",
+   "tipo_estudo": "Estudo experimental metodológico de arquitetura leve autossupervisionada e multitarefa (segmentação + localização de landmarks) avaliada em vídeos de ecocardiografia (EchoNet-Dynamic, 10.030 vídeos) e validação cruzada em RM/coluna (SDD2020, 201 sujeitos)",
+   "paginas_pdf": 12,
+   "mapa_paginas": "p. 1–12 do PDF correspondem às p. 1–12 impressas (Internet of Things 33, 2025, art. 101709)",
+   "relevancia": "alta",
+   "impressao": "O artigo apresenta o MSL-Net, um framework leve (5,007M parâmetros e 0,246 GFLOPs sobre backbone LR-ASPP-MobileNetV3) que integra pré-treinamento autossupervisionado por mascaramento aleatório de 50%, ajuste fino fracamente supervisionado via pseudo-rótulos em sequências de vídeo e um módulo Deeply Separable Task-Specific (DSTS) para desacoplar representações entre segmentação e localização de landmarks. No EchoNet-Dynamic, atinge 93,54% de Dice e 3,512 mm de HD, superando modelos muito maiores como MemSAM (138,863M parâmetros) e simLVseg (125,768M), além de generalizar bem para o SDD2020 (DSC médio 93,97%, OKS 87,8%). Para o Artigo 3 (segmentação e biometria de bexiga e adrenais felinas em US), a relevância é alta por atacar dois gargalos reais do nosso projeto: escassez de anotações quadro a quadro em cine-loops ultrassonográficos (resolvida com SSL + pseudo-rótulos) e a combinação simultânea de máscara de segmentação + pontos-chave biométricos (ex.: polos cranial/caudal das adrenais e parede vesical) sem interferência entre tarefas via DSTS. Contudo, o artigo exige leitura crítica devido a múltiplas contradições numéricas e descritivas internas (OKS 0,803 vs. 81,30%; SDD2020 descrito ora como TC ora como RM T2; HD do baseline 3,139 vs. 4,139), ausência de fusão multimodal e resolução de entrada reduzida (112x112).",
+   "pontos_principais": [
+    {
+     "ponto": "Arquitetura MSL-Net usa codificador compartilhado LR-ASPP-MobileNetV3 (downsampling 1/4, 1/8, 1/16 e 1/32) e insere o módulo Deeply Separable Task-Specific (DSTS) entre o codificador e dois decodificadores (segmentação e localização de landmarks), totalizando apenas 5,007M parâmetros e 0,246 GFLOPs.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Pipeline em duas etapas: (1) pré-treinamento autossupervisionado mascarando aleatoriamente 50% de cada quadro e reconstruindo via perda MSE (100 épocas, batch 16, Adam lr=0,001); (2) fine-tuning fracamente supervisionado (20 épocas, batch 8) gerando pseudo-máscaras por interpolação espacial entre quadros-chave e pseudo-landmarks por suavização temporal e consistência espacial.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Avaliado em dois datasets: EchoNet-Dynamic (10.030 vídeos ecocardiográficos 112x112 com bordas endocárdicas em fim de sístole/diástole e 32 pares de coordenadas) e SDD2020 (201 sujeitos com imagens sagitais medianas de RM ponderadas em T2 com corpos vertebrais e discos intervertebrais anotados).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "Na segmentação no EchoNet-Dynamic (Tabela 1), MSL-Net atingiu o maior DSC (93,54%) e menor HD (3,512 mm) entre 12 métodos, superando simLVseg (93,32%; 3,795 mm; 125,768M params), MemSAM (93,15%; 4,028 mm; 138,863M params; 109,594 GFLOPs) e nnU-Net (92,83%; 4,379 mm; 19,162M params).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "Na localização de landmarks no EchoNet-Dynamic, o MSL-Net superou RTMPose (80,90% OKS; 28,639M params) e AlphaPose (80,30% OKS; 28,326M params), mas há divergência interna no valor do próprio MSL-Net: 81,30% na Tabela 2 e texto da Seção 4.5 (p. 7) vs. 0,803 no Resumo (p. 1) e Tabela 5 (p. 8).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "Na comparação de 8 backbones (Tabelas 3 e 4), MobileNetV3 foi o que mais se beneficiou do módulo DSTS (Dice de 91,56% para 92,47%; OKS de 0,778 para 0,795); na ablação (Tabela 5), somar o pré-treinamento autossupervisionado elevou ainda mais o desempenho (Dice 93,54%, +1,07%; HD 3,512 mm, -0,512 mm; OKS 0,803).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "Na validação cruzada no SDD2020 (Tabelas 6 e 7), MSL-Net alcançou DSC médio de 93,97% (próximo ao DGMSNet com 94,22% e superior a MRLN 91,85% e SpineParseNet 91,05%) e OKS de 87,8% (2º lugar atrás de DGMSNet 88,6% e acima de RTMPose 87,4% com muito menos parâmetros/FLOPs).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "ponto": "Os autores declaram como limitações na Seção 5 que pseudo-rótulos ruidosos podem degradar regiões de baixo contraste, o mascaramento espacial aleatório não captura bem artefatos de movimento em ultrassom, e o modelo atual é restrito a 2D sem fusão multimodal (US + metadados clínicos) nem validação clínica em plataformas IoMT reais.",
+     "pagina_pdf": 10,
+     "pagina_impressa": "10"
+    }
+   ],
+   "como_usar": [
+    "Embasar a estratégia de aprendizado autossupervisionado (mascaramento + reconstrução) combinada a pseudo-rótulos para aproveitar cine-loops ultrassonográficos felinos com anotação esparsa no Artigo 3.",
+    "Inspirar o desenho multitarefa conjunto (máscara de segmentação + landmarks biométricos para medir polos adrenais e espessura da parede vesical) usando desacoplamento de features entre tarefas (conceito do DSTS).",
+    "Posicionar o Artigo 3 como avanço sobre uma lacuna explicitamente declarada pelos autores na p. 10: a ausência de fusão multimodal combinando imagens de ultrassom e metadados clínicos (anamnese)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Introdução",
+     "para_que": "Justificar a necessidade de pipelines leves, annotation-efficient e multimodais em ultrassonografia clínica.",
+     "exemplo": "Na introdução do Artigo 3, cite Lu et al. (2025) (pp. 1–2 e p. 10) para evidenciar tanto o custo de anotações densas em US quanto o fato de frameworks leves recentes ainda não integrarem fusão multimodal (US + dados clínicos).",
+     "paginas_pdf": [
+      1,
+      2,
+      10
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Fundamentar o uso de backbone leve (MobileNetV3/LR-ASPP) e aprendizado multitarefa ou autossupervisionado sob escassez de rótulos.",
+     "exemplo": "Na metodologia do Artigo 3, referencie o esquema em duas etapas (SSL por mascaramento de 50% + fine-tuning com pseudo-rótulos, pp. 4–5) e o módulo DSTS (p. 5) como alternativa para acoplar segmentação da bexiga/adrenais e localização de pontos biométricos.",
+     "paginas_pdf": [
+      4,
+      5
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Apresentar o estado da arte em redes leves multitarefa e autossupervisionadas aplicadas a ultrassom/IoMT.",
+     "exemplo": "Na revisão tecnológica da Qualificação, contraste o orçamento computacional do MSL-Net (5,007M parâmetros, 0,246 GFLOPs) frente a modelos baseados em SAM (MemSAM, 138,863M parâmetros) usando os dados da Tabela 1 (p. 7).",
+     "paginas_pdf": [
+      7,
+      8
+     ]
+    }
+   ],
+   "cuidados": [
+    "Contradição interna 1 (OKS no EchoNet-Dynamic): 0,803 (80,3%) no Resumo (p. 1) e Tabela 5 (p. 8) versus 81,30% na Tabela 2 e Seção 4.5 (p. 7).",
+    "Contradição interna 2 (modalidade do SDD2020): descrito como 'spine CT dataset' / 'spinal CT images' no Resumo (p. 1) e Discussão (p. 10), mas como 'middle sagittal T2-weighted MR images' na Seção 4.1 (p. 6) e legendas das Figs. 4–5 (pp. 9–10).",
+    "Contradição interna 3 (HD do baseline MobileNetV3): 3,139 na Tabela 3 e texto da Seção 4.6 (p. 8) versus 4,139 na Tabela 5 (p. 8). Além disso, a Tabela 6 (p. 9) cita HD na legenda mas não inclui coluna de HD.",
+    "Os pesos lambda da Eq. (5) e a formulação exata da perda de detecção (L_det) não são informados, não há testes de significância estatística, e o EchoNet-Dynamic usa resolução 112x112 (baixa para adrenais felinas milimétricas)."
+   ],
+   "dialoga_com": [
+    "N134",
+    "N137",
+    "N127",
+    "N112",
+    "N120"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento anterior registrou leitura das pp. 1–11 (p. 12 de referências ausente no cache); a leitura integral das 12 páginas confirmou todas as 47 referências (pp. 11–12), incluindo EchoNet-Dynamic (Ouyang et al., Nature 2020 [27]), DGMSNet (Pang et al., Med. Image Anal. 2022 [29]) e MemSAM (Deng et al., CVPR 2024 [15])."
+   ],
+   "nao_confirmado": [
+    "Valores dos pesos lambda_rec, lambda_det e lambda_seg e definição explícita da função de perda L_det não constam no PDF.",
+    "Tempo real de inferência (ms/frame ou FPS) em dispositivo edge/IoMT e testes de significância estatística não constam no PDF.",
+    "Repositório público de código-fonte não consta no PDF."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral das 12 páginas conferido (incluindo referências); figuras 1–5 não inspecionadas visualmente. Artigo de alta utilidade conceitual para o Artigo 3 (SSL + multitarefa leve), mas seus números devem ser citados com cautela redobrada pelas três inconsistências internas identificadas.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/MSL-Net--A-lightweight-self-supervised-multi-task-framework-fo_2025_Internet.pdf",
+   "autor": "Lu et al.",
+   "ano": "2025"
+  },
+  {
+   "codigo": "N139",
+   "referencia_curta": "Jeong et al. (2025)",
+   "titulo": "Portable Ultrasound Bladder Volume Measurement Over Entire Volume Range Using a Deep Learning Artificial Intelligence Model in a Selected Cohort: A Proof of Principle Study",
+   "tipo_estudo": "Estudo clínico prospectivo unicêntrico de prova de princípio com validação interna (n=250 pacientes humanos submetidos a cistometria de enchimento; 2.780 imagens de PUBS adquiridas, 2.096 aproveitadas após exclusão de 684)",
+   "paginas_pdf": 7,
+   "mapa_paginas": "p. 1–7 do PDF correspondem às p. 1238–1244 impressas (Neurourology and Urodynamics 2025, 44(6):1238–1244)",
+   "relevancia": "alta",
+   "impressao": "Estudo clínico prospectivo muito pertinente ao Artigo 3 por aplicar diretamente uma U-Net compacta (3 níveis, canais 16–32–64–128, entrada 64x224) à segmentação do contorno vesical em ultrassonografia portátil (Biocon-1100) e validar o volume estimado (AI-BV) contra padrão-ouro verdadeiro obtido por cistometria e cateterismo uretral (T-BV) em 250 adultos. O modelo reduziu significativamente o viés médio de Bland-Altman frente ao algoritmo convencional (6,5 ± 50,4 mL vs. 15,0 ± 50,9 mL; p=0,001), eliminando a diferença significativa global em relação ao T-BV (p=0,081 vs. p=0,001 do C-BV). Para o Artigo 3 (bexiga e adrenais felinas na Síndrome de Pandora), o estudo oferece três lições práticas cruciais: (1) quase 25% das imagens brutas (684/2.780) foram descartadas por borramento ou interposição gasosa intestinal — cenário análogo à rotina felina; (2) em volumes baixos (<=100 mL), a variabilidade de forma vesical limitou o ganho da IA — ponto crítico em gatos com CIF/polaciúria e bexiga contraída; e (3) a necessidade de relatar seguindo TRIPOD+AI e garantir patient-level split (não explicitado pelos autores). Limita-se à espécie humana, a um scanner dedicado de 12 planos, sem validação externa, sem avaliação de parede vesical/adrenais e com divergência interna entre texto e Tabela 1.",
+   "pontos_principais": [
+    {
+     "ponto": "Coorte prospectiva unicêntrica (Seoul National University Hospital, jan/2021–jul/2022, IRB No. 2011-028-1172) de 250 adultos (213 homens [85,2%], 37 mulheres [14,8%]; idade média 67,7 ± 10,5 anos) submetidos a estudo urodinâmico, com relato guiado por TRIPOD+AI.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "1239"
+    },
+    {
+     "ponto": "O PUBS (Biocon-1100, Mcube Technology) adquiriu 12 imagens seccionais a intervalos de 15 graus a cada incremento de 50 mL de soro fisiológico (0 mL até capacidade cistométrica máxima); o volume verdadeiro (T-BV) foi extrapolado usando o volume urinado + PVR drenado por cateterismo uretral.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "1239"
+    },
+    {
+     "ponto": "Das 2.780 imagens ultrassonográficas adquiridas, 684 (24,6%) foram excluídas por baixa nitidez, borramento ou sobreposição intestinal impedindo identificar a parede vesical; as restantes foram contornadas manualmente por um urologista (S.J.O.) e divididas aleatoriamente em 1.912 imagens de treino (91%) e 184 de teste (9%: 152 homens, 32 mulheres).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1240"
+    },
+    {
+     "ponto": "Arquitetura U-Net comprimida (3 níveis de down/up-sampling; canais 16, 32, 64 e 128; entrada/saída 64x224; escala logarítmica, horizontal flip, filtros de suavização/nitidez e normalização; 200 épocas, batch 48, lr 1e-4, early stopping com paciência 50, TensorFlow/Keras em 2 GPUs NVIDIA GTX 3090), desenvolvida por engenheiros de IA da fabricante Mcube Technology.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "1239"
+    },
+    {
+     "ponto": "Globalmente, C-BV (205,5 ± 170,8 mL) diferiu significativamente de T-BV (190,5 ± 165,7 mL; p=0,001), enquanto AI-BV (197,0 ± 161,1 mL) não diferiu significativamente de T-BV (p=0,081); ambos apresentaram alta correlação linear com T-BV (C-BV R2=0,91; AI-BV R2=0,90; p<0,001).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1240"
+    },
+    {
+     "ponto": "Na análise de Bland-Altman, a diferença média em relação ao T-BV reduziu significativamente de 15,0 ± 50,9 mL (LoA -84,8 a 114,8 mL) no C-BV para 6,5 ± 50,4 mL (LoA -92,3 a 105,4 mL) no AI-BV (p=0,001).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1240"
+    },
+    {
+     "ponto": "Por faixas de volume (Tabela 1), não houve diferença significativa em <=100 mL e >=301 mL no PDV relativo; na faixa agregada de 100–300 mL, AI-BV apresentou PDV significativamente menor em magnitude (0,16 ± 0,23 vs. -0,17 ± 0,27 no C-BV; p=0,001), mudando a tendência de subestimação (C-BV) para leve superestimação (AI-BV).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "1241"
+    },
+    {
+     "ponto": "Na análise por sexo, homens (n=152 imagens no teste) tiveram correlação maior (AI-BV R2=0,95; melhora significativa em Bland-Altman, p<0,05) do que mulheres (n=32; AI-BV R2=0,74; sem diferença significativa em Bland-Altman, p>0,05), atribuído a diferenças anatômicas pélvicas e pequena amostra feminina.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "1241"
+    },
+    {
+     "ponto": "Limitações declaradas pelos autores: ausência de avaliação de variabilidade inter e intraobservador (um único examinador), possíveis erros no pré-processamento das imagens de treino, ausência de coorte de validação externa e diferenças globais modestas frente ao PUBS convencional.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "1243"
+    }
+   ],
+   "como_usar": [
+    "Embasar o uso de U-Net compacta para segmentação de contorno vesical em ultrassonografia clínica e a adoção de análise de Bland-Altman + diretriz TRIPOD+AI na validação biométrica do Artigo 3.",
+    "Antecipar e documentar critérios de controle de qualidade de imagem (exclusão de quadros com borramento ou interposição gasosa intestinal, que atingiu 24,6% neste estudo) no protocolo de curadoria do dataset felino.",
+    "Usar a limitação de desempenho em volumes baixos (<=100 mL) e variações de formato vesical como paralelo clínico para a dificuldade de segmentar bexigas contraídas/vazias em gatos com cistite idiopática felina (polaciúria)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Introdução",
+     "para_que": "Contextualizar aplicações clínicas recentes de deep learning (U-Net) na ultrassonografia da bexiga urinária e apontar a lacuna em medicina felina (parede vesical e adrenais).",
+     "exemplo": "Na introdução do Artigo 3, cite Jeong et al. (2025) (pp. 1–2) como exemplo clínico recente de U-Net aplicada à bexiga urinária humana em US portátil, destacando que o foco permanece restrito a volume vesical em humanos, sem abordar espessura parietal nem adrenais em felinos.",
+     "paginas_pdf": [
+      1,
+      2
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar protocolo explícito de triagem de qualidade de imagem, separação estrita por indivíduo (evitando vazamento de dados), análise de Bland-Altman e relato segundo TRIPOD+AI.",
+     "exemplo": "Na metodologia do Artigo 3, apoie-se nos critérios de exclusão de imagens obscurecidas por alças intestinais (p. 2–3), na análise de concordância de Bland-Altman e na diretriz TRIPOD+AI (p. 3), explicitando o patient-level split para evitar o risco presente na divisão aleatória de imagens (91%/9%) descrita na p. 2.",
+     "paginas_pdf": [
+      2,
+      3
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir por que bexigas pouco repletas e interferência de estruturas adjacentes desafiam a segmentação ultrassonográfica automática.",
+     "exemplo": "Na discussão do Artigo 3, relacione a ausência de ganho significativo da IA em baixos volumes vesicais (<=100 mL, pp. 4–5) e a exclusão de 24,6% das imagens (p. 3) às particularidades de gatos com Síndrome de Pandora/CIF.",
+     "paginas_pdf": [
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "cuidados": [
+    "Contradição interna entre texto e Tabela 1: o resumo (p. 1) e os Resultados (p. 3) afirmam não haver diferença significativa nos valores absolutos de PDV nas faixas 101–150, 151–200 e 201–300 mL (p>0,05), mas a Tabela 1 (p. 4) destaca em negrito p* significativos em 151–200 mL (0,039/0,036), 201–300 mL (0,006/0,004) e 301–400 mL (0,031/0,039); citar esse ponto com cautela.",
+    "Risco de vazamento de dados (data leakage): as imagens restantes foram divididas aleatoriamente em 91% treino e 9% teste (p. 2) sem explicitar agrupamento por paciente, embora cada paciente tenha fornecido múltiplas imagens seriadas.",
+    "Potencial conflito de interesse não declarado: o artigo declara 'no conflicts of interest' (p. 6), mas o desenvolvimento do modelo de IA e pré-processamento foi conduzido pelos engenheiros de IA da Mcube Technology (p. 2), fabricante do scanner Biocon-1100 avaliado.",
+    "Não reporta métricas de segmentação espacial (Dice, IoU, HD95) da U-Net, apenas acurácia volumétrica final; sem validação externa e restrito a humanos adultos (85,2% homens)."
+   ],
+   "dialoga_com": [
+    "N125",
+    "N149",
+    "N130",
+    "N134",
+    "N106"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento anterior registrou leitura das pp. 1–6 (sem a p. 7 / p. 1244 de referências); a leitura integral das 7 páginas confirmou todas as 24 referências bibliográficas (pp. 6–7), incluindo Ronneberger et al. 2015 [11], TRIPOD+AI Collins et al. BMJ 2024 [12], Matsumoto et al. PLoS One 2019 [9] e Maher et al. ICS 2024 [10]."
+   ],
+   "nao_confirmado": [
+    "Métricas espaciais de segmentação da U-Net (Dice, IoU, Hausdorff) não constam no PDF.",
+    "Confirmação de agrupamento por paciente (patient-level split) na divisão 91%/9% das imagens não consta no PDF.",
+    "Variabilidade intra e interobservador e validação em coorte externa não constam no PDF."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral das 7 páginas conferido (incluindo referências); figuras 1–3 não inspecionadas visualmente. Alta relevância clínica e metodológica para o Artigo 3 por tratar diretamente de segmentação vesical por U-Net em US com padrão-ouro clínico.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/Neurourology and Urodynamics - 2025 - Jeong - Portable Ultrasound Bladder Volume Measurement Over Entire Volume Range Using.pdf",
+   "autor": "Jeong et al.",
+   "ano": "2025"
+  },
+  {
+   "codigo": "N140",
+   "referencia_curta": "Guha et al. (2025)",
+   "titulo": "PSF-SRDN: Point Spread Function-Aware Speckle Reducing Diffusion Network",
+   "tipo_estudo": "Estudo experimental metodológico de formulação físico-estatística e validação de modelo de difusão condicionado pela PSF para despeckling de ultrassonografia 2D em etapa única (dataset próprio de fantoma CIRS 054GS com 800 quadros e imagens clínicas humanas de carótida/linfonodos/plexo braquial/cabeça fetal)",
+   "paginas_pdf": 6,
+   "mapa_paginas": "p. 1–6 do PDF correspondem às p. 1618–1623 dos anais (2025 IEEE ICIP)",
+   "relevancia": "média",
+   "impressao": "Artigo enxuto e tecnicamente elegante (IEEE ICIP 2025) que estende o modelo de difusão multiplicativo SDDPM incorporando explicitamente as distorções anisotrópicas da Point Spread Function (PSF) do transdutor ultrassonográfico — resposta lateral gaussiana H1(sigma_x) e resposta axial de Gabor H2(sigma_y) — tanto na formulação direta/reversa quanto via blocos de Cross-Attention com embeddings de PSF no codificador da U-Net. Um diferencial prático relevante é a inferência em passo único (single-step) sem necessidade de conhecer os parâmetros exatos da PSF nem o nível de ruído na entrada. Validado em dados de fantoma (Verasonics Vantage 256 / CIRS 054GS) e imagens clínicas humanas, supera SwinIR, SCU, SDE e SDDPM em SSIM em todas as condições e em PSNR sob ruído moderado a alto (alpha_t >= 0,7487). Para o Artigo 3 (US de bexiga e adrenais felinas), o maior valor é a fundamentação física da perda progressiva de resolução lateral com a profundidade (crítica para adrenais mais profundas vs. parede ventral da bexiga). Porém, a aplicabilidade prática direta é restrita porque o método só avalia despeckling sintético (PSNR/SSIM), não testa impacto em segmentação/classificação downstream, não informa parâmetros/FLOPs/latência e contém erros editoriais (referência [18] incorreta e Tabela 1 titulada 'Qualitative Results').",
+   "pontos_principais": [
+    {
+     "ponto": "Formula explicitamente a física anisotrópica da ultrassonografia: a resolução axial supera a lateral, e o feixe diverge com a profundidade degradando progressivamente a resolução lateral; a PSF é modelada como linear, invariante no espaço e separável H(i,j) = H1(i) * H2(j), combinando gaussiana lateral (sigma_x) e função de Gabor axial (sigma_y, f0, c).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "1619"
+    },
+    {
+     "ponto": "A degradação ultrassonográfica é expressa como I' = (I + I*N) * H2(sigma_y) * H1(sigma_x) (Eq. 6), e incorporada aos processos direto e reverso de uma rede de difusão multiplicativa (PSF-SRDN) treinada com perda L1 ||x_theta(It, tau, phi) - I0||_1 (Eq. 19).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1620"
+    },
+    {
+     "ponto": "Arquitetura U-Net com blocos ResNet, MLP de noise schedule (tau) e MLP de espectro de PSF (phi em R^(2xm)) injetados via Cross-Attention espacial em cada camada do codificador, permitindo predizer a imagem limpa em passo único (single step) na inferência sem conhecer sigma_x, sigma_y ou nível de ruído da imagem de teste.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1620"
+    },
+    {
+     "ponto": "Dataset Phantom próprio adquirido em Verasonics Vantage 256 com transdutor linear L7-4 (5,2 MHz, 128 elementos, passo 0,3 mm, sequência CPWC) em fantoma CIRS 054GS a 56,8 mm (6 grupos), 40 mm e 70 mm (2 grupos), totalizando 800 quadros (13.000 imagens de treino após partição 70%/30% e augmentation); dataset Ultrasound combina carótida comum de 10 voluntários e imagens de linfonodos/plexo braquial/cabeças fetais (6.000 imagens de treino após 70%/30% e augmentation).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "1619"
+    },
+    {
+     "ponto": "Treinamento com SGD, batch size 128, lr inicial 0,005 (queda de 10% a cada 50 épocas), 150 épocas (Ultrasound) e 200 épocas (Phantom), 3 partições aleatórias 70/30, T=200, alpha=[0,005; 1,5], PSF 3x3, f0=10 MHz, c=1540 m/s, sigma_x=[1, 4] e sigma_y=[0,5; 3,5] discretizados em 50 partes.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "1621"
+    },
+    {
+     "ponto": "No dataset Ultrasound (Tabela 1), PSF-SRDN superou SDDPM em SSIM em todos os 8 cenários (ex.: sigma_x=2, sigma_y=1,5: 0,802/0,782/0,760/0,733 vs. 0,796/0,767/0,736/0,707) e em PSNR para alpha_t >= 0,7487 (até +1,10 dB em sigma_x=4, sigma_y=3,5, alpha_t=1,5: 25,13 vs. 24,03), ficando levemente abaixo do SDDPM em PSNR apenas no menor ruído (alpha_t=0,3581: 27,94 vs. 28,36).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "1621"
+    },
+    {
+     "ponto": "No dataset Phantom (Tabela 1), PSF-SRDN superou SDDPM em SSIM em todos os cenários (0,759/0,657/0,608/0,580 vs. 0,741/0,586/0,556/0,550) e em PSNR para alpha_t >= 0,7487 (chegando a 25,07 vs. 22,71 em alpha_t=1,5; sigma_x=4, sigma_y=3,5), enquanto SwinIR, SCU e SDE ficaram muito abaixo (PSNR <= 15,71; SSIM <= 0,298).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "1621"
+    },
+    {
+     "ponto": "Estudo de ablação (Fig. 5) mostrou que estender a atenção espacial de PSF para o decodificador piora PSNR/SSIM no Phantom e piora PSNR no Ultrasound (com diferença de SSIM dentro de 1%), elevando parâmetros e complexidade computacional sem ganho relevante.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "1622"
+    }
+   ],
+   "como_usar": [
+    "Fundamentar fisicamente na Qualificação e no Artigo 3 por que a degradação em ultrassonografia combina ruído speckle multiplicativo com distorções anisotrópicas (lateral vs. axial) dependentes da profundidade e da PSF do transdutor.",
+    "Contrastar modelos de difusão em passo único condicionados à PSF com abordagens iterativas pesadas (como difusão PDE de 40 passos em N135), destacando o trade-off entre fidelidade física e falta de validação em tarefas downstream.",
+    "Embasar a cautela de não adotar pré-processamento por despeckling sem ablação downstream na bexiga e adrenais felinas, evitando apagar microtexturas diagnósticas (sedimento vesical, ecotextura adrenal)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Explicar os fundamentos físicos da formação de imagem ultrassonográfica (speckle multiplicativo e anisotropia lateral-axial da PSF) e os avanços recentes em despeckling por difusão.",
+     "exemplo": "Na revisão sobre física da ultrassonografia da Qualificação, utilize a formulação da PSF separável (lateral gaussiana e axial de Gabor, pp. 1–2 / pp. 1618–1619) para justificar por que estruturas profundas e pequenas como adrenais felinas sofrem maior perda de resolução lateral.",
+     "paginas_pdf": [
+      1,
+      2
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir o papel e os limites de técnicas de despeckling condicionado por PSF frente à segmentação direta em imagens clínicas B-mode.",
+     "exemplo": "Na discussão do Artigo 3, contraponha os ganhos em PSNR/SSIM sob ruído sintético de Guha et al. (2025) (p. 4 / p. 1621, Tabela 1) à ausência de avaliação em tarefas downstream e de métricas de custo computacional, justificando a necessidade de testar pré-processamentos diretamente no Dice/HD95 de bexiga e adrenais.",
+     "paginas_pdf": [
+      4,
+      5
+     ]
+    }
+   ],
+   "cuidados": [
+    "Validação exclusivamente em ruído multiplicativo e convolução PSF sintéticos (PSNR/SSIM), sem avaliação em tarefas clínicas downstream (segmentação ou classificação) nem em speckle real não pareado.",
+    "Ausência de contagem de parâmetros, FLOPs, tempo de inferência por imagem, GPU utilizada, valor do hiperparâmetro m e testes de significância estatística.",
+    "Erros editoriais no artigo publicado: a Tabela 1 (p. 4 / p. 1621) está intitulada 'Qualitative Results' apesar de trazer métricas quantitativas, e a referência [18] (p. 6 / p. 1623) — citada como fonte das imagens de linfonodos, plexo braquial e cabeças fetais — aparece erroneamente como 'MultiMedia LLC, MS Windows NT kernel description, 1999'.",
+    "Premissas físicas simplificadoras (PSF linear, invariante no espaço e separável; aproximação gaussiana da função de Gabor em alta frequência) e ausência de dados em veterinária, bexiga ou adrenais."
+   ],
+   "dialoga_com": [
+    "N111",
+    "N135",
+    "N141",
+    "N133"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Cidade/local de realização do ICIP 2025 não consta no PDF.",
+    "Número bruto original de imagens clínicas do conjunto Ultrasound antes do aumento de dados não consta no PDF.",
+    "Número de parâmetros, FLOPs, tempo de inferência, hardware (GPU), valor do hiperparâmetro m e testes estatísticos não constam no PDF."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral das 6 páginas extraído diretamente do PDF original (o arquivo .txt pré-extraído continha caracteres de controle); figuras 1–5 não inspecionadas visualmente. Código-fonte indicado em github.com/soumeeguha/PSF-SRDN. Relevância média como referência de física ultrassonográfica (PSF anisotrópica) para o Artigo 3 e Qualificação.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/PSF-SRDN_Point_Spread_Function-Aware_Speckle_Reducing_Diffusion_Network.pdf",
+   "autor": "Guha et al.",
+   "ano": "2025"
+  },
+  {
+   "codigo": "N141",
+   "referencia_curta": "Chen et al. (2026)",
+   "titulo": "Naka-SAM: A Cognition-Inspired Framework with Nakagami Prior for Ultrasound Segmentation",
+   "tipo_estudo": "Estudo experimental metodológico retrospectivo de adaptação physics-informed do SAM (backscattering de Nakagami + fusão com portas em dois estágios) avaliado em 7 datasets públicos humanos de ultrassonografia 2D (TN3K, TG3K, BUSI, CAMUS e validação zero-shot em DDTI, UDIAT e HMC-QU)",
+   "paginas_pdf": 8,
+   "mapa_paginas": "p. 1 do PDF = capa eScholarship (sem numeração impressa); p. 2–8 do PDF = p. 1529–1535 impressas (Proceedings of the 48th Annual Conference of the Cognitive Science Society, 2026)",
+   "relevancia": "alta",
+   "impressao": "Artigo muito instigante (CogSci 2026) que propõe o Naka-SAM, reformulando a física do retroespalhamento ultrassonográfico (distribuição de Nakagami: parâmetro de forma m >= 0,5 e escala Omega > 0) em um Physical Prior Generator (PPG) diferenciável no domínio logarítmico, acoplado ao ViT-B congelado do SAM por fusão adaptativa com portas em dois estágios (Early-Sensory e Late-Decision; 39,65M parâmetros treináveis). Em sete bancos públicos de US, destaca-se menos em cenários de grande volume intradomínio (onde fica levemente abaixo de TransUNet/H2Former em CAMUS LV e MYO) e muito mais em lesões de baixo contraste (TN3K 87,91%, BUSI 84,65%) e especialmente em generalização zero-shot entre equipamentos/centros (UDIAT 78,96% vs. 70,43% TransUNet; HMC-QU 69,21% vs. 63,08%). Para o Artigo 3 (bexiga e adrenais felinas em US retrospectivo multiaparelho), a ideia de priors estatísticos de Nakagami como representações invariantes ao domínio é excelente para combater domain shift e diferenciar parede vesical/sedimento de ruído. Contudo, exige leitura crítica: o modelo aplica equações de envelope de Nakagami sobre imagens B-mode (não RF bruto), não detalha como os prompts do SAM são gerados, não tem seção de limitações nem código público, e contém discrepâncias numéricas internas entre a Tabela 1, a Tabela 2 e o texto da ablação.",
+   "pontos_principais": [
+    {
+     "ponto": "Constrói o Naka-SAM sobre o backbone ViT-B congelado do SAM, ajustando apenas o Physical Prior Generator (PPG) e os módulos de Gated Fusion (39,65M parâmetros treináveis; ~4h para 200 épocas em BUSI com 647 imagens em 1x NVIDIA RTX 3090, AdamW lr=1e-4, entrada 256x256).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "1532"
+    },
+    {
+     "ponto": "O PPG aprende os parâmetros da distribuição de Nakagami via reparametrização com restrição física usando Softplus — m = Softplus(w_m) + 0,5 (heterogeneidade microestrutural) e Omega = Softplus(w_Omega) + 1e-6 (energia do sinal) — com soft-matching probabilístico (temperatura fixa tau=0,07) e resposta no domínio logarítmico ln(H_k) para estabilidade de gradiente.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "1531"
+    },
+    {
+     "ponto": "A fusão adaptativa com portas (G = sigmoid(W_g * [F_main || F_hist] + b_g); F_out = LayerNorm(F_main + G * phi(F_hist))) atua em dois estágios: Early-Sensory (após Patch Embedding, suprimindo ruído não físico) e Late-Decision (antes da cabeça de segmentação, reforçando consistência estrutural em regiões ambíguas).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "1531"
+    },
+    {
+     "ponto": "Avaliado em 7 datasets públicos humanos de US 2D: treino/teste intradomínio em TN3K (com TG3K no treino), BUSI (647 imagens, split 7:1:2) e CAMUS (19.232 imagens: LA, LV, MYO), além de avaliação zero-shot sem fine-tuning em DDTI (tireoide), UDIAT (mama) e HMC-QU (miocárdio).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "1532"
+    },
+    {
+     "ponto": "Intradomínio (Tabela 1), Naka-SAM liderou entre 12 métodos em CAMUS LA (Dice 92,65%, HD 10,81), TN3K (Dice 87,91%, HD 19,58 vs. GSAM 86,68% e H2Former 82,48%) e BUSI (Dice 84,65%, HD 25,33 vs. TransUNet 82,22% e MedSAM 77,75%), mas ficou ligeiramente atrás de CNNs/Transformers em CAMUS LV (93,12% vs. TransUNet 93,60%) e CAMUS MYO (86,41% vs. H2Former 87,31%).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "1532"
+    },
+    {
+     "ponto": "Na generalização zero-shot (Fig. 2), Naka-SAM superou todos os 6 concorrentes nos três cenários não vistos: TN3K->DDTI (68,48% vs. SwinUNet 67,80% e U-Net 55,41%), BUSI->UDIAT (78,96% vs. TransUNet 70,43%, queda de apenas 5,69 p.p.) e CAMUS->HMC-QU (69,21% vs. TransUNet 63,08% e U-Net 45,27%).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "1533"
+    },
+    {
+     "ponto": "Na ablação em BUSI e TN3K (Tabela 2), adicionar o PPG ao baseline GSAM elevou o Dice no BUSI de 81,65% para 83,66% (HD 28,5 -> 26,21) e somar o módulo de fusão atingiu 84,65% (HD 25,33); em TN3K, passou de 86,68% (HD 20,48) para 86,92% e 87,26% (HD 19,89).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "1534"
+    },
+    {
+     "ponto": "O artigo não apresenta seção dedicada a limitações do Naka-SAM nem detalha o mecanismo de geração de prompts do SAM/GSAM, focando as limitações discutidas apenas no SAM vanilla (domain mismatch, feature irrelevance e falta de guia físico).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "1532"
+    }
+   ],
+   "como_usar": [
+    "Fundamentar a incorporação de priors físicos diferenciáveis do retroespalhamento ultrassonográfico (distribuição de Nakagami) em modelos fundacionais (SAM) para aumentar a robustez a speckle e domain shift entre equipamentos veterinários no Artigo 3.",
+    "Embasar a discussão sobre a distinção entre desempenho intradomínio (onde U-Nets/Transformers bem treinados em grandes bases podem competir com SAM) e ganho real em generalização zero-shot (onde priors físicos fazem maior diferença).",
+    "Inspirar um experimento de ablação com fusão por portas (Early + Late) de estatísticas locais de intensidade/retroespalhamento em imagens B-mode da bexiga e adrenais felinas."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Apresentar a convergência entre física da ultrassonografia (distribuição de Nakagami) e adaptação de modelos fundacionais (SAM) para lidar com speckle e baixo contraste.",
+     "exemplo": "Na revisão da Qualificação sobre priors físicos em segmentação ultrassonográfica, descreva o PPG com reparametrização Softplus de Nakagami e a fusão com portas em dois estágios de Chen et al. (2026) (pp. 3–4 / pp. 1530–1531).",
+     "paginas_pdf": [
+      3,
+      4
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir estratégias para mitigar domain shift entre aparelhos/operadores de US veterinário e comparar limites de modelos fundacionais vs. CNNs/Transformers em dados de diferentes escalas.",
+     "exemplo": "Na discussão do Artigo 3, contraste a superioridade zero-shot do Naka-SAM em UDIAT/HMC-QU/DDTI (p. 6 / p. 1533, Fig. 2) com o desempenho competitivo de U-Net/TransUNet em CAMUS (p. 5 / p. 1532, Tabela 1), ponderando o uso de imagens B-mode em vez de sinais RF brutos.",
+     "paginas_pdf": [
+      5,
+      6
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar o cuidado técnico ao aplicar modelos baseados em distribuição de Nakagami sobre imagens B-mode clínicas comprimidas em log e avaliar custo de fine-tuning (39,65M parâmetros).",
+     "exemplo": "Na metodologia do Artigo 3, referencie a configuração de treino e resolução 256x256 da p. 5 (p. 1532) ao definir o orçamento computacional em GPU local e eventuais testes de ablação com priors estatísticos.",
+     "paginas_pdf": [
+      4,
+      5
+     ]
+    }
+   ],
+   "cuidados": [
+    "Discrepância interna 1 (Tabela 1 vs. Tabela 2 para TN3K): na Tabela 1 (p. 5) o Naka-SAM obtém Dice 87,91% e HD 19,58 em TN3K, enquanto na Tabela 2 (p. 7) o Full Model obtém Dice 87,26% e HD 19,89.",
+    "Discrepância interna 2 (texto vs. Tabela 2 na ablação, p. 7): o texto afirma comparar 'four configurations' mas a Tabela 2 tem apenas 3 linhas, e cita aumento no BUSI de 81,65 para 83,68 e HD de 28,5 para 26,28, valores que não batem exatamente com a Tabela 2 (w/ PPG: 83,66 e 26,21; Full Model: 84,65 e 25,33). Também há pequena divergência em U-Net/TN3K (79,01 na Tabela 1 vs. 79,04 na Fig. 2a).",
+    "Aproximação física não discutida: a distribuição de Nakagami descreve fisicamente o envelope do sinal RF retroespalhado, mas o modelo opera sobre imagens B-mode comprimidas em 256x256 sem discutir o efeito da compressão logarítmica/pós-processamento do scanner.",
+    "Não detalha como os prompts do SAM/GSAM/Naka-SAM são gerados, não apresenta seção de limitações nem testes estatísticos (p-valores), não disponibiliza código-fonte e não traz dados veterinários, de bexiga ou adrenais."
+   ],
+   "dialoga_com": [
+    "N104",
+    "N105",
+    "N113",
+    "N119",
+    "N133",
+    "N140"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento anterior registrou que a p. 8 do PDF não mostrava numeração impressa nem lista de referências no cache limpo; a leitura integral direta do PDF (8 páginas) confirmou a paginação impressa '1535' na p. 8 do PDF (totalizando pp. 1529–1535 impressas) e todas as 22 referências bibliográficas completas."
+   ],
+   "nao_confirmado": [
+    "DOI oficial e local de realização da 48th Annual Conference of the Cognitive Science Society (2026) não constam no PDF.",
+    "Mecanismo exato de prompting do SAM/GSAM, número de imagens de TN3K/TG3K/DDTI/UDIAT/HMC-QU, testes de significância estatística e repositório de código-fonte não constam no PDF."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral das 8 páginas extraído diretamente do PDF original (incluindo a p. 8 / p. 1535 com todas as referências); figuras 1–4 avaliadas pelas legendas e valores extraídos, sem inspeção visual direta. Alta relevância conceitual para o Artigo 3 pela combinação de priors físicos de Nakagami com modelos fundacionais em US.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/qt7hd8g739.pdf",
+   "autor": "Chen et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N142",
+   "referencia_curta": "Ciszewski et al. (2026)",
+   "titulo": "Robust and Label-Efficient Adrenal Gland Segmentation in Abdominal CT",
+   "tipo_estudo": "Estudo experimental computacional de segmentação semântica 3D com nnU-Net v2 em três bases públicas de TC abdominal (AMOS22: 199 treino / 100 teste interno; BTCV: 24 teste externo / treino opcional; FLARE22: 50 treino adicional)",
+   "paginas_pdf": 4,
+   "mapa_paginas": "p. 1–4 do PDF sem numeração de página impressa dos anais",
+   "relevancia": "alta",
+   "impressao": "Artigo curto e metodologicamente rigoroso que usa as glândulas adrenais em TC abdominal como estudo de caso de segmentação de órgãos pequenos (<1% da seção transversal). Em vez de propor mais uma arquitetura nova, os autores caracterizam um baseline forte (nnU-Net v2 padrão) em três eixos críticos: desempenho totalmente supervisionado e lacuna de generalização externa (queda estatisticamente significativa de 0,809 para 0,725 no Dice, p < 10^-3), eficiência de rótulos (50 casos recuperam ~95% do Dice do conjunto completo no cronograma leve, mas adicionar rótulos de fonte única amplia o domain gap) e diversidade de fontes (somar FLARE22 melhora a generalização externa). Embora seja em TC humana e não em ultrassonografia felina, é uma referência direta e muito útil para o Artigo 3 ao justificar avaliação multimétrica (Dice + NSD + mediana de HD95 + RVE + taxa de detecção), separação por lateralidade adrenal e priorização de diversidade de aquisição/aparelhos sobre mero volume de fonte única.",
+   "pontos_principais": [
+    {
+     "ponto": "As glândulas adrenais são tratadas como paradigma de órgão pequeno: ocupam frequentemente menos de 1% da seção transversal da TC, têm forma variável e baixo contraste, fazendo métricas de sobreposição reagirem bruscamente a pequenos erros de localização.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 1 do PDF)"
+    },
+    {
+     "ponto": "Foram utilizadas três bases públicas de TC abdominal com rótulos separados para adrenal esquerda e direita (3 classes): AMOS22 (199 treino / 100 teste interno), BTCV (24 teste externo e treino pequeno opcional) e FLARE22 (50 casos como fonte adicional de treino); WORD e AMOS22 MR foram excluídos.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 2 do PDF)"
+    },
+    {
+     "ponto": "A arquitetura adotada foi nnU-Net v2 (3d_fullres, codificador não residual, U-Net 3D de 6 estágios, espaçamento 2,0 × 0,689 × 0,689 mm, patch 64×192×160, batch 2) em dois protocolos: completo (1000 épocas, 5-fold ensemble) no Experimento 1 e leve (1 fold, 250 épocas) nos Experimentos 2 e 3.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 2 do PDF)"
+    },
+    {
+     "ponto": "No Experimento 1, o baseline atingiu Dice médio interno de 0,809 (NSD@2mm 0,929; HD95 3,56 mm; RVE -0,012; detecção 100%) no AMOS, caindo para 0,725 (NSD@2mm 0,853; HD95 10,70 mm; RVE -0,095; detecção 97,9%) no BTCV externo — uma lacuna de generalização de +0,084 no Dice (p < 10^-3 via bootstrap com 20.000 reamostragens).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 2 do PDF)"
+    },
+    {
+     "ponto": "Como referência inferior sem ajuste fino, o TotalSegmentator obteve Dice 0,600 interno e 0,597 externo (praticamente sem gap), sugerindo que a lacuna do baseline decorre de ajuste ao domínio de origem e não de propriedade intrínseca da anatomia.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 2 do PDF)"
+    },
+    {
+     "ponto": "Na curva de eficiência de rótulos (5 a 199 casos, cronograma leve), com 5 casos o Dice interno foi 0,155; com 50 casos subiu para 0,750 (~95% do escore com 199 casos), mas o gap interno–externo aumentou de 0,036 (5 casos) para 0,107 (199 casos).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 2 do PDF)"
+    },
+    {
+     "ponto": "No Experimento 3 (cronograma leve), treinar apenas com AMOS22 (199 TC) deu Dice interno 0,786 e externo 0,679; combinar AMOS22 + FLARE22 (50 TC) manteve o interno em 0,794 mas elevou o externo para 0,719, indicando que diversidade de fontes atua como aumento de domínio e melhora a robustez externa.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 3 do PDF)"
+    },
+    {
+     "ponto": "A degradação é assimétrica entre lateralidades: sob escassez (5 casos), a adrenal direita é detectada com mais frequência que a esquerda (66% vs. 37% interno; 71% vs. 21% externo); no teste externo BTCV, a esquerda concentra quase 4× mais variância de Dice (±0,193 vs. ±0,053), maior viés negativo de volume (RVE -0,154 vs. -0,037), maior HD95 (13,83 vs. 7,70 mm) e o único falso negativo.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 3 do PDF)"
+    },
+    {
+     "ponto": "A leitura conjunta das cinco métricas é essencial: NSD@2mm supera amplamente o Dice porque o erro decorre da finura da estrutura em voxels, enquanto um único componente espúrio distante pode inflar o HD95 acima de 200 mm sem alterar muito o Dice — exigindo reportar medianas de HD95 (2,28 mm interno; 3,72 mm externo) junto à taxa de detecção.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 3 do PDF)"
+    }
+   ],
+   "como_usar": [
+    "Fundamentar a escolha de um conjunto multimétrico de avaliação (Dice, métrica de superfície com tolerância, mediana de HD95, erro relativo de volume e taxa de detecção) na segmentação das glândulas adrenais felinas no Artigo 3.",
+    "Justificar a avaliação separada das adrenais esquerda e direita e o relato de variância e falsos negativos por lateralidade.",
+    "Apoiar o planejamento de anotação e a estratégia de validação entre equipamentos/operadores/centros veterinários, destacando que diversidade de domínio supera aumento de volume em fonte única para generalização externa.",
+    "Sustentar a opção metodológica de estabelecer um baseline sólido (como nnU-Net / U-Net bem configurado) antes de introduzir arquiteturas mais complexas."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar o protocolo de avaliação multimétrica, a estratificação por lateralidade (adrenal esquerda vs. direita) e o desenho de validação cruzada/externa para estruturas diminutas.",
+     "exemplo": "Na definição das métricas e do protocolo de validação da segmentação adrenal em US, referenciar Ciszewski et al. (2026, p. 2–3) para motivar a combinação de Dice, NSD, mediana de HD95, RVE e taxa de detecção, bem como a separação de classes entre adrenal esquerda e direita.",
+     "paginas_pdf": [
+      2,
+      3
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Contextualizar a lacuna de generalização (domain shift) e o comportamento assimétrico da segmentação adrenal frente a bases com diferentes protocolos ou equipamentos.",
+     "exemplo": "Ao discutir eventuais quedas de desempenho entre centros, operadores ou aparelhos de US na segmentação de adrenais felinas, contrastar com o achado de Ciszewski et al. (2026, p. 2–3) de que mais rótulos de fonte única ampliam o domain gap, enquanto a inclusão de dados com distribuição distinta eleva o desempenho externo.",
+     "paginas_pdf": [
+      2,
+      3
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Caracterizar o desafio específico da segmentação automática de glândulas adrenais como órgão pequeno e desbalanceado em imagem médica.",
+     "exemplo": "No levantamento de desafios de segmentação de órgãos pequenos para o Projeto 3, citar Ciszewski et al. (2026, p. 1, 3) sobre a baixa fração de área (<1% da seção em TC), o baixo contraste e o fato de as adrenais figurarem consistentemente entre os menores escores de benchmarks multiórgãos.",
+     "paginas_pdf": [
+      1,
+      3
+     ]
+    }
+   ],
+   "cuidados": [
+    "O estudo foi conduzido em tomografia computadorizada (TC) abdominal 3D, não em ultrassonografia 2D/vídeo, que apresenta ruído speckle, sombra acústica e forte dependência do plano do operador.",
+    "A espécie dos pacientes (humana nos benchmarks AMOS22, BTCV e FLARE22) não é explicitamente declarada no texto do artigo; não há dados em felinos nem em bexiga urinária.",
+    "O conjunto de teste externo (BTCV) é pequeno (24 TCs) e os Experimentos 2 e 3 usam apenas 1 fold e 250 épocas em uma única família de modelos (nnU-Net), além de diferenças no protocolo de anotação entre datasets ficarem confundidas com o domain gap (p. 3).",
+    "Local do evento PAEE 2026 e paginação oficial nos anais não constam no PDF."
+   ],
+   "dialoga_com": [
+    "N106",
+    "N125",
+    "N128",
+    "N130",
+    "N143"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Local de realização do evento 2026 Progress in Applied Electrical Engineering (PAEE) não consta no PDF.",
+    "Intervalo de páginas impressas nos anais não consta no PDF.",
+    "Espécie dos sujeitos (humana) não é declarada explicitamente no corpo do texto do PDF."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral das 4 páginas conferido contra o fichamento (sem divergências). Figuras 1 e 2 foram verificadas apenas pelas legendas e referências no texto, sem inspeção visual de imagem. Artigo-chave para o eixo metodológico de segmentação adrenal do Artigo 3 e Qualificação.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/Robust_and_Label-Efficient_Adrenal_Gland_Segmentation_in_Abdominal_CT.pdf",
+   "autor": "Ciszewski et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N143",
+   "referencia_curta": "Ma et al. (2025)",
+   "titulo": "MedSAM2: Segment Anything in 3D Medical Images and Videos",
+   "tipo_estudo": "Desenvolvimento de modelo fundacional de segmentação (fine-tuning completo do SAM2.1-Tiny em >455.000 pares 3D e ~76.000 quadros de vídeo), avaliação comparativa em holdout 3D/vídeo e três estudos de usuário human-in-the-loop (CT, RM e ecocardiografia)",
+   "paginas_pdf": 13,
+   "mapa_paginas": "p. 1–13 do PDF = p. 1–13 impressas",
+   "relevancia": "alta",
+   "impressao": "Preprint de grande impacto que adapta o SAM2.1-Tiny (38,9M parâmetros, entrada 512×512) para imagens médicas 3D e vídeos por meio de fine-tuning completo em mais de 455 mil pares 3D e 76 mil quadros de vídeo (incluindo 19.232 quadros de ultrassonografia). Além de superar variantes SAM2.1 e o EfficientMedSAM-Top1 em 40 tarefas 3D e em vídeos de ecocardiografia (CAMUS) e endoscopia (SUN), o estudo demonstra um fluxo human-in-the-loop iterativo em três rodadas que reduz em até 92% o tempo de anotação por quadro em vídeos de ecocardiografia (RVENet, 251.550 quadros), com plugins prontos em 3D Slicer e Gradio. Para o Artigo 3 (US de bexiga e adrenais em felinos), é altamente útil sobretudo como motor de pré-anotação assistida de cine-loops e quadros estáticos e como referência de baseline fundacional, com a ressalva crítica de que seus dados de US são exclusivamente ecocardiográficos humanos, o modelo exige prompts (bounding boxes) e possui banco de memória fixo de 8 quadros.",
+   "pontos_principais": [
+    {
+     "ponto": "Curadoria de treinamento com mais de 455.000 pares 3D imagem–máscara (363.161 TC, 77.154 RM, 14.818 PET) e cerca de 76.000 quadros de vídeo anotados (19.232 ultrassonografia e 56.462 endoscopia), com sobreamostragem de RM (3×), PET (40×) e vídeo (40×) durante o treino.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "ponto": "Arquitetura baseada no SAM2.1-Tiny (codificador Hiera com 28M parâmetros e demais módulos com 10,9M), com entrada reduzida para 3×512×512, atenção de memória de 4 camadas transformer com RoPE 2D (32×32) sobre banco de memória fixo de 8 quadros e saída 128×128 reamostrada bilinearmente para 512×512.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "11"
+    },
+    {
+     "ponto": "No holdout 3D (40 tarefas; caixa delimitadora na fatia média com propagação bidirecional), o MedSAM2 obteve DSC mediano de 88,84% em órgãos de TC (N=783), 86,68% em lesões de TC (N=409), 87,06% em órgãos de RM (N=734), 88,37% em lesões de RM (N=318) e 87,22% em lesões de PET (N=65), superando todas as variantes SAM2.1 (sem diferença significativa entre tamanhos, p > 0,05) e o EfficientMedSAM-Top1.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Em vídeos de ultrassonografia cardíaca (CAMUS, N=100 por estrutura), o MedSAM2 atingiu DSC mediano de 96,13% (IQR 95,09–97,15%) para ventrículo esquerdo, 93,10% (91,07–94,11%) para epicárdio do VE e 95,79% (94,38–96,96%) para átrio esquerdo, com menor dispersão que SAM2.1.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Em vídeos de endoscopia (SUN), o MedSAM2 manteve DSC mediano estável entre pólipos fáceis (92,24%, N=119) e difíceis (92,22%, N=54), enquanto as variantes SAM2.1 sofreram queda de 6,29% a 10,33% no subconjunto difícil.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Nos estudos human-in-the-loop (3 rodadas com fine-tuning progressivo de 6 a 15 épocas), o tempo por lesão em TC (DeepLesion, 5.000 lesões) caiu de 525,9 s (manual) para 289,2 s (R1), 185,3 s (R2) e 74,3 s (R3); em RM hepática (LLD-MMRI2023, 3.984 lesões), caiu de 520,3 s para 240,5 s, 150,7 s e 65,2 s.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "No estudo HITL de vídeo ultrassonográfico (RVENet, 831 pacientes; 251.550 quadros em 1.800 vídeos), o tempo caiu de 102,3 s/quadro (manual) para 65,7 s (R1, 44.165 quadros), 23,1 s (R2, 72.794 quadros) e 8,4 s/quadro (R3, 134.591 quadros) — redução de 92% e ganho de produtividade >12×.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "No pré-processamento, aplicou-se janelamento específico em TC e recorte de percentis 0,5%–99,5% em RM/PET reescalados para [0, 255], mas nenhuma normalização de intensidade foi aplicada a vídeos; no treino usou-se AdamW, 70 épocas em 12 GPUs H100 (4 dias), focal+Dice (20:1) e LR diferenciada (3×10^-5 no encoder; 5×10^-5 no restante).",
+     "pagina_pdf": 10,
+     "pagina_impressa": "10"
+    },
+    {
+     "ponto": "O MedSAM2 foi integrado com código e pesos abertos em 3D Slicer (plugin cliente-servidor via Flask), CLI, JupyterLab, Google Colab e Gradio para facilitar anotação interativa e implantação.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "Entre as limitações declaradas estão a dependência de bounding boxes (restritiva para estruturas finas/ramificadas), o banco de memória fixo de 8 quadros (vulnerável a movimentos rápidos ou reaparecimento do alvo) e a necessidade de GPU na inferência (inviabilizando uso direto em POCUS/edge sem compressão).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    }
+   ],
+   "como_usar": [
+    "Fundamentar a adoção de um protocolo human-in-the-loop iterativo (usando MedSAM2 em 3D Slicer ou Gradio) para acelerar a criação de máscaras-ouro de bexiga e adrenais felinas por médicos-veterinários ultrassonografistas.",
+    "Posicionar o MedSAM2 como referência de modelo fundacional promptable de vídeo/3D na revisão de literatura do Artigo 3, contrastando-o com modelos automáticos sem prompt e modelos leves para POCUS.",
+    "Justificar cuidados de desenho no Artigo 3: necessidade de detector prévio de ROI (por depender de bounding box), risco do banco de memória fixo de 8 quadros em varreduras abdominais e atenção ao fato de prompts 2D por fatia terem superado propagação 3D em lesões de RM (p. 10)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Situar a evolução dos modelos fundacionais médicos do SAM 2D para arquiteturas de vídeo/3D com memória temporal (SAM2/MedSAM2) em ultrassonografia.",
+     "exemplo": "Na subseção de modelos fundacionais para segmentação em US, apresentar o MedSAM2 (Ma et al., 2025, p. 2, 5, 11) destacando o fine-tuning completo do SAM2.1-Tiny em >455 mil pares 3D e 76 mil quadros, os altos DSCs em ecocardiografia (CAMUS) e a dependência de prompts.",
+     "paginas_pdf": [
+      2,
+      5,
+      11
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Apoiar o fluxo de anotação assistida (human-in-the-loop) para rotulagem de exames de US felina ou definir o MedSAM2 como baseline comparativo com prompt.",
+     "exemplo": "Na descrição da curadoria das máscaras de bexiga e adrenais felinas, referenciar o pipeline iterativo em rodadas de Ma et al. (2025, p. 7–8, 10–11) — incluindo refinamento humano de quadros-chave, fine-tuning com metade da LR por 6–15 épocas e integração via 3D Slicer/Gradio.",
+     "paginas_pdf": [
+      7,
+      8,
+      10,
+      11
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir os limites de transferência de modelos fundacionais treinados em ecocardiografia humana para órgãos abdominais diminutos em felinos e para inferência em borda/POCUS.",
+     "exemplo": "Ao discutir generalização e viabilidade clínica em veterinária, apontar as limitações descritas por Ma et al. (2025, p. 9–10): dependência de bounding boxes, memória fixa de 8 quadros, exigência de GPU na inferência e ausência de validação em US abdominal veterinária.",
+     "paginas_pdf": [
+      9,
+      10
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Metodologia",
+     "para_que": "Mostrar viabilidade operacional da anotação de um banco de US veterinária em tempo exequível de doutorado.",
+     "exemplo": "Na seção de exequibilidade e protocolo de anotação da qualificação, citar os ganhos de produtividade >12× (redução de 92% no tempo por quadro em RVENet) relatados por Ma et al. (2025, p. 7–8) para justificar anotação assistida revisada por especialista.",
+     "paginas_pdf": [
+      7,
+      8
+     ]
+    }
+   ],
+   "cuidados": [
+    "Preprint arXiv (04/04/2025) ainda sem confirmação de revisão por pares ou DOI no PDF arquivado.",
+    "Inconsistência aritmética no próprio texto (p. 7): na Rodada 1 do RVENet, os autores reportam redução de 102,3 s para 65,7 s e chamam de '46% decrease', quando o cálculo direto é ~35,8%; citar preferencialmente os tempos absolutos em segundos.",
+    "Inconsistência tipográfica nas letras dos painéis da legenda da Fig. 3 (p. 6 repete 'f, g, h' para os painéis do RVENet, referidos no texto das pp. 7–8 como 'Fig. 3h, 3i, 3j').",
+    "Os valores numéricos exatos de NSD (2 mm) e a lista completa das bases de US de treino (19.232 quadros) são remetidos às Tabelas Suplementares 1–3, ausentes no PDF principal.",
+    "Os dados de US avaliados (CAMUS, RVENet) são exclusivamente de ecocardiografia humana; não há validação em bexiga, adrenais ou medicina veterinária."
+   ],
+   "dialoga_com": [
+    "N104",
+    "N105",
+    "N112",
+    "N119",
+    "N145",
+    "N148"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento informa 'paginas_lidas: 1-12 (de 13; p. 13 não incluída na extração)' devido ao cache antigo; na leitura completa atual do PDF todas as 13 páginas foram extraídas e conferidas, incluindo as referências [28]–[55] na p. 13."
+   ],
+   "nao_confirmado": [
+    "DOI e publicação em periódico revisado por pares não constam no PDF (trata-se do preprint arXiv:2504.03600v1).",
+    "Valores numéricos individuais de NSD (2 mm) e discriminação das bases dos 19.232 quadros de US remetidos às Tabelas Suplementares 1–3 não constam no PDF principal."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral das 13 páginas conferido (incluindo p. 13 ausente no cache do fichamento anterior). Figuras 1–4 conferidas pelas legendas e texto, sem inspeção visual de imagem. Referência central sobre MedSAM2 e fluxo human-in-the-loop para o Artigo 3 e Qualificação.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/Segment Anything in 3D Medical.pdf",
+   "autor": "Ma et al.",
+   "ano": "2025"
+  },
+  {
+   "codigo": "N144",
+   "referencia_curta": "Zhang et al. (2026)",
+   "titulo": "SegProtoNet: a two-stage deep learning framework for SCC-defined mastitis classification using teat ultrasonograms in buffalo",
+   "tipo_estudo": "Estudo veterinário de campo com desenvolvimento e validação interna de pipeline em duas etapas (segmentação U-Net++ + rede prototípica DenseNet121) em 3.199 imagens ultrassonográficas de tetos de 128 búfalas (1.500 para segmentação; 1.699 pareadas com SCC para classificação)",
+   "paginas_pdf": 19,
+   "mapa_paginas": "p. 1–19 do PDF sem numeração de página impressa final (Article in Press, BMC Veterinary Research)",
+   "relevancia": "alta",
+   "impressao": "Artigo veterinário muito bem estruturado (BMC Veterinary Research, Article in Press 2026) que demonstra empiricamente em ultrassonografia portátil B-mode (5–7,5 MHz) o valor de um pipeline em dois estágios: primeiro segmentar o alvo anatômico com U-Net++ (Dice 0,972; IoU 0,946) para eliminar artefatos de fundo e depois classificar com uma DenseNet121 (8,95M parâmetros) equipada com espaço métrico de protótipos treináveis (PN), supervisão auxiliar multinível (MAS) e mineração adaptativa de exemplos difíceis (HEM). A segmentação prévia elevou a acurácia em +3,93 pp, a especificidade em +5,59 pp e a AUC em +0,05 (0,86 para 0,91), além de oferecer interpretabilidade via distância a protótipos, curva confiança-cobertura e Grad-CAM. Para o Artigo 3 (US de bexiga e adrenais em felinos com Síndrome de Pandora), fornece tanto fundamentação direta para o pipeline segmentação-antes-de-classificação em US veterinária quanto um alerta metodológico explícito sobre o risco de vazamento em partições image-level com medidas repetidas por animal.",
+   "pontos_principais": [
+    {
+     "ponto": "Foram coletadas 3.199 imagens B-mode (800×553 px, aparelho portátil WED-3000-v, transdutor linear a 5–7,5 MHz em recipiente com água morna) de 128 búfalas em Hubei, China (nov/2020–fev/2023), divididas sem sobreposição em 1.500 imagens para segmentação (1.200 treino / 300 validação) e 1.699 pareadas com SCC de leite por quarto para classificação (1.191 treino / 254 validação / 254 teste interno de 81 búfalas).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 3 do PDF)"
+    },
+    {
+     "ponto": "Na etapa 1, a U-Net++ (Adam, batch 4, LR 0,001, 50 épocas, cross-entropy) atingiu Dice de 0,972 e IoU de 0,946 na validação interna (n=300), sendo usada para recortar o bounding box do teto antes da classificação.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 9 do PDF)"
+    },
+    {
+     "ponto": "Na etapa 2, o SegProtoNet (8,95M parâmetros, DenseNet121 treinada do zero com weights=None em 224×224×3, RMSprop, 60 épocas) combina espaço latente prototípico de 512 dimensões (distância euclidiana normalizada L2 via torch.cdist), três ramos auxiliares após Transition 1–3 com pesos dinâmicos (MAS) e reponderação contínua de exemplos difíceis (HEM, pesos 1,6–2,0 para hardness > 0,3).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 6 do PDF)"
+    },
+    {
+     "ponto": "No limiar primário (SCC ≥ 4×10^5 células/mL), o SegProtoNet obteve acurácia de 85,43% (IC 95% cluster-bootstrap por búfala: 80,34–90,16%), sensibilidade 82,88% (75,00–90,00%), especificidade 87,41% (80,74–93,16%), F1 83,26% e AUC 0,91 (0,865–0,941; matriz: 92 TP, 19 FN, 125 TN, 18 FP), superando amplamente o limiar SCC ≥ 2×10^5 (acurácia 73,62%, AUC 0,80).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 9 do PDF)"
+    },
+    {
+     "ponto": "A estabilidade em cinco sementes de treino (55, 66, 77, 88, 99) na partição fixa resultou em média de 85,12% de acurácia (intervalo 84,25–85,83%) e AUC média de 0,90 (0,89–0,91).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 9 do PDF)"
+    },
+    {
+     "ponto": "Comparado a imagens brutas (acurácia 81,50%, especificidade 81,82%, AUC 0,86), o recorte prévio pela U-Net++ elevou todas as métricas (+3,93 pp em acurácia, +1,80 pp em sensibilidade, +5,59 pp em especificidade, +3,96 pp em F1 e +0,05 em AUC).",
+     "pagina_pdf": 10,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 10 do PDF)"
+    },
+    {
+     "ponto": "Na ablação progressiva sobre imagens segmentadas, o baseline DenseNet121 alcançou 81,50% de acurácia e 0,88 de AUC; +PN elevou para 82,68% / 0,89; +PN+MAS para 84,25% / 0,89; e o modelo completo +PN+MAS+HEM atingiu 85,43% / 0,91.",
+     "pagina_pdf": 10,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 10 do PDF)"
+    },
+    {
+     "ponto": "Frente a cinco arquiteturas de referência com testes de permutação por cluster de búfala (10.000 permutações, ajuste de Holm), o SegProtoNet teve AUC significativamente superior a todas: ResNet50 (0,87; P=0,0246), EfficientNet-B3 (0,86; P=0,0469), ViT-B16 (0,82; P=0,0010), MobileNetV3-Large (0,86; P=0,0294) e ConvNeXt-Tiny (0,86; P=0,0016); em acurácia, a superioridade foi significativa apenas contra ViT-B16 (P=0,0145) e ConvNeXt-Tiny (P=0,0256).",
+     "pagina_pdf": 11,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 11 do PDF)"
+    },
+    {
+     "ponto": "Na análise de explicabilidade e confiança, a distância média ao protótipo próprio foi bem menor que ao alternativo (0,563 vs. 1,580 em não-mastite; 0,674 vs. 1,528 em mastite); a confiança média foi 0,768 nas corretas vs. 0,684 nos erros, e elevar o limiar para 0,80 aumentou a acurácia para 92,0% com cobertura de 49,2% (125/254). O Grad-CAM concentrou-se na cisterna anecoica em sadias e em focos hiperecoicos/parede irregular na mastite.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 11 do PDF)"
+    },
+    {
+     "ponto": "Os autores reconhecem limitações importantes: partição em nível de imagem com repetições do mesmo animal entre conjuntos, uso do mesmo teste interno para ablações e limiares de confiança, coleta em fazenda única sem validação externa e anotação de segmentação feita por um único pesquisador sem conjunto de teste independente.",
+     "pagina_pdf": 15,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 15 do PDF)"
+    }
+   ],
+   "como_usar": [
+    "Embasar a escolha de um pipeline em duas etapas (segmentação prévia da ROI com U-Net/U-Net++ antes da extração de características/classificação) em ultrassonografia veterinária portátil em modo B no Artigo 3.",
+    "Inspirar o desenho do classificador de ecotextura ultrassonográfica para fenótipos heterogêneos (bexiga e adrenais na Síndrome de Pandora), considerando espaço métrico prototípico, supervisão multiescala, ponderação de casos difíceis e rejeição por limiar de confiança.",
+    "Justificar o uso de inferência estatística agrupada por animal (cluster bootstrap / testes de permutação) e, principalmente, reforçar a obrigação de partição estrita em nível de paciente (patient-level split) no Artigo 3 para evitar o vazamento reconhecido neste artigo."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar a arquitetura em duas etapas (segmentação da bexiga e das adrenais seguida de classificação) e a adoção de divisão estrita por paciente e bootstrap por cluster.",
+     "exemplo": "Ao descrever o pré-processamento e o pipeline segmentação-classificação de US felina, citar Zhang et al. (2026, p. 9–10, 15) para demonstrar o ganho de especificidade (+5,59 pp) e AUC (+0,05) trazido pela remoção de artefatos de fundo via U-Net++ e explicitar como o Artigo 3 evita a limitação de partição image-level relatada pelos autores.",
+     "paginas_pdf": [
+      9,
+      10,
+      15
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Demonstrar aplicações recentes de aprendizado profundo em ultrassonografia veterinária portátil com foco em ecotextura heterogênea e explicabilidade.",
+     "exemplo": "Na revisão sobre IA aplicada à ultrassonografia veterinária, situar o SegProtoNet (Zhang et al., 2026, p. 5–6, 11–12) como exemplo de integração entre segmentação, aprendizado métrico prototípico, supervisão auxiliar multinível e interpretabilidade por Grad-CAM e confiança.",
+     "paginas_pdf": [
+      5,
+      6,
+      11,
+      12
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir o papel da triagem seletiva por limiar de confiança (accuracy-coverage trade-off) e da explicabilidade visual em sistemas de apoio à decisão veterinária.",
+     "exemplo": "Ao discutir implantação clínica e incerteza diagnóstica na Síndrome de Pandora, comparar a estratégia de limiarização de confiança de Zhang et al. (2026, p. 11–12) — que elevou a acurácia de 85,4% para 92,0% ao reter 49,2% dos casos de alta confiança — como mecanismo de encaminhamento de casos limítrofes ao ultrassonografista.",
+     "paginas_pdf": [
+      11,
+      12
+     ]
+    }
+   ],
+   "cuidados": [
+    "O estudo foi conduzido em tetos de búfalas imersos em recipiente de água morna (estrutura superficial com acoplamento acústico controlado), cenário bem distinto da US transabdominal de bexiga e adrenais em felinos.",
+    "A partição treino/validação/teste (1.191 / 254 / 254) foi feita em nível de imagem (image-level) apesar de múltiplas coletas por búfala, o que permite vazamento de traços individuais do animal entre treino e teste (reconhecido na p. 15).",
+    "O mesmo conjunto de teste interno de 254 imagens foi reutilizado para ablações, comparações entre modelos e escolha de limiares de confiança, introduzindo potencial otimismo de seleção (p. 8, 15).",
+    "Equações matemáticas (pp. 6–8) e alguns símbolos inline (p. 7, 13) foram substituídos por marcadores (display-eq / inline-eq) na extração textual do PDF Article in Press; conferir visualmente se precisar transcrever fórmulas.",
+    "Status de Article in Press: volume, fascículo e paginação final no periódico ainda não constam no PDF."
+   ],
+   "dialoga_com": [
+    "N124",
+    "N125",
+    "N130",
+    "N131",
+    "N142"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento registrou 'paginas_lidas: 1-16 (de 19 no PDF; pp. 17-19 com referências não incluídas no cache)' e marcou o bloco completo de afiliações institucionais como NÃO CONFIRMADO; na leitura integral atual das 19 páginas, constam todas as referências [1]–[63] (pp. 16–19) e as afiliações completas dos autores na p. 19 (Fuyang Normal University, Huazhong Agricultural University e Anhui Science and Technology University)."
+   ],
+   "nao_confirmado": [
+    "Volume, fascículo, número do artigo e paginação final em BMC Veterinary Research não constam no PDF (Article in Press).",
+    "Fórmulas matemáticas literais das equações (display-eq-Equa a Eque e Equ1 a Equ6, pp. 6–8) e sinal do ângulo de rotação (inline-eq-IEq14 15°, p. 7) não são legíveis na camada de texto extraído."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral das 19 páginas conferido, incluindo referências e afiliações na p. 19 ausentes no cache do fichamento anterior. Figuras 1–6 e fórmulas em imagem não foram inspecionadas visualmente. Excelente referência de US veterinária para o pipeline em duas etapas do Artigo 3.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/SegProtoNet.pdf",
+   "autor": "Zhang et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N145",
+   "referencia_curta": "He et al. (2026)",
+   "titulo": "Training-Free Breast Ultrasound Image Segmentation With Retrieval-Based SAM2",
+   "tipo_estudo": "Proposição e avaliação experimental de framework training-free automático baseado em recuperação de imagens similares + SAM2 (TFSeg), validado em US mamária interna (BUSI refinado, 487 imagens), externa (UDIAT) e outras modalidades (PROMISE12 RM de próstata e SPLEEN TC abdominal)",
+   "paginas_pdf": 12,
+   "mapa_paginas": "p. 1–12 do PDF = p. 911–922 impressas (IEEE Transactions on Biomedical Engineering, vol. 73, no. 2, fev. 2026)",
+   "relevancia": "alta",
+   "impressao": "Artigo publicado na IEEE Transactions on Biomedical Engineering (2026) que apresenta o TFSeg, um método totalmente automático e training-free sobre o SAM2 pré-treinado: para cada imagem-alvo, recupera as TOP-K imagens rotuladas mais similares do banco (via embeddings SSCD + similaridade do cosseno), monta uma sequência referência-alvo com suas máscaras como prompts e explora o banco de memória do SAM2 para segmentar o alvo sem retreinamento nem prompts humanos. No BUSI refinado (487 imagens após remoção de 133 normais, 160 duplicatas e inpainting de anotações com Deep Image Prior), atingiu Dice de 82,66% (próximo ao TransUNet, 1,35% abaixo) e 74,45% no teste externo UDIAT. Para o Artigo 3 (US de bexiga e adrenais felinas), o artigo é muito valioso por dois motivos práticos: (1) traz um protocolo rigoroso de limpeza de marcações/calipers em US clínica (inpainting) para evitar data leakage, e (2) oferece um baseline training-free atraente para cenários de poucos dados — mas traz o alerta explícito dos autores de que a recuperação via SSCD falha quando há múltiplas estruturas anatômicas em primeiro plano (exatamente o caso de US abdominal felina).",
+   "pontos_principais": [
+    {
+     "ponto": "O framework TFSeg opera em três etapas sem retreinamento do SAM2 e sem prompts manuais: (1) recuperação das TOP-K imagens rotuladas mais similares via extrator SSCD e similaridade do cosseno; (2) construção de sequência referência-alvo (Algoritmo 1, controlada por TOP-K e STEP, com ordenação decrescente); e (3) inferência no SAM2 usando as máscaras das referências como prompts.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "914"
+    },
+    {
+     "ponto": "A curadoria rigorosa do BUSI (780 originais) removeu 133 imagens sem lesão e 160 duplicatas (128 benignas, 32 malignas), restando 487 imagens únicas e independentes (309 benignas, 178 malignas) divididas estratificadamente em 8:1:1 (treino como banco de recuperação, validação e teste) e padronizadas em 512×512 px.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "915"
+    },
+    {
+     "ponto": "Para eliminar viés e vazamento de ground truth causado por marcações textuais/gráficas gravadas nas imagens de US do BUSI, os autores mascararam manualmente as anotações e restauraram as regiões via inpainting com Deep Image Prior (U-Net de 5 camadas), aplicando o mesmo conjunto pré-processado a todos os modelos comparados.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "914"
+    },
+    {
+     "ponto": "Na configuração escolhida na validação (TOP-K=5, STEP=5, pesos sscd_imagenet_advanced, sam2_hiera_l, saída em Loc_6), o TFSeg obteve no BUSI IoU de 74,26%, Dice de 82,66%, Recall de 81,50%, Specificity de 99,05% e Precision de 87,39% no corpo do texto (vs. 87,93% no Abstract), ficando 1,35% abaixo do TransUNet em IoU/Dice, mas acima do UCTransNet (+2,73% Dice) e do SegGPT (67,03% Dice).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "917"
+    },
+    {
+     "ponto": "O custo computacional do TFSeg é de 826,63 GFlops — próximo ao SAM2 padrão (819,80 GFLOPs) e muito inferior ao SegGPT (3278,25 GFlops) e ao BiO-Net (874,23 GFlops), com desvio-padrão zero por usar pesos fixos.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "918"
+    },
+    {
+     "ponto": "A ablação confirmou a sinergia entre recuperação e sequência: usar diretamente a máscara mais similar sem sequência (M0) caiu para Dice 29,66% (IoU 21,18%); apenas recuperação com TOP-K=1 (M1) atingiu Dice 69,58%; apenas sequência com 5 referências aleatórias (M2) atingiu Dice 67,25%; combinados no TFSeg chegaram a 82,66%.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "918"
+    },
+    {
+     "ponto": "Comparando prompts e escalas do SAM2, prompts de máscara superaram box e ponto (em sam2_hiera_l: Dice 82,66% vs. 79,08% vs. 72,86%), e modelos maiores tenderam a melhor desempenho com máscara (82,66% em hiera_l até 78,69% em hiera_t).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "919"
+    },
+    {
+     "ponto": "Na validação externa OOD (dataset UDIAT, usando BUSI como banco de recuperação), o TFSeg atingiu IoU de 66,85% e Dice de 74,45%, logo abaixo do TransUNet (IoU 68,37%, Dice 77,73%) e acima dos demais supervisionados e training-free.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "919"
+    },
+    {
+     "ponto": "Em outras modalidades (fatias 2D), o TFSeg obteve o maior Dice em PROMISE12 (RM de próstata: 81,82% vs. 81,57% Attention U-Net e 81,52% TransUNet) e o segundo lugar em SPLEEN (TC abdominal: 92,99% vs. 94,11% TransUNet).",
+     "pagina_pdf": 10,
+     "pagina_impressa": "920"
+    },
+    {
+     "ponto": "Frente ao SAM2 com prompts derivados diretamente do ground truth do teste, o TFSeg (82,66%) superou SAM2(point) (79,02%), mas ficou abaixo de SAM2(box) (90,51%); os autores alertam que múltiplas estruturas anatômicas no primeiro plano podem gerar ambiguidades na recuperação via SSCD.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "921"
+    }
+   ],
+   "como_usar": [
+    "Adotar e referenciar o protocolo de curadoria de US clínica (remoção de duplicatas e inpainting de marcações/calipers gravados na imagem B-mode) para prevenir data leakage nos exames retrospectivos de bexiga e adrenais felinas do Artigo 3.",
+    "Posicionar o TFSeg na revisão de literatura como representante de adaptação training-free do SAM2 por recuperação em contexto (in-context sequence prompting), contrastando-o com fine-tuning supervisionado (MedSAM2/UniUltra).",
+    "Discutir criticamente por que a recuperação global por SSCD tende a ser insuficiente para US abdominal felina (múltiplos órgãos adjacentes e adrenais diminutas), justificando estratégias de ancoragem anatômica ou ajuste supervisionado no Artigo 3."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar a limpeza rigorosa de imagens retrospectivas de ultrassonografia (remoção de duplicatas e mascaramento/inpainting de calipers e textos clínicos).",
+     "exemplo": "Na etapa de pré-processamento do banco de US felina, citar He et al. (2026, p. 4–5) para fundamentar a remoção de duplicatas e o inpainting de marcações gráficas gravadas sobre o B-mode, evitando que a rede aprenda atalhos (data leakage) a partir de cruzetas de mensuração da bexiga ou adrenais.",
+     "paginas_pdf": [
+      4,
+      5
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Apresentar abordagens training-free baseadas em SAM2 e recuperação por similaridade para segmentação em ultrassonografia com escassez de rótulos.",
+     "exemplo": "No panorama de modelos fundacionais aplicados à US, apresentar o TFSeg (He et al., 2026, p. 2, 4, 7–9) destacando como a montagem de sequências referência-alvo dispensa retreinamento e prompts manuais, atingindo desempenho próximo ao TransUNet no BUSI e no UDIAT.",
+     "paginas_pdf": [
+      2,
+      4,
+      7,
+      9
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Analisar os limites de métodos training-free guiados por recuperação visual global em cenas abdominais complexas com múltiplos órgãos.",
+     "exemplo": "Ao discutir a escolha entre abordagens training-free e fine-tuning específico de domínio para bexiga e adrenais felinas, retomar o alerta de He et al. (2026, p. 11) sobre ambiguidades na recuperação via SSCD quando há múltiplas estruturas anatômicas em primeiro plano e bordas pouco definidas.",
+     "paginas_pdf": [
+      11
+     ]
+    }
+   ],
+   "cuidados": [
+    "Contradição numérica interna no próprio artigo: a Precision do TFSeg no BUSI é informada como 87,93% no Abstract (p. 1 / p. 911) e como 87,39% na Seção IV-B (p. 7 / p. 917); citar apenas com a ressalva ou após conferência visual da Tabela I.",
+    "As células das Tabelas I a VI não foram extraídas na camada de texto do PDF (constam apenas os títulos das tabelas), de modo que métricas detalhadas dos modelos competidores não citadas no corpo do texto não puderam ser verificadas textualmente.",
+    "Os tamanhos amostrais exatos dos subconjuntos 8:1:1 do BUSI refinado e dos datasets UDIAT, PROMISE12 e SPLEEN não são informados no corpo do texto.",
+    "Estudo focado em lesão única dominante de mama humana (campo estreito), sem avaliação em bexiga, adrenais ou medicina veterinária, e com queda de Dice para 74,45% na validação externa (UDIAT)."
+   ],
+   "dialoga_com": [
+    "N112",
+    "N119",
+    "N143",
+    "N146",
+    "N148"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento informou 'paginas_lidas: 1-11 do PDF' e página final impressa como NÃO CONFIRMADO por ausência da p. 12 no extrato anterior; na leitura integral atual das 12 páginas, confirmou-se que a p. 12 do PDF corresponde à p. 922 impressa (intervalo completo: p. 911–922) e contém as referências [9]–[64]."
+   ],
+   "nao_confirmado": [
+    "Células numéricas completas das Tabelas I–VI não constam na camada de texto extraído do PDF (provavelmente incorporadas como figuras/imagens).",
+    "Número exato de imagens em cada partição 8:1:1 do BUSI refinado e tamanhos amostrais dos conjuntos UDIAT, PROMISE12 e SPLEEN não são declarados no texto."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral das 12 páginas conferido (incluindo p. 12 / p. 922 impressa ausente no cache do fichamento anterior). Tabelas I–VI e Figuras 1–5 não foram inspecionadas visualmente (tabelas sem camada textual). Relevante para pré-processamento de US clínica (inpainting de calipers) e comparação com modelos fundacionais training-free no Artigo 3.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/Training-Free_Breast_Ultrasound_Image_Segmentation_With_Retrieval-Based_SAM2.pdf",
+   "autor": "He et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N146",
+   "referencia_curta": "Chen et al. (2024)",
+   "titulo": "TransUNet: Rethinking the U-Net architecture design for medical image segmentation through the lens of transformers",
+   "tipo_estudo": "Estudo metodológico e experimental de arquitetura híbrida CNN–Transformer (TransUNet 2D e 3D sobre U-Net / 3D nnU-Net) em 4 bases clínicas humanas de TC e RM (BTCV: 30 TCs; BraTS2021: 1.251 RMs; MSD HepaticVessel: 443 TCs; Pancreas in-house: 2.930 TCs)",
+   "paginas_pdf": 10,
+   "mapa_paginas": "p. 1–10 do PDF = p. 1–10 impressas (Medical Image Analysis 97, 2024, 103280)",
+   "relevancia": "alta",
+   "impressao": "Artigo de referência publicado na Medical Image Analysis (2024) que consolida e estende o TransUNet (2021) em um framework 2D/3D para investigar sistematicamente onde a autoatenção de Transformers agrega mais valor dentro da U-Net/nnU-Net. A principal contribuição conceitual e empírica é mostrar uma especialização complementar: o Transformer encoder favorece a modelagem global em segmentação multiórgão (BTCV: 88,11% Encoder-only e 88,39% Encoder+Decoder vs. 87,33% nnU-Net), enquanto o Transformer decoder baseado em organ queries com masked cross-attention coarse-to-fine beneficia alvos pequenos e tumores (MSD HepaticVessel: 67,67% vs. 66,04% nnU-Net; Pancreas: 69,69% vs. 65,97% nnU-Net; BraTS2021: 91,74% vs. 91,47% nnUNet-Large). Apesar de não incluir ultrassonografia nem dados veterinários — e de apresentar pequenas inconsistências numéricas internas entre texto e tabelas —, é um marco teórico e baseline híbrido indispensável para o Artigo 3 ao inspirar o uso de refinamento coarse-to-fine em alvos pequenos como adrenais felinas.",
+   "pontos_principais": [
+    {
+     "ponto": "O framework encapsula Transformers em dois módulos inseríveis na U-Net/3D nnU-Net (Encoder-only, Decoder-only e Encoder+Decoder): (1) Transformer encoder que tokeniza patches do mapa de características CNN para contexto global (d_enc=768; 1 ou 12 camadas ViT pré-treinadas no ImageNet21k); e (2) Transformer decoder que reformula segmentação por pixel em classificação de máscara via N=20 organ queries aprendíveis (d_dec=192) com refinamento iterativo coarse-to-fine (T=3) por masked cross-attention restrita ao primeiro plano.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "A avaliação utilizou 4 datasets clínicos humanos em TC e RM: BTCV (30 TCs abdominais, 18 treino / 12 validação, 8 órgãos), BraTS2021 (1.251 RMs cerebrais, 5-fold CV), MSD HepaticVessel (443 TCs, 5-fold CV) e uma base hospitalar privada de massas pancreáticas (2.930 TCs: 2.123 treino / 807 teste declarados).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "No BTCV multiórgão 3D, o baseline nnU-Net obteve 87,33% de Dice médio; o TransUNet Encoder-only (12 camadas) subiu para 88,11% (vs. 87,53% sem pré-treino ImageNet), Decoder-only para 87,63% e Encoder+Decoder (1 camada) para 88,39% (+1,06 pp sobre nnU-Net, superando CoTr 85,72%, nnFormer 85,32%, 3D UX-Net 83,82% e SwinUNETR-V2 83,23%).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "No MSD HepaticVessel (5-fold CV), o Decoder-only atingiu o melhor Dice médio (67,67%: 64,41% vaso e 70,94% tumor), superando nnU-Net (66,04%), Encoder-only (66,35%), Encoder+Decoder (67,24%) e nnFormer (66,29%), evidenciando a vantagem do decoder para alvos pequenos/tubulares.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "Na base de massas pancreáticas (Tabela 4), o Decoder-only alcançou 69,69% de Dice médio (Pancreas 85,35%, PDAC 62,66%, Cyst 61,04%) contra 65,97% do nnU-Net; na análise por tamanho (Tabela 10), superou o nnU-Net em +9,7 pp em PDACs de 10–20 mm (36,5% vs. 26,8%) e +4,3 pp em cistos <10 mm (60,0% vs. 55,7%), embora ambos tenham obtido 0% em PDACs <10 mm.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "ponto": "No BraTS2021 (5-fold CV, Tabela 11), TransUNet Decoder-only (91,74%) e Encoder+Decoder (91,73%) superaram o nnU-Net (91,25%) e a solução campeã nnUNet-Large (91,47%).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "ponto": "Na ablação do Transformer decoder em MSD Vessel (Tabelas 6–7), o desempenho foi pouco sensível ao número de queries (5: 67,53%; 20: 67,67%; 40: 67,37%), e cada componente elevou o Dice progressivamente: sem atenção (66,04%) → cross-attention (67,04%) → multi-scale (67,54%) → masked cross-attention (67,67%); remover positional encoding reduziu apenas 0,1%.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "Na análise de eficiência 3D (NVIDIA A6000, crop 96×96×96, batch 2, Tabela 12), o TransUNet Encoder+Decoder (41,4M parâmetros) consumiu 11,26 GB de VRAM, 362,3 GFLOPs, 0,058 s/volume e 188 s/época — mais lento que nnU-Net (30,8M, 5,81 GB, 0,016 s/vol, 101 s/época), porém mais eficiente que SwinUNETR-v2 (72,8M, 13,91 GB, 0,062 s/vol) e 3D UX-Net (53,0M, 11,70 GB, 0,068 s/vol).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "ponto": "Os códigos e modelos oficiais 2D (sobre U-Net) e 3D (sobre 3D nnU-Net) foram disponibilizados publicamente no GitHub, embora a base hospitalar de pâncreas não tenha permissão para compartilhamento.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    }
+   ],
+   "como_usar": [
+    "Fundamentar a revisão de arquiteturas híbridas CNN–Transformer no Artigo 3 e na Qualificação, citando o TransUNet como marco da integração entre detalhe espacial convolucional e contexto global de autoatenção.",
+    "Usar a distinção empírica Encoder-only (relações globais multiórgão) vs. Decoder-only com masked cross-attention coarse-to-fine (alvos pequenos) para justificar escolhas arquiteturais na segmentação de bexiga vs. glândulas adrenais felinas.",
+    "Incluir a implementação oficial 2D do TransUNet como baseline híbrido clássico na tabela comparativa do Artigo 3 (ao lado de U-Net/nnU-Net e arquiteturas especializadas em US)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Apresentar a consolidação das arquiteturas híbridas CNN–Transformer na segmentação médica e o papel diferenciado de codificadores e decodificadores baseados em atenção.",
+     "exemplo": "Na subseção de arquiteturas híbridas CNN–Transformer, sintetizar Chen et al. (2024, p. 1–4, 6) destacando como o Transformer encoder melhora segmentação multiórgão enquanto o Transformer decoder com masked cross-attention coarse-to-fine favorece estruturas pequenas.",
+     "paginas_pdf": [
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar o TransUNet (2D) como baseline híbrido de referência e/ou motivar mecanismos de atenção restrita ao primeiro plano (masked cross-attention) para mitigar ruído de fundo em US.",
+     "exemplo": "Na definição dos modelos comparativos e estratégias de atenção para segmentação da bexiga e das adrenais felinas, referenciar Chen et al. (2024, p. 4, 8–9) para motivar tanto a inclusão do TransUNet como baseline quanto o princípio de restringir a atenção cruzada ao primeiro plano grosseiro.",
+     "paginas_pdf": [
+      4,
+      8,
+      9
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Contextualizar a evolução de U-Net para híbridos CNN–Transformer na segmentação de imagens médicas do Projeto 3.",
+     "exemplo": "Na revisão metodológica da qualificação, posicionar o TransUNet (Chen et al., 2024, p. 1–2, 9) como ponte entre CNNs locais (U-Net/nnU-Net) e modelos mais recentes (Mamba e modelos fundacionais SAM) aplicados à imagem médica.",
+     "paginas_pdf": [
+      1,
+      2,
+      9
+     ]
+    }
+   ],
+   "cuidados": [
+    "Todos os experimentos foram realizados em TC e RM humanas (com foco principal em 3D nnU-Net); não há avaliação em ultrassonografia 2D, ruído speckle nem medicina veterinária, nem relato de métricas de superfície/borda como HD95 ou NSD.",
+    "Inconsistências internas no próprio artigo que exigem cautela na citação: (1) Abstract afirma ganho médio de 4,30% em tumor pancreático sobre nnU-Net (p. 1), mas na Tabela 4 (p. 6) o ganho em Avg. Dice é +3,72 pp (69,69% vs. 65,97%) e na Tabela 5 (p. 7) nos tumores é +4,94 pp (61,85% vs. 56,91%); (2) Seção 4.3.1 (p. 6) escreve 67,24% para o melhor decoder-only no MSD Vessel quando as Tabelas 3, 5 e 9 mostram 67,67%; (3) Seção 4.1 (p. 5) declara 807 TCs de teste pancreático, mas os subgrupos listados (506+271+300) somam 1.077.",
+    "Mesmo com o Transformer decoder, ambos nnU-Net e TransUNet obtiveram Dice = 0% em PDACs <10 mm (Tabela 10, p. 9), lembrando o limite em estruturas extremamente diminutas e de baixo contraste.",
+    "Número de épocas de treinamento e valores de sensibilidade/especificidade do dataset pancreático (mencionados na p. 5) não constam nas tabelas."
+   ],
+   "dialoga_com": [
+    "N103",
+    "N126",
+    "N128",
+    "N142",
+    "N145",
+    "N147"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento informou que a lista de referências bibliográficas foi omitida no recorte extraído; na leitura integral atual das 10 páginas, a p. 10 do PDF contém a seção References completa."
+   ],
+   "nao_confirmado": [
+    "Número de fascículo de Medical Image Analysis (v. 97, art. 103280) não consta no PDF.",
+    "Número total de épocas de treinamento não é informado na Tabela 1 nem na Seção 4.2.",
+    "Valores de sensibilidade e especificidade do conjunto pancreático (citados como métricas na Seção 4.1, p. 5) não constam nas tabelas."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral das 10 páginas conferido (incluindo referências na p. 10 ausentes no cache do fichamento). Figuras 1 e 2 conferidas pelas legendas e texto, sem inspeção visual de imagem. Referência estrutural clássica sobre híbridos CNN–Transformer para o Artigo 3 e Qualificação.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/TransUNet--Rethinking-the-U-Net-architecture-design-for-med_2024_Medical-Ima.pdf",
+   "autor": "Chen et al.",
+   "ano": "2024"
+  },
+  {
+   "codigo": "N147",
+   "referencia_curta": "Zhang et al. (2025/2026)",
+   "titulo": "Unified Medical Image Segmentation with State Space Modeling Snake",
+   "tipo_estudo": "Desenvolvimento metodológico e avaliação experimental comparativa de segmentação 2D baseada em evolução de contornos com State Space Model (Mamba Snake) em 5 datasets humanos de RM, TC e microscopia (MR_AVBCE, VerSe, RAOS, PanNuke e BTCV)",
+   "paginas_pdf": 12,
+   "mapa_paginas": "p. 1–12 do PDF sem numeração de página impressa (p. 1–10 artigo principal e referências; p. 11–12 Supplementary Material)",
+   "relevancia": "média",
+   "impressao": "Artigo tecnicamente criativo (MM ’25 / arXiv:2507.12760v2 de março de 2026) que combina contornos ativos profundos (Deep Snake) com um bloco Mamba não causal específico para polígonos fechados (Mamba Evolution Block com convolução circular e memória temporal), priores energéticos de forma (ESPM via EfficientNetV2-S) e sinergia de dupla classificação com fator de penalidade inverso à área do órgão (DCS). O modelo supera baselines baseados em pixels (incluindo nnUNet V2 e MedSAM) e contornos nos cinco benchmarks (mDice entre 92,31% e 94,27%, com forte ganho em precisão de borda mBoundF). Contudo, para o Artigo 3 (US de bexiga e adrenais felinas), sua aplicabilidade direta é moderada: não há nenhum experimento em ultrassonografia nem em veterinária, o método depende criticamente do detector inicial (CenterNet) e os próprios autores admitem na Seção 11 (p. 12) limitações sérias em objetos com cavidades/furos internos (caso da parede vesical anelar) e estruturas extremamente pequenas de poucos pixels (risco para adrenais felinas).",
+   "pontos_principais": [
+    {
+     "ponto": "O Mamba Snake opera em duas etapas para Segmentação Unificada de Imagens Médicas (UMIS) 2D: detecção de caixas delimitadoras com CenterNet (backbone DLA-34, substituível por YOLOv8 ou Mask R-CNN) seguida de evolução hierárquica de contornos (atlas macroscópico gerando 40 pontos por caixa e atlas microscópico refinando N=128 vértices em 3 iterações).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 5 do PDF)"
+    },
+    {
+     "ponto": "Para lidar com bordas borradas e heterogeneidade multiescala, o Energy Shape Prior Map (ESPM, gerado por EfficientNetV2-S + decoder de 5 estágios pré-treinado com perda de Charbonnier) combina transformada de distância suavizada por Gaussiana e potencial de gradiente λ||∇I||^-0,5 para criar bacias de atração de longo alcance.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 4 do PDF)"
+    },
+    {
+     "ponto": "O Mamba Evolution Block (MEB) transforma a matriz A em escalar não causal, aplica convolução circular sobre os vértices vizinhos do contorno fechado e retém o estado oculto histórico Z_i = d_i A_i (Z_{i-1} + B_i X_i) para agregar dinâmica espaço-temporal durante a evolução iterativa.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 5 do PDF)"
+    },
+    {
+     "ponto": "A Sinergia de Dupla Classificação (DCS) acopla as cabeças de detecção (C_d) e segmentação (C_s) com uma perda de consistência ponderada por fator K inversamente proporcional ao número de pixels da máscara-alvo, priorizando microestruturas e reduzindo subsegmentação/propagação de erros em 47% segundo os autores.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 6 do PDF)"
+    },
+    {
+     "ponto": "Foram avaliados cinco datasets humanos padronizados em 512×512 (detalhados na Tabela 6, p. 12): MR_AVBCE (600 imagens RM de 3 instituições, 4.601 vértebras), VerSe (374 TCs de 355 pacientes), RAOS (317 TCs Set-A: 220 treino / 67 teste / 30 val não usadas), PanNuke (2.655 patches microscopia, >54.000 núcleos) e BTCV (18 treino / 12 teste TCs abdominais, 8 órgãos).",
+     "pagina_pdf": 12,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 12 do PDF)"
+    },
+    {
+     "ponto": "Na Tabela 1, o Mamba Snake liderou todas as métricas nos 5 datasets: MR_AVBCE (mIoU 85,25%, mDice 93,76%, mBoundF 90,37% vs. nnUNet V2 83,76%/90,64%/86,54%), VerSe (mDice 92,31% vs. 90,63%), RAOS (93,92% vs. 91,12%), PanNuke (92,35% vs. UNETR 91,56%) e BTCV (94,27% vs. nnUNet V2 91,03%).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 7 do PDF)"
+    },
+    {
+     "ponto": "Na ablação em MR_AVBCE (Tabelas 2–4), partir do baseline Deep Snake + CenterNet (mDice 87,41%) e adicionar ESPM (+2,8%), SSMD (+4,3%) e DCS (+2,9%) elevou o mDice combinado para 93,76% (+7,3%); o pico ocorreu em 3 iterações (caindo em 4–5 por degradação de gradiente) e 128 vértices (superando 32, 64 e 256).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 8 do PDF)"
+    },
+    {
+     "ponto": "No teste de robustez à inicialização em VerSe (Seção 4.3.3), perturbações de ±10% na posição/escala da caixa inicial causaram queda <0,5% no Dice e perturbações de ±20% cerca de ~2%, mas uma falha completa do detector impede totalmente o início da evolução.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 9 do PDF)"
+    },
+    {
+     "ponto": "Na Seção 11 (Limitation, p. 12), os autores reconhecem três limitações estruturais: dificuldade com objetos contendo cavidades/furos internos, desempenho reduzido em estruturas extremamente pequenas (poucos pixels) ou topologicamente desconexas, e dependência crítica da detecção inicial.",
+     "pagina_pdf": 12,
+     "pagina_impressa": "NÃO CONFIRMADO (p. 12 do PDF)"
+    }
+   ],
+   "como_usar": [
+    "Situar na revisão de literatura do Artigo 3 a vertente de segmentação baseada em contornos ativos profundos combinados a State Space Models (Mamba) como alternativa topológica às redes pixel-a-pixel.",
+    "Referenciar o mecanismo de ponderação inversa ao tamanho do órgão (DCS) e o mapa de energia de forma (ESPM) ao discutir estratégias para mitigar subsegmentação de pequenas estruturas anatômicas.",
+    "Usar as limitações declaradas na Seção 11 (objetos com cavidades/furos e objetos diminutos de poucos pixels) para justificar por que modelos baseados em contorno único podem ser inadequados para segmentar isoladamente a parede vesical anelar ou adrenais muito pequenas em US."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Contrastar abordagens baseadas em pixels (U-Net, Transformers, SAM) com abordagens baseadas em evolução de contornos guiadas por SSM/Mamba na segmentação médica.",
+     "exemplo": "Na seção de arquiteturas baseadas em State Space Models e preservação de contornos, apresentar o Mamba Snake (Zhang et al., 2025/2026, p. 4–7) destacando o MEB não causal com convolução circular, os priores energéticos ESPM e os ganhos em precisão de borda (mBoundF).",
+     "paginas_pdf": [
+      4,
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir as fronteiras práticas de modelos baseados em contorno (snake) frente às particularidades da US abdominal felina (parede vesical anelar, adrenais diminutas e ruído speckle).",
+     "exemplo": "Ao discutir trade-offs entre segmentação pixel-a-pixel e por contorno no Artigo 3, citar as limitações reconhecidas por Zhang et al. (2025/2026, p. 9, 12) quanto à dependência do detector inicial, objetos com furos internos e estruturas de poucos pixels, além da ausência de testes em US.",
+     "paginas_pdf": [
+      9,
+      12
+     ]
+    }
+   ],
+   "cuidados": [
+    "Nenhum dos 5 datasets envolve ultrassonografia ou medicina veterinária (apenas RM, TC e microscopia humanas); o ruído speckle e sombras acústicas da US podem degradar o gradiente do ESPM e o detector CenterNet.",
+    "A métrica mBoundF foi adaptada para uma versão declaradamente mais branda ('a more lenient evaluation metric', rodapé 1, p. 7) calculando sobreposição com pontos mais próximos na máscara predita.",
+    "Contradições internas no próprio PDF: (1) ganhos declarados no texto da Seção 4.2.1 para MR_AVBCE (+1,67% mIoU, +1,68% mDice, +4,09% mBoundF, p. 7) divergem da subtração direta da Tabela 1 contra nnUNet V2 (+1,49%, +3,12%, +3,83%); (2) baseline Deep Snake em MR_AVBCE aparece com mDice 86,41% na Tab. 1 (p. 7) e 87,41% na Tab. 2 (p. 8); (3) Seção 9 (p. 11) diz que BTCV e RAOS usaram fatias axiais, mas a Seção 10 (p. 12) afirma 'mid-sagittal planes' para ambos.",
+    "DOI, nome completo dos anais do MM ’25, paginação oficial e link de código não constam no PDF."
+   ],
+   "dialoga_com": [
+    "N122",
+    "N128",
+    "N133",
+    "N136",
+    "N137",
+    "N146"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento informou 'paginas_lidas: 1–9 (de 12 no PDF; pp. 10–12 omitidas na extração limpa)', marcando os tamanhos amostrais dos datasets como NÃO CONFIRMADO e apontando ausência de seção de Limitações. Na leitura integral direta do PDF (pp. 1–12), constam as referências [26]–[50] (p. 10) e o Material Suplementar completo (pp. 11–12) contendo a Tabela 5 (ESPM), detalhes do CenterNet/DLA-34, penalidade de curvatura, a Tabela 6 e Seção 10 com os tamanhos amostrais de todos os 5 datasets e a Seção 11 (Limitation) na p. 12."
+   ],
+   "nao_confirmado": [
+    "DOI, paginação oficial nos anais do MM ’25 e link de repositório de código não constam no PDF.",
+    "Valores numéricos exatos de eficiência computacional e FPS da Figura 7 (p. 8) são apresentados apenas em gráfico."
+   ],
+   "leitura_completa": true,
+   "observacoes": "O arquivo texto extraído N147.txt continha bytes nulos; a leitura integral das 12 páginas foi realizada diretamente da camada de texto do PDF original (incluindo o Material Suplementar nas pp. 11–12 ausente no fichamento anterior). Figuras 1–8 não foram inspecionadas visualmente.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/Unified Medical Image Segmentation with.pdf",
+   "autor": "Zhang et al.",
+   "ano": "2025"
+  },
+  {
+   "codigo": "N148",
+   "referencia_curta": "Li et al. (2026)",
+   "titulo": "UniUltra: Interactive Parameter-Efficient SAM2 for Universal Ultrasound Segmentation",
+   "tipo_estudo": "Desenvolvimento arquitetural e validação comparativa interna (4 datasets públicos de US humana: BUSI 647, DDTI 637, TN3K 3.493, UDIAT 163) e externa zero-shot (2 datasets: FUGC 50, JNU-IFM 6.224 quadros) de adaptação PEFT + destilação de conhecimento do SAM2",
+   "paginas_pdf": 12,
+   "mapa_paginas": "p. 1–12 do PDF = p. 8876–8887 impressas (IEEE Transactions on Multimedia, vol. 28, 2026)",
+   "relevancia": "alta",
+   "impressao": "Artigo muito forte publicado na IEEE Transactions on Multimedia (2026) que resolve simultaneamente dois gargalos centrais de modelos fundacionais baseados em SAM2 na ultrassonografia: adaptação eficiente ao domínio ultrassonográfico e compressão para uso clínico em hardware modesto. O Context-Edge Hybrid Adapter (CH-Adapter) injeta percepção contextual e filtros Sobel 3×3 em quatro direções no codificador Hiera-L congelado do SAM2 atualizando apenas 8,91% dos parâmetros, enquanto a destilação profunda supervisionada (DSKD) em três níveis hierárquicos gera o UniUltra-mini com redução de 94,08% nos parâmetros totais (apenas 0,86M no encoder, 7,38 GFLOPs, 45,09 FPS e 9.881 MB de VRAM), mantendo 89,21% de Dice médio global e superando MedSAM e SAM2 tanto internamente quanto em validação externa zero-shot. Para o Artigo 3 (US de bexiga e adrenais felinas), é uma referência técnica direta para estratégias PEFT orientadas a bordas difusas e modelos leves compatíveis com GPU local — com a ressalva de exigir prompt de bounding box e de ter sido avaliado apenas em US humana.",
+   "pontos_principais": [
+    {
+     "ponto": "O UniUltra adapta o SAM2-L (Hiera ViT com os 3 primeiros estágios congelados e decodificador original do SAM2 com prompts de bounding box) inserindo CH-Adapters que somam um ramo context-aware (down-projection → GELU → up-projection) a um ramo edge-aware com filtros Sobel 3×3 em quatro direções (horizontal, vertical e duas diagonais), treinando apenas 8,91% dos parâmetros do SAM2.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "8880"
+    },
+    {
+     "ponto": "Na segunda fase, o Deep-Supervised Knowledge Distillation (DSKD) transfere conhecimento do professor UniUltra-L para o aluno leve UniUltra-mini minimizando perda L2 em três posições por estágio hierárquico (integração D1, bloco Hiera D2 e CH-Adapter D3), reduzindo o total de parâmetros em 94,08% frente ao SAM2 original.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "8880"
+    },
+    {
+     "ponto": "A validação interna usou 4 datasets públicos de US humana (split fixo 8:1:1): BUSI (647 imagens benignas/malignas), DDTI (637 tireoide), TN3K (3.493 tireoide de 2.421 pacientes) e UDIAT (163 mama); a validação externa zero-shot usou FUGC (50 imagens cervicais anotadas: FUGC-AL e FUGC-PL) e JNU-IFM (6.224 quadros de 51 pacientes: cabeça fetal e sínfise púbica).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "8881"
+    },
+    {
+     "ponto": "Na implementação (4× RTX A5000 24 GB, Adam, batch 4, 200 épocas, LR 1e-4 com decaimento 0,98, entrada 1024×1024, perda focal + Dice), os prompts de bounding box foram extraídos do retângulo mínimo do ground truth com perturbação aleatória de 0–20 pixels.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "8881"
+    },
+    {
+     "ponto": "Na validação interna, UniUltra-L obteve Dice entre 93,81% e 94,50% e HD entre 34,27 e 43,93 px (P < 0,005), superando UNet (56,55%–65,06%), nnU-Net (82,34%–85,76%, HD 92,08–104,33 px), MedSAM (+0,70% a +4,21% Dice e −10,98% a −24,65% HD) e os melhores competidores PEFT/leves; UniUltra-mini manteve 93,21%–94,04% de Dice e 35,47–49,13 px de HD (P < 0,001).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "8882"
+    },
+    {
+     "ponto": "Na validação externa zero-shot (FUGC e JNU-IFM), UniUltra-L alcançou Dice de 75,22% a 96,37% e HD de 13,83 a 158,26 px (P < 0,001; média +3,26% Dice e −39,17% HD sobre MedSAM), enquanto UniUltra-mini atingiu 74,33%–94,95% de Dice (+8,81% Dice e −51,27% HD vs. SAM2) contra colapso da UNet (2,04%–44,48% Dice).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8883"
+    },
+    {
+     "ponto": "Em eficiência computacional (média sobre as 8 categorias dos 6 datasets), UniUltra-L atingiu 90,14% de Dice médio (230,59M params no encoder, 847,47 GFLOPs, 25.759 MB VRAM) e UniUltra-mini obteve 89,21% de Dice médio com apenas 0,86M params no encoder, 7,38 GFLOPs, 45,09 FPS e 9.881 MB de VRAM (−87,2% vs. SAM e −70,8% vs. SAM2).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "8884"
+    },
+    {
+     "ponto": "Nas ablações, o CH-Adapter superou Adapter + LoRA (+0,66% Dice, +9,41% em HD com menos parâmetros treináveis), os 4 filtros Sobel elevaram +0,79% Dice e +13,92% em HD (superando Laplace e Canny em BUSI, DDTI e UDIAT), a destilação completa D1+D2+D3 atingiu 93,77% Dice e 42,53 HD (+1,42% Dice e +27,76% HD vs. apenas D1), e o prompt combinado (1 ponto + 1 bounding box) obteve o melhor desempenho.",
+     "pagina_pdf": 10,
+     "pagina_impressa": "8885"
+    }
+   ],
+   "como_usar": [
+    "Fundamentar a adoção de adaptação eficiente em parâmetros (PEFT com adaptadores orientados a bordas) para ajustar modelos fundacionais SAM2 ao domínio ultrassonográfico veterinário sem overfitting em amostras moderadas.",
+    "Usar o contraste entre UniUltra-L e UniUltra-mini (0,86M params no encoder, 45,09 FPS, ~9,9 GB VRAM) para discutir viabilidade de implantação clínica em tempo real e em GPUs locais no Artigo 3.",
+    "Motivar o uso explícito de operadores de realce de bordas (como Sobel multidirecional) na segmentação de contornos graduais/fragmentados da parede vesical e das adrenais felinas."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Apresentar o estado da arte em adaptação parameter-efficient e destilação de conhecimento do SAM2 voltados especificamente para ultrassonografia.",
+     "exemplo": "Na subseção sobre modelos fundacionais leves para US, apresentar o UniUltra (Li et al., 2026, p. 4–5, 7–9) destacando o CH-Adapter com filtros Sobel em quatro direções (8,91% de parâmetros treináveis) e a destilação DSKD que gera o UniUltra-mini com 0,86M parâmetros no encoder e 45,09 FPS.",
+     "paginas_pdf": [
+      4,
+      5,
+      7,
+      8,
+      9
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar escolhas de adaptação leve (PEFT), realce de bordas em US e métricas conjuntas de região e fronteira (Dice, mIoU e HD).",
+     "exemplo": "Na justificativa de estratégias para lidar com bordas graduais e baixo contraste na US de bexiga e adrenais felinas, referenciar Li et al. (2026, p. 4–5, 9–11) sobre o ganho em Hausdorff Distance proporcionado por filtros Sobel multidirecionais e pela destilação em múltiplos níveis hierárquicos.",
+     "paginas_pdf": [
+      4,
+      5,
+      9,
+      10,
+      11
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir o compromisso entre acurácia, necessidade de prompt interativo (bounding box) e eficiência computacional para uso clínico veterinário.",
+     "exemplo": "Ao discutir a tradução clínica do pipeline de segmentação no Artigo 3, ponderar os ganhos de velocidade e memória do UniUltra-mini (Li et al., 2026, p. 8–9) contra sua dependência de bounding boxes geradas interativamente (ou por detector prévio) e a ausência de validação em US abdominal veterinária.",
+     "paginas_pdf": [
+      8,
+      9
+     ]
+    }
+   ],
+   "cuidados": [
+    "O modelo é interativo e depende de bounding box (ou 1 ponto + 1 bounding box), simulada nos experimentos a partir do ground truth com perturbação de 0–20 px; um pipeline totalmente automático no Artigo 3 exigiria detector prévio de ROI.",
+    "Todos os 6 datasets são de ultrassonografia humana (mama, tireoide, colo/cabeça fetal); não há validação em medicina veterinária, felinos, bexiga ou adrenais, e os autores não incluem uma seção dedicada a limitações do próprio método.",
+    "As células numéricas das Tabelas I a X não constam na camada de texto do PDF (tabelas embutidas como imagem); apenas os valores narrados no corpo do texto foram confirmados textualmente.",
+    "Divergência interna na dimensão de embedding do UniUltra-mini: a Seção III-D (p. 6) informa redução de 768 para 128 no UniUltra-mini (e 768 para 192 no CH-Adapter), enquanto a Seção IV-E5 (p. 10) menciona redução de 640 para 192 no UniUltra-mini.",
+    "Os autores reportam P < 0,005 e P < 0,001 nas pp. 7–8 sem especificar qual teste estatístico foi empregado."
+   ],
+   "dialoga_com": [
+    "N104",
+    "N105",
+    "N108",
+    "N113",
+    "N143",
+    "N145"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento informou 'paginas_lidas: 1–11 do PDF' e página final impressa como NÃO CONFIRMADO por ausência da p. 12 no cache antigo; na leitura integral atual das 12 páginas, confirmou-se que a p. 12 do PDF corresponde à p. 8887 impressa (intervalo completo: p. 8876–8887) e contém as referências [9]–[63]."
+   ],
+   "nao_confirmado": [
+    "Número/fascículo de IEEE Transactions on Multimedia (vol. 28) não consta no PDF.",
+    "Células numéricas completas das Tabelas I–X não constam na camada de texto extraído do PDF.",
+    "Teste estatístico específico usado para os P-valores reportados nas pp. 7–8 não é declarado no texto."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral das 12 páginas conferido (incluindo p. 12 / p. 8887 impressa ausente no cache do fichamento anterior). Tabelas I–X e Figuras 1–6 não foram inspecionadas visualmente (tabelas sem camada textual). Referência central para adaptação PEFT + destilação do SAM2 em US no Artigo 3.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/UniUltra_Interactive_Parameter-Efficient_SAM2_for_Universal_Ultrasound_Segmentation.pdf",
+   "autor": "Li et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N149",
+   "referencia_curta": "Kaufmann et al. (2026)",
+   "titulo": "Use of a three-dimensional ultrasound device for noninvasive urine bladder volume measurement in dogs and cats",
+   "tipo_estudo": "Estudo clínico veterinário prospectivo de concordância diagnóstica comparando scanner vesical ultrassonográfico 3D (Portascan 3D MD-6000) contra cateterismo uretral (padrão-ouro) em 19 cães e 15 gatos hospitalizados (CHUVA, França)",
+   "paginas_pdf": 8,
+   "mapa_paginas": "p. 1–8 do PDF = p. 1–8 impressas (Journal of Veterinary Internal Medicine, 2026, 40(1), aalaf068)",
+   "relevancia": "alta",
+   "impressao": "Estudo clínico veterinário prospectivo publicado no Journal of Veterinary Internal Medicine (2026) — o primeiro a avaliar um scanner vesical ultrassonográfico 3D automatizado (Portascan 3D MD-6000) em gatos, sendo 12 dos 15 gatos (80%) portadores de doença obstrutiva do trato urinário inferior. Embora não envolva deep learning aberto, traz evidência empírica preciosa para o Artigo 3: enquanto em cães o dispositivo humano atingiu excelente concordância (Lin ρc = 0,99; viés −6,1%; 74% dentro da tolerância ±15%), em gatos apresentou viés sistemático de superestimação (+13,6%; IC 95% +3,9% a +23,2%; limites de concordância −20,8% a +47,9%; Lin ρc = 0,89) e apenas 47% (7/15) dentro de ±15%. Os autores atribuem a perda de acurácia felina ao algoritmo calibrado para geometria vesical humana, à profundidade fixa e à ecogenicidade peritoneal, defendendo algoritmos específicos para gatos — argumento perfeito para justificar o desenvolvimento de segmentação/análise ultrassonográfica dedicada a felinos na tese.",
+   "pontos_principais": [
+    {
+     "ponto": "Estudo prospectivo (CHUVA, École Nationale Vétérinaire d’Alfort, França; ética ComERC 2022-02-32) incluindo 19 cães (5,1–44,2 kg; 7 com extrusão de disco intervertebral) e 15 gatos (14 machos, 1 fêmea; 3,3–7,0 kg; 12 com doença obstrutiva do trato urinário inferior; 5 com sedimento leve e 1 com pequeno coágulo na US 2D), após 2 exclusões por alterações graves (pós-cistotomia e cistite incrustante).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Os animais foram posicionados em decúbito dorsal (quase todos sedados/anestesiados), tricotomizados (5×5 cm) e avaliados primeiro por US 2D e depois pelo Portascan 3D MD-6000 (modo 'child', ganho 30 dB, 12 cortes em 180°, faixa 20–999 mL, tolerância nominal humana ±15%), realizando 5 medições consecutivas e selecionando a melhor delineação ovalada; em seguida, um segundo pesquisador cegado realizou cateterismo uretral com esvaziamento confirmado por US 2D.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "ponto": "Na análise de Bland–Altman em cães (UBV real 17–600 mL), o dispositivo subestimou o volume em −9,4 ± 24,1 mL, com viés percentual de −6,1% (IC 95%: −14,9% a +2,8%; DP 18,3%) e limites de concordância de 95% de −42,1% a +30,0%; 14/19 (74%) ficaram dentro de ±15%, e todos os 5 casos fora da tolerância tinham UBV ≤ 165 mL.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Em gatos (UBV real 20–105 mL), o dispositivo superestimou o volume em +7,1 ± 11,0 mL, com viés percentual estatisticamente diferente de zero de +13,6% (IC 95%: +3,9% a +23,2%; DP 17,5%) e limites de concordância de 95% de −20,8% a +47,9%; apenas 7/15 (47%) ficaram dentro da tolerância de ±15%.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "O coeficiente de correlação de concordância de Lin (ρc) foi 0,99 (IC 95%: 0,96–1,00) em cães e 0,89 (IC 95%: 0,66–0,97) em gatos, sem correlação significativa entre peso corporal ou UBV real e a acurácia absoluta do dispositivo em nenhuma das espécies (P ≥ 0,09), nem diferença por sexo em cães (P = 0,54; não avaliado em gatos por haver apenas 1 fêmea).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Os autores destacam que o algoritmo do scanner é baseado em modelos humanos, podendo perder precisão em gatos devido a diferenças no formato da bexiga, ecogenicidade peritoneal e profundidade fixa não ajustável, recomendando o desenvolvimento de algoritmos adaptados com fatores específicos por espécie (especialmente para gatos).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "O artigo contextualiza a relevância clínica de mensurar UBV e volume residual pós-miccional (PVRV) de forma não invasiva em pequenos animais, evitando os riscos de trauma uretral e infecção do trato urinário associada ao cateter (CAUTI, estimada em 8%–32% em cães segundo estudos citados).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "Entre as limitações reconhecidas estão amostra pequena de gatos (n=15) com apenas 1 fêmea, ausência de avaliação de variabilidade interobservador, seleção apenas da melhor dentre 5 aquisições (possível viés de seleção), exclusão de patologias vesicais graves e realização quase exclusiva em animais sedados em decúbito dorsal.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    }
+   ],
+   "como_usar": [
+    "Justificar na Introdução e Discussão do Artigo 3 (e na Qualificação) por que algoritmos ultrassonográficos comerciais calibrados para anatomia humana perdem acurácia em gatos (+13,6% de viés e apenas 47% dentro de ±15%), motivando o treinamento de modelos dedicados à anatomia felina.",
+    "Contextualizar os desafios reais da ultrassonografia vesical em gatos com DTUIF obstrutiva (presença de sedimento, coágulos, cistite incrustante e movimentação do animal acordado) que impactam o delineamento automático de bordas.",
+    "Apoiar a padronização de aquisição (decúbito dorsal, controle de profundidade e qualidade da imagem) e o uso de análise de Bland–Altman e coeficiente de concordância de Lin (ρc) caso o Artigo 3 inclua validação morfométrica/volumétrica da bexiga."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Introdução",
+     "para_que": "Demonstrar a lacuna de algoritmos ultrassonográficos vesicais calibrados para a espécie felina e a relevância clínica da avaliação não invasiva da bexiga em gatos com distúrbios urinários.",
+     "exemplo": "Ao motivar o desenvolvimento de modelos próprios de segmentação ultrassonográfica para gatos, citar Kaufmann et al. (2026, p. 4–6) mostrando que um scanner vesical 3D comercial humano apresentou viés de +13,6% e apenas 47% de acurácia dentro de ±15% em gatos, levando os autores a recomendar algoritmos espécie-específicos.",
+     "paginas_pdf": [
+      4,
+      5,
+      6
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir fatores anatômicos e patológicos felinos (formato vesical, ecogenicidade peritoneal, sedimento, coágulos, decúbito e contenção/sedação) que afetam o delineamento automático da bexiga.",
+     "exemplo": "Ao discutir erros de contorno e critérios de aquisição na segmentação vesical do Artigo 3, contrastar com os achados e limitações de Kaufmann et al. (2026, p. 3, 5–6) sobre interferência de alterações parietais graves, profundidade fixa e necessidade de decúbito dorsal padronizado.",
+     "paginas_pdf": [
+      3,
+      5,
+      6
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Embasar a importância clínica da ultrassonografia vesical não invasiva em felinos com DTUIF/Síndrome de Pandora em contraste com procedimentos invasivos como cateterismo.",
+     "exemplo": "Na seção sobre avaliação ultrassonográfica urinária em felinos da qualificação, usar Kaufmann et al. (2026, p. 1–2, 6–7) para situar o estado atual da mensuração vesical não invasiva em gatos e destacar que nenhum sistema comercial humano transfere sem perda de precisão para felinos.",
+     "paginas_pdf": [
+      1,
+      2,
+      6,
+      7
+     ]
+    }
+   ],
+   "cuidados": [
+    "O estudo avalia um equipamento comercial fechado de volumetria vesical 3D (Portascan 3D MD-6000), não uma rede neural aberta, e não aborda espessura de parede vesical nem glândulas adrenais.",
+    "Pequena inconsistência interna de datas no próprio artigo: o Abstract (p. 1) informa recrutamento entre 'December 2021 and June 2023', enquanto Results (p. 3) informa 'December 2021 and July 2023'.",
+    "Amostra felina reduzida (n=15) e fortemente enviesada para machos (14 machos vs. 1 fêmea), com exclusão de patologias vesicais graves (cistite incrustante, urólitos, massas, efusão) e seleção apenas da melhor dentre 5 medidas consecutivas.",
+    "Dados individuais dos animais (Table S1) são disponibilizados apenas como material suplementar online, fora do PDF principal."
+   ],
+   "dialoga_com": [
+    "N106",
+    "N125",
+    "N130",
+    "N131",
+    "N139"
+   ],
+   "divergencias_fichamento": [
+    "O fichamento informou 'paginas_lidas: 1-7 (de 8 no PDF)' e marcou a p. 8 (referências 16–29) como ausente no cache antigo; na leitura integral atual das 8 páginas, a p. 8 está completa com todas as referências 16–29 (incluindo Yang et al., 2022 [27] sobre cálculo 3D de volume vesical felino e Atalan et al., 1999 [29] sobre decúbito) e confirma a paginação impressa 1–8."
+   ],
+   "nao_confirmado": [
+    "Dados individuais de cada cão e gato (Table S1) são remetidos ao material suplementar online e não constam no PDF principal."
+   ],
+   "leitura_completa": true,
+   "observacoes": "Texto integral das 8 páginas conferido (incluindo p. 8 com referências 16–29 ausente no cache do fichamento anterior). Figuras 1–6 conferidas pelas legendas e texto, sem inspeção visual de imagem. Referência clínica felina de alto valor para justificar algoritmos espécie-específicos de US vesical no Artigo 3 e Qualificação.",
+   "grupo": "B",
+   "arquivo": "PDF/Artigo 3 US/Use of a three-dimensional ultrasound device for.pdf",
+   "autor": "Kaufmann et al.",
+   "ano": "2026"
   },
   {
    "codigo": "N15",

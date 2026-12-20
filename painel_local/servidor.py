@@ -484,16 +484,23 @@ def pagina():
 
 
 def listas_de_leitura() -> dict:
-    """Para ler / Lidos / Acervo. "Lidos" vem da marcação dele, não da pasta: inclui o que ele
-    marcou no acervo e o que já estava em 2_Lido. "Para ler" deixa de mostrar o que ele leu inteiro."""
-    ler, lido, acervo = listar_pdfs(PARA_LER, "ler"), listar_pdfs(LIDO, "lido"), listar_pdfs(ACERVO, "acervo")
+    """Para ler / Lidos / Acervo. "Lidos" mostra apenas o que você marcou como lido (inteiro ou parte).
+    PDFs em 2_Lido (inclusive subpastas '- citados') sem marcação sua vão para "Para ler"."""
+    ler, lido_pasta, acervo = listar_pdfs(PARA_LER, "ler"), listar_pdfs(LIDO, "lido"), listar_pdfs(ACERVO, "acervo")
     marca = lambda i: estado_leitura((i.get("reg") or {}).get("humano"))
-    vistos = {i["nome"].lower() for i in lido}
+    lido = [i for i in lido_pasta if marca(i) != "nao_lido"]
+    para_ler = [i for i in ler if marca(i) != "inteiro"]
+    vistos_lido = {i["nome"].lower() for i in lido}
+    vistos_ler = {i["nome"].lower() for i in para_ler}
+    for i in lido_pasta:
+        if marca(i) == "nao_lido" and i["nome"].lower() not in vistos_ler:
+            vistos_ler.add(i["nome"].lower())
+            para_ler.append(i)
     for i in acervo + ler:
-        if marca(i) != "nao_lido" and i["nome"].lower() not in vistos:
-            vistos.add(i["nome"].lower())
+        if marca(i) != "nao_lido" and i["nome"].lower() not in vistos_lido:
+            vistos_lido.add(i["nome"].lower())
             lido.append(i)
-    return {"para_ler": [i for i in ler if marca(i) != "inteiro"], "lido": lido, "acervo": acervo}
+    return {"para_ler": para_ler, "lido": lido, "acervo": acervo}
 
 
 @app.get("/api/estado")
@@ -701,7 +708,58 @@ def leitura_marcar():
     except ValueError as e:
         return jsonify({"erro": str(e)}), 400
     atualizar_fila()
-    return jsonify({"ok": True, "marca": REG.marcas().get(pdf.stem.lower()), "registro": marca is not None})
+    analise_auto = None
+    if str(d.get("estado") or "") == "inteiro" and not d.get("sem_analise_auto"):
+        resumo = REG.resumo(pdf.stem) if hasattr(REG, "resumo") else None
+        ja_lido_ia = isinstance(resumo, dict) and (resumo.get("ia_ultima") or {}).get("status") == "ok"
+        if not ja_lido_ia and "ANALISES_ATIVAS" in globals() and "AGENTES" in globals():
+            pdf_alvo = PARA_LER / pdf.name if ident.startswith("acervo:") else pdf
+            chave = pdf_alvo.resolve()
+            with TRAVA_ANALISES:
+                if chave not in ANALISES_ATIVAS:
+                    if pdf != pdf_alvo and not pdf_alvo.exists():
+                        shutil.copy2(pdf, pdf_alvo)
+                    job = {"id": uuid.uuid4().hex[:8], "arquivo": pdf_alvo.name, "status": "rodando", "log": []}
+                    JOBS[job["id"]] = job
+                    ANALISES_ATIVAS[chave] = job
+                    cmd = [sys.executable, "-u", str(AGENTES / "leitor_artigos.py"), str(pdf_alvo),
+                           "--destino", str(pdf_alvo.parent / f"{pdf_alvo.stem} - citados"),
+                           "--relatorio-dir", str(pdf_alvo.parent),
+                           "--profundidade", "1", "--baixar", "relevantes"]
+
+                    def _rodar_auto(pdf_alvo=pdf_alvo, chave=chave, job=job, cmd=cmd):
+                        ok = False
+                        iniciado = False
+                        try:
+                            REG.ia_inicio(pdf_alvo, {"profundidade": 1, "sem_triagem_ia": False, "automatico": True})
+                            iniciado = True
+                            with subprocess.Popen(cmd, cwd=AGENTES, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                                  text=True, encoding="utf-8", errors="replace",
+                                                  env={**__import__("os").environ, "PYTHONIOENCODING": "utf-8"}) as proc:
+                                for linha in proc.stdout:
+                                    job["log"].append(linha.rstrip())
+                                ok = proc.wait() == 0
+                        except Exception as e:
+                            job["log"].append(f"Falha na análise automática: {type(e).__name__}: {e}")
+                        finally:
+                            try:
+                                if iniciado:
+                                    job["versao"] = REG.ia_fim(pdf_alvo, ok, job["log"])
+                                atualizar_fila()
+                            except Exception as e:
+                                ok = False
+                                job["log"].append(f"Falha ao registrar análise: {type(e).__name__}: {e}")
+                            finally:
+                                with TRAVA_ANALISES:
+                                    job["status"] = "ok" if ok else "erro"
+                                    ANALISES_ATIVAS.pop(chave, None)
+
+                    threading.Thread(target=_rodar_auto, daemon=True).start()
+                    analise_auto = {"id": job["id"], "arquivo": job["arquivo"], "status": job["status"]}
+                else:
+                    existente = ANALISES_ATIVAS[chave]
+                    analise_auto = {"id": existente["id"], "arquivo": existente["arquivo"], "status": existente["status"], "reutilizado": True}
+    return jsonify({"ok": True, "marca": REG.marcas().get(pdf.stem.lower()), "registro": marca is not None, "analise_auto": analise_auto})
 
 
 @app.get("/api/historico")
