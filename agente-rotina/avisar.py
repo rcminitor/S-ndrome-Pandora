@@ -1,5 +1,4 @@
-"""Agente de rotina: manda no WhatsApp/Telegram UM aviso a cada 15 dias (balanço da tese e próxima atividade).
-Os avisos por bloco de estudo (--hoje, --previa) continuam disponíveis para consulta, mas não são mais enviados.
+"""Lembretes diários de 6 horas de escrita e 3 de leitura, por WhatsApp e e-mail.
 
 Roda em dois lugares possíveis (coloque a chave em UM só, senão as mensagens chegam em dobro):
   - nuvem: GitHub Actions (.github/workflows/avisos.yml), mesmo com o PC desligado;
@@ -25,6 +24,9 @@ Uso:
     python avisar.py --telegram-chat-id   mostra o chat_id (com TELEGRAM_TOKEN definido)
 """
 import json
+import smtplib
+import ssl
+from email.message import EmailMessage
 import os
 import subprocess
 import sys
@@ -68,6 +70,8 @@ def carregar_cfg():
     cfg["telefone"] = os.environ.get("WHATSAPP_PHONE") or cfg.get("telefone", "")
     cfg["telegram_token"] = (os.environ.get("TELEGRAM_TOKEN") or cfg.get("telegram_token", "")).strip()
     cfg["telegram_chat"] = os.environ.get("TELEGRAM_CHAT_ID") or cfg.get("telegram_chat", "")
+    for key in ("smtp_host", "smtp_port", "smtp_user", "smtp_password", "email_from", "email_to"):
+        cfg[key] = os.environ.get(key.upper()) or cfg.get(key, "")
     return cfg
 
 
@@ -78,13 +82,65 @@ def canais(cfg):
         c.append("whatsapp")
     if cfg["telegram_token"] and cfg["telegram_chat"]:
         c.append("telegram")
-    return c
+    if all(cfg.get(k) for k in ("smtp_host", "smtp_user", "smtp_password", "email_from", "email_to")):
+        c.append("email")
+    return [canal for canal in c if canal in ("whatsapp", "email")]
+
+
+def enviar_canal(canal, cfg, texto):
+    if canal == "whatsapp":
+        return enviar_whatsapp(cfg, texto)
+    mensagem = EmailMessage()
+    mensagem["Subject"] = "Pandora — rotina de escrita e leitura"
+    mensagem["From"] = cfg["email_from"]
+    mensagem["To"] = cfg["email_to"]
+    mensagem.set_content(texto)
+    port = int(cfg.get("smtp_port") or 465)
+    with smtplib.SMTP_SSL(cfg["smtp_host"], port, context=ssl.create_default_context(), timeout=30) as smtp:
+        smtp.login(cfg["smtp_user"], cfg["smtp_password"])
+        smtp.send_message(mensagem)
 
 
 def enviar(cfg, texto):
-    """Envia por todos os canais configurados; falha se algum falhar."""
     for canal in canais(cfg):
-        (enviar_telegram if canal == "telegram" else enviar_whatsapp)(cfg, texto)
+        enviar_canal(canal, cfg, texto)
+
+
+def lembretes_diarios():
+    for hora, fim, tipo, numero in [
+        ("08:00", "09:30", "escrita", 1), ("09:45", "11:15", "escrita", 2),
+        ("11:30", "12:30", "leitura", 1), ("14:00", "15:30", "escrita", 3),
+        ("15:45", "17:15", "escrita", 4), ("17:30", "18:30", "leitura", 2),
+        ("20:30", "21:30", "leitura", 3),
+    ]:
+        yield hora, f"{hora}–{fim}: {tipo}, bloco {numero}. Meta diária: 6 h de escrita e 3 h de leitura. Registre o tempo efetivamente cumprido, descontando as pausas."
+    yield "21:40", "Fechamento do dia: você completou 6 h de escrita e 3 h de leitura? Registre as horas efetivamente cumpridas e o que ficou pendente. Este aviso não mede seu trabalho nem lê respostas."
+
+
+def executar_diario(cfg, agora, estado, salvar):
+    enviados = estado.setdefault("diarios", {})
+    hoje = agora.date().isoformat()
+    # Retenção limitada; uma entrega por horário, data e canal.
+    estado["diarios"] = enviados = {k: v for k, v in enviados.items() if k.startswith(hoje)}
+    falhou = False
+    for hora, texto in lembretes_diarios():
+        h, m = map(int, hora.split(":"))
+        previsto = agora.replace(hour=h, minute=m, second=0, microsecond=0)
+        if not timedelta(0) <= agora - previsto <= TOLERANCIA:
+            continue
+        for canal in canais(cfg):
+            chave = f"{hoje}:{hora}:{canal}"
+            if chave in enviados:
+                continue
+            try:
+                enviar_canal(canal, cfg, texto)
+            except Exception as exc:
+                log(f"Falha no canal {canal}: {type(exc).__name__}; nova tentativa dentro da janela de envio.")
+                falhou = True
+            else:
+                enviados[chave] = True
+                salvar(estado)
+    return falhou
 
 
 def enviar_telegram(cfg, texto):
@@ -284,21 +340,19 @@ def main():
         PAUSA.unlink(missing_ok=True)
         return print("pausa encerrada")
     if "--hoje" in sys.argv:
-        for b, hhmm in avisos(rotina, DIAS[agora.weekday()]):
-            print(f"{hhmm}  {b['titulo']}")
+        for hora, texto in lembretes_diarios():
+            print(f"{hora}  {texto}")
         return
     if "--previa" in sys.argv:
-        print(f"[resumo]\n{resumo_do_dia(rotina, agora, {})}\n")
-        for b in rotina["blocos"]:
-            if not b.get("so_no_resumo"):
-                print(f"[{','.join(b['dias'])}]\n{montar(b, rotina, agora, {})}\n")
+        for hora, texto in lembretes_diarios():
+            print(f"{hora}  {texto}")
         return
 
     cfg = carregar_cfg()
     if "--telegram-chat-id" in sys.argv:
         return descobrir_chat_telegram(cfg)
     if not canais(cfg):
-        log("nenhum canal configurado (WhatsApp ou Telegram); nada enviado", True)
+        log("nenhum canal configurado (WhatsApp ou e-mail); nada enviado", True)
         return
     if "--teste" in sys.argv:
         enviar(cfg, "✅ Agente de rotina conectado. Você vai receber aqui os avisos de estudo, escrita, leitura e descanso.")
@@ -310,27 +364,12 @@ def main():
         return
 
     estado = json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {}
-    semana = estado.get("semana", {})
-    falhas = estado.get("falhas", 0)
-    ultimo = estado.get("ultimo_aviso")
-    if ultimo and hoje < date.fromisoformat(ultimo) + timedelta(days=INTERVALO_DIAS):
-        log(f"último aviso em {date.fromisoformat(ultimo):%d/%m/%Y}; próximo só após {INTERVALO_DIAS} dias", True)
-        return
-    hora = rotina.get("resumo_manha", "08:00")
-    if agora.strftime("%H:%M") >= hora:  # envia na primeira rodada depois do horário; se falhar, repete na próxima
-        sem = dict(semana)  # só vale se o envio der certo
-        try:
-            enviar(cfg, aviso_quinzenal(rotina, agora, sem))
-            semana, ultimo, falhas = sem, hoje.isoformat(), 0
-            log("enviado: aviso quinzenal")
-        except Exception as e:  # sem rede, chave errada etc.: tenta de novo na próxima rodada
-            falhas += 1
-            log(f"falha ao enviar o aviso quinzenal ({falhas}ª seguida): {e}")
-    ESTADO.parent.mkdir(parents=True, exist_ok=True)
-    ESTADO.write_text(json.dumps({"ultimo_aviso": ultimo, "semana": semana, "falhas": falhas},
-                                 ensure_ascii=False, indent=2), encoding="utf-8")
-    if falhas == FALHAS_PARA_ALERTA:  # na nuvem, a execução falha e o GitHub manda e-mail
-        log(f"ALERTA: {falhas} falhas seguidas de envio — confira a apikey do CallMeBot")
+    def salvar(dados):
+        ESTADO.parent.mkdir(parents=True, exist_ok=True)
+        temporario = ESTADO.with_suffix(".tmp")
+        temporario.write_text(json.dumps(dados, ensure_ascii=False, indent=2), encoding="utf-8")
+        temporario.replace(ESTADO)
+    if executar_diario(cfg, agora, estado, salvar):
         sys.exit(1)
 
 

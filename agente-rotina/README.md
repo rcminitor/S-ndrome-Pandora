@@ -1,25 +1,42 @@
-# Agente de rotina (WhatsApp)
+# Avisos diários de produtividade
 
-Manda no WhatsApp, via [CallMeBot](https://www.callmebot.com/), **uma única mensagem a cada 15 dias**: balanço da tese e próxima atividade, lidos do cofre só para leitura. Sai na primeira rodada depois do horário de `resumo_manha` (padrão 08:00). Os avisos por bloco de estudo não são mais enviados (`--hoje` e `--previa` ainda os listam). O intervalo é `INTERVALO_DIAS` em `avisar.py`.
+Meta: 6 horas de escrita e 3 de leitura, todos os dias, no fuso configurado em ROTINA_JSON (padrão America/Fortaleza).
 
-Roda no GitHub Actions (`.github/workflows/avisos-rotina.yml`) de hora em hora; o estado (`ultimo_aviso`) impede repetição. A rotina (horários e mensagens) **não fica no repositório**: ela vem do secret `ROTINA_JSON`.
-
-## Secrets (Settings → Secrets and variables → Actions)
-| Nome | Conteúdo |
+| Horário | Atividade |
 |---|---|
-| `ROTINA_JSON` | o conteúdo de `rotina.json` (cópia local, fora do git) |
-| `CALLMEBOT_APIKEY` | (opcional, WhatsApp) a chave enviada pelo CallMeBot |
-| `WHATSAPP_PHONE` | +55… |
-| `TELEGRAM_TOKEN` | (opcional) token do bot criado no @BotFather |
-| `TELEGRAM_CHAT_ID` | (opcional) seu chat_id — `python avisar.py --telegram-chat-id` mostra |
-| `COFRE_TOKEN` | token *fine-grained*, só leitura de *Contents* no repositório privado `sindrome-de-pandora` |
+| 08:00–09:30 | Escrita 1 |
+| 09:45–11:15 | Escrita 2 |
+| 11:30–12:30 | Leitura 1 |
+| 14:00–15:30 | Escrita 3 |
+| 15:45–17:15 | Escrita 4 |
+| 17:30–18:30 | Leitura 2 |
+| 20:30–21:30 | Leitura 3 |
+| 21:40 | Cobrança e pedido de registro das horas |
 
-**Pausa (férias/feriado):** crie a *variable* `AGENTE_PAUSA_ATE` com uma data (`2026-12-31`), na aba *Variables*, e apague-a para voltar. Funciona pelo celular.
+Os oito avisos são enviados por WhatsApp e e-mail. A cobrança pede confirmação; ainda não há medição automática de horas ou leitura de respostas. Tempo sem registro não é tratado como zero.
 
-**Teste:** Actions → "Avisos da rotina" → Run workflow → marcar "teste".
+## Configuração privada
 
-**Falhas:** com 3 envios seguidos com erro, a execução fica vermelha e o GitHub manda e-mail.
+GitHub Actions → Secrets:
 
-Comandos locais: `python avisar.py --previa | --hoje | --teste | --pausar N | --retomar`.
+- ROTINA_JSON: configuração existente, incluindo fuso.
+- WHATSAPP_PHONE e CALLMEBOT_APIKEY: número autorizado e chave CallMeBot.
+- SMTP_HOST, SMTP_PORT (padrão 465), SMTP_USER, SMTP_PASSWORD: servidor de e-mail com TLS implícito e credencial própria para envio.
+- EMAIL_FROM: remetente autorizado pelo servidor.
+- EMAIL_TO: destinatário.
 
-Canais: configure WhatsApp, Telegram ou os dois (a mensagem vai para todos os configurados).
+Nunca coloque senhas ou números no repositório. A configuração local alternativa fica em ~/.agente-rotina/config.json, com chaves em minúsculas; WhatsApp usa telefone/apikey.
+
+O workflow verifica a cada cinco minutos; GitHub Actions pode atrasar. Avisos atrasados mais de quinze minutos são descartados. O estado evita reenvio por data, horário e canal enquanto o cache estiver disponível; perda do cache pode causar duplicação. Falha em um canal não repete a entrega já concluída no outro. Configure apenas um executor (nuvem ou local).
+
+Pausa: variável AGENTE_PAUSA_ATE no GitHub, data AAAA-MM-DD inclusiva. Não são alteradas tarefas de inicialização do computador.
+
+## Verificação
+
+`python agente-rotina/avisar.py --hoje` ou `--previa`: mostra os oito avisos sem enviar.
+
+`--teste`: envia uma mensagem real pelos canais configurados. Credenciais incompletas deixam o canal indisponível. Telegram não é utilizado nesta rotina.
+
+## Estado da preparação
+
+Rotina preparada e testada em 19/12/2026. Destinatário salvo em EMAIL_TO. Ativação pendente das credenciais de WhatsApp e SMTP, publicação do workflow e teste real de entrega.

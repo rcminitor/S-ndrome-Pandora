@@ -20,9 +20,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "50 — Fichamento — Small adrenal glands in cats with FIC.md",
   "fichamento_data": "2026-09-26",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/50.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -45,9 +47,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "S4 — Fichamento — Stress in owned cats.md",
   "fichamento_data": "2026-09-26",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/S4.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -70,9 +74,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "51 — Fichamento — From FUS to Pandora syndrome.md",
   "fichamento_data": "2026-09-05",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/51.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -95,9 +101,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N31 — Fichamento — Aspectos psiconeuroendócrinos da Síndrome de Pandora.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N31.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -120,9 +128,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "1 — Fichamento — The Expanding Role of AI in Companion Animal Care.md",
   "fichamento_data": "2026-09-26",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/1.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -145,9 +155,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "11 — Fichamento — Ethical AI veterinary decisions.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/11.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": false
  },
  {
@@ -170,9 +182,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "13 — Fichamento — The unmet potential of AI in veterinary medicine.md",
   "fichamento_data": "2026-10-03",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/13.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -195,9 +209,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "14 — Fichamento — Meow-Omni 1.md",
   "fichamento_data": "2026-09-26",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/14.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -220,9 +236,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "15 — Fichamento — iCatCare 2025 guidelines LUT diseases in cats.md",
   "fichamento_data": "2026-10-03",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/15.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -245,9 +263,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "16 — Fichamento — Evidence base management of recurrent FIC.md",
   "fichamento_data": "2026-09-26",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/16.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -270,9 +290,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "17 — Fichamento — FIC update review.md",
   "fichamento_data": "2026-09-26",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/17.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -295,9 +317,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "19 — Fichamento — Idiopathic Cystitis Beyond LUT.md",
   "fichamento_data": "2026-09-26",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/19.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -320,9 +344,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "2 — Fichamento — AI maturity in small animal veterinary medicine.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/2.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -345,9 +371,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "20 — Fichamento — AI adoption paradox China.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/20.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": false
  },
  {
@@ -370,9 +398,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "21 — Fichamento — Patogênese e histopatologia da FIC.md",
   "fichamento_data": "2026-09-30",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/21.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -395,9 +425,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "24 — Fichamento — Comunidades bacterianas viáveis na FIC.md",
   "fichamento_data": "2026-09-30",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/24.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -420,9 +452,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "25 — Fichamento — Advanced precision veterinary technologies smart boluses.md",
   "fichamento_data": "2026-09-26",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/25.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -445,9 +479,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "26 — Fichamento — Urinary microbiome in healthy cats and FIC.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/26.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -470,9 +506,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "27 — Fichamento — Serum urine NGF GAG in FLUTD.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/27.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -495,9 +533,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "28 — Fichamento — Subclinical bacteriuria pyuria companion animals.md",
   "fichamento_data": "2026-10-03",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/28.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -520,9 +560,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "29 — Fichamento — ISCAID bacterial UTI guidelines.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/29.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -545,9 +587,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "3 — Fichamento — AI and digital healthcare companion animals.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/3.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -570,9 +614,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "30 — Fichamento — Estresse em gatos domésticos ambiente urbano.md",
   "fichamento_data": "2026-09-26",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/30.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -595,9 +641,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "34 — Fichamento — Risk factors and clinical presentation FIC.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/34.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -620,9 +668,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "37 — Fichamento — Flt3L urine biomarker FIC.md",
   "fichamento_data": "2026-10-03",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/37.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -645,9 +695,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "38 — Fichamento — Sensors big data and ML animal farming.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/38.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -669,10 +721,12 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "4 — Fichamento — Anna open-source platform ML classifiers EHR.md",
-  "fichamento_data": "",
+  "fichamento_data": "2026-12-06",
+  "fichamento_data_origem": "arquivo",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/4.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -695,9 +749,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "40 — Fichamento — Feline Idiopathic Cystitis (VCNA 2015).md",
   "fichamento_data": "2026-09-26",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/40.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -720,9 +776,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "41 — Fichamento — Low-dose RT for FIC in male cats.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/41.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -745,9 +803,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "43 — Fichamento — Changing Paradigms of Feline Idiopathic Cystitis.md",
   "fichamento_data": "2026-09-26",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/43.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -770,9 +830,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "47 — Fichamento — Pseudomembranous cystitis in cat case report.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/47.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -795,9 +857,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "49 — Fichamento — Behavioral factors and recurrence in FIC.md",
   "fichamento_data": "2026-09-26",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/49.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -820,9 +884,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "5 — Fichamento — Remote vital sensing in veterinary medicine.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/5.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -845,9 +911,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "52 — Fichamento — NLR biomarker diagnosis FIC.md",
   "fichamento_data": "2026-09-28",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/52.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -870,9 +938,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "53 — Fichamento — Sickness behaviors in response to unusual external events.md",
   "fichamento_data": "2026-09-05",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/53.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -895,9 +965,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "54 — Fichamento — Effects of stress in cats with FIC.md",
   "fichamento_data": "2026-09-26",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/54.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -920,9 +992,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "55 — Fichamento — Triaxial Accelerometers ML Behavioural Identification Cats.md",
   "fichamento_data": "2026-09-26",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/55.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -945,9 +1019,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "57 — Fichamento — Cat and Dog Behavior Recognition IMU.md",
   "fichamento_data": "2026-09-28",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/57.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -970,9 +1046,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "58 — Fichamento — Ultrasonographic appearance adrenal glands healthy sick cats.md",
   "fichamento_data": "2026-10-02",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/58.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -995,9 +1073,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "59 — Fichamento — Ultrasonographic evaluation adrenal size body weight cats.md",
   "fichamento_data": "2026-10-02",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/59.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1020,9 +1100,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "6 — Fichamento — Deep learning in veterinary diagnostics.md",
   "fichamento_data": "2026-09-26",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/6.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1045,9 +1127,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "60 — Fichamento — Atrofia adrenal iatrogênica em gatos.md",
   "fichamento_data": "2026-10-02",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/60.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1070,9 +1154,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "61 — Fichamento — Adrenal function in cats with hyperthyroidism.md",
   "fichamento_data": "2026-10-02",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/61.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1095,9 +1181,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "63 — Fichamento — Weakly supervised detection of pheochromocytoma CT.md",
   "fichamento_data": "2026-10-02",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/63.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1120,9 +1208,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "64 — Fichamento — DL classification lymphoma canine feline histopathology.md",
   "fichamento_data": "2026-10-02",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/64.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1145,9 +1235,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "69 — Fichamento — Lower urinary tract cancer.md",
   "fichamento_data": "2026-09-30",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/69.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": false
  },
  {
@@ -1170,9 +1262,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "7 — Fichamento — AI veterinary and animal science.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/7.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1195,9 +1289,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "70 — Fichamento — Urinalysis.md",
   "fichamento_data": "2026-09-30",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/70.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": false
  },
  {
@@ -1220,9 +1316,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "71 — Fichamento — Infecções urinárias e terapêutica.md",
   "fichamento_data": "2026-09-30",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/71.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1245,9 +1343,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "72 — Fichamento — Castração e Bem-Estar Felino.md",
   "fichamento_data": "2026-09-30",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/72.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1270,9 +1370,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "73 — Fichamento — Estágio clínica pequenos animais.md",
   "fichamento_data": "2026-10-02",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/73.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1295,9 +1397,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "74 — Fichamento — Micturition Disorders.md",
   "fichamento_data": "2026-10-03",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/74.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1320,9 +1424,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "75 — Fichamento — Complementary and Integrative Therapies for LUTD.md",
   "fichamento_data": "2026-10-03",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/75.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1345,9 +1451,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "76 — Fichamento — Cystoscopy in Dogs and Cats.md",
   "fichamento_data": "2026-10-03",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/76.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1370,9 +1478,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "77 — Fichamento — Interventional Urology.md",
   "fichamento_data": "2026-10-03",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/77.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1395,9 +1505,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "78 — Fichamento — Congenital Diseases of the Lower Urinary Tract.md",
   "fichamento_data": "2026-10-03",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/78.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1420,9 +1532,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "79 — Fichamento — Diagnostic Imaging of Lower Urinary Tract Disease.md",
   "fichamento_data": "2026-10-03",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/79.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1445,9 +1559,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "8 — Fichamento — Applications and Considerations of AI in Veterinary Sciences.md",
   "fichamento_data": "2026-10-03",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/8.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1470,9 +1586,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "80 — Fichamento — Urolithiasis.md",
   "fichamento_data": "2026-10-03",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/80.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1495,9 +1613,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "9 — Fichamento — AI in veterinary clinical practice and research.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/9.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1520,9 +1640,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "M1 — Fichamento — Algoritmo EM (Dempster 1977).md",
   "fichamento_data": "2026-12-10",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/M1.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1545,9 +1667,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "M2 — Fichamento — Escore de Brier (Brier 1950).md",
   "fichamento_data": "2026-12-10",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/M2.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1570,9 +1694,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "M3 — Fichamento — Carta sobre escore de Brier.md",
   "fichamento_data": "2026-12-11",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/M3.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1595,9 +1721,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "M4 — Fichamento — Rubin 1976 (ausência de dados).md",
   "fichamento_data": "2026-12-10",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/M4.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1620,9 +1748,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "M5 — Fichamento — Label switching (Stephens 2000).md",
   "fichamento_data": "2026-12-11",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/M5.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1645,9 +1775,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "M6 — Fichamento — Calibração de redes neurais (Guo 2017).md",
   "fichamento_data": "2026-12-11",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/M6.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1670,9 +1802,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "M7 — Fichamento — NUTS (Hoffman e Gelman 2014).md",
   "fichamento_data": "2026-12-11",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/M7.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1695,9 +1829,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "M8 — Fichamento — LOO-CV e WAIC (Vehtari 2017).md",
   "fichamento_data": "2026-12-11",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/M8.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1720,9 +1856,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N02 — Fichamento — Transitioning cats indoors.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N02.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1745,9 +1883,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N04 — Fichamento — AI in animal anatomy.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N04.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1770,9 +1910,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N100 — Fichamento — Estresse enriquecimento e bem-estar gatos abrigo.md",
   "fichamento_data": "2026-12-18",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N100.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1795,9 +1937,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N101 — Fichamento — Effects of stressors on behavior and physiology of cats.md",
   "fichamento_data": "2026-12-18",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N101.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -1820,9 +1964,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N102 — Fichamento — IEU-Net texture and morphology kidney US.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N102.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -1848,9 +1994,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N103 — Fichamento — DECF-Net for ultrasound image segmentation.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N103.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -1876,9 +2024,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N104 — Fichamento — AUS-SAM automatic ultrasound segmentation.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N104.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -1904,9 +2054,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N105 — Fichamento — Lightweight Medical SAM Self-prompting US.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N105.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -1932,9 +2084,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N106 — Fichamento — Adrenal US intra and interobserver variability.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N106.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -1960,9 +2114,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N107 — Fichamento — Automatic prostate volume in TAUS.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N107.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -1988,9 +2144,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N108 — Fichamento — Adapting Vision Foundation Models US.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N108.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2016,9 +2174,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N109 — Fichamento — USEANet edge-aware ultrasound segmentation.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N109.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2044,9 +2204,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N110 — Fichamento — TinyUSFM ultrasound foundation model.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N110.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2072,9 +2234,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N111 — Fichamento — IRSDE-Despeckle US despeckling.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N111.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2100,9 +2264,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N112 — Fichamento — EchoPilot Ultrasound Video Segmentation.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N112.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2128,9 +2294,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N113 — Fichamento — EP-SAM edge-aware ultrasound segmentation.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N113.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2156,9 +2324,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N114 — Fichamento — LANCANet ultrasound segmentation.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N114.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2184,9 +2354,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N115 — Fichamento — BAP-MOS Boundary-Adaptive Prompting.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N115.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2212,9 +2384,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N116 — Fichamento — Zero-Shot MedSAM Micro-US Prostate.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N116.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2240,9 +2414,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N117 — Fichamento — SonoBase e SonoCorpus em ultrassonografia.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N117.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2268,9 +2444,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N118 — Fichamento — CEA-Net cloud-edge dynamic US segmentation.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N118.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2296,9 +2474,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N119 — Fichamento — UltraSAM medical US segmentation.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N119.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2324,9 +2504,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N12 — Fichamento — Citocinas e inflamação em IC BPS.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N12.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -2349,9 +2531,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N120 — Fichamento — Wall tracking ejection fraction PLAX.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N120.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2377,9 +2561,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N121 — Fichamento — 23-uJ TinyML U-Net Processor for Ultrasound.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N121.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2405,9 +2591,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N122 — Fichamento — MS-UMamba Fetal Abdominal Segmentation.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N122.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2433,9 +2621,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N123 — Fichamento — EchoFAM Frequency Prior SAM2 Echo.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N123.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2461,9 +2651,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N124 — Fichamento — Automated Pleuritis Diagnosis in Cats.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N124.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2489,9 +2681,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N125 — Fichamento — BWS-Net Anterior Bladder Wall US.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N125.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2517,9 +2711,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N126 — Fichamento — DL na segmentação em ultrassom.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N126.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2545,9 +2741,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N127 — Fichamento — UltraSeg real-time POCUS.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N127.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2573,9 +2771,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N128 — Fichamento — MaskHybrid mamba-transformer in abdominal US.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N128.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2601,9 +2801,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N129 — Fichamento — FS-SAM Few-Shot Segmentation US.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N129.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2629,9 +2831,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N13 — Fichamento — Semelhanças entre DITUIF e CI.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N13.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -2654,9 +2858,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N130 — Fichamento — IA em ultrassonografia POCUS canina.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N130.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2682,9 +2888,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N131 — Fichamento — DL diagnostic support companion animals.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N131.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2710,9 +2918,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N132 — Fichamento — GCAESeg thyroid nodule segmentation US.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N132.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2738,9 +2948,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N133 — Fichamento — PINNs with Shape Priors for US Segmentation.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N133.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2766,9 +2978,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N134 — Fichamento — Lightweight segmentation for echocardiography.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N134.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2794,9 +3008,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N135 — Fichamento — Mamba anisotropic diffusion US despeckling.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N135.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2822,9 +3038,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N136 — Fichamento — LightSegMamba 3D tumor segmentation ABUS.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N136.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2850,9 +3068,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N137 — Fichamento — MCBL-UNet placenta US segmentation.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N137.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2878,9 +3098,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N138 — Fichamento — MSL-Net self-supervised multi-task.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N138.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2906,9 +3128,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N139 — Fichamento — Portable Ultrasound Bladder Volume AI.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N139.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2934,9 +3158,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N140 — Fichamento — PSF-SRDN speckle reducing diffusion.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N140.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2962,9 +3188,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N141 — Fichamento — Naka-SAM Nakagami Prior US Segmentation.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N141.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -2990,9 +3218,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N142 — Fichamento — Adrenal Gland Segmentation in Abdominal CT.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N142.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -3018,9 +3248,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N143 — Fichamento — MedSAM2 3D Medical Images and Videos.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N143.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -3046,9 +3278,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N144 — Fichamento — SegProtoNet teat ultrasound mastitis.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N144.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -3074,9 +3308,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N145 — Fichamento — TFSeg SAM2 em US de mama.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N145.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -3102,9 +3338,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N146 — Fichamento — TransUNet rethinking U-Net transformers.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N146.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -3130,9 +3368,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N147 — Fichamento — Unified Medical Image Segmentation Snake.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N147.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -3158,9 +3398,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N148 — Fichamento — UniUltra Interactive SAM2 for Ultrasound.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N148.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -3186,9 +3428,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N149 — Fichamento — 3D ultrasound bladder volume in dogs and cats.md",
   "fichamento_data": "2026-12-19",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N149.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-20",
   "ia_agentes_ressalvas": true,
   "ia_fichamento_confirmada": true,
   "ia_fichamento_data_registro": "2026-12-19",
@@ -3214,9 +3458,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N15 — Fichamento — Diagnosticando a cistite idiopática felina.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N15.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3239,9 +3485,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N17 — Fichamento — Percepções de brincadeira recusada por gatos.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N17.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3264,9 +3512,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N20 — Fichamento — Manejo Cat Friendly em hospital veterinário.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N20.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3289,9 +3539,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N21 — Fichamento — Diagnóstico pragmático de IC BPS.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N21.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3314,9 +3566,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N22 — Fichamento — Cistite intersticial humana PROCLIM.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N22.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3339,9 +3593,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N23 — Fichamento — Biomarcadores inflamatórios em gatos.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N23.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3364,9 +3620,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N25 — Fichamento — Síndrome de Pandora muito além da cistite.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N25.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3389,9 +3647,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N28 — Fichamento — IA na educação veterinária.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N28.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3414,9 +3674,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N29 — Fichamento — Animais como stakeholders na ética de IA.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N29.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3439,9 +3701,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N33 — Fichamento — Uroepithelial cell culture norepinephrine FIC.md",
   "fichamento_data": "2026-09-28",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N33.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3464,9 +3728,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N34 — Fichamento — Intermittent stress uroepithelial FIC in vitro.md",
   "fichamento_data": "2026-09-28",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N34.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3489,9 +3755,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N36 — Fichamento — Epidemiological study FIC Seoul South Korea.md",
   "fichamento_data": "2026-09-28",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N36.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3514,9 +3782,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N40 — Fichamento — Randomized study meloxicam preventing recurrence FIC.md",
   "fichamento_data": "2026-09-28",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N40.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3539,9 +3809,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N42 — Fichamento — Recurrent FLUTD different causes.md",
   "fichamento_data": "2026-09-28",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N42.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3564,9 +3836,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N45 — Fichamento — FIC fisiopatologia e manejo.md",
   "fichamento_data": "2026-09-29",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N45.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3589,9 +3863,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N48 — Fichamento — CATastrophic myths part 1 social behavior.md",
   "fichamento_data": "2026-10-03",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N48.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3614,9 +3890,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N49 — Fichamento — CATastrophic myths part 2 management.md",
   "fichamento_data": "2026-10-03",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N49.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3639,9 +3917,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N50 — Fichamento — Human perceptions cat-cat facial signals.md",
   "fichamento_data": "2026-10-03",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N50.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3664,9 +3944,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N51 — Fichamento — Nutrition and cat behavior review Bakowski.md",
   "fichamento_data": "2026-10-03",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N51.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3689,9 +3971,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N53 — Fichamento — Multidrug resistance Enterobacteriaceae cats Italy.md",
   "fichamento_data": "2026-10-03",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N53.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3714,9 +3998,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N54 — Fichamento — Preface Urology Its Gold for a Reason.md",
   "fichamento_data": "2026-10-03",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N54.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3739,9 +4025,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N57 — Fichamento — Proteinuria hipertensao gatos saudaveis Lusofona.md",
   "fichamento_data": "2026-10-03",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N57.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3764,9 +4052,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N58 — Fichamento — Estudo clínico DTUI felina SP.md",
   "fichamento_data": "2026-12-07",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N58.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3789,9 +4079,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N59 — Fichamento — Histopatologia vesical em DITUI.md",
   "fichamento_data": "2026-12-07",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N59.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3814,9 +4106,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N60 — Fichamento — FLUTD e fatores de risco Chiang Mai.md",
   "fichamento_data": "2026-12-07",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N60.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3839,9 +4133,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N61 — Fichamento — FLUTD em Blida Argélia.md",
   "fichamento_data": "2026-12-07",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N61.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3864,9 +4160,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N62 — Fichamento — Incidência FIC COVID Queensland.md",
   "fichamento_data": "2026-12-07",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N62.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3889,9 +4187,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N63 — Fichamento — Casuística felina UFMG.md",
   "fichamento_data": "2026-12-07",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N63.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3914,9 +4214,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N64 — Fichamento — Avaliação clínica laboratorial DTUIF.md",
   "fichamento_data": "2026-12-07",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N64.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3939,9 +4241,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N65 — Fichamento — Transtornos comuns em gatos no Reino Unido.md",
   "fichamento_data": "2026-12-07",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N65.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3964,9 +4268,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N66 — Fichamento — Azotemia e obstrução uretral.md",
   "fichamento_data": "2026-12-07",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N66.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -3989,9 +4295,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N67 — Fichamento — FLUTD dados de seguro China.md",
   "fichamento_data": "2026-12-07",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N67.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4014,9 +4322,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N68 — Fichamento — STROBE Vet.md",
   "fichamento_data": "2026-12-07",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N68.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4039,9 +4349,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N69 — Fichamento — Demografia de animais em prontuários GB.md",
   "fichamento_data": "2026-12-07",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N69.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4064,9 +4376,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N70 — Fichamento — Meta análise UTI cães e gatos.md",
   "fichamento_data": "2026-12-07",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N70.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4089,9 +4403,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N71 — Fichamento — Influências do desenvolvimento em sintomas inexplicados.md",
   "fichamento_data": "2026-12-09",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N71.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4114,9 +4430,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N72 — Fichamento — Estresse e saúde felina.md",
   "fichamento_data": "2026-12-09",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N72.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4139,9 +4457,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N73 — Fichamento — Caracterização macro e histopatológica da cistite felina.md",
   "fichamento_data": "2026-12-09",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N73.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4164,9 +4484,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N75 — Fichamento — Ciclo-oxigenases no trato urinário inferior de cães e gatos.md",
   "fichamento_data": "2026-12-09",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N75.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4189,9 +4511,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N76 — Fichamento — Recorrência e curso a longo prazo da DTUIF.md",
   "fichamento_data": "2026-12-09",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N76.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4214,9 +4538,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N77 — Fichamento — Percepção de tutores sobre MEMO na FIC obstrutiva.md",
   "fichamento_data": "2026-12-09",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N77.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4239,9 +4565,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N78 — Fichamento — Complicações da uretrostomia perineal em gatos.md",
   "fichamento_data": "2026-12-09",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N78.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4264,9 +4592,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N79 — Fichamento — Quantificação da micção felina por sistema de vídeo.md",
   "fichamento_data": "2026-12-09",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N79.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4289,9 +4619,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N80 — Fichamento — Ingestão de água e umidade da dieta em gatos.md",
   "fichamento_data": "2026-12-09",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N80.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4314,9 +4646,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N81 — Fichamento — Cortisol no pelo e problemas comportamentais.md",
   "fichamento_data": "2026-12-09",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N81.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4339,9 +4673,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N82 — Fichamento — Cortisol no pelo de gatos por ELISA.md",
   "fichamento_data": "2026-12-09",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N82.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4364,9 +4700,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N83 — Fichamento — Reconhecimento automático de dor em gatos.md",
   "fichamento_data": "2026-12-09",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N83.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4389,9 +4727,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N84 — Fichamento — Reconhecimento automático e explicável de dor em gatos.md",
   "fichamento_data": "2026-12-09",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N84.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4414,9 +4754,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N85 — Fichamento — Aprendizado profundo e Feline Grimace Scale em smartphone.md",
   "fichamento_data": "2026-12-09",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N85.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4439,9 +4781,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N86 — Fichamento — Reconhecimento de dor em gatos em vídeo por pontos faciais.md",
   "fichamento_data": "2026-12-09",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N86.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4464,9 +4808,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N87 — Fichamento — Detecção de atividade de gatos com sensores vestíveis e CNN 1D.md",
   "fichamento_data": "2026-12-09",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N87.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4489,9 +4835,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N88 — Fichamento — BeRSTID monitoramento de comer e beber em gatos de abrigo.md",
   "fichamento_data": "2026-12-09",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N88.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4514,9 +4862,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N89 — Fichamento — Análise automática da postura felina.md",
   "fichamento_data": "2026-12-09",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N89.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4539,9 +4889,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N90 — Fichamento — Predição de risco de DRC em gatos por aprendizado de máquina.md",
   "fichamento_data": "2026-12-09",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N90.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4564,9 +4916,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N91 — Fichamento — Rede neural para prever DRC em gatos idosos.md",
   "fichamento_data": "2026-12-09",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N91.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4589,9 +4943,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N92 — Fichamento — Fatores ambientais e comportamentais na FIC.md",
   "fichamento_data": "2026-12-18",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N92.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4614,9 +4970,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N93 — Fichamento — Suplemento multinutriente HT-3 em machos FIC.md",
   "fichamento_data": "2026-12-18",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N93.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4639,9 +4997,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N94 — Fichamento — Síndrome de Pandora revisão de literatura.md",
   "fichamento_data": "2026-12-18",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N94.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4664,9 +5024,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N95 — Fichamento — Eliminação inadequada em felinos revisão.md",
   "fichamento_data": "2026-12-18",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N95.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4689,9 +5051,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N96 — Fichamento — Marcação urinária doença concorrente e feromônio.md",
   "fichamento_data": "2026-12-18",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N96.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4714,9 +5078,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N97 — Fichamento — Paternidade e socialização precoce em gatos.md",
   "fichamento_data": "2026-12-18",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N97.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4739,9 +5105,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N98 — Fichamento — Agressão felina contra familiares guia clínico.md",
   "fichamento_data": "2026-12-18",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N98.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4764,9 +5132,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N99 — Fichamento — Agressão entre gatos coabitantes estudo de caso.md",
   "fichamento_data": "2026-12-18",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N99.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4789,9 +5159,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "S1 — Fichamento — Social and environmental factors indoor cats.md",
   "fichamento_data": "2026-09-26",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/S1.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4814,9 +5186,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "S11 — Fichamento — TCC Relato de caso cistite idiopática felino.md",
   "fichamento_data": "2026-10-02",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/S11.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4839,9 +5213,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "S2 — Fichamento — MEMO in cats with idiopathic cystitis.md",
   "fichamento_data": "2026-09-26",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/S2.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4864,9 +5240,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "S3 — Fichamento — External and internal influences on disease risk.md",
   "fichamento_data": "2026-09-26",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/S3.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": false
  },
  {
@@ -4889,9 +5267,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "S5 — Fichamento — Risk factors for feline behaviour problems.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/S5.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4913,10 +5293,12 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "S6 — Fichamento — Feline Grimace Scale development and validation.md",
-  "fichamento_data": "",
+  "fichamento_data": "2026-12-06",
+  "fichamento_data_origem": "arquivo",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/S6.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4939,9 +5321,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "S7 — Fichamento — Lipidomic Signatures in Feline Disease.md",
   "fichamento_data": "2026-09-28",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/S7.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4964,9 +5348,11 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "S8 — Fichamento — Sindrome de Pandora prevencao.md",
   "fichamento_data": "2026-09-27",
+  "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/S8.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -4988,10 +5374,12 @@ window.DADOS_LEITURAS = [
   "eu_li_paginas": "",
   "fichamento_confirmado": true,
   "fichamento_arquivo": "S9 — Fichamento — Trends in treatment of non-obstructive FIC.md",
-  "fichamento_data": "",
+  "fichamento_data": "2026-12-06",
+  "fichamento_data_origem": "arquivo",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/S9.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  },
  {
@@ -5014,6 +5402,7 @@ window.DADOS_LEITURAS = [
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/M10.json",
   "ia_agentes_data": "",
+  "ia_agentes_data_arquivo": "2026-12-19",
   "ia_agentes_ressalvas": true
  }
 ];

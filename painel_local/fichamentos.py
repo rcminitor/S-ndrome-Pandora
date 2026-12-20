@@ -43,8 +43,13 @@ def ler_fichamentos(cofre_dir: Path) -> list[dict]:
         codigo = meta.get("codigo") or arq.name.split(" ")[0]
         titulo = re.sub(r"^\S+ — Fichamento — ", "", arq.stem)
         nucleo = "1" if "nucleo/1" in topo else ("2" if "nucleo/2" in topo else "")
+        data = meta.get("data_do_fichamento", "")
+        origem = "fichamento"
+        if not data:                                 # sem data na nota: usa a do arquivo e marca a origem
+            data = datetime.fromtimestamp(arq.stat().st_mtime).date().isoformat()
+            origem = "arquivo"
         saida.append({"codigo": codigo, "titulo": titulo, "arquivo": arq.name,
-                      "data": meta.get("data_do_fichamento", ""), "paginas": meta.get("paginas_lidas", ""),
+                      "data": data, "data_origem": origem, "paginas": meta.get("paginas_lidas", ""),
                       "nucleo": nucleo, "md": corpo})
     return saida
 

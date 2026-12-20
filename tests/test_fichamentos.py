@@ -37,6 +37,17 @@ class FichamentosTeste(unittest.TestCase):
         self.assertEqual((f[0]["codigo"], f[0]["nucleo"], f[0]["titulo"]), ("50", "1", "Small adrenal"))
         self.assertTrue(f[0]["md"].startswith("# Fichamento"))
 
+    def test_sem_data_na_nota_usa_data_do_arquivo_e_marca_a_origem(self):
+        pasta = self.b / "cofre" / "Fichamentos"
+        (pasta / "52 — Fichamento — Sem data.md").write_text(
+            FICH.replace('codigo: "50"', 'codigo: "52"').replace("data_do_fichamento: 2026-09-26\n", ""),
+            encoding="utf-8")
+        por_codigo = {f["codigo"]: f for f in ler_fichamentos(self.b / "cofre")}
+        self.assertEqual((por_codigo["50"]["data"], por_codigo["50"]["data_origem"]), ("2026-09-26", "fichamento"))
+        sem = por_codigo["52"]
+        self.assertEqual(sem["data_origem"], "arquivo")
+        self.assertRegex(sem["data"], r"^\d{4}-\d{2}-\d{2}$")
+
     def test_nao_regrava_sem_mudanca(self):
         fi = Fichamentos(self.b / "site", self.b / "cofre")
         fi.escrever_site()

@@ -135,6 +135,15 @@
     }
     const d = (iso) => iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4) : '';
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const dataBr = (v) => /^\d{4}-\d{2}-\d{2}/.test(v) ? d(v) : esc(v);
+    const rotuloFichamento = (x) => x.fichamento_data
+      ? (x.fichamento_data_origem === 'arquivo' ? 'data do arquivo: ' : 'data do fichamento: ') + dataBr(x.fichamento_data)
+      : 'data do fichamento: NÃO CONFIRMADO';
+    // Leitura comentada sem data própria: usa a do fichamento e, sem ela, a do arquivo do registro, sempre dizendo a origem.
+    const dataComentada = (x) => x.ia_agentes_data ? 'Data: ' + d(x.ia_agentes_data)
+      : x.fichamento_data ? 'Data: ' + dataBr(x.fichamento_data) + (x.fichamento_data_origem === 'arquivo' ? ' (data do arquivo do fichamento)' : ' (a do fichamento)')
+      : x.ia_agentes_data_arquivo ? 'Data: ' + dataBr(x.ia_agentes_data_arquivo) + ' (data do arquivo do registro)'
+      : 'Data da leitura comentada: NÃO CONFIRMADO';
     const ia = L.filter((x) => x.ia_status === 'ok').length, eu = L.filter((x) => x.eu_li && x.eu_li_estado !== 'parte').length;
     const parte = L.filter((x) => x.eu_li && x.eu_li_estado === 'parte').length;
     const lendo = L.filter((x) => x.ia_status === 'lendo').length;
@@ -151,12 +160,12 @@
         <div id="agRegistroTabelaWrap" class="pn-table-wrap"><table class="week-table">
           <thead><tr><th>Artigo</th><th>IA</th><th>Trechos relevantes</th><th>Citações seguidas</th><th>Baixados</th><th>Você</th></tr></thead>
           <tbody>${L.map((x) => `<tr>
-            <td>${x.codigo ? `<strong>#${esc(x.codigo)}</strong> · ` : ''}${esc(x.titulo)}${x.fichamento_confirmado ? `<br><small>Fichamento concluído no cofre · ${x.fichamento_data ? 'data do fichamento: ' + esc(x.fichamento_data) : 'data do fichamento: NÃO CONFIRMADO'}</small>` : ''}</td>
-            <td>${x.ia_status === 'lendo' ? '⏳ painel lendo desde ' + d(x.ia_inicio) : x.ia_status === 'ok' ? '✓ painel · ' + d(x.ia_fim) + (x.ia_vezes > 1 ? ` (${x.ia_vezes}×)` : '') : x.ia_status === 'erro' ? '⚠ erro no painel · ' + d(x.ia_fim) : (x.ia_agentes_confirmada || x.ia_fichamento_confirmada) ? '' : '—'}${x.ia_agentes_confirmada ? `<br>✓ agentes · leitura comentada registrada<br><small>${x.ia_agentes_data ? 'Data: ' + d(x.ia_agentes_data) : x.fichamento_data ? 'Data: ' + (/^\d{4}-\d{2}-\d{2}/.test(x.fichamento_data) ? d(x.fichamento_data) : esc(x.fichamento_data)) + ' (a do fichamento)' : 'Data da leitura comentada: NÃO CONFIRMADO'}${x.ia_agentes_ressalvas ? ' · há ressalvas no registro' : ''}</small>` : ''}${x.ia_fichamento_confirmada ? `<br>✓ agentes · leitura para fichamento registrada<br><small>Registro: ${d(x.ia_fichamento_data_registro)}<br>Cobertura declarada: ${esc(x.ia_fichamento_cobertura)}</small>` : ''}</td>
+            <td>${x.codigo ? `<strong>#${esc(x.codigo)}</strong> · ` : ''}${esc(x.titulo)}${x.fichamento_confirmado ? `<br><small>Fichamento concluído no cofre · ${rotuloFichamento(x)}</small>` : ''}</td>
+            <td>${x.ia_status === 'lendo' ? '⏳ painel lendo desde ' + d(x.ia_inicio) : x.ia_status === 'ok' ? '✓ painel · ' + d(x.ia_fim) + (x.ia_vezes > 1 ? ` (${x.ia_vezes}×)` : '') : x.ia_status === 'erro' ? '⚠ erro no painel · ' + d(x.ia_fim) : (x.ia_agentes_confirmada || x.ia_fichamento_confirmada) ? '' : '—'}${x.ia_agentes_confirmada ? `<br>✓ agentes · leitura comentada registrada<br><small>${dataComentada(x)}${x.ia_agentes_ressalvas ? ' · há ressalvas no registro' : ''}</small>` : ''}${x.ia_fichamento_confirmada ? `<br>✓ agentes · leitura para fichamento registrada<br><small>Registro: ${d(x.ia_fichamento_data_registro)}<br>Cobertura declarada: ${esc(x.ia_fichamento_cobertura)}</small>` : ''}</td>
             <td>${x.relevantes ?? '—'}</td><td>${x.citadas ?? '—'}</td><td>${x.baixadas ?? '—'}</td>
             <td>${!x.eu_li ? '—' : x.eu_li_estado === 'parte' ? '◐ parte' + (x.eu_li_paginas ? ' (p. ' + esc(x.eu_li_paginas) + ')' : '') + ' · ' + d(x.eu_li) : '✓ inteiro · ' + d(x.eu_li)}</td></tr>`).join('')}</tbody>
         </table></div>
-        <p class="pn-muted" style="margin-top:12px">Leituras comentadas e leituras para fichamento são ligadas pelo código, de modo que o mesmo artigo não é contado duas vezes. Leitura registrada não significa leitura integral, pois a cobertura declarada pode excluir páginas, imagens ou referências. Nas leituras para fichamento, a data exibida é a do registro da tarefa nos históricos dos agentes. Quando a leitura comentada não tem data própria, é exibida a data do fichamento. Limitações e pendências estão no fichamento e na seção “Leitura comentada (IA)”. O fichamento não equivale à leitura pessoal, “—” indica dado não informado, e os PDFs e as notas pessoais ficam no PC.</p>
+        <p class="pn-muted" style="margin-top:12px">Leituras comentadas e leituras para fichamento são ligadas pelo código, de modo que o mesmo artigo não é contado duas vezes. Leitura registrada não significa leitura integral, pois a cobertura declarada pode excluir páginas, imagens ou referências. Nas leituras para fichamento, a data exibida é a do registro da tarefa nos históricos dos agentes. Quando a leitura comentada não tem data própria, é exibida a data do fichamento ou, na falta dela, a data do arquivo, sempre com a origem indicada. Limitações e pendências estão no fichamento e na seção “Leitura comentada (IA)”. O fichamento não equivale à leitura pessoal, “—” indica dado não informado, e os PDFs e as notas pessoais ficam no PC.</p>
       </div>`;
   }
   registro();

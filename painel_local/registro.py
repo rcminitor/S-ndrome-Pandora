@@ -267,7 +267,8 @@ class Registro:
                     saida.append(linha)
                 linha.update(fichamento_confirmado=True,
                              fichamento_arquivo=ficha["arquivo"],
-                             fichamento_data=ficha["data"])
+                             fichamento_data=ficha["data"],
+                             fichamento_data_origem=ficha["data_origem"])
             from registro_agentes import integrar, integrar_fichamentos
             self.avisos_agentes = integrar(saida, self.cofre, self.raiz_site)
             self.avisos_agentes.extend(integrar_fichamentos(saida, self.cofre, self.raiz_site))

@@ -1,9 +1,9 @@
-name: Avisos da rotina (WhatsApp)
+name: Avisos da rotina (WhatsApp e e-mail)
 
-# Roda de hora em hora; o agente só envia UM aviso a cada 15 dias (a rotina vem do secret ROTINA_JSON).
+# Lembretes diários; GitHub Actions pode atrasar os disparos.
 on:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
     inputs:
       teste:
@@ -51,12 +51,18 @@ jobs:
           ROTINA_JSON: ${{ secrets.ROTINA_JSON }}
           CALLMEBOT_APIKEY: ${{ secrets.CALLMEBOT_APIKEY }}
           WHATSAPP_PHONE: ${{ secrets.WHATSAPP_PHONE }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           AGENTE_PAUSA_ATE: ${{ vars.AGENTE_PAUSA_ATE }}
           AGENTE_COFRE: ${{ github.workspace }}/cofre
           AGENTE_ESTADO: ${{ github.workspace }}/estado/enviados.json
-          AGENTE_TOLERANCIA: "45"
+          AGENTE_TOLERANCIA: "15"
         run: python agente-rotina/avisar.py ${{ inputs.teste && '--teste' || '' }}
       - name: Guardar estado
         if: always()

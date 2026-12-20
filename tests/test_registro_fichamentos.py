@@ -38,8 +38,11 @@ class Integracao(unittest.TestCase):
             self.assertNotIn("nota", dados[0])
             nova = dados[1]
             self.assertTrue(nova["fichamento_confirmado"])
-            for campo in ("ia_fim", "ia_inicio", "eu_li", "fichamento_data", "ia_status"):
+            for campo in ("ia_fim", "ia_inicio", "eu_li", "ia_status"):
                 self.assertEqual(nova[campo], "")
+            # Nota sem data_do_fichamento: usa a data do arquivo e diz que é do arquivo.
+            self.assertRegex(nova["fichamento_data"], r"^\d{4}-\d{2}-\d{2}$")
+            self.assertEqual(nova["fichamento_data_origem"], "arquivo")
             for campo in ("ia_vezes", "relevantes", "citadas", "baixadas"):
                 self.assertIsNone(nova[campo])
             self.assertEqual(arquivo.read_bytes(), antes)
