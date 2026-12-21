@@ -43,6 +43,11 @@ REGRAS_FIXAS: list[tuple[str, object, str]] = [
     (r"\bhouveram\b", "houve", "Concordância: \"haver\" no sentido de existir não vai para o plural."),
     (r"\bfazem (\d+|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|muitos|vários) anos\b",
      lambda m: f"faz {m.group(1)} anos", "Concordância: \"fazer\" indicando tempo não vai para o plural."),
+    # Artigo plural + substantivo no plural + "tem"/"vem": o verbo leva circunflexo. "as vezes tem" fica de fora (crase).
+    (r"\b((?:os|as)\s+(?!vezes\b)[a-zà-ÿ]+s)\s+(tem|vem)\b",
+     lambda m: f"{m.group(1)} {'têm' if m.group(2).lower() == 'tem' else 'vêm'}",
+     "Acentuação: o verbo no plural leva circunflexo (\"eles têm\", \"eles vêm\")."),
+    (r"\bporisso\b", "por isso", "Grafia: \"por isso\" é separado."),
     (r"\bdevido o\b", "devido ao", "Regência: \"devido\" pede a preposição \"a\" (devido ao, devido à)."),
     (r"\bdevido os\b", "devido aos", "Regência: \"devido\" pede a preposição \"a\" (devido aos)."),
     (r"\b([A-Za-zÀ-ÿ]{2,})\s+\1\b", lambda m: m.group(1), "Palavra repetida."),

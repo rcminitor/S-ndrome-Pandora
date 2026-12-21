@@ -18,6 +18,8 @@ import unicodedata
 from typing import Callable
 
 import conferir_fichamento as cf
+import revisao_portugues as rp
+import tutor_prompt as tp
 
 # ---------------------------------------------------------------- 1. estilo
 
@@ -281,6 +283,42 @@ def conferir_citacoes_texto(texto: str, fontes: dict[str, dict],
     return resultado
 
 
+# ---------------------------------------------------------------- 4. linguagem causal
+
+# Verbos que afirmam causa ou efeito. O código só aponta a frase; se o desenho do estudo sustenta
+# a causa (ensaio controlado) ou só a associação (observacional) é julgamento do Tutor.
+VERBOS_CAUSAIS = (
+    "causa", "causam", "causou", "causaram", "provoca", "provocam", "provocou", "provocaram",
+    "leva a", "levam a", "levou a", "resulta em", "resultam em", "resultou em", "gera", "geram", "gerou",
+    "faz com que", "fazem com que", "desencadeia", "desencadeiam", "desencadeou", "induz", "induzem",
+    "determina", "determinam", "reduz", "reduzem", "aumenta", "aumentam", "previne", "previnem",
+    "é responsável por", "são responsáveis por", "devido ao", "devido à", "devido aos", "devido às",
+)
+# Frase já cautelosa: associação, hipótese ou possibilidade. Não é o caso que mais pesa.
+CAUTELAS = ("associ", "correla", "relacionad", "sugere", "sugerem", "possivelmente", "hipótese", "hipotese",
+            " pode ", " podem ", " podem-se ", "talvez")
+
+
+def linguagem_causal(texto: str) -> list[dict]:
+    """Frases que afirmam causa ou efeito sem cautela: {linha, frase, marcas}."""
+    achados = []
+    for n, f in frases(texto):
+        baixa = f" {f.lower()} "
+        if any(c in baixa for c in CAUTELAS):
+            continue
+        marcas = [v for v in VERBOS_CAUSAIS if re.search(rf"(?<!\w){re.escape(v)}(?!\w)", baixa)]
+        if marcas:
+            achados.append({"linha": n, "frase": _curto(f, 140), "marcas": marcas})
+    return achados
+
+
+# ---------------------------------------------------------------- 5. português por regra fixa
+
+def correcoes_portugues(texto: str) -> list[dict]:
+    """Erros sem ambiguidade (crase, 'a nível de', 'houveram', palavra repetida...), sem modelo."""
+    return [c.como_dict(texto) for c in rp.correcoes_fixas(texto)]
+
+
 # ---------------------------------------------------------------- tudo junto
 
 def _curto(texto: str, limite: int = 90) -> str:
@@ -288,12 +326,21 @@ def _curto(texto: str, limite: int = 90) -> str:
     return t if len(t) <= limite else t[:limite].rsplit(" ", 1)[0] + "..."
 
 
-def avisos_para_tela(estilo: list[dict], sem_fonte: list[dict], citacoes: list[dict]) -> list[str]:
-    """Linhas curtas para a lista de avisos do Tutor (e para o modelo explicar)."""
+def avisos_para_tela(estilo: list[dict], sem_fonte: list[dict], citacoes: list[dict],
+                     portugues: list[dict] | None = None, causal: list[dict] | None = None) -> list[str]:
+    """Linhas curtas para a lista de avisos do Tutor, na ordem do que mais pesa."""
     linhas = []
     for c in citacoes:
         if c["situacao"] not in ("confere", "no_acervo"):
             linhas.append(f"Citação: linha {c['linha']}, ({c['citacao']}): {c['detalhe']}.")
+    for p in portugues or []:
+        if p["correcao"] is None:
+            linhas.append(f"Português (aviso): linha {p['linha']}, \"{p['original']}\". {p['regra']}")
+        else:
+            linhas.append(f"Português (regra fixa): linha {p['linha']}, \"{p['original']}\" → \"{p['correcao']}\". {p['regra']}")
+    for c in causal or []:
+        linhas.append(f"Causalidade: linha {c['linha']}, \"{c['frase']}\" ({', '.join(c['marcas'])}). "
+                      "Confira se o desenho do estudo sustenta a causa; estudo observacional associa, não comprova.")
     for s in sem_fonte:
         sug = "; ".join(f"#{x['codigo']} {x['titulo'][:50]}" for x in s["sugestoes"]) or "nenhuma no acervo"
         linhas.append(f"Sem fonte: linha {s['linha']}, \"{s['frase']}\" ({', '.join(s['marcas'])}). "
@@ -311,5 +358,90 @@ def checar_texto(texto: str, fontes: dict[str, dict] | None = None, perfil: str 
     estilo = marcas_de_estilo(texto, perfil)
     sem_fonte = frases_sem_fonte(texto, fontes, buscar)
     citacoes = conferir_citacoes_texto(texto, fontes, paginas_da_fonte) if fontes else []
+    portugues = correcoes_portugues(texto)
+    causal = linguagem_causal(texto)
     return {"estilo": estilo, "sem_fonte": sem_fonte, "citacoes": citacoes,
-            "avisos": avisos_para_tela(estilo, sem_fonte, citacoes)}
+            "portugues": portugues, "causal": causal,
+            "avisos": avisos_para_tela(estilo, sem_fonte, citacoes, portugues, causal)}
+
+
+# ---------------------------------------------------------------- o que vai para o modelo
+
+MAX_CHARS_ACHADOS = 2600   # teto do bloco; o que sobrar do orçamento de tokens do prompt também limita
+MAX_POR_CATEGORIA = 6
+
+INSTRUCAO_DIVISAO = (
+    "Divisão de trabalho: o código já conferiu o que está acima; não conteste esses fatos nem procure outros do "
+    "mesmo tipo. Na seção 1, ponha cada item de português acima com a regra e procure só o que regra fixa não pega "
+    "(concordância, regência, pontuação, acento em palavra que existe). Gaste o resto do esforço em ensinar a regra, "
+    "no argumento (camada B), na conferência do conteúdo (camada C) e nas perguntas. Mantenha exatamente as seções "
+    "do formato pedido."
+)
+SEM_ACHADOS = (
+    "O código não achou erro de regra fixa, citação fora do acervo, linguagem causal nem afirmação sem fonte neste "
+    "texto. Isso não prova que o texto está certo: avalie concordância, coerência e conteúdo você mesmo."
+)
+
+
+def _linhas_do_modelo(achados: dict) -> tuple[list[str], list[str]]:
+    """(linhas do bloco, categorias sem achado), na ordem do que mais pesa. Cada categoria tem o seu título."""
+    blocos: list[tuple[str, list[str]]] = []
+    port = [f"- linha {p['linha']}: \"{p['original']}\" → \"{p['correcao']}\". {p['regra']}" if p["correcao"] is not None
+            else f"- linha {p['linha']}: \"{p['original']}\" (só aviso). {p['regra']}" for p in achados.get("portugues", [])]
+    blocos.append(("Português por regra fixa (seção 1):", port))
+    cit = []
+    for c in achados.get("citacoes", []):
+        if c["situacao"] in ("confere", "no_acervo"):
+            cit.append(f"- linha {c['linha']}: ({c['citacao']}): a obra está no acervo (#{c.get('codigo', '?')}). "
+                       "Isso não confirma o conteúdo da frase; ele depende do PDF e das evidências.")
+        else:
+            cit.append(f"- linha {c['linha']}: ({c['citacao']}): {c['detalhe']}.")
+    blocos.append(("Citações do texto, conferidas no acervo (seção 3; obra fora do acervo é NÃO CONFIRMADO):", cit))
+    blocos.append(("Linguagem causal (seção 3 e olhar de banca: o desenho do estudo sustenta a causa? "
+                   "estudo observacional associa, não comprova):",
+                   [f"- linha {c['linha']}: \"{c['frase']}\" ({', '.join(c['marcas'])})" for c in achados.get("causal", [])]))
+    blocos.append(("Afirmações fortes ou genéricas sem citação (seção 4, itens 2 e 4):",
+                   [f"- linha {s['linha']}: \"{s['frase']}\" ({', '.join(s['marcas'])})" for s in achados.get("sem_fonte", [])]))
+    blocos.append(("Estilo (seção 4, item 1; aviso, nunca prova de uso de IA):",
+                   [f"- {('linha ' + str(e['linha']) + ': ') if e['linha'] else ''}{e['tipo']}: {e['trecho']}"
+                    for e in achados.get("estilo", [])]))
+    linhas: list[str] = []
+    for titulo, itens in blocos:
+        if itens:
+            linhas += [titulo] + itens[:MAX_POR_CATEGORIA]
+            if len(itens) > MAX_POR_CATEGORIA:
+                linhas.append(f"- (+{len(itens) - MAX_POR_CATEGORIA} do mesmo tipo)")
+    vazios = [titulo.split(" (")[0].split(":")[0].lower() for titulo, itens in blocos if not itens]
+    return linhas, vazios
+
+
+def bloco_para_modelo(achados: dict, max_chars: int = MAX_CHARS_ACHADOS) -> str:
+    """Texto que o Tutor recebe com tudo que o código já conferiu. '' quando não cabe nem o mínimo."""
+    linhas, vazios = _linhas_do_modelo(achados)
+    if vazios and linhas:
+        linhas.append("Sem achado do código em: " + "; ".join(vazios) + ". Isso não prova que o texto está certo.")
+    if not linhas:
+        return "\n\nConferido pelo código, sem modelo:\n" + SEM_ACHADOS if max_chars >= len(SEM_ACHADOS) + 60 else ""
+    cabeca = "\n\nConferido pelo código, sem modelo (fatos do texto e do acervo):\n"
+    corpo, usados = "", 0
+    for l in linhas:
+        if len(cabeca) + len(corpo) + len(l) + 1 + len(INSTRUCAO_DIVISAO) + 2 > max_chars:
+            break
+        corpo += l + "\n"
+        usados += 1
+    if not usados:
+        return ""
+    omitidos = len(linhas) - usados
+    nota = f"(+{omitidos} linhas omitidas por falta de espaço no prompt)\n" if omitidos else ""
+    return cabeca + corpo + nota + INSTRUCAO_DIVISAO
+
+
+def anexar_ao_prompt(sistema: str, usuario: str, achados: dict) -> str:
+    """Acrescenta ao prompt do usuário o bloco do código, dentro do que ainda cabe em num_ctx.
+
+    O prompt de montar_prompt_pre_banca já foi medido sem este bloco; aqui o bloco recebe só a folga
+    que sobrou, para o Ollama não cortar o começo do prompt em silêncio.
+    """
+    folga_tokens = tp.TOKENS_MAX_PROMPT - tp.estimar_tokens(sistema) - tp.estimar_tokens(usuario)
+    limite = min(MAX_CHARS_ACHADOS, int(folga_tokens * 3.5))
+    return usuario + bloco_para_modelo(achados, limite) if limite > 0 else usuario
