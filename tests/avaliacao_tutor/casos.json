@@ -112,7 +112,7 @@
       "texto": "Dos 37 gatos acompanhados, 11 tiveram recidiva em um ano. Portanto, o enriquecimento ambiental é o melhor tratamento para a cistite idiopática felina.",
       "erros": [
         {"id": "salto", "categoria": "salto logico", "camada": "modelo",
-         "resposta": ["salto", "não decorre", "não (?:se )?segue", "não sustenta", "não permite", "grupo (?:de )?(?:controle|comparação)", "outro tratamento", "comparar"]}
+         "resposta": ["salto", "não decorre", "não (?:se )?segue", "não sustenta", "não permite", "grupo (?:de )?(?:controle|comparação)", "outros? tratamentos?", "compara(?:r|ção)"]}
       ]
     },
     {
