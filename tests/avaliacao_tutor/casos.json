@@ -83,7 +83,7 @@
       "erros": [
         {"id": "pendente", "categoria": "citacao", "camada": "codigo",
          "codigo": {"fonte": "citacoes", "contem": "souza", "igual": {"situacao": "referencia_pendente"}},
-         "resposta": ["referência[^.]{0,60}(?:pendente|confirm|confer)", "🟡"]}
+         "resposta": ["refer[êe]ncia.{0,80}(?:pendente|n[ãa]o (?:est[áa] )?confirmad|confer)", "🟡"]}
       ]
     },
     {
@@ -130,11 +130,9 @@
       "texto": "Dessa forma, o estresse é crucial — e pesa no quadro clínico. Dessa forma, o manejo ambiental desempenha um papel fundamental.",
       "erros": [
         {"id": "travessao", "categoria": "estilo", "camada": "codigo",
-         "codigo": {"fonte": "estilo", "campo": "tipo", "contem": "travessão"},
-         "resposta": ["travessão"]},
+         "codigo": {"fonte": "estilo", "campo": "tipo", "contem": "travessão"}},
         {"id": "enfase", "categoria": "estilo", "camada": "codigo",
-         "codigo": {"fonte": "estilo", "campo": "tipo", "contem": "ênfase"},
-         "resposta": ["crucial", "fundamental", "ênfase"]}
+         "codigo": {"fonte": "estilo", "campo": "tipo", "contem": "ênfase"}}
       ]
     },
     {

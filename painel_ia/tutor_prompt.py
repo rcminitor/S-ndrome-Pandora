@@ -71,6 +71,28 @@ FORMATO_RESPOSTA = """Responda exatamente nestas 6 seções, sem texto antes del
 5. **Olhar de banca** (2 objeções reais que um avaliador faria sobre este trecho).
 6. **Perguntas do Tutor** (até 3 perguntas diretas e, no fim, a única próxima ação)."""
 
+FORMATO_ROTEIRO = """Você está no modo **Roteiro antes de escrever**. NÃO escreva parágrafos prontos nem frases para copiar: monte apenas o plano de raciocínio e espere o aval do Romulo.
+Responda exatamente nestas 5 seções, sem texto antes delas:
+1. **Objetivo e encaixe na cadeia da tese** (cheque a ligação problema → objetivo geral → objetivos específicos → hipótese → método → discussão → conclusão e aponte qualquer quebra antes de ele escrever).
+2. **Sequência sugerida de parágrafos** (para cada parágrafo planejado: ideia central em 1 linha, o que precisa ficar claro e como liga no próximo — sem redigir o parágrafo).
+3. **Fontes confirmadas por ponto** (associe apenas as evidências fornecidas, com [arquivo | p. X]; o que não tiver evidência marcada recebe NÃO CONFIRMADO e indica o que buscar no acervo).
+4. **Cuidados de método e integridade** (lacuna declarada pelos autores × lacuna inferida pelo pesquisador; alertas da camada E se houver).
+5. **Perguntas antes de redigir** (até 3 perguntas diretas para o Romulo fechar o roteiro e, no fim, a única próxima ação)."""
+
+FORMATO_BANCA = """Você está no modo **Arguição de Banca** (simulação de qualificação/defesa da UFC). Mantenha postura respeitosa, rigorosa e socrática; não entregue a resposta pronta.
+Responda exatamente nestas 5 seções, sem texto antes delas:
+1. **Português da resposta ou trecho** (uma linha por erro: "trecho original" → "forma correta" — regra. Se não houver erro, escreva "Nenhum erro encontrado.").
+2. **O que sustentou bem na defesa** (o que ficou consistente com as evidências fornecidas).
+3. **Pontos vulneráveis diante da banca** (afirmações sem [arquivo | p. X], saltos lógicos, confusão entre associação e causalidade, ou itens da camada E; rotule afirmações como confirmada, NÃO CONFIRMADO ou contradita).
+4. **Objeções da banca** (2 a 3 perguntas difíceis que um avaliador real faria sobre método, amostra, clínica felina ou IA, explicando por que a banca cobraria isso).
+5. **Contra-pergunta e próxima ação** (1 pergunta central para o Romulo responder agora com suas próprias palavras e a única próxima ação)."""
+
+FORMATOS_POR_MODO = {
+    "revisao": FORMATO_RESPOSTA,
+    "roteiro": FORMATO_ROTEIRO,
+    "banca": FORMATO_BANCA,
+}
+
 # Sinais de conteúdo oculto ou de instrução para manipular avaliador ou sistema automático
 # (Portaria CAPES nº 494/2026, art. 15). Conferidos no código, sem depender do modelo.
 CARACTERES_INVISIVEIS = {
@@ -298,6 +320,11 @@ def montar_prompt_pre_banca(
     resposta_aluno: str = "",
     historico_tutor: str = "",
     perfil: str = "",
+    diff_rascunho: str = "",
+    modo: str = "revisao",
+    max_trechos: int = MAX_TRECHOS,
+    evidencias_selecionadas: list[dict] | None = None,
+    avisos_evidencias: list[str] | None = None,
 ) -> tuple[str, str, list[str]]:
     """Monta (prompt_sistema, prompt_usuario, avisos). Os avisos vão para a tela do Romulo.
 
@@ -309,27 +336,43 @@ def montar_prompt_pre_banca(
                          + verificar_dados_pessoais(f"{rascunho}\n{resposta_aluno}"))
     alertas_integridade = list(avisos)
     trechos = list(trechos or [])
+    modo_ok = modo if modo in FORMATOS_POR_MODO else "revisao"
+    formato_saida = FORMATOS_POR_MODO[modo_ok]
 
     sistema = (REGRAS_TUTOR + "\n\nO que a IA pode e não pode neste projeto, pelas normas "
                "(use para orientar o Romulo quando ele perguntar ou quando o texto tocar nesses pontos):\n"
                + texto_regras())
+    sistema += ("\nAo citar evidências, use exatamente [arquivo | p. X] com o nome e a página fornecidos. "
+                "Nos PDFs, X é a página física do arquivo, não a numeração impressa. "
+                "A página do índice de uma nota ou fichamento não é página do artigo. "
+                "Encontrar uma fonte por autor, ano ou similaridade não confirma a afirmação: confira o conteúdo.")
     if perfil:
         sistema += (
             "\n\nDo perfil de escrita do Romulo (use para apontar vícios e erros que ele já teve; "
             "não é texto para copiar):\n" + perfil
         )
 
-    if len(trechos) > MAX_TRECHOS:
-        avisos.append(f"Usei só as {MAX_TRECHOS} primeiras evidências do dossiê de {len(trechos)}, para caber na memória do modelo.")
-        trechos = trechos[:MAX_TRECHOS]
+    if len(trechos) > max_trechos:
+        avisos.append(f"Usei só as {max_trechos} primeiras evidências do dossiê de {len(trechos)}, para caber na memória do modelo.")
+        trechos = trechos[:max_trechos]
 
     blocos, cortados = [], 0
     for t in trechos:
         texto, cortado = _cortar(t.get("texto", ""), MAX_CHARS_TRECHO)
         cortados += cortado
-        blocos.append(f"- [{t.get('arquivo', '?')} | p. {t.get('pagina', '?')}]: {texto}")
+        origem = ("página física do PDF" if str(t.get('arquivo', '')).lower().endswith('.pdf')
+                  else "nota derivada; página do índice, NÃO é página do PDF original")
+        blocos.append(f"- [{t.get('arquivo', '?')} | p. {t.get('pagina', '?')}] ({origem}): {texto}")
     if cortados:
         avisos.append(f"{cortados} evidência(s) foram encurtadas; confira o trecho inteiro no PDF antes de usar.")
+
+    bloco_diff = ""
+    if diff_rascunho and diff_rascunho.strip():
+        diff_curto, _ = _cortar(diff_rascunho, 1000)
+        bloco_diff = (
+            f"\n\nMudanças feitas pelo Romulo desde a versão anterior (reconheça o que melhorou "
+            f"e aponte apenas o que ainda falta ajustar):\n{diff_curto}"
+        )
 
     bloco_dialogo = ""
     if historico_tutor and resposta_aluno:
@@ -342,18 +385,31 @@ def montar_prompt_pre_banca(
             "Corrija também o português da resposta dele (seção 1). Diga se ele está no bom caminho, "
             "o que ainda falta amarrar e faça novas perguntas se necessário."
         )
+    elif historico_tutor:
+        historico, cortado = _cortar(historico_tutor, MAX_CHARS_HISTORICO)
+        if cortado:
+            avisos.append("A orientação anterior foi encurtada para caber na memória do modelo.")
+        bloco_dialogo = (
+            f"\n\nHistórico recente desta sessão de tutoria (mantenha continuidade; não repita "
+            f"explicações de erros já corrigidos):\n{historico}"
+        )
 
     def montar_usuario(blocos_usados: list[str]) -> str:
         evid = "\n".join(blocos_usados) or "(Nenhuma evidência anexada. Avalie português, estrutura e clareza, e marque como NÃO CONFIRMADO toda afirmação que precisa de fonte.)"
+        if avisos_evidencias:
+            cobertura, _ = _cortar("\n".join(avisos_evidencias), 2500)
+            evid += ("\n\nLimites da recuperação automática (mantenha NÃO CONFIRMADO quando a obra citada "
+                     "estiver ausente ou ambígua; outra fonte semelhante não confirma essa atribuição):\n" + cobertura)
         alertas = ""
         if alertas_integridade:
             alertas = ("\n\nAlertas de integridade conferidos no código (explique cada um na seção 4, "
                        "com o item da camada E):\n" + "\n".join(f"- {a}" for a in alertas_integridade))
+        rotulo_texto = "Ideia / plano do Romulo" if modo_ok == "roteiro" else "Texto escrito pelo Romulo"
         return (
             f"Capítulo de contexto: {capitulo or 'Não especificado'}\n\n"
-            f"Texto escrito pelo Romulo:\n\"\"\"\n{rascunho.strip()}\n\"\"\"\n\n"
+            f"{rotulo_texto}:\n\"\"\"\n{rascunho.strip()}\n\"\"\"\n\n"
             f"Evidências recuperadas do acervo:\n{evid}"
-            f"{alertas}{bloco_dialogo}\n\n{FORMATO_RESPOSTA}"
+            f"{alertas}{bloco_diff}{bloco_dialogo}\n\n{formato_saida}"
         )
 
     usuario = montar_usuario(blocos)
@@ -366,6 +422,8 @@ def montar_prompt_pre_banca(
     if estimar_tokens(sistema) + estimar_tokens(usuario) > TOKENS_MAX_PROMPT:
         raise ValueError("O texto é grande demais para uma análise só. Mande um parágrafo ou uma seção curta por vez.")
 
+    if evidencias_selecionadas is not None:
+        evidencias_selecionadas[:] = trechos[:len(blocos)]
     return sistema, usuario, avisos
 
 

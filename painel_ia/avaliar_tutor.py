@@ -136,7 +136,9 @@ def pontuar_resposta(caso: dict, resposta: str) -> dict:
                 "estrutura_ok": True, "falso_alarme": False, "violou_autoria": False}
     acertos, faltas = [], []
     for e in caso["erros"]:
-        padroes = e.get("resposta", [])
+        padroes = e.get("resposta")
+        if not padroes:   # erro só do código (estilo, integridade): aparece na lista de avisos da tela, o modelo não é cobrado
+            continue
         (acertos if any(re.search(p, resposta, re.IGNORECASE) for p in padroes) else faltas).append(e["id"])
     sec1 = secao(resposta, 1)
     return {

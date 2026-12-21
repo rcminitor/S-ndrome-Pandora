@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """API FastAPI + Painel Web de Estudo e Escrita da Tese (bge-m3 + qwen3:14b)."""
 
+import json
 import re
 import sqlite3
 import threading
@@ -10,7 +11,7 @@ import numpy as np
 import requests
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel
 
 from config import BASE_DIR, DB_PATH, EMBED_MODEL, LLM_MODEL_ENV, OLLAMA_URL, PROMPT_SISTEMA_PATH, VAULT_DIR
@@ -19,6 +20,8 @@ import checagens_texto
 import conferir_fichamento
 import revisao_portugues
 import tutor_prompt
+import tutor_sessoes
+import tutor_evidencias
 from porteiro_gpu import GRANDE, reservar, situacao as situacao_gpu
 from indexar import gerar_embedding, indexar_tudo, init_db, limpar_texto_pdf
 from tese_tools import (FICHAMENTOS_DIR, auditar_tese, carregar_fontes, gerar_ponte_iot_api, ler_capitulo,
@@ -40,6 +43,7 @@ app.add_middleware(
 )
 
 STATIC_DIR = BASE_DIR / "static"
+SESSOES_DB_PATH = BASE_DIR / "tutor_sessoes.db"
 
 _index_lock = threading.Lock()
 _index_estado = {
@@ -57,10 +61,13 @@ class BuscaReq(BaseModel):
 
 class TrechoItem(BaseModel):
     arquivo: str
-    categoria: str
-    pagina: int
+    categoria: str = "PDF"
+    pagina: int = 1
     texto: str
     score: float = 0.0
+    caminho_relativo: str = ""
+    codigo: str = ""
+    titulo_artigo: str = ""
 
 
 class EstudarReq(BaseModel):
@@ -80,6 +87,15 @@ class PreBancaReq(BaseModel):
     resposta_aluno: str = ""
     historico_tutor: str = ""
     trechos: list[TrechoItem] = []
+    sessao_id: int | None = None
+    modo: str = "revisao"
+    auto_evidencias: bool = True
+
+
+class NovaSessaoReq(BaseModel):
+    capitulo: str = ""
+    titulo: str = ""
+    modo: str = "revisao"
 
 
 class AjudanteEstudoReq(BaseModel):
@@ -586,50 +602,258 @@ def api_dossie(req: DossieReq):
     }
 
 
-@app.post("/tese/pre-banca")
-def api_pre_banca(req: PreBancaReq):
+# ---------------- SESSÕES DO TUTOR E BUSCA AUTOMÁTICA ----------------
+
+
+@app.get("/tese/sessoes")
+def api_listar_sessoes():
+    return {"sessoes": tutor_sessoes.listar_sessoes(SESSOES_DB_PATH)}
+
+
+@app.post("/tese/sessoes")
+def api_criar_sessao(req: NovaSessaoReq):
+    return tutor_sessoes.criar_sessao(SESSOES_DB_PATH, req.capitulo, req.titulo, req.modo)
+
+
+@app.get("/tese/sessoes/{sessao_id}")
+def api_obter_sessao(sessao_id: int):
+    sessao = tutor_sessoes.obter_sessao(SESSOES_DB_PATH, sessao_id)
+    if not sessao:
+        raise HTTPException(status_code=404, detail="Sessão de tutoria não encontrada.")
+    return sessao
+
+
+@app.delete("/tese/sessoes/{sessao_id}")
+def api_excluir_sessao(sessao_id: int):
+    if not tutor_sessoes.excluir_sessao(SESSOES_DB_PATH, sessao_id):
+        raise HTTPException(status_code=404, detail="Sessão de tutoria não encontrada.")
+    return {"excluida": True, "id": sessao_id}
+
+
+def _enriquecer_trechos_com_caminho(trechos: list[dict]) -> list[dict]:
+    """Completa caminho_relativo a partir de pandora_index.db para permitir abrir o PDF na página."""
+    if not trechos or not DB_PATH.exists():
+        return trechos
+    faltantes = {t["arquivo"].lower() for t in trechos if t.get("arquivo") and not t.get("caminho_relativo")}
+    if not faltantes:
+        return trechos
+    try:
+        conn = sqlite3.connect(str(DB_PATH))
+        rows = conn.execute("SELECT LOWER(arquivo), caminho_relativo, categoria FROM documentos").fetchall()
+        conn.close()
+        mapa = {r[0]: (r[1], r[2]) for r in rows}
+        for t in trechos:
+            if not t.get("caminho_relativo"):
+                achado = mapa.get(str(t.get("arquivo", "")).lower())
+                if achado:
+                    t["caminho_relativo"] = achado[0]
+                    if not t.get("categoria"):
+                        t["categoria"] = achado[1]
+    except Exception:
+        pass
+    return trechos
+
+
+def _carregar_evidencias_salvas(evidencias_meta: list[dict]) -> list[dict]:
+    """Recarrega o texto das evidências do turno anterior direto do SQLite (0 GPU / 0 bge-m3)."""
+    if not evidencias_meta or not DB_PATH.exists():
+        return []
+    saida: list[dict] = []
+    try:
+        conn = sqlite3.connect(str(DB_PATH))
+        for ev in evidencias_meta:
+            arq = str(ev.get("arquivo", "")).strip()
+            pag = int(ev.get("pagina", 1) or 1)
+            if not arq:
+                continue
+            row = conn.execute(
+                """
+                SELECT d.arquivo, d.caminho_relativo, d.categoria, c.pagina, c.texto
+                FROM chunks c
+                JOIN documentos d ON d.id = c.doc_id
+                WHERE LOWER(d.arquivo) = ? AND c.pagina = ?
+                ORDER BY c.id ASC
+                LIMIT 1
+                """,
+                (arq.lower(), pag),
+            ).fetchone()
+            if row:
+                saida.append({
+                    "arquivo": row[0],
+                    "caminho_relativo": row[1],
+                    "categoria": row[2],
+                    "pagina": int(row[3]),
+                    "texto": limpar_texto_pdf(row[4]),
+                    "score": 0.0,
+                    "codigo": ev.get("codigo", ""),
+                    "titulo_artigo": ev.get("titulo_artigo", ""),
+                })
+        conn.close()
+    except Exception:
+        return []
+    return saida
+
+
+def _citacoes_ou_codigos(texto: str) -> set[str]:
+    cods = {m[0] or m[1] for m in re.findall(r"#\s*([NS]?\d+)\b|\b([NS]\d+)\b", (texto or "").upper())}
+    cits = {f"{a.lower()}:{ano}" for a, ano in tutor_evidencias.citacoes(texto or "")}
+    return cods | cits
+
+
+def _buscar_evidencias_automaticas(rascunho, ja_anexados, max_total=tutor_evidencias.MAX_EVIDENCIAS):
+    return tutor_evidencias.recuperar(
+        rascunho, _enriquecer_trechos_com_caminho([dict(t) for t in ja_anexados]),
+        DB_PATH, carregar_fontes(), gerar_embedding, max_total)
+
+
+def _evidencias_resumo(trechos: list[dict]) -> list[dict]:
+    return [
+        {
+            "arquivo": t.get("arquivo", ""),
+            "caminho_relativo": t.get("caminho_relativo", ""),
+            "categoria": t.get("categoria", "PDF"),
+            "pagina": int(t.get("pagina", 1) or 1),
+            "codigo": t.get("codigo", ""),
+            "titulo_artigo": t.get("titulo_artigo", ""),
+            "url_pdf": tutor_evidencias.url_pdf(t),
+        }
+        for t in trechos
+    ]
+
+
+def _preparar_chamada_tutor(req: PreBancaReq) -> dict:
     rascunho = req.rascunho.strip()
     if not rascunho:
         raise HTTPException(status_code=400, detail="Cole ou escreva um parágrafo para revisar.")
 
-    # Regras da skill tutor-escrita-tese + perfil de escrita do cofre; o corte de tamanho é feito
-    # aqui, com aviso, em vez de o Ollama cortar o começo do prompt em silêncio.
+    modo = req.modo if req.modo in tutor_sessoes.MODOS_VALIDOS else "revisao"
+    sessao = tutor_sessoes.obter_sessao(SESSOES_DB_PATH, req.sessao_id) if req.sessao_id else None
+    if sessao is None:
+        titulo_auto = (req.capitulo or "").strip() or (rascunho[:48] + ("..." if len(rascunho) > 48 else ""))
+        sessao = tutor_sessoes.criar_sessao(SESSOES_DB_PATH, req.capitulo, titulo_auto, modo)
+        sessao["turnos"] = []
+
+    turnos_anteriores = sessao.get("turnos", [])
+    historico_tutor = req.historico_tutor.strip()
+    if not historico_tutor and turnos_anteriores:
+        historico_tutor = tutor_sessoes.formatar_historico_sessao(
+            turnos_anteriores, max_chars=tutor_prompt.MAX_CHARS_HISTORICO
+        )
+
+    diff_resumo = ""
+    if turnos_anteriores:
+        ultimo_rascunho = turnos_anteriores[-1].get("rascunho", "")
+        diff_resumo = tutor_sessoes.resumir_diff_rascunho(ultimo_rascunho, rascunho)
+
+    trechos_iniciais = [
+        {
+            "arquivo": t.arquivo,
+            "caminho_relativo": t.caminho_relativo,
+            "categoria": t.categoria,
+            "pagina": t.pagina,
+            "texto": t.texto,
+            "score": t.score,
+            "codigo": t.codigo,
+            "titulo_artigo": t.titulo_artigo,
+        }
+        for t in req.trechos
+    ]
+    avisos_extras: list[str] = []
+    reaproveitou_sessao = False
+    if not trechos_iniciais and turnos_anteriores and req.auto_evidencias:
+        ultimo_turno = turnos_anteriores[-1]
+        novas_refs = _citacoes_ou_codigos(rascunho) - _citacoes_ou_codigos(ultimo_turno.get("rascunho", ""))
+        if not novas_refs:
+            reaproveitadas = _carregar_evidencias_salvas(ultimo_turno.get("evidencias", []))
+            if reaproveitadas:
+                trechos_usados = reaproveitadas
+                reaproveitou_sessao = True
+                avisos_extras.append(
+                    f"Reaproveitei {len(reaproveitadas)} evidência(s) desta sessão (0 GPU extra na busca)."
+                )
+    if not reaproveitou_sessao:
+        if req.auto_evidencias:
+            trechos_usados, avisos_extras = _buscar_evidencias_automaticas(rascunho, trechos_iniciais)
+        else:
+            trechos_usados = _enriquecer_trechos_com_caminho(trechos_iniciais)
+
+    evidencias_selecionadas = []
     try:
         prompt_sistema, prompt_usuario, avisos = tutor_prompt.montar_prompt_pre_banca(
             rascunho=rascunho,
-            capitulo=req.capitulo,
-            trechos=[{"arquivo": t.arquivo, "pagina": t.pagina, "texto": t.texto} for t in req.trechos],
+            capitulo=req.capitulo or sessao.get("capitulo", ""),
+            trechos=trechos_usados,
             resposta_aluno=req.resposta_aluno,
-            historico_tutor=req.historico_tutor,
+            historico_tutor=historico_tutor,
             perfil=tutor_prompt.carregar_perfil(VAULT_DIR),
+            diff_rascunho=diff_resumo,
+            modo=modo,
+            max_trechos=tutor_evidencias.MAX_EVIDENCIAS,
+            evidencias_selecionadas=evidencias_selecionadas,
+            avisos_evidencias=avisos_extras,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
 
-    registro = {"vault_dir": VAULT_DIR, "acao": "Tutor", "capitulo": req.capitulo,
-                "palavras": len(rascunho.split()), "alertas": avisos}
+    avisos = avisos_extras + avisos
+    return {
+        "sessao_id": int(sessao["id"]),
+        "modo": modo,
+        "rascunho": rascunho,
+        "capitulo": req.capitulo or sessao.get("capitulo", ""),
+        "resposta_aluno": req.resposta_aluno.strip(),
+        "diff_resumo": diff_resumo,
+        "evidencias_usadas": _evidencias_resumo(evidencias_selecionadas),
+        "prompt_sistema": prompt_sistema,
+        "prompt_usuario": prompt_usuario,
+        "avisos": avisos,
+    }
 
-    # Controle preventivo de autoria antes da chamada ao modelo.
+
+@app.post("/tese/pre-banca")
+def api_pre_banca(req: PreBancaReq):
+    prep = _preparar_chamada_tutor(req)
+    avisos = prep["avisos"]
+    registro = {
+        "vault_dir": VAULT_DIR,
+        "acao": f"Tutor ({prep['modo']})",
+        "capitulo": prep["capitulo"],
+        "palavras": len(prep["rascunho"].split()),
+        "alertas": avisos,
+    }
+
     if tutor_prompt.pede_escrita(avisos):
         tutor_prompt.registrar_uso(resultado="Recusado: proteção da autoria", modelo="nenhum", **registro)
-        return {"modelo": "nenhum (pedido recusado pela regra)", "avisos": avisos, "recusado": True,
-                "avaliacao": tutor_prompt.resposta_recusa(
-                    "o Tutor não escreve, não reescreve e não completa texto da qualificação, da tese ou dos artigos.")}
+        recusa = tutor_prompt.resposta_recusa(
+            "o Tutor não escreve, não reescreve e não completa texto da qualificação, da tese ou dos artigos."
+        )
+        tutor_sessoes.registrar_turno(
+            SESSOES_DB_PATH, prep["sessao_id"], prep["modo"], prep["rascunho"],
+            prep["resposta_aluno"], recusa, "nenhum (pedido recusado pela regra)",
+            avisos, prep["evidencias_usadas"], capitulo=prep["capitulo"],
+        )
+        return {
+            "sessao_id": prep["sessao_id"],
+            "modo": prep["modo"],
+            "modelo": "nenhum (pedido recusado pela regra)",
+            "avisos": avisos,
+            "recusado": True,
+            "diff_resumo": prep["diff_resumo"],
+            "evidencias_usadas": prep["evidencias_usadas"],
+            "avaliacao": recusa,
+        }
 
-    # Checagens feitas no código (estilo, frase sem fonte, citação no acervo): vão para a tela
-    # e para o modelo explicar; o modelo não decide se elas valem.
-    achados = _checar_texto(rascunho, usar_busca=False)
+    achados = _checar_texto(prep["rascunho"], usar_busca=False)
     avisos.extend(achados["avisos"])
-    if achados["avisos"]:
-        prompt_usuario += ("\n\nAchados do código no texto do aluno (explique cada um com a regra e uma pergunta; "
-                           "não reescreva a frase):\n" + "\n".join(f"- {a}" for a in achados["avisos"][:10]))
+    prompt_usuario = checagens_texto.anexar_ao_prompt(prep["prompt_sistema"], prep["prompt_usuario"], achados)
 
     info = detectar_modelos_ollama()
     if not info["ollama_online"]:
         raise HTTPException(status_code=503, detail="Ollama não está respondendo.")
 
     try:
-        resp = _post_gpu("pré-banca",
+        resp = _post_gpu(
+            "pré-banca",
             f"{OLLAMA_URL}/api/chat",
             json={
                 "model": info["llm_modelo"],
@@ -637,11 +861,14 @@ def api_pre_banca(req: PreBancaReq):
                 "think": False,
                 "keep_alive": "2m",
                 "messages": [
-                    {"role": "system", "content": prompt_sistema},
+                    {"role": "system", "content": prep["prompt_sistema"]},
                     {"role": "user", "content": prompt_usuario},
                 ],
-                "options": {"temperature": 0.2, "num_ctx": tutor_prompt.NUM_CTX,
-                            "num_predict": tutor_prompt.NUM_PREDICT},
+                "options": {
+                    "temperature": 0.2,
+                    "num_ctx": tutor_prompt.NUM_CTX,
+                    "num_predict": tutor_prompt.NUM_PREDICT,
+                },
             },
             timeout=300,
         )
@@ -649,12 +876,169 @@ def api_pre_banca(req: PreBancaReq):
         dados = resp.json()
         if dados.get("done_reason") == "length":
             avisos.append("A resposta do Tutor chegou no limite de tamanho e pode estar incompleta.")
-        tutor_prompt.registrar_uso(resultado="Análise feita (aponta e pergunta, sem escrever)",
-                                   modelo=info["llm_modelo"], **registro)
-        return {"modelo": info["llm_modelo"], "avaliacao": dados["message"]["content"], "avisos": avisos}
+        avaliacao = dados["message"]["content"]
+        tutor_prompt.registrar_uso(
+            resultado="Análise feita (aponta e pergunta, sem escrever)",
+            modelo=info["llm_modelo"],
+            **registro,
+        )
+        tutor_sessoes.registrar_turno(
+            SESSOES_DB_PATH, prep["sessao_id"], prep["modo"], prep["rascunho"],
+            prep["resposta_aluno"], avaliacao, info["llm_modelo"],
+            avisos, prep["evidencias_usadas"], capitulo=prep["capitulo"],
+        )
+        return {
+            "sessao_id": prep["sessao_id"],
+            "modo": prep["modo"],
+            "modelo": info["llm_modelo"],
+            "avaliacao": avaliacao,
+            "avisos": avisos,
+            "diff_resumo": prep["diff_resumo"],
+            "evidencias_usadas": prep["evidencias_usadas"],
+        }
     except Exception as exc:
         tutor_prompt.registrar_uso(resultado="Erro ao consultar o modelo", modelo=info["llm_modelo"], **registro)
         raise HTTPException(status_code=503, detail=f"Erro ao consultar {info['llm_modelo']}: {exc}")
+
+
+def _sse(evento: str, payload: dict) -> str:
+    return f"event: {evento}\ndata: {json.dumps(payload, ensure_ascii=False)}\n\n"
+
+
+@app.post("/tese/pre-banca/stream")
+def api_pre_banca_stream(req: PreBancaReq):
+    """Versão em streaming (SSE) do Tutor de Tese: envia tokens conforme a GPU gera."""
+    prep = _preparar_chamada_tutor(req)
+    avisos = prep["avisos"]
+    registro = {
+        "vault_dir": VAULT_DIR,
+        "acao": f"Tutor ({prep['modo']})",
+        "capitulo": prep["capitulo"],
+        "palavras": len(prep["rascunho"].split()),
+        "alertas": avisos,
+    }
+
+    if tutor_prompt.pede_escrita(avisos):
+        tutor_prompt.registrar_uso(resultado="Recusado: proteção da autoria", modelo="nenhum", **registro)
+        recusa = tutor_prompt.resposta_recusa(
+            "o Tutor não escreve, não reescreve e não completa texto da qualificação, da tese ou dos artigos."
+        )
+        tutor_sessoes.registrar_turno(
+            SESSOES_DB_PATH, prep["sessao_id"], prep["modo"], prep["rascunho"],
+            prep["resposta_aluno"], recusa, "nenhum (pedido recusado pela regra)",
+            avisos, prep["evidencias_usadas"], capitulo=prep["capitulo"],
+        )
+
+        def gen_recusa():
+            yield _sse("meta", {
+                "sessao_id": prep["sessao_id"],
+                "modo": prep["modo"],
+                "modelo": "nenhum (pedido recusado pela regra)",
+                "avisos": avisos,
+                "diff_resumo": prep["diff_resumo"],
+                "evidencias_usadas": prep["evidencias_usadas"],
+            })
+            yield _sse("done", {
+                "sessao_id": prep["sessao_id"],
+                "modo": prep["modo"],
+                "modelo": "nenhum (pedido recusado pela regra)",
+                "avisos": avisos,
+                "recusado": True,
+                "diff_resumo": prep["diff_resumo"],
+                "evidencias_usadas": prep["evidencias_usadas"],
+                "avaliacao": recusa,
+            })
+
+        return StreamingResponse(gen_recusa(), media_type="text/event-stream")
+
+    achados = _checar_texto(prep["rascunho"], usar_busca=False)
+    avisos.extend(achados["avisos"])
+    prompt_usuario = checagens_texto.anexar_ao_prompt(prep["prompt_sistema"], prep["prompt_usuario"], achados)
+
+    info = detectar_modelos_ollama()
+    if not info["ollama_online"]:
+        raise HTTPException(status_code=503, detail="Ollama não está respondendo.")
+
+    def gerar():
+        yield _sse("meta", {
+            "sessao_id": prep["sessao_id"],
+            "modo": prep["modo"],
+            "modelo": info["llm_modelo"],
+            "avisos": avisos,
+            "diff_resumo": prep["diff_resumo"],
+            "evidencias_usadas": prep["evidencias_usadas"],
+        })
+        partes: list[str] = []
+        done_reason = ""
+        try:
+            with reservar("pré-banca (stream)", GRANDE):
+                with requests.post(
+                    f"{OLLAMA_URL}/api/chat",
+                    json={
+                        "model": info["llm_modelo"],
+                        "stream": True,
+                        "think": False,
+                        "keep_alive": "2m",
+                        "messages": [
+                            {"role": "system", "content": prep["prompt_sistema"]},
+                            {"role": "user", "content": prompt_usuario},
+                        ],
+                        "options": {
+                            "temperature": 0.2,
+                            "num_ctx": tutor_prompt.NUM_CTX,
+                            "num_predict": tutor_prompt.NUM_PREDICT,
+                        },
+                    },
+                    stream=True,
+                    timeout=300,
+                ) as resp:
+                    resp.raise_for_status()
+                    for linha in resp.iter_lines(decode_unicode=True):
+                        if not linha:
+                            continue
+                        try:
+                            obj = json.loads(linha)
+                        except json.JSONDecodeError:
+                            continue
+                        pedaco = (obj.get("message") or {}).get("content", "")
+                        if pedaco:
+                            partes.append(pedaco)
+                            yield _sse("chunk", {"texto": pedaco})
+                        if obj.get("done"):
+                            done_reason = obj.get("done_reason") or ""
+                            break
+
+            if done_reason == "length":
+                avisos.append("A resposta do Tutor chegou no limite de tamanho e pode estar incompleta.")
+            avaliacao = "".join(partes)
+            tutor_prompt.registrar_uso(
+                resultado="Análise feita (aponta e pergunta, sem escrever)",
+                modelo=info["llm_modelo"],
+                **registro,
+            )
+            tutor_sessoes.registrar_turno(
+                SESSOES_DB_PATH, prep["sessao_id"], prep["modo"], prep["rascunho"],
+                prep["resposta_aluno"], avaliacao, info["llm_modelo"],
+                avisos, prep["evidencias_usadas"], capitulo=prep["capitulo"],
+            )
+            yield _sse("done", {
+                "sessao_id": prep["sessao_id"],
+                "modo": prep["modo"],
+                "modelo": info["llm_modelo"],
+                "avaliacao": avaliacao,
+                "avisos": avisos,
+                "diff_resumo": prep["diff_resumo"],
+                "evidencias_usadas": prep["evidencias_usadas"],
+            })
+        except Exception as exc:
+            tutor_prompt.registrar_uso(resultado="Erro ao consultar o modelo", modelo=info["llm_modelo"], **registro)
+            yield _sse("error", {"detail": f"Erro ao consultar {info['llm_modelo']}: {exc}"})
+
+    return StreamingResponse(
+        gerar(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
 
 
 @app.get("/tese/regras")

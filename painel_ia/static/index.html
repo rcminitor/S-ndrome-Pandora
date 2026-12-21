@@ -96,6 +96,51 @@
     .flex-1 { flex: 1; }
     .input-ideia { flex: 1; min-width: 260px; }
     .tutor-reply-row { margin-top: 10px; display: flex; gap: 8px; }
+    .sessao-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+      padding: 10px 12px; margin-bottom: 12px;
+      background: #0b1220; border: 1px solid var(--border); border-radius: 8px;
+    }
+    .tutor-cards { display: flex; flex-direction: column; gap: 10px; }
+    .tutor-sec-card {
+      background: #0f172a; border: 1px solid var(--border); border-left: 3px solid var(--accent);
+      border-radius: 8px; padding: 10px 12px;
+    }
+    .tutor-sec-card.sec-warn { border-left-color: var(--amber); }
+    .tutor-sec-card.sec-ok { border-left-color: var(--green); }
+    .tutor-sec-card.sec-banca { border-left-color: #a855f7; }
+    .tutor-sec-title {
+      font-weight: 700; color: var(--accent); margin-bottom: 6px; font-size: 0.92rem;
+    }
+    .tutor-sec-body { font-size: 0.9rem; white-space: pre-wrap; }
+    .tutor-check-item {
+      display: flex; align-items: flex-start; gap: 8px; margin: 4px 0; cursor: pointer;
+    }
+    .tutor-check-item input[type="checkbox"] { margin-top: 4px; padding: 0; }
+    .tutor-check-item.feito span { text-decoration: line-through; color: var(--muted); }
+    div.tutor-check-item { cursor: default; }
+    .tutor-progresso { font-size: 0.85rem; color: var(--amber); margin: 8px 0; }
+    .tutor-progresso.completo { color: var(--green); }
+    .pdf-cite-link {
+      display: inline-block; padding: 1px 6px; border-radius: 5px;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent); text-decoration: none; font-size: 0.84rem; font-weight: 600;
+    }
+    .pdf-cite-link:hover { background: rgba(56, 189, 248, 0.25); }
+    .diff-box {
+      background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.3);
+      border-radius: 8px; padding: 8px 10px; margin-bottom: 10px;
+      font-size: 0.84rem; white-space: pre-wrap; color: #bbf7d0;
+    }
+    .aviso-box {
+      background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 8px; padding: 8px 10px; margin-bottom: 10px;
+      font-size: 0.84rem; white-space: pre-wrap; color: #fde68a;
+    }
+    .evid-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .turno-hist-item {
+      border-top: 1px solid var(--border); padding: 8px 0; font-size: 0.84rem;
+    }
   </style>
 </head>
 <body>
@@ -166,6 +211,22 @@
         <p class="sub"><strong>Controle preventivo de integridade acadêmica.</strong> A redação dos artigos, da qualificação e da tese é exclusivamente sua. O Tutor orienta a revisão e explica os limites. Os bloqueios preventivos ficam no Registro automático do Painel IA e não comprovam infração. Remova dados pessoais e informações confidenciais antes de enviar.</p>
       </details>
       <div class="card">
+        <div class="sessao-bar">
+          <strong style="font-size:0.86rem; color:var(--accent);">Sessão:</strong>
+          <select id="selSessaoTutor" aria-label="Sessão salva do Tutor" onchange="selecionarSessaoTutor()" style="min-width:220px; flex:1;">
+            <option value="">Nova sessão (será salva automaticamente)</option>
+          </select>
+          <button class="secondary" type="button" onclick="novaSessaoTutor()">+ Nova sessão</button>
+          <button class="secondary" type="button" onclick="excluirSessaoAtual()">Excluir</button>
+          <select id="selModoTutor" aria-label="Modo pedagógico do Tutor" onchange="atualizarPlaceholderModo()">
+            <option value="revisao">Modo: Revisão em camadas</option>
+            <option value="roteiro">Modo: Roteiro antes de escrever</option>
+            <option value="banca">Modo: Arguição de banca</option>
+          </select>
+          <label class="chk-label" title="Busca automaticamente evidências no pandora_index.db além do dossiê anexado">
+            <input id="chkAutoEvidencias" type="checkbox" checked /> Buscar evidências automaticamente
+          </label>
+        </div>
         <div class="actions mt-0">
           <select id="selCapitulo" title="Selecione o capítulo de contexto" aria-label="Selecione o capítulo de contexto" onchange="carregarRoteiroCapitulo()">
             <option value="">Selecione o capítulo de contexto...</option>
@@ -175,7 +236,7 @@
         </div>
         <textarea id="rascunhoTese" placeholder="Escreva aqui o seu parágrafo, com suas palavras. O Tutor aponta os erros e faz perguntas; ele não escreve por você."></textarea>
         <div class="actions mb-0">
-          <button class="primary" onclick="revisarPreBanca()">2. Revisar estilo Banca + Perguntas (GPU)</button>
+          <button id="btnRevisarTutor" class="primary" onclick="revisarPreBanca()">2. Consultar Tutor (GPU + Streaming)</button>
           <button class="secondary" onclick="copiarDossieParaNuvem()">Copiar Rascunho + Evidências para Nuvem</button>
           <button class="secondary" onclick="checarTexto()">Checar estilo, frase sem fonte e citações (0 tokens)</button>
           <button class="secondary" onclick="portuguesRascunho()">Português: antes → depois (0 tokens)</button>
@@ -186,14 +247,18 @@
       <div class="grid">
         <div class="card">
           <div class="card-head"><strong>Dossiê de Evidências (Fichamentos + PDFs)</strong><span id="dossieEco" class="sub"></span></div>
-          <div id="dossieLista" class="sub">Clique em "1. Montar Dossiê" para puxar os trechos e páginas exatas que sustentam seu parágrafo.</div>
+          <div id="dossieLista" class="sub">Clique em "1. Montar Dossiê" para puxar os trechos e páginas exatas que sustentam seu parágrafo. Se "Buscar evidências automaticamente" estiver ligado, o Tutor também consulta o acervo sozinho.</div>
+          <details id="histSessaoWrap" style="margin-top:12px; display:none;">
+            <summary style="cursor:pointer; color:var(--accent); font-size:0.88rem;"><strong>Histórico desta sessão (<span id="histSessaoCount">0</span> turnos)</strong></summary>
+            <div id="histSessaoLista" style="margin-top:8px;"></div>
+          </details>
         </div>
         <div class="card">
           <div class="card-head"><strong>Tutor de Tese (qwen3:14b)</strong><span id="bancaModelo" class="sub"></span></div>
           <div id="bancaOutput" class="llm-output sub">O Tutor vai corrigir o português (com a regra de cada erro), apontar o que falta, trazer o olhar da banca e fazer perguntas antes de você avançar.</div>
           <div class="tutor-reply-row">
             <input id="respostaTutor" type="text" class="flex-1" placeholder="Responda às perguntas do Tutor para continuar a reflexão..." onkeydown="if(event.key==='Enter') responderTutor()" />
-            <button class="secondary" onclick="responderTutor()">Responder ao Tutor</button>
+            <button id="btnResponderTutor" class="secondary" onclick="responderTutor()">Responder ao Tutor</button>
           </div>
         </div>
       </div>
@@ -243,12 +308,173 @@
     let ultimosResultados = [];
     let dossieAtual = [];
     let ultimaAvaliacaoTutor = '';
+    let sessaoAtualId = null;
+    let ultimasEvidenciasUsadas = [];
+
+    function atualizarPlaceholderModo() {
+      const modo = document.getElementById('selModoTutor').value;
+      const ta = document.getElementById('rascunhoTese');
+      const btn = document.getElementById('btnRevisarTutor');
+      if (modo === 'roteiro') {
+        ta.placeholder = 'Descreva aqui a ideia da seção ou do parágrafo que você quer planejar (objetivo, hipótese, ponto principal). O Tutor monta o roteiro e faz perguntas sem escrever o texto.';
+        btn.textContent = '2. Montar Roteiro com o Tutor (GPU + Streaming)';
+      } else if (modo === 'banca') {
+        ta.placeholder = 'Cole o trecho, decisão metodológica ou resposta que você quer defender diante da banca de qualificação.';
+        btn.textContent = '2. Simular Arguição de Banca (GPU + Streaming)';
+      } else {
+        ta.placeholder = 'Escreva aqui o seu parágrafo, com suas palavras. O Tutor aponta os erros e faz perguntas; ele não escreve por você.';
+        btn.textContent = '2. Consultar Tutor (GPU + Streaming)';
+      }
+    }
+
+    function montarMapaEvidencias(evidencias) {
+      const mapa = {};
+      (evidencias || []).forEach(e => {
+        if (!e || !e.arquivo) return;
+        const arq = escapeHtml(String(e.arquivo)).toLowerCase();
+        const chave = `${arq}|${e.pagina}`;
+        if (Object.prototype.hasOwnProperty.call(mapa, chave) &&
+            mapa[chave]?.caminho_relativo !== e.caminho_relativo) mapa[chave] = null;
+        else if (!Object.prototype.hasOwnProperty.call(mapa, chave)) mapa[chave] = e;
+      });
+      return mapa;
+    }
+
+    function urlEvidencia(e) {
+      const url = String(e?.url_pdf || '');
+      return /^http:\/\/127\.0\.0\.1:8765\/pdf\?id=acervo%3A[^#]+#page=[1-9]\d*$/.test(url) ? url : '';
+    }
+
+    function linkarCitacoesPdf(textoHtml, evidencias) {
+      const mapa = montarMapaEvidencias(evidencias);
+      return textoHtml.replace(/\[([^\[\]|]+?)\s*\|\s*p\.?\s*(\d+)\]/gi, (match, arqRaw, pag) => {
+        const chave = `${arqRaw.trim().toLowerCase()}|${Number(pag)}`;
+        const url = urlEvidencia(mapa[chave]);
+        if (url) {
+          return `<a class="pdf-cite-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="Abrir PDF na página física ${pag}">${arqRaw.trim()} · p. ${pag} ↗</a>`;
+        }
+        return `<span class="pdf-cite-link">${arqRaw.trim()} · p. ${pag}</span>`;
+      });
+    }
+
+    function formatarTextoComLinks(texto, evidencias) {
+      let html = escapeHtml(texto || '');
+      html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      return linkarCitacoesPdf(html, evidencias);
+    }
+
+    function renderizarEvidenciasChips(evidencias) {
+      if (!evidencias || !evidencias.length) return '';
+      const chips = evidencias.map(e => {
+        const rotulo = `${e.codigo ? '#' + e.codigo + ' · ' : ''}${e.arquivo} (p. ${e.pagina})`;
+        const url = urlEvidencia(e);
+        if (url) {
+          return `<a class="pdf-cite-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="Abrir PDF na página física ${e.pagina}">${escapeHtml(rotulo)} ↗</a>`;
+        }
+        return `<span class="pdf-cite-link">${escapeHtml(rotulo)}</span>`;
+      }).join('');
+      return `<div class="evid-chips"><span class="sub" style="align-self:center;">Evidências usadas:</span>${chips}</div>`;
+    }
+
+    function extrairSecoesNumeradas(texto) {
+      const linhas = String(texto || '').split(/\r?\n/);
+      const secoes = [];
+      let atual = null;
+      const reCab = /^\s*(?:#{1,3}\s*)?(\d+)\.\s+\*\*(.+?)\*\*\s*:?(.*)$/;
+      for (const linha of linhas) {
+        const m = linha.match(reCab);
+        if (m) {
+          if (atual) secoes.push(atual);
+          atual = { num: m[1], titulo: m[2].trim(), linhas: m[3].trim() ? [m[3].trim()] : [] };
+        } else if (atual) {
+          atual.linhas.push(linha);
+        }
+      }
+      if (atual) secoes.push(atual);
+      return secoes;
+    }
+
+    // Ajuste = algo que ele corrige no próprio texto. Perguntas e objeções ele responde, não "marca".
+    const RE_SECAO_CHECKLIST = /portugu|falta|pergunta|obje|vulner|cuidado|integridade/i;
+    const RE_SECAO_RESPONDE = /pergunta|obje/i;
+
+    function renderizarCorpoSecao(titulo, corpo, evidencias, interativo) {
+      const linhas = corpo.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      if (!RE_SECAO_CHECKLIST.test(titulo) || linhas.length <= 1 || /^nenhum erro|^nada a apontar/i.test(linhas[0])) {
+        return `<div class="tutor-sec-body">${formatarTextoComLinks(corpo.trim(), evidencias)}</div>`;
+      }
+      const ajuste = !RE_SECAO_RESPONDE.test(titulo);
+      return linhas.map(l => {
+        const limpa = formatarTextoComLinks(l.replace(/^[-*•]\s+/, ''), evidencias);
+        // Durante o streaming o HTML é refeito a cada pedaço; caixa marcada nessa hora se perderia.
+        if (!interativo) return `<div class="tutor-check-item"><span>${limpa}</span></div>`;
+        return `<label class="tutor-check-item" ${ajuste ? 'data-ajuste="1"' : ''} onchange="marcarAjusteTutor(this)">
+          <input type="checkbox" />
+          <span>${limpa}</span>
+        </label>`;
+      }).join('');
+    }
+
+    function marcarAjusteTutor(label) {
+      label.classList.toggle('feito', label.querySelector('input').checked);
+      atualizarProgressoTutor();
+    }
+
+    function ajustesPendentesTutor() {
+      const todos = document.querySelectorAll('#bancaOutput .tutor-check-item[data-ajuste]');
+      const feitos = document.querySelectorAll('#bancaOutput .tutor-check-item[data-ajuste].feito');
+      return { total: todos.length, feitos: feitos.length };
+    }
+
+    function atualizarProgressoTutor() {
+      const el = document.getElementById('tutorProgresso');
+      if (!el) return;
+      const { total, feitos } = ajustesPendentesTutor();
+      el.textContent = `Ajustes feitos: ${feitos} de ${total}`;
+      el.classList.toggle('completo', total > 0 && feitos === total);
+    }
+
+    // Cartões por seção numerada; devolve '' se o texto ainda não tem seções reconhecíveis.
+    function renderizarCartoes(texto, evidencias, interativo) {
+      const secoes = extrairSecoesNumeradas(texto);
+      if (secoes.length < 2) return '';
+      return `<div class="tutor-cards">` + secoes.map(s => {
+        let cls = '';
+        if (/bom caminho|sustentou bem/i.test(s.titulo)) cls = 'sec-ok';
+        else if (/falta|integridade|vulner|cuidado/i.test(s.titulo)) cls = 'sec-warn';
+        else if (/banca|obje/i.test(s.titulo)) cls = 'sec-banca';
+        return `<div class="tutor-sec-card ${cls}">
+          <div class="tutor-sec-title">${escapeHtml(s.num)}. ${escapeHtml(s.titulo)}</div>
+          ${renderizarCorpoSecao(s.titulo, s.linhas.join('\n').trim(), evidencias, interativo)}
+        </div>`;
+      }).join('') + `</div>`;
+    }
 
     function mostrarTutor(data) {
-      ultimaAvaliacaoTutor = data.avaliacao;
-      const avisos = (data.avisos || []).map(a => '⚠ ' + a).join('\n');
-      document.getElementById('bancaModelo').textContent = data.modelo;
-      document.getElementById('bancaOutput').textContent = (avisos ? avisos + '\n\n' : '') + data.avaliacao;
+      ultimaAvaliacaoTutor = data.avaliacao || '';
+      ultimasEvidenciasUsadas = data.evidencias_usadas || [];
+      if (data.sessao_id) sessaoAtualId = data.sessao_id;
+      document.getElementById('bancaModelo').textContent =
+        (data.modelo || '') + (data.modo ? ` · modo ${data.modo}` : '');
+
+      const blocosTopo = [];
+      if (data.diff_resumo) {
+        blocosTopo.push(`<div class="diff-box"><strong>Evolução desde a versão anterior</strong>\n${escapeHtml(data.diff_resumo)}</div>`);
+      }
+      if (data.avisos && data.avisos.length) {
+        blocosTopo.push(`<div class="aviso-box">${data.avisos.map(a => '⚠ ' + escapeHtml(a)).join('\n')}</div>`);
+      }
+      if (ultimasEvidenciasUsadas.length) {
+        blocosTopo.push(renderizarEvidenciasChips(ultimasEvidenciasUsadas));
+      }
+
+      const cartoes = renderizarCartoes(ultimaAvaliacaoTutor, ultimasEvidenciasUsadas, true);
+      const corpoHtml = cartoes
+        || `<div class="tutor-sec-body">${formatarTextoComLinks(ultimaAvaliacaoTutor, ultimasEvidenciasUsadas)}</div>`;
+
+      document.getElementById('bancaOutput').innerHTML =
+        blocosTopo.join('') + (cartoes ? '<div id="tutorProgresso" class="tutor-progresso"></div>' : '') + corpoHtml;
+      atualizarProgressoTutor();
     }
     let abntProntasCache = [];
 
@@ -536,43 +762,221 @@
       if (d.aprendidos.length) alert('Glossário aprendeu: ' + d.aprendidos.join('; '));
     }
 
-    async function revisarPreBanca() {
-      const rascunho = document.getElementById('rascunhoTese').value.trim();
-      if (!rascunho) return alert('Escreva ou cole um parágrafo para revisar.');
-      const capitulo = document.getElementById('selCapitulo').value;
-      document.getElementById('bancaOutput').textContent = 'Tutor analisando seu texto na GPU...';
-      const resp = await fetch('/tese/pre-banca', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ capitulo, rascunho, trechos: dossieAtual })
-      });
-      const data = await resp.json();
-      if (!resp.ok) {
-        document.getElementById('bancaOutput').textContent = 'Erro: ' + data.detail;
+    async function carregarSessoesTutor(selecionarId) {
+      try {
+        const r = await fetch('/tese/sessoes');
+        const d = await r.json();
+        const sel = document.getElementById('selSessaoTutor');
+        const atual = selecionarId !== undefined ? selecionarId : sessaoAtualId;
+        sel.innerHTML = '<option value="">Nova sessão (será salva automaticamente)</option>';
+        (d.sessoes || []).forEach(s => {
+          const opt = document.createElement('option');
+          opt.value = String(s.id);
+          opt.textContent = `#${s.id} · ${s.titulo} (${s.total_turnos} turno${s.total_turnos === 1 ? '' : 's'})`;
+          sel.appendChild(opt);
+        });
+        if (atual) sel.value = String(atual);
+      } catch (e) { /* servidor offline */ }
+    }
+
+    function renderizarHistoricoSessao(turnos) {
+      const wrap = document.getElementById('histSessaoWrap');
+      const count = document.getElementById('histSessaoCount');
+      const lista = document.getElementById('histSessaoLista');
+      if (!turnos || !turnos.length) {
+        wrap.style.display = 'none';
         return;
       }
-      mostrarTutor(data);
+      wrap.style.display = 'block';
+      count.textContent = String(turnos.length);
+      lista.innerHTML = turnos.map((t, idx) => `
+        <div class="turno-hist-item">
+          <div><strong style="color:var(--accent);">Turno ${idx + 1}</strong> · <span class="sub">${escapeHtml(t.criado_em)} · modo ${escapeHtml(t.modo)}</span></div>
+          ${t.resposta_aluno ? `<div><em>Sua resposta:</em> ${escapeHtml(t.resposta_aluno)}</div>` : ''}
+          <div class="sub" style="margin-top:2px;">Rascunho (${(t.rascunho || '').split(/\s+/).filter(Boolean).length} palavras): ${escapeHtml((t.rascunho || '').slice(0, 140))}${(t.rascunho || '').length > 140 ? '...' : ''}</div>
+        </div>
+      `).join('');
+    }
+
+    async function selecionarSessaoTutor() {
+      const val = document.getElementById('selSessaoTutor').value;
+      if (!val) {
+        sessaoAtualId = null;
+        ultimaAvaliacaoTutor = '';
+        renderizarHistoricoSessao([]);
+        return;
+      }
+      try {
+        const r = await fetch(`/tese/sessoes/${encodeURIComponent(val)}`);
+        if (!r.ok) return;
+        const s = await r.json();
+        sessaoAtualId = s.id;
+        if (s.modo) {
+          document.getElementById('selModoTutor').value = s.modo;
+          atualizarPlaceholderModo();
+        }
+        if (s.capitulo) {
+          const selCap = document.getElementById('selCapitulo');
+          if ([...selCap.options].some(o => o.value === s.capitulo)) selCap.value = s.capitulo;
+        }
+        renderizarHistoricoSessao(s.turnos || []);
+        if (s.turnos && s.turnos.length) {
+          const ult = s.turnos[s.turnos.length - 1];
+          document.getElementById('rascunhoTese').value = ult.rascunho || '';
+          mostrarTutor({
+            sessao_id: s.id,
+            modo: ult.modo,
+            modelo: ult.modelo,
+            avisos: ult.avisos || [],
+            evidencias_usadas: ult.evidencias || [],
+            avaliacao: ult.avaliacao_tutor || '',
+          });
+        }
+      } catch (e) { /* falha ao carregar sessão */ }
+    }
+
+    async function novaSessaoTutor() {
+      sessaoAtualId = null;
+      ultimaAvaliacaoTutor = '';
+      ultimasEvidenciasUsadas = [];
+      document.getElementById('selSessaoTutor').value = '';
+      document.getElementById('bancaModelo').textContent = '';
+      document.getElementById('bancaOutput').textContent = 'Nova sessão iniciada. Escreva seu texto ou ideia e clique em Consultar Tutor.';
+      renderizarHistoricoSessao([]);
+    }
+
+    async function excluirSessaoAtual() {
+      if (!sessaoAtualId) return alert('Selecione uma sessão salva para excluir.');
+      if (!confirm(`Excluir a sessão #${sessaoAtualId} do histórico local?`)) return;
+      const r = await fetch(`/tese/sessoes/${sessaoAtualId}`, { method: 'DELETE' });
+      if (!r.ok) return alert('Não consegui excluir a sessão.');
+      await novaSessaoTutor();
+      await carregarSessoesTutor();
+    }
+
+    async function executarTutorStream(payload) {
+      const btnRev = document.getElementById('btnRevisarTutor');
+      const btnResp = document.getElementById('btnResponderTutor');
+      const out = document.getElementById('bancaOutput');
+      btnRev.disabled = true;
+      btnResp.disabled = true;
+      out.textContent = 'Conectando ao Tutor na GPU e buscando evidências...';
+
+      let metaAtual = { avisos: [], evidencias_usadas: [], diff_resumo: '', modelo: '', modo: payload.modo };
+      let acumulado = '';
+      let recebeuDone = false;
+
+      const renderStreamParcial = () => {
+        const topo = [];
+        if (metaAtual.diff_resumo) {
+          topo.push(`<div class="diff-box"><strong>Evolução desde a versão anterior</strong>\n${escapeHtml(metaAtual.diff_resumo)}</div>`);
+        }
+        if (metaAtual.avisos && metaAtual.avisos.length) {
+          topo.push(`<div class="aviso-box">${metaAtual.avisos.map(a => '⚠ ' + escapeHtml(a)).join('\n')}</div>`);
+        }
+        if (metaAtual.evidencias_usadas && metaAtual.evidencias_usadas.length) {
+          topo.push(renderizarEvidenciasChips(metaAtual.evidencias_usadas));
+        }
+        const cartoes = renderizarCartoes(acumulado, metaAtual.evidencias_usadas, false);
+        out.innerHTML = topo.join('') + (cartoes
+          || `<div class="tutor-sec-body">${escapeHtml(acumulado || 'Gerando resposta na GPU...')}</div>`);
+      };
+
+      try {
+        const resp = await fetch('/tese/pre-banca/stream', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!resp.ok) {
+          let detalhe = resp.statusText;
+          try { detalhe = (await resp.json()).detail || detalhe; } catch (e) {}
+          out.textContent = 'Erro: ' + detalhe;
+          return false;
+        }
+        const reader = resp.body.getReader();
+        const decoder = new TextDecoder('utf-8');
+        let buffer = '';
+
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const blocos = buffer.split('\n\n');
+          buffer = blocos.pop() || '';
+          for (const bloco of blocos) {
+            let evento = 'message';
+            let dadosStr = '';
+            bloco.split('\n').forEach(l => {
+              if (l.startsWith('event:')) evento = l.slice(6).trim();
+              else if (l.startsWith('data:')) dadosStr += l.slice(5).trim();
+            });
+            if (!dadosStr) continue;
+            let dados;
+            try { dados = JSON.parse(dadosStr); } catch (e) { continue; }
+            if (evento === 'meta') {
+              metaAtual = dados;
+              if (dados.sessao_id) sessaoAtualId = dados.sessao_id;
+              document.getElementById('bancaModelo').textContent = (dados.modelo || '') + (dados.modo ? ` · modo ${dados.modo}` : '');
+              renderStreamParcial();
+            } else if (evento === 'chunk') {
+              acumulado += dados.texto || '';
+              renderStreamParcial();
+            } else if (evento === 'done') {
+              recebeuDone = true;
+              mostrarTutor(dados);
+            } else if (evento === 'error') {
+              out.textContent = 'Erro: ' + (dados.detail || 'Falha durante a geração.');
+              return false;
+            }
+          }
+        }
+        if (!recebeuDone && acumulado) {
+          mostrarTutor({ ...metaAtual, avaliacao: acumulado });
+        }
+        await carregarSessoesTutor(sessaoAtualId);
+        if (sessaoAtualId) {
+          try {
+            const rs = await fetch(`/tese/sessoes/${sessaoAtualId}`);
+            if (rs.ok) renderizarHistoricoSessao((await rs.json()).turnos || []);
+          } catch (e) {}
+        }
+        return true;
+      } catch (e) {
+        out.textContent = 'Erro de conexão com o Tutor: ' + e.message;
+        return false;
+      } finally {
+        btnRev.disabled = false;
+        btnResp.disabled = false;
+      }
+    }
+
+    async function revisarPreBanca() {
+      const rascunho = document.getElementById('rascunhoTese').value.trim();
+      if (!rascunho) return alert('Escreva ou cole um parágrafo ou ideia para o Tutor.');
+      const { total, feitos } = ajustesPendentesTutor();
+      if (feitos < total && !confirm(`Você marcou ${feitos} de ${total} ajustes da última resposta. Enviar a nova versão assim mesmo?`)) return;
+      const capitulo = document.getElementById('selCapitulo').value;
+      const modo = document.getElementById('selModoTutor').value;
+      const auto_evidencias = document.getElementById('chkAutoEvidencias').checked;
+      await executarTutorStream({
+        capitulo, rascunho, trechos: dossieAtual,
+        sessao_id: sessaoAtualId, modo, auto_evidencias,
+      });
     }
 
     async function responderTutor() {
       const rascunho = document.getElementById('rascunhoTese').value.trim();
       const resposta_aluno = document.getElementById('respostaTutor').value.trim();
-      const historico_tutor = ultimaAvaliacaoTutor;
       if (!rascunho || !resposta_aluno) return alert('Escreva o parágrafo e sua resposta ao Tutor.');
       const capitulo = document.getElementById('selCapitulo').value;
-      document.getElementById('bancaOutput').textContent = 'Tutor avaliando sua resposta na GPU...';
-      const resp = await fetch('/tese/pre-banca', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ capitulo, rascunho, resposta_aluno, historico_tutor, trechos: dossieAtual })
+      const modo = document.getElementById('selModoTutor').value;
+      const auto_evidencias = document.getElementById('chkAutoEvidencias').checked;
+      const ok = await executarTutorStream({
+        capitulo, rascunho, resposta_aluno, historico_tutor: ultimaAvaliacaoTutor,
+        trechos: dossieAtual, sessao_id: sessaoAtualId, modo, auto_evidencias,
       });
-      const data = await resp.json();
-      if (!resp.ok) {
-        document.getElementById('bancaOutput').textContent = 'Erro: ' + data.detail;
-        return;
-      }
-      document.getElementById('respostaTutor').value = '';
-      mostrarTutor(data);
+      if (ok) document.getElementById('respostaTutor').value = '';
     }
 
     async function copiarDossieParaNuvem() {
@@ -716,6 +1120,8 @@
     carregarCapitulos();
     carregarRegras();
     carregarFichamentos();
+    carregarSessoesTutor();
+    atualizarPlaceholderModo();
   </script>
 </body>
 </html>
