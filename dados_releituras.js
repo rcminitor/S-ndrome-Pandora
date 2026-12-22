@@ -321,6 +321,92 @@ window.DADOS_RELEITURAS = {
    "nao_confirmado": [
     "Número do fascículo da revista: não consta no PDF."
    ]
+  },
+  {
+   "codigo": "17",
+   "data": "2026-12-22",
+   "agente": "Claude Code (Anthropic), sessão na nuvem",
+   "paginas_pdf_lidas": "1–18",
+   "mapa_paginas": "impressa = PDF + 0",
+   "pdf_sha256": "a850eb57b4f2c733ac59cb854e84c3d3d3705b2db13ec86c6d4552946b5d08f2",
+   "achados": [
+    {
+     "texto": "Erro na Figura 1: para a Coreia aparece 77/107 (66,4%), mas 77/107 dá 72%. O número certo é 71/107, conforme o fichamento de Kim et al. (2018), que está no acervo. O percentual do texto (p. 2) está correto; o numerador da figura, não.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "texto": "A revisão diz que o risco de FIC é maior entre 2 e 7 anos e cita Lekcharoensuk et al. (2001). O resumo desse estudo (PubMed, DOI 10.2460/javma.2001.218.1429) dá outra faixa para a doença idiopática: de 4 a menos de 10 anos. A faixa de 2 a menos de 7 anos é de tampões uretrais e outras causas.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "texto": "A revisão afirma que já se relatou serotonina aumentada em gatos com FIC e cita Ikeda et al. (2018). O texto desse estudo (DOI 10.5213/inj.1836276.138) não mediu serotonina nos gatos: testou tiras de bexiga (7 gatos com FIC e 4 controles) e trata o aumento como hipótese.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "texto": "Tensão que a revisão não discute: na p. 4 a serotonina aparece como parte do problema na bexiga; na p. 8, aumentar a serotonina é a justificativa da amitriptilina. Ikeda et al. (2018) alertam que aumentar a serotonina pode não aliviar os sinais da bexiga.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "texto": "A frase de que mais de 70% sobreviveriam e até passariam de 10 anos não corresponde à fonte. No resumo de Eggertsdóttir et al. (2021) (PubMed, DOI 10.1177/1098612X21990302), só 6 de 50 gatos (12%) estavam vivos na entrevista. Os cerca de 70% somam gatos sem recidiva, com poucas recidivas, ainda vivos ou eutanasiados por outra causa.",
+     "pagina_pdf": 12,
+     "pagina_impressa": "12"
+    },
+    {
+     "texto": "No ensaio da glucosamina, a revisão atribui a melhora dos dois grupos a forte efeito placebo. Os autores do ensaio dão outra explicação no resumo: 36 de 40 tutores (90%) passaram a dar mais ração úmida, e a urina ficou menos concentrada (PubMed, DOI 10.1016/j.jfms.2003.09.007). É fator de confusão, não só placebo.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "texto": "Feliway: o resultado sem diferença estatística é atribuído à ref. 160, que é o ensaio da glucosamina. O piloto do feromônio é a ref. 159, citada logo antes como tendência favorável. É um só estudo, com 9 gatos que terminaram e sem diferença significativa (PubMed, DOI 10.1016/j.jfms.2004.01.006).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "texto": "No piloto com glicosaminoglicanos na bexiga, a revisão diz que não houve diferença em recidivas. O resumo mostra 0 de 9 tratados contra 3 de 7 com placebo reobstruídos, P = 0,06 (PubMed, DOI 10.1177/1098612X13510918). Não prova efeito, mas é inconclusivo, e não igual.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "texto": "Pentosano: a ref. 172 é citada como infusão na bexiga, mas o resumo descreve injeção subcutânea em gatos sem obstrução. Esse ensaio teve recidiva de 6 em 18 (33%) em 12 meses, número que ficou fora da seção de prognóstico da p. 11 (PubMed, DOI 10.1016/j.jfms.2008.09.003).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "texto": "Contradição sobre o curso da doença: na p. 2, 80% a 90% dos casos não obstrutivos seriam episódio único; na p. 11, a recidiva chega a 52% a 65%. O primeiro número vem de um resumo de congresso de 2010 (ref. 27). Não use os dois juntos sem explicar população e seguimento.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "11"
+    },
+    {
+     "texto": "Os biomarcadores recebem três versões: não testados em estudos clínicos (resumo, p. 1), com dúvidas ainda abertas (p. 7) e não sensíveis nem específicos o bastante (p. 12). O que o texto sustenta é que sensibilidade e especificidade não foram medidas, o que é diferente de serem baixas.",
+     "pagina_pdf": 12,
+     "pagina_impressa": "12"
+    },
+    {
+     "texto": "A revisão diz que, havendo piúria, pode-se diagnosticar infecção urinária. Piúria indica inflamação; a infecção se confirma pela cultura, que o mesmo parágrafo recomenda. Isso importa para o rótulo de FIC num banco de dados para IA.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "texto": "Segundo a revisão, a dieta com ômega-3 e antioxidantes reduziu sangue, dor e esforço ao urinar, mas não a frequência nem a urina fora da caixa. Um desfecho baseado só em idas à caixa poderia não captar essa melhora. É ponto a prever no desenho com sensores.",
+     "pagina_pdf": 10,
+     "pagina_impressa": "10"
+    },
+    {
+     "texto": "Pendência resolvida: o ensaio duplo-cego da prednisolona não é a ref. 145. É outro artigo de Osborne et al. (1996), na mesma revista: v. 26, n. 3, p. 563-569 (PubMed, DOI 10.1016/s0195-5616(96)50085-9).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    }
+   ],
+   "nao_confirmado": [
+    "Recidiva de 52% atribuída a Eggertsdóttir et al. (2021), p. 11: o resumo soma 24 de 50 gatos (48%, conta minha). Conferir no texto completo.",
+    "Período de 1964 a 1973 dado na Figura 1 para o estudo americano de 2001: o resumo não informa o período.",
+    "Os 12 gatos e a dose de prednisolona (p. 7): não constam do resumo do ensaio.",
+    "As fontes de 2001, 2004, 2009, 2014 e 2021 foram conferidas só pelo resumo no PubMed; abrir o texto completo antes de citar."
+   ]
   }
  ]
 };
