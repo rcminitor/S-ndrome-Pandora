@@ -47,8 +47,26 @@ class EvidenciasTest(unittest.TestCase):
         itens, _ = self.buscar('O ambiente produz estresse (Buffington, 2014).', anexos)
         self.assertGreater(len(itens), 4)
         self.assertEqual({t['codigo'] for t in itens[4:]}, {'51'})
-        self.assertEqual(itens[4]['categoria'], 'Fichamento')
+        self.assertEqual(itens[4]['categoria'], 'PDF')
+        self.assertTrue(any(t['categoria'] == 'Fichamento' for t in itens[4:]))
         self.assertTrue(any(te.url_pdf(t).endswith('#page=7') for t in itens))
+
+    def test_prefere_pdf_corpo_sobre_pagina_de_referencias(self):
+        with sqlite3.connect(self.db) as c:
+            c.execute(
+                'INSERT INTO chunks VALUES(?,?,?,?,?)',
+                (99, 1, 10,
+                 'References\n1. Buffington et al. 2011; 13:120-125. 2. Stella et al. 2011; 238:67-73. '
+                 '3. Westropp et al. 2006; 67:731-736. 4. Cameron et al. 2004; estresse e ambiente.',
+                 np.array([1, 0], dtype=np.float32).tobytes()),
+            )
+        c.close()
+        itens, _ = self.buscar('O ambiente produz estresse (Buffington, 2014).')
+        pdfs = [t for t in itens if t['categoria'] == 'PDF']
+        self.assertEqual(pdfs[0]['pagina'], 7)
+        sistema, _, _ = tp.montar_prompt_pre_banca('Texto.', trechos=itens)
+        self.assertIn('prefira citar o PDF original', sistema)
+        self.assertIn('Não peça ao Romulo para localizar', sistema)
 
     def test_codigo_exato_nao_confunde_numeros_amostra(self):
         itens, _ = self.buscar('Foram 53 animais com estresse #51.')

@@ -21,6 +21,18 @@ def caminho(texto):
     return str(texto or "").replace("\\", "/").split("|")[0].strip()
 
 
+def _parece_referencias(texto: str) -> bool:
+    """Detecta páginas/trechos que são apenas lista de referências bibliográficas."""
+    t = (texto or "").strip()
+    if not t:
+        return False
+    if re.match(r"^(references|refer[êe]ncias|bibliography)\b", t, re.I):
+        return True
+    anos = len(re.findall(r"\b(?:19|20)\d{2}[a-z]?\b", t))
+    dois_ou_pags = len(re.findall(r"\b(?:doi:|pp?\.\s*\d+|\d+\s*:\s*\d+[–-]\d+|et\s+al\.)", t, re.I))
+    return anos >= 4 and dois_ou_pags >= 3
+
+
 def url_pdf(item):
     """Só páginas físicas recuperadas de PDF; nunca a página sintética do Markdown."""
     rel = caminho(item.get("caminho_relativo"))
@@ -122,12 +134,13 @@ def recuperar(texto, anexados, db_path, fontes, embedding, limite=MAX_EVIDENCIAS
                 comuns = len(termos & termos_itens[i])
                 if not comuns and scores[i] < 0.35:
                     continue
-                # Referência confirmada não significa que o fichamento foi conferido.
+                # Prioriza o PDF original (página física citável) sobre nota derivada (fichamento).
                 fonte = fontes.get(str(item["codigo"]).upper(), {})
                 conferido = (item["categoria"] == "Fichamento" and item["procedencia"] == "✔️"
                              and fonte.get("status") == "fichamento concluido")
-                prioridade = 2 if conferido else 1 if item["categoria"] == "PDF" else 0
-                candidatos.append((prioridade, scores[i] + min(comuns, 10) / 50, i))
+                prioridade = 2 if item["categoria"] == "PDF" else 1 if conferido else 0
+                penalidade_ref = 0.35 if (item["categoria"] == "PDF" and _parece_referencias(item["texto"])) else 0.0
+                candidatos.append((prioridade, scores[i] + min(comuns, 10) / 50 - penalidade_ref, i))
             candidatos.sort(reverse=True)
             # Uma página original e um fichamento por obra/afirmação, quando disponíveis.
             selecionados, categorias = [], set()
