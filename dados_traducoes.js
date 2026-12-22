@@ -968,6 +968,31 @@ window.DADOS_TRADUCOES = {
    "pasta": "PDF/Artigo 3 US",
    "nome": "A_23-J-per-Frame_All-on-Chip_TinyML_U-Net_Processor_for_Real-Time_Autonomous_Image_Segmentation_in_Miniaturized_Ultrasound_Devices",
    "traducao": "11Lq1MxhS4nTd2e9lk8EEgLBnvllsv9Yo"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Robust_and_Label-Efficient_Adrenal_Gland_Segmentation_in_Abdominal_CT",
+   "traducao": "1BMVVR9j6TmeUVrkaDmIlcYKmD6Zf4TcA"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "qt7hd8g739",
+   "traducao": "15wJV4YMrKhX3zyJRfJoVn6cl_djiEHqq"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Training-Free_Breast_Ultrasound_Image_Segmentation_With_Retrieval-Based_SAM2",
+   "traducao": "1hPuVx-S_s7Jwv1j1aSauTdl4A-r1zBA4"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "TransUNet--Rethinking-the-U-Net-architecture-design-for-med_2024_Medical-Ima",
+   "traducao": "1IdMTdsDg4Xcnn42jLXYJWfRRiINqLWyK"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "A foundational medical ultrasound segmentation model with",
+   "traducao": "1IrZcHAfNPxq4EVzfPTfmNRgLge4VH_wg"
   }
  ]
 };
