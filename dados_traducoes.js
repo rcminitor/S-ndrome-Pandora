@@ -858,6 +858,146 @@ window.DADOS_TRADUCOES = {
    "pasta": "PDF/Artigo 3 US",
    "nome": "SegProtoNet",
    "traducao": "1NC4ATui4T2BROZQrNYs0SOPY5ZnZvr7a"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "10.1177_1098612X14522049",
+   "traducao": "1rtEkRAfECypWQa_r4bavbDbSGlvrpuUm"
+  },
+  {
+   "pasta": "PDF/Síndrome CIF",
+   "nome": "N95_Herron_2010_Feline_inappropriate_elimination",
+   "traducao": "1Gu199NahmEM7r-istFLHwC_wd1zKqfRg"
+  },
+  {
+   "pasta": "PDF/Síndrome CIF",
+   "nome": "N96_Frank_1999_Urine_spraying_pheromone",
+   "traducao": "1zI_W7fMCv2_dzfr7RNLC-WLAaOkanxdu"
+  },
+  {
+   "pasta": "PDF/Síndrome CIF",
+   "nome": "N97_McCune_1995_Paternity_early_socialisation_cats",
+   "traducao": "1I0ds6autgadY_Vgb0ABrBmtmau5-HBvV"
+  },
+  {
+   "pasta": "PDF/Síndrome CIF",
+   "nome": "N98_Bain_2014_Feline_aggression_family_members",
+   "traducao": "1w6hJNlQUtT7rhhLTWfcCI3phP5nahFTN"
+  },
+  {
+   "pasta": "PDF/Síndrome CIF",
+   "nome": "N99_McKeown_1988_Aggression_feline_housemates",
+   "traducao": "1CGEttpk4B1ctNZlTpovsjs_Zrn9dwyul"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Automated_Pleuritis_Diagnosis_in_Cats_Using_AI_on_AWS_Cloud",
+   "traducao": "19KHcwKRArOenXY5rqMIFkNXsBaUrF9zc"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "FS-SAM_Lightweight_Cross-Domain_Few-Shot_Segmentation_for_Breast_Ultrasound_Image",
+   "traducao": "1zsRK_xyxFk3R4tCSWDY2sbhtGRBJUNaJ"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "ISBI26_PINN4UsSegmentation",
+   "traducao": "1RKzxgYsrU9-u37IuTTmH9NIEbmHcN0ko"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Mamba based anisotropic diffusion model for",
+   "traducao": "1Qio-CAsTNepMRFmdtKhbnG3eK7W7PhXV"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "GCAESeg--Grouped-Channel-Attention-Enhanced-network-for-_2025_Pattern-Recogn",
+   "traducao": "17hP7JhdzRsZ_vfgGkvfMaIPJ-fDvAExi"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "A-wall-tracking-method-to-estimate-ejection-fraction-from-th_2025_WFUMB-Ultr",
+   "traducao": "14ZR1B2bNrkjUGhujJt2bv_1FY4fLsjX3"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "ASMUS_005",
+   "traducao": "1MAs9pFlAvCzG_r1H1aTCgxXzVW5kRS9b"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "PSF-SRDN_Point_Spread_Function-Aware_Speckle_Reducing_Diffusion_Network",
+   "traducao": "1r8Lw5OF8JlfTgEolZuiNB6G43FTWpxq9"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "MSL-Net--A-lightweight-self-supervised-multi-task-framework-fo_2025_Internet",
+   "traducao": "1W3oySzIu45v1vkbV2Y9cOZ9mUKyzZAnN"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "mathematics-13-02553-v2",
+   "traducao": "1pMyrRcQEbiiyD4iCyngpAiW3QC2aXpYn"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "MCBL-UNet_A_Hybrid_Mamba-CNN_Boundary_Enhanced_Light-weight_UNet_for_Placenta_Ultrasound_Image_Segmentation",
+   "traducao": "1RU3GYjAGGLCvHJvlKJS8acbXWYnFtF5h"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "1-s2.0-S1746809426017386-main",
+   "traducao": "1K3esd85oSe4Aj9vXHDTLQFGrNTWRffbV"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "1-s2.0-S0169260726003068-main",
+   "traducao": "1VUVsT8FNQgWyIXC-Kz4pC-DRdavGowP3"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "1-s2.0-S156849462500849X-main",
+   "traducao": "1e3fZsIJvaAP49hLzJdccdrFmLJ-IcK_9"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "1-s2.0-S1746809426016332-main",
+   "traducao": "1-CIufLYMsvN7RTkJKI5TBeugGZZ3hnG4"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "A_23-J-per-Frame_All-on-Chip_TinyML_U-Net_Processor_for_Real-Time_Autonomous_Image_Segmentation_in_Miniaturized_Ultrasound_Devices",
+   "traducao": "11Lq1MxhS4nTd2e9lk8EEgLBnvllsv9Yo"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Robust_and_Label-Efficient_Adrenal_Gland_Segmentation_in_Abdominal_CT",
+   "traducao": "1BMVVR9j6TmeUVrkaDmIlcYKmD6Zf4TcA"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "qt7hd8g739",
+   "traducao": "15wJV4YMrKhX3zyJRfJoVn6cl_djiEHqq"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Training-Free_Breast_Ultrasound_Image_Segmentation_With_Retrieval-Based_SAM2",
+   "traducao": "1hPuVx-S_s7Jwv1j1aSauTdl4A-r1zBA4"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "TransUNet--Rethinking-the-U-Net-architecture-design-for-med_2024_Medical-Ima",
+   "traducao": "1IdMTdsDg4Xcnn42jLXYJWfRRiINqLWyK"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "A foundational medical ultrasound segmentation model with",
+   "traducao": "1IrZcHAfNPxq4EVzfPTfmNRgLge4VH_wg"
+  },
+  {
+   "pasta": "PDF/Síndrome CIF",
+   "nome": "N100_Hawkins_Thesis_Stress_enrichment_shelter_cats",
+   "traducao": "1RjImM_ODxFvQYT87imVhQC_B4tspUe9I"
   }
  ]
 };
