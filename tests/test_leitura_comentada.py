@@ -57,6 +57,32 @@ class TestLeituraComentada(unittest.TestCase):
             self.assertIn("Preparação, não texto da tese", nota)
             self.assertIn("(p. 1 do PDF)", nota)
 
+    def test_releituras_ligadas_ao_acervo_com_paginas_validas(self):
+        comentada = {str(i["codigo"]): i for i in lc._carregar_js(RAIZ / "dados_leitura_comentada.js")["itens"]}
+        itens = lc._carregar_js(RAIZ / "dados_releituras.js")["itens"]
+        codigos = [str(r["codigo"]) for r in itens]
+        self.assertEqual(len(codigos), len(set(codigos)))
+        for r in itens:
+            self.assertIn(r["codigo"], comentada)
+            self.assertTrue(lc.data_br(r["data"]), r["codigo"])
+            total = comentada[r["codigo"]]["paginas_pdf"]
+            if r.get("fonte_lida"):  # leu outra versão: não pode declarar páginas lidas nem hash do PDF
+                self.assertRegex(r["fonte_sha256"], r"^[0-9a-f]{64}$")
+                self.assertNotIn("paginas_pdf_lidas", r)
+                self.assertNotIn("pdf_sha256", r)
+            else:
+                self.assertRegex(r["pdf_sha256"], r"^[0-9a-f]{64}$")
+                self.assertEqual(r["paginas_pdf_lidas"], f"1–{total}")
+            soma = int(r["mapa_paginas"].rsplit("+", 1)[1])
+            self.assertTrue(r["achados"])
+            for a in r["achados"]:
+                self.assertTrue(lc._pagina_ok(a["pagina_pdf"], total), (r["codigo"], a))
+                self.assertEqual(int(a["pagina_impressa"]), a["pagina_pdf"] + soma, (r["codigo"], a))
+        html = (RAIZ / "index.html").read_text(encoding="utf-8")
+        dados = html.index('src="dados_releituras.js?v=')
+        self.assertLess(dados, html.index('src="estudo_agentes.js?v='))
+        self.assertLess(dados, html.index('src="leitura_comentada.js?v='))
+
     def test_site_nao_carrega_texto_de_pdf(self):
         """O arquivo público só leva comentários: nada de PDF nem de texto extraído."""
         js = RAIZ / "dados_leitura_comentada.js"
