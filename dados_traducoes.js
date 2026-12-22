@@ -1,7 +1,7 @@
 // Traduções dos artigos em inglês (PDFs no Google Drive do Romulo, pasta privada "Traduções").
 // Só nomes e IDs do Drive: o texto dos artigos NÃO vai para este repositório público.
 window.DADOS_TRADUCOES = {
- "atualizado": "2026-12-14",
+ "atualizado": "2026-12-22",
  "pasta_drive": "1jXB4PXN7M0-LNseSdmEzhNUQ7TXx8ltF",
  "glossario": "1nhdQw_dAPkws194DbKeEZsuEK8-L8Y6X",
  "itens": [
@@ -718,6 +718,61 @@ window.DADOS_TRADUCOES = {
    "nome": "VMS3-11-e70315",
    "traducao": "11jsmbll7j0pVYnoE_kJ-jvFJXTmvP-kr",
    "original": "15iAAn1sp6e9RNxaTKigLw18GqQqMzDWj"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "2502.07859v1",
+   "traducao": "19jNgSyT2TO_VsjKuoSxL1bvpn5i5xh3c"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "2503.24368v1",
+   "traducao": "1EinRtfmgQrQ2y04KrvILvTJNmeDuCx--"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "2509.08860v1",
+   "traducao": "1dQZv6Q5KGyz_hp-AjWwayFotLNujQj4i"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "2510.19239v2",
+   "traducao": "1taMQdNMARAfWwmWt1yVDsqpq2hZQjyAY"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "2602.22717v1",
+   "traducao": "1yloE-E5e0aKKtE57VwpXalgBFAeuuLL6"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "2605.25944v1",
+   "traducao": "1YR3gwvZq0fetPTIkrpt9IQCix3bn4ZqT"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "2607.07240v1",
+   "traducao": "1xt2WGDzcPUmTGcyzto0mDOwBeKFUArL7"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "2607.24529v1",
+   "traducao": "1aq52J6YCL1dMM3TUYMnFc7QTeEBLnqhE"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "2608.08191v1",
+   "traducao": "1gNNZrV496xHk3koLcu3TezVM_W-WN3nO"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "2608.14796v1",
+   "traducao": "1nJehjTh-RfTt8z86gjmdgprl9L9s8-Ey"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "2609.19230v2",
+   "traducao": "1J2QBDAQ2jchDpDuNcL-hHcKPrQxDsUWl"
   }
  ]
 };
