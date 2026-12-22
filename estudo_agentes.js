@@ -144,6 +144,11 @@
       : x.fichamento_data ? 'Data: ' + dataBr(x.fichamento_data) + (x.fichamento_data_origem === 'arquivo' ? ' (data do arquivo do fichamento)' : ' (a do fichamento)')
       : x.ia_agentes_data_arquivo ? 'Data: ' + dataBr(x.ia_agentes_data_arquivo) + ' (data do arquivo do registro)'
       : 'Data da leitura comentada: NÃO CONFIRMADO';
+    const relidos = new Map(((window.DADOS_RELEITURAS && window.DADOS_RELEITURAS.itens) || []).map((r) => [String(r.codigo), r]));
+    const rotuloReleitura = (x) => {
+      const r = relidos.get(String(x.codigo));
+      return r ? `<br>✓ agentes · releitura registrada<br><small>Data: ${dataBr(r.data)} · páginas ${esc(r.paginas_pdf_lidas)} do PDF</small>` : '';
+    };
     // Sem contagem de trechos, mostra os pontos com página da leitura comentada: é outra medida, por isso o rótulo.
     const pontos = new Map(((window.DADOS_LEITURA_COMENTADA || {}).itens || [])
       .map((i) => [String(i.codigo), (i.pontos_principais || []).filter((p) => p.pagina_pdf).length]));
@@ -174,7 +179,7 @@
           <thead><tr><th>Artigo</th><th>IA</th><th>Trechos relevantes</th><th>Citações</th><th>Baixados</th><th>Você</th></tr></thead>
           <tbody>${L.map((x) => `<tr>
             <td>${x.codigo ? `<strong>#${esc(x.codigo)}</strong> · ` : ''}${esc(x.titulo)}${x.fichamento_confirmado ? `<br><small>Fichamento concluído no cofre · ${rotuloFichamento(x)}</small>` : ''}</td>
-            <td>${x.ia_status === 'lendo' ? '⏳ painel lendo desde ' + d(x.ia_inicio) : x.ia_status === 'ok' ? '✓ painel · ' + d(x.ia_fim) + (x.ia_vezes > 1 ? ` (${x.ia_vezes}×)` : '') : x.ia_status === 'erro' ? '⚠ erro no painel · ' + d(x.ia_fim) : (x.ia_agentes_confirmada || x.ia_fichamento_confirmada) ? '' : '—'}${x.ia_agentes_confirmada ? `<br>✓ agentes · leitura comentada registrada<br><small>${dataComentada(x)}${x.ia_agentes_ressalvas ? ' · há ressalvas no registro' : ''}</small>` : ''}${x.ia_fichamento_confirmada ? `<br>✓ agentes · leitura para fichamento registrada<br><small>Registro: ${d(x.ia_fichamento_data_registro)}<br>Cobertura declarada: ${esc(x.ia_fichamento_cobertura)}</small>` : ''}</td>
+            <td>${x.ia_status === 'lendo' ? '⏳ painel lendo desde ' + d(x.ia_inicio) : x.ia_status === 'ok' ? '✓ painel · ' + d(x.ia_fim) + (x.ia_vezes > 1 ? ` (${x.ia_vezes}×)` : '') : x.ia_status === 'erro' ? '⚠ erro no painel · ' + d(x.ia_fim) : (x.ia_agentes_confirmada || x.ia_fichamento_confirmada) ? '' : '—'}${x.ia_agentes_confirmada ? `<br>✓ agentes · leitura comentada registrada<br><small>${dataComentada(x)}${x.ia_agentes_ressalvas ? ' · há ressalvas no registro' : ''}</small>` : ''}${rotuloReleitura(x)}${x.ia_fichamento_confirmada ? `<br>✓ agentes · leitura para fichamento registrada<br><small>Registro: ${d(x.ia_fichamento_data_registro)}<br>Cobertura declarada: ${esc(x.ia_fichamento_cobertura)}</small>` : ''}</td>
             <td>${celTrechos(x)}</td><td>${celCitacoes(x)}</td><td>${x.baixadas ?? '—'}</td>
             <td>${!x.eu_li ? '—' : x.eu_li_estado === 'parte' ? '◐ parte' + (x.eu_li_paginas ? ' (p. ' + esc(x.eu_li_paginas) + ')' : '') + ' · ' + d(x.eu_li) : '✓ inteiro · ' + d(x.eu_li)}</td></tr>`).join('')}</tbody>
         </table></div>
