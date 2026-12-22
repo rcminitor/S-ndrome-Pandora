@@ -272,6 +272,8 @@ class Registro:
             from registro_agentes import integrar, integrar_fichamentos
             self.avisos_agentes = integrar(saida, self.cofre, self.raiz_site)
             self.avisos_agentes.extend(integrar_fichamentos(saida, self.cofre, self.raiz_site))
+            from contar_leituras import integrar_contagens
+            self.avisos_agentes.extend(integrar_contagens(saida, self.cofre.raiz))
         return sorted(saida, key=lambda x: x["eu_li"] or x["ia_inicio"], reverse=True)
 
     def sincronizar_inventario_site(self) -> bool:
