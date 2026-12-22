@@ -697,6 +697,102 @@ window.DADOS_RELEITURAS = {
     "Resultado dos testes de interação entre os fatores (p. 915): o método diz que foram examinados, mas o texto não relata o que deram.",
     "Quanto tempo passou entre o diagnóstico (2012 a 2016) e o questionário (p. 914): o artigo não informa. Afeta o viés de memória."
    ]
+  },
+  {
+   "codigo": "N76",
+   "data": "2026-12-22",
+   "agente": "Claude Code (Anthropic), sessão na nuvem",
+   "paginas_pdf_lidas": "1–13",
+   "mapa_paginas": "impressa = PDF + 543",
+   "pdf_sha256": "7bb2c78f007a961ce73adf08c080bcb9a613355b754d3cd936b9f47017915f23",
+   "achados": [
+    {
+     "texto": "Os 58,1% de recorrência incluem o passado do gato. Dos 86 gatos, 37 (43,0%) já chegaram ao hospital no segundo episódio ou depois; esses contam como recorrentes desde a entrada. Entre os 49 que chegaram no primeiro episódio, restam 13 com recidiva: 26,5%, com intervalo de 16% a 40% (conta minha, por subtração). O número não serve como risco de um gato recém-diagnosticado voltar a ter sinais.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "546"
+    },
+    {
+     "texto": "O tempo de observação também olha para trás: começa no primeiro episódio da vida do gato, mesmo que antes de 2010, e chega a 138 meses. Só parte dos 38 meses medianos é acompanhamento depois da consulta no hospital; o artigo não separa as duas partes.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "545"
+    },
+    {
+     "texto": "A curva de Kaplan-Meier (Figura 2) mostra só os gatos que recidivaram, embora a legenda traga 52, 21 e 13. As três curvas chegam a zero, e os degraus da infecção são de um sétimo: 7 é o número de recidivantes, não 13. Na curva, só cerca de um quarto dos gatos com FIC passa de 12 meses sem recidiva; pela Tabela 5, foram 53,8% (conta minha). Ela descreve quanto demora a recidiva em quem recidiva, não o risco de recidivar.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "551"
+    },
+    {
+     "texto": "O mesmo vale para a mediana de 3 meses entre o primeiro e o segundo episódio: ela só considera quem teve o segundo. Citar como 'entre os gatos que recidivaram'.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "546"
+    },
+    {
+     "texto": "O resumo exagera. Ele diz que mais da metade dos gatos com DTUIF teve dois ou mais episódios recorrentes. Pela Tabela 5, foram 29 de 86 (33,7%, conta minha). A conclusão, na p. 554, traz a versão certa: mais da metade dos gatos que recidivaram teve ao menos duas recidivas (29 de 50).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "544"
+    },
+    {
+     "texto": "Todo o benefício das medidas na urolitíase depende de dois gatos. O grupo sem medidas tinha só 2 animais, e os 2 recidivaram. Se um deles não tivesse recidivado, o P de 0,029 passaria a 0,257 (conta minha). Além disso, 0,029 já não atinge o corte de 0,017 que os autores adotaram para comparações múltiplas.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "552"
+    },
+    {
+     "texto": "A discussão diz que a água funcionou como medida única na urolitíase. A Tabela 6 não sustenta isso: 10 gatos receberam mais água, mas só 6 gatos com urolitíase tiveram uma única medida, de qualquer tipo. Ao menos 4 dos 10 usaram água junto com outra coisa. Comparando os 10 com todos os outros 11 gatos com urolitíase, a diferença some (P = 0,311, conta minha).",
+     "pagina_pdf": 11,
+     "pagina_impressa": "554"
+    },
+    {
+     "texto": "Na FIC, o resultado das medidas é inconclusivo, e dá para mostrar o tamanho da dúvida: 34,2% de recidiva com medidas e 35,7% sem. O risco relativo é 0,96, com intervalo de 0,42 a 2,20 (conta minha). Os dados são compatíveis com cortar a recidiva pela metade e também com dobrá-la.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "552"
+    },
+    {
+     "texto": "Os percentuais de medidas adotadas 'após o primeiro episódio' (p. 546) enganam. Os 33,3% com mudança de moradia são 2 dos 6 gatos que receberam essa medida, não um terço de todos: na amostra inteira foram 6 de 86 (7,0%). O mesmo cálculo explica os outros percentuais (conta minha). Muitas medidas só começaram depois de o gato já ter recidivado.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "546"
+    },
+    {
+     "texto": "Na Tabela 2, dá para ver o rótulo mudar. Entre os 14 gatos com causas diferentes, 10 tiveram FIC em um episódio e urolitíase em outro. Em dois deles (gatos 12 e 14), a FIC virou urolitíase em 1 mês, tempo curto que combina com cálculo não visto no primeiro exame. E 16 dos 47 episódios desses gatos ficaram sem diagnóstico (contas minhas).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "548"
+    },
+    {
+     "texto": "Recorrência de 52,4% na urolitíase é volta de sinais, não volta de cálculo. Nenhum desses gatos teve novo diagnóstico de urolitíase, e a maioria nem fez exame de imagem nos episódios seguintes. Não comparar direto com estudos que contam só cálculos novos.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "554"
+    },
+    {
+     "texto": "A mortalidade de 5,0% deixa de fora 6 gatos que morreram já na primeira consulta por DTUIF; eles foram excluídos. Somando-os, seriam 11 de 107 (10,3%, conta minha). Outros 57 tutores não foram encontrados, e o destino desses gatos é desconhecido. A frase 'mortalidade menor que a já relatada' precisa dessa ressalva.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "547"
+    },
+    {
+     "texto": "O texto se contradiz sobre as mortes. Os resultados registram obstrução em 4 dos 5 gatos (p. 549); a discussão diz que todas as mortes se deveram à obstrução ou às suas complicações (p. 554). Um dos cinco tinha suspeita de carcinoma de bexiga. Corrige o registro anterior, que repetiu 'todas'.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "549"
+    },
+    {
+     "texto": "Este grupo de FIC é, na maior parte, obstrutivo: 65,4% tinham obstrução, 57,7% tinham tampão uretral (p. 546) e 90,4% eram machos (p. 549). Os resultados não se transferem direto para a FIC não obstrutiva.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "550"
+    },
+    {
+     "texto": "Taxas de recidiva de FIC sem o tempo de observação não se comparam. Os estudos com 17,1%, 18,8% e 35,1% acompanharam os gatos por 4 dias, 1 semana e 3 meses. A faixa de 17,1 a 65,0% da introdução mistura tudo isso.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "551"
+    },
+    {
+     "texto": "As contas quase todas conferem: refiz os testes das tabelas que têm contagens. As linhas de número de obstruções, internações e recidivas dão valores diferentes dos meus, talvez porque os autores usaram outro teste. Fora elas, três valores não se reproduzem: hematúria microscópica (P = 0,057 no artigo; obtive de 0,23 a 0,24), água na infecção (0,375; obtive 1,000) e duas ou mais medidas na FIC (0,889; obtive de 0,74 a 1,00). Nenhum muda a conclusão.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "550"
+    }
+   ],
+   "nao_confirmado": [
+    "Quantos gatos com FIC fizeram radiografia e ultrassom, e quantos só um dos dois (p. 554): o artigo diz apenas que nem todos fizeram ambos.",
+    "Quantas recidivas vieram do prontuário e quantas só da memória do tutor (p. 545): o artigo não informa.",
+    "O que exatamente a Tabela 6 conta como recorrência, com 27 gatos contra 50 na Tabela 5 (p. 551 e 552): o artigo não explica. Pode ser só a recidiva posterior à medida ou à consulta.",
+    "Em quais e quantos gatos a água foi mesmo a única medida (p. 554): o artigo não informa."
+   ]
   }
  ]
 };
