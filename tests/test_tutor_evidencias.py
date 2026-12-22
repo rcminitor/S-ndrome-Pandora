@@ -9,6 +9,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import numpy as np
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'painel_ia'))
@@ -122,6 +123,7 @@ class EvidenciasTest(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
 
     def test_integracao_preparo_api_com_e_sem_busca(self):
+        pytest.importorskip("requests", reason="api.py precisa de requests (ausente no CI)")
         import api
         with patch.object(api, 'DB_PATH', self.db), \
              patch.object(api, 'carregar_fontes', return_value=self.fontes), \
