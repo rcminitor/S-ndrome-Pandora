@@ -71,7 +71,7 @@
     if (!r) return '';
     const achados = (r.achados || []).map((a) => `<li>${esc(a.texto)} ${pagBtn(item, a.pagina_pdf)}${a.pagina_impressa ? ` <span class="pn-muted">(p. ${esc(a.pagina_impressa)} impressa)</span>` : ''}</li>`).join('');
     return `<h4 class="lc-sub">Releitura em ${esc(dataBR(r.data))}: o que há de novo</h4>
-          <p class="pn-muted">${esc(r.agente)} · páginas ${esc(r.paginas_pdf_lidas)} do PDF (${esc(r.mapa_paginas)}). Avaliação da IA; confira no PDF antes de citar.</p>
+          <p class="pn-muted">${esc(r.agente)} · ${r.fonte_lida ? `leu o ${esc(r.fonte_lida)}; as páginas abaixo são as do PDF da revista, pelo fichamento` : `páginas ${esc(r.paginas_pdf_lidas)} do PDF`} (${esc(r.mapa_paginas)}). Avaliação da IA; confira no PDF antes de citar.</p>
           <ul class="lc-lista">${achados}</ul>
           ${lista('NÃO CONFIRMADO na releitura', r.nao_confirmado, 'lc-alerta')}`;
   }
