@@ -1,6 +1,6 @@
 // Gerado pelo Painel de Estudo (painel_local/leitura_comentada.py) a partir de Leitura\Leitura comentada IA\ do cofre.
 window.DADOS_LEITURA_COMENTADA = {
- "atualizado": "2026-12-21T21:42",
+ "atualizado": "2026-12-21T23:11",
  "total_acervo": 195,
  "secoes": [
   "Introdução",
@@ -20,6 +20,28 @@ window.DADOS_LEITURA_COMENTADA = {
     "Argumentar na Qualificação (Q) e em A2/A3 a favor de abordagens não invasivas ou alternativas a coleiras vestíveis em gatos, utilizando o alerta da p. 22 (baseado em fonte secundária, Arhant et al., 2022 [144]) de que mesmo 'safety collars' não evitam completamente incidentes graves.",
     "Contextualizar o uso de questionários padronizados de tutores (como o Fe-BARQ, citado na p. 16 via refs. [105,106]) como base estruturada para anamnese comportamental/ambiental em gatos domésticos."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Figura 1 lida na imagem: Scopus 3.158 e PubMed 163 na identificação; triagem 3.158/163; excluídos após E1 2.834 (Scopus) e 101 (PubMed); restam 324 e 62; excluídos após E2 240 e 1; restam 84 e 61; excluídos após E3 25 e 0; elegíveis 59 e 61; duplicatas 15; site oficial 10; total 115 estudos.",
+     "Os 25 estudos sem IA foram excluídos no critério E3 da triagem (Scopus), não estão entre os 115 incluídos; isso resolve a dúvida sobre o denominador.",
+     "Figura 2 (Scopus, 'veterinary medicine' e 'artificial intelligence', 2020–2025): a curva sobe de cerca de 20 documentos em 2020 para pouco mais de 200 em 2025; valores por ano lidos só de forma aproximada na imagem.",
+     "Tabela 2 (p. 7) mostra, entre os estudos iniciais, o de cardiologia com amostra de 73 cães e a plataforma Anna sem amostra especificada."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figura 1 (fluxograma PRISMA, p. 5)",
+     "Figura 2 (curva anual, p. 7)",
+     "Tabela 1 (p. 4)",
+     "início da Tabela 2 (p. 7)"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 8–11, 13, 15–19 e 23 (Tabelas 2–5, Figuras 3–5 e SWOT)",
+     "referências"
+    ],
+    "paginas_pdf_examinadas": "1, 4, 5 e 7 do PDF (de 30)"
+   },
    "cuidados": [
     "Trata-se de uma revisão sistemática narrativa SEM meta-análise e SEM avaliação formal de risco de viés ou certeza da evidência (p. 1, 3); muitos números e achados citados são fontes secundárias que precisam ser conferidas nos artigos originais antes de uso quantitativo na tese.",
     "A busca restringiu-se a Scopus e PubMed (2020–2025, inglês), excluindo Web of Science e IEEE Xplore (p. 3–4), e não utilizou descritores específicos para DTUIF, FIC ou Síndrome de Pandora; portanto, a ausência de estudos sobre Pandora na revisão comprova lacuna na literatura geral de IA em pets, mas não substitui busca dirigida para doenças urinárias felinas.",
@@ -50,11 +72,9 @@ window.DADOS_LEITURA_COMENTADA = {
    },
    "mapa_paginas": "p. 1 do PDF = p. 1 impressa (1 of 30, sem rótulo no cabeçalho); p. 2 a 30 do PDF = p. 2 a 30 impressas ('2 of 30' a '30 of 30'). Correspondência 1:1 (impressa = PDF).",
    "nao_confirmado": [
-    "NÃO CONFIRMADO: números intermediários das etapas de identificação, remoção de duplicatas, triagem e exclusão no fluxograma PRISMA (Figura 1, p. 5), pois a figura está em formato de imagem sem texto extraído.",
     "NÃO CONFIRMADO: contagens anuais exatas das publicações no Scopus apresentadas nas Figuras 2 (p. 7), 3 (p. 19) e 4 (p. 19), pois os gráficos estão em imagem sem texto extraído (apenas faixas aproximadas constam no texto da p. 18: 230–260/ano para cães e 70–100/ano para gatos).",
     "NÃO CONFIRMADO: itens detalhados da matriz SWOT (Figura 5, p. 23), pois a figura está em imagem sem texto extraído (apenas a síntese narrativa consta na p. 23).",
-    "NÃO CONFIRMADO: tamanho amostral do estudo [70] (Cumber et al., 2024) na Table 2 (p. 11), pois a célula 'Sample Size' está em branco no PDF.",
-    "NÃO CONFIRMADO: se os '25 studies' sem métodos de IA mencionados na p. 21 pertencem ao conjunto triado/excluído ou aos 115 incluídos, pois o texto não especifica o denominador."
+    "NÃO CONFIRMADO: tamanho amostral do estudo [70] (Cumber et al., 2024) na Table 2 (p. 11), pois a célula 'Sample Size' está em branco no PDF."
    ],
    "observacoes": "Todas as 30 páginas do PDF possuem camada de texto extraída e foram lidas integralmente (1.980 linhas); apenas as Figuras 1–5 não possuem texto embutido. O DOI correto confirmado no PDF é 10.3390/ani16071035 (sem o sufixo '/S1' do material suplementar). A revisão não aborda Síndrome de Pandora nem ultrassonografia vesical felina, o que reforça a originalidade dos artigos A1, A2 e A3. Recomenda-se buscar e ler no original as fontes primárias [65] (Dusza et al., 2025 — CAM em veterinária), [73] (Jovic et al., 2025 — interpretabilidade em séries temporais), [106] (Duffy et al., 2017 — Fe-BARQ), [117] (Smit et al., 2023), [118] (Hussain et al., 2024), [120] (Chen et al., 2025) e [144] (Arhant et al., 2022 — riscos de coleiras em gatos).",
    "onde_usar": [
@@ -334,6 +354,24 @@ window.DADOS_LEITURA_COMENTADA = {
     "Usar a legenda da Figura 2 (p. 3 do PDF / p. 387) e a seção de dados multiômicos (p. 4 do PDF / p. 388) como respaldo conceitual para a fusão multimodal (imagem ultrassonográfica felina + dados clínico-laboratoriais) proposta em A3.",
     "Usar os exemplos de sensores vestíveis para classificação comportamental em cães (p. 4 do PDF / p. 388) apenas como paralelo tecnológico indireto, deixando explícito que o artigo não traz aplicações equivalentes em gatos nem em monitoramento de eliminação/estresse urinário."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: esquema de aprendizado supervisionado (classificação, regressão), não supervisionado (agrupamento, redução de dimensão) e por reforço (agente, recompensa, ação).",
+     "Fig. 2: fluxo de radiômica em ultrassom de intestino delgado felino (imagem, região segmentada, extração de características, modelos 1–3 e curva ROC com sangue).",
+     "Fig. 3: abordagem multiômica (proteômica, metabolômica, radiômica, genômica, transcriptômica, dosimica) alimentando aprendizado de máquina. Fig. 4: esquema de mudança de domínio, com treino e validação na instituição 1 e teste na instituição 2.",
+     "As quatro figuras são esquemas conceituais, sem valores numéricos."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1–4"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 1 e 6–8 (texto corrido e referências)"
+    ],
+    "paginas_pdf_examinadas": "2–5 do PDF (as quatro com figuras)"
+   },
    "cuidados": [
     "O artigo NÃO trata de Síndrome de Pandora, cistite idiopática felina (CIF/FIC), DTUIF, eixo HHA, estresse felino ou monitoramento domiciliar de gatos; não usar para sustentar qualquer afirmação clínica sobre a síndrome.",
     "É um artigo de perspectiva/opinião ilustrativo (seção 'Currents in One Health'), sem busca sistemática nem critérios de seleção de estudos; os próprios autores declaram que o texto não pretende ser uma revisão abrangente (p. 3 do PDF / p. 387).",
@@ -366,7 +404,6 @@ window.DADOS_LEITURA_COMENTADA = {
    },
    "mapa_paginas": "p. 1 do PDF = p. 385 impressa (impressa = PDF + 384). Corpo do texto: pp. 1–6 do PDF (pp. 385–390 impressas); Referências (1–62): pp. 6–8 do PDF (pp. 390–392 impressas).",
    "nao_confirmado": [
-    "Conteúdo visual/gráfico das Figuras 1 a 4 (pp. 2, 3, 4 e 5 do PDF / pp. 386–389 impressas): apenas as legendas textuais foram extraídas; os diagramas e gráficos internos não foram inspecionados visualmente (NÃO CONFIRMADO).",
     "Métricas numéricas exatas de desempenho de vários estudos secundários citados no texto, como acurácia de Awaysheh et al. (refs. 39–40), sensibilidade/especificidade exatas de Chambers et al. (ref. 44, descritas apenas como 'reasonably high') e métricas de Banzato et al. (ref. 29), Nejedly et al. (ref. 41), Hunt et al. (ref. 42), Vehkaoja et al. (ref. 43) e Kasnesis et al. (ref. 45): não constam neste PDF (NÃO CONFIRMADO).",
     "Conteúdo completo do artigo companheiro publicado pelos mesmos autores na edição de maio de 2022 do JAVMA (citado nas pp. 1 e 4 do PDF / pp. 385 e 388): não consta neste PDF (NÃO CONFIRMADO)."
    ],
@@ -678,6 +715,25 @@ window.DADOS_LEITURA_COMENTADA = {
     "Usar o diagrama da Figura 13 (p. 8) e a seção de patogênese (pp. 8–9) para conectar o eixo HHA, o locus coeruleus/sistema nervoso autônomo e o sistema imune às manifestações vesicais e comportamentais, sem perder de vista que o esquema é adaptado de Koban et al. (2021, ref. 39).",
     "Usar as seções de urinálise (pp. 4–6), imagem (pp. 6–8, 14) e manejo ambiental/MEMO (pp. 26–30) para estruturar os domínios de variáveis clínicas, ultrassonográficas e ambientais dos prontuários (A1) e do modelo multimodal (A3), citando sempre os estudos primários para qualquer prevalência ou desempenho numérico."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Sumário e Caixa 1 (glossário: FIC, FLUTD, LUT, MEMO, síndrome de Pandora, periúria, uretral plug, ITU, urolitíase) conferidos; Caixa 2 distingue marcação com urina (spraying) de urinar fora da caixa; Caixa 3 lista as causas de sinais urinários baixos, com FIC como a mais comum.",
+     "Figs. 1–3 são fotografias ilustrativas (gato preto ao lado da caixa de areia, gato bengal com cauda vibrando em marcação e gato com superlimpeza do abdome), sem dados.",
+     "As radiografias, imagens de ultrassom, TC e o traçado de ECG que o registro anterior listava como não examinados ficam depois da p. 4 e não foram vistos."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1–3",
+     "Caixas 1–3",
+     "sumário"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 5–36 (imagens clínicas, ultrassom, TC, ECG, fluxogramas e referências)"
+    ],
+    "paginas_pdf_examinadas": "1 a 4 do PDF (de 36)"
+   },
    "cuidados": [
     "Documento de consenso narrativo de especialistas sem busca sistemática, sem graduação formal de evidência e sem descrição de método de votação; não citar como evidência primária de eficácia terapêutica ou de prevalência.",
     "Quase todos os números do texto (55–65% de FIC, 10–23% de urolitíase, <3% de ITU, 6,1% de bacteriúria subclínica, 30–40% de detecção radiográfica em UO, >98% de valor preditivo para hipercalemia grave, 91–94% de sobrevida, 11–58% de recorrência, 21% de eutanásia, 81%/62% de barreiras dos tutores) são FONTES SECUNDÁRIAS; consultar e citar os artigos originais antes de usar na tese ou nos artigos.",
@@ -943,6 +999,24 @@ window.DADOS_LEITURA_COMENTADA = {
     "Aproveitar o dilema metodológico discutido na p. 10 do PDF (p. 241 impressa) — controle de variáveis em hospital/laboratório (que induz estresse e reduz validade externa) versus estudo em ambiente domiciliar (alta validade ecológica, mas variáveis não controladas) — para justificar abordagens de avaliação e monitoramento objetivos no contexto clínico/domiciliar.",
     "Fundamentar a problemática diagnóstica da FIC como diagnóstico de exclusão imperfeito (p. 10 do PDF / p. 241 impressa) e a falta de confirmação diagnóstica nas recidivas (ex.: Kruger et al., 2015, p. 5 do PDF / p. 236 impressa) como motivação para modelagem sem padrão-ouro (LCA em A1)."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Figura 1 lida: 765 registros (Discover 294, Scopus 173, PubMed 298); 351 duplicatas removidas; 414 triados por título e resumo; 308 excluídos; 106 por texto completo; 87 excluídos; 19 remanescentes mais 3 por busca manual, 22 estudos incluídos.",
+     "Tabela 1: 22 estudos, 16 no nível 2 de evidência, 1 no nível 3 (Naarden e Corbee 2020) e 5 no nível 4 (Chew 1998, Markwell 1999, Hetrick e Davidow 2013, Meyer e Bečvářová 2016, Conway 2022); tratamentos: amitriptilina, glicosaminoglicano, ambiente (FFP, MEMO), dieta, anti-inflamatório, prazosina e lidocaína.",
+     "As dúvidas sobre o grupo placebo de Dorsch (2016) e a janela de Hetrick e Davidow (2013) vêm do texto corrido e não foram resolvidas pela imagem."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figura 1 (PRISMA, p. 4)",
+     "Tabela 1 (p. 4)"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 3 e 5–14 (texto, tabelas de resultado e referências)"
+    ],
+    "paginas_pdf_examinadas": "1, 2 e 4 do PDF (de 14)"
+   },
    "cuidados": [
     "Fonte secundária para dados clínicos e epidemiológicos: taxas como 3–5% / até 8% de FLUTD (Forrester & Roudebush, 2007; He et al., 2022), 55–67% de FIC (Dorsch et al., 2016; Sparkes, 2018; He et al., 2022), 40–65% de recorrência anual (Chew et al., 1998; Kruger et al., 2015; Naarden & Corbee, 2020), >70 tratamentos sugeridos (Kruger et al., 2003), fisiopatologia do eixo HHA/adrenais e resultados dos 22 estudos primários pertencem aos artigos originais e devem ser conferidos neles antes de citação direta como dado primário.",
     "Inconsistência aritmética na seleção dos estudos (p. 5 do PDF / p. 236 impressa): o texto informa 106 artigos avaliados na etapa 2, 90 excluídos e +3 adicionados via referências, mas declara 22 estudos incluídos (106 − 90 + 3 = 19, não 22). Até conferência visual da Figura 1 ou errata, descrever a seleção de forma qualitativa ou sinalizar a divergência.",
@@ -977,7 +1051,6 @@ window.DADOS_LEITURA_COMENTADA = {
    },
    "mapa_paginas": "p. 1 do PDF = capa da editora (Taylor & Francis); pp. 2–14 do PDF = pp. 233–245 impressas (página impressa = página do PDF + 231).",
    "nao_confirmado": [
-    "Conteúdo gráfico interno da Figura 1 (fluxograma de seleção PRISMA, p. 4 do PDF / p. 235 impressa): os rótulos e contagens dentro das caixas da figura não constam na camada de texto extraída (NÃO CONFIRMADO no texto extraído; impossível conferir apenas pelo texto se a Figura 1 traz 87 excluídos e 19 remanescentes como anotado no fichamento, em contraste com os 90 excluídos declarados no texto da p. 5 do PDF).",
     "Tamanho exato do grupo placebo em Dorsch et al. (2016): o artigo traz valores conflitantes (17 na p. 6 do PDF vs. 5/19 na p. 7 do PDF) — valor verdadeiro NÃO CONFIRMADO sem consulta ao estudo original.",
     "Janela temporal de seguimento em Hetrick & Davidow (2013) para meloxicam: o texto da p. 6 do PDF alterna entre 'within 30 hours' e 'within 30 days' — valor verdadeiro NÃO CONFIRMADO sem consulta ao estudo original."
    ],
@@ -1464,6 +1537,22 @@ window.DADOS_LEITURA_COMENTADA = {
     "Fundamentar em A1 o tratamento estatístico de prontuários eletrônicos hospitalares (HV-UECE) com base nos quatro gargalos de EHR descritos pelos autores — quantidade, qualidade/terminologia, esparsidade e coerência — e no viés populacional de dados clínicos (pp. 2 e 4 do PDF / pp. 389 e 391).",
     "Usar a crítica à ausência de validação externa independente (p. 2 do PDF / p. 389) para justificar estratégias rigorosas de validação interna (como GroupKFold por gato em A3) e para enquadrar honestamente a necessidade de validação multicêntrica futura na seção de limitações de A1, A2 e A3."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Figura 1 (curva de ciclo de hype): vigilância de doenças no pico de expectativas infladas; detecção precoce logo após o pico, descendo; carga administrativa e diagnóstico por imagem na fase de inclinação do esclarecimento, com a carga administrativa um pouco acima.",
+     "Na seção Disclosures (p. 4) está impresso que os produtos RapidRead e Easyvet discutidos no artigo são da Mars Petcare. O corpo do texto onde Easyvet seria discutido não foi examinado."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figura 1 (ciclo de expectativa, p. 2)"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 3 e 5–7"
+    ],
+    "paginas_pdf_examinadas": "1, 2 e 4 do PDF (de 7)"
+   },
    "cuidados": [
     "Conflito de interesses declarado (p. 4 do PDF / p. 391): os três autores são funcionários da Mars Petcare (Waltham Petcare Science Institute) e discutem soluções comerciais ligadas à empresa (RapidRead; Easyvet aparece em Disclosures). Avaliar o otimismo sobre radiomics comercial sob essa lente.",
     "Artigo de revisão narrativa sem dados primários próprios: todos os números, modelos e casos clínicos citados (como o dado de 40% dos veterinários sobre carga administrativa, ref. 80; modelos de DRC/PIF em gatos, refs. 53, 59–61, 66; SAVSNET, refs. 101–104) são fontes secundárias — se precisar do número ou métrica exata na tese, vá à referência original.",
@@ -1492,7 +1581,6 @@ window.DADOS_LEITURA_COMENTADA = {
    },
    "mapa_paginas": "p. 1 do PDF = p. 388 impressa; impressa = PDF + 387 (PDF 1–4 = corpo do artigo, agradecimentos, disclosures e início das referências, pp. 388–391; PDF 5–7 = continuação das 114 referências, pp. 392–394).",
    "nao_confirmado": [
-    "Posicionamento visual exato de cada um dos 4 casos de uso na curva da Figura 1 (p. 2 do PDF / p. 389 impressa): NÃO CONFIRMADO no texto extraído, pois a figura não possui texto interno na camada OCR/texto (apenas a legenda foi extraída).",
     "Critérios de busca, bases consultadas e critérios de inclusão/exclusão das 114 referências: NÃO CONFIRMADO (não descritos; trata-se de revisão narrativa).",
     "Onde o produto 'Easyvet' (citado em Disclosures na p. 4 do PDF / p. 391 como 'discutido neste artigo') teria sido mencionado: NÃO CONFIRMADO no corpo do texto nem na lista de referências."
    ],
@@ -1934,6 +2022,26 @@ window.DADOS_LEITURA_COMENTADA = {
     "Usar no diagnóstico diferencial (Q e A1) para fundamentar o caráter não infeccioso da FIC em gatos com urocultura padrão negativa e desencorajar o uso empírico de antimicrobianos na ausência de ITU confirmada.",
     "Citar apenas os dados obtidos nos 19 gatos com FIC como achados primários de Balboni et al. (2024); ao mencionar os 10 gatos saudáveis ou resultados de outros estudos (Kim et al., 2021; Lund et al., 2015; Hilt et al., 2014), atribuir explicitamente às fontes originais."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Figura 1: cada gato teve sangue (hemograma, bioquímica) e urina (urinálise, cultura padrão, cultura expandida EQUC, qPCR e sequenciamento 16S), além de swabs de pele pós-antissepsia.",
+     "Tabela 1: biblioteca 16S de 19 gatos e de 2 controles negativos (NCS01 e NCS02); o gato 17 aparece com apenas 23 leituras e 0 após remoção de quimeras, o que concorda com sua exclusão no texto.",
+     "Figura 2: tamanho das bibliotecas e índices de diversidade alfa (Chao1, ACE, Shannon) por amostra, com os dois controles destacados; as amostras de urina e os controles têm valores semelhantes.",
+     "Não há valor de efeito ou p-valor na figura; o que depende de teste estatístico segue NÃO CONFIRMADO."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figura 1 (fluxo de amostras, p. 3)",
+     "Tabela 1 (p. 5)",
+     "Figura 2 (p. 5)"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 2, 6 e 7"
+    ],
+    "paginas_pdf_examinadas": "1, 3, 4 e 5 do PDF (de 7)"
+   },
    "cuidados": [
     "A amostra foi selecionada com critério de inclusão de cultura urinária padrão (SUC) negativa e sem uso de antibacterianos/anti-inflamatórios nos 30 dias anteriores (p. 2); portanto, o estudo não estima prevalência geral de ITU em gatos com LUTS.",
     "Não houve grupo controle saudável contemporâneo neste estudo: a menção a 10 gatos saudáveis na conclusão (p. 6) refere-se a um estudo anterior do mesmo grupo (Balboni et al., 2020 — fonte secundária).",
@@ -2324,6 +2432,24 @@ window.DADOS_LEITURA_COMENTADA = {
     "Como referência fisiopatológica atualizada sobre inflamação neurogênica (NGF) e perda da barreira urotelial de glicosaminoglicanos (GAG) na FIC, distinguindo explicitamente o que é achado primário do estudo e o que é literatura secundária citada na introdução/discussão.",
     "Para apontar a lacuna de avaliação objetiva do estresse fisiológico/autonômico em estudos clínicos de FIC, já que os próprios autores reconhecem não ter medido cortisol ou outro marcador objetivo de estresse e destacam o alto custo e a baixa disponibilidade clínica dos kits ELISA."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Tabela 3 (média ± DP): NGF urinário 57,71 ± 18,55 (URO/Ob), 54,02 ± 21,37, 55,86 ± 17,31, 63,79 ± 15,68 e 34,52 ± 0,74 (controle), p = 0,002; NGF sérico 61,82, 59,19, 60,46, 67,92 e 40,44, p = 0,0001; GAG urinário 56,01, 42,18, 47,55, 41,17 e 76,72, p = 0,005; GAG sérico 61,69, 44,60, 48,03, 50,05 e 79,33, p = 0,0001.",
+     "Tabela 4 (casos obstrutivos): GAG sérico AUC 0,693 (p = 0,040; corte 42,18; sensibilidade 83%; especificidade 41,7%); GAG urinário AUC 0,629 (p = 0,169; corte 42,67; 76,6% e 50%); NGF urinário 0,532 e sérico 0,520.",
+     "Tabela 5 (não obstrutivos): NGF sérico AUC 0,622 (p = 0,371; corte 66,54; 64,3% e 71,4%); NGF urinário 0,612 (p = 0,412; corte 62,73; 64,3% e 71,4%); GAG sérico 0,592 e urinário 0,449."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Tabelas 1–5"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "p. 5 (Figura 2 e achados por subgrupo)",
+     "p. 8 (curvas ROC) e pp. 2, 3, 9–12"
+    ],
+    "paginas_pdf_examinadas": "1, 4, 6 e 7 do PDF (de 12)"
+   },
    "cuidados": [
     "Contradições internas importantes no texto: (1) na Seção 2.2 (p. 2), 'urolithiasis' aparece por erro editorial dentro dos critérios de exclusão, embora seja um dos dois grupos principais (n = 54); (2) na Seção 3.1 (p. 4), afirma-se que todos os gatos viviam sem outros pets ('housed without other pets'), mas na Discussão (p. 9) relata-se que 41/80 (51,25%) tiveram exacerbação após a introdução de um novo gato na casa; (3) na Conclusão (p. 11), afirma-se que NGF diferenciou FIC de 'obstructive urolithiasis' e que GAG urinário diminuiu 'mainly in obstructive cases', contradizendo as Tabelas 3–5 (p. 7) e a própria Discussão (p. 10).",
     "Inconsistências estatísticas e de unidades: o Método (p. 4) declara ANOVA de uma via com pós-teste de Tukey para dados séricos/urinários, mas a nota da Tabela 3 (p. 7) informa teste de Kruskal–Wallis apresentando média ± DP; na Tabela 3, o GAG urinário está grafado em 'ng/L' enquanto o Método (p. 4) e as Tabelas 4–5 (p. 7) usam 'ng/mL'; a Seção 3.7 (p. 7) remete erroneamente à 'Table 2' ao descrever resultados da ROC de casos obstrutivos (correto: Table 4); e a Discussão (p. 10) cita 'statistically significant differences' nas Tabelas 4 e 5, quando apenas GAG sérico na Tabela 4 atingiu p < 0,05 (p = 0,040) e nenhum parâmetro da Tabela 5 foi significativo (p ≥ 0,371).",
@@ -3063,6 +3189,23 @@ window.DADOS_LEITURA_COMENTADA = {
     "Exemplo de diagnóstico de FIC por exclusão com referência imperfeita (sem radiografia, controles sem exame), útil para argumentar a necessidade de método sem padrão-ouro.",
     "Dados de recidiva e mortalidade em hospital de referência para o tópico de prognóstico, com o cuidado de que superestimam a população geral."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Tabela 2 (gatos machos): hematúria microscópica 20 vs 10 em obstruídos vs não obstruídos (p = 0,036); piúria 19 vs 9 (p = 0,023); UPC aumentado 22 vs 6 (p < 0,001); cristalúria de estruvita 18 vs 9 (p = 0,051); obstrução na apresentação com estruvita 18 vs 9 sem estruvita (p = 0,022).",
+     "Tabela 1 (fatores de risco FIC vs controles): mudança de casa 9 vs 0 (p = 0,003) e nível de atividade menor com p < 0,001, de acordo com o texto; demais linhas estão rotacionadas e não foram transcritas."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Tabela 1 (rotacionada, pp. 3–4)",
+     "Tabela 2 (p. 6)"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 2, 5 e 7–9"
+    ],
+    "paginas_pdf_examinadas": "1, 3, 4 e 6 do PDF (de 9)"
+   },
    "cuidados": [
     "Caso-controle retrospectivo com 64 casos de um hospital de referência: os autores dizem que duração, número de episódios e recidiva podem não refletir a população geral (p. 7).",
     "Controles escolhidos entre clientes, estudantes e amigos, sem exame físico nem urinálise (p. 2 e 8); podem incluir gatos com episódios não percebidos.",
@@ -3501,6 +3644,23 @@ window.DADOS_LEITURA_COMENTADA = {
     "Incorporar os conceitos de fidelidade computacional, domain shift entre instituições, registro de timestamps para rastreabilidade médico-legal (\"accountability gap\") e validação prospectiva contínua na discussão metodológica e de implantação dos modelos da tese (especialmente A1 e A3).",
     "Citar explicitamente as lacunas tecnológicas reconhecidas pelos próprios autores — ausência atual de suporte a séries temporais, múltiplas visitas, imagens ou sensores, bem como falta de detecção automática de drift e CI/CD — para delimitar o avanço proposto na tese em relação ao estado da arte de integração clínica veterinária."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: arquitetura da Anna (máquina virtual Windows 2019, servidor Python 3.9 com Flask no Apache, MySQL, três servidores de classificadores: Addison's com Python 3.7 e MATLAB Runtime R2019b, Lepto e Shunt) ligada aos bancos de hematologia, bioquímica e microbiologia do EHR, em seis etapas numeradas.",
+     "Fig. 2: janelas de tempo: Addison's usa hemograma ±1 dia e bioquímica ±2 dias; Lepto usa hemograma ±1 dia, bioquímica e urinálise ±2 dias e microbiologia ±5 dias, em torno da data da consulta.",
+     "Figs. 3 e 4: fluxogramas do pré-processamento e da fusão de tabelas por combinações de exames; sem valores numéricos."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1–4"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "p. 7 (Fig. 6, captura de tela do EHR) e pp. 2, 6, 8, 9 e 12"
+    ],
+    "paginas_pdf_examinadas": "1, 3, 4 e 5 do PDF (de 12)"
+   },
    "cuidados": [
     "O artigo NÃO utiliza conjunto de dados clínicos próprio (\"This study did not utilize data sets\", p. 11) nem reporta métricas novas de acurácia diagnóstica, latência computacional ou avaliação clínica em produção; os desempenhos diagnósticos pertencem aos estudos originais dos classificadores [3–5].",
     "Os três classificadores demonstrados são exclusivamente para cães (o gatilho atual filtra explicitamente species = \"Canine\", p. 4) e baseiam-se apenas em dados laboratoriais/sinalização; não há aplicação a felinos, Síndrome de Pandora, imagens ultrassonográficas, biossinais (VFC) ou sensores IoT.",
@@ -3974,6 +4134,24 @@ window.DADOS_LEITURA_COMENTADA = {
     "Fundamentar a necessidade de Análise de Classe Latente (A1) a partir da inexistência de teste/marcador diagnóstico específico (pp. 1, 16 do PDF) e da alta taxa de falsos positivos na urinálise sem coloração (p. 3 do PDF, dado secundário).",
     "Apresentar o contraponto crítico à hipótese psiconeuroendócrina exclusiva, incorporando a cautela causal sobre o eixo locus coeruleus–núcleo de Barrington (pp. 11–12 do PDF), as limitações do estudo MEMO (p. 13 do PDF) e a hipótese viral do FCV (pp. 13–16 do PDF)."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: urólitos felinos no Minnesota Urolith Center de 1981 a 2007, em barras empilhadas por mineral (MAP, oxalato de cálcio, fosfato de cálcio, purina, matriz, outros): a fração de oxalato de cálcio cresce a partir de meados da década de 1980 e a de MAP (estruvita) diminui.",
+     "Fig. 2: tampões uretrais no mesmo período; a matriz é o componente mais visível e o MAP aparece como o restante da barra. Percentuais ano a ano não foram lidos; só a tendência.",
+     "Fig. 3: micrografia eletrônica de transmissão de tampão matriz-cristalino de gato de 3 anos, com partículas virais, ampliação original 25.600×. Fig. 4: partículas de calicivírus felino (FCV-U2) isoladas de urina, barra de 100 nm, ampliação de 73.000×."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1 e 2 (p. 7)",
+     "Figuras 3 e 4 (p. 14)"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "demais páginas (texto e referências)"
+    ],
+    "paginas_pdf_examinadas": "6, 7 e 14 do PDF (de 26)"
+   },
    "cuidados": [
     "Revisão narrativa: quase todos os dados numéricos são fontes secundárias; ao citar taxas específicas (remissão em 5–7 dias, recidiva 39–65%, falsos positivos de bacteriúria, adrenais/cortisol, prevalência de FCV), ir às fontes primárias indicadas nas referências.",
     "A taxa '<15%' de evolução de CIF aguda para crônica (p. 2 do PDF / p. 16 impressa) é dado não publicado de Kruger (2003); não tratar como dado epidemiológico revisado por pares.",
@@ -4164,6 +4342,27 @@ window.DADOS_LEITURA_COMENTADA = {
     "Aproveitar o relato como exemplo ilustrativo de diagnóstico diferencial grave no espectro da DTUIF/FLUTD em machos castrados com obstrução uretral recorrente e cateterizações repetidas, nos quais a ultrassonografia vesical e a urocultura com antibiograma são decisivas.",
     "Usar na discussão metodológica e de segurança clínica (A1 e A3) para justificar critérios de exclusão e alertas em modelos diagnósticos baseados em prontuário e ultrassonografia, evitando que complicações necróticas/cirúrgicas como a PMC sejam confundidas com FIC/Síndrome de Pandora simples."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Tabela 1 (urina): hemácias 13.021,10/µL e leucócitos 55.712,20/µL (referência 0–25), células de transição 5,98/µL; cilindros, cristais, cocos e bacilos em 0.",
+     "Tabela 2 (MIC, µg/mL): penicilina >32 R; cefoxitina >32 R; vancomicina <2 S; linezolida <4 S; ciprofloxacino >4 R; tetraciclina >16 R. O texto cita Tabelas 2 e 3 de sensibilidade, mas só a Tabela 2 existe.",
+     "A Figura 3 e a Tabela 3 citadas na seção 3.4 não aparecem nas páginas 1–7 examinadas (a numeração pula da Figura 2 para a 4).",
+     "Fig. 1: ultrassom pré-operatório com estrutura intravesical hiperecoica; Fig. 2: pseudomembrana retirada na cistotomia; Fig. 4: bexiga no controle pós-operatório."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figura 1 (ultrassom, p. 3)",
+     "Figura 2 (cistotomia, p. 4)",
+     "Figura 4 (ultrassom pós-operatório, p. 6)",
+     "Tabelas 1 e 2 (pp. 4–5)"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 8–9 (conclusões finais e referências)"
+    ],
+    "paginas_pdf_examinadas": "1 a 7 do PDF (de 9)"
+   },
    "cuidados": [
     "Status editorial: trata-se de preprint não revisado por pares (Preprints.org, postado em 07/05/2026) baseado em relato de caso único (n = 1), sem poder de generalização estatística.",
     "Contradição interna grave sobre infecção: na seção 3.4 (p. 5 do PDF / p. 4 impressa) os autores descrevem urocultura positiva com cepa multirresistente sensível apenas a vancomicina e linezolida, mas a Tabela 1 (p. 5 do PDF) relata ausência de cocos e bacilos e sua legenda (p. 6 do PDF / p. 5 impressa, nota 6) afirma literalmente que nenhum microrganismo patogênico foi detectado, indicando inflamação não infecciosa; além disso, a espécie bacteriana não é identificada.",
@@ -4598,6 +4797,23 @@ window.DADOS_LEITURA_COMENTADA = {
     "Empregar a hipótese de função adrenal normal em repouso e inadequada sob estresse (p. 3 / 2496) para fundamentar a importância do contexto estressor na avaliação clínica e no monitoramento fisiológico.",
     "Contextualizar a natureza crônica, grave e institucionalizada da amostra (gatos doados e alojados em gaiolas) ao contrastar achados experimentais com a realidade de gatos domiciliados avaliados em prontuários hospitalares."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Resumo, p. 1, confirmado na imagem: a dose é de 125 µg de ACTH sintético, com o símbolo µ impresso (a perda do símbolo era só da extração de texto).",
+     "Fig. 1: cortisol sérico (µg/dL) aos 0, 30 e 60 min; o grupo saudável (n = 11) fica acima do grupo FIC (n = 20) aos 30 e 60 min, com marcas de p de 0,0057 e 0,0004; valores exatos dos pontos não transcritos.",
+     "Fig. 2: peso adrenal em % do peso corporal, eixo y 0–10; saudáveis (n = 8) acima, linha de média perto de 6,5, e FIC (n = 13) em torno de 3,2.",
+     "Tabela 2 (morfologia adrenal): medula 12 ± 5 (saudável) vs 18 ± 6 (FIC), p = 0,1; zona glomerulosa 11 ± 3 vs 13 ± 1, p = 0,07; fasciculada mais reticular 79 ± 3 vs 70 ± 5, p = 0,004."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figura 1 (cortisol, p. 2)",
+     "Figura 2 (peso adrenal, p. 2)",
+     "Tabelas 1 e 2"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "paginas_pdf_examinadas": "1 a 4 do PDF (todas)"
+   },
    "cuidados": [
     "Inconsistência interna no peso das adrenais: o Resumo (p. 1 / 2494) traz '58 ± 50 vs 241 ± 60 mg (p < 0,05)', enquanto Resultados (p. 2 / 2495) traz '158 ± 50 vs 241 ± 60 mg (p < 0,01)'. Usar o valor dos Resultados (158 ± 50 mg) ou citar qualitativamente até conferência visual do PDF.",
     "Inconsistência interna no valor de p da morfometria das zonas fasciculada e reticular: p = 0,0004 em Resultados (p. 2 / 2495), p < 0,0004 na Discussão (p. 3 / 2496) e p = 0,004 na Tabela 2 (p. 3 / 2496).",
@@ -4632,7 +4848,6 @@ window.DADOS_LEITURA_COMENTADA = {
    "nao_confirmado": [
     "Valores numéricos exatos das médias e desvios-padrão de cortisol sérico nos tempos basal, 30 min e 60 min: constam apenas graficamente na Fig. 1 (p. 2 / 2495), sem tabela numérica no texto extraído (NÃO CONFIRMADO).",
     "Distribuição individual dos pontos de peso adrenal normalizado na Fig. 2 (p. 2 / 2495) e a unidade exata do eixo Y (no texto consta '3.2% ± 1.6% vs 6.5% ± 1.7%', o que requer conferência visual no PDF para confirmar se há fator de escala; NÃO CONFIRMADO).",
-    "Símbolo 'µ' na dose de ACTH sintético: no texto extraído aparece literalmente '125 g' (pp. 1 e 2), sem o caractere 'µ' (NÃO CONFIRMADO visualmente no PDF).",
     "Se '58 ± 50 mg' no Resumo (p. 1 / 2494) é erro tipográfico do artigo publicado ou perda do dígito '1' na extração de texto em relação a '158 ± 50 mg' nos Resultados (p. 2 / 2495) (NÃO CONFIRMADO visualmente no PDF).",
     "Dados de aumento do ACTH plasmático em gatos com FIC sob estresse (ref. 7, Westropp & Buffington, 2002): citados como 'Unpublished data', portanto sem dados verificáveis neste artigo (NÃO CONFIRMADO).",
     "Resultados dos testes de anticorpos anti-adrenais em 6 humanos com IC e dados preliminares de aldosterona após CRF: mencionados na Discussão (p. 3 / 2496) sem apresentação de dados ('data not shown'; NÃO CONFIRMADO)."
@@ -5066,6 +5281,24 @@ window.DADOS_LEITURA_COMENTADA = {
     "Empregar o resultado de remissão clínica de machos com histórico prévio de obstrução uretral (4/9 machos com FIC) sob enriquecimento ambiental com dieta comercial seca (p. 5 do PDF / p. 71 impressa) para discutir o peso do manejo ambiental (MEMO) na fisiopatologia e prevenção da Síndrome de Pandora.",
     "Utilizar o argumento dos autores de que gatos podem urinar e defecar fora da caixa mesmo com caixas limpas e bem cuidadas (p. 6 do PDF / p. 72 impressa) para contextualizar que periúria/periquezia não se reduzem à higiene da caixa sanitária, devendo ser avaliadas como possíveis sinais de estresse/SB."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Tabela 1 (RR e IC 95%): modelo de SB total, semana de eventos inesperados 3,2 (2,8–3,6), p < 0,001, idade 1,2 (1,1–1,3); perichezia 9,8 (5,0–19,2); inapetência 9,3 (7,4–11,6); sem eliminação 6,4 (4,0–10,2); periúria 1,6 (1,1–2,2), p = 0,005; evitação por idade 1,7 com IC impresso 1,2–1,3, p = 0,001; trato GI superior por idade 1,2 (1,1–1,4), p = 0,002.",
+     "O IC 1,2–1,3 para RR de 1,7 é incompatível e está assim impresso; o valor correto segue NÃO CONFIRMADO.",
+     "Fig. 1: barras de comportamentos de doença em semanas controle (C, n = 12; FIC, n = 20) por categoria (trato GI superior, periúria, inapetência, perichezia, sem eliminação, trato GI inferior, pele, evitação, outros, LUTS); as três categorias mais frequentes, de acordo com o texto, são trato GI superior, periúria e inapetência; valores por barra não lidos."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figura 1 (p. 4)",
+     "Tabela 1 (p. 5)"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 1–3, 6 e 7"
+    ],
+    "paginas_pdf_examinadas": "4, 5 e 7 do PDF (de 7)"
+   },
    "cuidados": [
     "Erro provável de publicação na Tabela 1 (p. 5 do PDF / p. 71 impressa): para o modelo individual de comportamentos de evitação (Avoidance) associado à idade, o artigo reporta RR = 1,7 com IC 95% de 1,2–1,3 (P = 0,001), intervalo matematicamente incompatível porque não contém a estimativa pontual. Não reproduzir esse IC na tese; citar apenas de forma qualitativa ou mencionar apenas o RR após checar eventual errata do JAVMA.",
     "Critério limítrofe de significância para periúria: na metodologia (p. 4 do PDF / p. 70 impressa), os autores fixam P < 0,005 para modelos de SB individuais (correção para comparações múltiplas), mas na Tabela 1 (p. 5 do PDF / p. 71 impressa) a periúria apresenta P = 0,005 exato e ainda assim é reportada como aumento significativo de risco. Registrar essa nuance ao citar o RR = 1,6.",
@@ -5244,6 +5477,24 @@ window.DADOS_LEITURA_COMENTADA = {
     "Justificativa do Artigo 2: a hiperatividade simpática medida aqui é o motivo para estudar a função autonômica por ECG e VFC, que o artigo não mede.",
     "Exemplo de protocolo de estresse e de enriquecimento controlados, útil para pensar desenho experimental e variáveis de confusão (sexo, venopunção, aclimatação)."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: gatos com hematúria por dia (dias 1–7), FIC em barras hachuradas e saudáveis em barras pretas. Fig. 2: relação C:Cr urinária sem diferença entre grupos.",
+     "Fig. 3: fluoresceína plasmática mais alta nos gatos com FIC em todos os dias (cerca de 300 vs 140 ng/mL no dia 1, de acordo com o texto, 297 ± 103 vs 142 ± 99).",
+     "Figs. 4–6: DOPA, NE e DHPG plasmáticos mais altos em FIC em todos os tempos (NE com o maior pico, em torno do dia 8); Fig. 7 (dopamina) e Fig. 8 (DOPAC) frequentemente mais altas em FIC; Fig. 9 (epinefrina) sem diferença entre os grupos.",
+     "Valores por momento não foram lidos; só o padrão entre grupos."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1–9"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 1, 5 e 6"
+    ],
+    "paginas_pdf_examinadas": "2, 3 e 4 do PDF (de 6; impressas 732–734)"
+   },
    "cuidados": [
     "Catecolaminas medidas só em 6 gatos com FIC e 5 controles por erro de processamento (p. 4); os valores de P de DOPA, noradrenalina e DHPG vêm desse subgrupo.",
     "Grupos não pareados por sexo: controles com mais gatos inteiros; os autores admitem que o estrogênio pode ter baixado a noradrenalina dos controles (p. 5).",
@@ -5417,6 +5668,24 @@ window.DADOS_LEITURA_COMENTADA = {
     "Sustenta a lacuna: o estudo usa só gatos saudáveis e não trata de dor, estresse ou doença urinária.",
     "O comportamento de micção/defecação ('littering') estava no etograma, mas foi raro e não se manteve nos modelos finais; útil para discutir o limite de detectar sinais urinários por acelerômetro."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: gaiolas da colônia (4.400 × 1.400 × 2.400 mm, com bandejas de areia, caixas de dormir e bandeja de comida). Fig. 2: acelerômetro ActiGraph wGT3X-BT no colar e no peitoral, com os eixos X, Y e Z.",
+     "Tabela 1 (etograma): comportamentos ativos (escalar, pular, lutar, brincar, rolar, correr, trotar, andar), inativos (deitar, sentar, ficar em pé), manutenção (cavar, beber, comer, grooming, urinar/defecar, arranhar, sacudir) e outros.",
+     "Tabela 2: 32 variáveis identificadoras (média, soma, mínimo, máximo, desvio-padrão, assimetria, curtose, magnitude vetorial, ODBA e DBA)."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1 e 2",
+     "Tabelas 1 e 2"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 8–10 e 15 (resultados e apêndice, incluindo a Figura A1)"
+    ],
+    "paginas_pdf_examinadas": "1, 3, 4 e 5 do PDF (de 17)"
+   },
    "cuidados": [
     "12 gatos saudáveis de colônia semi-externa, alimentação à vontade; os próprios autores lembram que a postura no comedouro da colônia difere da casa (p. 12).",
     "Um único anotador; a confiabilidade medida é só intra-avaliador.",
@@ -5575,6 +5844,25 @@ window.DADOS_LEITURA_COMENTADA = {
     "Documentar desafios práticos e ergonômicos de sensores vestíveis em gatos (limite de peso < 3% da massa corporal, deslocamento do sensor no dorso, recusa/busca pelo tutor e bateria de ~8 h).",
     "Usar as fragilidades metodológicas do estudo (n = 3 com exclusão de 1 gato na coleta natural, 181 eventos brutos de caixa de areia, ausência de split explícito por indivíduo em gatos e queda na validação leave-one-breed-out em cães) para justificar o rigor de validação por gato (GroupKFold) no A3 e a busca por sinais fisiológicos/clínicos complementares no A2 e A3."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: arreio de meio corpo (a) e gato usando o arreio (b). Fig. 2: deslocamento do sensor do centro para o lado esquerdo, antes e depois do experimento.",
+     "Fig. 3: arquitetura do hardware (M5Capsule com IMU BNO055, LED WS2812, sensor BME280, cartão microSD, bateria interna e auxiliar). O texto da p. 6 informa bateria de 4,15 Wh e cerca de 8 h de registro a ~90 Hz.",
+     "Tabela 1: sete classes de rotulagem (0 repouso, 1 movimento, 2 sono, 3 comer, 4 pular, 5 ficar em pé, 6 usar a caixa de areia) com definições e critérios.",
+     "Fig. 4: rede de duas entradas, ramo Conv1D com max-pooling, dropout e LSTM, e ramo denso de características extraídas, concatenados na saída."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1–4",
+     "Tabela 1"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 10, 12–20 e 23 (matrizes de confusão e Figs. 11 e 12 com os desempenhos por classe)"
+    ],
+    "paginas_pdf_examinadas": "5, 6, 8 e 9 do PDF (impressas 1077, 1078, 1080 e 1081; de 26)"
+   },
    "cuidados": [
     "Amostra felina extremamente pequena: apenas 3 gatos saudáveis recrutados (Tabela 2, p. 12) e 1 deles excluído prematuramente na coleta em ambiente natural por comportamento contínuo de busca pelo tutor (p. 13), reduzindo a base natural a 2 gatos.",
     "Desbalanceamento extremo na classe de maior interesse clínico (\"Using litter tray\"): apenas 181 instâncias brutas contra 19.944 de \"Resting\" (p. 14), balanceadas por aumento sintético massivo com ruído gaussiano; não há confirmação textual do F1 específico dessa classe (apenas em figura rasterizada).",
@@ -6013,6 +6301,25 @@ window.DADOS_LEITURA_COMENTADA = {
     "Embasar a adoção de explicabilidade técnica via Grad-CAM no A2 e no A3, citando o achado de que nenhum dos 39 estudos veterinários revisados abordou explicabilidade tecnicamente e a recomendação explícita dos autores de incorporar Grad-CAM/LIME (p. 13).",
     "Fundamentar escolhas metodológicas de treinamento e validação no A2 e A3: uso de transfer learning e data augmentation diante de amostras pequenas e desbalanceadas (pp. 10, 12–13), validação rigorosa para evitar sobreajuste e raciocínio circular (p. 13) e enquadramento clínico do sistema como ferramenta de apoio à decisão, e não diagnóstico autônomo (p. 12)."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: fluxo de nove etapas (definir metas, escolher linguagem e framework, coletar dados, limpar, consultar especialistas para rotular, desenvolver modelo, refinar hiperparâmetros, avaliar métricas, repetir com outros modelos).",
+     "Fig. 2 (PRISMA): identificados em bases n = 1 e duplicatas n = 1; 422 triados; 422 avaliados; excluídos com os motivos 1, 2 e 3 em 66, 142 e 174; 39 estudos incluídos. A soma dos motivos é 382, o que daria 40 e não 39: diferença de 1 que está assim impressa na figura.",
+     "Tabela 1 (início): estudos de 2013 em diante, por técnica (ANN, CNN, RNN), amostra, animal e modalidade; por exemplo, previsão de doença renal crônica em gatos com RNN e 106.251 registros (2019) e reticulócitos felinos com CNN e 1.046 imagens (2018)."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figura 1 (fluxo de desenvolvimento, p. 3)",
+     "Figura 2 (PRISMA, p. 4)",
+     "início da Tabela 1 (p. 5)"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 7–10 (Figuras 3–5 e restante da Tabela 1) e demais"
+    ],
+    "paginas_pdf_examinadas": "1, 3, 4 e 5 do PDF (de 17)"
+   },
    "cuidados": [
     "A revisão buscou apenas na base PubMed com dois termos ('Deep learning' e 'Veterinary') e incluiu somente artigos com texto completo em acesso aberto ou via assinatura da University of Sydney, sem informar a data da busca (p. 2); portanto, a ausência de estudos sobre FIC/Pandora ou sensores em gatos é um forte indício de lacuna, mas não prova exaustiva de inexistência na literatura (especialmente fora do PubMed, como IEEE/arXiv/Scopus).",
     "Todos os desempenhos de modelos específicos reportados no texto e na Tabela 1 (ex.: acurácia de 0,46 em DRC canina por ultrassom; sensibilidade 0,907 e especificidade 0,989 em DRC felina por RNN; F1 0,752 para doença urinária em necropsias) são DADOS SECUNDÁRIOS oriundos dos estudos primários citados; caso sejam citados como referência metodológica ou comparativa na tese, é obrigatório consultar as fontes primárias originais (ex.: Yu et al., 2024 [ref. 25]; Bradley et al., 2019 [ref. 60]; Bollig et al., 2020 [ref. 61]).",
@@ -6459,6 +6766,25 @@ window.DADOS_LEITURA_COMENTADA = {
     "Apenas contexto fisiológico distante: excesso de catecolaminas e adrenal em humanos, para não ser confundido com evidência sobre gatos com Pandora.",
     "Contraponto: um artigo do acervo que não se aplica à espécie nem à doença, útil para delimitar o que a literatura de IA em imagem cobre e o que não cobre."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1 (p. 14): treino com volume de TC e máscara de região do corpo (TotalSegmentator) e caixas 3D fracas; teste só com o volume de TC; saída 3D nnUNet com as detecções.",
+     "Fig. 2 (p. 15): cortes de TC com PPGLs de referência em amarelo e detectados em azul; as colunas 1 a 3 são verdadeiros positivos (na coluna 3 só uma parte do tumor foi detectada) e a coluna 4 é um falso positivo. Fig. 3 (p. 16): resultados qualitativos por agrupamento genético (kinase, VHL/EPAS1, SDHx e esporádico).",
+     "Tabela 1 (153 PPGLs de referência): 2D nnUNet, limiar 0: 42 VP, 65 FP, 111 FN, precisão 39,3% e revocação 27,5%; limiar 250: 39 VP, 35 FP, 114 FN, 52,7% e 25,5%. 3D nnUNet, limiar 0: 98 VP, 59 FP, 55 FN, 62,4% e 64,1%; limiar 250: 98 VP, 42 FP, 55 FN, 70,0% e 64,1%.",
+     "Tabela 2 (nível do paciente, limiar 250): 3D com precisão média 68,9% (mediana 84,9%) e revocação média 66,7% (mediana 100%); 2D com 53,7% e 30,9% (medianas 50,0% e 0,0%)."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1–3",
+     "Tabelas 1 e 2"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 19–21 (Tabelas 3–5) e demais"
+    ],
+    "paginas_pdf_examinadas": "1, 4, 8, 14, 15, 16, 17 e 18 do PDF (de 21)"
+   },
    "cuidados": [
     "Não trata de gatos, de cistite idiopática nem de estresse; qualquer ponte com Pandora (catecolaminas, adrenal) é interpretação do leitor, não do artigo.",
     "Fórmula de recall impressa errada: aparece como TP/(TP+FP), igual à de precisão (p. 7); os valores das tabelas são compatíveis com TP/(TP+FN).",
@@ -6489,8 +6815,7 @@ window.DADOS_LEITURA_COMENTADA = {
    },
    "mapa_paginas": "Manuscrito de autor (HHS Public Access); a numeração 'Page N' do manuscrito coincide com a página do PDF. Paginação da versão publicada (Comput Med Imaging Graph, v. 116, 102419) não aparece no texto.",
    "nao_confirmado": [
-    "Paginação impressa da versão publicada em Comput Med Imaging Graph v. 116 (102419).",
-    "Conteúdo visual das Figuras 1 a 3 (só as legendas aparecem no texto extraído)."
+    "Paginação impressa da versão publicada em Comput Med Imaging Graph v. 116 (102419)."
    ],
    "observacoes": "Os códigos em dialoga_com (54 e 50) indicam só diálogo temático (catecolaminas e adrenal na FIC); o artigo 63 não os cita.",
    "onde_usar": [
@@ -6888,6 +7213,23 @@ window.DADOS_LEITURA_COMENTADA = {
     "Usar o viés temático do artigo (forte predominância de pecuária de precisão e apenas 3 estudos primários com gatos citados nas tabelas, nenhum sobre FIC/Pandora) como evidência complementar da lacuna de aplicação de IA à Síndrome de Pandora felina.",
     "Rastrear e obter as fontes primárias em felinos e diagnóstico por imagem veterinário citadas no texto (especialmente Smit et al., 2023; Hadar et al., 2025; Pegoraro et al., 2025; Burti et al., 2024; Appleby e Basran, 2022) antes de usar qualquer resultado específico delas."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: mapa mental das técnicas de IA em ciência animal e veterinária (aprendizado de máquina, aprendizado profundo, visão computacional, PLN, robótica e IA de borda). Fig. 2: taxonomia do aprendizado de máquina (supervisionado, não supervisionado e por reforço) com os algoritmos de cada grupo.",
+     "Tabela 1: técnicas supervisionadas (árvores de decisão, SVM, florestas aleatórias, regressão logística, KNN, DeepLabCut) com aplicações, vantagens e desvantagens; sem valores numéricos."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1 e 2",
+     "Tabela 1"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 6–26 (Tabelas 2–8 de estudos e Figuras restantes)"
+    ],
+    "paginas_pdf_examinadas": "1, 3, 4 e 5 do PDF (de 33)"
+   },
    "cuidados": [
     "Revisão estritamente narrativa, sem protocolo sistemático de busca, critérios de inclusão/exclusão ou avaliação de qualidade dos estudos incluídos; não citar como síntese sistemática nem extrapolar cobertura exaustiva da literatura.",
     "Quase todos os achados específicos, métricas e casos listados no texto e nas Tabelas 2, 4, 6 e 8 são fontes secundárias; nunca atribuir resultados desses estudos a Hossein-Zadeh (2025) sem consultar o artigo primário original.",
@@ -7594,6 +7936,25 @@ window.DADOS_LEITURA_COMENTADA = {
     "Usar o mecanismo de atonia do detrusor por superdistensão aguda na CIF obstrutiva em machos (p. 9 do PDF / p. 777) para contextualizar sequelas funcionais da obstrução uretral e a importância do diagnóstico diferencial entre obstrução mecânica e funcional.",
     "Não usar como fonte primária para taxas de prevalência, valores de urina residual, doses ou eficácia farmacológica; sempre remeter aos estudos originais citados nas referências ou buscar literatura específica de felinos."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Tabela 1: componentes do sistema nervoso periférico da micção (parassimpático M3 no detrusor pelo nervo pélvico S1–S3; simpático beta no detrusor e alfa1 no colo e uretra pelo nervo hipogástrico L1–L4; somático nicotínico na uretra distal pelo pudendo S1–S2), com a função quando estimulado, bloqueado e inapropriadamente estimulado.",
+     "Figs. 1 e 2: vias de inervação nas fases de armazenamento e de esvaziamento, com centro pontino da micção, gânglios mesentéricos caudais e os receptores ACh, alfa e beta.",
+     "Tabela 2 (incompetência do mecanismo do esfíncter uretral): fenilpropanolamina 1,0–1,5 mg/kg VO a cada 8–12 h; DES 0,1–1,0 mg/cão VO por dia; estriol 2 mg/cão por 14 dias; cipionato de testosterona 2,2 mg/kg IM a cada 4–8 semanas.",
+     "Tabela 3 (distúrbios de esvaziamento): prazosina 1 mg/animal (<15 kg) ou 2 mg (>15 kg) a cada 8–12 h; tamsulosina 0,01–0,2 mg/kg a cada 24 h; betanecol cão 2,5–15 mg e gato 1,25–5 mg a cada 8 h; cisaprida cão 0,1–0,5 mg/kg e gato 2,5–5 mg a cada 8–12 h; entre outros. São doses da fonte, não recomendação nossa."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Tabelas 1–3",
+     "Figuras 1 e 2"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 1, 4–6, 8–10 e 12–14"
+    ],
+    "paginas_pdf_examinadas": "2, 3, 7 e 11 do PDF (de 14)"
+   },
    "cuidados": [
     "Artigo predominantemente voltado a cães e à neurourologia; não menciona Síndrome de Pandora, estresse crônico ou eixo HHA, e cita a cistite idiopática felina (CIF) apenas uma vez (como exemplo de superdistensão vesical aguda em gato macho, p. 9 do PDF / p. 777).",
     "Revisão narrativa sem seção de métodos nem estratégia de busca declarada; todos os percentuais de prevalência, taxas de resposta terapêutica e valores quantitativos são dados secundários de estudos primários (em sua maioria caninos) e não devem ser atribuídos a Byron (2015) como achados próprios.",
@@ -7859,6 +8220,23 @@ window.DADOS_LEITURA_COMENTADA = {
     "Citar os diferenciais que podem escapar aos exames de rotina e exigir visualização direta (urólitos radiotransparentes na uretra distal, massas uretrais/vaginais, pólipos inflamatórios vs. carcinoma de células transicionais, estenoses uretrais, restos de sutura e hematúria renal primária) ao discutir diagnóstico por exclusão e limitações de dados retrospectivos de prontuário (p. 2–8 do PDF).",
     "NÃO usar este capítulo para fundamentar fisiopatologia da Síndrome de Pandora, estresse, eixo HHA, enriquecimento ambiental ou critérios cistoscópicos diagnósticos de FIC, pois o texto não aborda esses temas e equipara erroneamente FIC a FLUTD (p. 2 do PDF)."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Box 2 (opções de tratamento guiado por cistoscopia): cálculos císticos ou uretrais (cestas, litotripsia a laser, cistolitotomia percutânea), massas polipoides, hematúria renal idiopática (escleroterapia), ureteres ectópicos intramurais (ablação a laser) e incompetência do esfíncter uretral (agente de preenchimento submucoso ou toxina botulínica).",
+     "Figs. 1–7: imagens cistoscópicas, entre elas cistite com pústulas em cadela, urólitos de estruvita e fosfato de cálcio, carcinoma de células transicionais no trígono, congestão vascular em gato DSH por doença do trato urinário inferior felino, nó de sutura retido na bexiga, cistite hemorrágica por ITU recorrente e hematúria renal primária com jato de urina sanguinolenta no óstio ureteral direito."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1–7",
+     "Box 2"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 7–37 (figuras restantes, Figs. 8–10 e demais)"
+    ],
+    "paginas_pdf_examinadas": "3, 4, 5 e 6 do PDF (de 37; impressas 667–670)"
+   },
    "cuidados": [
     "Revisão narrativa técnica sem metodologia de busca nem dados empíricos originais: todas as cifras clínicas (diâmetros de urólitos no Box 3, até 20% de extração incompleta na cistotomia tradicional, duração de complicações) são dados secundários citados de outros estudos (ex.: Lulich & Osborne, 1995; Chew et al., 1996; Grant et al., 2010; Berent, 2014). Para citar qualquer número, ir à fonte primária.",
     "Imprecisão terminológica grave para a tese: na p. 2 do PDF (p. 666 impressa), o capítulo trata 'feline idiopathic cystitis (also known as feline lower urinary tract disease)' como sinônimos, citando um capítulo de doença urinária canina (Adams & Syme, 2010). Na literatura do cofre, FIC é uma das causas de FLUTD/DTUIF, não sinônimo. Não reproduzir essa equivalência.",
@@ -8022,6 +8400,23 @@ window.DADOS_LEITURA_COMENTADA = {
     "Ao citar taxas numéricas de sucesso, complicações, mortalidade ou composição de cálculos, buscar e citar as fontes primárias listadas nas referências do capítulo (ex.: Kyles et al., 2005; Berent et al., 2014; Holmes et al., 2012; Brace et al., 2014), evitando atribuir esses números a Berent (2015).",
     "Não utilizar para fundamentar A2 (VFC/RQA/1D-CNN) nem A3 (CNN multimodal de fotos e ultrassom da bexiga), pois o artigo não aborda biomarcadores autonômicos, ultrassonografia diagnóstica de FIC nem modelos de inteligência artificial."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: litotripsia extracorpórea por ondas de choque em cão com nefrolitíase. Fig. 2: nefrolitotomia endoscópica em cão, com acesso percutâneo, nefroscópio, litotriptor e pelve renal após a retirada dos fragmentos.",
+     "Fig. 3: hematúria renal idiopática em cadela, com cistoscopia da junção ureterovesical, cateter ureteral e ureteropielografia para escleroterapia. Fig. 4: ureteroscopia com eletrocauterização da lesão hemorrágica na pelve renal.",
+     "Os percentuais do texto (por exemplo, sucesso de 90% a 100% da nefrolitotomia percutânea e cerca de 80% de sucesso da escleroterapia) vêm do texto corrido, não das figuras."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1–4"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 7 a 31 (demais figuras e texto)"
+    ],
+    "paginas_pdf_examinadas": "3 a 6 do PDF (de 31; impressas 827–830)"
+   },
    "cuidados": [
     "O artigo NÃO trata de Síndrome de Pandora, cistite idiopática felina (FIC), estresse ambiental, eixo HHA ou manejo ambiental (MEMO); a palavra \"idiopathic\" aparece apenas para hematúria renal idiopática em cães (p. 5 do PDF / p. 829).",
     "Conflito de interesses declarado (p. 1 do PDF / p. 825): a autora é consultora da Norfolk Vet Products e da Infiniti Medical, LLC, distribuidoras de dispositivos discutidos no capítulo — incluindo o dispositivo SUB (Norfolk Vet Products, p. 12 do PDF / p. 836), que ela recomenda como superior em gatos (pp. 12 e 14 do PDF / pp. 836 e 838).",
@@ -8157,6 +8552,22 @@ window.DADOS_LEITURA_COMENTADA = {
     "Usar como referência de apoio para justificar critérios de exclusão/classificação de anomalias congênitas em prontuários (A1) e para interpretar variações anatômicas no ápice vesical em imagens de ultrassom (A3).",
     "Não usar como fonte primária para estatísticas (como os 40% de divertículos microscópicos em 80 gatos ou taxas de ITU/incontinência); rastrear os estudos originais citados (especialmente Wilson et al., 1983; Osborne et al., 1987; Osborne et al., 1989) antes de citar números."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: urografia excretora de cão com bexiga pélvica e pielectasia. Fig. 2: cistograma de contraste lateral em cão imaturo com úraco patente. Fig. 3: cisto e divertículo do úraco em cistograma lateral.",
+     "Fig. 4: cistograma de duplo contraste com divertículo do úraco em gato DSH castrado de 3 anos com cistite idiopática. Fig. 5: radiografia de filhote de gato com três urólitos radiodensos de estruvita secundários a infecção por estafilococo produtor de urease."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1–5"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 6–8 e 10–12 (demais figuras e texto)"
+    ],
+    "paginas_pdf_examinadas": "2, 3, 4 e 5 do PDF (de 17; impressas 704–707)"
+   },
    "cuidados": [
     "Fonte secundária: trata-se de revisão narrativa clínica sem seção de metodologia. Todos os percentuais e casuísticas são secundários — ex.: 40% de divertículos microscópicos em 80 gatos (ref. 30, Wilson et al., 1983), regressão em 2–3 semanas (refs. 21 e 32, Osborne et al., 1987, 1989), ITU em 64% dos casos de ureter ectópico (ref. 59, Stone & Mason, 1990) e persistência de incontinência de 44%–67% pós-cirurgia (refs. 61, 63, 64). Atribuir sempre aos estudos primários e conferi-los antes de citar.",
     "Predomínio canino: a maior parte do capítulo (bexiga pélvica, extrofia, duplicação vesical/uretral, rabdomiossarcoma botrioide, ureter ectópico, hipospádia, prolapso uretral, divertículos uretrais prostáticos) refere-se a cães; não extrapolar esses dados para felinos.",
@@ -8289,6 +8700,24 @@ window.DADOS_LEITURA_COMENTADA = {
     "Usar no Artigo 3 (A3) para embasar a discussão técnica sobre qualidade de imagem e fatores de confusão no ultrassom vesical de entrada da CNN (grau de distensão da bexiga, frequência do transdutor, artefatos de espessura de corte/lóbulo lateral que simulam sedimento, sombra de borda e dependência de protocolo/operador).",
     "Não usar para sustentar fisiopatologia, critérios diagnósticos ou prevalência de FIC ou Síndrome de Pandora, pois o capítulo não aborda essas entidades no corpo do texto."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: radiografia lateral de gato macho castrado com urólitos uretrais; Fig. 2: urólitos vesical e uretral em corgi de 8 anos, com projeção lateral com membros flexionados para evitar sobreposição óssea.",
+     "Fig. 3: artefato de sombra de borda no ultrassom da bexiga de cão com efusão abdominal. Fig. 4: urografia excretora por TC em cadela de 3 anos, mostrando a junção ureterovesical normal.",
+     "Box 5: protocolo de TC da bexiga para medida de volume tumoral (cateter IV, cateter vesical, decúbito dorsal, insuflação de 5 mL/kg de CO2, cortes de 1,25 mm, contraste iodado a 600 mg I/kg)."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1–4",
+     "Box 5"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 11–18 (figuras e tabelas de cistite, neoplasias e demais)"
+    ],
+    "paginas_pdf_examinadas": "2, 3, 8 e 10 do PDF (de 25; impressas 640, 641, 646 e 648)"
+   },
    "cuidados": [
     "Revisão narrativa de autora única sem método de busca sistemática nem dados originais; todos os valores quantitativos e afirmações clínicas são secundários e dependem das referências originais citadas (como Finn-Bodner 1995 [ref. 62], Weichselbaum et al. 1999 [ref. 7], Geisse et al. 1997 [ref. 61], Scrivani et al. 1997/1998 [refs. 45 e 78] e Naughton et al. 2012 [ref. 51]).",
     "O artigo não menciona Síndrome de Pandora, cistite idiopática felina (FIC), estresse ou eixo HHA no corpo do texto; o termo 'idiopathic' aparece apenas nos títulos das referências 45 e 78 (Scrivani, Chew e Buffington). Qualquer ligação entre a inespecificidade da imagem na cistite e o diagnóstico de exclusão da FIC é interpretação do pesquisador, não afirmação da autora.",
@@ -8451,6 +8880,23 @@ window.DADOS_LEITURA_COMENTADA = {
     "Usar as Tabelas 1, 2 e 4 como índice para localizar estudos primários específicos de interesse metodológico (ex.: SPAR/complexidade de ECG em equinos para A2; CNNs em gatos e arquiteturas multimodais para A3), indo sempre ao artigo original antes de citar métricas ou achados.",
     "Não usar este artigo para sustentar qualquer afirmação clínica, fisiopatológica ou tecnológica sobre Síndrome de Pandora, FIC ou DTUIF, pois nenhum desses temas é abordado."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: esquema das classificações de uso da IA nas ciências veterinárias em quatro domínios (prática clínica, pesquisa biomédica, saúde pública e administração).",
+     "Tabela 1: lista de estudos da prática clínica por subárea (medicina aquática, cuidado e monitoramento, patologia clínica, histopatologia, diagnóstico por imagem), com algoritmo (CNN, RNN, árvores de decisão, Naive Bayes, ANN) e referência; sem valores numéricos de desempenho na parte vista."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figura 1 (p. 3)",
+     "Tabela 1 (rotacionada, pp. 4–5)"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 6–21 (demais tabelas de estudos, figuras e discussão)"
+    ],
+    "paginas_pdf_examinadas": "1, 3, 4 e 5 do PDF (de 29)"
+   },
    "cuidados": [
     "Revisão narrativa sem janela temporal de busca declarada, sem string booleana completa, sem fluxograma de seleção e sem avaliação de qualidade metodológica dos 170 estudos incluídos (p. 2).",
     "Falhas de triagem e rigor editorial identificadas na leitura integral: apesar de declarar inclusão apenas de artigos revisados por pares (p. 2), inclui preprints (arXiv, TechRxiv, Research Square), teses (Donnelly 2022; Haselzadeh 2021) e até um artigo de pedagogia veterinária sem relação com IA (Ryan et al. 2009, p. 20, em que 'deep learning' significa aprendizagem pedagógica profunda de estudantes). Há também referência duplicada (Kumar e Mittapalli 2020 / Mittapalli 2020, pp. 26–27) e citação desconexa no texto (Woldemariam et al. 2018 na p. 3, que trata de recuperação de custos veterinários na Etiópia).",
@@ -8610,6 +9056,23 @@ window.DADOS_LEITURA_COMENTADA = {
     "Contexto para obstrução uretral e uretrostomia perineal como desfecho e complicação em machos.",
     "Não usar como fonte de doses ou protocolos dietéticos: são recomendações de revisão, e várias não têm estudo em gatos."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: radiografias de urólitos de estruvita e de oxalato de cálcio (gato e cão). Fig. 2: ultrassom com urólito hiperecoico e sombra acústica em gato macho castrado de 14 anos.",
+     "Fig. 3: radiografia simples e cistograma de duplo contraste de cão com desvio portossistêmico e urólitos de urato radiotransparentes. Fig. 4: cristalúria ao microscópio (estruvita, oxalato de cálcio di-hidratado, urato de amônio, xantina e cistina).",
+     "Fig. 5: urohidropropulsão de micção em gato com a bexiga distendida por infusão de fluido."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1–5"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 6–22 (demais figuras e texto)"
+    ],
+    "paginas_pdf_examinadas": "2, 3, 4 e 5 do PDF (de 22; impressas 748–751)"
+   },
    "cuidados": [
     "Revisão narrativa sem método; todos os números vêm de estudos citados e devem ser atribuídos a eles (por exemplo, os 22 gatos são da ref. 30, Osborne et al. 1990).",
     "Não trata de FIC nem de Síndrome de Pandora; não sustenta nada sobre estresse ou fisiopatologia da síndrome.",
@@ -9049,6 +9512,23 @@ window.DADOS_LEITURA_COMENTADA = {
     "Incorporar a recomendação da réplica (pp. 47–49, 52) de tratar R-hat, ESS e MCSE como ferramentas de triagem e investigação — combinando rank plots (ou ECDF de postos) com trace plots quando houver anomalia — e aplicar a checagem de dobrar o número de iterações para verificar queda do MCSE por fator próximo de raiz de 2.",
     "Na Discussão de A1 (e na Metodologia de Q), explicitar que a ausência de alertas nos diagnósticos empíricos não prova convergência (pp. 35, 48), justificando o uso complementar de múltiplos modelos e simulações de verificação (p. 52)."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: traços de duas cadeias MCMC mostrando que a falta de convergência só aparece quando se compara entre e dentro das cadeias. Fig. 2: histogramas de R-hat em 1.000 réplicas, em que o R-hat tradicional (Gelman 2013, em vermelho) fica perto de 1,00 mesmo com uma cadeia incorreta e o novo (em azul-claro) se desloca para valores maiores.",
+     "As equações 3.4 (R-hat com divisão das cadeias), 3.5 (variância da média), 4.2 (dobramento) e 4.3 (probabilidade acumulada estimada) estão legíveis."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1 e 2",
+     "Equações 3.4, 3.5, 4.2 e 4.3"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 16 a 52 (figuras e tabelas posteriores, material complementar)"
+    ],
+    "paginas_pdf_examinadas": "2, 4, 8 e 13 do PDF (de 52; impressas 668, 670, 674 e 679)"
+   },
    "cuidados": [
     "Separação de fonte primária vs. secundária: diversos marcos históricos e teóricos citados no artigo pertencem a fontes secundárias que precisam ser consultadas no original se citadas diretamente — por exemplo, R-hat original (Gelman e Rubin, 1992; p. 2, 5), split-R-hat (Gelman et al., 2013; p. 3, 7), truncamento de autocorrelação por sequência inicial positiva/monótona (Geyer, 1992, 2011; pp. 10–11), escores normais de Blom (Blom, 1958; p. 12), funil hierárquico (Betancourt e Girolami, 2019; pp. 6, 24), equivalência entre R-hat tradicional e ESS da média (Vats e Knudson, 2021; p. 34), alta variabilidade de B/n levando a parada prematura (Flegal et al., 2008; p. 34), teste gráfico ECDF de uniformidade de postos (Säilynoja et al., 2021; p. 47), diagnóstico Pareto k (Vehtari et al., 2019; p. 49) e R* multivariado (Lambert e Vehtari, 2021; pp. 51–52).",
     "Os limiares R-hat < 1,01 e ESS > 400 são verificações práticas de primeiro nível, não regras absolutas: devem ser adaptados ao problema, cabendo ao conhecimento do domínio julgar se o MCSE das quantidades de interesse é pequeno o suficiente (p. 5).",
@@ -10340,6 +10820,24 @@ window.DADOS_LEITURA_COMENTADA = {
     "Embasar a crítica metodológica a dados exclusivamente retrospectivos e baseados na percepção do tutor (viés de memória, viés de sobrevivência, subjetividade de termos como 'felicidade' e antropomorfismo, pp. 7, 9–10), justificando a adoção de medidas objetivas, prospectivas e multimodais na tese e nos artigos.",
     "Apoiar a seleção de variáveis ambientais e comportamentais na anamnese/prontuários (tipo de confinamento, histórico de transição recente, enriquecimento ambiental, manejo de caixa de areia e sinais comportamentais observados pelo tutor, pp. 3–6)."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Tabela 1 (demografia, n = 87 incluídos): proprietárias 68 (87,2%) e proprietários 6 (7,7%); 49 donos (56,3%) com 1 gato na casa; gatos 50 fêmeas (57,5%) e 37 machos (42,5%), todos castrados.",
+     "Tabela 3 (recursos): pesquisa on-line 30 (34,5%) e conselho veterinário 23 (26,4%); sem preparo 40 (46,0%); mudança sem planejamento 31 (35,6%); postes de arranhar 56 (64,4%) e mais caixas de areia 44 (50,6%); depois, postes e esconderijos em 74 (85,1%) e 69 (79,3%).",
+     "Tabela 4: segurança do gato como motivo principal 67 (77,0%); proteger a fauna 30 (34,5%); mudança de casa 30 (34,5%); probabilidade de manter o gato dentro 'muito provável' em 67 (77,0%); felicidade percebida 'muito feliz' 39 (44,8%).",
+     "Tabela 5 (desafios): temas de manejo prático (porta, fuga, caixa de areia, limpeza, espaço), julgamento de outros, impacto no tutor (estresse, culpa, sono) e comportamento (rasgar cortinas, arranhar, urinar fora); citações transcritas não foram reproduzidas aqui."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Tabelas 1–5"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 2 e 6–12"
+    ],
+    "paginas_pdf_examinadas": "1, 3, 4 e 5 do PDF (de 12)"
+   },
    "cuidados": [
     "Não estuda Síndrome de Pandora nem cistite idiopática felina (FIC); a única menção a cistite aparece em uma fala isolada de tutor na Tabela 6 (p. 6) sobre facilidade de monitorar a caixa sanitária. Não usar para inferir causalidade clínica.",
     "Amostra pequena (n = 87), de conveniência/autoselecionada via redes de bem-estar animal da Nova Zelândia (CANZ/Healthy Pets), com desenho transversal retrospectivo, viés de memória e forte viés de sobrevivência (tutores bem-sucedidos tendem mais a responder, pp. 2, 7, 10).",
@@ -13590,6 +14088,23 @@ window.DADOS_LEITURA_COMENTADA = {
     "Usar a constatação da p. 1 (diagnóstico predominantemente por exclusão) e das pp. 3–4 (biomarcadores inflamatórios ainda restritos a amostras pequenas e sem validação em larga escala) para contextualizar o desafio diagnóstico sem padrão-ouro único na medicina comparada.",
     "Não citar números empíricos (prevalências, p-valores, sensibilidade/especificidade, aumentos de 50×/28×) atribuindo-os a Xiao et al. (2026); quando algum número for necessário, buscar e conferir a fonte primária original listada nas pp. 10–14."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Tabela 1 (IC/SDB com e sem lesões de Hunner): idade ao diagnóstico, em geral, aos 60 e aos 40 anos; desnudamento epitelial presente vs ausente ou mínimo; infiltrado de linfócitos e plasmócitos vs poucos plasmócitos; capacidade vesical média menor vs maior; ICSI mais alto vs mais baixo; manejo endoscópico eficaz vs menos eficaz.",
+     "Fig. 1: ciclo de ativação de mastócitos, com inflamação persistente, dano repetido ao urotélio e vasculite e neuroinflamação. Fig. 2: esquema da inflamação neurogênica na dor vesical (neurônios periféricos, gânglio da raiz dorsal, mastócitos e mediadores como histamina, 5-HT, TNF-α, IL-1β, NGF e substância P)."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Tabela 1 (p. 2)",
+     "Figuras 1 e 2"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 3–5, 7 e 9–14"
+    ],
+    "paginas_pdf_examinadas": "1, 2, 6 e 8 do PDF (de 14)"
+   },
    "cuidados": [
     "Espécie: o artigo trata exclusivamente de IC/BPS humana e cita modelos experimentais murinos (ratos e camundongos); não menciona gatos, cistite idiopática felina (FIC) nem Síndrome de Pandora em nenhuma página. Qualquer transposição para felinos exige confirmação em literatura veterinária primária.",
     "Fontes secundárias: trata-se de revisão narrativa sem dados originais (p. 10: 'There is no original data generated or analyzed'). Todos os números, estatísticas e achados empíricos do texto são secundários e devem ser checados nas referências originais antes de uso rigoroso.",
@@ -18100,6 +18615,23 @@ window.DADOS_LEITURA_COMENTADA = {
     "Aproveitar a discussão sobre as limitações dos exames individuais (urinálise inespecífica, ultrassom que não avalia uretra, radiografia que falha em cálculos < 2–3 mm ou radiolucentes) apenas como guia de checagem para ir às fontes primárias que fundamentam a ausência de padrão-ouro em A1 e a necessidade de fusão multimodal em A3.",
     "Evitar usar esta revisão como referência principal nos artigos internacionais (A1, A2 e A3), dando preferência à literatura primária revisada por pares e diretrizes mais recentes."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: ilustração histológica da parede vesical (camadas do urotélio). Fig. 2: bexiga normal e bexiga com CIF, com camadas teciduais lesadas. Fig. 3: esquema de resposta ao estresse normal (A) e em gato com CIF (B), com mais catecolaminas e menos glicocorticoides.",
+     "Fig. 4: urólito radiopaco na bexiga (A) e na uretra (B) em radiografias. Fig. 5: cistografia de duplo contraste com cálculo radiolucente, bolhas de ar, coágulos, pólipo, ultrassom com urólito e carcinoma de células transicionais.",
+     "As figuras são ilustrativas ou imagens de outros autores; não trazem números próprios."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1–5"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 2, 5 e 7–13 (Figura 6 de uretroscopia e texto)"
+    ],
+    "paginas_pdf_examinadas": "1, 3, 4 e 6 do PDF (de 13; impressas 864, 866, 867 e 869)"
+   },
    "cuidados": [
     "Revisão narrativa puramente secundária/terciária: praticamente todos os números, mecanismos fisiopatológicos e condutas vêm de livros-texto (Chew et al., 2012a/b; Dibartola, 2015; Anjos, 2014; Crivellenti, 2015; Reche & Camozzi, 2015; Tabar Rodríguez & Planellas Bachs, 2012; Buffington, 2017) ou de artigos já existentes no acervo. Nenhum dado quantitativo deve ser citado a partir de Oliveira et al. (2017).",
     "Ausência total de metodologia de revisão: não informa bases consultadas, descritores, período de busca, critérios de inclusão/exclusão nem avaliação de qualidade das fontes (NÃO CONFIRMADO no documento).",
@@ -18388,6 +18920,23 @@ window.DADOS_LEITURA_COMENTADA = {
     "Não utilizar para fundamentar fisiopatologia da CIF/Síndrome de Pandora nem efeitos fisiológicos da contenção — ir sempre às fontes primárias citadas (ex.: Ellis et al., 2013; Taylor et al., 2022; Rodan et al., 2022; Mariti et al., 2016; Tateo et al., 2021).",
     "Ao mencionar números do estudo, explicitar que se trata de TCC de graduação (literatura cinzenta) com amostra pequena de conveniência e desfechos baseados exclusivamente em percepção autorrelatada."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "A p. 4 é a folha de aprovação do TCC do IFPB, campus Sousa, em 10/03/2026, com três assinaturas manuscritas da banca; a autoria e o título coincidem com o registro.",
+     "Fig. 3: cinco pilares de um ambiente felino saudável, com base em Taylor et al. (2022). Fig. 4: escalonamento do estresse do gato ao longo do atendimento. Figs. 5 e 6: fotografias da recepção do hospital veterinário antes e depois das adaptações Cat Friendly, com separação para cães e gatos."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 3–6",
+     "folha de aprovação"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 24–51 (demais figuras, tabelas e gráficos de resultados da pesquisa com tutores e veterinários)"
+    ],
+    "paginas_pdf_examinadas": "4, 18, 20 e 23 do PDF (de 51)"
+   },
    "cuidados": [
     "Literatura cinzenta: TCC de graduação (IFPB Campus Sousa) sem revisão por pares em periódico indexado; evitar usá-lo como referência central na qualificação ou nos artigos internacionais (A1–A3).",
     "Não avalia gatos com CIF ou Síndrome de Pandora: a menção à Síndrome de Pandora ocorre apenas em uma frase da revisão de literatura (p. 16), baseada em fontes secundárias (Justen; Santos, 2018; Stella; Croney, 2016).",
@@ -19123,6 +19672,24 @@ window.DADOS_LEITURA_COMENTADA = {
     "Apoio à ideia de integração multimodal (texto clínico, imagem, ultrassom, ECG), com a ressalva de que é revisão de ensino e não demonstra desempenho.",
     "Fonte secundária que remete a revisões já presentes no acervo (Xiao et al. 2025, Akinsulie et al. 2024, Hossein-Zadeh 2025), que devem ser preferidas como fonte."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: modelo conceitual de IA na educação superior e veterinária, com os modelos TPACK e SAMR e a Teoria da Carga Cognitiva como camadas externas e, no centro, aprendizagem personalizada, tutoria inteligente, eficiência administrativa, letramento em IA e estratégias pedagógicas contra a dependência.",
+     "Tabela 1: cinco linhas de modelos (Anthropic Claude 4, DeepSeek V3/R1, Google Gemini 2.5, Meta Llama 4, Microsoft Copilot e OpenAI GPT-4/4o) com pontos fortes, aplicações educacionais e vantagens; janela de contexto de cerca de 200 mil tokens para Claude e até 10 milhões para Llama 4.",
+     "Fig. 2: esquema de integração de IA em anatomia e imagem, saúde pública e epidemiologia, parasitologia e ciência dos alimentos."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1 e 2",
+     "Tabela 1"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 12–23"
+    ],
+    "paginas_pdf_examinadas": "1, 6, 8 e 11 do PDF (de 23)"
+   },
    "cuidados": [
     "Revisão narrativa de ensino: não traz dados próprios nem métricas de desempenho diagnóstico; não serve como evidência de acurácia.",
     "Não menciona gatos, cistite idiopática, Pandora, VFC ou sensores de monitoramento contínuo; não contraria nem confirma as lacunas da tese.",
@@ -19507,6 +20074,22 @@ window.DADOS_LEITURA_COMENTADA = {
     "Citar a maior sensibilidade de SDF-1 em relação à IL-6 frente à exposição aguda à NE (elevado já em 10 µM, p = 0,012) em convergência com o achado clínico secundário de Parys et al. (2018), para discutir potenciais biomarcadores futuros na Discussão de Q ou A1 (pp. 9, 13).",
     "Usar os achados de queda de claudin-4 em todas as doses (10–1000 µM) e ausência de recuperação de TER após 24 h (100 e 1000 µM) com a devida cautela de tradução in vitro → in vivo, destacando que episódios agudos de descarga adrenérgica podem comprometer a permeabilidade vesical por período prolongado (pp. 11, 14)."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Figs. 1 e 2: cultura de células uroteliais corada por Giemsa no dia 1 (poucas células aderidas) e no dia 6 (confluência), barra de 100 µm. Figs. 3 e 4: imunofluorescência com citoqueratina em todas as células e uroplaquina III só no dia 6, barra de 3,5 µm.",
+     "Fig. 5 (atividade metabólica, absorbância): controle em torno de 0,29, NE10 0,28, NE100 0,33 e NE1000 em torno de 0,64, com asterisco de p < 0,05 só no grupo de 1000 µM. Fig. 6 (LDH do meio): sem diferença significativa entre os grupos."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1–6"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 9–17 (Figuras 7 em diante e discussão)"
+    ],
+    "paginas_pdf_examinadas": "1, 6, 7 e 8 do PDF (de 17)"
+   },
    "cuidados": [
     "Pseudorreplicação biológica (N = 1 animal): todas as culturas e réplicas (n = 3 a 6 poços/grupo) provieram da bexiga de um único gato European Shorthair saudável eutanasiado, sem relato de idade, sexo, estado reprodutivo ou causa da eutanásia (p. 3). Não extrapolar como variabilidade interindividual felina.",
     "Contradição interna no tamanho amostral (n): a Seção 2.4 (p. 4) declara n = 3/grupo em placas de 24 poços e n = 6/grupo em placas de 96 poços, mas a Figura 5 (CCK-8, 96 poços, p. 8) informa n = 5/grupo e as Figuras 6–10 (LDH, IL-6, SDF-1, marcadores redox e GAG, 24 poços, pp. 8–10) informam n = 6/grupo. Citar de forma qualitativa ou registrar a divergência.",
@@ -19651,6 +20234,22 @@ window.DADOS_LEITURA_COMENTADA = {
     "Usar em par com o N33 (exposição aguda do mesmo grupo) e com o #40 (Fig. 2, desacoplamento simpático e HHA) para montar a cadeia estresse, noradrenalina, permeabilidade e sinais.",
     "Exemplo de lacuna translacional: muitos achados de mecanismo vêm de modelos pequenos, sem medida contínua no animal vivo."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: LDH e viabilidade (CCK-8) após 3 × 1 h de norepinefrina, sem diferença significativa no LDH. Fig. 2: IL-6 no meio e no lisado sem diferença relevante; SDF-1 no meio aumenta em NE10–NE1000 e no lisado diminui em NE100 e NE1000, com marcas de significância.",
+     "Fig. 3: MDA sem mudança e H2O2 no meio mais alto em NE1000, com marca de significância. Fig. 4: GAG do meio muito menor em todos os grupos NE, claudina-4 menor nos três grupos e TER menor imediatamente e após 24 h; amostras de cada painel indicadas na legenda (n = 3 ou 6 por grupo)."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1–4"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 7–10"
+    ],
+    "paginas_pdf_examinadas": "1, 4, 5 e 6 do PDF (de 10)"
+   },
    "cuidados": [
     "Células de um único gato saudável (p. 2); as réplicas (n = 3 ou 6) são poços da mesma cultura, não animais. Não há células de gato com FIC.",
     "Concentrações de 10 a 1.000 µM escolhidas para 'cobrir uma faixa ampla' com base em estudo anterior do grupo (p. 3 e 6); o artigo não compara com concentrações de noradrenalina medidas em gatos.",
@@ -21157,6 +21756,24 @@ window.DADOS_LEITURA_COMENTADA = {
     "Aproveitar a lista de critérios de exclusão (p. 37) e os achados em gatos clinicamente saudáveis (50,0% com proteinúria borderline e 24,1% com PAS ≥ 160 mmHg, p. 38–39) para discutir ruído basal e viés de medição em ambiente clínico no A1 e no A2.",
     "Para argumentos sobre proteinúria pós-renal causada por cistite/DTUIF e limitações da fita reagente urinária (p. 17, 24–25), não citar Gonçalves (2026) como fonte primária; buscar diretamente Syme (2009), Kongtasai et al. (2022) e Pérez-Accino et al. (2020)."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Gráfico 1 (horas por especialidade no estágio): medicina interna 120, ecografia 83, internamento 75, dermatologia 70, oncologia 60, cardiologia 53, comportamento 48, oftalmologia 39, urgências 31 e exóticos 30; a soma lida é 609 h, uma a menos que as 610 h do texto.",
+     "Gráfico 2 (espécies): canídeos 65%, felídeos 30% e exóticos 5%. Gráfico 3 (procedimentos): radiografia 70, ecografia 55, citologia cutânea 45, citologia auricular 30, citocentese 15 e ecocardiografia 15. Gráfico 4 (exames): hemograma 55%, bioquímicas gerais 35% e testes rápidos 10%.",
+     "São dados do relatório de estágio da dissertação (Universidade Lusófona, 2026) e não da pesquisa sobre proteinúria e hipertensão em gatos."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Gráficos 1–4 (relatório de estágio)",
+     "capa"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 22–53 (figuras e tabelas da parte experimental, ligadas às NCs de proteinúria e pressão arterial)"
+    ],
+    "paginas_pdf_examinadas": "1, 12, 13 e 14 do PDF (de 53)"
+   },
    "cuidados": [
     "Tema fora do núcleo da tese: trata-se de dissertação de mestrado (literatura cinzenta, não revisada por pares em periódico) focada em doença renal crônica (DRC) felina, na qual gatos com cistite idiopática felina (CIF) e outras DTUIF foram explicitamente excluídos (p. 37).",
     "Inconsistência numérica interna nas legendas dos gráficos: no texto (p. 41) e na Tabela 8 (p. 43), Kruskal–Wallis para PAS entre categorias de proteinúria é H = 1,49 (p = 0,474) e para RPCU entre categorias de PAS é H = 0,66 (p = 0,882); porém, a legenda do Gráfico 8 (p. 41) reporta p = 0,882 e a legenda do Gráfico 9 (p. 42) reporta p = 0,474 (valores invertidos).",
@@ -21291,6 +21908,22 @@ window.DADOS_LEITURA_COMENTADA = {
     "Usar a ausência de associação entre cristalúria e espessamento vesical (p > 0,05) e a associação entre obstrução uretral e espessamento vesical (p < 0,05) para discutir fatores de confusão na interpretação de imagem vesical (Q e A3).",
     "Documentar o momento de transição teórica no Brasil (1996–1998), quando o paradigma mineral/dietético começava a incorporar a hipótese de cistite intersticial/inflamação neurogênica citada de autores estrangeiros, antes da formulação da Síndrome de Pandora."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Tabela 1 (50 felinos com DTUI): 36 com obstrução (tampão uretral 24, 67%; ITU 4, 11%; cálculos 0; causa desconhecida 8, 22%) e 14 sem obstrução (cálculo 1, 7%; causa desconhecida 13, 93%); total 24, 4, 1 e 21.",
+     "Tabela 2 (50 felinos com DTUI e 25 controles): na obstrução por tampão uretral (n = 24), 18 (75%) com espessamento de parede da bexiga e cristalúria em 19 (79%); nos controles, nenhum com alteração radiográfica e cristalúria em 6 (24%); demais linhas não transcritas."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Tabelas 1 e 2"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 1, 2 e 4–6"
+    ],
+    "paginas_pdf_examinadas": "3 do PDF (de 6; impressa 71)"
+   },
    "cuidados": [
     "Artigo anterior à consolidação da terminologia de Cistite Idiopática Felina (CIF) e Síndrome de Pandora; não avalia estresse ambiental, comportamento, comorbidades não urinárias nem variáveis do protocolo MEMO.",
     "Amostra hospitalar de conveniência (n = 50 casos no HOVET-FMVZ/USP), com provável viés de gravidade/urgência (72% obstruídos), não devendo ser citada como prevalência populacional.",
@@ -21578,6 +22211,24 @@ window.DADOS_LEITURA_COMENTADA = {
     "Aproveitar o achado de ITU em gatos jovens (5/9 casos de ITU entre 1–2 anos, incluindo 2 com rins policísticos) para ilustrar por que exames de imagem e urocultura são indispensáveis antes de assumir FIC/Síndrome de Pandora por exclusão.",
     "Usar com ressalva explícita de que o desfecho das regressões é FLUTD como síndrome abrangente (e não FIC isolada nem Síndrome de Pandora), evitando extrapolar os ORs diretamente para a Síndrome de Pandora."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1 (proporção por raça): o gato doméstico de pelo curto predomina nos dois grupos (cerca de 74% dos normais e 67% dos com FLUTD); Persa em torno de 23% e 27%; Siamês, Exotic shorthair, Scottish fold e Americano de pelo curto com frequências pequenas.",
+     "Fig. 3 (causas de FLUTD, n = 78): idiopática 57,7%, urolitíase de estruvita 18%, ITU 11,5%, urolitíase desconhecida 10,3% e oxalato de cálcio 2,6%; Tabela 1 distribui essas causas por idade, sexo e raça.",
+     "Tabela 2: idade 3,86 ± 2,57 vs 3,95 ± 2,33 anos (p = 0,83) e peso 4,13 ± 1,17 vs 4,44 ± 1,07 kg (p = 0,08) entre normais e FLUTD. Fig. 2: obstrução uretral 55,1% é o sinal mais frequente."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1–3",
+     "Tabelas 1 e 2"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 5–8"
+    ],
+    "paginas_pdf_examinadas": "1, 2, 3 e 4 do PDF (de 8)"
+   },
    "cuidados": [
     "Desfecho é FLUTD, não Síndrome de Pandora: o artigo não utiliza o termo \"Síndrome de Pandora\", não investiga comorbidades sistêmicas/comportamentais fora do trato urinário (exceto depressão e vômito na apresentação) e agrupa FIC (57,7%), urolitíase (30,8%) e ITU (11,5%) na mesma análise de fatores de risco.",
     "Inconsistência interna sobre dieta seca: dieta exclusiva de ração seca foi significativa apenas na análise univariada (OR = 2,64; IC 95%: 1,27–5,48; p = 0,009; pp. 4–5) e NÃO permaneceu no modelo multivariado final (Tabela 4, p. 6; resumo, p. 1), mas os autores a incluem na conclusão (p. 6) como fator de risco ao lado das variáveis multivariadas. Cite apenas como associação univariada.",
@@ -22434,6 +23085,24 @@ window.DADOS_LEITURA_COMENTADA = {
     "Usar o perfil de dados ausentes em prontuários retrospectivos (especialmente histórico ambiental, dieta e monitoramento seriado) como paralelo metodológico para justificar os desafios e escolhas de modelagem com prontuários hospitalares no Artigo 1 (HV-UECE).",
     "Usar o achado de menor chance de azotemia em gatos com histórico prévio de OU ou STUI (possivelmente por maior vigilância do tutor) para discutir o papel do reconhecimento precoce pelo tutor na redução de complicações agudas, sem extrapolar para prevenção da recorrência em si."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1 (fluxo): 863 gatos cateterizados, 262 excluídos e 601 incluídos, dos quais 488 com primeira obstrução, 100 com recorrente e 13 não especificados.",
+     "Tabela 2: creatinina mediana 156 µmol/L (IQR 116–411; amplitude 57–3.222); potássio 3,9 mmol/L (2,2–10,5). Tabela 4: histórico de obstrução OR 0,58 (0,38–0,901), p = 0,015; histórico de sinais urinários baixos OR 0,66 (0,48–0,92), p = 0,014; demais preditores sem significância.",
+     "Tabelas 5 e 6: pós-desobstrução com diurese em 389 (89,0%); recorrência hospitalar em 50 (6,3%); cateterização repetida em 53 (8,8%), cistotomia em 29 (4,8%), uretrostomia perineal em 9 (1,5%), agonista alfa-adrenérgico em 201 (33,4%) e antimicrobianos em 146 (24,3%)."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figura 1",
+     "Tabelas 1–6"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 2, 3 e 7–10 (Tabelas 7–10 e Figura de desfechos)"
+    ],
+    "paginas_pdf_examinadas": "1, 4, 5 e 6 do PDF (de 10)"
+   },
    "cuidados": [
     "Não extrapolar para Síndrome de Pandora ou FIC: o estudo avalia exclusivamente obstrução uretral em gatos machos sem classificar a etiologia primária (FIC, tampão uretral, urolitíase, ITU ou obstrução funcional) e não menciona Síndrome de Pandora.",
     "Amostra restrita a gatos machos atendidos como primeira opinião em 5 hospitais de referência de Sydney (Austrália), excluindo fêmeas, gatos com DRC previamente diagnosticada e casos transferidos após descompressão — limita a generalização para clínicas gerais e para o espectro completo da DTUIF.",
@@ -23597,6 +24266,24 @@ window.DADOS_LEITURA_COMENTADA = {
     "Aproveitar o contraste entre a racionalidade fisiopatológica local (aumento de COX-2 na uretra proximal e de PGE2 na bexiga) e a falta de benefício clínico comprovado de AINEs como o meloxicam na FIC obstrutiva (citando Dorsch et al., 2016 apenas após conferir o estudo original), reforçando que a condição não se reduz a inflamação vesical isolada tratável por anti-inflamatório convencional.",
     "Evitar usar o artigo como referência principal sobre fisiopatologia da Síndrome de Pandora ou sobre epidemiologia da FIC, pois o foco majoritário dos 28 estudos revisados é carcinoma urotelial em cães e o texto não aborda a abordagem multissistêmica da Síndrome de Pandora."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1 (PRISMA): 669 registros (PubMed 9, Scopus 606, Web of Science 31, outras fontes 23); 396 duplicatas removidas; 273 triados e 214 excluídos; 59 para leitura completa; 31 excluídos (resumos de congresso 5, outra espécie 2, errata 1, opinião 3, sem revisão por pares 2, revisões 6, capítulo de livro 2, tema não relacionado 10); 28 incluídos.",
+     "Fig. 2 (mapa): Estados Unidos com 12 publicações, Reino Unido 6, Japão 3 e Alemanha 3, seguidos de Canadá, Portugal, Polônia e Brasil.",
+     "Tabela 1 (início): estudos em cães e gatos, com tecido (tumor de bexiga, neoplasias diversas, TCC), COX avaliada (COX-1, COX-2) e método (IHC, WB, RNA-seq, ISH)."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1 e 2",
+     "Tabela 1 (início, rotacionada)"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 7–11 (restante da Tabela 1, Tabelas 2–3 e discussão)"
+    ],
+    "paginas_pdf_examinadas": "1, 3, 4 e 6 do PDF (impressas 433, 435, 436 e 438; de 11)"
+   },
    "cuidados": [
     "Fonte secundária única para FIC: todos os dados de expressão de COX-1/COX-2 e remodelamento tecidual na FIC (bexiga e uretra proximal) vêm exclusivamente de Kullmann et al. (2018), que consta como fonte bloqueada no cofre (segundo o fichamento). Se mencionar o achado na tese, atribuir explicitamente como relatado na revisão sistemática de Moraes et al. (2026), sem apresentar como consenso de múltiplos estudos.",
     "Fonte secundária para ensaio clínico: o resultado negativo do meloxicam na recorrência de obstrução uretral vem de Dorsch et al. (2016) (p. 5 e p. 9) e deve ser conferido no artigo original antes de citação detalhada.",
@@ -24438,6 +25125,24 @@ window.DADOS_LEITURA_COMENTADA = {
     "Não usar o achado de agressão contra moradores (P = 0,040) como evidência robusta, pois o subgrupo positivo tem apenas n = 2 gatos.",
     "Contrapor a janela temporal do cortisol no pelo (estresse crônico integrado de ~1–2 meses, segundo referência secundária citada pela autora) à alta resolução temporal da variabilidade da frequência cardíaca (VFC) no A2."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Tabela 1 (cortisol do pelo, 55 gatos): fêmeas 0,477 ± 0,456 (n = 31) vs machos 0,410 ± 0,181 (n = 24), p = 0,993; com acesso externo 0,355 ± 0,150 (n = 24) vs sem 0,522 ± 0,453 (n = 31), U = 251,5, p = 0,066.",
+     "Tabela 2: urina ou fezes fora da caixa, sim 0,484 ± 0,147 (n = 13) vs não 0,437 ± 0,406 (n = 42), U = 162,0, p = 0,027; agressividade com moradores da casa, sim 0,822 ± 0,294 (n = 2) vs não 0,434 ± 0,358, U = 9,0, p = 0,040; demais comportamentos sem significância. Os valores estão como impressos.",
+     "Fig. 1: percentual de problemas de comportamento em gatos com acesso externo e só dentro de casa, em barras empilhadas; a micção ou defecação fora da caixa aparece em cerca de 32% dos gatos de dentro de casa e em cerca de 13% dos de fora."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Tabelas 1 e 2",
+     "Figura 1"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 2, 5 e 6"
+    ],
+    "paginas_pdf_examinadas": "1, 3 e 4 do PDF (de 6)"
+   },
    "cuidados": [
     "Não é um estudo sobre FIC ou Síndrome de Pandora: todos os 55 gatos foram incluídos por estarem clinicamente saudáveis (hemograma, bioquímica sérica e urinálise normais, p. 2). Serve apenas como ponte comportamental/endócrina.",
     "Tamanho amostral minúsculo em subgrupos da Tabela 2 (p. 4): o resultado significativo para agressão contra moradores (P = 0,040) baseia-se em apenas n = 2 gatos no grupo positivo vs n = 53 no negativo; o mesmo ocorre em lambedura excessiva (n = 2) e ingestão de objetos não comestíveis (n = 2).",
@@ -24899,6 +25604,22 @@ window.DADOS_LEITURA_COMENTADA = {
     "Apoiar a discussão sobre os limites de generalização de modelos de IA em felinos, a diferença entre o que a máquina valoriza (boca/focinho) e o que humanos valorizam (orelhas na FGS) e o papel da IA como complemento — não substituto — do julgamento clínico (pp. 9–12).",
     "Contextualizar, no A1 e na Q, a fragilidade de rótulos puramente comportamentais (behavior-based, via CMPS-feline) na ausência de padrão-ouro objetivo, bem como o fato de estados afetivos negativos não dolorosos (ex.: anemia, náusea) poderem confundir classificadores visuais (pp. 7–8, 11)."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: visão geral das duas abordagens: aprendizado profundo (ResNet50 sobre imagens alinhadas) e marcos faciais (landmarks) com perceptron multicamadas ou floresta aleatória, ambos classificando dor ou sem dor.",
+     "Fig. 2: exemplos de imagens: linha de cima, gatos da classe 2 (sem dor, CMPS < 4); linha de baixo, gatos da classe 1 (CMPS ≥ 5 e motivo clínico para dor). A p. 4 informa 84 gatos e 42 por classe; o texto da p. 3 diz que a abordagem por marcos passou de 77% e a profunda de 65% de acurácia."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1 e 2"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 5–16 (Figuras de oclusão, mapas de calor e Tabelas 3–5)"
+    ],
+    "paginas_pdf_examinadas": "1 a 4 do PDF (de 16)"
+   },
    "cuidados": [
     "Os dados comparativos sobre o estudo anterior homogêneo (464 imagens, ~72% de acurácia em LDM e DL), sobre 29 fêmeas pós-ovariohisterectomia, sobre a maior confiabilidade das orelhas na FGS humana e sobre atitudes de veterinários quanto à dor são fontes secundárias citadas neste artigo (respectivamente Feighelstein et al., 2022 [ref. 27 / N83]; Finka et al., 2019 [ref. 26]; Evangelista et al., 2019 [ref. 15]; Weber et al., 2012 [ref. 4]; Williams et al., 2005 [ref. 5]) — conferir nos originais antes de citar como evidência primária.",
     "Não extrapolar os 5 casos de 'FLUTD' da Tabela 2 (p. 6) nem o caso de 'Cystitis' recuperada da Tabela 1 (p. 5) como casos confirmados de Síndrome de Pandora ou FIC: o artigo não discrimina a etiologia da DTUIF nem menciona Síndrome de Pandora.",
@@ -25206,6 +25927,22 @@ window.DADOS_LEITURA_COMENTADA = {
     "Sustentar a necessidade de validação rigorosa por indivíduo (GroupKFold por gato no A3) e de amostras clínicas heterogêneas, usando como contraponto a queda acentuada de generalização cruzada quando se treina em base homogênea e se testa em população clínica diversa (Tabela 4, p. 8).",
     "Reforçar a lacuna da tese na Qualificação: mesmo os avanços recentes em IA facial felina concentram-se em vídeos curtos de dor aguda/hospitalar com acurácia moderada (66–70%), sem abordar a Síndrome de Pandora nem integrar biomarcadores fisiológicos ou ultrassonográficos (pp. 1, 7, 9)."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: exemplos de imagens do conjunto TiHo. Fig. 2: pipeline: vídeo em quadros, detecção do rosto (YOLOv8), detecção dos 48 marcos (ELD), verificação da qualidade, autoencoder para representação e classificador XGBoost com voto majoritário em janela móvel.",
+     "Fig. 3: fase 1 de treino do autoencoder (camadas de 48, 36 e 18 dimensões com dropout) e fase 2 de séries temporais com XGBoost sobre o espaço latente congelado. O conjunto de vídeos tem 54 vídeos, com 36 sem dor e 18 com dor, segundo o texto da p. 3."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1–3"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 6–11 (resultados e figuras de qualidade dos dados)"
+    ],
+    "paginas_pdf_examinadas": "1, 3, 4 e 5 do PDF (de 11)"
+   },
    "cuidados": [
     "O artigo não trata de Síndrome de Pandora, DTUIF ou FIC, nem avalia estresse crônico ou eixo HHA; trata exclusivamente de dor aguda pós-operatória (Finka et al.) e dor clínica diversa em gatos hospitalizados (TiHo). Usar apenas como referência metodológica e de estado da arte em IA felina.",
     "Risco de vazamento de dados / otimismo na seleção de modelo: na p. 5, os autores relatam que o algoritmo genético avaliou 15.000 modelos buscando maximizar a acurácia no conjunto de teste (\"on the test set\"), sem menção a validação cruzada aninhada. Além disso, no conjunto TiHo foi usado 10-fold CV (p. 6), sem confirmação de agrupamento estrito por gato.",
@@ -25353,6 +26090,23 @@ window.DADOS_LEITURA_COMENTADA = {
     "Sustentar a lacuna de pesquisa da tese: mesmo pipelines recentes de deep learning para monitoramento felino classificam apenas cinco atividades básicas (descansar, caminhar, grooming, comer e arranhar), sem contemplar micção, defecação, uso de caixa de areia, estresse ou Síndrome de Pandora/FIC.",
     "Usar como referência de contraponto metodológico nos artigos A2 e A3 para justificar protocolos rigorosos de validação (separação por indivíduo/GroupKFold, controle de vazamento em janelas sobrepostas e explicabilidade com Grad-CAM), destacando as limitações de dividir aleatoriamente janelas sobrepostas de apenas 10 gatos."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Tabela 1 (trabalhos relacionados): acelerômetro e giroscópio em coleira de cães com cerca de 70% de acurácia, estudos em humanos, ratos, esquilos, ovelhas, suricatos, abutres, porcos, gado e galinhas, com sensores, limitações e local de fixação; sem estudos em gatos com os três sensores.",
+     "Tabela 2: 10 gatos (6 fêmeas e 4 machos) de 2 a 7 anos; raças: Siamês, Chausie (2), Maine Coon (3), California Spangled, Cornish Rex, Abissínio e Toyger. O texto da p. 6 informa 1.284.789.349 amostras e sensores no pescoço."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Tabela 1",
+     "Tabela 2"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 7–19 (arquitetura da CNN 1D, curvas de treino e matrizes de confusão)"
+    ],
+    "paginas_pdf_examinadas": "1, 4, 5 e 6 do PDF (de 19)"
+   },
    "cuidados": [
     "Risco elevado de vazamento de dados (data leakage) e inflação de desempenho: os autores usam janelas de 2 s com 50% de sobreposição (25 amostras) e divisão 80/20 após o pré-processamento, sem relatar validação por indivíduo (leave-one-cat-out ou GroupKFold) em uma amostra de apenas 10 gatos confinados em ambiente controlado; assim, a acurácia de 98,9% e AUC de 100% não representam generalização clínica real.",
     "Contradição interna na métrica principal: o Abstract (p. 1) e a Conclusão (p. 17) destacam 98,9% de acurácia e a Tabela 4 (p. 17) reporta 0,9896, mas a Seção 4.2.2 (p. 15) afirma explicitamente que 98,9% foi a acurácia de treino após 700 épocas e 96,85% foi a acurácia de validação (valor numericamente idêntico ao citado na p. 3 para o estudo anterior do grupo em cães, ref. [35]).",
@@ -25801,6 +26555,23 @@ window.DADOS_LEITURA_COMENTADA = {
     "Contexto de IA aplicada à clínica felina na qualificação (tecnologia aplicada a gatos), mostrando que dados laboratoriais de rotina já alimentam modelos preditivos; contraste com os estudos de IA por imagem.",
     "Contraponto: não serve como fonte sobre Síndrome de Pandora, FIC ou trato urinário inferior; a única ligação é a cistite listada como comorbidade na Tabela 3."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: esquema das três classes de status de DRC e da referência T0 usada nos prontuários. Fig. 2: esquema da rede neural recorrente, com USG, idade, creatinina e ureia (BUN) em cada visita.",
+     "Tabela 1 (106.251 gatos): sem DRC 61.239, DRC provável 26.604 e DRC 18.408; idade média em T0 6,6, 10,7 e 13,1 anos; creatinina 1,71, 2,19 e 3,46 mg/dL; BUN 24,33, 32,92 e 49,85 mg/dL; USG 1,049, 1,036 e 1,023."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1 e 2",
+     "Tabela 1"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 5–13 (Figuras e Tabelas 2–3 de desempenho)"
+    ],
+    "paginas_pdf_examinadas": "1 a 4 do PDF (de 13)"
+   },
    "cuidados": [
     "Contradição interna no tamanho do conjunto de teste: os métodos falam em 35.564 prontuários (cerca de 33%; p. 3), mas os resultados aplicam o modelo a um conjunto de teste de 40.205 prontuários (p. 8, Tabela 2). O artigo não explica a diferença.",
     "O resumo diz 106.251 gatos (p. 1); os métodos partem de 910.786 gatos com ao menos 3 visitas, antes do filtro de 2 visitas com creatinina (p. 2–3).",
@@ -25956,6 +26727,23 @@ window.DADOS_LEITURA_COMENTADA = {
     "Como referência metodológica para discutir trade-offs de limiar de decisão em triagem clínica felina (Estratégia 1 via índice de Youden priorizando sensibilidade/VPN vs. Estratégia 2 priorizando especificidade/VPP) e a dependência de VPP/VPN em relação à prevalência (pp. 5, 9–10).",
     "Para reforçar a lacuna da tese: trata-se de IA aplicada à doença renal crônica (trato urinário superior) em gatos idosos com variáveis bioquímicas, sem envolver trato urinário inferior, Síndrome de Pandora, estresse ou monitoramento comportamental/fisiológico contínuo."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: fluxograma dos subconjuntos de tempo (M0, M3, M6, M9, M12 e M12+), com a decisão de status positivo por gato e a regra de não reutilizar gatos já positivos em submodelos posteriores. Tabela 1: terminologia (modelo, submodelo, construção, validação e fase).",
+     "O texto da p. 1 informa dados de 218 gatos saudáveis com 7 anos ou mais (RVC), 3.546 gatos do Banfield e 60 gatos adicionais do RVC; sensibilidade e especificidade vêm do resumo."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figura 1",
+     "Tabela 1"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 5–12 (curvas ROC e tabelas de desempenho)"
+    ],
+    "paginas_pdf_examinadas": "1 a 4 do PDF (de 12)"
+   },
    "cuidados": [
     "Não se trata de artigo sobre Síndrome de Pandora, CIF ou DTUIF; aborda exclusivamente doença renal crônica (DRC) em gatos com idade ≥ 7 anos. Deve ser usado apenas como fonte periférica/metodológica de IA em saúde felina (Núcleo 2, agrupamento proposto pelo cofre).",
     "Inconsistência conceitual e aritmética no termo 'Accuracy': nas Tabelas 5 e 6 (p. 9) e no resumo (p. 1), 'Accuracy' é idêntica entre as Estratégias 1 e 2 (ex.: 0,88 em M12 Fase 3) mesmo quando sensibilidade (0,87 vs. 0,42) e especificidade (0,70 vs. 0,98) mudam drasticamente; na p. 5 os autores definem a AUC da ROC como medida de 'model accuracy' (e listam AUC nas abreviações das Tabelas 5 e 6), mas na p. 7 definem 'accuracy' como percentual de verdadeiros positivos + verdadeiros negativos. Não cite '88% de acurácia' sem explicar que o valor corresponde operacionalmente à AUC da curva ROC.",
@@ -26230,6 +27018,24 @@ window.DADOS_LEITURA_COMENTADA = {
     "Usar a crítica metodológica ao estudo clássico de MEMO de Buffington et al. (2006) (pp. 6–7) e a limitação sobre falta de padronização diagnóstica em registros históricos de FIC (pp. 2, 7) para contextualizar os desafios de prontuários retrospectivos no Artigo 1 (A1).",
     "Evitar citar os números absolutos de eficácia do HT-3 (LUTS basal e curvas de sobrevida de Kaplan–Meier) como evidência definitiva devido às contradições internas graves identificadas no artigo; caso mencione o estudo, fazê-lo com ressalva metodológica explícita."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Tabela 1 (linha de base, 30 gatos): idade 4,2 ± 1,8 vs 4,5 ± 2,0 anos (p = 0,72); peso 4,8 ± 0,9 vs 4,9 ± 1,0 kg; escore LUTS inicial 5,8 ± 1,2 vs 5,6 ± 1,4; USG 1,048 vs 1,048; cristalúria de estruvita 53% nos dois grupos.",
+     "Tabela 2 (LUTS): semana 2, 3,9 ± 1,0 vs 4,1 ± 1,1 (p = 0,69); semana 4, 2,1 ± 0,8 vs 3,4 ± 1,1 (p = 0,01); mês 3, 1,5 ± 0,7 vs 2,9 ± 0,9 (p = 0,003); mês 6, 1,2 ± 0,6 vs 2,8 ± 1,0 (p = 0,002); recorrência 13,3% (2/15) vs 40,0% (6/15) (p = 0,05); DFI 162 ± 15 vs 110 ± 35 dias (p = 0,01).",
+     "Fig. 1 (Kaplan–Meier da sobrevida livre de recorrência): 86,7% (IC 69,4–100) no tratamento vs 53,3% (28,1–78,5) no controle aos 180 dias, log-rank p = 0,03."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Tabelas 1 e 2",
+     "Figura 1"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 5–9 (Tabela 3, discussão e referências)"
+    ],
+    "paginas_pdf_examinadas": "1 a 4 do PDF (de 9)"
+   },
    "cuidados": [
     "CONTRADIÇÃO INTERNA GRAVE #1 (remissão basal vs. LUTS basal): os critérios de inclusão (p. 2) exigem ausência de LUTS ativos por pelo menos 21 dias antes da entrada, mas a Tabela 1 (p. 3) e o texto (p. 4) reportam escore LUTS basal de 5,8 ± 1,2 (HT-3) e 5,6 ± 1,4 (placebo) em escala de 0–12 — incompatível com remissão clínica.",
     "CONTRADIÇÃO INTERNA GRAVE #2 (recorrência vs. Kaplan–Meier): todos os 30 gatos completaram os 6 meses (p. 4) e a recorrência no controle foi 40,0% (6/15; Tab. 2, p. 4), o que implica 60,0% (9/15) livres de recorrência; porém, a legenda da Fig. 1 (p. 5) informa 53,3% (equivalente a 8/15) livres de sintomas aos 180 dias.",
@@ -26509,6 +27315,23 @@ window.DADOS_LEITURA_COMENTADA = {
     "Apoiar a seleção de variáveis clínicas, de manejo de caixa de areia e de ambiente doméstico (Tabela 1, p. 2 do PDF / p. 196) para protocolos de anamnese estruturada em modelos diagnósticos (A1 e A3).",
     "Contextualizar recomendações práticas de manejo ambiental, higiene da caixa de areia (Tabela 2) e criação de refúgio seguro (\"safe haven\", Tabela 3) como adjuvantes ao tratamento de quadros urinários relacionados ao estresse (pp. 4–6 do PDF; pp. 198–200)."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: fluxograma do diagnóstico de eliminação inadequada: causas médicas e comportamentais, marcação (sexual, territorial, ansiedade) e toalete inadequado (aversão à caixa, ao substrato, ao local; preferência por substrato e por local; ansiedade).",
+     "Tabela 1: questionário de história comportamental (hábitos de eliminação, detalhes da caixa e ambiente). Tabela 2: recomendações de manejo da caixa, entre elas tamanho que permita girar sem tocar nas bordas, areia sem perfume, profundidade de 4–6 polegadas, número de caixas igual ao de gatos mais uma, limpeza de 1–2 vezes ao dia e troca total semanal. Tabela 3: lista de itens para um refúgio seguro."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figura 1",
+     "Tabelas 1–3"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 1, 4 e 6–8"
+    ],
+    "paginas_pdf_examinadas": "2, 3 e 5 do PDF (de 8; impressas 196, 197 e 199)"
+   },
    "cuidados": [
     "Trata-se de revisão narrativa clínica (Topical Review) sem coleta de dados empíricos próprios e sem método sistemático de busca: todos os valores numéricos (prevalências, taxas de resposta a castração e a psicotrópicos, distância social) são DADOS SECUNDÁRIOS; para citá-los quantitativamente na tese, é obrigatório consultar as fontes primárias originais (ex.: Hart & Cooper, 1984; Cooper & Hart, 1992; Pryor et al., 2001; Barry & Crowell-Davis, 1999; Sung & Crowell-Davis, 2006).",
     "O artigo não trata especificamente de Síndrome de Pandora nem de fisiopatologia do eixo HHA/SNS ou VFC; o foco é eliminação inadequada em sentido amplo (urinária e fecal), citando cistite/FIC apenas dentro do diagnóstico diferencial médico e da coexistência médico-comportamental.",
@@ -26804,6 +27627,22 @@ window.DADOS_LEITURA_COMENTADA = {
     "Apoiar a definição operacional de indicadores comportamentais de estresse/defesa (sibilar, postura achatada, esconder-se, inibição comportamental) versus relaxamento em gatos sob ameaça social ou ambiental.",
     "Contextualizar, na discussão de A1 e A3, por que variáveis de anamnese ligadas a temperamento, socialização precoce e reação a estranhos/consulta veterinária ajudam a explicar diferenças individuais de enfrentamento (coping) no ambiente clínico."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: planta da sala de teste (4,0 m de largura, 3,8 m de lado, círculos de 0,5 m e 1,0 m de raio em torno da pessoa, prateleira, ninho, tela de visão unilateral). O texto confirma 37 gatinhos (19 machos e 18 fêmeas) de 12 ninhadas e 2 pais, testados com 1 ano em três experimentos.",
+     "Não há tabelas nem gráficos nas páginas 1–4; a Tabela 1 de variáveis aparece depois."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figura 1 (planta da sala de teste, p. 3)"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 5–16 (Tabela 1, gráficos e tabelas de resultados)"
+    ],
+    "paginas_pdf_examinadas": "1 a 4 do PDF (de 16)"
+   },
    "cuidados": [
     "O artigo não aborda Síndrome de Pandora, DTUIF, FIC, eixo HHA, cortisol, VFC ou inteligência artificial; deve ser usado exclusivamente como base etológica de suporte sobre temperamento, socialização precoce e resposta comportamental ao estresse, sem extrapolar diretamente para desfechos clínicos urinários.",
     "Amostra reduzida e baixa variabilidade genética paterna: apenas 2 pais (um 'amigável' e um 'não amigável', reutilizados de Turner et al., 1986) e 8 mães em uma única colônia de pesquisa (n = 37 filhotes em 12 ninhadas), sem isolamento dos efeitos maternos (genéticos e de criação).",
@@ -26952,6 +27791,23 @@ window.DADOS_LEITURA_COMENTADA = {
     "Usar a recomendação clínica de gravação em vídeo e fotografias no ambiente domiciliar (pp. 585–586 impressas; PDF pp. 5–6) para justificar metodologicamente o valor da captura de imagens/dados fora da clínica e do registro estruturado do ambiente doméstico (caixas de areia, recursos, layout, convivência com outros animais).",
     "Usar na discussão sobre estressores ambientais em gatos indoor (superlotação, conflito inter-felino, gatos externos na janela) como fatores que rebaixam o limiar de tolerância, sempre remetendo às fontes primárias (como Buffington et al., 2006 / S2) quando citar evidências empíricas de redução de estresse por enriquecimento."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: gato com agressividade por medo, afastando o corpo da pessoa que fotografa, com orelhas para trás e boca aberta. Fig. 2: gato empurrando para longe a tutora que o segura, como exemplo de agressão por manipulação.",
+     "Tabela 1 (história comportamental): sinalamento, composição da casa, rotina, caixa de areia, enriquecimento, frequência e gravidade do incidente, antecedentes, comportamento do gato, resposta da pessoa e informações do tutor (vínculo, objetivos e capacidade de implementar o plano)."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1 e 2",
+     "Tabela 1"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 9–17 (Tabelas e figuras restantes)"
+    ],
+    "paginas_pdf_examinadas": "3, 5, 7 e 8 do PDF (de 17; impressas 583, 585, 587 e 588)"
+   },
    "cuidados": [
     "Revisão narrativa de orientação clínica sem busca sistemática nem dados empíricos próprios; todos os percentuais de prevalência, abandono, gatilhos e eficácia de intervenções são secundários e devem ser conferidos nas fontes primárias antes de citação quantitativa.",
     "Não trata diretamente de Síndrome de Pandora, DTUIF, cistite idiopática felina (FIC), eixo HHA, VFC ou inteligência artificial — a única ponte direta com FIC é a citação secundária ao estudo de MEMO de Buffington et al. (2006, ref. 38, código S2 no acervo).",
@@ -28064,6 +28920,24 @@ window.DADOS_LEITURA_COMENTADA = {
     "Exemplo de validação contra referência imperfeita (rCMPS-F) na ausência de padrão-ouro, útil como paralelo metodológico no Artigo 1.",
     "Na Qualificação, ponte entre dor/estresse como manifestação clínica e tecnologia de imagem aplicada a gatos."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: montagem da filmagem (câmera grande-angular entre as grades da gaiola) e recorte da imagem. Fig. 2: distâncias e ângulos medidos no rosto (ponta e base das orelhas, olho, focinho, ângulos medial e lateral da orelha).",
+     "Fig. 3 (fluxo): 20 controles; 50 gatos de clientes, 11 excluídos (1 feral, 3 mudança anatômica, 7 má qualidade de imagem), 39 selecionados, sendo 31 com dor (rCMPS-F ≥ 4) e 8 sem dor; para validação, 20 controles, 7 sem dor e 28 com dor (35 gatos de clientes).",
+     "Tabela 1 (controles vs com dor): razão ponta/base da orelha 2,85 ± 0,3 vs 2,34 ± 0,3; altura/largura do olho 0,79 ± 0,1 vs 0,50 ± 0,2; focinho 0,70 ± 0,1 vs 0,50 ± 0,1; ângulo medial da orelha 126,5 ± 4,7 vs 149,4 ± 6,5; ângulo lateral 78,9 ± 3,1 vs 68,5 ± 5,9; todos p < 0,001."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1–3",
+     "Tabela 1"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 4 e 6–11 (Figuras 4–6 e tabelas de validação)"
+    ],
+    "paginas_pdf_examinadas": "1, 2, 3 e 5 do PDF (de 11)"
+   },
    "cuidados": [
     "Amostra pequena (35 gatos com tutor e 20 controles) e sem cálculo amostral (p. 9).",
     "Nem todos os 35 gatos de tutor estavam com dor: 7 tinham rCMPS-F < 4 (p. 5). A comparação de construto usa 28 com dor (Figura 4, p. 6).",
@@ -28226,6 +29100,22 @@ window.DADOS_LEITURA_COMENTADA = {
     "Usar os achados sobre modulação do lipidoma pelo meloxicam (Rivera-Velez et al., 2019a,b [44,45]), dimorfismo sexual (Valtolina et al., 2017 [32]) e ausência de controle dietético/pré-analítico para embasar a discussão de variáveis de confusão em biomarcadores felinos.",
     "Usar as recomendações de direções futuras (integração de painéis direcionados com metadados ambientais e dietéticos) como perspectiva de expansão futura na discussão dos artigos computacionais."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: fluxo de lipidômica (amostra biológica, extração, LC-MS/MS) comparado ao perfil lipídico convencional (colesterol e triglicerídeos). Fig. 2: classes lipídicas do lipidoma felino (ácidos graxos, triglicerídeos, fosfolipídios, esfingolipídios, esteroides, lipoproteínas e mediadores bioativos).",
+     "Fig. 3 (PRISMA): 349 registros (PubMed 67, ScienceDirect 221, Scopus 61); 20 duplicatas; 329 triados e 293 excluídos; 36 em texto completo; 19 excluídos (microbiologia 3 e nutrição 16); 17 estudos incluídos."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figuras 1–3"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 7–19 (tabelas dos estudos e discussão)"
+    ],
+    "paginas_pdf_examinadas": "1, 3, 4 e 6 do PDF (de 19)"
+   },
    "cuidados": [
     "Fonte secundária para todos os achados clínicos e bioquímicos: os resultados sobre cistite bacteriana (Kobayashi et al., 2021 [39]), cistite idiopática (Takenouchi et al., 2022 [40]), baseline urinário (Kobayashi et al., 2020 [47]) e meloxicam (Rivera-Velez et al., 2019a,b [44,45]) são secundários; qualquer uso de tamanho amostral, p-valor ou métrica diagnóstica exige consulta aos artigos originais.",
     "O artigo NÃO menciona 'Síndrome de Pandora' em nenhuma página; trata apenas de 'feline idiopathic cystitis (FIC)' / 'idiopathic cystitis' no bloco de doenças do trato urinário inferior, sem abordar eixo HHA, sistema nervoso simpático, estresse ou enriquecimento ambiental.",
@@ -28370,6 +29260,22 @@ window.DADOS_LEITURA_COMENTADA = {
     "Caso necessário citar em Q, restringir o uso a menção contextual breve da disseminação recente (2025) do conceito de Síndrome de Pandora e do manejo multimodal no ensino veterinário brasileiro, sempre priorizando as fontes primárias do acervo (#51, #53 e literatura revisada por pares).",
     "Usar a lista de referências (p. 8–11) apenas com cautela para rastrear revisões brasileiras de interesse (como Teixeira, Vieira e Torres, 2019), verificando sempre os originais antes de qualquer aproveitamento."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: ilustração da interpretação dos sinais clínicos em gatos, contrastando a postura normal para urinar com a postura de esforço (cabeça baixa, dorso arqueado, patas posteriores mais verticais), com fonte Pinheiro (2023).",
+     "As demais páginas vistas (1 a 4) são texto de resumo, introdução, etiologia, patogenia e sinais clínicos, sem tabelas."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Figura 1 (p. 4)"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 5–11"
+    ],
+    "paginas_pdf_examinadas": "1 a 4 do PDF (de 11)"
+   },
    "cuidados": [
     "Literatura cinzenta sem revisão cega por pares em periódico indexado: trabalho de discente e docente de graduação publicado em anais do XXVIII Simpósio de Ciências Aplicadas e VII Simpósio Internacional da FAEF, sem método de busca bibliográfica e sem dados empíricos próprios.",
     "100% compilação secundária/terciária: apoia-se amplamente em TCCs, livros-texto, boletins técnicos comerciais (PremieRvet, Vet Smart Bulário) e até plataforma de compartilhamento de arquivos (Passei Direto, p. 11). Nenhum dado ou achado é original dos autores.",
@@ -28486,6 +29392,22 @@ window.DADOS_LEITURA_COMENTADA = {
     "Empregar os achados sobre desfechos críticos na FIC não-obstrutiva — 53% dos veterinários já receberam pedidos de eutanásia (embora 90% nunca a tenham recomendado) e 37% já recomendaram doação/rehoming (p. 1, pp. 6–7) — para dimensionar o impacto social e sobre o vínculo humano–animal mesmo sem obstrução uretral.",
     "Usar o contraste entre manejo agudo (foco em analgésicos, 89%, especialmente gabapentina e buprenorfina) e crônico (foco em dieta terapêutica, 86%, manejo de caixa de areia, 84%, e enriquecimento ambiental, 81%) (p. 1, pp. 3–4) para ilustrar a adesão prática ao manejo multimodal (tipo MEMO) e a escassez de evidência clínica para fármacos amplamente prescritos (pp. 7–8)."
    ],
+   "conferencia_visual": {
+    "achados": [
+     "Tabela 1: tratamentos propostos para a CIF (analgésicos, antiespasmódicos, sedativos e ansiolíticos, anti-inflamatórios, dieta úmida, perda de peso, feromônios, calmantes, hidratação, nutracêuticos, caixa de areia, enriquecimento e interação humana).",
+     "Tabela 2 (606 respondentes): Meio-Oeste 257 (42%), Oeste 107 (18%), Sudeste 106 (17%), Nordeste 96 (16%) e Sudoeste 40 (6%); urbano ou suburbano 529 (87%); clínica geral 391 (65%) e referência 182 (30%); 162 (27%) com título de especialista; formados em 2011–2022 em 336 (55,4%)."
+    ],
+    "agente": "Claude Code (Claude Sonnet 5.5, Anthropic)",
+    "data": "2026-12-21",
+    "elementos": [
+     "Tabelas 1 e 2"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": [
+     "pp. 5–11 (Figuras 1 e 2 e Tabelas 3 em diante)"
+    ],
+    "paginas_pdf_examinadas": "1 a 4 do PDF (de 11)"
+   },
    "cuidados": [
     "O artigo investiga exclusivamente cistite idiopática felina (FIC) não-obstrutiva em atendimento ambulatorial nos EUA e não utiliza o termo 'Síndrome de Pandora', nem avalia fisiopatologia autonômica (eixo HHA, SNS, VFC) ou ferramentas de IA/sensores.",
     "Separar rigorosamente dados primários do survey (n = 606) de dados secundários citados na Introdução e Discussão: prevalência de FIC em 55–67% das DTUIFs (p. 1, Refs. 1–4), recorrência de 46–61,5% (p. 2, Refs. 12–13), mortalidade de 5–21% incluindo obstrução uretral (p. 2, Refs. 11–14) e eficácia/ineficácia de terapias específicas (MEMO, prazosina, amitriptilina, meloxicam, buprenorfina transmucosa, maropitant; pp. 2, 7–8) pertencem aos estudos originais citados, não a Krause et al. (2024).",
