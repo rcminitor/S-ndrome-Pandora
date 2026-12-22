@@ -601,6 +601,102 @@ window.DADOS_RELEITURAS = {
     "Se água, comida e peso se referem a antes da doença ou ao dia da entrevista (p. 968): o artigo não informa. Se for depois do diagnóstico, a orientação recebida pode ter mudado a resposta.",
     "Para qual idade os controles foram pareados, a do primeiro episódio ou a da entrevista (p. 968): o artigo não informa."
    ]
+  },
+  {
+   "codigo": "N36",
+   "data": "2026-12-22",
+   "agente": "Claude Code (Anthropic), sessão na nuvem",
+   "paginas_pdf_lidas": "1–9",
+   "mapa_paginas": "impressa = PDF + 912",
+   "pdf_sha256": "a1c8d6081579f04ef3d6c26d86d57aff2ffe36bc97a0209f5628c7deb7f2b43b",
+   "achados": [
+    {
+     "texto": "O fator mais forte do modelo não é a falta de ponto alto na casa, e sim o gato não usar um ponto alto para descansar ou observar. A diferença importa: um gato doente ou com medo pode ter parado de subir. A associação pode correr no sentido contrário (causalidade reversa), e os autores só discutem esse risco para o suplemento de bexiga. O fichamento diz apenas 'ausente'.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "916"
+    },
+    {
+     "texto": "Risco de modelo ajustado demais aos próprios dados: pela regra dos autores (P < 0,2), 13 variáveis, com 16 parâmetros, podiam entrar na seleção, para 58 casos. São 3,6 casos por parâmetro (conta minha); a regra prática comum pede 10 ou mais. As razões de chances do modelo final podem estar infladas.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "914"
+    },
+    {
+     "texto": "A área sob a curva de 0,763 foi calculada nos mesmos gatos usados para montar o modelo. Não houve validação cruzada, bootstrap nem outra amostra. Num trabalho de IA, esse valor seria desempenho de treino, não de teste.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "917"
+    },
+    {
+     "texto": "Associação forte não é bom teste de triagem. Não usar ponto alto aparece em 24% dos casos e em 10% dos controles. Com a prevalência da clínica (1,77%), só uns 4 em cada 100 gatos com essa característica teriam FIC (conta minha, com os dados das p. 915 e 916).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "916"
+    },
+    {
+     "texto": "As Tabelas 1 a 5 testam 36 variáveis, sem correção. Com um corte rigoroso (0,0014, conta minha), nenhuma passa isoladamente; a mais próxima é o sexo (P = 0,002). No modelo final, ponto alto (P < 0,001) e convivência com outros gatos (P = 0,001) são os resultados mais firmes.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "915"
+    },
+    {
+     "texto": "Pendência do registro 15: este estudo também não apoia os três fatores que a diretriz de Taylor et al. (2025) atribui às suas fontes. Troca de dieta em 5 meses: 10,7% contra 13,2% (P = 0,602). Genética: só há raça, sem diferença (P = 0,412). Início da vida: só há histórico de rua ou feral, sem diferença (P = 0,520). É preciso achar outra fonte.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "917"
+    },
+    {
+     "texto": "Mudança de casa no último ano não se associou à FIC: 19,3% dos casos contra 23,0% dos controles (P = 0,541). Em Defauw et al. (2011), foi o único evento estressante com diferença: 9 de 64 contra 0 de 64, nos 3 meses anteriores. As janelas de tempo são diferentes, mas o achado de lá não se repetiu aqui.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "916"
+    },
+    {
+     "texto": "Por que o temperamento diverge de Defauw et al. (2011): aqui, esconder-se, congelar e agredir viraram uma só categoria 'negativa', em situação de estresse. Lá, o tutor comparou o gato com os outros da casa. Na clínica, 80% dos controles já caíam na categoria negativa, o que deixa pouco espaço para achar diferença. São medidas diferentes, não resultados opostos.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "914"
+    },
+    {
+     "texto": "A FIC pode estar subestimada. Dos 107 gatos com sinais urinários, só virava candidato quem tinha os cinco exames registrados. Os 36 restantes podem misturar outras causas e exames incompletos, e o artigo não separa os dois grupos. Os 66,4% e a prevalência de 1,77% dependem disso.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "914"
+    },
+    {
+     "texto": "O estudo não informa obstrução uretral nem tampões, embora 76% dos casos sejam machos. Não dá para saber se os fatores valem para a forma obstrutiva, a não obstrutiva ou as duas.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "915"
+    },
+    {
+     "texto": "A amostra ficou abaixo do plano: 58 casos, para 66 previstos. O cálculo supôs que 60% dos controles teriam a exposição; no ponto alto, foram 9,6%. A ausência de associação em exposições raras, como acesso à rua (22 gatos ao todo), pode ser falta de poder.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "914"
+    },
+    {
+     "texto": "Número de caixas por gato: 40% dos casos e 30% dos controles tinham menos de uma caixa por gato, sem diferença estatística (P = 0,131). Este artigo não serve de prova para a recomendação de aumentar o número de caixas; o que se associou foi o tipo de areia.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "918"
+    },
+    {
+     "texto": "Areia: o texto diz que os pellets, em geral de madeira, foram os mais associados à FIC, mas não mostra os números. Além disso, o tutor pode ter trocado a areia por causa dos sinais urinários. O artigo não discute essa possibilidade.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "919"
+    },
+    {
+     "texto": "A conclusão fala em desenvolvimento e recorrência da FIC, e em usar o ambiente no diagnóstico. O estudo não mediu recorrência nem testou diagnóstico: só comparou gatos com e sem FIC. Citar apenas a associação.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "920"
+    },
+    {
+     "texto": "Dois deslizes de texto. A lista de associações significativas da p. 916 esquece o tipo de moradia (P = 0,040, na Tabela 2 da mesma página). E a alimentação crua (P = 0,036) se apoia em um único caso, com intervalo de 0,02 a 1,42, que inclui o 1. Não citar a dieta crua como protetora.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "916"
+    },
+    {
+     "texto": "As contas das tabelas são confiáveis: refiz 35 testes das Tabelas 1 a 5, e todos conferem. O modelo final (Tabela 6) não pode ser refeito, porque os dados por gato não foram publicados.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "915"
+    }
+   ],
+   "nao_confirmado": [
+    "Quantos gatos entraram no modelo final, já que várias respostas estão em falta (p. 919): o artigo não informa.",
+    "Se algum tutor respondeu por mais de um gato, o que ligaria as respostas entre si (p. 914): o artigo não informa.",
+    "Resultado dos testes de interação entre os fatores (p. 915): o método diz que foram examinados, mas o texto não relata o que deram.",
+    "Quanto tempo passou entre o diagnóstico (2012 a 2016) e o questionário (p. 914): o artigo não informa. Afeta o viés de memória."
+   ]
   }
  ]
 };
