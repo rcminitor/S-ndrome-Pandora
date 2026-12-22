@@ -309,11 +309,25 @@ def listar_pdfs(raiz: Path, rotulo: str) -> list[dict]:
     from collections import Counter
     cont = Counter(c["artigo"] for c in REV.carregar())
     trads = traducoes.carregar(RAIZ)   # relido a cada listagem: traduções novas aparecem sem reiniciar
-    guia = grupos_do_guia()
+    g = _carregar_guia()
+    guia = g["grupos"]
+    fichas = g["fichas"]
+    temas_map = g["temas"]
+    destinos_map = g["destinos"]
     for pdf in sorted(raiz.rglob("*.pdf"), key=lambda p: str(p).lower()):
         rel = pdf.relative_to(raiz)
         if rotulo == "acervo" and rel.parts[0] in FORA_DO_ACERVO:
             continue
+        fonte = fonte_publica(pdf.name)
+        ficha = fichas.get(pdf.name.lower()) or (fichas.get(f"#{fonte['codigo']}") if fonte else None)
+        guia_meta = {
+            "autor": ficha.get("autor", ""),
+            "ano": ficha.get("ano", ""),
+            "motivo": ficha.get("motivo", ""),
+            "temas": [f"{pt['tema']} {temas_map.get(pt['tema'], '')}".strip()
+                      for pt in ficha.get("paginas_por_tema", []) if pt.get("tema")],
+            "destinos": [f"{d} {destinos_map.get(d, '')}".strip() for d in ficha.get("destinos", [])],
+        } if ficha else None
         itens.append({
             "id": f"{rotulo}:{rel.as_posix()}",
             "nome": pdf.stem,
@@ -325,8 +339,9 @@ def listar_pdfs(raiz: Path, rotulo: str) -> list[dict]:
             "citado": " - citados" in str(rel.parent),
             "reg": REG.resumo(pdf.stem),
             "cartoes": cont.get(pdf.stem, 0),
-            "fonte": (fonte := fonte_publica(pdf.name)),
+            "fonte": fonte,
             "guia": guia.get(pdf.name.lower()) or (guia.get(f"#{fonte['codigo']}") if fonte else None),
+            "guia_meta": guia_meta,
         })
     return itens
 
@@ -400,7 +415,9 @@ def leitura_guia():
 
 def fonte_publica(nome_pdf: str) -> dict | None:
     f = COFRE_OBJ.fonte_do_pdf(nome_pdf) if COFRE_OBJ.ativo else None
-    return {k: f[k] for k in ("codigo", "status", "nucleo", "fase", "stem")} if f else None
+    campos = ("codigo", "status", "nucleo", "fase", "stem", "titulo", "ano",
+              "tema", "tipo_de_estudo", "referencia", "por_que_ler")
+    return {k: f.get(k, "") for k in campos} if f else None
 
 
 def resolver_id(ident: str) -> Path:

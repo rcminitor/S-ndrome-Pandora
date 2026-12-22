@@ -33,6 +33,15 @@ main { padding: 18px 20px; }
 .card h2 { font: 600 1rem var(--serif); margin: 0 0 10px; }
 .dica { color: var(--muted); font-size: .84rem; margin: 0 0 10px; }
 .busca { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; margin-bottom: 8px; }
+.busca-wrap { position: relative; margin-bottom: 6px; }
+.busca-wrap .busca { margin-bottom: 0; padding-right: 32px; }
+.busca-limpar { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); border: 0; background: none; color: var(--muted); font: 600 1rem var(--font); cursor: pointer; padding: 2px 6px; border-radius: 6px; }
+.busca-limpar:hover { color: var(--ink); background: var(--line); }
+.filtros { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.chip { border: 1px solid var(--line); background: var(--bg); color: var(--ink2); padding: 2px 8px; border-radius: 99px; font: .75rem/1.4 var(--font); cursor: pointer; }
+.chip:hover { border-color: var(--accent); color: var(--ink); }
+.chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.cod-tag { display: inline-block; font: 600 .78rem var(--font); color: var(--accent); background: var(--accent-soft); padding: 0 6px; border-radius: 6px; margin-right: 5px; }
 .lista { display: grid; gap: 4px; max-height: calc(100vh - 230px); overflow: auto; }
 .item { text-align: left; border: 1px solid transparent; background: none; color: var(--ink); padding: 8px 10px; border-radius: 8px; cursor: pointer; font: inherit; display: grid; gap: 2px; }
 .item:hover { background: var(--bg); }
@@ -129,7 +138,20 @@ body.embed main { padding: 12px 4px; }
     <div class="card">
       <h2 id="tLista">Para ler</h2>
       <p class="dica" id="dLista"></p>
-      <input class="busca" id="busca" placeholder="Buscar pelo nome…" aria-label="Buscar arquivo">
+      <div class="busca-wrap">
+        <input class="busca" id="busca" placeholder="Buscar por código (#N31), nome, autor ou assunto…" aria-label="Buscar por código, nome, autor ou assunto">
+        <button class="busca-limpar" id="buscaLimpar" type="button" title="Limpar busca (Esc)" aria-label="Limpar busca" hidden>×</button>
+      </div>
+      <div class="filtros" id="filtrosLista" role="group" aria-label="Filtros rápidos">
+        <button class="chip" data-filtro="n1" type="button">Núcleo 1</button>
+        <button class="chip" data-filtro="n2" type="button">Núcleo 2</button>
+        <button class="chip" data-filtro="gA" type="button">Guia A</button>
+        <button class="chip" data-filtro="gB" type="button">Guia B</button>
+        <button class="chip" data-filtro="trad" type="button">Traduzido</button>
+        <button class="chip" data-filtro="ia" type="button">Lido por IA</button>
+        <button class="chip" data-filtro="fich" type="button">Fichado</button>
+      </div>
+      <p class="status" id="buscaCont" style="margin:0 0 6px" hidden></p>
       <div class="lista" id="lista"></div>
     </div>
     <div class="card" id="detalhe"><div class="vazio">Clique num arquivo da lista.</div></div>
@@ -321,17 +343,141 @@ async function carregar() {
   if (aba === 'tese') listarSecoes(); else listar();
 }
 
+function normBusca(t) {
+  return String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+
+function textoBuscaItem(i) {
+  const f = i.fonte || {};
+  const gm = i.guia_meta || {};
+  const cod = f.codigo ? `#${f.codigo} ${f.codigo}` : '';
+  return normBusca([
+    cod, i.nome, i.pasta, f.titulo, f.stem, f.ano, f.nucleo, f.fase, f.status,
+    f.tema, f.tipo_de_estudo, f.referencia, f.por_que_ler,
+    i.guia, GUIA[i.guia], gm.autor, gm.ano, gm.motivo,
+    ...(gm.temas || []), ...(gm.destinos || []),
+    situacaoFichamento(i.fonte),
+    i.traducao_pdf ? 'traduzido traducao' : '',
+    i.citado ? 'citado' : '',
+    i.leitura ? 'lido por ia' : '',
+  ].filter(Boolean).join(' '));
+}
+
+function pontuarBusca(item, qBruto) {
+  const q = normBusca(qBruto);
+  if (!q) return 0;
+  const termos = q.split(/\s+/).filter(Boolean);
+  const texto = textoBuscaItem(item);
+  const cod = normBusca(item.fonte && item.fonte.codigo);
+  const nome = normBusca(item.nome + ' ' + ((item.fonte && (item.fonte.titulo || item.fonte.stem)) || ''));
+  let pts = 0;
+  for (const tok of termos) {
+    if (tok.startsWith('#')) {
+      const alvo = tok.slice(1);
+      if (!alvo) continue;
+      if (cod === alvo) { pts += 100; continue; }
+      if (cod && cod.startsWith(alvo)) { pts += 70; continue; }
+      if (texto.includes(tok) || texto.includes(alvo)) { pts += 20; continue; }
+      return -1;
+    }
+    if (cod && cod === tok) { pts += 100; continue; }
+    if (!texto.includes(tok)) return -1;
+    if (cod && cod.startsWith(tok)) pts += 60;
+    else if (nome.includes(tok)) pts += 40;
+    else pts += 10;
+  }
+  return pts;
+}
+
+const filtroLista = new Set();
+
+function passaFiltros(i, ativos = filtroLista) {
+  if (!ativos || !ativos.size) return true;
+  const f = i.fonte || {};
+  const nuc = normBusca(f.nucleo);
+  const nucAtivos = ['n1', 'n2'].filter((k) => ativos.has(k));
+  if (nucAtivos.length) {
+    const okNuc = (ativos.has('n1') && nuc.includes('nucleo 1')) || (ativos.has('n2') && nuc.includes('nucleo 2'));
+    if (!okNuc) return false;
+  }
+  const guiaAtivos = ['gA', 'gB'].filter((k) => ativos.has(k));
+  if (guiaAtivos.length) {
+    const okGuia = (ativos.has('gA') && i.guia === 'A') || (ativos.has('gB') && i.guia === 'B');
+    if (!okGuia) return false;
+  }
+  if (ativos.has('trad') && !i.traducao_pdf) return false;
+  if (ativos.has('ia') && !(i.leitura || (i.reg && i.reg.ia_ultima && i.reg.ia_ultima.status === 'ok'))) return false;
+  if (ativos.has('fich') && situacaoFichamento(i.fonte) !== 'fichamento concluído') return false;
+  return true;
+}
+
+function filtrarOrdenar(itens, qBruto, ativos = filtroLista) {
+  const base = itens.filter((i) => passaFiltros(i, ativos));
+  if (!normBusca(qBruto)) return base;
+  return base
+    .map((i, idx) => ({ i, idx, pts: pontuarBusca(i, qBruto) }))
+    .filter((x) => x.pts >= 0)
+    .sort((a, b) => b.pts - a.pts || a.idx - b.idx)
+    .map((x) => x.i);
+}
+
+function buscarOutrasAbas(abaAtual, qBruto, idsJaVistos, ativos = filtroLista) {
+  if (!normBusca(qBruto) && !(ativos && ativos.size)) return [];
+  const vistos = new Set(idsJaVistos);
+  const achados = [];
+  for (const outra of ['ler', 'lido', 'acervo']) {
+    if (outra === abaAtual) continue;
+    for (const i of filtrarOrdenar(listaDaAba(outra), qBruto, ativos)) {
+      const chave = (i.nome || i.id).toLowerCase();
+      if (vistos.has(chave)) continue;
+      vistos.add(chave);
+      achados.push({ item: i, abaOrigem: outra });
+    }
+  }
+  return achados;
+}
+
+function renderItemLista(i, abaOrigem) {
+  const cod = i.fonte && i.fonte.codigo ? `<span class="cod-tag">#${esc(i.fonte.codigo)}</span>` : '';
+  const tituloExtra = i.fonte && i.fonte.titulo && normBusca(i.fonte.titulo) !== normBusca(i.nome)
+    ? `<small style="color:var(--ink2)">${esc(i.fonte.titulo)}</small>` : '';
+  const seloAba = abaOrigem ? `<span class="selo">${esc(TEXTOS[abaOrigem][0])}</span>` : '';
+  return `
+    <button class="item ${!abaOrigem && atual && atual.id === i.id ? 'on' : ''}" data-id="${esc(i.id)}"${abaOrigem ? ` data-aba-alvo="${esc(abaOrigem)}"` : ''} type="button">
+      <span>${cod}${esc(i.nome)}</span>
+      ${tituloExtra}
+      <small>${seloAba}${seloMarca(i.reg && i.reg.humano)}${seloIA(i)}${seloFichamento(i.fonte)}${i.guia ? `<span class="selo" title="Orientação do guia de leitura">guia: ${esc(GUIA[i.guia] || i.guia)}</span>` : ''}${i.traducao_pdf ? '<span class="selo ok">traduzido</span>' : ''}${i.citado ? '<span class="selo">citado</span>' : ''}${esc(i.pasta)} · ${i.kb} KB</small>
+    </button>`;
+}
+
 function listar() {
   const itens = listaDaAba(aba);
-  const q = $('#busca').value.toLowerCase();
-  const vis = itens.filter((i) => (i.nome + ' ' + i.pasta).toLowerCase().includes(q));
+  const q = $('#busca').value.trim();
+  const temFiltro = Boolean(q) || filtroLista.size > 0;
+  if ($('#buscaLimpar')) $('#buscaLimpar').hidden = !q;
+  const vis = filtrarOrdenar(itens, q);
   $('#tLista').textContent = TEXTOS[aba][0];
   $('#dLista').textContent = TEXTOS[aba][1];
-  $('#lista').innerHTML = vis.length ? vis.map((i) => `
-    <button class="item ${atual && atual.id === i.id ? 'on' : ''}" data-id="${esc(i.id)}" type="button">
-      <span>${esc(i.nome)}</span>
-      <small>${seloMarca(i.reg && i.reg.humano)}${seloIA(i)}${seloFichamento(i.fonte)}${i.guia ? `<span class="selo" title="Orientação do guia de leitura">guia: ${esc(GUIA[i.guia] || i.guia)}</span>` : ''}${i.traducao_pdf ? '<span class="selo ok">traduzido</span>' : ''}${i.citado ? '<span class="selo">citado</span>' : ''}${esc(i.pasta)} · ${i.kb} KB</small>
-    </button>`).join('') : '<div class="vazio">Nada aqui ainda.</div>';
+  const vistos = vis.map((i) => (i.nome || i.id).toLowerCase());
+  const outros = q ? buscarOutrasAbas(aba, q, vistos) : [];
+  if ($('#buscaCont')) {
+    $('#buscaCont').hidden = !temFiltro;
+    $('#buscaCont').textContent = temFiltro
+      ? `${vis.length} de ${itens.length} em ${TEXTOS[aba][0]}${outros.length ? ` · +${outros.length} em outras abas` : ''}`
+      : '';
+  }
+  if (!temFiltro) {
+    $('#lista').innerHTML = vis.length ? vis.map((i) => renderItemLista(i, null)).join('') : '<div class="vazio">Nada aqui ainda.</div>';
+    return;
+  }
+  let html = vis.map((i) => renderItemLista(i, null)).join('');
+  if (outros.length) {
+    const aviso = vis.length
+      ? '<p class="dica" style="margin:10px 2px 4px;border-top:1px solid var(--line);padding-top:8px">Também encontrado em outras abas:</p>'
+      : `<p class="dica" style="margin:6px 2px">Nenhum resultado em <b>${esc(TEXTOS[aba][0])}</b>. Encontrado em outras abas:</p>`;
+    html += aviso + outros.map(({ item, abaOrigem }) => renderItemLista(item, abaOrigem)).join('');
+  }
+  $('#lista').innerHTML = html || `<div class="vazio">Nenhum artigo encontrado${q ? ` para “${esc(q)}”` : ' com os filtros ativos'}.</div>`;
 }
 
 const GUIA = { A: 'ler inteiro', B: 'ler trechos', C: 'consulta', D: 'fora do foco' };
@@ -681,9 +827,22 @@ document.querySelector('nav').onclick = (e) => {
   if (aba !== 'tese') $('#detalhe').innerHTML = '<div class="vazio">Clique num arquivo da lista.</div>';
   carregar();
 };
-$('#lista').onclick = (e) => { const b = e.target.closest('[data-id]'); if (b) abrir(b.dataset.id); };
+$('#lista').onclick = (e) => {
+  const b = e.target.closest('[data-id]'); if (!b) return;
+  if (b.dataset.abaAlvo && b.dataset.abaAlvo !== aba) { aba = b.dataset.abaAlvo; marcarAba(); }
+  abrir(b.dataset.id);
+};
 $('#revArtigos').onclick = (e) => { const b = e.target.closest('[data-rev]'); if (b) { rev.filtro = b.dataset.rev; carregarRevisao(); } };
 $('#busca').oninput = listar;
+$('#busca').onkeydown = (e) => { if (e.key === 'Escape' && $('#busca').value) { $('#busca').value = ''; listar(); } };
+if ($('#buscaLimpar')) $('#buscaLimpar').onclick = () => { $('#busca').value = ''; listar(); $('#busca').focus(); };
+if ($('#filtrosLista')) $('#filtrosLista').onclick = (e) => {
+  const b = e.target.closest('[data-filtro]'); if (!b) return;
+  const k = b.dataset.filtro;
+  if (filtroLista.has(k)) filtroLista.delete(k); else filtroLista.add(k);
+  b.classList.toggle('on', filtroLista.has(k));
+  listar();
+};
 $('#secoes').onclick = (e) => { const b = e.target.closest('[data-sec]'); if (b) abrirSecao(b.dataset.sec); };
 $('#novaSecao').onclick = async () => {
   const nome = prompt('Nome da seção (ex.: 01 Introdução, 02 Histórico da FIC):'); if (!nome) return;
@@ -697,6 +856,9 @@ $('#conferir').onclick = conferir;
 document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && e.key === 's' && aba === 'tese') { e.preventDefault(); salvar(); }
   if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && document.activeElement === $('#entrada')) $('#enviar').click();
+  if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !$('#vLeitura').hidden && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '')) {
+    e.preventDefault(); $('#busca').focus();
+  }
 });
 document.querySelectorAll('[data-modo]').forEach((b) => (b.onclick = () => orientar(b.dataset.modo)));
 $('#enviar').onclick = () => { const t = $('#entrada').value.trim(); if (!t) return; $('#entrada').value = ''; orientar('debater', t); };
