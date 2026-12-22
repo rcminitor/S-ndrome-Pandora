@@ -149,6 +149,19 @@
       const r = relidos.get(String(x.codigo));
       return r ? `<br>✓ agentes · releitura registrada<br><small>Data: ${dataBr(r.data)} · páginas ${esc(r.paginas_pdf_lidas)} do PDF</small>` : '';
     };
+    // Sem contagem de trechos, mostra os pontos com página da leitura comentada: é outra medida, por isso o rótulo.
+    const pontos = new Map(((window.DADOS_LEITURA_COMENTADA || {}).itens || [])
+      .map((i) => [String(i.codigo), (i.pontos_principais || []).filter((p) => p.pagina_pdf).length]));
+    const auto = (x) => x.contagem_automatica ? '<br><small>contagem automática</small>' : '';
+    const celTrechos = (x) => {
+      const n = pontos.get(String(x.codigo));
+      if (x.relevantes != null) return esc(x.relevantes) + auto(x);
+      return n ? `${n} pontos<br><small>da leitura comentada, com página</small>` : '—';
+    };
+    const celCitacoes = (x) => x.citadas != null
+      ? esc(x.citadas) + (x.contagem_automatica && x.referencias ? `<br><small>de ${esc(x.referencias)} referências</small>` : '')
+      : x.contagem_automatica ? `—<br><small>${esc((x.contagem_avisos || []).join('; ') || 'não reconhecidas no PDF')}</small>`
+      : x.ia_agentes_confirmada ? '—<br><small>ainda não contadas</small>' : '—';
     const ia = L.filter((x) => x.ia_status === 'ok').length, eu = L.filter((x) => x.eu_li && x.eu_li_estado !== 'parte').length;
     const parte = L.filter((x) => x.eu_li && x.eu_li_estado === 'parte').length;
     const lendo = L.filter((x) => x.ia_status === 'lendo').length;
@@ -163,14 +176,14 @@
       <div>
         <p class="pn-muted" style="margin-bottom:12px">${resumoTxt}</p>
         <div id="agRegistroTabelaWrap" class="pn-table-wrap"><table class="week-table">
-          <thead><tr><th>Artigo</th><th>IA</th><th>Trechos relevantes</th><th>Citações seguidas</th><th>Baixados</th><th>Você</th></tr></thead>
+          <thead><tr><th>Artigo</th><th>IA</th><th>Trechos relevantes</th><th>Citações</th><th>Baixados</th><th>Você</th></tr></thead>
           <tbody>${L.map((x) => `<tr>
             <td>${x.codigo ? `<strong>#${esc(x.codigo)}</strong> · ` : ''}${esc(x.titulo)}${x.fichamento_confirmado ? `<br><small>Fichamento concluído no cofre · ${rotuloFichamento(x)}</small>` : ''}</td>
             <td>${x.ia_status === 'lendo' ? '⏳ painel lendo desde ' + d(x.ia_inicio) : x.ia_status === 'ok' ? '✓ painel · ' + d(x.ia_fim) + (x.ia_vezes > 1 ? ` (${x.ia_vezes}×)` : '') : x.ia_status === 'erro' ? '⚠ erro no painel · ' + d(x.ia_fim) : (x.ia_agentes_confirmada || x.ia_fichamento_confirmada) ? '' : '—'}${x.ia_agentes_confirmada ? `<br>✓ agentes · leitura comentada registrada<br><small>${dataComentada(x)}${x.ia_agentes_ressalvas ? ' · há ressalvas no registro' : ''}</small>` : ''}${rotuloReleitura(x)}${x.ia_fichamento_confirmada ? `<br>✓ agentes · leitura para fichamento registrada<br><small>Registro: ${d(x.ia_fichamento_data_registro)}<br>Cobertura declarada: ${esc(x.ia_fichamento_cobertura)}</small>` : ''}</td>
-            <td>${x.relevantes ?? '—'}</td><td>${x.citadas ?? '—'}</td><td>${x.baixadas ?? '—'}</td>
+            <td>${celTrechos(x)}</td><td>${celCitacoes(x)}</td><td>${x.baixadas ?? '—'}</td>
             <td>${!x.eu_li ? '—' : x.eu_li_estado === 'parte' ? '◐ parte' + (x.eu_li_paginas ? ' (p. ' + esc(x.eu_li_paginas) + ')' : '') + ' · ' + d(x.eu_li) : '✓ inteiro · ' + d(x.eu_li)}</td></tr>`).join('')}</tbody>
         </table></div>
-        <p class="pn-muted" style="margin-top:12px">Leituras comentadas e leituras para fichamento são ligadas pelo código, de modo que o mesmo artigo não é contado duas vezes. Leitura registrada não significa leitura integral, pois a cobertura declarada pode excluir páginas, imagens ou referências. Nas leituras para fichamento, a data exibida é a do registro da tarefa nos históricos dos agentes. Quando a leitura comentada não tem data própria, é exibida a data do fichamento ou, na falta dela, a data do arquivo, sempre com a origem indicada. Limitações e pendências estão no fichamento e na seção “Leitura comentada (IA)”. O fichamento não equivale à leitura pessoal, “—” indica dado não informado, e os PDFs e as notas pessoais ficam no PC.</p>
+        <p class="pn-muted" style="margin-top:12px">Leituras comentadas e leituras para fichamento são ligadas pelo código, de modo que o mesmo artigo não é contado duas vezes. Leitura registrada não significa leitura integral, pois a cobertura declarada pode excluir páginas, imagens ou referências. Nas leituras para fichamento, a data exibida é a do registro da tarefa nos históricos dos agentes. Quando a leitura comentada não tem data própria, é exibida a data do fichamento ou, na falta dela, a data do arquivo, sempre com a origem indicada. Limitações e pendências estão no fichamento e na seção “Leitura comentada (IA)”. “Trechos relevantes” são parágrafos do PDF ligados aos temas da tese. Onde eles ainda não foram contados, aparece o número de pontos principais da leitura comentada, que é outra medida e não deve ser somada nem comparada com a primeira. “Citações” são as referências do artigo localizadas no texto dele. “Contagem automática” usa só palavras-chave, sem IA, e pode deixar passar citações em formato incomum. O fichamento não equivale à leitura pessoal, “—” indica dado não informado, e os PDFs e as notas pessoais ficam no PC.</p>
       </div>`;
   }
   registro();
