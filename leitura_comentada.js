@@ -21,6 +21,8 @@
   const SECOES = Array.isArray(DADOS.secoes) ? DADOS.secoes : [];
   const GUIA = (window.DADOS_LEITURA && Array.isArray(window.DADOS_LEITURA.pdfs)) ? window.DADOS_LEITURA.pdfs : [];
   const TOTAL = DADOS.total_acervo || GUIA.length;
+  // Releituras pedidas pelo Romulo (dados_releituras.js): só o que é novo, por código.
+  const RELEITURAS = new Map(((window.DADOS_RELEITURAS && window.DADOS_RELEITURAS.itens) || []).map((r) => [String(r.codigo), r]));
 
   const DESTINO_ROTULO = { Q: 'Qualificação', A1: 'Artigo 1', A2: 'Artigo 2', A3: 'Artigo 3' };
   const GRUPO_ORDEM = { A: 1, B: 2, C: 3, D: 4 };
@@ -47,7 +49,8 @@
     if ((filtro.destino !== 'todos' || filtro.secao !== 'todas') && !usosVisiveis(item).length) return false;
     if (filtro.busca) {
       const alvo = norm([item.codigo, item.referencia_curta, item.titulo, item.impressao,
-        (item.pontos_principais || []).map((p) => p.ponto).join(' ')].join(' '));
+        (item.pontos_principais || []).map((p) => p.ponto).join(' '),
+        ((RELEITURAS.get(String(item.codigo)) || {}).achados || []).map((a) => a.texto).join(' ')].join(' '));
       if (!norm(filtro.busca).split(/\s+/).every((w) => alvo.includes(w))) return false;
     }
     return true;
@@ -61,6 +64,16 @@
   function lista(titulo, valores, classe) {
     if (!valores || !valores.length) return '';
     return `<h4 class="lc-sub ${classe || ''}">${esc(titulo)}</h4><ul class="lc-lista">${valores.map((v) => `<li>${esc(v)}</li>`).join('')}</ul>`;
+  }
+
+  function releitura(item) {
+    const r = RELEITURAS.get(String(item.codigo));
+    if (!r) return '';
+    const achados = (r.achados || []).map((a) => `<li>${esc(a.texto)} ${pagBtn(item, a.pagina_pdf)}${a.pagina_impressa ? ` <span class="pn-muted">(p. ${esc(a.pagina_impressa)} impressa)</span>` : ''}</li>`).join('');
+    return `<h4 class="lc-sub">Releitura em ${esc(dataBR(r.data))}: o que há de novo</h4>
+          <p class="pn-muted">${esc(r.agente)} · páginas ${esc(r.paginas_pdf_lidas)} do PDF (${esc(r.mapa_paginas)}). Avaliação da IA; confira no PDF antes de citar.</p>
+          <ul class="lc-lista">${achados}</ul>
+          ${lista('NÃO CONFIRMADO na releitura', r.nao_confirmado, 'lc-alerta')}`;
   }
 
   function cartao(item) {
@@ -83,6 +96,7 @@
           <span class="leitura-meta-pill lc-rel lc-rel-${esc(norm(item.relevancia))}">relevância ${esc(item.relevancia)}</span>
           <span class="leitura-meta-pill">grupo ${esc(item.grupo)}</span>
           ${item.lido_por_ia ? `<span class="leitura-meta-pill" title="${esc(item.lido_por_ia.agente || '')}">lido por IA em ${esc(dataBR(item.lido_por_ia.data))}</span>` : ''}
+          ${RELEITURAS.has(String(item.codigo)) ? `<span class="leitura-meta-pill">relido por IA em ${esc(dataBR(RELEITURAS.get(String(item.codigo)).data))}</span>` : ''}
         </summary>
         <div class="leitura-recolhivel-corpo lc-corpo">
           <p class="pn-muted">${esc(item.tipo_estudo || '')}${item.paginas_pdf ? ` · ${esc(item.paginas_pdf)} páginas` : ''}${item.mapa_paginas ? ` · ${esc(item.mapa_paginas)}` : ''}</p>
@@ -97,6 +111,7 @@
             <tbody>${linhasUso}</tbody>
           </table></div>
           ${item.conferencia_visual ? lista(`Conferência visual (${dataBR(item.conferencia_visual.data)}) — páginas ${item.conferencia_visual.paginas_pdf_examinadas}`, [...(item.conferencia_visual.achados || []), ...(item.conferencia_visual.nao_examinado ? ['NÃO EXAMINADO: ' + item.conferencia_visual.nao_examinado] : [])]) : ''}
+          ${releitura(item)}
           ${lista('Cuidados', item.cuidados)}
           ${lista('Dialoga com', item.dialoga_com)}
           ${lista('Divergências com o fichamento', item.divergencias_fichamento, 'lc-alerta')}
