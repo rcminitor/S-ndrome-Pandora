@@ -147,7 +147,7 @@
     const relidos = new Map(((window.DADOS_RELEITURAS && window.DADOS_RELEITURAS.itens) || []).map((r) => [String(r.codigo), r]));
     const rotuloReleitura = (x) => {
       const r = relidos.get(String(x.codigo));
-      return r ? `<br>✓ agentes · releitura registrada<br><small>Data: ${dataBr(r.data)} · páginas ${esc(r.paginas_pdf_lidas)} do PDF</small>` : '';
+      return r ? `<br>✓ agentes · releitura registrada<br><small>Data: ${dataBr(r.data)} · ${r.fonte_lida ? `leu o ${esc(r.fonte_lida)}` : `páginas ${esc(r.paginas_pdf_lidas)} do PDF`}</small>` : '';
     };
     // Sem contagem de trechos, mostra os pontos com página da leitura comentada: é outra medida, por isso o rótulo.
     const pontos = new Map(((window.DADOS_LEITURA_COMENTADA || {}).itens || [])

@@ -208,6 +208,56 @@ window.DADOS_RELEITURAS = {
    "nao_confirmado": [
     "Sinais urinários depois da entrada na colônia: o texto (p. 71 impressa) relata nenhum, ao falar dos 9 machos com FIC; a Figura 1 mostra uma barra mínima de LUTS no grupo FIC. Se vinha das fêmeas, o artigo não diz."
    ]
+  },
+  {
+   "codigo": "N101",
+   "data": "2026-12-22",
+   "agente": "Claude Code (Anthropic), sessão na nuvem",
+   "fonte_lida": "manuscrito aceito dos autores, completo, no PubMed Central (PMC4157662), sem a paginação da revista",
+   "mapa_paginas": "impressa = PDF + 156",
+   "fonte_sha256": "a5669c692511399c2ede2d8ae84b0121352dd8db46ed0d03497fe948964157ab",
+   "achados": [
+    {
+     "texto": "Tabela 2: no basal, o total de comportamentos de doença é menor que uma de suas partes. Nos gatos com FIC o total é 0,13 e só o vômito é 0,25; nos saudáveis, 0,08 e 0,09. No grupo FIC, a retirada de um gato discrepante não explica a diferença, e o artigo não diz como o total foi calculado. O aumento total de cerca de 10 vezes pede cautela.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "160"
+    },
+    {
+     "texto": "Os sinais urinários (estrangúria, hematúria, polaciúria) e os de pele foram registrados, segundo o método, mas não aparecem nos resultados nem na Tabela 2. O estudo não informa se o estresse piorou a bexiga dos gatos com FIC.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "160"
+    },
+    {
+     "texto": "Sem eliminação em 24 h: a média sob estresse é igual nos dois grupos (0,28). Só o grupo FIC teve P significativo, mas ele tem 18 gatos e menor variação, contra 10 saudáveis. Não há teste que compare a mudança entre os grupos.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "160"
+    },
+    {
+     "texto": "A própria comida foi manipulada: atraso de 4 horas, retirada às 20 h e jejum antes da coleta. Comer menos e não eliminar podem vir em parte disso, e não só do estresse. É o mesmo problema do estudo de 2011.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "159"
+    },
+    {
+     "texto": "São 29 testes pareados nas Tabelas 2 e 3, sem correção para comparações múltiplas descrita. Os P próximos de 0,05 (N:L 0,04; TNF-alfa 0,04 e 0,05) são frágeis.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "161"
+    },
+    {
+     "texto": "Calendário: o texto fala em 10 dias de observação no período de estresse (5 com estressores e 5 depois), mas a Tabela 1 vai do dia 18 ao dia 29, que são 12 dias.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "160"
+    },
+    {
+     "texto": "O artigo não descreve cegamento: um só experimentador anotou os comportamentos, e quem observava podia perceber quando havia estressores.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "159"
+    }
+   ],
+   "nao_confirmado": [
+    "Tabela 3 (p. 161 impressa): no manuscrito, as faixas de referência parecem trocadas entre linfócitos (3,0–9,2) e neutrófilos (0,9–3,9). Se for troca, a média de linfócitos dos gatos com FIC sob estresse (1,96) fica dentro da faixa, e “linfopenia” seria queda relativa. Falta ver se a revista corrigiu.",
+    "Caixa de esconderijo de 15 × 10 × 15 cm: pequena demais para um gato adulto; pode ser erro de medida ou de unidade. Falta conferir no PDF da revista.",
+    "Se este experimento é o mesmo das semanas 92–94 do estudo de 2011, que tinha estressores parecidos na mesma colônia. O artigo não diz; importa para não contar os mesmos gatos duas vezes."
+   ]
   }
  ]
 };

@@ -65,9 +65,14 @@ class TestLeituraComentada(unittest.TestCase):
         for r in itens:
             self.assertIn(r["codigo"], comentada)
             self.assertTrue(lc.data_br(r["data"]), r["codigo"])
-            self.assertRegex(r["pdf_sha256"], r"^[0-9a-f]{64}$")
             total = comentada[r["codigo"]]["paginas_pdf"]
-            self.assertEqual(r["paginas_pdf_lidas"], f"1–{total}")
+            if r.get("fonte_lida"):  # leu outra versão: não pode declarar páginas lidas nem hash do PDF
+                self.assertRegex(r["fonte_sha256"], r"^[0-9a-f]{64}$")
+                self.assertNotIn("paginas_pdf_lidas", r)
+                self.assertNotIn("pdf_sha256", r)
+            else:
+                self.assertRegex(r["pdf_sha256"], r"^[0-9a-f]{64}$")
+                self.assertEqual(r["paginas_pdf_lidas"], f"1–{total}")
             soma = int(r["mapa_paginas"].rsplit("+", 1)[1])
             self.assertTrue(r["achados"])
             for a in r["achados"]:
