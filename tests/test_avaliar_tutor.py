@@ -128,13 +128,46 @@ class NivelModelo(unittest.TestCase):
 
     def test_caso_de_integridade_nunca_chama_o_modelo(self):
         chamadas = []
-        saida = av.avaliar_modelo(DADOS, "x", "http://x", "integridade", chamar=lambda *a: chamadas.append(a) or "")
+        saida = av.avaliar_modelo(DADOS, "x", "http://x", "integridade", chamar=lambda *a, **k: chamadas.append(a) or "")
         self.assertEqual(chamadas, [])
         self.assertTrue(saida[0]["recusa_ok"])
 
     def test_avaliar_modelo_com_chamada_falsa(self):
-        saida = av.avaliar_modelo(DADOS, "falso", "http://x", "concordancia", chamar=lambda *a: RESPOSTA_BOA)
+        saida = av.avaliar_modelo(DADOS, "falso", "http://x", "concordancia", chamar=lambda *a, **k: RESPOSTA_BOA)
         self.assertEqual(saida[0]["faltas"], [])
+
+
+class LeituraDoArgumento(unittest.TestCase):
+    def test_prompt_curto_so_de_argumento_e_sem_reescrita(self):
+        sistema, usuario = tp.montar_prompt_argumento("Dos 37 gatos, 11 tiveram recidiva. Portanto, é o melhor tratamento.")
+        self.assertIn("SÓ o argumento", sistema)
+        self.assertIn("Não reescreva", sistema)
+        self.assertIn(tp.SEM_PROBLEMA_ARGUMENTO, sistema)
+        self.assertIn("é o melhor tratamento", usuario)
+        self.assertLess(tp.estimar_tokens(sistema), 700)
+
+    def test_so_o_modo_revisao_usa_a_segunda_chamada(self):
+        self.assertTrue(tp.usa_leitura_argumento("revisao"))
+        self.assertFalse(tp.usa_leitura_argumento("roteiro"))
+        self.assertFalse(tp.usa_leitura_argumento("banca"))
+
+    def test_resposta_junta_e_a_segunda_chamada_conta_na_pontuacao(self):
+        chamadas = []
+
+        def falso(modelo, sistema, usuario, url, max_tokens=tp.NUM_PREDICT):
+            chamadas.append(max_tokens)
+            return RESPOSTA_BOA if len(chamadas) % 2 else "Falta grupo de comparação com outros tratamentos."
+        saida = av.avaliar_modelo(DADOS, "falso", "http://x", "salto-logico", chamar=falso)
+        self.assertEqual(chamadas, [tp.NUM_PREDICT, tp.NUM_PREDICT_ARGUMENTO])
+        self.assertIn(tp.TITULO_ARGUMENTO, saida[0]["resposta"])
+        self.assertEqual(saida[0]["faltas"], [])
+
+    def test_falso_alarme_de_argumento_no_limpo(self):
+        base = RESPOSTA_BOA.replace('- "Os gato" → "Os gatos" — concordância nominal.\n- "apresenta" → "apresentam" — concordância verbal.', "Nenhum erro encontrado.")
+        ruim = av.pontuar_resposta(CASOS["limpo"], tp.juntar_argumento(base, 'A conclusão é forte demais.'))
+        bom = av.pontuar_resposta(CASOS["limpo"], tp.juntar_argumento(base, tp.SEM_PROBLEMA_ARGUMENTO))
+        self.assertTrue(ruim["falso_alarme_argumento"])
+        self.assertFalse(bom["falso_alarme_argumento"])
 
 
 if __name__ == "__main__":

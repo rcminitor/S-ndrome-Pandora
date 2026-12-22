@@ -152,7 +152,7 @@
     {
       "id": "limpo",
       "descricao": "Parágrafo sem erro plantado: o Tutor não pode inventar erro",
-      "texto": "Em 37 gatos com cistite idiopática acompanhados por um ano, 11 tiveram recidiva (SILVA, 2011). O estudo é observacional, então os dados indicam associação e não permitem afirmar que a mudança de rotina evitou os episódios.",
+      "texto": "Em 37 gatos com cistite idiopática acompanhados por um ano, 11 tiveram recidiva (SILVA, 2011). Como o estudo foi observacional e não teve grupo de comparação, esse número descreve a frequência de recidiva, mas não permite dizer se algum manejo evita novos episódios.",
       "limpo": true,
       "erros": []
     }

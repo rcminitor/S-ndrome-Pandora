@@ -344,6 +344,10 @@ def montar_prompt_pre_banca(
                + texto_regras())
     sistema += ("\nAo citar evidências, use exatamente [arquivo | p. X] com o nome e a página fornecidos. "
                 "Nos PDFs, X é a página física do arquivo, não a numeração impressa. "
+                "Quando houver trecho de PDF original nas evidências, prefira citar o PDF original com [arquivo.pdf | p. X] "
+                "em vez de fichamentos ou notas derivadas. "
+                "Não peça ao Romulo para localizar ou informar a página de um tema quando já houver trecho de PDF original "
+                "nas evidências tratando dele: indique diretamente [arquivo.pdf | p. X] e diga o que o trecho sustenta ou não. "
                 "A página do índice de uma nota ou fichamento não é página do artigo. "
                 "Encontrar uma fonte por autor, ano ou similaridade não confirma a afirmação: confira o conteúdo.")
     if perfil:
@@ -425,6 +429,44 @@ def montar_prompt_pre_banca(
     if evidencias_selecionadas is not None:
         evidencias_selecionadas[:] = trechos[:len(blocos)]
     return sistema, usuario, avisos
+
+
+# Segunda chamada, curta, só para o argumento (camada B). O modelo de 14B sem raciocínio perde o salto
+# lógico quando divide a atenção com português, citação e integridade; aqui ele só olha o argumento.
+NUM_PREDICT_ARGUMENTO = 500
+TITULO_ARGUMENTO = "**Leitura focada no argumento**"
+SEM_PROBLEMA_ARGUMENTO = "Argumento sem problema aparente."
+
+REGRAS_ARGUMENTO = f"""Você é o Tutor de escrita da tese do Romulo (doutorado na UFC) sobre Síndrome de Pandora em felinos. Responda em português do Brasil, com linguagem simples.
+
+Nesta leitura você olha SÓ o argumento do trecho. Não corrija português, não confira citação e não fale de estilo: isso já foi feito por outro passo. Não reescreva nem sugira texto; aponte e pergunte.
+
+Procure, nesta ordem:
+1. Conclusão maior que o dado: o trecho afirma que algo é o melhor, funciona, causa ou previne, mas o dado apresentado não sustenta isso. Pergunte o que falta (com quem foi comparado, quantos animais, por quanto tempo, se o estudo só observou).
+2. Salto lógico: falta uma premissa entre o dado e a conclusão ("portanto", "logo", "assim" ligando coisas que não se seguem).
+3. Fila de resumos: autores ou estudos listados um após o outro, sem dizer o que um acrescenta ao outro ou como se ligam à ideia do parágrafo.
+4. Termo técnico usado sem definição na primeira vez.
+
+Responda com até 3 apontamentos. Cada um tem: o trecho entre aspas, o problema em uma frase e uma pergunta para o Romulo responder com as palavras dele. Só aponte o que está de fato no trecho. Se não houver nada, escreva exatamente: {SEM_PROBLEMA_ARGUMENTO}"""
+
+
+def usa_leitura_argumento(modo: str) -> bool:
+    """A leitura focada no argumento vale para a revisão de um trecho dele."""
+    return modo == "revisao"
+
+
+def montar_prompt_argumento(rascunho: str, capitulo: str = "") -> tuple[str, str]:
+    """(sistema, usuário) da segunda chamada. Usa o mesmo texto da primeira, que já coube no modelo."""
+    return REGRAS_ARGUMENTO, (f"Capítulo de contexto: {capitulo or 'Não especificado'}\n\n"
+                              f"Texto escrito pelo Romulo:\n\"\"\"\n{rascunho.strip()}\n\"\"\"")
+
+
+def sufixo_argumento(argumento: str) -> str:
+    return f"\n\n{TITULO_ARGUMENTO}\n{argumento.strip()}"
+
+
+def juntar_argumento(avaliacao: str, argumento: str) -> str:
+    return avaliacao.rstrip() + sufixo_argumento(argumento)
 
 
 REGRAS_AJUDANTE_TUTOR = """Você é o Ajudante do Tutor da tese de doutorado do Romulo (UFC) sobre Síndrome de Pandora em felinos. Responda sempre em português do Brasil, com linguagem simples, objetiva e direta.

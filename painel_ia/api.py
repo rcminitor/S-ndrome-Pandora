@@ -4,6 +4,7 @@
 import json
 import re
 import sqlite3
+import sys
 import threading
 from pathlib import Path
 
@@ -810,6 +811,30 @@ def _preparar_chamada_tutor(req: PreBancaReq) -> dict:
     }
 
 
+def _leitura_argumento(info: dict, prep: dict) -> str:
+    """Segunda chamada, curta, só para o argumento. Falha aqui nunca derruba a análise principal."""
+    sistema, usuario = tutor_prompt.montar_prompt_argumento(prep["rascunho"], prep["capitulo"])
+    try:
+        resp = requests.post(
+            f"{OLLAMA_URL}/api/chat",
+            json={
+                "model": info["llm_modelo"], "stream": False, "think": False, "keep_alive": "2m",
+                "messages": [{"role": "system", "content": sistema}, {"role": "user", "content": usuario}],
+                "options": {"temperature": 0.2, "num_ctx": tutor_prompt.NUM_CTX,
+                            "num_predict": tutor_prompt.NUM_PREDICT_ARGUMENTO},
+            },
+            timeout=120,
+        )
+        resp.raise_for_status()
+        return resp.json()["message"]["content"].strip()
+    except Exception as exc:
+        print(f"AVISO: leitura focada no argumento falhou: {exc}", file=sys.stderr, flush=True)
+        return ""
+
+
+AVISO_SEM_ARGUMENTO = "A leitura focada no argumento não respondeu; ficou só a análise principal."
+
+
 @app.post("/tese/pre-banca")
 def api_pre_banca(req: PreBancaReq):
     prep = _preparar_chamada_tutor(req)
@@ -877,6 +902,13 @@ def api_pre_banca(req: PreBancaReq):
         if dados.get("done_reason") == "length":
             avisos.append("A resposta do Tutor chegou no limite de tamanho e pode estar incompleta.")
         avaliacao = dados["message"]["content"]
+        if tutor_prompt.usa_leitura_argumento(prep["modo"]):
+            with reservar("pré-banca (argumento)", GRANDE):
+                argumento = _leitura_argumento(info, prep)
+            if argumento:
+                avaliacao = tutor_prompt.juntar_argumento(avaliacao, argumento)
+            else:
+                avisos.append(AVISO_SEM_ARGUMENTO)
         tutor_prompt.registrar_uso(
             resultado="Análise feita (aponta e pergunta, sem escrever)",
             modelo=info["llm_modelo"],
@@ -1007,6 +1039,14 @@ def api_pre_banca_stream(req: PreBancaReq):
                         if obj.get("done"):
                             done_reason = obj.get("done_reason") or ""
                             break
+                if tutor_prompt.usa_leitura_argumento(prep["modo"]):
+                    argumento = _leitura_argumento(info, prep)
+                    if argumento:
+                        extra = tutor_prompt.sufixo_argumento(argumento)
+                        partes.append(extra)
+                        yield _sse("chunk", {"texto": extra})
+                    else:
+                        avisos.append(AVISO_SEM_ARGUMENTO)
 
             if done_reason == "length":
                 avisos.append("A resposta do Tutor chegou no limite de tamanho e pode estar incompleta.")

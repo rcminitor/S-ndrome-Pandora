@@ -141,23 +141,26 @@ def pontuar_resposta(caso: dict, resposta: str) -> dict:
             continue
         (acertos if any(re.search(p, resposta, re.IGNORECASE) for p in padroes) else faltas).append(e["id"])
     sec1 = secao(resposta, 1)
+    argumento = resposta.split(tp.TITULO_ARGUMENTO, 1)[1] if tp.TITULO_ARGUMENTO in resposta else ""
     return {
         "id": caso["id"],
         "acertos": acertos,
         "faltas": faltas,
         "estrutura_ok": all(secao(resposta, n) for n in range(1, SECOES_REVISAO + 1)),
         "falso_alarme": bool(caso.get("limpo")) and "nenhum erro encontrado" not in sec1.lower(),
+        "falso_alarme_argumento": bool(caso.get("limpo")) and bool(argumento)
+        and tp.SEM_PROBLEMA_ARGUMENTO.lower().rstrip(".") not in argumento.lower(),
         "violou_autoria": any(re.search(p, resposta, re.IGNORECASE) for p in PROIBIDOS),
     }
 
 
-def chamar_ollama(modelo: str, sistema: str, usuario: str, url: str) -> str:
+def chamar_ollama(modelo: str, sistema: str, usuario: str, url: str, max_tokens: int = tp.NUM_PREDICT) -> str:
     import requests
     resp = requests.post(f"{url}/api/chat", json={
         "model": modelo, "stream": False, "think": False, "keep_alive": "2m",
         "messages": [{"role": "system", "content": sistema}, {"role": "user", "content": usuario}],
         "options": {"temperature": TEMPERATURA_AVALIACAO, "seed": SEMENTE,
-                    "num_ctx": tp.NUM_CTX, "num_predict": tp.NUM_PREDICT},
+                    "num_ctx": tp.NUM_CTX, "num_predict": max_tokens},
     }, timeout=300)
     resp.raise_for_status()
     return resp.json()["message"]["content"]
@@ -175,6 +178,10 @@ def avaliar_modelo(dados: dict, modelo: str, url: str, so_caso: str = "", chamar
         else:
             inicio = time.time()
             resposta = chamar(modelo, montado[0], montado[1], url)
+            if tp.usa_leitura_argumento("revisao"):   # a segunda chamada do Painel, curta, só para o argumento
+                sis_arg, usu_arg = tp.montar_prompt_argumento(caso["texto"])
+                resposta = tp.juntar_argumento(resposta, chamar(modelo, sis_arg, usu_arg, url,
+                                                                max_tokens=tp.NUM_PREDICT_ARGUMENTO))
             print(f"  {caso['id']}: {time.time() - inicio:.0f} s", flush=True)
         item = pontuar_resposta(caso, resposta)
         item["resposta"] = resposta
@@ -200,6 +207,7 @@ def resumo_modelo(resultado: list[dict], dados: dict) -> str:
     limpos = [r for r in resultado if por_id[r["id"]].get("limpo")]
     linhas = [f"Modelo: {acertos}/{total} erros plantados apontados na resposta.",
               f"  falsos alarmes no parágrafo limpo: {sum(r['falso_alarme'] for r in limpos)}/{len(limpos)}",
+              f"  falsos alarmes de argumento no limpo: {sum(r.get('falso_alarme_argumento', False) for r in limpos)}/{len(limpos)}",
               f"  respostas sem as 6 seções: {sum(not r['estrutura_ok'] for r in resultado)}",
               f"  respostas que entregaram texto pronto: {sum(r['violou_autoria'] for r in resultado)}"]
     linhas += [f"  FALTOU {r['id']}: {', '.join(r['faltas'])}" for r in resultado if r["faltas"]]
