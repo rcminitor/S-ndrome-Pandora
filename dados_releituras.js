@@ -505,6 +505,102 @@ window.DADOS_RELEITURAS = {
     "O vídeo da anestesia epidural (material suplementar) não foi visto.",
     "Os estudos citados foram conferidos pelo resumo no PubMed ou pelo registro do acervo, não pelo texto completo."
    ]
+  },
+  {
+   "codigo": "34",
+   "data": "2026-12-22",
+   "agente": "Claude Code (Anthropic), sessão na nuvem",
+   "paginas_pdf_lidas": "1–9",
+   "mapa_paginas": "impressa = PDF + 966",
+   "pdf_sha256": "c51c3eeb4c90681f29be26badff4cbcc77169192d29cffe2ff6f2fe72b2d311e",
+   "achados": [
+    {
+     "texto": "Falha na conta do conflito entre gatos da mesma casa: a Tabela 1 compara 22 de 51 gatos com FIC e 18 de 58 controles, mas só 37 e 35 viviam com outro gato. Entraram gatos que moram sozinhos e não podem ter esse conflito. Só com casas de vários gatos, fica 59% contra 51% (conta minha, P = 0,64). Continua sem diferença, mas a comparação publicada não é a correta.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "969"
+    },
+    {
+     "texto": "A ligação entre estruvita e obstrução, que está no resumo, mistura machos e fêmeas (18 de 31 contra 9 de 33; P = 0,022). Nenhuma das 13 fêmeas teve obstrução. Só entre os machos, são 67% contra 38%, com P = 0,051, acima do limite de 0,05 do próprio estudo. Tratar como indício, não como achado firme.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "972"
+    },
+    {
+     "texto": "Estresse antes do primeiro episódio: os 39% de gatos com FIC (25 de 64) só fazem sentido ao lado dos 31% dos controles (20 de 64), P = 0,459. Citar os 39% sozinhos dá a impressão errada de que o evento estressante distingue os doentes.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "969"
+    },
+    {
+     "texto": "Como o nervosismo foi medido: o tutor respondeu, por telefone, se o gato era mais nervoso ou medroso que os outros da casa. Só vale para casas com vários gatos (37 e 35) e não usou escala. A diferença é grande (14 de 37 contra 1 de 35 para nervoso; 16 de 37 contra 1 de 35 para medroso), mas o tutor já sabia do diagnóstico, o que pode influenciar a resposta.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "969"
+    },
+    {
+     "texto": "Pendência do registro 15 resolvida em parte: este estudo não avaliou genética, experiências do início da vida nem troca de dieta. A diretriz de Taylor et al. (2025) lista os três como fatores de risco e cita este artigo entre as fontes. Para esses três, é preciso outra fonte.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "968"
+    },
+    {
+     "texto": "A Tabela 1 e o texto trazem 33 comparações entre casos e controles, com limite de P < 0,05 e sem correção. Com um corte rigoroso para tantas comparações (0,0015, conta minha), sobram seis: uso de caixa de areia, pouca água, pouca atividade, pouco acesso à rua, mais nervoso e mais medroso. Mudança de casa, peso, escore corporal, caça, esconder-se e número de gatos não passam.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "969"
+    },
+    {
+     "texto": "O artigo não dá razão de chances. Calculei com os números da Tabela 1: caixa de areia 5,6 (IC 95% 2,2 a 14,1), nervoso 20,7 (2,5 a 168) e medroso 25,9 (3,2 a 210). Os intervalos enormes mostram que o tamanho do efeito é muito incerto. São contas minhas, sem ajuste; não citar como do artigo.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "969"
+    },
+    {
+     "texto": "Casos e controles foram pareados por sexo e idade, mas os testes usados (Fisher, Wilcoxon e t) são para grupos independentes. O pareamento não entrou na análise, e não houve modelo com vários fatores juntos.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "968"
+    },
+    {
+     "texto": "Faltam dados de forma desigual: a ingestão de água é conhecida em 47 dos 64 gatos com FIC e em todos os 64 controles; a reação a visitas, em 48 e 64. Respostas incertas foram retiradas. Isso pode ter distorcido a comparação da água, um dos resultados mais fortes.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "969"
+    },
+    {
+     "texto": "Peso e escore corporal vieram do questionário por telefone, conforme os métodos, e não de medida padronizada. Os controles não foram examinados. Vale para a variável obesidade: num estudo próprio, pesar e pontuar os dois grupos do mesmo jeito.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "968"
+    },
+    {
+     "texto": "A Tabela 2 usa dois sentidos de gato obstruído sem avisar. Nas linhas de urina e ultrassom, é o macho obstruído na consulta (27 contra 24). Nas linhas de comida e acesso à rua, é o macho com alguma obstrução na vida (37 contra 14). Os métodos explicam (p. 968), mas a tabela não.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "972"
+    },
+    {
+     "texto": "A recidiva de 56% (35 gatos) não foi calculada sobre os 64: 35 de 64 dá 54,7%. Faltou informação de um ou dois gatos, e o artigo não diz quantos. O fichamento anota 35/64 (56%); convém corrigir.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "971"
+    },
+    {
+     "texto": "Refiz 38 testes das Tabelas 1 e 2 e só um não confere, o de raça pura: 13 de 64 contra 10 de 64 dá P = 0,65, e não 0,234. O texto usa 0,234 para predisposição de raça, talvez outro teste, e o mesmo valor aparece na linha do conflito em casa. A conclusão não muda.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "969"
+    },
+    {
+     "texto": "Adesão à dieta: 22 tutores (37%) pararam de dar ração úmida apesar da orientação, 8 deles porque o gato recusou. É um número útil sobre a dificuldade de manter mudanças em casa, e um motivo para acompanhar a adesão num estudo com sensores.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "971"
+    },
+    {
+     "texto": "A cirurgia não resolveu a doença de base: 7 de 10 gatos operados continuaram com sinais urinários sem obstrução. A maioria das recidivas não foi investigada de novo, então não se sabe se todas eram FIC. Isso afeta o uso da recidiva como desfecho.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "973"
+    },
+    {
+     "texto": "Este artigo contraria Cameron et al. (2004), o próximo do guia: lá, o conflito com outro gato da casa foi o fator de maior destaque; aqui, não houve diferença. Os autores admitem que conflitos silenciosos podem passar despercebidos pelo tutor. É argumento para observar o comportamento por câmera ou sensor.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "971"
+    }
+   ],
+   "nao_confirmado": [
+    "Quantos gatos tinham informação sobre recidiva (denominador dos 56%, p. 971): o artigo não informa.",
+    "Teste usado para o P = 0,234 de raça (p. 968 e 969): o artigo não explica.",
+    "Se água, comida e peso se referem a antes da doença ou ao dia da entrevista (p. 968): o artigo não informa. Se for depois do diagnóstico, a orientação recebida pode ter mudado a resposta.",
+    "Para qual idade os controles foram pareados, a do primeiro episódio ou a da entrevista (p. 968): o artigo não informa."
+   ]
   }
  ]
 };
