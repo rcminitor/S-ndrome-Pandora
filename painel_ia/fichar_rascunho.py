@@ -14,7 +14,6 @@ que é público). Um PDF que já tem rascunho é pulado, salvo com --refazer.
 from __future__ import annotations
 
 import argparse
-import subprocess
 import sys
 import time
 from pathlib import Path
@@ -104,20 +103,6 @@ LEMBRETE = """
 FIM DO ARTIGO. Agora escreva o rascunho de fichamento em português do Brasil, com exatamente as seis seções pedidas no início (## Referência, ## Objetivo, ## Método, ## Principais achados, ## Limites, ## Uso na tese), seguindo as regras dadas. Não acrescente outras seções nem ofereça ajuda no final."""
 
 PAUSA_S = 20
-LIMITE_POTENCIA_W = 150  # mínimo aceito pela RTX 5060 Ti (padrão de fábrica: 180 W)
-
-
-def avisar_potencia() -> None:
-    """Só avisa: baixar o limite pede administrador (nvidia-smi -pl 150)."""
-    try:
-        saida = subprocess.run(["nvidia-smi", "--query-gpu=power.limit", "--format=csv,noheader,nounits"],
-                               capture_output=True, text=True, timeout=15).stdout
-        limite = float(saida.strip().splitlines()[0])
-    except (OSError, ValueError, IndexError, subprocess.TimeoutExpired):
-        return
-    if limite > LIMITE_POTENCIA_W + 1:
-        print(f"AVISO: a placa está limitada a {limite:.0f} W; para lotes, o recomendado é {LIMITE_POTENCIA_W} W "
-              f"(como administrador: nvidia-smi -pl {LIMITE_POTENCIA_W}).")
 
 
 def gerar(texto: str, modelo: str) -> tuple[str, dict]:
@@ -156,7 +141,6 @@ def main() -> int:
     if not pdfs:
         sys.exit(f"Nenhum PDF em {a.pasta}")
     saida.mkdir(parents=True, exist_ok=True)
-    avisar_potencia()
 
     gerados = 0
     for pdf in pdfs:

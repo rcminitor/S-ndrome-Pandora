@@ -108,8 +108,27 @@ class Cofre:
             return c.group(1) if c else ""
 
         pdf = re.search(r"\*\*PDF:\*\*\s*\[\[([^\]|#]+\.pdf)", texto, re.I)
+
+        def secao(titulo: str) -> str:
+            s = re.search(rf"^##\s+{re.escape(titulo)}\s*\n+(.*?)(?:\n##\s|\Z)", texto, re.M | re.S)
+            if not s:
+                return ""
+            linhas = []
+            for ln in s.group(1).splitlines():
+                ln = ln.strip()
+                if not ln:
+                    if linhas:
+                        break
+                    continue
+                if ln.startswith("*Procedência:*"):
+                    break
+                linhas.append(ln.lstrip("> ").strip())
+            return " ".join(linhas)
+
         return {"nota": arq, "stem": arq.stem, "codigo": campo("codigo"), "titulo": campo("titulo"),
                 "status": campo("status"), "nucleo": campo("nucleo"), "fase": campo("fase"), "ano": campo("ano"),
+                "tema": campo("tema"), "tipo_de_estudo": campo("tipo_de_estudo"),
+                "referencia": secao("Referência (ABNT)"), "por_que_ler": secao("Por que ler"),
                 "pdf": Path(pdf.group(1)).name if pdf else ""}
 
     def todas(self) -> list[dict]:
