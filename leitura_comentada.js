@@ -32,6 +32,7 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
   }[c]));
   const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const dataBR = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; };
   const avisar = (msg) => { if (typeof window.pandoraToast === 'function') window.pandoraToast(msg); };
 
   function usosVisiveis(item) {
@@ -81,6 +82,7 @@
           <span class="lc-ref"><strong>${esc(item.referencia_curta)}</strong> — ${esc(item.titulo)}</span>
           <span class="leitura-meta-pill lc-rel lc-rel-${esc(norm(item.relevancia))}">relevância ${esc(item.relevancia)}</span>
           <span class="leitura-meta-pill">grupo ${esc(item.grupo)}</span>
+          ${item.lido_por_ia ? `<span class="leitura-meta-pill" title="${esc(item.lido_por_ia.agente || '')}">lido por IA em ${esc(dataBR(item.lido_por_ia.data))}</span>` : ''}
         </summary>
         <div class="leitura-recolhivel-corpo lc-corpo">
           <p class="pn-muted">${esc(item.tipo_estudo || '')}${item.paginas_pdf ? ` · ${esc(item.paginas_pdf)} páginas` : ''}${item.mapa_paginas ? ` · ${esc(item.mapa_paginas)}` : ''}</p>
@@ -94,6 +96,7 @@
             <thead><tr><th>Destino</th><th>Seção</th><th>Para quê</th><th>Exemplo de uso</th><th>Páginas</th></tr></thead>
             <tbody>${linhasUso}</tbody>
           </table></div>
+          ${item.conferencia_visual ? lista(`Conferência visual (${dataBR(item.conferencia_visual.data)}) — páginas ${item.conferencia_visual.paginas_pdf_examinadas}`, [...(item.conferencia_visual.achados || []), ...(item.conferencia_visual.nao_examinado ? ['NÃO EXAMINADO: ' + item.conferencia_visual.nao_examinado] : [])]) : ''}
           ${lista('Cuidados', item.cuidados)}
           ${lista('Dialoga com', item.dialoga_com)}
           ${lista('Divergências com o fichamento', item.divergencias_fichamento, 'lc-alerta')}

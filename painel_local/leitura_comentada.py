@@ -109,6 +109,12 @@ def ler_comentarios(cofre_dir: Path, guia: dict) -> tuple[list[dict], list[str]]
     return itens, avisos
 
 
+def data_br(iso) -> str:
+    """'2026-12-19' -> '19/12/2026'; vazio se não for uma data ISO."""
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", str(iso or ""))
+    return f"{m[3]}/{m[2]}/{m[1]}" if m else ""
+
+
 def nota_md(item: dict) -> str:
     """Nota legível no Obsidian, gerada do JSON (o JSON é a fonte)."""
     linhas = [
@@ -119,8 +125,10 @@ def nota_md(item: dict) -> str:
         f"{item.get('paginas_pdf', '')} páginas · {item.get('mapa_paginas', '')}", "",
         "> [!info] Preparação, não texto da tese",
         "> Leitura feita pela IA. Antes de citar, confira no PDF. Os exemplos descrevem o uso; o texto é do Romulo.",
-        "", "## Impressão", "", item["impressao"], "", "## Pontos principais", "",
     ]
+    if item.get("lido_por_ia"):
+        linhas.append(f"> Lido por IA em {data_br(item['lido_por_ia'].get('data'))} · {item['lido_por_ia'].get('agente', '')}")
+    linhas += ["", "## Impressão", "", item["impressao"], "", "## Pontos principais", ""]
     for pt in item["pontos_principais"]:
         ref = ""
         if pt.get("pagina_pdf"):
@@ -135,6 +143,13 @@ def nota_md(item: dict) -> str:
         celulas = [DESTINO_NOME.get(u["destino"], u["destino"]), u["secao"], u.get("para_que", ""),
                    u.get("exemplo", ""), pags]
         linhas.append("| " + " | ".join(str(c).replace("|", "/").replace("\n", " ") for c in celulas) + " |")
+    cv = item.get("conferencia_visual")
+    if cv:
+        linhas += ["", f"## Conferência visual ({data_br(cv.get('data'))}, {cv.get('agente', '')})", "",
+                   f"Páginas examinadas: {cv.get('paginas_pdf_examinadas', '')}. Elementos: {'; '.join(cv.get('elementos', []))}.", ""]
+        linhas += [f"- {a}" for a in cv.get("achados", [])]
+        if cv.get("nao_examinado"):
+            linhas.append(f"- NÃO EXAMINADO: {cv['nao_examinado']}")
     for titulo, campo in (("Cuidados", "cuidados"), ("Dialoga com", "dialoga_com"),
                           ("Divergências com o fichamento", "divergencias_fichamento"),
                           ("NÃO CONFIRMADO", "nao_confirmado")):
