@@ -407,6 +407,104 @@ window.DADOS_RELEITURAS = {
     "Os 12 gatos e a dose de prednisolona (p. 7): não constam do resumo do ensaio.",
     "As fontes de 2001, 2004, 2009, 2014 e 2021 foram conferidas só pelo resumo no PubMed; abrir o texto completo antes de citar."
    ]
+  },
+  {
+   "codigo": "15",
+   "data": "2026-12-22",
+   "agente": "Claude Code (Anthropic), sessão na nuvem",
+   "paginas_pdf_lidas": "1–36",
+   "mapa_paginas": "impressa = PDF + 0",
+   "pdf_sha256": "c128a96cd96723072c3686cb2b5bc21a6144e376c0c59e895eeea1a75df072aa",
+   "achados": [
+    {
+     "texto": "A diretriz diz que o MEMO reduz a recorrência de todos os sinais da doença e cita Buffington et al. (2006). Esse estudo não teve grupo controle e não mostrou redução significativa de vômito (P = 0,44), diarreia ou constipação (P = 0,20) nem agressividade (P = 0,09), conforme o registro dele no acervo. O próprio resumo pede ensaios controlados (PubMed, DOI 10.1016/j.jfms.2006.02.002).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "texto": "Resultado contrário que ficou de fora: Kaul et al. (2020) é citado duas vezes nesta página, mas a diretriz não conta que ali nenhuma medida preventiva reduziu de forma significativa a recorrência na FIC (p. 552 do estudo, conforme o registro do acervo). Eram poucos gatos por grupo, então é falta de prova, não prova de que não funciona.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "texto": "A melhora com placebo é explicada pelo remédio dado em petisco, com citação de Gruen et al. (2017). O resumo desse estudo trata de outra coisa: tutores de gatos com doença articular que veem melhora onde o movimento medido não muda. Com placebo, 54% a 74% pareciam melhores pelo questionário e 10% a 63% pela atividade medida (PubMed, DOI 10.1136/vr.104168). É argumento para medir com sensor, não só perguntar ao tutor.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "texto": "No ensaio da glucosamina, que a diretriz também cita, os autores explicam a melhora dos dois grupos por outro motivo: 90% dos tutores passaram a dar mais ração úmida (PubMed, DOI 10.1016/j.jfms.2003.09.007). A diretriz usa esse estudo a favor da ração úmida na p. 10, mas não lembra disso ao falar do placebo.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "texto": "Critério que gira em círculo: a resposta ao tratamento entra no diagnóstico de FIC, mas a mesma página diz que os sinais somem em 2 a 7 dias com ou sem tratamento. Melhorar, então, não confirma FIC. Isso enfraquece o rótulo num banco de dados para IA.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "texto": "O rótulo de FIC tem força diferente conforme o episódio. Na Figura 4, a urinálise do primeiro episódio é feita se possível, embora a p. 4 a chame de parte vital, e o gato sem cálculo na imagem vira FIC presumida. Urinálise com cultura e imagem mais completa voltam a ser indicadas na recorrência. Convém guardar quais exames sustentam cada rótulo.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "texto": "A diretriz chama de consistentes os achados sobre fatores de risco e cita três fontes (refs. 40 a 42). A ref. 42, Lund e Eggertsdóttir (2019), é uma série de 6 gatos sobre causas que mudam entre episódios, não um estudo de risco. As outras duas divergem: gato nervoso ou medroso associou-se à FIC em Defauw et al. (2011), mas o comportamento em situação de estresse não se associou em Kim et al. (2018), conforme o acervo.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "texto": "Dieta: a diretriz diz que a ração terapêutica reduziu a recorrência de alguns sinais (ref. 57). No resumo, a proporção de gatos com recaída não diferiu de forma significativa (4 de 11 contra 9 de 14); o que caiu foi o número de episódios por tempo (PubMed, DOI 10.2460/javma.247.5.508). No outro estudo (ref. 56), o tutor escolhia a ração (PubMed, DOI 10.1002/vms3.197).",
+     "pagina_pdf": 10,
+     "pagina_impressa": "10"
+    },
+    {
+     "texto": "A frase de que o tutor pode subestimar as micções esconde números úteis para sensores. Em Dulaney et al. (2017), o vídeo contou 2,5 micções por dia e o tutor, 0,6. O vídeo separou gatos alterados de saudáveis (2,9 contra 2,1 por dia) e mostrou menos tempo cobrindo a urina (8,7 contra 22,7 segundos); o tutor não notou essas diferenças. Foram 19 gatos (PubMed, DOI 10.1111/jvim.14680).",
+     "pagina_pdf": 11,
+     "pagina_impressa": "11"
+    },
+    {
+     "texto": "Sobrevida na obstrução: a diretriz dá 91% a 94% até a alta e chama de excelente. Beeston et al. (2022), que ela cita na p. 14 só ao falar de imagem, achou 29,6% de mortes no episódio (329 de 1.108) em clínicas comuns do Reino Unido, 88% delas por eutanásia (PubMed, DOI 10.1111/jvim.16389). Os 91% a 94% valem para gatos tratados com sonda, não para todos os que chegam.",
+     "pagina_pdf": 24,
+     "pagina_impressa": "24"
+    },
+    {
+     "texto": "Os 21% de eutanásia são atribuídos aos mesmos estudos da sobrevida (refs. 103, 106 e 125). O número corresponde ao de Gerber et al. (2008), que é a ref. 102: 8 de 39 gatos, sacrificados por nova obstrução (PubMed, DOI 10.1016/j.jfms.2007.06.007). Citar o estudo original e dizer que a amostra é pequena.",
+     "pagina_pdf": 24,
+     "pagina_impressa": "24"
+    },
+    {
+     "texto": "Nova obstrução sem internação (31%) contra com sonda e internação (11%): são 14 de 45 e 5 de 46 gatos em 30 dias, razão de chances 3,7 (IC 95% 1,2 a 11,4). Não houve sorteio: foi para casa o gato cujo tutor recusou o tratamento padrão. A diferença pode vir em parte disso (PubMed, DOI 10.2460/javma.252.12.1509).",
+     "pagina_pdf": 22,
+     "pagina_impressa": "22"
+    },
+    {
+     "texto": "As doses da Figura 18 e da Tabela 2, na mesma página, não batem. Insulina: 0,5 U/kg com 4 ml/kg de dextrose 50%, o que dá 4 g por unidade (conta minha), contra 0,2 a 0,5 U/kg com 2 g por unidade. Dextrose sem insulina: 1 a 2 ml/kg contra 1 ml/kg. Gluconato de cálcio: 0,5 contra 0,5 a 1,5 ml/kg. Não copiar dose daqui sem conferir em outra fonte.",
+     "pagina_pdf": 17,
+     "pagina_impressa": "17"
+    },
+    {
+     "texto": "Pendência resolvida: o questionário para tutores foi lido. São 33 perguntas de sim, não ou não se aplica, sobre casa, caixa de areia, comida, água, brincadeira e convívio, mais duas abertas. Serve de lista de variáveis do ambiente, mas não traz pontuação nem validação.",
+     "pagina_pdf": 30,
+     "pagina_impressa": "30"
+    },
+    {
+     "texto": "Pendência resolvida: o guia para tutores (11 páginas) foi lido e não usa a mesma medida do questionário. O guia pede caixa de areia com uma vez e meia o comprimento do gato do focinho à base da cauda; o questionário, do focinho à ponta da cauda. Definir uma só regra antes de coletar dados.",
+     "pagina_pdf": 30,
+     "pagina_impressa": "30"
+    },
+    {
+     "texto": "Pendência resolvida: o fascículo é o v. 27, n. 2, fevereiro de 2025, conforme os metadados do PubMed Central. O artigo é identificado pelo número eletrônico 1098612X241309176; 1 a 36 é só a numeração interna do PDF.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    }
+   ],
+   "nao_confirmado": [
+    "O arquivo do cofre passa do limite de download do Drive. Li o PDF da revista no PubMed Central (mesmas 36 páginas) e comparei com o texto do arquivo do cofre; o código sha256 é o da cópia do PubMed Central.",
+    "Valor preditivo acima de 98% para potássio alto (p. 14, ref. 109): o estudo de Lee e Drobatz (2003) não foi localizado no PubMed.",
+    "Origem exata dos 91% a 94% de sobrevida e dos 11% a 58% de nova obstrução (p. 24): as refs. 103 e 125 são revisões; abrir o texto completo.",
+    "Genética e experiências ruins no início da vida como fatores de risco (p. 9): não aparecem nos registros do acervo sobre as refs. 40 e 41. Conferir nos PDFs.",
+    "O vídeo da anestesia epidural (material suplementar) não foi visto.",
+    "Os estudos citados foram conferidos pelo resumo no PubMed ou pelo registro do acervo, não pelo texto completo."
+   ]
   }
  ]
 };
