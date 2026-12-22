@@ -773,6 +773,91 @@ window.DADOS_TRADUCOES = {
    "pasta": "PDF/Artigo 3 US",
    "nome": "2609.19230v2",
    "traducao": "1J2QBDAQ2jchDpDuNcL-hHcKPrQxDsUWl"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Use of a three-dimensional ultrasound device for",
+   "traducao": "1HYDfTyb62mH6d_uVJ8Tm2tjkcyVnpljh"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Neurourology and Urodynamics - 2025 - Jeong - Portable Ultrasound Bladder Volume Measurement Over Entire Volume Range Using",
+   "traducao": "17GRW-KYTYqRdz4ZncS6Zitw-3hypBt1W"
+  },
+  {
+   "pasta": "PDF/Síndrome CIF",
+   "nome": "1-s2.0-S0168159112003097-main",
+   "traducao": "1_f58-YQe4lkfNRz_jdcTdb5B-vHIyUP-"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "fvets-13-1729114",
+   "traducao": "1LB-VeJefiZOO_j_MupFVHHh-cZSS6ZrG"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "fvets-13-1952589",
+   "traducao": "1bB3g4nJJlkLkCq1oxIL2tYKJdT-4c7dI"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "BWS-Net_An_Optimal_Deep_Learning_Architecture_for_the_Anterior_Bladder_Wall_Segmentation_Using_Ultrasound_Imaging",
+   "traducao": "1UhtwOaGD38oyadGFs-4K4Fr2nfHKBP3A"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "frai-8-1618607",
+   "traducao": "1YrsEQkeHzApG99LgpHjj5E9fDMWfFqy3"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "41598_2026_Article_59234",
+   "traducao": "1YXj4LhLCRuNTV_8YLcxNJLCokWVo9wpQ"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "An Improved Vision Mamba Unet",
+   "traducao": "1GwZ51unh3XT83qheVMUvh0_QLB14qiWl"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Enabling Real-Time Point-of-Care Ultrasound Segmentation",
+   "traducao": "1jGkUaqucuRfWCX8e_ROhOMOmtGrKvx3b"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Lightweight image segmentation for",
+   "traducao": "1xjN7G1gK7vqlq80Q0GP_KQoz1507bWXd"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Segment Anything in 3D Medical",
+   "traducao": "1Ai4Bp14xovKquAKmARjHAhGxd06DNLZq"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Unified Medical Image Segmentation with",
+   "traducao": "1eFEV07fx6JZCfTQKTBp1VDyYONpFxds5"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "UniUltra_Interactive_Parameter-Efficient_SAM2_for_Universal_Ultrasound_Segmentation",
+   "traducao": "1JuZP6a2EDH-6Cjzs7y47FL92PapwJSbz"
+  },
+  {
+   "pasta": "PDF/Síndrome CIF",
+   "nome": "N93_Chen_2026_Multi_nutrient_supplement_FIC",
+   "traducao": "1S7SjWbs8bgdiKQitsAm_gl--pvvcVP4x"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Deep_Learning_for_Medical_Ultrasound_Image_Segment",
+   "traducao": "1S2z5bIVK172VHkn3H6q9nLX9VF-vYTM4"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "SegProtoNet",
+   "traducao": "1NC4ATui4T2BROZQrNYs0SOPY5ZnZvr7a"
   }
  ]
 };
