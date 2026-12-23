@@ -1224,6 +1224,107 @@ window.DADOS_RELEITURAS = {
     "Sensibilidade, especificidade e matriz de confusão: não estão no texto principal; podem estar no material suplementar, que não li.",
     "Conteúdo completo dos dois estudos posteriores citados aqui: conferi a referência e o resumo no PubMed, não os artigos inteiros."
    ]
+  },
+  {
+   "codigo": "N83",
+   "data": "2026-12-23",
+   "agente": "Claude Code (Anthropic), sessão na nuvem",
+   "paginas_pdf_lidas": "1–10",
+   "mapa_paginas": "impressa = PDF + 0",
+   "pdf_sha256": "51d376a11484b3ea081877f2a56d4a6d13ad8a88c311917823908cdf37f24642",
+   "achados": [
+    {
+     "texto": "Dor e recuperação da anestesia estão misturadas. Todas as imagens \"com dor\" são de 30 minutos a 1 hora depois da cirurgia. O modelo pode ter aprendido a cara de quem acabou de sair da anestesia, e o artigo não discute isso (leitura minha).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "texto": "Um estudo posterior reforça essa dúvida: Watanabe et al. (2022), Animals, v. 12, n. 21, 2914, DOI 10.3390/ani12212914. Em 12 gatos saudáveis, a nota da escala facial subiu meia hora depois da anestesia, sem cirurgia descrita no resumo (resumo no PubMed).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "texto": "O tamanho real da amostra é de 26 gatas, não de 464 imagens. São cerca de 18 imagens por gata, parecidas entre si. Se o ± da Tabela 1 for o desvio entre gatas, o intervalo de 95% da melhor rede vai de cerca de 66% a 81%, e o do melhor modelo de pontos, de 67% a 78% (conta minha).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "texto": "A diferença entre as duas melhores versões é de 1,2 ponto percentual (73,6% contra 72,4%), e os intervalos se sobrepõem quase por inteiro. O estudo não permite dizer qual abordagem é melhor (conta minha).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "texto": "Os \"mais de 72%\" do resumo são a melhor entre quatro versões de cada abordagem. As oito versões vão de 67,5% a 73,6%. A escolha foi feita olhando o resultado do próprio teste (leitura minha).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "texto": "Tentei descobrir se precisão e recall estão trocados, refazendo a acurácia a partir deles. Não deu para concluir: os valores não fecham exatamente em nenhuma das duas formas, porque são médias por gata. A dúvida continua (conta minha).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "texto": "O texto define a classe \"sem dor\" de duas formas. Na p. 3, ela inclui imagens antes da cirurgia e depois do analgésico de resgate. Na p. 4, a definição de verdadeiro negativo fala só das imagens antes da cirurgia.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "texto": "O ruído usado para aumentar os dados do modelo de pontos é mínimo: desvio de 0,0005. Numa coordenada de 500 pixels, isso muda cerca de 0,25 pixel. As cópias são quase iguais às originais, o que ajuda a explicar por que o aumento não trouxe ganho (conta minha).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "texto": "Na rede de imagens, o aumento girou as fotos de −90° a 90°, mesmo na versão em que elas já tinham sido alinhadas. Uma etapa desfaz em parte a outra. A versão com as duas etapas foi a pior dessa rede: 70,5% (leitura minha).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "texto": "O espelhamento horizontal apaga a diferença entre os lados do rosto. Na introdução, os próprios autores dizem que essa diferença pode ser importante na dor. É um cuidado para escolher o aumento de dados (leitura minha).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "texto": "O alinhamento usa pontos marcados à mão, inclusive na rede que deveria dispensar anotação. Só as versões sem alinhamento são automáticas de verdade, e a melhor delas foi também a melhor de todas: 73,6% (leitura minha).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "texto": "O modelo de pontos chamado de leve tem cerca de 71 mil parâmetros para aproximadamente 340 imagens de treino por rodada, vindas de 19 gatas. O risco de decorar os exemplos é alto (conta minha).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "texto": "A separação por indivíduo muda muito o resultado. O artigo cita o mesmo estudo em camundongos com até 99% de acurácia (p. 2) e com 89,8% quando os indivíduos do teste não aparecem no treino (p. 5). É dado secundário: confira em Andresen et al. (2020) antes de citar.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "texto": "Os dados são brasileiros: a coleta foi aprovada pela FMVZ-UNESP de Botucatu, protocolo 20/2008. As gatas foram filmadas anos antes do uso em IA, um exemplo de reaproveitamento de dados clínicos.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "texto": "Havia uma medida de dor melhor do que o momento da cirurgia: Finka et al. (2019), Sci Rep, v. 9, 9883, DOI 10.1038/s41598-019-46330-5, relacionaram a forma da face com a escala da UNESP-Botucatu nas mesmas 29 gatas (resumo no PubMed). Este artigo não usou essa nota como rótulo.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "texto": "A Figura 2 mostra um gato cinza de orelhas dobradas, e o texto a apresenta como imagem do conjunto. A amostra é descrita como fêmeas SRD de pelo curto. A foto parece não combinar com essa descrição (leitura minha).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "texto": "Os autores pediram estudos de explicabilidade, e os resultados divergem. Feighelstein et al. (2023) apontaram nariz e boca como mais importantes; Boneh-Shitrit et al. (2025), Sci Rep, v. 15, 13670, DOI 10.1038/s41598-025-96634-y, apontaram os olhos (resumos no PubMed). O mapa de calor depende do modelo e do método (leitura minha).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    }
+   ],
+   "nao_confirmado": [
+    "O que significa o ± da Tabela 1 (p. 4): o artigo não diz. Supus que seja o desvio-padrão entre as 26 gatas.",
+    "Quantas imagens \"sem dor\" são de antes da cirurgia e quantas são de depois do resgate (p. 3): o artigo não informa.",
+    "Se a Figura 2 é mesmo do conjunto estudado (p. 6 e 7): o texto diz que sim, mas a aparência do gato sugere outra origem.",
+    "Conteúdo completo dos quatro estudos citados aqui com resumo no PubMed: conferi a referência e o resumo, não os artigos inteiros."
+   ]
   }
  ]
 };
