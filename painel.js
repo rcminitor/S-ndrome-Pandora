@@ -52,11 +52,13 @@
     etapa('crono-q1', 'Qualificação: introdução e revisão (rascunho)', 'artigo', 'Qualificação', '2027-01-04', '2027-01-22',
       'Fichamentos e Estado da Arte já prontos: ler só as fontes desta parte.'),
     etapa('crono-q2', 'Qualificação: metodologia e proposta (rascunho)', 'artigo', 'Qualificação', '2027-01-25', '2027-02-05',
-      'IoT, CNN e o experimento que vem depois da CEUA (maio de 2027).'),
-    etapa('crono-q3', 'Artigo 1 (CMPB): manuscrito para a qualificação', 'artigo', 'Artigo Científico', '2027-02-08', '2027-02-26',
-      'Vai à qualificação como manuscrito; a submissão fica para logo depois. Carnaval: 08 a 10/02.'),
+      'Começar pelo método do Artigo 3 (ultrassom) e seguir para o do Artigo 1. O que depende da CEUA (maio de 2027) entra como proposta.'),
+    etapa('crono-q3a', 'Artigo 3 (CBM): manuscrito para a qualificação — prioridade', 'artigo', 'Artigo Científico', '2027-02-08', '2027-02-19',
+      'Ultrassom da bexiga e das adrenais. Vai à qualificação como manuscrito. Carnaval: 08 a 10/02.'),
+    etapa('crono-q3', 'Artigo 1 (CMPB): manuscrito para a qualificação', 'artigo', 'Artigo Científico', '2027-02-22', '2027-02-26',
+      'Depois do Artigo 3, que tem prioridade. Vai à qualificação como manuscrito.'),
     etapa('crono-q4', 'Qualificação: versão completa revisada', 'artigo', 'Qualificação', '2027-03-01', '2027-03-05',
-      'Juntar as partes e o manuscrito e revisar. Versão completa em 05/03.'),
+      'Juntar as partes e os dois manuscritos e revisar. Versão completa em 05/03.'),
     etapa('crono-q5', 'Leitura do orientador', 'artigo', 'Qualificação', '2027-03-08', '2027-03-16',
       'Sete dias úteis para o orientador ler a versão completa.'),
     etapa('crono-q6', 'Ajustes finais, ABNT e envio à banca', 'artigo', 'Qualificação', '2027-03-17', '2027-03-19',
@@ -66,9 +68,11 @@
     etapa('crono-6', 'Qualificação: prazo final (UFC)', 'artigo', 'Qualificação', '2027-03-31', '2027-03-31',
       'Qualificação até quarta-feira, 31/03/2027.'),
     etapa('crono-q8', 'Artigo 1 (CMPB): ajustes e submissão', 'artigo', 'Artigo Científico', '2027-04-01', '2027-04-16',
-      'Submissão logo depois da qualificação. A defesa exige artigo aceito em revista A1/A2 da Engenharias IV (Art. 55, V).'),
+      'Data a rever: a CEUA está prevista para maio de 2027. A defesa exige artigo aceito em revista A1/A2 da Engenharias IV (Art. 55, V).'),
     etapa('crono-2', 'Especificação e Arquitetura de Sensores IoT', 'iot', 'Projeto IoT', '2027-04-01', '2027-04-30',
       'Dimensionamento de células de carga, microfone INMP441, AHT10 e placa ESP32-S3-CAM. Fase da tese, depois da qualificação.'),
+    etapa('crono-ceua', 'CEUA: submissão do protocolo', 'pesquisa', 'Ética', '2027-05-01', '2027-05-31',
+      'Prevista para maio de 2027, com a carta de anuência do HV-UECE.'),
     etapa('crono-3', 'Montagem e Calibração dos Dispositivos (Bancada IoT)', 'iot', 'Projeto IoT', '2027-05-01', '2027-05-31',
       'Prototipagem da caixa de areia instrumentada e da fonte de água com pesagem contínua. Fase da tese, depois da qualificação.'),
     etapa('crono-5', 'Coleta Experimental de Dados Comportamentais', 'pesquisa', 'Experimentos', '2027-06-01', '2027-07-31',
@@ -85,6 +89,20 @@
   let cronograma = lerArray(CRONOGRAMA_KEY, CRONOGRAMA_PADRAO)
     .filter((item) => item && typeof item === 'object' && item.id && item.nome && item.prazo);
   if (!cronograma.length) cronograma = JSON.parse(JSON.stringify(CRONOGRAMA_PADRAO));
+  // Decisão de 23/12/2026 (Artigos 3 e 1 na qualificação, prioridade para o 3): atualiza uma única vez
+  // só estas etapas no cronograma já salvo no navegador; conclusões e demais edições são mantidas.
+  const CRONOGRAMA_AJUSTE_KEY = 'pandora.cronograma.ajuste-20261223';
+  if (!ler(CRONOGRAMA_AJUSTE_KEY, false)) {
+    ['crono-q2', 'crono-q3a', 'crono-q3', 'crono-q4', 'crono-q8', 'crono-ceua'].forEach((id) => {
+      const nova = JSON.parse(JSON.stringify(CRONOGRAMA_PADRAO.find((e) => e.id === id)));
+      const atual = cronograma.find((e) => e.id === id);
+      if (atual) Object.assign(atual, nova, { concluido: atual.concluido, dataConclusao: atual.dataConclusao });
+      else if (id === 'crono-q3a' || id === 'crono-ceua') cronograma.push(nova);
+    });
+    cronograma.sort((a, b) => a.prazo.localeCompare(b.prazo));
+    gravar(CRONOGRAMA_KEY, cronograma);
+    gravar(CRONOGRAMA_AJUSTE_KEY, true);
+  }
   let filtroCronoAtual = 'todos';
 
   // Gantt helpers (module-level so initGantt can read after each renderGantt)
