@@ -1420,7 +1420,7 @@ window.DADOS_LEITURA = {
     {
      "codigo": "52",
      "chave": "52",
-     "autor": "Abdel-Hamid et al.",
+     "autor": "Yang et al.",
      "ano": "2025",
      "titulo": "Neutrophil-to-Lymphocyte Ratio as a Promising Non-Invasive Biomarker f",
      "grupo": "B",
@@ -2663,7 +2663,7 @@ window.DADOS_LEITURA = {
     {
      "codigo": "52",
      "chave": "52",
-     "autor": "Abdel-Hamid et al.",
+     "autor": "Yang et al.",
      "ano": "2025",
      "titulo": "Neutrophil-to-Lymphocyte Ratio as a Promising Non-Invasive Biomarker f",
      "grupo": "B",
@@ -7330,7 +7330,7 @@ window.DADOS_LEITURA = {
   {
    "codigo": "52",
    "chave": "52",
-   "autor": "Abdel-Hamid et al.",
+   "autor": "Yang et al.",
    "ano": "2025",
    "titulo": "Neutrophil-to-Lymphocyte Ratio as a Promising Non-Invasive Biomarker for Diagnosis of Feline Idiopathic Cystit",
    "grupo": "B",
@@ -24267,7 +24267,7 @@ window.DADOS_LEITURA = {
   {
    "citada_por": 11,
    "referencia": "Jones BR, Sanson RL, Morris RS. Elucidating the risk factors of feline lower uri- nary tract disease. N Z Vet J 1997;45:100–8.",
-   "quem_cita": "He et al. (2022), Buffington (2011), Defauw (2011), Forrester (2015), Kruger et al. (2008), Abdel-Hamid et al. (2025), Oliveira (2017), Piyarungsri et al. (2020) …",
+   "quem_cita": "He et al. (2022), Buffington (2011), Defauw (2011), Forrester (2015), Kruger et al. (2008), Yang et al. (2025), Oliveira (2017), Piyarungsri et al. (2020) …",
    "uso_provavel": "A1 (fatores de risco)",
    "obs": ""
   },
@@ -24365,7 +24365,7 @@ window.DADOS_LEITURA = {
   {
    "citada_por": 7,
    "referencia": "Sparkes, A. Understanding feline idiopathic cystitis. Vet. Rec. 2018, 182, 486–487.",
-   "quem_cita": "Macleod et al. (2025), He et al. (2022), Caudron et al. (2025), Abdel-Hamid et al. (2025), Henning et al. (2026), Nivy et al. (2019), Zhang et al. (2026)",
+   "quem_cita": "Macleod et al. (2025), He et al. (2022), Caudron et al. (2025), Yang et al. (2025), Henning et al. (2026), Nivy et al. (2019), Zhang et al. (2026)",
    "uso_provavel": "Q (revisão curta de FIC)",
    "obs": ""
   },
@@ -24442,7 +24442,7 @@ window.DADOS_LEITURA = {
   {
    "citada_por": 5,
    "referencia": "Panchaphanpong, J., Asawakarn, T. & Pusoonthornthum, R. Effects of oral administration of N-acetyl-d-glucosamine on plasma and urine concentrations of glycosaminoglycans in cats with idiopathic cystitis. Am. J. Vet. Res. 72(6), 843–850. https://doi.org/10 .246",
-   "quem_cita": "He et al. (2022), Forrester (2015), Abdel-Hamid et al. (2025), Nivy et al. (2019), Chen (2026)",
+   "quem_cita": "He et al. (2022), Forrester (2015), Yang et al. (2025), Nivy et al. (2019), Chen (2026)",
    "uso_provavel": "Q (glucosamina e GAG)",
    "obs": ""
   },
@@ -24533,14 +24533,14 @@ window.DADOS_LEITURA = {
   {
    "citada_por": 5,
    "referencia": "Lund HS, Sævik BK, Finstad Ø, Grøntvedt ET, Vatne T, Eggertsdóttir AV. Risk factors for idiopathic cystitis in Norwegian cats: a matched case- control study. J Feline Med Surg. 2016;18(6):483-491.",
-   "quem_cita": "He et al. (2022), Maden et al. (2026), Caudron et al. (2025), Abdel-Hamid et al. (2025), Nivy et al. (2019)",
+   "quem_cita": "He et al. (2022), Maden et al. (2026), Caudron et al. (2025), Yang et al. (2025), Nivy et al. (2019)",
    "uso_provavel": "A1 (fatores de risco, caso-controle pareado na Noruega)",
    "obs": ""
   },
   {
    "citada_por": 5,
    "referencia": "Hauser PJ, VanGordon SB, Seavey J, Soﬁnowski TM, Ramadan M, Abdullah S, et al. Abnormalities in expression of structural, barrier and diﬀerentiation related proteins, and chondroitin sulfate in feline and human interstitial cystitis. J Urol. (2015) 194:571–7.",
-   "quem_cita": "He et al. (2022), Jones et al. (2021), Abdel-Hamid et al. (2025), Hatala et al. (2023), Moraes et al. (2026)",
+   "quem_cita": "He et al. (2022), Jones et al. (2021), Yang et al. (2025), Hatala et al. (2023), Moraes et al. (2026)",
    "uso_provavel": "Q (urotélio)",
    "obs": ""
   },

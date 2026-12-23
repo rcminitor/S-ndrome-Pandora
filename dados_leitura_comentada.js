@@ -5269,7 +5269,7 @@ window.DADOS_LEITURA_COMENTADA = {
    "titulo": "Neutrophil-to-Lymphocyte Ratio as a Promising Non-Invasive Biomarker for Diagnosis of Feline Idiopathic Cystitis in Cats",
    "grupo": "B",
    "arquivo": "PDF/Síndrome CIF/animals-15-03307-v2.pdf",
-   "autor": "Abdel-Hamid et al.",
+   "autor": "Yang et al.",
    "ano": "2025"
   },
   {
@@ -11325,7 +11325,7 @@ window.DADOS_LEITURA_COMENTADA = {
    "nao_confirmado": [
     "Número do fascículo da revista: não consta no PDF."
    ],
-   "observacoes": "Par direto de Stella et al. (2011), código 53. A inclusão de 52 (Abdel-Hamid et al., 2025) em dialoga_com é por tema (razão neutrófilo:linfócito na FIC); N101 não o cita, por ser anterior.",
+   "observacoes": "Par direto de Stella et al. (2011), código 53. A inclusão de 52 (Yang et al., 2025) em dialoga_com é por tema (razão neutrófilo:linfócito na FIC); N101 não o cita, por ser anterior.",
    "onde_usar": [
     {
      "destino": "Q",
