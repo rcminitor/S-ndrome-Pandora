@@ -1028,6 +1028,101 @@ window.DADOS_RELEITURAS = {
     "DOI: não aparece no PDF, e a busca na internet não trouxe o código completo. Confira no site da American Meteorological Society antes de pôr na referência.",
     "Quantas das 85 previsões caíram em cada faixa da Tabela 2 (p. 3): o artigo não informa, e sem isso não dá para calcular o escore dessa série nem saber se as faixas altas têm poucos casos."
    ]
+  },
+  {
+   "codigo": "S6",
+   "data": "2026-12-23",
+   "agente": "Claude Code (Anthropic), sessão na nuvem",
+   "paginas_pdf_lidas": "1–11",
+   "mapa_paginas": "impressa = PDF + 0",
+   "pdf_sha256": "d936a1025839561bcf1fa97fdaff849b8963a339dfceac18437f3003173c37e6",
+   "achados": [
+    {
+     "texto": "Correção de um número deste painel: na conferência visual anterior, o ângulo medial da orelha nos gatos com dor aparece como 149,4°. O valor certo na Tabela 1 é 140,4 ± 6,5°, contra 126,5 ± 4,7° nos controles.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "texto": "A especificidade de 86,6% depende dos controles saudáveis. Das 67 imagens sem dor, 40 são de controles, todos com zero na escala de Glasgow. A Figura 6 mostra que nenhuma imagem com zero nessa escala passa de 0,39. Logo, os 9 falsos positivos vêm todos de gatos de tutores: neles, a especificidade é 18/27, cerca de 67% (IC 95% de 48% a 81%, conta minha). É o número mais próximo da clínica.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "texto": "A escala foi criada e validada com os mesmos gatos. O fluxo da Figura 3 mostra que os 20 controles e os 28 gatos com dor da validação já estavam no grupo usado para escolher as unidades faciais. Não há amostra externa. Os autores não listam isso como limitação; em IA, seria testar com dados que ajudaram a construir o modelo (leitura minha).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "texto": "A mesma pessoa deu a nota da escala de Glasgow, escolheu as imagens e deu a nota facial usada na curva ROC, na correlação e na consistência interna. Ela não tinha acesso às notas de Glasgow ao escolher as imagens, mas conhecia grupo e momento. O corte 0,39 não vem dos quatro avaliadores cegos.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "texto": "As 110 imagens são de 55 gatos, duas de cada. A correlação e a curva ROC usam as 110, e os métodos não descrevem ajuste para a repetição. Os intervalos de confiança podem estar estreitos demais (leitura minha).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "texto": "A resposta ao analgésico foi medida em só 15 dos 28 gatos com dor, e o artigo não explica o que houve com os outros 13. Foram quatro fármacos diferentes, sem dose fixa.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "texto": "Uma hora depois do analgésico, a mediana ainda era 0,44, acima do corte de 0,39. A nota caiu, mas pelo menos metade dos gatos tratados continuava com indicação de resgate. Na escala de Glasgow, o valor máximo subiu de 8 para 10.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "texto": "A nota 1 tem dois sentidos: sinal moderado ou dúvida sobre a presença do sinal. Quem treina IA com essas notas mistura intensidade com incerteza do avaliador. Vale guardar as notas de cada avaliador, não só a soma (leitura minha).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "texto": "Os autores usaram de propósito a versão antiga da escala de Glasgow, porque a mais nova já inclui orelhas e focinho e favoreceria a concordância. É um bom exemplo de como evitar que a referência contenha o próprio teste.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "texto": "Gatos muito tímidos ou ferais foram excluídos para reduzir a confusão entre dor e estresse. Como o estresse faz parte do quadro de Pandora, o resultado pode não valer para os gatos mais medrosos (leitura minha).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "texto": "O texto chama a escala de Glasgow de padrão-ouro nos métodos, mas na discussão diz que não há padrão-ouro para dor. Ao citar, use a segunda forma: escala validada usada como critério.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "texto": "Retirar os olhos aumenta um pouco o alfa de Cronbach (de 0,89 para 0,90); retirar qualquer outra unidade diminui. O artigo conclui que todas contribuem de forma parecida.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "texto": "A avaliação em tempo real, que os autores pediam, foi feita depois: Evangelista et al. (2020), PeerJ, DOI 10.7717/peerj.8967, com 65 gatas em castração, viés de −0,057 e limites de −0,351 a 0,237 (resumo no PubMed). Os limites são largos para um corte de 0,39 (leitura minha).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "texto": "Bigodes e focinho continuaram sendo os pontos fracos: Steagall et al. (2025), Vet J, v. 314, 106448, DOI 10.1016/j.tvjl.2025.106448, viram que são as unidades que menos separam gatos com e sem dor (resumo no PubMed).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "texto": "Em braquicefálicos, a dúvida deixada pelo artigo virou problema para a IA: Steagall et al. (2026), J Am Vet Med Assoc, v. 264, n. 11, DOI 10.2460/javma.26.04.0301, tiveram R² de 0,115 na previsão da dor com 200 imagens e pedem dados próprios para essas raças (resumo no PubMed).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "texto": "Modelos de linguagem ainda não servem para dar essa nota: Ngai et al. (2025), Sci Rep, v. 15, 43461, DOI 10.1038/s41598-025-27404-z, compararam quatro chatbots com um especialista em 50 imagens, e a maioria concordou mal (resumo no PubMed).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    }
+   ],
+   "nao_confirmado": [
+    "Por que só 15 dos 28 gatos com dor entraram na análise de resposta ao analgésico (p. 6): o artigo não explica.",
+    "Limites de concordância entre a avaliadora principal e os quatro avaliadores (p. 6): o texto traz dois valores negativos, o que parece erro de digitação; o valor certo depende do material suplementar, que não li.",
+    "Conteúdo completo dos quatro estudos posteriores citados aqui: conferi a referência e o resumo no PubMed, não os artigos inteiros."
+   ]
   }
  ]
 };
