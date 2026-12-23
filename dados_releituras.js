@@ -1618,6 +1618,124 @@ window.DADOS_RELEITURAS = {
     "Fórmulas do comentário de Little (p. 8 do PDF): há duas equações com o número 3, a equação 2 parece ter a condicional invertida e a chance de exibir o valor aparece como θ/(1 − θ), diferente de Rubin. Não copie sem ver o original.",
     "Conteúdo completo dos quatro estudos recentes citados aqui: conferi a referência e o resumo no PubMed, não os artigos inteiros."
    ]
+  },
+  {
+   "codigo": "M5",
+   "data": "2026-12-23",
+   "agente": "Claude Code (Claude Opus 5.6, Anthropic)",
+   "paginas_pdf_lidas": "1–15",
+   "mapa_paginas": "impressa = PDF + 794",
+   "pdf_sha256": "aad5b8a84258c1231ec315058a349b0e0ca3f7e28459d0ce4e53247a0e41e29a",
+   "achados": [
+    {
+     "texto": "O algoritmo 2 separa os grupos, mas não diz qual deles é o dos gatos doentes. Ele só escolhe a permutação que deixa as amostras parecidas entre si (equações 15 a 17). O nome \"com a síndrome\" tem de vir de fora, por exemplo de um exame em que você confia. Declare essa regra no método (leitura minha).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "802"
+    },
+    {
+     "texto": "A permutação é escolhida para cada amostra t da cadeia, e não para cada gato ou visita (equação 16). Por isso, ela já é a mesma para todos os gatos e todas as visitas daquela amostra. O item 4 da seção 8 do fichamento, que pede uma perda por animal para garantir isso, precisa ser corrigido (leitura minha).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "802"
+    },
+    {
+     "texto": "O gato pode ser a observação x_i. O modelo pede observações independentes entre si, com uma densidade f para cada uma (equação 1), e o autor diz que o método serve a densidades de dimensão muito alta (p. 806). As visitas do mesmo gato entram juntas em f; o que precisa ser modelado é a dependência entre elas (leitura minha).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "796"
+    },
+    {
+     "texto": "A simetria exata depende da priori. O autor diz que ela surge quando não há informação prévia que distinga os componentes. Se você usar priori informativa para a sensibilidade e a especificidade de um exame, as duas classes deixam de ser equivalentes. O fichamento chama a reetiquetagem de obrigatória; o artigo não diz isso (leitura minha).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "797"
+    },
+    {
+     "texto": "Simulei 200 bancos com 300 gatos, três exames, duas classes e quatro cadeias com início ao acaso. Sem tratar os rótulos, a sensibilidade do melhor exame deu 0,50, e o certo era 0,90. Com priori informativa só nesse exame, 26% das amostras ainda ficaram trocadas (eram 49%). A priori ajuda, mas confira as cadeias (conta minha).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "797"
+    },
+    {
+     "texto": "A restrição só funciona se for bem escolhida, como o artigo avisa. Na mesma simulação, com prevalência de 45%, exigir prevalência abaixo de 50% deu sensibilidade de 0,65; ordenar pelo exame fraco deu 0,82; ordenar pelo exame bom deu 0,86, igual ao algoritmo 2. Com duas classes e um bom exame, a restrição pode bastar (conta e leitura minhas).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "799"
+    },
+    {
+     "texto": "O próprio artigo mostra um caso em que a restrição simples resolve: com três componentes t, ordenar as médias desfaria a troca. A crítica é a restrições mal escolhidas, não a toda restrição. O exemplo que falha tem seis componentes; o seu modelo deve ter duas ou três classes (leitura minha).",
+     "pagina_pdf": 11,
+     "pagina_impressa": "805"
+    },
+    {
+     "texto": "Número de classes ajustadas não é número de grupos encontrados. O autor ajustou seis componentes, mas nenhum ponto foi para o sexto, e o agrupamento ficou com cinco grupos (Fig. 4). No seu modelo, informe quantos gatos ficam em cada classe, e não só quantas classes foram pedidas (leitura minha).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "803"
+    },
+    {
+     "texto": "Desfazer a troca não torna a estimativa precisa. Na Fig. 5, já reetiquetada, as médias 3 e 6 ainda variam de cerca de -50 a 100, enquanto as médias 4 e 5 ficam estáveis. A legenda fala só em troca removida. Olhe também a largura do intervalo de cada classe (leitura minha, valores lidos no gráfico).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "803"
+    },
+    {
+     "texto": "Reetiquetar não corrige falta de informação. Na minha simulação com doença rara (15%), a prevalência estimada ficou em 0,23 depois do algoritmo 2, igual à da restrição pelo exame bom. O problema ali é o tamanho da amostra e a priori, não o rótulo (conta minha; o artigo não faz esse teste).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "803"
+    },
+    {
+     "texto": "As massas 0,0326 e 0,9674 vêm de uma única visita ao modo menor: são 326 amostras seguidas, da 13.786 à 14.111, em uma só cadeia. O autor avisa que a mistura é ruim. É pouco para tratar o valor como probabilidade; cite só que havia dois modos (conta e leitura minhas).",
+     "pagina_pdf": 11,
+     "pagina_impressa": "805"
+    },
+    {
+     "texto": "Os 10 pontos de partida são do algoritmo de reetiquetagem, e não 10 cadeias. O artigo descreve uma corrida do amostrador em cada exemplo e não compara cadeias. Hoje são pedidas várias cadeias: reetiquete todas juntas e só depois calcule o R-hat dos parâmetros por classe (leitura minha).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "802"
+    },
+    {
+     "texto": "Entre guardar todas as matrizes e usar o algoritmo on-line há um meio-termo no artigo: guardar só os parâmetros e recalcular as probabilidades quando for preciso. Para o ponto de partida do on-line, o autor acha mais confiável rodar o algoritmo 2 em uma amostra pequena do que supor que não houve troca.",
+     "pagina_pdf": 13,
+     "pagina_impressa": "807"
+    },
+    {
+     "texto": "O custo de memória não obriga a usar o on-line no seu caso. Com 11 mil registros, duas classes e 4 mil amostras, são 88 milhões de números, cerca de 700 MB, ou metade guardando uma coluna só. Se a unidade for o gato, cai mais. O item 5 da seção 8 do fichamento pode ser abrandado (conta minha).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "803"
+    },
+    {
+     "texto": "A memória informada não fecha com números comuns. O produto 20.000 × 6 × 82 dá 9,84 milhões de números. O texto fala em cerca de 10⁷ bytes, o que daria um byte por número; com 8 bytes seriam uns 79 MB. Cite como ordem de grandeza do produto Nkn, não como memória (conta minha).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "803"
+    },
+    {
+     "texto": "Dois prováveis erros de impressão, para quem for programar: na equação 24, a permutação aparece dentro do custo que serve para escolhê-la, e o coerente é usar p_il sem permutar; na equação 18 (p. 803), o vetor z vai até k, mas deveria ir até n, o número de observações (leitura minha).",
+     "pagina_pdf": 14,
+     "pagina_impressa": "808"
+    },
+    {
+     "texto": "O DOI não está impresso no PDF, mas o registro da editora no Crossref traz 10.1111/1467-9868.00265, com o mesmo título, volume, número e páginas. A pendência do fichamento pode ser fechada citando essa origem.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "795"
+    },
+    {
+     "texto": "O estudo mais direto para a sua restrição: Hochstedler Webb e Wells (2025), Stat Med, v. 44, n. 5, e10316, DOI 10.1002/sim.10316. Trata desfecho binário mal classificado, sem padrão-ouro, como caso de troca de rótulos. Corrige supondo só que sensibilidade mais especificidade passa de 1 (resumo no PubMed).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "799"
+    },
+    {
+     "texto": "Em prontuário, há um caso próximo: Wang et al. (2023), Ann Appl Stat, v. 17, n. 2, p. 1220–1238, DOI 10.1214/22-AOAS1666. Usa mistura bayesiana quando só 3% têm diagnóstico confirmado e discute a troca de rótulos com classes desiguais. Tem texto livre no PMC (PMC10156089) (resumo no PubMed).",
+     "pagina_pdf": 10,
+     "pagina_impressa": "804"
+    },
+    {
+     "texto": "Para relatar o modelo na veterinária: Kostoulas et al. (2017), Prev Vet Med, v. 138, p. 37–47, DOI 10.1016/j.prevetmed.2017.01.006. É o STARD-BLCM, a lista de itens para estudos de acurácia com classe latente bayesiana, sem padrão-ouro. Serve de roteiro para o seu método (resumo no PubMed).",
+     "pagina_pdf": 12,
+     "pagina_impressa": "806"
+    }
+   ],
+   "nao_confirmado": [
+    "DOI: não está impresso no PDF. O número citado vem do registro no Crossref, consultado em 23/12/2026.",
+    "Unidade da memória informada na p. 803: não dá para saber se \"bytes\" é erro ou se o programa guardava um byte por número.",
+    "Equações 18 e 24: o erro de impressão é leitura minha. Não encontrei errata, mas também não fiz busca específica por ela.",
+    "Resultados marcados no artigo como \"data not shown\" (outras restrições, partidas ao acaso no exemplo t e uso do algoritmo 3): não há número nem figura para conferir.",
+    "Tese de Stephens (1997b), que traz as provas e as comparações entre algoritmos: não está no acervo e não foi lida.",
+    "Conteúdo completo dos três estudos recentes citados aqui: conferi a referência e o resumo no PubMed, não os artigos inteiros."
+   ]
   }
  ]
 };
