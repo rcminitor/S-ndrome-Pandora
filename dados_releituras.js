@@ -1,7 +1,7 @@
 // Releituras integrais feitas pela IA a pedido do Romulo. Só o que é novo em relação à leitura comentada.
 // Arquivo próprio do painel: a sincronização do cofre não o regrava. Não traz trecho de artigo nem texto da tese.
 window.DADOS_RELEITURAS = {
- "atualizado": "2026-12-22",
+ "atualizado": "2026-12-23",
  "itens": [
   {
    "codigo": "51",
@@ -1324,6 +1324,109 @@ window.DADOS_RELEITURAS = {
     "Quantas imagens \"sem dor\" são de antes da cirurgia e quantas são de depois do resgate (p. 3): o artigo não informa.",
     "Se a Figura 2 é mesmo do conjunto estudado (p. 6 e 7): o texto diz que sim, mas a aparência do gato sugere outra origem.",
     "Conteúdo completo dos quatro estudos citados aqui com resumo no PubMed: conferi a referência e o resumo, não os artigos inteiros."
+   ]
+  },
+  {
+   "codigo": "M6",
+   "data": "2026-12-23",
+   "agente": "Claude Code (Claude Opus 5.6, Anthropic)",
+   "paginas_pdf_lidas": "1–10",
+   "mapa_paginas": "impressa = PDF + 1320",
+   "pdf_sha256": "df7c93f97204f8a3c2b10f6d5bf5265baac25f00c1ae3b473a3e1dbc102dacb2",
+   "achados": [
+    {
+     "texto": "O ECE pode dar zero e o risco estar errado. Imagine 100 gatos com risco previsto de 80%, dos quais 70 doentes, e 100 com risco de 20%, dos quais 10 doentes. O modelo exagera 10 pontos nos dois grupos, mas o ECE é 0, porque mede o acerto da classe prevista e os erros se cancelam (conta minha). No caso binário, vale medir a calibração da probabilidade de doença.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "1322"
+    },
+    {
+     "texto": "Nesse mesmo exemplo, a temperatura não resolve: ela só aproxima ou afasta as probabilidades de 50%. O Platt scaling corrige, porque tem um segundo parâmetro, b, que desloca todas (a = 1,10 e b = −0,67; conta minha). Para saída com duas classes, é um motivo para preferir o Platt.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "1325"
+    },
+    {
+     "texto": "Com poucos animais, o ECE com 15 faixas engana. Simulei um modelo binário perfeitamente calibrado: o ECE médio foi de cerca de 16% com 30 animais, 9% com 100 e 2% com 1.821, o tamanho do teste do SST binário. O valor certo seria 0 (conta minha, com probabilidades espalhadas por igual entre 0 e 1).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "1326"
+    },
+    {
+     "texto": "Com duas classes, a confiança na classe prevista nunca fica abaixo de 50%. Das 15 faixas usadas no artigo, só 8 podem receber dados. O número de faixas não deve ser copiado sem pensar (conta minha).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "1322"
+    },
+    {
+     "texto": "O texto e a Figura 3 não batem. O texto diz que o erro de teste cai de 29% para 27% enquanto a NLL piora. Na figura, o erro começa a área cinza perto de 26%, sobe até cerca de 27% e termina perto de 25% (leitura aproximada do gráfico). Melhor não citar os números 29% e 27%.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "1324"
+    },
+    {
+     "texto": "Na Figura 3, o ganho de acurácia coincide com a queda da taxa de aprendizado, na época 375. Antes disso, dentro da área cinza, a NLL e o erro sobem juntos. A figura não basta para dizer que piorar a NLL ajuda a acurácia (leitura minha).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "1324"
+    },
+    {
+     "texto": "A piora com o tamanho da rede para cedo. Na Figura 2, o ECE sobe até cerca de 40 camadas e depois fica perto de 20%; na largura, sobe até cerca de 110 filtros e depois cai um pouco. O texto fala em crescimento substancial com a capacidade (leitura aproximada do gráfico).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1323"
+    },
+    {
+     "texto": "Os quatro testes sobre as causas (Figura 2) usam um único conjunto de dados, o CIFAR-100. É pouco para generalizar as causas a outros problemas (leitura minha).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1323"
+    },
+    {
+     "texto": "O contraste entre rede antiga e moderna depende do conjunto. No CIFAR-10, a LeNet tem ECE de 3,02% e a DenseNet, 3,28%, quase iguais. No CIFAR-100, a LeNet, mostrada na Figura 1 como bem calibrada, tem 4,85%, valor dentro da faixa de 4% a 10% que o artigo dá como típica da má calibração.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "1326"
+    },
+    {
+     "texto": "Contagem da Tabela 1: a temperatura foi a melhor em 10 das 15 linhas de imagem e em nenhuma das 4 de texto. No único caso binário, a regressão isotônica teve 1,65% e a temperatura, 1,84% (conta minha).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "1326"
+    },
+    {
+     "texto": "Calibrar também pode piorar. O histogram binning levou a LeNet no CIFAR-100 de 4,85% para 6,48%, e o matrix scaling piorou 9 das 17 linhas em que há resultado. É preciso medir antes e depois, em dados que não serviram para ajustar (conta minha).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "1326"
+    },
+    {
+     "texto": "A Tabela 1 não traz desvio nem intervalo de confiança e não diz se os treinos foram repetidos. Diferenças pequenas, como 0,96% contra 0,90%, podem ser acaso (leitura minha).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "1326"
+    },
+    {
+     "texto": "Calibração e acurácia pedem ajustes diferentes. Na Figura 2, o menor erro aparece com decaimento de peso perto de 0,0005, com ECE de uns 14%. O menor ECE, perto de 2%, aparece com 0,005, mas o erro sobe de cerca de 26% para 34% (leitura aproximada do gráfico).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1323"
+    },
+    {
+     "texto": "O menor conjunto de validação informado tem 872 exemplos. Nada no artigo mostra como a temperatura se comporta quando é ajustada com algumas dezenas de casos, que é o cenário provável em gatos (leitura minha).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "1327"
+    },
+    {
+     "texto": "Calibrar com diagnóstico incerto já tem estudo próprio: Penso, Frenkel e Goldberger (2024), IEEE Trans Med Imaging, v. 43, n. 6, p. 2050–2060, DOI 10.1109/TMI.2024.3353762. O método estima o nível de erro dos rótulos e o desconta na calibração (resumo no PubMed). É a ligação mais direta com o problema da falta de padrão-ouro (leitura minha).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "1324"
+    },
+    {
+     "texto": "Para a parte clínica, há referência mais próxima: Van Calster et al. (2019), BMC Med, v. 17, 230, DOI 10.1186/s12916-019-1466-7. Os autores alertam que modelos mal calibrados podem prejudicar a decisão clínica e que a curva de calibração exige amostra grande (resumo no PubMed).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1321"
+    },
+    {
+     "texto": "Já há exemplo veterinário com avaliação por animal: Smith et al. (2026), Sci Rep, DOI 10.1038/s41598-026-60424-x, com fotos do fundo de olho de cães. O resumo informa escore de Brier de 0,093 por cão, no conjunto de teste (resumo no PubMed).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1321"
+    }
+   ],
+   "nao_confirmado": [
+    "Páginas dos anais: o PDF não tem número de página impresso. A numeração 1321–1330 vem do site da editora (PMLR, v. 70), e a conta \"PDF + 1320\" foi deduzida dela: são dez páginas nos dois. O DOI não aparece nem no PDF nem no site.",
+    "Suplemento (seções S1 a S4): não está no PDF do acervo e não foi lido. O site da PMLR oferece o arquivo; é lá que devem estar o MCE, a NLL e o erro de cada método.",
+    "Tamanho do treino do SST de cinco classes: a p. 7 do PDF traz 544 documentos, menos que os 1.101 da validação e que os 6.920 da versão binária. Parece erro de digitação; conferir em Socher et al. (2013).",
+    "Erro mostrado no gráfico de decaimento de peso (Figura 2): o texto da p. 4 do PDF diz que é erro de treino, e a figura diz só \"Error\".",
+    "Valores lidos nas Figuras 2 e 3: são aproximados, tirados do gráfico. O artigo não traz a tabela desses pontos.",
+    "Conteúdo completo dos três estudos citados aqui com resumo no PubMed: conferi a referência e o resumo, não os artigos inteiros."
    ]
   }
  ]
