@@ -1428,6 +1428,98 @@ window.DADOS_RELEITURAS = {
     "Valores lidos nas Figuras 2 e 3: são aproximados, tirados do gráfico. O artigo não traz a tabela desses pontos.",
     "Conteúdo completo dos três estudos citados aqui com resumo no PubMed: conferi a referência e o resumo, não os artigos inteiros."
    ]
+  },
+  {
+   "codigo": "M3",
+   "data": "2026-12-23",
+   "agente": "Claude Code (Claude Opus 5.6, Anthropic)",
+   "paginas_pdf_lidas": "1–2",
+   "mapa_paginas": "impressa = PDF + 937",
+   "pdf_sha256": "f968bb07cf54b86475e15748c4a849b78d2f084ec92d38f1c8f30b777ec874b6",
+   "achados": [
+    {
+     "texto": "O teste Z, que a carta recomenda para medir só a calibração, pode deixar passar um erro grande. Imagine 100 gatos com risco previsto de 80%, dos quais 70 doentes, e 100 com risco de 20%, dos quais 10 doentes. O modelo exagera 10 pontos nos dois grupos, mas Z dá 0: os desvios têm pesos opostos na equação 2 e se cancelam (conta minha). É o mesmo exemplo em que o ECE dá 0 na releitura de Guo et al. (2017, M6).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "938"
+    },
+    {
+     "texto": "Consequência prática: ECE e Z juntos não bastam. É preciso comparar também o risco médio previsto com a frequência observada e mostrar a curva de calibração. No exemplo acima, o risco médio previsto é 50% e a frequência é 40%, e a diferença aparece na hora (conta e leitura minhas).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "938"
+    },
+    {
+     "texto": "Na equação 2, a previsão de 50% tem peso zero. Por isso, no modelo 2 da Tabela 1, a segunda previsão (0,5) não conta: o Z de 1,22 vem de uma única previsão, a de 0,4 (conta minha).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "938"
+    },
+    {
+     "texto": "O exemplo da Tabela 1 não prova que o modelo 2 é menos calibrado. Nenhum dos dois é rejeitado pelo teste (p de 0,29 e 0,22 pela curva normal). Com só duas previsões, dá para calcular a probabilidade exata, e a ordem se inverte: um Z igual ou mais extremo ocorreria em 36% das vezes no modelo 1 e em 40% no modelo 2 (conta minha).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "938"
+    },
+    {
+     "texto": "A conclusão da carta continua certa, e um exemplo maior mostra melhor. Em 300 gatos com 90 doentes, dar 30% a todos tem Brier de 0,21 e Z de 0. Outro modelo dá 90% a 100 gatos (70 doentes) e 2% a 200 (20 doentes): o Brier cai para 0,148, mas o Z sobe para 10,2. Ele separa melhor os doentes e é mal calibrado (conta minha).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "938"
+    },
+    {
+     "texto": "O mesmo exemplo traz o alerta inverso: Z de 0 não quer dizer modelo útil. Dar a prevalência a todos os gatos passa no teste e não distingue nenhum doente (conta e leitura minhas).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "938"
+    },
+    {
+     "texto": "O primeiro termo da equação 1 pode ser negativo, então não serve como tamanho do erro de calibração. Se o modelo prevê 80% e 20%, mas adoecem 90% e 10%, o termo vale −0,06: o modelo é tímido demais, e o Brier fica menor do que ele próprio esperava (conta minha).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "938"
+    },
+    {
+     "texto": "Nitidez e discriminação não são sinônimos, embora a carta use um termo e a resposta de Lix use o outro. A nitidez, segundo termo da equação 1, depende só das previsões. Um modelo que distribua 95% e 5% por sorteio é muito nítido e não discrimina nada. A discriminação vem de outra forma de dividir o Brier, que compara as previsões com os resultados (leitura minha).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "939"
+    },
+    {
+     "texto": "Com poucos gatos, Z não significativo não prova boa calibração. Simulei um modelo exagerado (logito multiplicado por 1,5): o teste percebeu o erro em cerca de 26% das amostras de 30 animais e 55% das de 100. Escreva \"não houve evidência de má calibração\", e não \"o modelo é calibrado\" (conta minha).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "938"
+    },
+    {
+     "texto": "O teste supõe casos independentes. Com um modelo correto e 30 gatos, repetir cada gato 5 vezes, com a mesma previsão e o mesmo resultado, eleva o alarme falso de 5% para cerca de 39%; com 2 repetições, já são 16%. É o caso extremo, mas mostra por que usar uma consulta por gato ou reamostrar por gato (simulação minha).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "938"
+    },
+    {
+     "texto": "A carta cita um estudo que propõe pontos de corte para julgar o valor do Brier (ref. 7) e, na mesma página, diz que o valor absoluto parece ter utilidade limitada. Não use corte fixo. Compare com a previsão constante pela prevalência, na mesma amostra (leitura minha).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "938"
+    },
+    {
+     "texto": "Há uma referência recente sobre o mesmo erro: Hoessly (2026), Glob Epidemiol, v. 11, 100242, DOI 10.1016/j.gloepi.2025.100242. O resumo diz que o Brier não mede diretamente a calibração, que mesmo um modelo perfeito tem Brier acima de zero e que a comparação deve ficar na mesma população (resumo no PubMed).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "938"
+    },
+    {
+     "texto": "Brier e calibração ainda não dizem se o modelo ajuda na decisão. Assel, Sjoberg e Vickers (2017), Diagn Progn Res, v. 1, 19, DOI 10.1186/s41512-017-0020-3, mostram casos em que o Brier ordena mal os testes conforme a prevalência e sugerem o benefício líquido (resumo no PubMed).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "938"
+    },
+    {
+     "texto": "Já há exemplo com gatos: Domingos et al. (2026), Anal Bioanal Chem, v. 418, n. 19, p. 6485–6498, DOI 10.1007/s00216-026-06671-3. São 75 gatos, com 20 espectros por animal, para diagnosticar esporotricose, e o resumo chama a calibração de excelente por causa do Brier baixo. É a leitura que esta carta corrige (resumo no PubMed; ligação minha).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "938"
+    },
+    {
+     "texto": "O número do fascículo, que estava NÃO CONFIRMADO, foi conferido no PubMed: v. 63, n. 8, p. 938–939, agosto de 2010. O PDF não mostra o número 8. A resposta de Lix está na p. 939 e tem DOI próprio: 10.1016/j.jclinepi.2009.11.008.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "938"
+    }
+   ],
+   "nao_confirmado": [
+    "Artigo criticado, Lix et al. (2008): não está no PDF e não foi lido. A crítica à p. 1253 e à Tabela 2 dele só é conhecida aqui pela carta e pela resposta da autora, que reconhece a falha.",
+    "Artigo de origem do teste Z, Spiegelhalter (1986), DOI 10.1002/sim.4780050506: vi só o resumo no PubMed, que não cita o teste pelo nome. Para citar a fórmula com fonte primária, é preciso ler o artigo.",
+    "Pontos de corte do Brier atribuídos à ref. 7 (Steyerberg et al., 2001): a carta não diz quais são, e a fonte não foi lida.",
+    "Título de Lix et al. (2008): a ref. 9 da carta termina em \"databases\" e a ref. 1 da resposta, em \"data\". O PubMed traz \"databases\".",
+    "Conteúdo completo dos três estudos recentes citados aqui (Hoessly, Assel e Domingos): conferi a referência e o resumo no PubMed, não os artigos inteiros."
+   ]
   }
  ]
 };
