@@ -1123,6 +1123,107 @@ window.DADOS_RELEITURAS = {
     "Limites de concordância entre a avaliadora principal e os quatro avaliadores (p. 6): o texto traz dois valores negativos, o que parece erro de digitação; o valor certo depende do material suplementar, que não li.",
     "Conteúdo completo dos quatro estudos posteriores citados aqui: conferi a referência e o resumo no PubMed, não os artigos inteiros."
    ]
+  },
+  {
+   "codigo": "N85",
+   "data": "2026-12-23",
+   "agente": "Claude Code (Anthropic), sessão na nuvem",
+   "paginas_pdf_lidas": "1–13",
+   "mapa_paginas": "impressa = PDF + 0",
+   "pdf_sha256": "559e2a6242929ccc82af7a4a7e79107882b349d618b6d32a05f2293e35c1fa93",
+   "achados": [
+    {
+     "texto": "A acurácia de 95,51% precisa de uma base de comparação. O peso usado para equilibrar as classes foi 4,77 na regra AND. Se ele for a razão usual entre imagens sem e com dor, só cerca de 17% das imagens tinham dor. Um modelo que respondesse sempre \"sem dor\" já acertaria perto de 83% (conta minha).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "texto": "O teste parece menor do que o texto diz. Os métodos falam em 100 imagens, mas com 100 imagens a acurácia seria um número inteiro. Das 12 acurácias da Tabela 2, 9 só fecham com 89 imagens (95,51% = 85/89), 2 fecham com 84 e 1 (92,46%) não fecha com nenhum dos dois (conta minha).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "texto": "Com 85 acertos em 89, o intervalo de confiança de 95% vai de cerca de 89% a 98% (conta minha, pelo método de Wilson, tratando as imagens como independentes). O artigo não traz intervalo de confiança.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "texto": "Faltam sensibilidade, especificidade e matriz de confusão no texto principal. Com cerca de 15 imagens com dor em 89, se os 4 erros fossem todos em gatos com dor, a sensibilidade seria de 11/15, perto de 73% (cenário hipotético, conta minha). Para uso clínico, esse é o número que falta.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "texto": "O modelo acerta a nota dada por veterinários, não a dor em si. O rótulo \"com dor\" é a própria nota da escala facial a partir de 0,4, sem outra medida de dor como referência. A acurácia mostra concordância com os avaliadores (leitura minha).",
+     "pagina_pdf": 10,
+     "pagina_impressa": "10"
+    },
+    {
+     "texto": "Os pesos também dão pista da discordância entre avaliadores. Pela regra OR, cerca de 27% das imagens teriam dor; pela regra AND, 17%. Assim, mais ou menos 1 em cada 3 imagens marcadas com dor por alguém não teve unanimidade (conta minha, supondo que o peso seja a razão entre as classes).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "texto": "O conjunto de teste serviu também para escolher o melhor modelo, nas duas fases. A Tabela 2 compara 12 combinações e o resumo destaca a melhor. Escolher e avaliar nos mesmos dados tende a dar resultado otimista (leitura minha).",
+     "pagina_pdf": 11,
+     "pagina_impressa": "11"
+    },
+    {
+     "texto": "O que significa o erro de 16,76%: é a distância média entre o ponto previsto e o anotado, dividida pela distância entre os pontos 33 e 34. Na Figura 3, eles ficam no alto da cabeça e no nariz. O erro médio é, então, cerca de um sexto dessa distância. Só dá para comparar com outro estudo que use a mesma régua.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "texto": "Apesar do nome, a fórmula não calcula raiz do erro quadrático médio: ela faz a média simples das distâncias normalizadas. A diferença importa ao comparar com outros artigos (leitura minha).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "texto": "O alinhamento depende justamente de pontos difíceis. Dos 8 pontos usados para recortar e redimensionar a face (Figura 4), 6 estão entre os 10 com maior erro de previsão, listados na legenda da Tabela 1: 29, 30, 31, 32, 36 e 37. Se eles vierem de um modelo, e não de uma pessoa, o ganho do alinhamento pode diminuir (leitura minha).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "texto": "Sem bigodes e sem cabeça ao mesmo tempo, a acurácia cai para 91,01%, dado que está na Tabela 2 e não é comentado no texto. Os 94% e 93% citados na discussão são de retirar uma unidade por vez. Na previsão da nota total, o erro sobe de 0,0104 para 0,0149, cerca de 43% (conta minha).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "texto": "A discussão diz que a tensão do focinho teve um dos menores erros e cita a Figura 1 e a Tabela 4. Isso vale só para a Figura 1, que mede a posição dos pontos. Na Tabela 4, que mede a nota, o focinho teve o maior erro (0,3134). Achar o focinho é fácil; dar nota à tensão dele é difícil (leitura minha).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "texto": "O tempo de 0,046 segundo por imagem não é tempo de celular: o artigo não informa em que aparelho mediu e não descreve teste em smartphone. O título fala em aplicabilidade, não em aplicativo testado.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "texto": "Não há teste externo. Todas as imagens com nota vêm de seis estudos aprovados pela mesma universidade, e um deles é o que criou a escala. As fotos do aplicativo e do Kaggle entraram só na fase dos pontos, sem nota de dor.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "texto": "Os dados não são públicos; o motivo dado é o desenvolvimento do aplicativo. Podem ser pedidos ao autor. Os autores declaram não ter conflito de interesses e não ter recebido financiamento externo para a pesquisa.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "11"
+    },
+    {
+     "texto": "Estudo posterior do mesmo grupo testou braquicefálicos: Steagall et al. (2026), J Am Vet Med Assoc, v. 264, n. 11, DOI 10.2460/javma.26.04.0301. O erro dos pontos foi 19,96% e o R² da nota foi 0,115, com 200 imagens (resumo no PubMed).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "texto": "Quando outro grupo automatizou todas as etapas, a acurácia para dor foi 66%: Martvel et al. (2024), Front Vet Sci, v. 11, 1442634, DOI 10.3389/fvets.2024.1442634 (resumo no PubMed). Dados e rótulos são outros, então não é comparação direta, mas mostra por que medir o sistema de ponta a ponta (leitura minha).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    }
+   ],
+   "nao_confirmado": [
+    "Tamanho real do teste da Fase II: o texto diz 100 imagens (p. 11), mas as acurácias da Tabela 2 (p. 4) sugerem 89 e 84. O artigo não explica.",
+    "Proporção de imagens com dor: calculei a partir do peso de equilíbrio das classes (p. 3), supondo a razão usual entre negativas e positivas. O artigo não informa as contagens.",
+    "Sensibilidade, especificidade e matriz de confusão: não estão no texto principal; podem estar no material suplementar, que não li.",
+    "Conteúdo completo dos dois estudos posteriores citados aqui: conferi a referência e o resumo no PubMed, não os artigos inteiros."
+   ]
   }
  ]
 };
