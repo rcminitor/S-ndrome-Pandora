@@ -959,6 +959,75 @@ window.DADOS_RELEITURAS = {
     "Quantos participantes tinham experiência clínica com gatos (p. 1889): o artigo descreve só o conjunto do grupo.",
     "Conteúdo completo de O'Connor et al. (2016), Kostoulas et al. (2017), Benchimol et al. (2015) e Collins et al. (2024): conferi a referência e o resumo no PubMed, não o artigo inteiro."
    ]
+  },
+  {
+   "codigo": "M2",
+   "data": "2026-12-23",
+   "agente": "Claude Code (Anthropic), sessão na nuvem",
+   "paginas_pdf_lidas": "1–3",
+   "mapa_paginas": "impressa = PDF + 0",
+   "pdf_sha256": "e5f3cc405273cafb15a6406d2ef827aeb796ea222e1588ac87bca0ce037737b9",
+   "achados": [
+    {
+     "texto": "A Tabela 2 mostra previsor confiante demais na chuva. Em 4 das 5 faixas, choveu menos do que o limite inferior da faixa prevista: por exemplo, com previsão de 0,80 a 1,00, choveu em 0,50 dos casos. O autor diz só que a escala precisa de ajuste; a direção do erro é leitura minha.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "texto": "Na mesma tabela, a ordem está certa: quanto maior a previsão, mais chuva (0,07; 0,10; 0,29; 0,40; 0,50). É um exemplo simples de modelo que separa bem os casos, mas erra o tamanho da probabilidade. Ordenar bem e estar calibrado são coisas diferentes (leitura minha).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "texto": "O artigo diz que, para o escore cair, a correlação e a proporção de previsões extremas precisam aumentar. Isso não vale sempre. Se o modelo prevê 0,95 e 0,05, mas as frequências reais são 0,70 e 0,30, corrigir para 0,70 e 0,30 baixa o escore de 0,545 para 0,42, com a mesma correlação e nenhuma previsão extrema (conta minha). Não cite essa frase como regra geral.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "texto": "O exemplo permite calcular o ganho sobre a previsão constante: 1 − 0,19/0,42 = 0,55, ou 55% de melhora (conta minha). O artigo não define esse índice, hoje chamado de escore de habilidade; para citá-lo, é preciso outra fonte.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "texto": "Duas das dez previsões respondem por 89% do escore: a ocasião 1 (previu 0,7 e não choveu) e a ocasião 4 (previu 0,4 e choveu) (conta minha). Com poucos gatos, um ou dois erros mudam muito o resultado. O artigo não traz intervalo de confiança.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "texto": "A comparação com 0,3 usa a frequência de chuva dos próprios dez dias, que só se conhece depois. O autor reconhece isso e diz que, na prática, se usa a melhor estimativa prévia. No modelo com gatos, o equivalente é tirar a prevalência dos dados de treino, não dos de teste (leitura minha).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "texto": "Em doença pouco frequente, o escore já nasce baixo. Pela fórmula 4, prever sempre a prevalência de 5% dá 0,095 na forma original e 0,0475 na forma binária, sem distinguir nenhum doente (conta minha). Por isso, o escore precisa vir com a prevalência e o valor da previsão constante.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "texto": "A fórmula exige classes que não se sobreponham e que cubram todos os casos. Um gato pode ter cistite idiopática e outra doença ao mesmo tempo. Então, ou se define uma regra para formar classes exclusivas, ou se avalia cada diagnóstico em separado, como sim ou não (leitura minha).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    },
+    {
+     "texto": "Todas as ocasiões têm o mesmo peso na média, e o artigo não trata de observações repetidas. Se o mesmo gato tiver várias consultas, ele pesará mais no escore. A divisão e a incerteza precisam ser calculadas por gato (leitura minha).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    },
+    {
+     "texto": "O autor atribui parte das críticas à decepção de descobrir que quase nunca era possível prever chuva com muita certeza. Vale para a IA clínica: probabilidade intermediária pode ser um retrato honesto da incerteza, não um defeito do modelo (leitura minha).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "texto": "As três páginas têm número impresso, inclusive a primeira (no rodapé). A referência pode ser completada com p. 1–3, o que resolve a pendência de páginas do fichamento.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    }
+   ],
+   "nao_confirmado": [
+    "DOI: não aparece no PDF, e a busca na internet não trouxe o código completo. Confira no site da American Meteorological Society antes de pôr na referência.",
+    "Quantas das 85 previsões caíram em cada faixa da Tabela 2 (p. 3): o artigo não informa, e sem isso não dá para calcular o escore dessa série nem saber se as faixas altas têm poucos casos."
+   ]
   }
  ]
 };
