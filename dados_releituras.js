@@ -884,6 +884,81 @@ window.DADOS_RELEITURAS = {
     "Idade, sexo, dieta e acesso à rua dos 10 controles (p. 2351 e 2352): o artigo só diz que o peso não diferiu.",
     "Se todos os 16 gatos tinham azotemia, como diz o resumo (p. 2349): a Tabela 1 traz só médias, e o desvio da creatinina (6,19) é igual à média (6,20)."
    ]
+  },
+  {
+   "codigo": "N68",
+   "data": "2026-12-23",
+   "agente": "Claude Code (Anthropic), sessão na nuvem",
+   "paginas_pdf_lidas": "1–9",
+   "mapa_paginas": "impressa = PDF + 1886",
+   "pdf_sha256": "6727d7b903f8315eca3225e39818c6ad1a3ae57f2da74878522da11ced60185b",
+   "achados": [
+    {
+     "texto": "O documento de explicação, citado aqui como 'no prelo', já saiu: O'Connor et al. (2016), na mesma revista, v. 30, n. 6, p. 1896–1928, DOI 10.1111/jvim.14592 (dados do PubMed, com texto livre no PMC). Os autores recomendam fortemente usar o checklist junto com ele. É a leitura que falta para aplicar a diretriz; ainda não está no acervo.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "1888"
+    },
+    {
+     "texto": "O sublinhado da Tabela 1 marca só o que foi acrescentado, não o que foi retirado. No item 16a, o STROBE original pede para dizer quais fatores de confusão entraram no ajuste e por que entraram; na versão veterinária, o 'por que' sumiu sem marca. Vale manter a justificativa mesmo assim.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "1893"
+    },
+    {
+     "texto": "No item 6, também saiu o pedido de justificar a escolha dos casos e dos controles, porque a versão veterinária deixou de separar os desenhos. Em estudo caso-controle de FIC, é um ponto central. Nesse desenho, convém ler as duas colunas da Tabela 1.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "1891"
+    },
+    {
+     "texto": "Os seis itens sem mudança, que o texto não lista, são 2 (justificativa), 4 (desenho), 11 (variáveis quantitativas), 18 (resultados principais), 20 (interpretação) e 21 (generalização). Deduzi pela Tabela 1.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "1891"
+    },
+    {
+     "texto": "Gatos de companhia estão no escopo: a experiência dos participantes inclui animais de companhia, com cães e gatos citados. Mas os exemplos do texto principal são quase todos de rebanho (baia, galpão, fazenda). Para a clínica de gatos, a adaptação é: consulta dentro do gato, gato dentro da casa ou do tutor, tutor dentro do hospital (leitura minha).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1889"
+    },
+    {
+     "texto": "A diretriz só foi testada na compreensão: 17 estudantes de pós-graduação de uma mesma universidade leram o rascunho. Ninguém a aplicou a artigos reais, e não há medida de que melhore o relato. A frase de que ela vai melhorar os estudos é expectativa dos autores.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "1894"
+    },
+    {
+     "texto": "A composição do grupo limita o alcance: 12 dos 17 especialistas trabalhavam no Canadá ou nos Estados Unidos (71%, conta minha), e nenhum na América Latina, na Ásia ou na África. Cada um pagou a própria viagem. Ainda assim, o texto se diz aplicável a países em desenvolvimento.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "1890"
+    },
+    {
+     "texto": "O artigo não publica o placar das votações. Informa só que os itens 4 (desenho) e 9 (viés) não tiveram consenso na primeira vez. Não dá para saber quais recomendações passaram com folga e quais passaram no limite.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "1890"
+    },
+    {
+     "texto": "O checklist não basta para o trabalho com IA. Ele não pede separação entre treino e teste, medidas de desempenho, calibração nem validação externa. Para modelo de previsão, a diretriz atual é o TRIPOD+AI: Collins et al. (2024), DOI 10.1136/bmj-2023-078378 (dados do PubMed).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "1892"
+    },
+    {
+     "texto": "Para o A1 há duas diretrizes mais próximas. STARD-BLCM: Kostoulas et al. (2017), Prev Vet Med, v. 138, p. 37–47, DOI 10.1016/j.prevetmed.2017.01.006, para acurácia com classe latente bayesiana, sem padrão-ouro. RECORD: Benchimol et al. (2015), DOI 10.1371/journal.pmed.1001885, para dados coletados na rotina, como prontuários. Vi só o resumo no PubMed; o texto completo precisa ser lido.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "1892"
+    },
+    {
+     "texto": "Serve de lista para achar lacunas nos artigos já lidos, sem virar nota de qualidade. Kim et al. (2018) não informam quantos gatos entraram no modelo final (item 14b) nem se um tutor respondeu por mais de um gato (12a). Martins et al. (2013) não descrevem idade, sexo e dieta dos controles (14a). Kaul et al. (2020) não dizem quantos gatos fizeram cada exame de imagem (8a).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "1892"
+    },
+    {
+     "texto": "No prontuário, o tamanho da amostra costuma ser 'todos os que havia'. O item 10a pede que isso seja dito; o cálculo formal (10c) só é exigido se tiver sido feito. Já o 10b pede explicar como as observações repetidas do mesmo animal entraram na conta.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "1892"
+    }
+   ],
+   "nao_confirmado": [
+    "Placar de cada votação e texto das respostas da pesquisa prévia (p. 1889 e 1890): o artigo não publica.",
+    "Quantos participantes tinham experiência clínica com gatos (p. 1889): o artigo descreve só o conjunto do grupo.",
+    "Conteúdo completo de O'Connor et al. (2016), Kostoulas et al. (2017), Benchimol et al. (2015) e Collins et al. (2024): conferi a referência e o resumo no PubMed, não o artigo inteiro."
+   ]
   }
  ]
 };
