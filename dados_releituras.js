@@ -793,6 +793,97 @@ window.DADOS_RELEITURAS = {
     "O que exatamente a Tabela 6 conta como recorrência, com 27 gatos contra 50 na Tabela 5 (p. 551 e 552): o artigo não explica. Pode ser só a recidiva posterior à medida ou à consulta.",
     "Em quais e quantos gatos a água foi mesmo a única medida (p. 554): o artigo não informa."
    ]
+  },
+  {
+   "codigo": "N64",
+   "data": "2026-12-23",
+   "agente": "Claude Code (Anthropic), sessão na nuvem",
+   "paginas_pdf_lidas": "1–8",
+   "mapa_paginas": "impressa = PDF + 2348",
+   "pdf_sha256": "bb64903e4b9693083498577a1e61273660b57bff79402df2842d88c74eff4e89",
+   "achados": [
+    {
+     "texto": "O artigo não diz quantos dos 16 gatos estavam obstruídos. O registro anterior chama o grupo de 'gatos obstruídos', mas isso é dedução a partir da bexiga muito distendida em todos e da azotemia. O texto fala em achados compatíveis com obstrução, sem dar a contagem. Ao citar, use 'gatos com DTUIF'.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "2354"
+    },
+    {
+     "texto": "Três diferenças marcadas como significativas na Tabela 1 não se confirmam. Refiz o teste t com as médias, os desvios e 16 e 10 gatos (conta minha): leucócitos totais, P = 0,70; CHGM, P = 0,61; bastonetes, P = 0,92. As outras 16 linhas da tabela conferem. Não citar leucócitos totais como diferentes entre os grupos.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "2353"
+    },
+    {
+     "texto": "O que se sustenta no sangue: ureia (P = 0,005), creatinina (0,014), fósforo (0,015), cálcio total (0,027), neutrófilos (0,036), linfócitos (0,007) e eosinófilos (0,004), todos em conta minha. São 19 testes sem correção; com um corte rigoroso (0,0026, conta minha), só a densidade e o pH da urina passam.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "2353"
+    },
+    {
+     "texto": "Os 6,3% são a proporção de casos num hospital, não a prevalência na população de gatos. Com 20 casos em 316, o intervalo de confiança vai de 4,1% a 9,6% (conta minha). É esse intervalo que se compara com outros hospitais.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "2351"
+    },
+    {
+     "texto": "O artigo não permite falar em fator de risco. Acesso à rua (15 de 16), ração seca (93,8%) e uso de caixa de areia (31,2%) só são informados para os doentes. Sem o mesmo dado nos 10 controles, não há comparação. O texto apoia o risco da ração seca em outra fonte.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "2351"
+    },
+    {
+     "texto": "O perfil encontrado contraria o que o próprio artigo descreve como típico. O resumo e a introdução falam em gatos que vivem dentro de casa; na amostra, 15 de 16 tinham acesso à rua. Os autores não comentam a diferença. Pode refletir o costume local de criação, e não a doença.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "2351"
+    },
+    {
+     "texto": "A hematúria aparece com dois números: 14 de 16 gatos nos sinais clínicos (p. 2352) e 8 de 16 na urinálise (p. 2353). O artigo não explica. Pode ser diferença entre relato do tutor e exame, ou de momento da coleta. Diga sempre de qual dos dois está falando.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "2353"
+    },
+    {
+     "texto": "A 'hipostenúria' em 4 gatos é duvidosa. Pela definição usual (densidade abaixo de 1.008), ela quase não cabe na média de 1.035,75 com desvio de 16,29: os outros 12 gatos teriam de ter densidades praticamente iguais (conta minha). É mais provável que fosse urina pouco concentrada. O artigo não informa o corte usado.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "2353"
+    },
+    {
+     "texto": "O cálcio como 'marcador indireto da intensidade da obstrução' é hipótese. Os autores não mediram a intensidade nem testaram a relação do cálcio com ela. O exame foi de cálcio total, não do ionizado, e a albumina não é informada. O termo 'hipocalcemia' também pede o valor de referência, que não aparece.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "2353"
+    },
+    {
+     "texto": "A conclusão diz que a infecção ocorreu 'principalmente nos casos recidivantes'. Foram 3 dos 6 gatos com cultura positiva, ou seja, metade. E o artigo não informa quantos dos 16 eram recidivantes, número necessário para sustentar a frase.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "2355"
+    },
+    {
+     "texto": "A cultura positiva em 6 de 16 (37,5%) tem intervalo largo, de 18,5% a 61,4% (conta minha). O artigo não informa a contagem de colônias que definiu o resultado positivo; Kaul et al. (2020), por exemplo, exigem um mínimo. Sem isso, não dá para separar infecção de contaminação.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "2354"
+    },
+    {
+     "texto": "O grupo 'saudável' levanta dúvida. A média de leucócitos é 17,67 mil, com desvio de 12,88 mil, perto da média dos doentes (19,3 mil). Além disso, a soma dos tipos celulares dos controles dá 14,81 mil, não 17,67 mil (conta minha); nos doentes, a soma confere. Há erro de tabela ou controles com alteração.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "2353"
+    },
+    {
+     "texto": "A Tabela 2 (medidas dos rins) é difícil de usar: não traz desvio padrão nem unidade, então os testes não podem ser refeitos. Marca diferença na medular esquerda e na área direita, mas não na área esquerda, em que a distância entre as médias é maior (5,10 contra 3,90). O texto não comenta nenhuma dessas diferenças.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "2354"
+    },
+    {
+     "texto": "O resumo cita dilatação de ureteres 'e uretra'. Nos resultados, só há dilatação de ureteres, em um gato; a uretra não é descrita. Não citar dilatação de uretra a partir deste artigo.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "2349"
+    },
+    {
+     "texto": "O leucograma dos doentes (mais neutrófilos, menos linfócitos e eosinófilos) é o padrão clássico de estresse, e os autores citam essa explicação ao lado da inflamação. Interessa à síndrome de Pandora como variável barata de prontuário, mas não é específico: dor, obstrução e infecção produzem o mesmo quadro.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "2352"
+    }
+   ],
+   "nao_confirmado": [
+    "Quantos dos 16 gatos tinham obstrução uretral (p. 2351 a 2354): o artigo não informa.",
+    "Se sangue e urina foram colhidos antes ou depois da desobstrução e da fluidoterapia (p. 2351): o artigo não informa. Muda ureia, creatinina, fósforo e densidade.",
+    "Idade, sexo, dieta e acesso à rua dos 10 controles (p. 2351 e 2352): o artigo só diz que o peso não diferiu.",
+    "Se todos os 16 gatos tinham azotemia, como diz o resumo (p. 2349): a Tabela 1 traz só médias, e o desvio da creatinina (6,19) é igual à média (6,20)."
+   ]
   }
  ]
 };
