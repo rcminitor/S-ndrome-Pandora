@@ -1520,6 +1520,104 @@ window.DADOS_RELEITURAS = {
     "Título de Lix et al. (2008): a ref. 9 da carta termina em \"databases\" e a ref. 1 da resposta, em \"data\". O PubMed traz \"databases\".",
     "Conteúdo completo dos três estudos recentes citados aqui (Hoessly, Assel e Domingos): conferi a referência e o resumo no PubMed, não os artigos inteiros."
    ]
+  },
+  {
+   "codigo": "M4",
+   "data": "2026-12-23",
+   "agente": "Claude Code (Claude Opus 5.6, Anthropic)",
+   "paginas_pdf_lidas": "1–9",
+   "mapa_paginas": "tradução sem número impresso, página do original no texto; impressa = PDF + 0",
+   "pdf_sha256": "f6cb94b8a21c353bcad968208b3b3dca462f2c69cc6c1cd3c16d9f4aaf0aa153",
+   "achados": [
+    {
+     "texto": "Ignorar o processo de ausência não é descartar os gatos sem exame. Para Rubin, ignorar é usar todos os casos e somar (integrar) sobre os valores que faltam, pela equação 5.1 (p. 584 do original). A equação 7.2 faz o mesmo quando o processo entra no modelo (leitura minha).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "texto": "Exemplo dessa diferença: 40% dos gatos têm a doença, e o exame é pedido em 80% dos que têm o sinal registrado e em 20% dos demais. O sinal aparece em 80% dos doentes e em 30% dos sadios. A ausência é ao acaso (MAR), mas entre os gatos com exame a doença sobe para 54%. Usando todos os gatos, por sinal, volta-se a 40% (conta minha; p. 584 do original).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "texto": "O exame faltar mais em gatos sadios não basta para violar o MAR. A Definição 1 pergunta se a chance de faltar ainda depende do que não foi visto depois de considerar o que está registrado (p. 584 do original). Se o pedido segue só os sinais anotados no prontuário, o MAR pode valer. Se segue uma suspeita não anotada, não vale (leitura minha).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "texto": "Quanto isso pesa: no mesmo exemplo, se a suspeita não anotada triplica a chance (odds) de pedir o exame nos doentes com os mesmos sinais, supor MAR leva a estimar 48% de doentes em vez de 40%. Por isso, vale coletar o motivo do pedido do exame no prontuário (conta e leitura minhas; p. 584 do original).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "texto": "O que se integra na equação 7.2 é o valor do exame ausente, não o indicador M. O M é sempre conhecido: sabe-se se o exame foi feito (p. 586 do original). Escreva \"marginalizar o resultado ausente\", e não \"marginalizar o M\", como está no fichamento.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "texto": "Cuidado com o código: em Rubin, 1 quer dizer valor observado e 0, valor ausente, embora o nome seja indicador de dados ausentes (p. 583 do original). Muitos textos usam o contrário. Defina o código do seu M na primeira vez em que ele aparecer (leitura minha).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "texto": "MAR junto com observado ao acaso é mais fraco do que o MCAR de hoje. As condições valem só para o padrão de ausência que ocorreu, e a demonstração do Teorema 6.1 avisa que isso não torna os dados e a ausência independentes (p. 585 do original). Corrige a equivalência simples feita na leitura comentada (leitura minha).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "texto": "Mesmo sem nenhum dado faltando, o processo de ausência pode importar. No exemplo da balança, as dez pesagens aparecem, mas a chance de aparecer depende do próprio peso, e a estimativa muda (p. 588 do original). No seu modelo, isso ocorre se a doença e o pedido de exame dividirem o mesmo parâmetro, como um efeito de clínica (leitura minha).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "texto": "Os números da balança não fecham na tradução. A razão de verossimilhança entre 5 e 4 é e⁵ (cerca de 148), como está na p. 6 do PDF; na p. 7 aparece √e (cerca de 1,65). Com o defeito do visor, o certo é 1,5 × e⁵, cerca de 223. A estimativa também dá 5,03, e não 5,04. Não cite esses valores (conta minha; p. 588 do original).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "texto": "A vantagem bayesiana tem limite. Rubin avisa que prioris objetivas, tiradas da informação de Fisher, dependem da distribuição amostral e trazem de volta as exigências dela (p. 589 do original). O alerta serve também para quem avalia a cobertura dos intervalos em amostras repetidas (leitura minha).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "texto": "A tabela de Little vem de uma única amostra de 50 casos, sem intervalo. Repeti a simulação 20 mil vezes: quando a falta depende de Y, a média de Y fica em 0,83, e o certo é 0. Quando depende de X, fica em 0, mas o desvio dobra, de 0,20 para 0,39. Ignorar pode ser correto e ainda custar precisão (conta minha; p. 591 do original).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "texto": "O DOI da tradução não está cortado: ele quebra de linha, e o \"1\" final está na linha seguinte. O link do PDF aponta para 10.1093/biomet/63.3.581, igual ao da nota da fonte. A pendência do fichamento pode ser fechada.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    },
+    {
+     "texto": "Há um estudo muito próximo do seu modelo: Hubbard et al. (2019), Stat Med, v. 38, n. 1, p. 74–87, DOI 10.1002/sim.7953. É um modelo bayesiano de classe latente para prontuário, sem padrão-ouro e com ausência que depende da doença. A classe latente previu bem quais exames faltavam. Há uma errata de 2020 (resumo no PubMed; p. 586 do original).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "texto": "Para a análise de sensibilidade: Keter et al. (2024), PLoS One, v. 19, n. 6, e0305126, DOI 10.1371/journal.pone.0305126. Compara cinco formas de tratar quem não fez o exame em um modelo de classe latente de tuberculose. Usar só os casos completos deu estimativa enviesada (resumo no PubMed; p. 586 do original).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "texto": "Rubin dizia que faltavam modelos para o processo de ausência (p. 589 do original). Hoje há uma revisão só para dados de rotina: Sisk et al. (2021), J Am Med Inform Assoc, v. 28, n. 1, p. 155–166, DOI 10.1093/jamia/ocaa242, com 36 artigos. O uso mais comum é incluir o indicador de ausência como preditor (24 de 36) (resumo no PubMed).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "texto": "Na veterinária, Dohoo, Nielsen e Emanuelson (2016), Prev Vet Med, v. 129, p. 35–47, DOI 10.1016/j.prevetmed.2016.04.003, dizem que a maioria dos estudos usa só casos completos. A imputação múltipla ajudou quando faltavam preditores, mas não quando faltava o desfecho (resumo no PubMed; p. 589 do original).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    }
+   ],
+   "nao_confirmado": [
+    "Original em inglês (Biometrika): não está no acervo e não foi lido. Li a tradução feita para o projeto. As páginas do original citadas aqui são as que a tradução indica.",
+    "Número de página: as folhas da tradução não têm número impresso. O número entre parênteses ao lado de cada achado é só a folha do PDF; a página do original está no texto.",
+    "Valores √e e 5,04 no exemplo da balança (p. 7 do PDF): a tradução diz \"conforme impresso\", mas não dá para saber sem o original se o erro é da revista ou da tradução.",
+    "Exemplo 1 (p. 3 do PDF): o texto chama φ de probabilidade de falhar, mas a fórmula usa φ como probabilidade de registrar. Conferir no original.",
+    "Fórmulas do comentário de Little (p. 8 do PDF): há duas equações com o número 3, a equação 2 parece ter a condicional invertida e a chance de exibir o valor aparece como θ/(1 − θ), diferente de Rubin. Não copie sem ver o original.",
+    "Conteúdo completo dos quatro estudos recentes citados aqui: conferi a referência e o resumo no PubMed, não os artigos inteiros."
+   ]
   }
  ]
 };
