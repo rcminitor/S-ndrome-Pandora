@@ -2,8 +2,8 @@
 Backup do cofre no GitHub (repositório PRIVADO rcminitor/sindrome-de-pandora)
 ============================================================================
 
-O painel faz sozinho, uma vez por dia (e ao ligar, se o último backup tiver mais de
-24 h): git add → commit → junta com o que houver no GitHub → push. Nunca força
+O painel faz sozinho, a cada 15 dias (e ao ligar, se o último backup tiver mais de
+15 dias): git add → commit → junta com o que houver no GitHub → push. Nunca força
 nada: se o GitHub e o seu PC mudaram o mesmo arquivo de jeitos diferentes, desfaz
 a junção, NÃO envia e avisa (painel e resumo semanal) para você decidir.
 
@@ -165,7 +165,7 @@ class Backup:
     # ------------------------------------------------------------ primeira vez
     def ligar(self) -> None:
         if self.ligado:
-            print("O cofre já é um repositório git. Nada a fazer — o backup diário já funciona.")
+            print("O cofre já é um repositório git. Nada a fazer — o backup a cada 15 dias já funciona.")
             return
         print(f"Ligando {self.cofre} a {REMOTO} (nada será apagado)…")
         self._git("init", "-q", checar=True)
