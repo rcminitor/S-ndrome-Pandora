@@ -1,6 +1,6 @@
 // Gerado pelo Painel de Estudo (painel_local/leitura_guiada.py) a partir de Notas\Guia de leitura — qualificação e artigos.md do cofre.
 window.DADOS_LEITURA = {
- "atualizado": "2026-12-20T00:43",
+ "atualizado": "2026-12-23T08:34",
  "temas": [
   {
    "id": "T1",
@@ -7204,8 +7204,8 @@ window.DADOS_LEITURA = {
    ],
    "paginas_pdf": 13,
    "ordem": 4,
-   "motivo": "O artigo mais citado dentro do acervo (cerca de 21 artigos citam). Fisiopatologia e manejo.",
-   "citado_por": 21
+   "motivo": "Revisão de base sobre fisiopatologia e manejo (cerca de 11 artigos do acervo citam).",
+   "citado_por": 11
   },
   {
    "codigo": "54",

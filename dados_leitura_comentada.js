@@ -1,6 +1,6 @@
 // Gerado pelo Painel de Estudo (painel_local/leitura_comentada.py) a partir de Leitura\Leitura comentada IA\ do cofre.
 window.DADOS_LEITURA_COMENTADA = {
- "atualizado": "2026-12-21T23:11",
+ "atualizado": "2026-12-23T08:34",
  "total_acervo": 195,
  "secoes": [
   "Introdução",
@@ -44,7 +44,7 @@ window.DADOS_LEITURA_COMENTADA = {
    },
    "cuidados": [
     "Trata-se de uma revisão sistemática narrativa SEM meta-análise e SEM avaliação formal de risco de viés ou certeza da evidência (p. 1, 3); muitos números e achados citados são fontes secundárias que precisam ser conferidas nos artigos originais antes de uso quantitativo na tese.",
-    "A busca restringiu-se a Scopus e PubMed (2020–2025, inglês), excluindo Web of Science e IEEE Xplore (p. 3–4), e não utilizou descritores específicos para DTUIF, FIC ou Síndrome de Pandora; portanto, a ausência de estudos sobre Pandora na revisão comprova lacuna na literatura geral de IA em pets, mas não substitui busca dirigida para doenças urinárias felinas.",
+    "A busca restringiu-se a Scopus e PubMed (2020–2025, inglês), excluindo Web of Science e IEEE Xplore (p. 3–4), e não utilizou descritores específicos para DTUIF, FIC ou Síndrome de Pandora; portanto, a ausência de estudos sobre Pandora na revisão é compatível com a hipótese de lacuna, mas não a comprova nem substitui busca dirigida para doenças urinárias felinas.",
     "Os 115 estudos incluídos misturam 10 revisões e 10 sites oficiais/comerciais de literatura cinzenta (p. 4), além de incluir ao menos uma carta ao editor sem IA na Table 3 ([79] Jokar et al., 2024, p. 13).",
     "Há erros editoriais e inconsistências internas no próprio artigo: (a) na p. 22, o parágrafo sobre nutrição e detecção de micotoxinas cita [148] e [149], mas na lista de referências (p. 30) [148] (Joshi et al., 2025) e [149] (Villena et al., 2025) são artigos de NLP clínico; (b) na Table 5 (p. 17), o estudo de vocalização canina [113] (Karaaslan et al., 2024) lista incorretamente 'Sequencing data (GBS, MeDIP)' na coluna Dataset; (c) na Table 5 (p. 18), o estudo de acelerômetro em coleira [123] (Chambers et al., 2021) lista 'Video recordings' na coluna Dataset; (d) na Table 2 (p. 11), o tamanho amostral de [70] (Cumber et al., 2024) ficou em branco.",
     "Números de mercado (USD 58 bi em 2022; >USD 80 bi até 2028, p. 6) e percepção pública sobre IA (80% China, 34% EUA, 50% nervosismo, 47% confiança, p. 12 e 14) vêm de literatura cinzenta secundária (Statista [30]); dados de tutores do PDSA Report 2022 (p. 14) vêm de fonte secundária focada em cães ([83] Philpotts et al., 2024). Evite citar esses números sem ir às fontes primárias.",
