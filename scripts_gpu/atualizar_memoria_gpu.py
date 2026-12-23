@@ -21,7 +21,7 @@ from pathlib import Path as _P
 _sys.path.insert(0, str(_P(__file__).resolve().parent.parent / "painel_ia"))
 from porteiro_gpu import GRANDE, reservar  # noqa: E402
 
-VAULT = Path(r"C:\Users\rcmin\OneDrive\Documents\Pos-Graduacao\Doutorado UFC\Síndrome de Pandora")
+VAULT = Path(r"C:\Users\rcmin\OneDrive - IFCE\Síndrome de Pandora")
 DIARIO = VAULT / "00_Memoria_IA" / "diario_sessoes"
 OLLAMA_URL = "http://localhost:11434/api/chat"
 LIMITE_CARACTERES = 60000  # acima disso o texto é cortado e um aviso é mostrado

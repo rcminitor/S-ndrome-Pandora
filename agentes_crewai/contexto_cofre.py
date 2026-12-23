@@ -26,7 +26,7 @@ from pathlib import Path
 from dotenv import dotenv_values
 
 AQUI = Path(__file__).resolve().parent
-PADRAO = Path(r"C:\Users\rcmin\OneDrive\Documents\Pos-Graduacao\Doutorado UFC\Síndrome de Pandora")
+PADRAO = Path(r"C:\Users\rcmin\OneDrive - IFCE\Síndrome de Pandora")
 _env = dotenv_values(AQUI / ".env")
 LIMITES = {
     "catalogo": int(_env.get("CATALOGO_MAX_CHARS") or 6500),

@@ -2,7 +2,7 @@
 # Gera em area temporaria, valida as relacoes e somente depois substitui os
 # arquivos publicados. Em caso de erro, o painel atual permanece intacto.
 param(
-    [string]$Cofre = "C:\Users\rcmin\OneDrive\Documents\Pos-Graduacao\Doutorado UFC\Síndrome de Pandora",
+    [string]$Cofre = "C:\Users\rcmin\OneDrive - IFCE\Síndrome de Pandora",
     [switch]$Check
 )
 

@@ -15,7 +15,7 @@ Este repositório é o **site de acompanhamento da tese** do Romulo (UFC). Respo
 
 - **Este repo:** `C:\Users\rcmin\Projetos\S-ndrome-Pandora\` — HTML, CSS, JS, commit e deploy.
 - **GitHub Pages:** `https://rcminitor.github.io/S-ndrome-Pandora/`
-- **Cofre Obsidian (banco de dados):** `C:\Users\rcmin\OneDrive\Documents\Pos-Graduacao\Doutorado UFC\Síndrome de Pandora\` — repositório Git separado; nunca faça commit aqui pelo painel.
+- **Cofre Obsidian (banco de dados):** `C:\Users\rcmin\OneDrive - IFCE\Síndrome de Pandora\` — repositório Git separado; nunca faça commit aqui pelo painel.
 
 ---
 
@@ -42,7 +42,7 @@ Pedido do Romulo (15/12/2026): **nenhum agente escreve texto da qualificação, 
 Só quando ele pedir uma revisão do texto que ele escreveu, o trecho passa pelo skill `humanizer`.
 
 - O skill fica em `.Codex/skills/humanizer`, que é um atalho (junction) para `.Codex/skills/humanizer` do cofre. Existe uma única cópia, e `.Codex/` não vai para o Git do painel.
-- **A voz de destino é a do Romulo.** Antes de escrever, leia o perfil no cofre: `C:\Users\rcmin\OneDrive\Documents\Pos-Graduacao\Doutorado UFC\Síndrome de Pandora\Notas\Perfil de escrita do Romulo.md`. Quando ele corrigir um trecho seu, registre o antes e o depois na tabela "Correções feitas por ele" desse perfil.
+- **A voz de destino é a do Romulo.** Antes de escrever, leia o perfil no cofre: `C:\Users\rcmin\OneDrive - IFCE\Síndrome de Pandora\Notas\Perfil de escrita do Romulo.md`. Quando ele corrigir um trecho seu, registre o antes e o depois na tabela "Correções feitas por ele" desse perfil.
 - A regra do cofre continua acima do humanizer: nada de referência, página, número ou citação sem conferência no PDF, e **NÃO CONFIRMADO** nunca sai do texto. Depois do humanizer, revise com `revisao-portugues-abnt`.
 - O texto da tese é salvo no cofre (`Notas\Tese\`) e o commit é feito lá, não neste repo.
 

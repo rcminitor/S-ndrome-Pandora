@@ -190,7 +190,7 @@ class LeituraComentada:
 
 
 if __name__ == "__main__":
-    COFRE = Path(r"C:\Users\rcmin\OneDrive\Documents\Pos-Graduacao\Doutorado UFC\Síndrome de Pandora")
+    COFRE = Path(r"C:\Users\rcmin\OneDrive - IFCE\Síndrome de Pandora")
     lc = LeituraComentada(Path(__file__).resolve().parent.parent, COFRE)
     lc.escrever_site()
     for a in lc.avisos:

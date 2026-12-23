@@ -28,7 +28,7 @@ LLM_MODEL = "qwen3:14b"
 # O código fica no repositório do painel; os dados ficam no cofre (privado).
 ROOT = Path(os.environ.get(
     "PANDORA_COFRE",
-    r"C:\Users\rcmin\OneDrive\Documents\Pos-Graduacao\Doutorado UFC\Síndrome de Pandora",
+    r"C:\Users\rcmin\OneDrive - IFCE\Síndrome de Pandora",
 ))
 MEMORIA_DIR = ROOT / "00_Memoria_IA"
 FONTES_DIR = ROOT / "Fontes"

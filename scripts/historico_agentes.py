@@ -23,7 +23,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 CONT = RAIZ / "_local" / "continuidade"
 HISTORICO = CONT / "historico.jsonl"
-COFRE = Path(r"C:\Users\rcmin\OneDrive\Documents\Pos-Graduacao\Doutorado UFC\Síndrome de Pandora")
+COFRE = Path(r"C:\Users\rcmin\OneDrive - IFCE\Síndrome de Pandora")
 REGISTRO_IA = COFRE / "Notas" / "Registro de uso de IA.md"
 MAX_CAMPO = 600
 

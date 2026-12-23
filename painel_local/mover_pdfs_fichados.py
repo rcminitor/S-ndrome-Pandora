@@ -62,7 +62,7 @@ try:
 except ImportError:
     PIL_AVAILABLE = False
 
-VAULT = Path(r"C:\Users\rcmin\OneDrive\Documents\Pos-Graduacao\Doutorado UFC\Síndrome de Pandora")
+VAULT = Path(r"C:\Users\rcmin\OneDrive - IFCE\Síndrome de Pandora")
 ORIGEM_DIR = VAULT / "PDF"
 LIXEIRA_DIR = VAULT / "PDF" / "_Lixeira_Duplicatas"
 FONTES_DIR = VAULT / "Fontes"

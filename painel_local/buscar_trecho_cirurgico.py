@@ -17,7 +17,7 @@ from pathlib import Path
 warnings.filterwarnings("ignore")
 logging.getLogger("pypdf").setLevel(logging.ERROR)
 
-VAULT = Path(r"C:\Users\rcmin\OneDrive\Documents\Pos-Graduacao\Doutorado UFC\Síndrome de Pandora")
+VAULT = Path(r"C:\Users\rcmin\OneDrive - IFCE\Síndrome de Pandora")
 sys.path.insert(0, str(VAULT / ".claude" / "skills" / "fichamento-pandora" / "scripts"))
 
 from leitor_documentos import buscar_paragrafos_cirurgicos

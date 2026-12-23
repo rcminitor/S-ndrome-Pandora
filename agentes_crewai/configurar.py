@@ -12,7 +12,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 MODELO = AQUI / ".env.exemplo"
 ENV = AQUI / ".env"
-COFRE_PDF = Path(r"C:\Users\rcmin\OneDrive\Documents\Pos-Graduacao\Doutorado UFC\Síndrome de Pandora\PDF\A_classificar")
+COFRE_PDF = Path(r"C:\Users\rcmin\OneDrive - IFCE\Síndrome de Pandora\PDF\A_classificar")
 
 
 def ler(arq: Path) -> dict:

@@ -198,7 +198,7 @@ class Backup:
 
 if __name__ == "__main__":
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "agentes_crewai"))
-    padrao = Path(r"C:\Users\rcmin\OneDrive\Documents\Pos-Graduacao\Doutorado UFC\Síndrome de Pandora")
+    padrao = Path(r"C:\Users\rcmin\OneDrive - IFCE\Síndrome de Pandora")
     try:
         import contexto_cofre
         raiz = contexto_cofre.raiz() or padrao

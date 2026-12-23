@@ -196,7 +196,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Audita e corrige derivados seguros do acervo")
     parser.add_argument("acao", choices=("diagnosticar", "corrigir"))
     parser.add_argument("--cofre", type=Path, default=Path(
-        r"C:\Users\rcmin\OneDrive\Documents\Pos-Graduacao\Doutorado UFC\Síndrome de Pandora"
+        r"C:\Users\rcmin\OneDrive - IFCE\Síndrome de Pandora"
     ))
     parser.add_argument("--painel", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--json", action="store_true")

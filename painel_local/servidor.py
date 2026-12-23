@@ -66,7 +66,7 @@ import traducoes  # noqa: E402
 import contexto_cofre  # noqa: E402
 
 CFG = orientador.CFG
-COFRE = Path(r"C:\Users\rcmin\OneDrive\Documents\Pos-Graduacao\Doutorado UFC\Síndrome de Pandora")
+COFRE = Path(r"C:\Users\rcmin\OneDrive - IFCE\Síndrome de Pandora")
 BASE = COFRE if COFRE.exists() else RAIZ / "estudo_local"      # fora do Windows dele, usa uma pasta local
 
 BIBLIOTECA = Path(CFG.get("BIBLIOTECA") or BASE / "Leitura")

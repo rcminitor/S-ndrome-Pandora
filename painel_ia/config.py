@@ -15,7 +15,7 @@ NOTEBOOKLM_DIR.mkdir(parents=True, exist_ok=True)
 VAULT_DIR = Path(
     os.environ.get(
         "PANDORA_VAULT_DIR",
-        r"C:\Users\rcmin\OneDrive\Documents\Pos-Graduacao\Doutorado UFC\Síndrome de Pandora",
+        r"C:\Users\rcmin\OneDrive - IFCE\Síndrome de Pandora",
     )
 )
 
