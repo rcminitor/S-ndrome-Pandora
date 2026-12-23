@@ -6932,6 +6932,7 @@ window.DADOS_LEITURA_COMENTADA = {
    "cuidados": [
     "Não trata de Pandora/FIC, dor facial, ultrassom ou comportamento; a ligação com a tese é só metodológica.",
     "Amostras de teste pequenas: 25 imagens caninas e 38 felinas; cada erro muda vários pontos percentuais.",
+    "A média dos patologistas em gatos (70,07%) esconde que o patologista 1 acertou 86,49%, acima da Unet++ (81,57%) e do Stardist (84,21%) (Tabela 10, p. 12); não escrever que o modelo superou os patologistas em gatos. (Acréscimo de 23/12/2026.)",
     "Inconsistência interna no F1 do Stardist: 0,7987 no texto (p. 8) e 0,7993 na Tabela 2 (p. 9).",
     "Tabela 8 (Unet++ em gatos, p. 11) soma 39 imagens, embora o conjunto felino tenha 38; com 31 acertos, 81,57% corresponde a 31/38. A Tabela 6 (p. 11) tem 24 imagens para o patologista 1, não 25.",
     "A comparação com patologistas não é justa por construção: os humanos foram avaliados por 10 núcleos medidos, e o rótulo de referência veio da experiência deles; os próprios autores fazem essa ressalva (p. 9).",
