@@ -1736,6 +1736,135 @@ window.DADOS_RELEITURAS = {
     "Tese de Stephens (1997b), que traz as provas e as comparações entre algoritmos: não está no acervo e não foi lida.",
     "Conteúdo completo dos três estudos recentes citados aqui: conferi a referência e o resumo no PubMed, não os artigos inteiros."
    ]
+  },
+  {
+   "codigo": "N92",
+   "data": "2026-12-23",
+   "agente": "Claude Code (Claude Opus 5.6, Anthropic)",
+   "paginas_pdf_lidas": "1–4",
+   "mapa_paginas": "impressa = PDF + 143",
+   "pdf_sha256": "ffb0942a8bbbd5e1250cfad5a1716949f07002ac1dd206982e843345ece21cc9",
+   "achados": [
+    {
+     "texto": "O P = 0,08 de viver com outro gato parece erro de conta do artigo. Ele usa 2 graus de liberdade, mas dois grupos com resposta sim ou não têm 1. Pela Figura 2, são 24 de 31 contra 69 de 125: o qui-quadrado dá os mesmos 5,1, com P = 0,02. A contradição anotada no fichamento e na leitura da IA some com essa correção (conta e leitura minhas).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "145"
+    },
+    {
+     "texto": "O achado principal depende de quem entra na conta. O texto diz que comparou só casas com mais de um gato, mas a Figura 2 mostra a porcentagem do grupo todo: 39% contra 18%, ou 12 de 31 e cerca de 23 de 125. Usando só casas com vários gatos (até 24 e até 69 gatos), nenhuma combinação reproduz o qui-quadrado de 5,3 (conta minha).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "145"
+    },
+    {
+     "texto": "Só com quem vivia com outro gato, o conflito fica em 12 de 24 (50%) contra 23 de 69 (33%): P = 0,15 no qui-quadrado e 0,22 no teste de Fisher. A direção é a mesma, mas a amostra não basta para afirmar a diferença. As contagens vêm da altura das barras; não citar como números do artigo (conta minha).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "146"
+    },
+    {
+     "texto": "A oposição a Defauw et al. (2011) diminui. Refazendo as duas contas só em casas com vários gatos, o conflito fica em 50% contra 33% aqui e 59% contra 51% lá. Os dois apontam para o mesmo lado e nenhum passa no teste. É mais correto dizer que a evidência é fraca nos dois do que dizer que um contraria o outro (conta minha).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "146"
+    },
+    {
+     "texto": "O número de controles com conflito não fecha dentro do artigo. O parágrafo da marcação com urina soma 19 de 125 (13 mais 6), ou 15%. A barra da Figura 2 marca 18,5%, cerca de 23 gatos. Com 19, a comparação só em casas com vários gatos daria P = 0,04 no qui-quadrado e 0,08 no de Fisher: o resultado muda conforme a contagem (conta minha).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "146"
+    },
+    {
+     "texto": "O conflito só foi comparado com os gatos de outras casas. O artigo não diz quantos controles coabitantes viviam em conflito. O desenho mais forte do estudo, que é comparar gatos da mesma casa, não foi usado no achado principal. Ele sustenta sexo e sobrepeso, não o conflito (leitura minha).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "146"
+    },
+    {
+     "texto": "O conflito também pode ter vindo depois da doença. O primeiro episódio foi, em média, aos 4 anos e 11 meses, e os gatos tinham 7,1 anos no estudo: cerca de dois anos de diferença. O questionário não separa antes e depois. Os autores usam esse argumento só para a caixa de areia; ele vale também para conflito e peso (leitura minha).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "145"
+    },
+    {
+     "texto": "A castração não aparece em nenhum ponto do artigo, nem como pergunta nem como resultado. Ela se liga a peso, conflito e marcação com urina, três variáveis centrais aqui. Sem esse dado, não dá para saber quanto das diferenças vem dela. No Artigo 1, sexo e castração precisam entrar separados (leitura minha).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "145"
+    },
+    {
+     "texto": "A mudança de casa foi perguntada, mas o resultado não aparece, nem entre os fatores sem diferença. O mesmo ocorre com brincadeira, arranhador e lugar de dormir. A introdução cita a mudança de casa como possível estressor. Este artigo não serve de fonte a favor nem contra ela (leitura minha).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "145"
+    },
+    {
+     "texto": "O pelo longo não separa os gatos com FIC dos que moram com eles. A legenda da Figura 1 dá a diferença como significativa contra os dois grupos, mas o texto só testa contra a população. Pelas barras, são 12 de 31 contra 5 de 24, com P = 0,16. Citar o pelo longo só na comparação com a população (conta minha).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "145"
+    },
+    {
+     "texto": "As barras da Figura 1 permitem recuperar as contagens do sobrepeso: 19 de 31 na FIC, 6 de 24 nos coabitantes e 25 de 125 na população. Elas reproduzem os qui-quadrados publicados (7,2 e 20,9). A razão de chances fica em 4,8 (IC 95% 1,5 a 15,4) e 6,3 (2,7 a 14,7). São contas minhas, sem ajuste.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "145"
+    },
+    {
+     "texto": "O sobrepeso é o fator mais firme do estudo: aparece contra os dois grupos de controle, com dieta relatada parecida. Mas o artigo não diz como foi definido. O peso foi pedido no questionário do tutor, e não há escore corporal descrito. Vale como associação, não como medida de obesidade (leitura minha).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "145"
+    },
+    {
+     "texto": "O artigo cita ao menos 26 comparações, contando as que só aparecem como sem diferença. Com um corte rigoroso para esse total (0,0019), ficam o sobrepeso contra a população, a caixa de areia, bufar para gatos vizinhos e a marcação com urina. O conflito (P = 0,02) e o sexo (0,003 e 0,007) não passam (conta minha).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "145"
+    },
+    {
+     "texto": "Os coabitantes não são independentes dos gatos com FIC, porque vêm das mesmas casas, mas os testes tratam os grupos como separados. O certo seria comparar cada gato com o seu par. Além disso, 7 dos 31 gatos com FIC não têm par. Num estudo próprio com gatos da mesma casa, a casa precisa entrar no modelo (leitura minha).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "145"
+    },
+    {
+     "texto": "A média de gatos por casa engana: 3,3 com desvio-padrão de 4,9. Como ninguém tem menos de um gato, um desvio maior que a média indica ao menos uma casa com muitos gatos. A mediana diria mais, e o teste t sofre com isso. Não usar os 3,3 como retrato da casa típica (leitura minha).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "145"
+    },
+    {
+     "texto": "Os autores explicam o excesso de machos pela obstrução uretral, mas não informam quantos dos 31 gatos estavam obstruídos. Não dá para saber se os fatores valem para a FIC com e sem obstrução. No Artigo 1, esses dois quadros precisam ficar separados (leitura minha).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "146"
+    },
+    {
+     "texto": "A marcação com urina serve à parte de sensores: 24 dos 125 gatos sem cistite marcavam em casa (19%), sem diferença para os gatos com FIC. Urina fora da caixa, sozinha, não indica doença. O sistema precisa distinguir marcação, urina fora do lugar e esforço para urinar (leitura minha).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "146"
+    },
+    {
+     "texto": "Bufar menos para gatos vizinhos (cerca de 6 de 31 contra 74 de 125) é uma das diferenças mais fortes, e vai no sentido da evitação. Os autores supõem que o gato foge, mas não observaram isso. Vale como hipótese: um sistema que só conta brigas pode perder o gato que se afasta (contagem e leitura minhas).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "147"
+    },
+    {
+     "texto": "O DOI e o fascículo não estão impressos no PDF, mas o Crossref e o PubMed trazem 10.1111/j.1748-5827.2004.tb00216.x e v. 45, n. 3, com o mesmo título e páginas. A pendência do fichamento pode ser fechada citando essa origem.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "144"
+    },
+    {
+     "texto": "Para definir conflito em casa: Rodan et al. (2024), J Feline Med Surg, v. 26, n. 7, DOI 10.1177/1098612X241263465. A diretriz diz que a tensão entre gatos costuma ser sutil e passar despercebida. É a base atual para trocar a pergunta única ao tutor por uma lista de sinais (resumo no PubMed).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "147"
+    },
+    {
+     "texto": "Para escolher o que a câmera deve registrar: Elzerman et al. (2020), J Feline Med Surg, v. 22, n. 8, p. 705–717, DOI 10.1177/1098612X19877988. Em 2.492 tutores, encarar foi o sinal de conflito mais comum (todo dia em 44,9% das casas); bufar todo dia ocorreu em 18% (resumo no PubMed).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "147"
+    },
+    {
+     "texto": "Para comparar com análise ajustada: Lund et al. (2016), J Feline Med Surg, v. 18, n. 6, p. 483–491, DOI 10.1177/1098612X15587955. Caso-controle pareado da Noruega: sobrepeso e temperamento nervoso ficaram ligados à FIC. O resumo não cita conflito; é preciso ler o artigo inteiro (resumo no PubMed).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "147"
+    }
+   ],
+   "nao_confirmado": [
+    "Contagens das Figuras 1 e 2: o artigo só traz as porcentagens em gráfico. Medi as barras no PDF e converti em número de gatos. Quase todas reproduzem os qui-quadrados publicados; raça contra a população (4,4 contra 3,7) e conflito (5,9 contra 5,3) não.",
+    "Quem entrou na conta do conflito (p. 145): o texto fala em casas com mais de um gato, mas a figura e o qui-quadrado não combinam com isso. Pode haver respostas em branco; o artigo não informa.",
+    "Uso de 2 graus de liberdade em viver com outro gato (p. 145): se a variável tinha três categorias, o P = 0,08 estaria certo. O artigo não descreve essa divisão, e o qui-quadrado bate com sim ou não.",
+    "Castração, obstrução e critério de sobrepeso: o artigo não informa.",
+    "Resultado de mudança de casa, brincadeira, arranhador e lugar de dormir: perguntados (p. 145), mas não relatados.",
+    "DOI e fascículo: não estão impressos no PDF. Vêm do Crossref e do PubMed, consultados em 23/12/2026.",
+    "Conteúdo completo de Rodan et al. (2024), Elzerman et al. (2020) e Lund et al. (2016): li só o resumo no PubMed. Os três não estão no acervo."
+   ]
   }
  ]
 };
