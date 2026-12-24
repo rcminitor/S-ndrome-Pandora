@@ -1147,6 +1147,11 @@ class FichamentoReq(BaseModel):
     arquivo: str
 
 
+class ValidarCorrecaoFichamentoReq(BaseModel):
+    arquivo: str
+    resposta_ia: str
+
+
 class PortuguesReq(BaseModel):
     arquivo: str = ""
     texto: str = ""
@@ -1217,6 +1222,89 @@ def api_conferir_fichamento(req: FichamentoReq):
     resultado = conferir_fichamento.conferir_fichamento(texto, paginas, caminho.stem, pdf=pdf)
     resultado["pdf"] = pdf.name
     return resultado
+
+
+@app.post("/fichamento/dossie-ia")
+def api_dossie_fichamento_ia(req: FichamentoReq):
+    """Monta dossiê completo de erros do fichamento + páginas do PDF para correção por IA externa (não só GPU)."""
+    caminho = _arquivo_fichamento(req.arquivo)
+    texto = caminho.read_text(encoding="utf-8", errors="replace")
+    pdf = _pdf_do_fichamento(texto)
+    if not pdf:
+        raise HTTPException(
+            status_code=404,
+            detail="Não achei o PDF deste fichamento no cofre. Confira o link **PDF:** do fichamento ou da nota da fonte.",
+        )
+    try:
+        paginas = conferir_fichamento.ler_paginas_pdf(pdf)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Não consegui ler o PDF {pdf.name}: {exc}")
+
+    conf = conferir_fichamento.conferir_fichamento(texto, paginas, caminho.stem, pdf=pdf)
+    port = revisao_portugues.revisar(texto, None)
+    rel_port = revisao_portugues.relatorio(port) if port["correcoes"] else ""
+    dossie = conferir_fichamento.montar_dossie_correcao_ia(
+        texto, paginas, caminho.stem, conf, relatorio_portugues=rel_port, pdf_nome=pdf.name
+    )
+
+    alertas = tutor_prompt.verificar_dados_pessoais(dossie["dossie_prompt"])
+    registro = {
+        "vault_dir": VAULT_DIR,
+        "acao": "Dossiê de fichamento para IA externa",
+        "modelo": "IA externa",
+        "capitulo": req.arquivo,
+        "palavras": len(texto.split()),
+        "alertas": alertas,
+    }
+    if alertas:
+        tutor_prompt.registrar_uso(resultado="Bloqueado: dados pessoais (LGPD)", **registro)
+        return {"bloqueado": True, "avisos": alertas, "pdf": pdf.name, "dossie_prompt": ""}
+
+    tutor_prompt.registrar_uso(
+        resultado=f"Dossiê montado ({dossie['erros_totais']} erro(s), {len(dossie['paginas_incluidas'])} pág. do PDF); anote a IA usada no Registro de uso de IA",
+        **registro,
+    )
+    return {
+        "bloqueado": False,
+        "avisos": [],
+        "pdf": pdf.name,
+        **dossie,
+    }
+
+
+@app.post("/fichamento/validar-correcao-ia")
+def api_validar_correcao_fichamento_ia(req: ValidarCorrecaoFichamentoReq):
+    """Confere contra o PDF original o fichamento corrigido por IA externa e mostra erros antes vs depois."""
+    if not (req.resposta_ia or "").strip():
+        raise HTTPException(status_code=400, detail="Cole a resposta ou o fichamento corrigido pela IA antes de validar.")
+    caminho = _arquivo_fichamento(req.arquivo)
+    texto_original = caminho.read_text(encoding="utf-8", errors="replace")
+    pdf = _pdf_do_fichamento(texto_original)
+    if not pdf:
+        raise HTTPException(status_code=404, detail="Não achei o PDF deste fichamento no cofre.")
+    try:
+        paginas = conferir_fichamento.ler_paginas_pdf(pdf)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Não consegui ler o PDF {pdf.name}: {exc}")
+
+    val = conferir_fichamento.validar_correcao_ia(texto_original, req.resposta_ia, paginas, caminho.stem, pdf=pdf)
+    diff = tutor_sessoes.resumir_diff_rascunho(texto_original, val["fichamento_extraido"], max_itens=12)
+    port_depois = revisao_portugues.revisar(val["fichamento_extraido"], None)
+    tutor_prompt.registrar_uso(
+        vault_dir=VAULT_DIR,
+        acao="Validação de correção de fichamento (IA externa)",
+        resultado=f"{val['status']} ({val['erros_antes']} -> {val['erros_depois']} erros no PDF)",
+        modelo="IA externa (validado no PDF)",
+        capitulo=req.arquivo,
+        palavras=len(val["fichamento_extraido"].split()),
+    )
+    return {
+        "pdf": pdf.name,
+        "diff": diff,
+        "portugues_restante": len(port_depois["correcoes"]),
+        "portugues_relatorio": revisao_portugues.relatorio(port_depois) if port_depois["correcoes"] else "Nenhum alerta fixo de português restante.",
+        **val,
+    }
 
 
 def _propostas_do_modelo(texto: str) -> tuple[list[dict], str]:

@@ -489,3 +489,152 @@ def ler_paginas_pdf(caminho: Path) -> dict[int, str]:
     """Texto de cada página do PDF, pela mesma extração do indexador (pdftotext ou pypdf)."""
     from indexar import extrair_paginas_pdf  # import tardio: o resto do módulo não depende do indexador
     return {p: t for p, t in extrair_paginas_pdf(Path(caminho))}
+
+
+# ---------------------------------------------------------------- dossiê para IA externa
+
+SITUACOES_ERRO = ("nao_encontrado", "fora_do_pdf", "outra_pagina", "parecido", "traducao")
+
+
+def contar_erros(resumo_conf: dict[str, int]) -> int:
+    return sum(int(resumo_conf.get(s, 0)) for s in SITUACOES_ERRO)
+
+
+def montar_dossie_correcao_ia(
+    texto_fichamento: str,
+    paginas_pdf: dict[int, str],
+    nome: str,
+    resultado_conferencia: dict,
+    relatorio_portugues: str = "",
+    pdf_nome: str = "",
+    max_chars_paginas: int = 18000,
+) -> dict:
+    """Monta um dossiê completo de erros do fichamento + páginas do PDF para correção por IA externa."""
+    deslocamento = int(resultado_conferencia.get("deslocamento", 0))
+    itens_com_erro = [
+        it for it in resultado_conferencia.get("itens", [])
+        if it.get("situacao") in SITUACOES_ERRO
+    ]
+
+    paginas_pdf_alvo: set[int] = set()
+    for it in itens_com_erro:
+        for p_imp in it.get("paginas_citadas", []):
+            p_fis = int(p_imp) - deslocamento
+            if p_fis in paginas_pdf:
+                paginas_pdf_alvo.add(p_fis)
+        for p_imp in it.get("paginas_achadas", []):
+            p_fis = int(p_imp) - deslocamento
+            if p_fis in paginas_pdf:
+                paginas_pdf_alvo.add(p_fis)
+
+    if not paginas_pdf_alvo and paginas_pdf:
+        paginas_pdf_alvo.update(sorted(paginas_pdf)[:3])
+
+    blocos_pdf: list[str] = []
+    paginas_incluidas: list[int] = []
+    total_chars = 0
+    for p_fis in sorted(paginas_pdf_alvo):
+        txt = (paginas_pdf.get(p_fis) or "").strip()
+        if not txt:
+            continue
+        p_imp = p_fis + deslocamento
+        cab = f"### Página física {p_fis} do PDF (página impressa estimada: {p_imp})"
+        bloco = f"{cab}\n{txt}"
+        if total_chars + len(bloco) > max_chars_paginas and blocos_pdf:
+            restante = max_chars_paginas - total_chars
+            if restante > 400:
+                blocos_pdf.append(bloco[:restante].rsplit(" ", 1)[0] + "\n[... página encurtada no limite do dossiê ...]")
+                paginas_incluidas.append(p_fis)
+            break
+        blocos_pdf.append(bloco)
+        paginas_incluidas.append(p_fis)
+        total_chars += len(bloco) + 2
+
+    regras = (
+        "Você é um assistente de conferência e correção de fichamento científico para a tese de doutorado "
+        "sobre Síndrome de Pandora em felinos (UFC). Siga estritamente estas regras:\n"
+        "1. Corrija APENAS os erros objetivos de citação direta, número, página e português apontados neste dossiê, "
+        "usando EXCLUSIVAMENTE as páginas do PDF original anexadas abaixo.\n"
+        "2. NUNCA invente número, amostra, p-valor, citação ou página. Se um dado não puder ser confirmado nas páginas "
+        "fornecidas, marque literalmente como NÃO CONFIRMADO.\n"
+        "3. NÃO escreva texto da qualificação, da tese ou dos artigos (Portaria CAPES nº 494/2026, art. 30); "
+        "mantenha a estrutura e o frontmatter YAML do fichamento.\n"
+        "4. Preserve intactas as seções de leitura própria do pesquisador (Minha leitura, Onde entra na tese, etc.), "
+        "corrigindo nelas apenas erros objetivos de português.\n"
+        "5. Devolva primeiro uma lista curta de correções ('Antes → Depois' com o motivo e a página do PDF) e, em seguida, "
+        "o fichamento completo corrigido dentro de um bloco ```markdown ... ``` para validação automática contra o PDF."
+    )
+
+    secoes = [
+        regras,
+        f"## Fichamento alvo: {nome}" + (f" (PDF: {pdf_nome})" if pdf_nome else ""),
+        "## 1. Relatório de erros encontrados contra o PDF original\n"
+        + (resultado_conferencia.get("relatorio") or "(Sem relatório)"),
+    ]
+    if relatorio_portugues and relatorio_portugues.strip():
+        secoes.append("## 2. Alertas de português (regras fixas)\n" + relatorio_portugues.strip())
+    secoes.append("## 3. Fichamento atual completo\n```markdown\n" + (texto_fichamento or "").strip() + "\n```")
+    secoes.append(
+        "## 4. Páginas relevantes do PDF original\n"
+        + ("\n\n".join(blocos_pdf) if blocos_pdf else "(Nenhuma página relevante extraída do PDF.)")
+    )
+
+    return {
+        "erros_totais": contar_erros(resultado_conferencia.get("resumo", {})),
+        "resumo_erros": resultado_conferencia.get("resumo", {}),
+        "paginas_incluidas": paginas_incluidas,
+        "dossie_prompt": "\n\n".join(secoes),
+    }
+
+
+def _extrair_markdown_corrigido(resposta_ia: str) -> str:
+    """Se a IA devolveu bloco ```markdown ... ```, extrai o conteúdo dele; senão usa o texto inteiro."""
+    texto = (resposta_ia or "").strip()
+    m = re.search(r"```(?:markdown|md)?\s*\n(.*?)\n```", texto, re.DOTALL | re.IGNORECASE)
+    return m.group(1).strip() if m else texto
+
+
+def validar_correcao_ia(
+    texto_original: str,
+    resposta_ia: str,
+    paginas_pdf: dict[int, str],
+    nome: str = "",
+    *,
+    pdf: Path | None = None,
+) -> dict:
+    """Compara o fichamento original com a correção devolvida por IA externa contra o PDF original."""
+    fichamento_corrigido = _extrair_markdown_corrigido(resposta_ia)
+    antes = conferir_fichamento(texto_original, paginas_pdf, nome, pdf=pdf)
+    depois = conferir_fichamento(fichamento_corrigido, paginas_pdf, nome, pdf=pdf)
+    erros_antes = contar_erros(antes["resumo"])
+    erros_depois = contar_erros(depois["resumo"])
+    resolvidos = max(0, erros_antes - erros_depois)
+
+    if erros_depois == 0:
+        status = "erros_resolvidos"
+        resumo_status = f"Todos os {erros_antes} erro(s) conferíveis no PDF foram resolvidos."
+    elif erros_depois < erros_antes:
+        status = "melhorou"
+        resumo_status = f"Reduziu de {erros_antes} para {erros_depois} erro(s) ({resolvidos} resolvido(s))."
+    else:
+        status = "sem_melhora"
+        resumo_status = f"Manteve ou aumentou erros ({erros_antes} → {erros_depois}). Confira o relatório antes de aceitar."
+
+    cabecalho = [
+        f"Validação da correção da IA — {nome}".strip(),
+        f"Status: {resumo_status}",
+        f"Antes: {erros_antes} alerta(s) | Depois: {erros_depois} alerta(s).",
+        "Nada foi gravado no cofre automaticamente. Revise o resultado antes de copiar para o Obsidian.",
+        "",
+        depois["relatorio"],
+    ]
+    return {
+        "status": status,
+        "resumo_status": resumo_status,
+        "erros_antes": erros_antes,
+        "erros_depois": erros_depois,
+        "resolvidos": resolvidos,
+        "fichamento_extraido": fichamento_corrigido,
+        "conferencia_depois": depois,
+        "relatorio": "\n".join(cabecalho),
+    }

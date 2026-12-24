@@ -282,8 +282,9 @@
           <button class="primary" onclick="conferirFichamento()">Conferir citação, página e número no PDF (0 tokens)</button>
           <button class="secondary" onclick="portuguesFichamento(false)">Português: regras fixas (0 tokens)</button>
           <button class="secondary" onclick="portuguesFichamento(true)">Português: regras + modelo (GPU)</button>
+          <button class="primary" onclick="prepararDossieFichamentoIA()">Preparar Dossiê para IA (Claude / ChatGPT / Gemini)</button>
         </div>
-        <p class="sub">Nada é gravado no cofre. O painel só aponta; quem decide e corrige o fichamento é você.</p>
+        <p class="sub">Nada é gravado automaticamente no cofre. Você pode conferir o fichamento, corrigir o dossiê com uma IA externa (além da GPU local) e validar a correção de volta contra o PDF original antes de salvar no Obsidian.</p>
       </div>
       <div class="grid">
         <div class="card">
@@ -293,6 +294,28 @@
         <div class="card">
           <div class="card-head"><strong>Português (antes → depois)</strong><span id="fichModelo" class="sub"></span></div>
           <div id="fichPortugues" class="llm-output sub">A correção não muda o sentido nem aumenta o texto. Citação entre aspas e bloco de citação ficam de fora.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <strong>Correção do Dossiê do Fichamento por IA externa (além da GPU)</strong>
+          <span id="fichDossieInfo" class="sub">Pronto para gerar pacote com erros + páginas do PDF</span>
+        </div>
+        <div class="grid">
+          <div>
+            <div class="actions mt-0">
+              <button class="secondary" type="button" onclick="copiarDossieFichamentoIA()">Copiar Dossiê para IA</button>
+            </div>
+            <div id="fichDossieSaida" class="llm-output sub">Clique em "Preparar Dossiê para IA" acima para gerar o pacote completo (regras + relatório de erros + fichamento + páginas do PDF) pronto para colar no Claude, ChatGPT ou Gemini.</div>
+          </div>
+          <div>
+            <textarea id="fichRespostaIA" placeholder="Cole aqui a resposta ou o bloco markdown devolvido pela IA externa (Claude, ChatGPT ou Gemini) para validar contra o PDF original..."></textarea>
+            <div class="actions mb-0">
+              <button class="primary" type="button" onclick="validarCorrecaoFichamentoIA()">Validar correção da IA no PDF</button>
+              <button class="secondary" type="button" onclick="copiarFichamentoValidado()">Copiar fichamento validado</button>
+            </div>
+            <div id="fichValidacaoSaida" class="llm-output sub" style="margin-top:10px;">A validação compara erros antes → depois no PDF original e mostra o resumo das mudanças.</div>
+          </div>
         </div>
       </div>
     </div>
@@ -1114,6 +1137,79 @@
         document.getElementById('fichModelo').textContent = d.modelo;
         saida.textContent = d.relatorio;
       } catch (e) { saida.textContent = 'Erro: ' + e.message; }
+    }
+
+    let ultimoDossieFichamento = '';
+    let ultimoFichamentoValidado = '';
+
+    async function prepararDossieFichamentoIA() {
+      const arquivo = document.getElementById('selFichamento').value;
+      if (!arquivo) return alert('Escolha um fichamento.');
+      const saida = document.getElementById('fichDossieSaida');
+      const info = document.getElementById('fichDossieInfo');
+      saida.textContent = 'Montando dossiê com erros e páginas relevantes do PDF...';
+      try {
+        const d = await postJson('/fichamento/dossie-ia', { arquivo });
+        if (d.bloqueado) {
+          ultimoDossieFichamento = '';
+          info.textContent = 'Bloqueado (LGPD)';
+          saida.textContent = 'Cópia bloqueada por possíveis dados pessoais:\n\n' + (d.avisos || []).join('\n');
+          return;
+        }
+        ultimoDossieFichamento = d.dossie_prompt || '';
+        document.getElementById('fichPdf').textContent = d.pdf || '';
+        info.textContent = `${d.erros_totais} erro(s) no PDF · ${(d.paginas_incluidas || []).length} página(s) anexada(s)`;
+        saida.textContent = ultimoDossieFichamento;
+        try {
+          await navigator.clipboard.writeText(ultimoDossieFichamento);
+          info.textContent += ' · Copiado ✓';
+        } catch (e) {}
+      } catch (e) {
+        ultimoDossieFichamento = '';
+        saida.textContent = 'Erro: ' + e.message;
+      }
+    }
+
+    async function copiarDossieFichamentoIA() {
+      if (!ultimoDossieFichamento) return alert('Clique primeiro em "Preparar Dossiê para IA".');
+      try {
+        await navigator.clipboard.writeText(ultimoDossieFichamento);
+        alert('Dossiê do fichamento copiado! Cole no Claude, ChatGPT ou Gemini e depois valide a resposta aqui contra o PDF.');
+      } catch (e) {
+        alert('Não foi possível copiar automaticamente.');
+      }
+    }
+
+    async function validarCorrecaoFichamentoIA() {
+      const arquivo = document.getElementById('selFichamento').value;
+      const resposta_ia = document.getElementById('fichRespostaIA').value.trim();
+      if (!arquivo) return alert('Escolha o fichamento correspondente.');
+      if (!resposta_ia) return alert('Cole a correção devolvida pela IA externa antes de validar.');
+      const saida = document.getElementById('fichValidacaoSaida');
+      saida.textContent = 'Validando correção da IA contra o PDF original...';
+      try {
+        const d = await postJson('/fichamento/validar-correcao-ia', { arquivo, resposta_ia });
+        ultimoFichamentoValidado = d.fichamento_extraido || '';
+        const blocos = [
+          d.relatorio,
+          d.diff ? `\n--- Mudanças detectadas ---\n${d.diff}` : '',
+          `\n--- Português restante (regras fixas) ---\n${d.portugues_relatorio}`,
+        ].filter(Boolean);
+        saida.textContent = blocos.join('\n');
+      } catch (e) {
+        ultimoFichamentoValidado = '';
+        saida.textContent = 'Erro: ' + e.message;
+      }
+    }
+
+    async function copiarFichamentoValidado() {
+      if (!ultimoFichamentoValidado) return alert('Valide primeiro a correção da IA contra o PDF.');
+      try {
+        await navigator.clipboard.writeText(ultimoFichamentoValidado);
+        alert('Fichamento validado copiado! Revise e cole no arquivo correspondente do Obsidian.');
+      } catch (e) {
+        alert('Não foi possível copiar automaticamente.');
+      }
     }
 
     async function checarTexto() {

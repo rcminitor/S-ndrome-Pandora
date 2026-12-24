@@ -219,5 +219,46 @@ class ChecagensTexto(unittest.TestCase):
         self.assertTrue(any(a.startswith("Estilo") for a in r["avisos"]))
 
 
+class DossieFichamentoIA(unittest.TestCase):
+    def test_monta_dossie_com_erros_e_paginas_relevantes_do_pdf(self):
+        conf = cf.conferir_fichamento(FICHAMENTO, PAGINAS, "99")
+        dossie = cf.montar_dossie_correcao_ia(
+            FICHAMENTO, PAGINAS, "99", conf, relatorio_portugues="Sem erros.", pdf_nome="estudo.pdf"
+        )
+        self.assertEqual(dossie["erros_totais"], 3)
+        self.assertIn(1, dossie["paginas_incluidas"])
+        self.assertIn(2, dossie["paginas_incluidas"])
+        self.assertIn(3, dossie["paginas_incluidas"])
+        self.assertIn(4, dossie["paginas_incluidas"])
+        self.assertIn("NÃO CONFIRMADO", dossie["dossie_prompt"])
+        self.assertIn("Portaria CAPES nº 494/2026", dossie["dossie_prompt"])
+        self.assertIn("Páginas relevantes do PDF original", dossie["dossie_prompt"])
+
+    def test_valida_correcao_da_ia_externa_resolvendo_erros(self):
+        corrigido = (
+            FICHAMENTO
+            .replace(
+                '- "Stress responses were measured by owner questionnaire" (p. 101).',
+                '- "Stress responses were measured by owner questionnaire" (p. 104).',
+            )
+            .replace("- 412 gatos triados (p. 104).", "- 412 gatos triados (p. 102).")
+            .replace('- "Diet alone cured every single cat in the trial" (p. 103).', "- Cura por dieta isolada: NÃO CONFIRMADO.")
+        )
+        resposta_ia = "Correções:\n- p. 101 -> p. 104\n\n```markdown\n" + corrigido + "\n```"
+        val = cf.validar_correcao_ia(FICHAMENTO, resposta_ia, PAGINAS, "99")
+        self.assertEqual(val["erros_antes"], 3)
+        self.assertEqual(val["erros_depois"], 0)
+        self.assertEqual(val["resolvidos"], 3)
+        self.assertEqual(val["status"], "erros_resolvidos")
+        self.assertIn("Todos os 3 erro(s)", val["relatorio"])
+
+    def test_interface_aba_fichamento_oferece_dossie_para_ia_externa(self):
+        html = (Path(__file__).resolve().parent.parent / "painel_ia" / "static" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("/fichamento/dossie-ia", html)
+        self.assertIn("/fichamento/validar-correcao-ia", html)
+        self.assertIn("prepararDossieFichamentoIA", html)
+        self.assertIn("validarCorrecaoFichamentoIA", html)
+
+
 if __name__ == "__main__":
     unittest.main()

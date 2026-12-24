@@ -219,7 +219,7 @@
         'Para revisar texto que você escreveu, use o Tutor Socrático local (porta 8000).',
         'Anote toda ferramenta de IA usada e a finalidade em Notas/Registro de uso de IA.md.',
       ],
-      noPandora: 'NotebookLM já tem ponte no Painel Local (notebook_bridge.py) e o Tutor GPU registra usos automaticamente.',
+      noPandora: 'NotebookLM já tem ponte no Painel Local (notebook_bridge.py), o Tutor GPU registra usos automaticamente e a Aba 4 (Conferir Fichamento) gera Dossiê de erros para corrigir com IA externa e validar de volta no PDF.',
       integridade: 'Portaria CAPES 494/2026 (arts. 14, 30 e 31) + LGPD: sem autoria de IA, sem dados sensíveis na nuvem e declaração obrigatória.',
       infografico: 'Imagens/Ferramentas-e-Metodo/Ferramentas.jpeg',
       perguntaTutor: 'Quando usar NotebookLM, Consensus, ChatGPT ou o Tutor Local sem infringir a Portaria CAPES 494/2026?',

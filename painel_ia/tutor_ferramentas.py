@@ -591,7 +591,9 @@ FERRAMENTAS: tuple[dict, ...] = (
             "Registre a data, a ferramenta e a finalidade em Notas/Registro de uso de IA.md.",
         ],
         "no_projeto_pandora": (
-            "O Painel IA Local (porta 8000) tem o botão 'Copiar Recorte / Dossiê para Nuvem' quando você quiser discutir um recorte já anonimizado e conferido."
+            "O Painel IA Local (porta 8000) tem o botão 'Copiar Recorte / Dossiê para Nuvem' na Aba 2 e o fluxo "
+            "'Preparar Dossiê para IA' + 'Validar correção da IA no PDF' na Aba 4 (Conferir Fichamento), permitindo "
+            "resolver erros de fichamento com IA externa (Claude/ChatGPT/Gemini) e validar de volta contra o PDF original."
         ),
         "cuidados_integridade": (
             "Regra do Romulo + Portaria CAPES 494/2026 (arts. 14 e 30) + LGPD: autoria exclusiva do pesquisador, zero dado pessoal em nuvem e declaração obrigatória."
