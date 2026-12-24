@@ -20,6 +20,7 @@ import cache_traducao
 import checagens_texto
 import conferir_fichamento
 import revisao_portugues
+import tutor_ferramentas
 import tutor_prompt
 import tutor_sessoes
 import tutor_evidencias
@@ -588,6 +589,16 @@ def api_ponte_iot():
     return gerar_ponte_iot_api()
 
 
+@app.get("/tese/ferramentas")
+def api_ferramentas(consulta: str = ""):
+    if consulta.strip():
+        return {
+            "consulta": consulta.strip(),
+            "recomendadas": tutor_ferramentas.buscar_ferramentas_relevantes(consulta, max_itens=4),
+        }
+    return tutor_ferramentas.listar_catalogo()
+
+
 @app.post("/tese/dossie")
 def api_dossie(req: DossieReq):
     ideia = req.ideia_paragrafo.strip()
@@ -761,22 +772,29 @@ def _preparar_chamada_tutor(req: PreBancaReq) -> dict:
     ]
     avisos_extras: list[str] = []
     reaproveitou_sessao = False
-    if not trechos_iniciais and turnos_anteriores and req.auto_evidencias:
-        ultimo_turno = turnos_anteriores[-1]
-        novas_refs = _citacoes_ou_codigos(rascunho) - _citacoes_ou_codigos(ultimo_turno.get("rascunho", ""))
-        if not novas_refs:
-            reaproveitadas = _carregar_evidencias_salvas(ultimo_turno.get("evidencias", []))
-            if reaproveitadas:
-                trechos_usados = reaproveitadas
-                reaproveitou_sessao = True
-                avisos_extras.append(
-                    f"Reaproveitei {len(reaproveitadas)} evidência(s) desta sessão (0 GPU extra na busca)."
-                )
-    if not reaproveitou_sessao:
-        if req.auto_evidencias:
-            trechos_usados, avisos_extras = _buscar_evidencias_automaticas(rascunho, trechos_iniciais)
-        else:
-            trechos_usados = _enriquecer_trechos_com_caminho(trechos_iniciais)
+    contexto_ferramentas = ""
+    if modo == "ferramentas":
+        consulta_ferr = f"{req.capitulo} {rascunho} {req.resposta_aluno}".strip()
+        ferramentas_sel = tutor_ferramentas.buscar_ferramentas_relevantes(consulta_ferr, max_itens=4)
+        contexto_ferramentas = tutor_ferramentas.formatar_contexto_ferramentas(ferramentas_sel)
+        trechos_usados = _enriquecer_trechos_com_caminho(trechos_iniciais)
+    else:
+        if not trechos_iniciais and turnos_anteriores and req.auto_evidencias:
+            ultimo_turno = turnos_anteriores[-1]
+            novas_refs = _citacoes_ou_codigos(rascunho) - _citacoes_ou_codigos(ultimo_turno.get("rascunho", ""))
+            if not novas_refs:
+                reaproveitadas = _carregar_evidencias_salvas(ultimo_turno.get("evidencias", []))
+                if reaproveitadas:
+                    trechos_usados = reaproveitadas
+                    reaproveitou_sessao = True
+                    avisos_extras.append(
+                        f"Reaproveitei {len(reaproveitadas)} evidência(s) desta sessão (0 GPU extra na busca)."
+                    )
+        if not reaproveitou_sessao:
+            if req.auto_evidencias:
+                trechos_usados, avisos_extras = _buscar_evidencias_automaticas(rascunho, trechos_iniciais)
+            else:
+                trechos_usados = _enriquecer_trechos_com_caminho(trechos_iniciais)
 
     evidencias_selecionadas = []
     try:
@@ -792,6 +810,7 @@ def _preparar_chamada_tutor(req: PreBancaReq) -> dict:
             max_trechos=tutor_evidencias.MAX_EVIDENCIAS,
             evidencias_selecionadas=evidencias_selecionadas,
             avisos_evidencias=avisos_extras,
+            contexto_ferramentas=contexto_ferramentas,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
@@ -868,9 +887,12 @@ def api_pre_banca(req: PreBancaReq):
             "avaliacao": recusa,
         }
 
-    achados = _checar_texto(prep["rascunho"], usar_busca=False)
-    avisos.extend(achados["avisos"])
-    prompt_usuario = checagens_texto.anexar_ao_prompt(prep["prompt_sistema"], prep["prompt_usuario"], achados)
+    if prep["modo"] != "ferramentas":
+        achados = _checar_texto(prep["rascunho"], usar_busca=False)
+        avisos.extend(achados["avisos"])
+        prompt_usuario = checagens_texto.anexar_ao_prompt(prep["prompt_sistema"], prep["prompt_usuario"], achados)
+    else:
+        prompt_usuario = prep["prompt_usuario"]
 
     info = detectar_modelos_ollama()
     if not info["ollama_online"]:
@@ -983,9 +1005,12 @@ def api_pre_banca_stream(req: PreBancaReq):
 
         return StreamingResponse(gen_recusa(), media_type="text/event-stream")
 
-    achados = _checar_texto(prep["rascunho"], usar_busca=False)
-    avisos.extend(achados["avisos"])
-    prompt_usuario = checagens_texto.anexar_ao_prompt(prep["prompt_sistema"], prep["prompt_usuario"], achados)
+    if prep["modo"] != "ferramentas":
+        achados = _checar_texto(prep["rascunho"], usar_busca=False)
+        avisos.extend(achados["avisos"])
+        prompt_usuario = checagens_texto.anexar_ao_prompt(prep["prompt_sistema"], prep["prompt_usuario"], achados)
+    else:
+        prompt_usuario = prep["prompt_usuario"]
 
     info = detectar_modelos_ollama()
     if not info["ollama_online"]:

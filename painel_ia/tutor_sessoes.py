@@ -13,7 +13,7 @@ import sqlite3
 from datetime import datetime
 from pathlib import Path
 
-MODOS_VALIDOS = ("revisao", "roteiro", "banca")
+MODOS_VALIDOS = ("revisao", "roteiro", "banca", "ferramentas")
 
 
 def _agora_iso() -> str:

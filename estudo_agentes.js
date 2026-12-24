@@ -339,17 +339,19 @@
   setInterval(() => { if (!ligado && visivel()) conectar(); }, 10000);
   aoAbrir();
 
-  // Estudo mostra o painel do PC, o guia de leitura, o Ajudante do Tutor ou a leitura comentada.
+  // Estudo mostra o painel do PC, o guia de leitura, o Ajudante do Tutor, a leitura comentada ou o guia de ferramentas.
   // O registro de leituras fica em Metas, numa janela própria, para não atrapalhar o estudo.
   function ver(qual) {
-    const modo = ['guia', 'ajudante', 'comentada'].includes(qual) ? qual : 'painel';
+    const modo = ['guia', 'ajudante', 'comentada', 'ferramentas'].includes(qual) ? qual : 'painel';
     const elGuia = document.getElementById('estudoGuia');
     const elAjudante = document.getElementById('estudoAjudante');
     const elComentada = document.getElementById('estudoComentada');
+    const elFerramentas = document.getElementById('estudoFerramentas');
     const elPainel = document.getElementById('estudoPainel');
     if (elGuia) elGuia.hidden = modo !== 'guia';
     if (elAjudante) elAjudante.hidden = modo !== 'ajudante';
     if (elComentada) elComentada.hidden = modo !== 'comentada';
+    if (elFerramentas) elFerramentas.hidden = modo !== 'ferramentas';
     if (elPainel) elPainel.hidden = modo !== 'painel';
     document.querySelectorAll('[data-estudo-ver]').forEach((b) => {
       const on = b.dataset.estudoVer === modo;
@@ -359,6 +361,13 @@
     document.dispatchEvent(new CustomEvent('pandora:estudo-ver', { detail: modo }));
   }
   window.pandoraEstudoVer = ver;
+  window.pandoraAbrirFerramentas = (filtro) => {
+    if (window.pandoraIrPara) window.pandoraIrPara('tab-agentes');
+    ver('ferramentas');
+    if (filtro) document.dispatchEvent(new CustomEvent('pandora:ferramentas-filtrar', { detail: filtro }));
+    const alvo = document.getElementById('estudoFerramentas');
+    if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
   if (window.pandoraEstudoInicial) ver(window.pandoraEstudoInicial);   // veio por #tab-leitura
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-estudo-ver]');

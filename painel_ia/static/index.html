@@ -222,6 +222,7 @@
             <option value="revisao">Modo: Revisão em camadas</option>
             <option value="roteiro">Modo: Roteiro antes de escrever</option>
             <option value="banca">Modo: Arguição de banca</option>
+            <option value="ferramentas">Modo: Como e quando usar ferramentas</option>
           </select>
           <label class="chk-label" title="Busca automaticamente evidências no pandora_index.db além do dossiê anexado">
             <input id="chkAutoEvidencias" type="checkbox" checked /> Buscar evidências automaticamente
@@ -233,6 +234,13 @@
           </select>
           <input id="ideiaParagrafo" type="text" class="input-ideia" placeholder="Qual ideia/argumento você quer escrever agora?" />
           <button class="primary" onclick="montarDossie()">1. Montar Dossiê (bge-m3)</button>
+        </div>
+        <div id="atalhosFerramentas" class="actions" style="display:none; margin-top:6px;">
+          <span class="sub">Perguntas prontas:</span>
+          <button type="button" class="secondary" onclick="perguntarFerramenta('Como usar o Mendeley com o cofre Obsidian, Word e Overleaf?')">Mendeley + Overleaf</button>
+          <button type="button" class="secondary" onclick="perguntarFerramenta('Qual ferramenta usar em cada etapa da Revisão Sistemática PRISMA 2020 (PubMed, Scopus, Rayyan, Scite)?')">Revisão PRISMA + Rayyan</button>
+          <button type="button" class="secondary" onclick="perguntarFerramenta('Quais ferramentas usar agora no Artigo 3 (ultrassom da bexiga e adrenais): código, figuras e referências?')">Artigo 3 (US + figuras)</button>
+          <button type="button" class="secondary" onclick="perguntarFerramenta('Quando usar NotebookLM, Elicit, Scite e ResearchRabbit sem infringir a Portaria CAPES 494/2026?')">IA de apoio e integridade</button>
         </div>
         <textarea id="rascunhoTese" placeholder="Escreva aqui o seu parágrafo, com suas palavras. O Tutor aponta os erros e faz perguntas; ele não escreve por você."></textarea>
         <div class="actions mb-0">
@@ -311,16 +319,29 @@
     let sessaoAtualId = null;
     let ultimasEvidenciasUsadas = [];
 
+    function perguntarFerramenta(texto) {
+      const sel = document.getElementById('selModoTutor');
+      if (sel) sel.value = 'ferramentas';
+      atualizarPlaceholderModo();
+      const ta = document.getElementById('rascunhoTese');
+      if (ta) { ta.value = texto; ta.focus(); }
+    }
+
     function atualizarPlaceholderModo() {
       const modo = document.getElementById('selModoTutor').value;
       const ta = document.getElementById('rascunhoTese');
       const btn = document.getElementById('btnRevisarTutor');
+      const atalhos = document.getElementById('atalhosFerramentas');
+      if (atalhos) atalhos.style.display = modo === 'ferramentas' ? 'flex' : 'none';
       if (modo === 'roteiro') {
         ta.placeholder = 'Descreva aqui a ideia da seção ou do parágrafo que você quer planejar (objetivo, hipótese, ponto principal). O Tutor monta o roteiro e faz perguntas sem escrever o texto.';
         btn.textContent = '2. Montar Roteiro com o Tutor (GPU + Streaming)';
       } else if (modo === 'banca') {
         ta.placeholder = 'Cole o trecho, decisão metodológica ou resposta que você quer defender diante da banca de qualificação.';
         btn.textContent = '2. Simular Arguição de Banca (GPU + Streaming)';
+      } else if (modo === 'ferramentas') {
+        ta.placeholder = 'Conte em qual etapa da tese você está ou pergunte sobre uma ferramenta (ex.: "Como usar o Mendeley com o Overleaf?", "Quando usar Rayyan vs Scite?"). O Tutor mostra como e quando usar.';
+        btn.textContent = '2. Perguntar ao Tutor sobre Ferramentas (GPU + Streaming)';
       } else {
         ta.placeholder = 'Escreva aqui o seu parágrafo, com suas palavras. O Tutor aponta os erros e faz perguntas; ele não escreve por você.';
         btn.textContent = '2. Consultar Tutor (GPU + Streaming)';
@@ -1116,12 +1137,32 @@
       } catch (e) { saida.textContent = 'Erro: ' + e.message; }
     }
 
+    function aplicarParametrosUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const modo = params.get('modo');
+      const pergunta = params.get('pergunta');
+      if (modo || pergunta) {
+        const btnEscrever = document.querySelectorAll('.tab-btn')[1];
+        if (btnEscrever) abrirAba('escrever', btnEscrever);
+        const sel = document.getElementById('selModoTutor');
+        if (sel && modo && [...sel.options].some(o => o.value === modo)) {
+          sel.value = modo;
+          atualizarPlaceholderModo();
+        }
+        if (pergunta) {
+          const ta = document.getElementById('rascunhoTese');
+          if (ta) { ta.value = pergunta; ta.focus(); }
+        }
+      }
+    }
+
     carregarStatus();
     carregarCapitulos();
     carregarRegras();
     carregarFichamentos();
     carregarSessoesTutor();
     atualizarPlaceholderModo();
+    aplicarParametrosUrl();
   </script>
 </body>
 </html>

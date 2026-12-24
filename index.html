@@ -560,13 +560,14 @@
     <div class="tab-pane" id="tab-agentes" role="tabpanel">
       <div class="pn-toolbar"><div>
         <h3 class="card-title pn-m0">Estudo com agentes</h3>
-        <p class="pn-muted">Painel de estudo · Guia de leitura · Ajudante do Tutor · Leitura comentada (IA) · Registro de leituras.</p>
+        <p class="pn-muted">Painel de estudo · Guia de leitura · Ajudante do Tutor · Leitura comentada (IA) · Ferramentas de apoio.</p>
       </div>
       <div class="pn-actions pn-wrap" role="group" aria-label="O que mostrar no Estudo">
         <button class="pn-btn pn-btn-primary" type="button" data-estudo-ver="painel" aria-pressed="true">Painel de estudo</button>
         <button class="pn-btn" type="button" data-estudo-ver="guia" aria-pressed="false">Guia de leitura <span class="tab-badge" id="leituraCount">0</span></button>
         <button class="pn-btn" type="button" data-estudo-ver="ajudante" aria-pressed="false">Ajudante do Tutor (PDF) <span class="tab-badge" id="ajudanteCount">0</span></button>
         <button class="pn-btn" type="button" data-estudo-ver="comentada" aria-pressed="false">Leitura comentada (IA) <span class="tab-badge" id="comentadaCount">0</span></button>
+        <button class="pn-btn" type="button" data-estudo-ver="ferramentas" aria-pressed="false">Ferramentas de apoio <span class="tab-badge" id="ferramentasCount">0</span></button>
       </div></div>
       <div class="content-card pn-sec pn-sec-pink">
         <div class="pn-card-head"><h3 class="card-title">Cronômetro de foco</h3><span class="pn-muted" id="pomoCiclos">0 blocos concluídos hoje</span></div>
@@ -591,6 +592,10 @@
       <!-- Leitura comentada pela IA: impressão, pontos com página, como e onde usar — leitura_comentada.js -->
       <div id="estudoComentada" hidden>
         <div id="comentadaConteudo"></div>
+      </div>
+      <!-- Guia prático de ferramentas de apoio (como e quando usar) — ferramentas_guia.js -->
+      <div id="estudoFerramentas" hidden>
+        <div id="ferramentasConteudo"></div>
       </div>
       <div id="estudoPainel">
       <div id="agIaLocal"></div>
@@ -986,7 +991,7 @@
     </div>
   </div>
   <script src="dados_pdfs.js?v=e163cef735"></script>
-  <script src="dados_inventario.js?v=058cf58060"></script>
+  <script src="dados_inventario.js?v=78109a6288"></script>
   <!-- Modal editar etapa do Gantt -->
   <div class="pn-modal" id="modalGanttEditar" role="dialog" aria-modal="true" hidden>
     <div class="pn-modal-box">
@@ -1018,7 +1023,7 @@
 
   <script src="dados_estadoarte.js?v=20261212a"></script>
   <script src="dados_leitura.js?v=bf8cd34493"></script>
-  <script src="dados_fichamentos.js?v=daad8c2db1"></script>
+  <script src="dados_fichamentos.js?v=a4673ecc7e"></script>
   <script src="dados_estatisticas.js?v=20260928a"></script>
   <script src="dados_revisao.js?v=20260928a"></script>
   <script src="dados_leituras.js?v=f9e1e6d519"></script>
@@ -1029,8 +1034,9 @@
   <script src="leitura.js?v=20261219b" defer></script>
   <script src="fichamentos.js?v=20260928c" defer></script>
   <script src="dados_releituras.js?v=20261223k"></script>
-  <script src="estudo_agentes.js?v=20261222c" defer></script>
+  <script src="estudo_agentes.js?v=20261224a" defer></script>
   <script src="ajudante_tutor.js?v=20261219a" defer></script>
+  <script src="ferramentas_guia.js?v=20261224a" defer></script>
   <script src="dados_leitura_comentada.js?v=20261223c"></script>
   <script src="leitura_comentada.js?v=20261222b" defer></script>
   <script src="dados_traducoes.js?v=20261222e"></script>

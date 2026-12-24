@@ -2617,3 +2617,74 @@
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
+
+/* Guia de Ferramentas de Apoio (aba Estudo com agentes) */
+.fg-fluxo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.fg-etapa-btn {
+  text-align: left;
+  padding: 10px 12px;
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  background: var(--bg-glass-subtle);
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color .15s ease, background .15s ease;
+}
+
+.fg-etapa-btn strong {
+  font-size: .84rem;
+}
+
+.fg-etapa-btn span {
+  font-size: .75rem;
+  color: var(--text-muted);
+}
+
+.fg-etapa-btn:hover,
+.fg-etapa-btn.active {
+  border-color: var(--blue-primary);
+  background: rgba(37, 99, 235, .12);
+}
+
+.fg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.fg-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fg-details {
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 8px 12px;
+  background: var(--bg-glass-subtle);
+  margin: 4px 0;
+}
+
+.fg-details summary {
+  cursor: pointer;
+  font-size: .86rem;
+}
+
+.fg-passos {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 5px;
+  font-size: .85rem;
+}

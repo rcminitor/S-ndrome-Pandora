@@ -87,10 +87,19 @@ Responda exatamente nestas 5 seções, sem texto antes delas:
 4. **Objeções da banca** (2 a 3 perguntas difíceis que um avaliador real faria sobre método, amostra, clínica felina ou IA, explicando por que a banca cobraria isso).
 5. **Contra-pergunta e próxima ação** (1 pergunta central para o Romulo responder agora com suas próprias palavras e a única próxima ação)."""
 
+FORMATO_FERRAMENTAS = """Você está no modo **Guia de Ferramentas de Apoio** (ensinar como e quando usar as ferramentas científicas do projeto na tese do Romulo). Use apenas as fichas de ferramentas fornecidas e o contexto real do projeto; não invente menus, botões ou recursos não confirmados (use NÃO CONFIRMADO se algum detalhe não constar). Nunca escreva texto da qualificação, da tese ou dos artigos.
+Responda exatamente nestas 5 seções, sem texto antes delas:
+1. **Ferramentas recomendadas para este momento** (quais ferramentas usar agora e por quê, ligando à etapa real da tese: Qualificação 31/05/2027, Artigo 3 US bexiga/adrenais, Artigo 1 prontuários/classe latente, Artigo 2 ECG/VFC ou Revisão Sistemática PRISMA 2020).
+2. **Quando usar (e quando NÃO usar)** (momento certo no fluxo da pesquisa e como evitar duplicar trabalho com o cofre Obsidian ou com o Painel).
+3. **Como usar na prática (passo a passo)** (passos numerados e objetivos, começando pela primeira ação concreta).
+4. **Integração com o projeto Pandora e cuidados de integridade** (como ligar ao cofre Obsidian, arquivos .bib, Painel IA ou repositórios Git; alertas da Portaria CAPES nº 494/2026 e LGPD, incluindo registro em Notas/Registro de uso de IA.md quando houver IA).
+5. **Perguntas do Tutor e próxima ação** (até 2 perguntas diretas para confirmar o objetivo do Romulo e, no fim, 1 única próxima ação prática)."""
+
 FORMATOS_POR_MODO = {
     "revisao": FORMATO_RESPOSTA,
     "roteiro": FORMATO_ROTEIRO,
     "banca": FORMATO_BANCA,
+    "ferramentas": FORMATO_FERRAMENTAS,
 }
 
 # Sinais de conteúdo oculto ou de instrução para manipular avaliador ou sistema automático
@@ -325,6 +334,7 @@ def montar_prompt_pre_banca(
     max_trechos: int = MAX_TRECHOS,
     evidencias_selecionadas: list[dict] | None = None,
     avisos_evidencias: list[str] | None = None,
+    contexto_ferramentas: str = "",
 ) -> tuple[str, str, list[str]]:
     """Monta (prompt_sistema, prompt_usuario, avisos). Os avisos vão para a tela do Romulo.
 
@@ -399,21 +409,33 @@ def montar_prompt_pre_banca(
         )
 
     def montar_usuario(blocos_usados: list[str]) -> str:
-        evid = "\n".join(blocos_usados) or "(Nenhuma evidência anexada. Avalie português, estrutura e clareza, e marque como NÃO CONFIRMADO toda afirmação que precisa de fonte.)"
+        if modo_ok == "ferramentas":
+            evid_padrao = "(Sem trechos de PDF anexados; baseie a orientação prática nas fichas de ferramentas do projeto abaixo.)"
+        else:
+            evid_padrao = "(Nenhuma evidência anexada. Avalie português, estrutura e clareza, e marque como NÃO CONFIRMADO toda afirmação que precisa de fonte.)"
+        evid = "\n".join(blocos_usados) or evid_padrao
         if avisos_evidencias:
             cobertura, _ = _cortar("\n".join(avisos_evidencias), 2500)
             evid += ("\n\nLimites da recuperação automática (mantenha NÃO CONFIRMADO quando a obra citada "
                      "estiver ausente ou ambígua; outra fonte semelhante não confirma essa atribuição):\n" + cobertura)
+        bloco_ferramentas = ""
+        if contexto_ferramentas and contexto_ferramentas.strip():
+            ferr_curto, _ = _cortar(contexto_ferramentas, 4500)
+            bloco_ferramentas = f"\n\nFichas das ferramentas de apoio do projeto Pandora:\n{ferr_curto}"
         alertas = ""
         if alertas_integridade:
             alertas = ("\n\nAlertas de integridade conferidos no código (explique cada um na seção 4, "
                        "com o item da camada E):\n" + "\n".join(f"- {a}" for a in alertas_integridade))
-        rotulo_texto = "Ideia / plano do Romulo" if modo_ok == "roteiro" else "Texto escrito pelo Romulo"
+        rotulo_texto = (
+            "Dúvida ou etapa da pesquisa informada pelo Romulo"
+            if modo_ok == "ferramentas"
+            else ("Ideia / plano do Romulo" if modo_ok == "roteiro" else "Texto escrito pelo Romulo")
+        )
         return (
             f"Capítulo de contexto: {capitulo or 'Não especificado'}\n\n"
             f"{rotulo_texto}:\n\"\"\"\n{rascunho.strip()}\n\"\"\"\n\n"
             f"Evidências recuperadas do acervo:\n{evid}"
-            f"{alertas}{bloco_diff}{bloco_dialogo}\n\n{formato_saida}"
+            f"{bloco_ferramentas}{alertas}{bloco_diff}{bloco_dialogo}\n\n{formato_saida}"
         )
 
     usuario = montar_usuario(blocos)
