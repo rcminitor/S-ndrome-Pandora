@@ -200,10 +200,10 @@
 
   function renderIaLocal(dados, aviso) {
     if (!iaBox) return;
+    const msgAviso = aviso
+      ? `<p class="pn-muted" style="margin-bottom:12px;color:#b45309">${aviso}</p>`
+      : '';
     if (!dados) {
-      const msgAviso = aviso
-        ? `<p class="pn-muted" style="margin-bottom:12px;color:#b45309">${aviso}</p>`
-        : '';
       iaBox.innerHTML = `
         <div class="content-card" style="margin-bottom:18px">
           <div class="pn-card-head">
@@ -239,6 +239,7 @@
             <button class="pn-btn" id="agIaDesligar" type="button">Desligar</button>
           </div>
         </div>
+        ${msgAviso}
         <div id="agIaFrameWrap" hidden style="margin-top:12px">
           <div class="ag-frame-wrap">
             <iframe class="ag-frame" id="agIaFrame" title="Assistente de Estudo — Pesquisa em PDFs, Revisão de Texto e Conferência de Fichamentos" allow="local-network-access"></iframe>
@@ -307,16 +308,20 @@
   async function desligarIaLocal() {
     if (!iaBox) return;
     iaBox.innerHTML = '<div class="content-card" style="margin-bottom:18px"><p class="pn-muted" style="margin:0">Desligando Painel IA Local (porta 8000)…</p></div>';
+    let erro = '';
     try {
-      await fetch(URL_PAINEL + '/api/desligar-ia-local', {
+      const r = await fetch(URL_PAINEL + '/api/desligar-ia-local', {
         method: 'POST',
         targetAddressSpace: 'loopback',
       });
-    } catch (e) { /* servidor 8765 pode estar desligado */ }
+      if (!r.ok) erro = (await r.json().catch(() => ({}))).erro || '';
+    } catch (e) {
+      erro = 'O painel do computador (porta 8765) está desligado e não pôde desligar o assistente.';
+    }
     iaVerificado = false;
     const aindaAtivo = await pingIaLocal();
     if (aindaAtivo) {
-      renderIaLocal(aindaAtivo);
+      renderIaLocal(aindaAtivo, erro || 'O assistente continua ligado. Tente de novo ou use o arquivo "Desligar Painel IA.bat".');
     } else {
       renderIaLocal(null);
     }

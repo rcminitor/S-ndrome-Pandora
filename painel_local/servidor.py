@@ -26,11 +26,14 @@ Só aceita conexões do próprio computador (127.0.0.1).
 """
 from __future__ import annotations
 
+import os
 import shutil
+import signal
 import socket
 import subprocess
 import sys
 import threading
+import time
 import uuid
 import webbrowser
 from pathlib import Path
@@ -207,32 +210,54 @@ def _porta_ativa(porta: int) -> bool:
         return False
 
 
-def _encerrar_porta(porta: int) -> None:
+def _pids_na_porta(porta: int) -> set[int]:
+    """Processos que escutam na porta. O netstat responde em menos de 1 s; o Get-NetTCPConnection passava de 5 s."""
+    try:
+        saida = subprocess.run(
+            ["netstat", "-ano", "-p", "TCP"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            timeout=15,
+        ).stdout.decode("ascii", "ignore")
+    except (OSError, subprocess.TimeoutExpired):
+        return set()
+    pids = set()
+    for linha in saida.splitlines():
+        campos = linha.split()
+        # Quem escuta tem endereço externo 0.0.0.0:0; o nome do estado muda com o idioma do Windows.
+        if len(campos) >= 5 and campos[1].endswith(f":{porta}") and campos[2] == "0.0.0.0:0" and campos[-1].isdigit():
+            pids.add(int(campos[-1]))
+    return pids
+
+
+def _esperar_porta_fechar(porta: int, segundos: float = 5) -> bool:
+    limite = time.monotonic() + segundos
+    while _porta_ativa(porta):
+        if time.monotonic() >= limite:
+            return False
+        time.sleep(0.2)
+    return True
+
+
+def _encerrar_porta(porta: int) -> bool:
+    """Encerra quem escuta na porta e devolve True só se ela ficou livre."""
     global _IA_LOCAL_PROC
     if _IA_LOCAL_PROC is not None and _IA_LOCAL_PROC.poll() is None:
         try:
             _IA_LOCAL_PROC.terminate()
-        except OSError:
+            _IA_LOCAL_PROC.wait(timeout=5)
+        except (OSError, subprocess.TimeoutExpired):
             pass
     _IA_LOCAL_PROC = None
     if not _porta_ativa(porta):
-        return
-    try:
-        subprocess.run(
-            [
-                "powershell",
-                "-NoProfile",
-                "-Command",
-                f"Get-NetTCPConnection -LocalPort {porta} -State Listen -ErrorAction SilentlyContinue "
-                "| ForEach-Object { Stop-Process -Id $_.OwningProcess -Force -ErrorAction SilentlyContinue }",
-            ],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
-            timeout=5,
-        )
-    except Exception:
-        pass
+        return True
+    for pid in _pids_na_porta(porta):
+        try:
+            os.kill(pid, signal.SIGTERM)
+        except OSError:
+            pass
+    return _esperar_porta_fechar(porta)
 
 
 @app.post("/api/desligar")
@@ -248,7 +273,8 @@ def desligar():
 def desligar_ia_local():
     if request.remote_addr not in ("127.0.0.1", "::1"):
         abort(403)
-    _encerrar_porta(8000)
+    if not _encerrar_porta(8000):
+        return jsonify({"ok": False, "erro": "O Painel IA continua ligado: não foi possível encerrar o processo da porta 8000."}), 500
     return jsonify({"ok": True})
 
 
