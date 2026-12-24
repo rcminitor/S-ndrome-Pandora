@@ -36,12 +36,28 @@ ou chats externos. Sua execução real continua desautorizada.
 - `eventos.jsonl`: histórico de ações concluídas, com agente, modelo e data UTC.
 - `PONTE.md`: diagnóstico estático e limites da verificação.
 
-Somente um agente pode escrever o estado por vez. Antes de assumir trabalho,
-criar `responsavel.lock` com criação exclusiva (falhar se já existir), registrando
-agente, sessão e data. Não usar teste de existência seguido de gravação comum.
-Se o lock existir, parar a escrita e confirmar que o responsável liberou a tarefa;
-tempo decorrido não autoriza remover o lock. Este protocolo não é um bloqueio
-automático: qualquer futura automação deverá implementá-lo.
+Somente um agente pode escrever o estado, o cofre ou os dados do painel por vez.
+Antes de gravar, usar `scripts/trava_sessao.py`, que cria `responsavel.lock` de modo
+exclusivo na pasta principal, mesmo quando o comando roda num worktree:
+
+```powershell
+python scripts/trava_sessao.py verificar
+python scripts/trava_sessao.py assumir --agente "Claude Code" --tarefa "o que vai fazer"
+python scripts/trava_sessao.py liberar
+```
+
+- `verificar` mostra parada global, trava, outras sessões do Claude Code e, em cada
+  worktree, o que está sem commit e o que já está na main.
+- `assumir` recusa com parada global ou trava de outra sessão. Com outra sessão ativa,
+  só aceita depois de conferir o que ela faz: `--outra-sessao-conferida "o que ela faz"`.
+- `liberar` só apaga a trava da própria sessão. Usar ao terminar e antes de parar.
+- Codex e Antigravity devem informar `--sessao "nome-unico"` e só são vistos se
+  tiverem criado a trava.
+- Tempo decorrido não autoriza remover a trava. Se a sessão dona não existir mais,
+  pedir autorização ao Romulo.
+
+A trava só protege quem a consulta: os serviços do painel e o vigia do cofre ainda não
+a consultam.
 
 Após obter o lock, reler a versão do estado. Salvar arquivos de evidências e o
 registro do artigo antes de avançar a cobertura global. Gravar JSON em arquivo

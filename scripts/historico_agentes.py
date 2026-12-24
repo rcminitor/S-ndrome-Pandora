@@ -20,8 +20,9 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parent.parent
-CONT = RAIZ / "_local" / "continuidade"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from trava_sessao import CONTROLE as CONT  # noqa: E402  (pasta principal, mesmo num worktree)
+
 HISTORICO = CONT / "historico.jsonl"
 COFRE = Path(r"C:\Users\rcmin\OneDrive - IFCE\Síndrome de Pandora")
 REGISTRO_IA = COFRE / "Notas" / "Registro de uso de IA.md"

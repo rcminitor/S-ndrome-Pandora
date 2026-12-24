@@ -11,6 +11,7 @@ Objetivo: nenhum agente (Claude Code, Codex, Antigravity) trabalha cego em rela�
 | Registro de uso de IA (já existia) | `Notas/Registro de uso de IA.md` do cofre | qualquer agente | regra do cofre; fica visível ao Romulo |
 
 O histórico novo não usa lock nem toca em `estado.json`. Por isso não bloqueia ninguém.
+Rodado de um worktree, lê e grava na pasta principal do repositório.
 Os dois registros são gravados de uma vez só pelo `--cofre`.
 
 ## Uso

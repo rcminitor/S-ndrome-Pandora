@@ -8,11 +8,14 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import sys
 import uuid
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from trava_sessao import CONTROLE  # noqa: E402  (pasta principal, mesmo num worktree)
 
 
 AGENTES = ("claude_simulado", "codex_simulado")
-CONTROLE = Path(__file__).resolve().parents[1] / "_local" / "continuidade"
 
 
 def agora():
