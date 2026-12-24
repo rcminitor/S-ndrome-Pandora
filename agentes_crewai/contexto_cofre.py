@@ -122,19 +122,33 @@ def catalogo() -> str:
     return texto[:LIMITES["catalogo"]] + ("\n[catálogo cortado no limite]" if len(texto) > LIMITES["catalogo"] else "")
 
 
+def casador():
+    """Função (ref_texto, doi) → fonte ou None, com as fontes lidas uma vez só.
+
+    Use ao comparar muitas referências seguidas: fontes() confere a data de todas as notas a cada chamada.
+    """
+    lista = fontes()
+    titulos = [(f, _palavras(f["titulo"])) for f in lista]
+
+    def casar(ref_texto: str, doi: str = "") -> dict | None:
+        doi = (doi or "").lower()
+        if doi:
+            for f in lista:
+                if doi == f["doi"]:
+                    return f
+        ref_n = _n(ref_texto)
+        ref_p = _palavras(ref_texto)
+        for f, tit in titulos:
+            if len(tit) >= 3 and len(tit & ref_p) / len(tit) >= 0.8 and (not f["ano"].isdigit() or f["ano"] in ref_n):
+                return f
+        return None
+
+    return casar
+
+
 def no_acervo(ref_texto: str, doi: str = "") -> dict | None:
     """A referência citada já é uma fonte do cofre? Casa por DOI; senão, pelo título."""
-    doi = (doi or "").lower()
-    ref_n = _n(ref_texto)
-    ref_p = _palavras(ref_texto)
-    for f in fontes():
-        if doi and f["doi"] and doi == f["doi"]:
-            return f
-    for f in fontes():
-        tit = _palavras(f["titulo"])
-        if len(tit) >= 3 and len(tit & ref_p) / len(tit) >= 0.8 and (not f["ano"].isdigit() or f["ano"] in ref_n):
-            return f
-    return None
+    return casador()(ref_texto, doi)
 
 
 # ------------------------------------------------------------------ fichamentos

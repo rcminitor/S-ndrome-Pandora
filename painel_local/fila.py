@@ -54,14 +54,16 @@ def _mencoes(texto: str, fonte: dict) -> bool:
     if f"[[{fonte['stem']}" in texto:
         return True
     cod = fonte["codigo"]
-    return bool(cod) and re.search(rf"(?<![\w/])#{re.escape(cod)}(?![\w/])", texto) is not None
+    if not cod or f"#{cod}" not in texto:          # busca simples antes da regex, que é lenta em nota longa
+        return False
+    return re.search(rf"(?<![\w/])#{re.escape(cod)}(?![\w/])", texto) is not None
 
 
 class Fila:
-    def __init__(self, cofre, registro, tese: Path, pastas: dict[str, Path], casar=None):
+    def __init__(self, cofre, registro, tese: Path, pastas: dict[str, Path], casador=None):
         """pastas: {"ler": PARA_LER, "acervo": ACERVO, "lido": LIDO} — onde procurar PDFs e leituras.
-        casar(texto_ref, doi) → fonte do cofre ou None (contexto_cofre.no_acervo)."""
-        self.cofre, self.reg, self.tese, self.pastas, self.casar = cofre, registro, tese, pastas, casar
+        casador() → função (texto_ref, doi) → fonte do cofre ou None (contexto_cofre.casador)."""
+        self.cofre, self.reg, self.tese, self.pastas, self.casador = cofre, registro, tese, pastas, casador
 
     # ------------------------------------------------------------ sinais
     def _pdfs(self) -> dict[str, str]:
@@ -77,6 +79,10 @@ class Fila:
     def _citacoes(self, por_codigo: dict[str, dict]) -> dict[str, dict[str, set]]:
         """código → {"relevante": {artigos que citam nos trechos relevantes}, "lista": {só na lista}}."""
         cit: dict[str, dict[str, set]] = defaultdict(lambda: {"relevante": set(), "lista": set()})
+        try:
+            casar = self.casador() if self.casador else None
+        except Exception:
+            casar = None
         for rotulo in ("ler", "lido", "acervo"):
             raiz = self.pastas.get(rotulo)
             if not raiz or not raiz.exists():
@@ -93,9 +99,9 @@ class Fila:
                 for r in d.get("referencias", []):
                     m = re.match(r"#(\S+)", r.get("acervo") or "")
                     cod = m.group(1) if m else None
-                    if not cod and self.casar:
+                    if not cod and casar:
                         try:
-                            f = self.casar(r.get("texto", ""), r.get("doi", ""))
+                            f = casar(r.get("texto", ""), r.get("doi", ""))
                             cod = f["codigo"] if f else None
                         except Exception:
                             cod = None

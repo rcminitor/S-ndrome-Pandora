@@ -94,7 +94,7 @@ FICH = Fichamentos(RAIZ, BASE if COFRE.exists() else None)   # fichamentos do co
 REG.extras.append(("dados_fichamentos.js", FICH.escrever_site))
 LCOM = LeituraComentada(RAIZ, BASE if COFRE.exists() else None)   # leitura comentada pela IA → site
 REG.extras.append(("dados_leitura_comentada.js", LCOM.escrever_site))
-FILA = Fila(COFRE_OBJ, REG, TESE, {"ler": PARA_LER, "lido": LIDO, "acervo": ACERVO}, casar=contexto_cofre.no_acervo)
+FILA = Fila(COFRE_OBJ, REG, TESE, {"ler": PARA_LER, "lido": LIDO, "acervo": ACERVO}, casador=contexto_cofre.casador)
 
 
 RAST = Rastreio(COFRE_OBJ, TESE, BIBLIOTECA)
