@@ -2,6 +2,7 @@
 """Ferramentas determinísticas de auditoria, ABNT e ponte IoT/API para a tese."""
 
 import re
+import time
 from pathlib import Path
 
 from config import VAULT_DIR
@@ -11,6 +12,9 @@ FICHAMENTOS_DIR = VAULT_DIR / "Fichamentos"
 TESE_DIR = VAULT_DIR / "Notas" / "Tese"
 NOTAS_DIR = VAULT_DIR / "Notas"
 
+_CACHE_FONTES: dict = {"chave": None, "ts": 0.0, "dados": None}
+_CACHE_TTL_SEG = 30.0
+
 
 def _extrair_campo_yaml(texto: str, campo: str) -> str:
     m = re.search(rf"^{campo}:\s*\"?([^\r\n\"]+)\"?", texto, flags=re.MULTILINE)
@@ -18,11 +22,24 @@ def _extrair_campo_yaml(texto: str, campo: str) -> str:
 
 
 def carregar_fontes() -> dict[str, dict]:
-    """Lê todas as notas em Fontes/ e indexa por código (ex.: '51', 'S2', 'N33')."""
-    fontes: dict[str, dict] = {}
+    """Lê todas as notas em Fontes/ e indexa por código (ex.: '51', 'S2', 'N33'), com cache leve."""
     if not FONTES_DIR.exists():
-        return fontes
+        return {}
 
+    agora = time.monotonic()
+    try:
+        chave = (str(FONTES_DIR), FONTES_DIR.stat().st_mtime_ns)
+    except OSError:
+        chave = (str(FONTES_DIR), 0)
+
+    if (
+        _CACHE_FONTES["dados"] is not None
+        and _CACHE_FONTES["chave"] == chave
+        and (agora - _CACHE_FONTES["ts"]) < _CACHE_TTL_SEG
+    ):
+        return _CACHE_FONTES["dados"]
+
+    fontes: dict[str, dict] = {}
     for arq in sorted(FONTES_DIR.glob("*.md")):
         txt = arq.read_text(encoding="utf-8", errors="replace")
         codigo = _extrair_campo_yaml(txt, "codigo")
@@ -72,6 +89,9 @@ def carregar_fontes() -> dict[str, dict]:
             "pdf_rel": pdf_rel,
             "arquivo": arq.name,
         }
+    _CACHE_FONTES["chave"] = chave
+    _CACHE_FONTES["ts"] = agora
+    _CACHE_FONTES["dados"] = fontes
     return fontes
 
 

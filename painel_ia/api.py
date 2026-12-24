@@ -54,6 +54,48 @@ _index_estado = {
     "ultimo_resumo": None,
 }
 
+_busca_cache_lock = threading.Lock()
+_busca_cache = {
+    "chave": None,
+    "rows": None,
+    "matriz": None,
+}
+
+
+def _carregar_cache_busca():
+    """Carrega chunks e matriz de embeddings em memória, invalidando se o banco mudar."""
+    st = DB_PATH.stat()
+    chave = (str(DB_PATH), st.st_mtime_ns, st.st_size)
+    with _busca_cache_lock:
+        if _busca_cache["chave"] == chave and _busca_cache["rows"] is not None:
+            return _busca_cache["rows"], _busca_cache["matriz"]
+
+    conn = sqlite3.connect(str(DB_PATH))
+    rows = conn.execute(
+        """
+        SELECT c.id, d.arquivo, d.caminho_relativo, d.categoria, d.tokens_estimados,
+               c.pagina, c.texto, c.tokens_estimados, c.embedding
+        FROM chunks c
+        JOIN documentos d ON d.id = c.doc_id
+        """
+    ).fetchall()
+    conn.close()
+
+    matriz = np.vstack([np.frombuffer(r[8], dtype=np.float32) for r in rows]) if rows else None
+    rows_sem_blob = [r[:8] for r in rows]
+    with _busca_cache_lock:
+        _busca_cache["chave"] = chave
+        _busca_cache["rows"] = rows_sem_blob
+        _busca_cache["matriz"] = matriz
+    return rows_sem_blob, matriz
+
+
+def _invalidar_cache_busca():
+    with _busca_cache_lock:
+        _busca_cache["chave"] = None
+        _busca_cache["rows"] = None
+        _busca_cache["matriz"] = None
+
 
 class BuscaReq(BaseModel):
     pergunta: str
@@ -156,25 +198,20 @@ def _executar_busca(pergunta: str, top_k: int, categoria: str | None = None) -> 
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"Erro ao consultar bge-m3 no Ollama: {exc}")
 
-    conn = sqlite3.connect(str(DB_PATH))
-    sql = """
-        SELECT c.id, d.arquivo, d.caminho_relativo, d.categoria, d.tokens_estimados,
-               c.pagina, c.texto, c.tokens_estimados, c.embedding
-        FROM chunks c
-        JOIN documentos d ON d.id = c.doc_id
-    """
-    params = []
-    if categoria and categoria != "Todos":
-        sql += " WHERE d.categoria = ?"
-        params.append(categoria)
-
-    rows = conn.execute(sql, params).fetchall()
-    conn.close()
-
-    if not rows:
+    rows_all, matriz_all = _carregar_cache_busca()
+    if not rows_all or matriz_all is None:
         return {"resultados": [], "economia": {"tokens_trechos": 0, "tokens_originais": 0, "percentual": 0}}
 
-    matriz = np.vstack([np.frombuffer(r[8], dtype=np.float32) for r in rows])
+    if categoria and categoria != "Todos":
+        indices_cat = [i for i, r in enumerate(rows_all) if r[3] == categoria]
+        if not indices_cat:
+            return {"resultados": [], "economia": {"tokens_trechos": 0, "tokens_originais": 0, "percentual": 0}}
+        rows = [rows_all[i] for i in indices_cat]
+        matriz = matriz_all[indices_cat]
+    else:
+        rows = rows_all
+        matriz = matriz_all
+
     scores = matriz @ q_emb
     k = max(1, min(top_k, len(rows)))
     top_idx = np.argsort(scores)[::-1][:k]
@@ -331,6 +368,7 @@ def iniciar_indexacao():
                 )
                 _index_estado["ultimo_resumo"] = resumo
                 _index_estado["ultima_mensagem"] = "Indexação concluída."
+                _invalidar_cache_busca()
             except Exception as exc:
                 _index_estado["ultima_mensagem"] = f"Erro: {exc}"
             finally:
@@ -395,7 +433,7 @@ def estudar(req: EstudarReq):
                 "model": info["llm_modelo"],
                 "stream": False,
                 "think": False,
-                "keep_alive": "2m",
+                "keep_alive": "15m",
                 "messages": [
                     {"role": "system", "content": prompt_sistema},
                     {"role": "user", "content": prompt_usuario},
@@ -410,6 +448,95 @@ def estudar(req: EstudarReq):
         return {"modelo": info["llm_modelo"], "resposta": resp.json()["message"]["content"]}
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"Erro ao consultar {info['llm_modelo']}: {exc}")
+
+
+@app.post("/estudar/stream")
+def estudar_stream(req: EstudarReq):
+    """Versão em streaming (SSE) do resumo de trechos da busca."""
+    if not req.trechos:
+        raise HTTPException(status_code=400, detail="Selecione ao menos um trecho.")
+
+    info = detectar_modelos_ollama()
+    if not info["ollama_online"]:
+        raise HTTPException(status_code=503, detail="Ollama não está respondendo em 127.0.0.1:11434.")
+
+    blocos = [f"### Trecho {i} — [{t.arquivo} | p. {t.pagina}]\n{t.texto}" for i, t in enumerate(req.trechos, start=1)]
+    contexto = "\n\n".join(blocos)
+
+    instrucoes = {
+        "sintese": (
+            "Responda à pergunta do pesquisador usando EXCLUSIVAMENTE os trechos fornecidos. "
+            "Cite sempre [arquivo | p. X] após cada afirmação. Se algum dado não constar nos trechos, escreva NÃO CONFIRMADO."
+        ),
+        "mapa": (
+            "Crie um mapa de leitura objetivo dizendo em qual arquivo e página o pesquisador deve conferir cada aspecto "
+            "(problema, método, amostra, resultados) com base nos trechos abaixo. Nunca invente páginas ou números."
+        ),
+        "pre_fichamento": (
+            "Monte um rascunho de pré-fichamento em tópicos (Objetivo, Método, Amostra, Achados principais, Citações literais) "
+            "usando apenas os trechos abaixo. Marque qualquer campo ausente como NÃO CONFIRMADO e preserve [arquivo | p. X]."
+        ),
+    }
+
+    if PROMPT_SISTEMA_PATH.exists():
+        prompt_sistema = PROMPT_SISTEMA_PATH.read_text(encoding="utf-8").strip()
+    else:
+        prompt_sistema = (
+            "Você é um assistente acadêmico local para a tese sobre Síndrome de Pandora em felinos. "
+            "Responda em português. Use APENAS os trechos recuperados; se não constar, diga Não consta na base."
+        )
+    prompt_usuario = (
+        f"Pergunta/Foco: {req.pergunta}\n\n"
+        f"Tarefa: {instrucoes.get(req.modo, instrucoes['sintese'])}\n\n"
+        f"Trechos recuperados:\n{contexto}"
+    )
+
+    def gerar():
+        yield _sse("meta", {"modelo": info["llm_modelo"]})
+        partes: list[str] = []
+        try:
+            with reservar("tutor (estudar stream)", GRANDE):
+                with requests.post(
+                    f"{OLLAMA_URL}/api/chat",
+                    json={
+                        "model": info["llm_modelo"],
+                        "stream": True,
+                        "think": False,
+                        "keep_alive": "15m",
+                        "messages": [
+                            {"role": "system", "content": prompt_sistema},
+                            {"role": "user", "content": prompt_usuario},
+                        ],
+                        "options": {"temperature": 0.1, "num_ctx": 8192},
+                    },
+                    stream=True,
+                    timeout=180,
+                ) as resp:
+                    resp.raise_for_status()
+                    for linha in resp.iter_lines(decode_unicode=True):
+                        if not linha:
+                            continue
+                        try:
+                            obj = json.loads(linha)
+                        except json.JSONDecodeError:
+                            continue
+                        pedaco = (obj.get("message") or {}).get("content", "")
+                        if pedaco:
+                            partes.append(pedaco)
+                            yield _sse("chunk", {"texto": pedaco})
+                        if obj.get("done"):
+                            break
+            tutor_prompt.registrar_uso(VAULT_DIR, acao=f"Estudo ({req.modo})", resultado="Apoio à leitura do acervo",
+                                       modelo=info["llm_modelo"], palavras=len(req.pergunta.split()))
+            yield _sse("done", {"modelo": info["llm_modelo"], "resposta": "".join(partes)})
+        except Exception as exc:
+            yield _sse("error", {"detail": f"Erro ao consultar {info['llm_modelo']}: {exc}"})
+
+    return StreamingResponse(
+        gerar(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
 
 
 def _buscar_trechos_do_artigo(arquivo: str, codigo: str, titulo: str, foco: str, top_k: int = 4) -> list[dict]:
@@ -530,7 +657,7 @@ def api_ajudante_estudo(req: AjudanteEstudoReq):
                 "model": info["llm_modelo"],
                 "stream": False,
                 "think": False,
-                "keep_alive": "2m",
+                "keep_alive": "15m",
                 "messages": [
                     {"role": "system", "content": prompt_sistema},
                     {"role": "user", "content": prompt_usuario},
@@ -837,7 +964,7 @@ def _leitura_argumento(info: dict, prep: dict) -> str:
         resp = requests.post(
             f"{OLLAMA_URL}/api/chat",
             json={
-                "model": info["llm_modelo"], "stream": False, "think": False, "keep_alive": "2m",
+                "model": info["llm_modelo"], "stream": False, "think": False, "keep_alive": "15m",
                 "messages": [{"role": "system", "content": sistema}, {"role": "user", "content": usuario}],
                 "options": {"temperature": 0.2, "num_ctx": tutor_prompt.NUM_CTX,
                             "num_predict": tutor_prompt.NUM_PREDICT_ARGUMENTO},
@@ -906,7 +1033,7 @@ def api_pre_banca(req: PreBancaReq):
                 "model": info["llm_modelo"],
                 "stream": False,
                 "think": False,
-                "keep_alive": "2m",
+                "keep_alive": "15m",
                 "messages": [
                     {"role": "system", "content": prep["prompt_sistema"]},
                     {"role": "user", "content": prompt_usuario},
@@ -1035,7 +1162,7 @@ def api_pre_banca_stream(req: PreBancaReq):
                         "model": info["llm_modelo"],
                         "stream": True,
                         "think": False,
-                        "keep_alive": "2m",
+                        "keep_alive": "15m",
                         "messages": [
                             {"role": "system", "content": prep["prompt_sistema"]},
                             {"role": "user", "content": prompt_usuario},

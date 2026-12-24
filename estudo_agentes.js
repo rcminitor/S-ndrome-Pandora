@@ -207,15 +207,15 @@
       iaBox.innerHTML = `
         <div class="content-card" style="margin-bottom:18px">
           <div class="pn-card-head">
-            <h3 class="card-title">Painel IA Local (Busca Semântica · Tutor Socrático · Auditoria ABNT)</h3>
-            <span class="pn-muted">porta 8000 · desligado</span>
+            <h3 class="card-title">Assistente de Estudo (IA)</h3>
+            <span class="pn-muted">desligado</span>
           </div>
-          <p class="pn-muted" style="margin-bottom:12px">Para usar a busca bilíngue (<code>bge-m3</code>), o Tutor Socrático e a auditoria da tese direto do seu PC, ligue o servidor local abaixo (ou execute <code>Iniciar painel.bat</code>, que liga os dois painéis).</p>
+          <p class="pn-muted" style="margin-bottom:12px">Ligue o assistente para pesquisar nos seus PDFs, revisar seus textos e conferir fichamentos direto no seu computador.</p>
           ${msgAviso}
           <div class="pn-actions">
-            <button class="pn-btn pn-btn-primary" id="agIaLigar" type="button">Ligar Painel IA</button>
-            <button class="pn-btn" id="agIaTentar" type="button">Verificar Painel IA</button>
-            <a class="pn-btn" href="${URL_IA_LOCAL}" target="_blank" rel="noopener">Abrir Painel IA ↗</a>
+            <button class="pn-btn pn-btn-primary" id="agIaLigar" type="button">Ligar assistente</button>
+            <button class="pn-btn" id="agIaTentar" type="button">Verificar novamente</button>
+            <a class="pn-btn" href="${URL_IA_LOCAL}" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
           </div>
         </div>`;
       const btnLigar = document.getElementById('agIaLigar');
@@ -226,25 +226,22 @@
     }
 
     const ind = dados.indice || {};
-    const ol = dados.ollama || {};
     const docs = Number(ind.documentos || 0);
-    const chunks = Number(ind.chunks || 0);
-    const modelo = ol.llm_modelo ? ` · ${ol.llm_modelo}` : '';
     iaBox.innerHTML = `
       <div class="content-card" style="margin-bottom:18px">
         <div class="pn-toolbar" style="margin-bottom:8px;align-items:center">
           <div>
-            <span class="ag-status"><span class="ag-status-dot"></span>Painel IA Local conectado (${docs} docs · ${chunks} trechos${modelo})</span>
+            <span class="ag-status"><span class="ag-status-dot"></span>Assistente de Estudo pronto (${docs} documentos na biblioteca)</span>
           </div>
           <div class="pn-actions">
-            <button class="pn-btn" id="agIaEmbutir" type="button">Abrir aqui na aba</button>
-            <a class="pn-btn pn-btn-primary" href="${URL_IA_LOCAL}" target="_blank" rel="noopener">Abrir Painel IA em tela cheia ↗</a>
-            <button class="pn-btn" id="agIaDesligar" type="button">Desligar Painel IA</button>
+            <button class="pn-btn" id="agIaEmbutir" type="button">Abrir aqui na página</button>
+            <a class="pn-btn pn-btn-primary" href="${URL_IA_LOCAL}" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
+            <button class="pn-btn" id="agIaDesligar" type="button">Desligar</button>
           </div>
         </div>
         <div id="agIaFrameWrap" hidden style="margin-top:12px">
           <div class="ag-frame-wrap">
-            <iframe class="ag-frame" id="agIaFrame" title="Painel IA Local — Busca Semântica, Tutor Socrático e Auditoria ABNT" allow="local-network-access"></iframe>
+            <iframe class="ag-frame" id="agIaFrame" title="Assistente de Estudo — Pesquisa em PDFs, Revisão de Texto e Conferência de Fichamentos" allow="local-network-access"></iframe>
           </div>
         </div>
       </div>`;
@@ -259,11 +256,11 @@
         const aberto = !wrap.hidden;
         if (aberto) {
           wrap.hidden = true;
-          btnEmbutir.textContent = 'Abrir aqui na aba';
+          btnEmbutir.textContent = 'Abrir aqui na página';
         } else {
           if (!frame.src) frame.src = URL_IA_LOCAL;
           wrap.hidden = false;
-          btnEmbutir.textContent = 'Ocultar painel embutido';
+          btnEmbutir.textContent = 'Fechar visualização aqui';
         }
       };
     }
@@ -271,7 +268,7 @@
 
   async function conectarIaLocal() {
     if (!iaBox) return;
-    iaBox.innerHTML = '<div class="content-card" style="margin-bottom:18px"><p class="pn-muted" style="margin:0">Verificando Painel IA Local (porta 8000)…</p></div>';
+    iaBox.innerHTML = '<div class="content-card" style="margin-bottom:18px"><p class="pn-muted" style="margin:0">Verificando Assistente de Estudo…</p></div>';
     const dados = await pingIaLocal();
     iaVerificado = Boolean(dados);
     renderIaLocal(dados);

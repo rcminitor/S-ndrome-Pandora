@@ -3,337 +3,901 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pandora — Estudo & Tese Local (GPU)</title>
+  <title>Assistente de Estudo — Síndrome de Pandora</title>
   <link rel="icon" href="/favicon.ico" />
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --green: #22c55e;
-      --amber: #f59e0b;
-      --red: #ef4444;
+      color-scheme: light;
+      --bg: #f7f5f0;
+      --card: #ffffff;
+      --surface-soft: #f6f3ec;
+      --surface-hover: #efeae0;
+      --border: #e2ddd2;
+      --border-strong: #cfc8b9;
+      --text: #1c1917;
+      --muted: #6b645a;
+      --accent: #4338ca;
+      --accent-hover: #3730a3;
+      --accent-soft: #eef0ff;
+      --accent-border: #c7d2fe;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --green-border: #bbf7d0;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --purple: #7e22ce;
+      --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.05);
+      --shadow-md: 0 6px 20px -10px rgba(28, 25, 23, 0.14);
+      --radius: 14px;
+      --radius-sm: 10px;
     }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #12141a;
+      --card: #1a1d25;
+      --surface-soft: #20242e;
+      --surface-hover: #272c38;
+      --border: #2c313d;
+      --border-strong: #3b4150;
+      --text: #f3f1ec;
+      --muted: #a9a398;
+      --accent: #818cf8;
+      --accent-hover: #6366f1;
+      --accent-soft: #232845;
+      --accent-border: #373f6e;
+      --green: #4ade80;
+      --green-bg: #12261b;
+      --green-border: #1e462f;
+      --amber: #fbbf24;
+      --amber-bg: #2a2214;
+      --amber-border: #5c4516;
+      --red: #f87171;
+      --red-bg: #2c1618;
+      --red-border: #5e2328;
+      --purple: #c084fc;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px -10px rgba(0, 0, 0, 0.45);
+    }
+
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
+      font-size: 15px;
     }
-    .container { max-width: 1180px; margin: 0 auto; padding: 20px; }
-    header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 20px 18px 40px; }
+
+    /* Cabeçalho limpo */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
     }
-    h1 { margin: 0; font-size: 1.35rem; }
-    .sub { color: var(--muted); font-size: 0.9rem; }
-    .status-bar {
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0;
-      padding: 10px 12px; background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    .brand h1 {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Status simples */
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
       font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
     }
-    .pill {
-      padding: 4px 10px; border-radius: 999px; background: #0f172a; border: 1px solid var(--border);
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
     }
-    .ok { color: var(--green); border-color: #14532d; }
-    .warn { color: var(--amber); border-color: #78350f; }
-    .err { color: var(--red); border-color: #7f1d1d; }
-    .tabs {
-      display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0;
-      border-bottom: 1px solid var(--border); padding-bottom: 10px;
+    .status-chip.ok { border-color: var(--green-border); background: var(--green-bg); color: var(--green); }
+    .status-chip.ok .status-dot { background: var(--green); }
+    .status-chip.warn { border-color: var(--amber-border); background: var(--amber-bg); color: var(--amber); }
+    .status-chip.warn .status-dot { background: var(--amber); }
+    .status-chip.err { border-color: var(--red-border); background: var(--red-bg); color: var(--red); }
+    .status-chip.err .status-dot { background: var(--red); }
+
+    /* Navegação principal por tarefa */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
     }
+    @media (max-width: 820px) { .nav-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .nav-grid { grid-template-columns: 1fr; } }
+
     .tab-btn {
-      background: var(--card); color: var(--muted); border: 1px solid var(--border);
-      padding: 9px 16px; border-radius: 8px; cursor: pointer; font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      text-align: left;
+      background: var(--card);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s, transform 0.1s;
+      box-shadow: var(--shadow-sm);
     }
-    .tab-btn.active { background: #0284c7; border-color: #0284c7; color: #fff; }
+    .tab-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-soft);
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: var(--shadow-md);
+    }
+    .tab-btn .tab-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn .tab-desc {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    .tab-btn.active .tab-desc { color: rgba(255, 255, 255, 0.88); }
+
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
-    .search-box {
-      display: grid; grid-template-columns: 1fr auto auto auto; gap: 10px; margin: 14px 0;
-    }
-    @media (max-width: 760px) { .search-box { grid-template-columns: 1fr; } }
-    input, select, button, textarea {
-      background: var(--card); color: var(--text); border: 1px solid var(--border);
-      border-radius: 8px; padding: 10px 12px; font-size: 0.94rem; font-family: inherit;
-    }
-    textarea { width: 100%; min-height: 180px; resize: vertical; }
-    button { cursor: pointer; font-weight: 600; }
-    button.primary { background: #0284c7; border-color: #0284c7; color: #fff; }
-    button.primary:hover { background: #0369a1; }
-    button.secondary:hover { border-color: var(--accent); }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .actions {
-      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0;
-    }
-    .economy { margin-left: auto; font-size: 0.9rem; color: var(--green); font-weight: 600; }
-    .grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; align-items: start; }
-    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+    /* Cartões e tipografia */
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
-      margin-bottom: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-soft {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
     }
     .card-head {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      margin-bottom: 8px; font-size: 0.88rem; color: var(--accent);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.94rem;
     }
-    .snippet { font-size: 0.91rem; white-space: pre-wrap; color: var(--text); }
-    .snippet .tabela { display: block; font-family: Consolas, monospace; font-size: 0.8rem; white-space: pre; overflow-x: auto; margin: 6px 0; }
-    .llm-output {
-      white-space: pre-wrap; font-size: 0.92rem; background: #0b1220;
-      padding: 14px; border-radius: 8px; border: 1px solid var(--border); min-height: 220px;
+    .card-head strong { color: var(--text); font-size: 1rem; }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      margin-right: 6px;
+      flex-shrink: 0;
     }
-    ul { padding-left: 18px; margin: 6px 0; }
-    .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.8rem; margin-right: 6px; }
-    .chk-label { display: flex; align-items: center; gap: 6px; font-size: 0.9rem; }
+    .section-title {
+      display: flex;
+      align-items: center;
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+      font-weight: 700;
+    }
+    .sub { color: var(--muted); font-size: 0.88rem; }
+    .help-text { color: var(--muted); font-size: 0.86rem; margin: 0 0 12px; }
+
+    /* Controles e botões */
+    input[type="text"], select, textarea {
+      background: var(--card);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input[type="text"]:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    textarea { width: 100%; min-height: 150px; resize: vertical; line-height: 1.55; }
+
+    button {
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s, transform 0.05s;
+    }
+    button:hover:not(:disabled) {
+      background: var(--surface-soft);
+      border-color: var(--border-strong);
+    }
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    button.primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    button.secondary {
+      background: var(--card);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    button.ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+      padding: 7px 10px;
+      font-size: 0.85rem;
+    }
+    button.ghost:hover:not(:disabled) {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+    button.btn-sm {
+      padding: 6px 11px;
+      font-size: 0.84rem;
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 12px 0;
+    }
     .mt-0 { margin-top: 0; }
     .mb-0 { margin-bottom: 0; }
-    .flex-1 { flex: 1; }
-    .input-ideia { flex: 1; min-width: 260px; }
-    .tutor-reply-row { margin-top: 10px; display: flex; gap: 8px; }
-    .sessao-bar {
-      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-      padding: 10px 12px; margin-bottom: 12px;
-      background: #0b1220; border: 1px solid var(--border); border-radius: 8px;
+    .flex-1 { flex: 1; min-width: 200px; }
+
+    /* Busca principal */
+    .search-hero {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
     }
+    @media (max-width: 640px) { .search-hero { flex-direction: column; } }
+    .search-hero input {
+      flex: 1;
+      font-size: 1rem;
+      padding: 12px 15px;
+    }
+    .search-hero button { padding: 12px 22px; font-size: 0.98rem; }
+
+    /* Chips de exemplos clicáveis */
+    .chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .chip-btn {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .chip-btn:hover:not(:disabled) {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    /* Seletor visual de modo do Tutor */
+    .modo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 780px) { .modo-grid { grid-template-columns: repeat(2, 1fr); } }
+    .modo-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+    }
+    .modo-card:hover { border-color: var(--accent); }
+    .modo-card.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .modo-card strong { font-size: 0.9rem; }
+    .modo-card span { font-size: 0.78rem; color: var(--muted); font-weight: 400; }
+    .modo-card.active span { color: var(--text); }
+
+    /* Layout em duas colunas */
+    .grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+
+    /* Área de saída / respostas */
+    .llm-output {
+      white-space: pre-wrap;
+      font-size: 0.93rem;
+      background: var(--surface-soft);
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      min-height: 120px;
+      color: var(--text);
+    }
+    .snippet { font-size: 0.92rem; white-space: pre-wrap; color: var(--text); }
+    .snippet .tabela {
+      display: block;
+      font-family: Consolas, monospace;
+      font-size: 0.8rem;
+      white-space: pre;
+      overflow-x: auto;
+      margin: 6px 0;
+      padding: 8px;
+      background: var(--surface-soft);
+      border-radius: 6px;
+    }
+
+    /* Detalhes recolhíveis (opções avançadas) */
+    details.avancado {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      margin-top: 10px;
+    }
+    details.avancado summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--muted);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.avancado summary::-webkit-details-marker { display: none; }
+    details.avancado summary::after { content: '▾'; font-size: 0.9rem; }
+    details.avancado[open] summary::after { content: '▴'; }
+    details.avancado[open] summary { color: var(--text); margin-bottom: 10px; }
+
+    /* Cartões de resposta do Tutor */
     .tutor-cards { display: flex; flex-direction: column; gap: 10px; white-space: normal; }
     .tutor-sec-card {
-      background: #0f172a; border: 1px solid var(--border); border-left: 3px solid var(--accent);
-      border-radius: 8px; padding: 10px 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
     }
-    .tutor-sec-card.sec-warn { border-left-color: var(--amber); }
-    .tutor-sec-card.sec-ok { border-left-color: var(--green); }
-    .tutor-sec-card.sec-banca { border-left-color: #a855f7; }
+    .tutor-sec-card.sec-warn { border-left-color: var(--amber); background: var(--amber-bg); }
+    .tutor-sec-card.sec-ok { border-left-color: var(--green); background: var(--green-bg); }
+    .tutor-sec-card.sec-banca { border-left-color: var(--purple); }
     .tutor-sec-title {
-      font-weight: 700; color: var(--accent); margin-bottom: 6px; font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+      font-size: 0.94rem;
     }
-    .tutor-sec-body { font-size: 0.9rem; white-space: pre-wrap; }
+    .tutor-sec-body { font-size: 0.92rem; white-space: pre-wrap; }
     .tutor-check-item {
-      display: flex; align-items: flex-start; gap: 8px; margin: 4px 0; cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 5px 0;
+      cursor: pointer;
     }
-    .tutor-check-item input[type="checkbox"] { margin-top: 4px; padding: 0; }
+    .tutor-check-item input[type="checkbox"] { margin-top: 4px; padding: 0; accent-color: var(--accent); }
     .tutor-check-item.feito span { text-decoration: line-through; color: var(--muted); }
     div.tutor-check-item { cursor: default; }
-    .tutor-progresso { font-size: 0.85rem; color: var(--amber); margin: 8px 0; }
+    .tutor-progresso { font-size: 0.86rem; font-weight: 600; color: var(--amber); margin: 0 0 10px; }
     .tutor-progresso.completo { color: var(--green); }
+    .tutor-reply-row { margin-top: 12px; display: flex; gap: 8px; }
+
     .pdf-cite-link {
-      display: inline-block; padding: 1px 6px; border-radius: 5px;
-      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35);
-      color: var(--accent); text-decoration: none; font-size: 0.84rem; font-weight: 600;
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.83rem;
+      font-weight: 600;
     }
-    .pdf-cite-link:hover { background: rgba(56, 189, 248, 0.25); }
+    .pdf-cite-link:hover { filter: brightness(0.96); text-decoration: underline; }
+
     .diff-box {
-      background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.3);
-      border-radius: 8px; padding: 8px 10px; margin-bottom: 10px;
-      font-size: 0.84rem; white-space: pre-wrap; color: #bbf7d0;
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+      color: var(--green);
     }
     .aviso-box {
-      background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.35);
-      border-radius: 8px; padding: 8px 10px; margin-bottom: 10px;
-      font-size: 0.84rem; white-space: pre-wrap; color: #fde68a;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      font-size: 0.86rem;
+      white-space: pre-wrap;
+      color: var(--amber);
     }
     .evid-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .turno-hist-item {
-      border-top: 1px solid var(--border); padding: 8px 0; font-size: 0.84rem;
+    .turno-hist-item { border-top: 1px solid var(--border); padding: 8px 0; font-size: 0.85rem; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; margin-right: 6px; }
+    .badge.ok { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
+    .badge.warn { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+    .chk-label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem; cursor: pointer; }
+    .chk-label input { accent-color: var(--accent); }
+    .err { color: var(--red); }
+    .warn-text { color: var(--amber); }
+    .ok-text { color: var(--green); }
+    ul { padding-left: 18px; margin: 6px 0; }
+    .hidden { display: none !important; }
+
+    /* Toast discreto de confirmação */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Caixa de resultado da busca */
+    .res-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .res-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .res-title {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .res-title input { margin-top: 3px; accent-color: var(--accent); }
+    .res-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.83rem;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <div>
-        <h1>Síndrome de Pandora — Estudo & Copiloto de Tese (GPU)</h1>
-        <div class="sub"><strong>bge-m3</strong> + <strong>qwen3:14b</strong> + Auditoria de Citações e ABNT</div>
+    <!-- TOPO SIMPLES -->
+    <header class="topbar">
+      <div class="brand">
+        <h1>Assistente de Estudo — Síndrome de Pandora</h1>
+        <p>Pesquise nos seus artigos, revise seu texto e confira fichamentos em um só lugar.</p>
       </div>
-      <button id="btnIndexar" class="secondary" onclick="atualizarIndice()">Atualizar Índice</button>
+      <div class="topbar-right">
+        <span id="statusResumo" class="status-chip"><span class="status-dot"></span>Verificando...</span>
+        <button id="btnIndexar" class="secondary btn-sm" type="button" onclick="atualizarIndice()" title="Atualiza a busca com PDFs ou fichamentos novos">Atualizar biblioteca</button>
+        <button id="btnTema" class="ghost" type="button" onclick="alternarTema()" title="Alternar entre tema claro e escuro">🌙 Escuro</button>
+      </div>
     </header>
 
-    <div class="status-bar" id="statusBar">Carregando status...</div>
+    <!-- NAVEGAÇÃO POR TAREFA -->
+    <nav class="nav-grid" aria-label="Escolha o que deseja fazer">
+      <button class="tab-btn active" data-aba="busca" type="button" onclick="abrirAba('busca', this)">
+        <span class="tab-title">🔍 Pesquisar nos PDFs</span>
+        <span class="tab-desc">Ache trechos, páginas e resumos nos artigos</span>
+      </button>
+      <button class="tab-btn" data-aba="escrever" type="button" onclick="abrirAba('escrever', this)">
+        <span class="tab-title">✍️ Revisar meu texto</span>
+        <span class="tab-desc">Dicas de português, banca e referências</span>
+      </button>
+      <button class="tab-btn" data-aba="fichamento" type="button" onclick="abrirAba('fichamento', this)">
+        <span class="tab-title">✅ Conferir fichamento</span>
+        <span class="tab-desc">Cheque citações e páginas no PDF original</span>
+      </button>
+      <button class="tab-btn" data-aba="auditoria" type="button" onclick="abrirAba('auditoria', this)">
+        <span class="tab-title">📚 Referências ABNT</span>
+        <span class="tab-desc">Audite capítulos e copie a lista ABNT</span>
+      </button>
+    </nav>
 
-    <div class="tabs">
-      <button class="tab-btn active" onclick="abrirAba('busca', this)">1. Busca & Estudo</button>
-      <button class="tab-btn" onclick="abrirAba('escrever', this)">2. Escrever Tese (Dossiê + Pré-Banca)</button>
-      <button class="tab-btn" onclick="abrirAba('auditoria', this)">3. Auditoria, ABNT & Ponte IoT/API</button>
-      <button class="tab-btn" onclick="abrirAba('fichamento', this)">4. Conferir Fichamento</button>
-    </div>
-
-    <!-- ABA 1: BUSCA E ESTUDO -->
-    <div id="aba-busca" class="tab-pane active">
-      <div class="search-box">
-        <input id="pergunta" type="text" placeholder="Pergunte em português (ex.: efeito do enriquecimento ambiental no cortisol)..." onkeydown="if(event.key==='Enter') buscar()" />
-        <select id="categoria" title="Filtrar por categoria" aria-label="Filtrar por categoria">
-          <option value="Todos">Todos</option>
-          <option value="PDF">PDFs</option>
-          <option value="Fichamento">Fichamentos</option>
-          <option value="Nota">Notas</option>
-        </select>
-        <select id="topK" title="Quantidade de resultados" aria-label="Quantidade de resultados">
-          <option value="3">Top 3</option>
-          <option value="5" selected>Top 5</option>
-          <option value="8">Top 8</option>
-        </select>
-        <button class="primary" onclick="buscar()">Buscar (bge-m3)</button>
-      </div>
-
-      <div class="actions">
-        <select id="modoQwen" title="Modo de análise do Qwen Local" aria-label="Modo de análise do Qwen Local">
-          <option value="sintese">Qwen Local: Responder com base nos trechos</option>
-          <option value="mapa">Qwen Local: Mapa de onde ler no PDF</option>
-          <option value="pre_fichamento">Qwen Local: Rascunho de pré-fichamento</option>
-        </select>
-        <label class="chk-label">
-          <input type="checkbox" id="chkTraduzir" /> Traduzir tudo automático (GPU)
-        </label>
-        <button class="primary" onclick="analisarQwen()">Analisar Selecionados (GPU)</button>
-        <button class="secondary" onclick="copiarRecorte()">Copiar Recorte para Nuvem</button>
-        <span class="economy" id="economiaInfo"></span>
-      </div>
-
-      <div class="grid">
-        <div id="resultados"><div class="card sub">Faça uma busca acima para localizar trechos exatos com página do PDF.</div></div>
-        <div class="card">
-          <div class="card-head"><strong>Resposta Local (qwen3:14b)</strong><span id="modeloUsado" class="sub"></span></div>
-          <div id="qwenOutput" class="llm-output sub">Os trechos selecionados à esquerda podem ser sintetizados aqui sem gastar tokens da nuvem.</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ABA 2: ESCREVER TESE -->
-    <div id="aba-escrever" class="tab-pane">
-      <details class="card" open>
-        <summary><strong>O que a IA pode e não pode neste projeto</strong> <span class="sub">(Portaria CAPES 494/2026 e LGPD)</span></summary>
-        <div id="regrasIA" class="llm-output sub">Carregando as regras...</div>
-        <p class="sub"><strong>Controle preventivo de integridade acadêmica.</strong> A redação dos artigos, da qualificação e da tese é exclusivamente sua. O Tutor orienta a revisão e explica os limites. Os bloqueios preventivos ficam no Registro automático do Painel IA e não comprovam infração. Remova dados pessoais e informações confidenciais antes de enviar.</p>
-      </details>
+    <!-- ========================================================= -->
+    <!-- ABA 1: PESQUISAR NOS PDFS                                 -->
+    <!-- ========================================================= -->
+    <section id="aba-busca" class="tab-pane active">
       <div class="card">
-        <div class="sessao-bar">
-          <strong style="font-size:0.86rem; color:var(--accent);">Sessão:</strong>
-          <select id="selSessaoTutor" aria-label="Sessão salva do Tutor" onchange="selecionarSessaoTutor()" style="min-width:220px; flex:1;">
-            <option value="">Nova sessão (será salva automaticamente)</option>
-          </select>
-          <button class="secondary" type="button" onclick="novaSessaoTutor()">+ Nova sessão</button>
-          <button class="secondary" type="button" onclick="excluirSessaoAtual()">Excluir</button>
-          <select id="selModoTutor" aria-label="Modo pedagógico do Tutor" onchange="atualizarPlaceholderModo()">
-            <option value="revisao">Modo: Revisão em camadas</option>
-            <option value="roteiro">Modo: Roteiro antes de escrever</option>
-            <option value="banca">Modo: Arguição de banca</option>
-            <option value="ferramentas">Modo: Como e quando usar ferramentas</option>
-          </select>
-          <label class="chk-label" title="Busca automaticamente evidências no pandora_index.db além do dossiê anexado">
-            <input id="chkAutoEvidencias" type="checkbox" checked /> Buscar evidências automaticamente
-          </label>
+        <div class="section-title"><span class="step-badge">1</span>O que você quer encontrar nos seus artigos?</div>
+        <div class="search-hero">
+          <input id="pergunta" type="text" placeholder="Digite sua pergunta em português (ex.: efeito do estresse no cortisol de gatos)..." onkeydown="if(event.key==='Enter') buscar()" />
+          <button class="primary" type="button" onclick="buscar()">Pesquisar</button>
         </div>
-        <div class="actions mt-0">
-          <select id="selCapitulo" title="Selecione o capítulo de contexto" aria-label="Selecione o capítulo de contexto" onchange="carregarRoteiroCapitulo()">
-            <option value="">Selecione o capítulo de contexto...</option>
-          </select>
-          <input id="ideiaParagrafo" type="text" class="input-ideia" placeholder="Qual ideia/argumento você quer escrever agora?" />
-          <button class="primary" onclick="montarDossie()">1. Montar Dossiê (bge-m3)</button>
-        </div>
-        <div id="atalhosFerramentas" class="actions" style="display:none; margin-top:6px;">
-          <span class="sub">Perguntas prontas:</span>
-          <button type="button" class="secondary" onclick="perguntarFerramenta('Como usar o Mendeley com o cofre Obsidian, Word e Overleaf?')">Mendeley + Overleaf</button>
-          <button type="button" class="secondary" onclick="perguntarFerramenta('Qual ferramenta usar em cada etapa da Revisão Sistemática PRISMA 2020 (PubMed, Scopus, Rayyan, Scite)?')">Revisão PRISMA + Rayyan</button>
-          <button type="button" class="secondary" onclick="perguntarFerramenta('Quais ferramentas usar agora no Artigo 3 (ultrassom da bexiga e adrenais): código, figuras e referências?')">Artigo 3 (US + figuras)</button>
-          <button type="button" class="secondary" onclick="perguntarFerramenta('Quando usar NotebookLM, Elicit, Scite e ResearchRabbit sem infringir a Portaria CAPES 494/2026?')">IA de apoio e integridade</button>
-        </div>
-        <textarea id="rascunhoTese" placeholder="Escreva aqui o seu parágrafo, com suas palavras. O Tutor aponta os erros e faz perguntas; ele não escreve por você."></textarea>
-        <div class="actions mb-0">
-          <button id="btnRevisarTutor" class="primary" onclick="revisarPreBanca()">2. Consultar Tutor (GPU + Streaming)</button>
-          <button class="secondary" onclick="copiarDossieParaNuvem()">Copiar Rascunho + Evidências para Nuvem</button>
-          <button class="secondary" onclick="checarTexto()">Checar estilo, frase sem fonte e citações (0 tokens)</button>
-          <button class="secondary" onclick="portuguesRascunho()">Português: antes → depois (0 tokens)</button>
-        </div>
-        <div id="checagemSaida" class="llm-output sub">As checagens sem modelo aparecem aqui. São avisos para você olhar: não provam uso de IA e não mudam o seu texto.</div>
-      </div>
 
-      <div class="grid">
-        <div class="card">
-          <div class="card-head"><strong>Dossiê de Evidências (Fichamentos + PDFs)</strong><span id="dossieEco" class="sub"></span></div>
-          <div id="dossieLista" class="sub">Clique em "1. Montar Dossiê" para puxar os trechos e páginas exatas que sustentam seu parágrafo. Se "Buscar evidências automaticamente" estiver ligado, o Tutor também consulta o acervo sozinho.</div>
-          <details id="histSessaoWrap" style="margin-top:12px; display:none;">
-            <summary style="cursor:pointer; color:var(--accent); font-size:0.88rem;"><strong>Histórico desta sessão (<span id="histSessaoCount">0</span> turnos)</strong></summary>
-            <div id="histSessaoLista" style="margin-top:8px;"></div>
+        <div class="chips-row">
+          <span class="sub">Exemplos:</span>
+          <button type="button" class="chip-btn" onclick="usarExemploBusca('efeito do enriquecimento ambiental no estresse felino')">Enriquecimento ambiental</button>
+          <button type="button" class="chip-btn" onclick="usarExemploBusca('alterações na bexiga em gatos com síndrome de Pandora')">Bexiga e ultrassom</button>
+          <button type="button" class="chip-btn" onclick="usarExemploBusca('variabilidade da frequência cardíaca e cortisol em gatos')">Frequência cardíaca e cortisol</button>
+        </div>
+
+        <div class="actions mb-0" style="margin-top:12px;">
+          <label class="chk-label">
+            <input type="checkbox" id="chkTraduzir" /> Traduzir trechos em inglês automaticamente
+          </label>
+          <details class="avancado" style="margin-top:0; padding:6px 12px; display:inline-block;">
+            <summary>Filtros de busca</summary>
+            <div class="actions mb-0" style="margin-top:6px;">
+              <label class="sub">Onde procurar:
+                <select id="categoria" aria-label="Filtrar por tipo de arquivo">
+                  <option value="Todos">Tudo (PDFs, fichamentos e notas)</option>
+                  <option value="PDF">Somente PDFs</option>
+                  <option value="Fichamento">Somente Fichamentos</option>
+                  <option value="Nota">Somente Notas</option>
+                </select>
+              </label>
+              <label class="sub">Quantidade:
+                <select id="topK" aria-label="Quantidade de resultados">
+                  <option value="3">3 trechos</option>
+                  <option value="5" selected>5 trechos</option>
+                  <option value="8">8 trechos</option>
+                </select>
+              </label>
+            </div>
           </details>
         </div>
-        <div class="card">
-          <div class="card-head"><strong>Tutor de Tese (qwen3:14b)</strong><span id="bancaModelo" class="sub"></span></div>
-          <div id="bancaOutput" class="llm-output sub">O Tutor vai corrigir o português (com a regra de cada erro), apontar o que falta, trazer o olhar da banca e fazer perguntas antes de você avançar.</div>
-          <div class="tutor-reply-row">
-            <input id="respostaTutor" type="text" class="flex-1" placeholder="Responda às perguntas do Tutor para continuar a reflexão..." onkeydown="if(event.key==='Enter') responderTutor()" />
-            <button id="btnResponderTutor" class="secondary" onclick="responderTutor()">Responder ao Tutor</button>
-          </div>
-        </div>
       </div>
-    </div>
 
-    <!-- ABA 4: CONFERIR FICHAMENTO -->
-    <div id="aba-fichamento" class="tab-pane">
-      <div class="card">
-        <div class="actions mt-0">
-          <select id="selFichamento" title="Escolha o fichamento" aria-label="Escolha o fichamento">
-            <option value="">Escolha o fichamento...</option>
+      <!-- Barra de ações só aparece quando houver resultados -->
+      <div id="barraAcoesBusca" class="card card-soft hidden" style="margin-bottom:14px;">
+        <div class="actions mt-0 mb-0">
+          <strong style="font-size:0.92rem;">Com os trechos marcados:</strong>
+          <select id="modoQwen" aria-label="Como resumir os trechos">
+            <option value="sintese">Responder minha pergunta</option>
+            <option value="mapa">Mostrar onde ler nos PDFs</option>
+            <option value="pre_fichamento">Gerar rascunho de fichamento</option>
           </select>
-          <button class="primary" onclick="conferirFichamento()">Conferir citação, página e número no PDF (0 tokens)</button>
-          <button class="secondary" onclick="portuguesFichamento(false)">Português: regras fixas (0 tokens)</button>
-          <button class="secondary" onclick="portuguesFichamento(true)">Português: regras + modelo (GPU)</button>
-          <button class="primary" onclick="prepararDossieFichamentoIA()">Preparar Dossiê para IA (Claude / ChatGPT / Gemini)</button>
+          <button class="primary" type="button" onclick="analisarQwen()">Gerar resumo</button>
+          <button class="secondary" type="button" onclick="copiarRecorte()">Copiar trechos</button>
+          <span class="sub" id="economiaInfo" style="margin-left:auto;"></span>
         </div>
-        <p class="sub">Nada é gravado automaticamente no cofre. Você pode conferir o fichamento, corrigir o dossiê com uma IA externa (além da GPU local) e validar a correção de volta contra o PDF original antes de salvar no Obsidian.</p>
       </div>
+
       <div class="grid">
-        <div class="card">
-          <div class="card-head"><strong>Conferência no PDF</strong><span id="fichPdf" class="sub"></span></div>
-          <div id="fichConferencia" class="llm-output sub">Escolha um fichamento e clique em "Conferir".</div>
+        <div id="resultados">
+          <div class="card sub">Digite uma pergunta acima (ou clique em um exemplo) para ver os trechos exatos com link para a página do PDF.</div>
         </div>
         <div class="card">
-          <div class="card-head"><strong>Português (antes → depois)</strong><span id="fichModelo" class="sub"></span></div>
-          <div id="fichPortugues" class="llm-output sub">A correção não muda o sentido nem aumenta o texto. Citação entre aspas e bloco de citação ficam de fora.</div>
+          <div class="card-head">
+            <strong>Resumo do Assistente</strong>
+            <span id="modeloUsado" class="sub"></span>
+          </div>
+          <div id="qwenOutput" class="llm-output sub">Depois de pesquisar, clique em <strong>Gerar resumo</strong> para o assistente explicar os trechos encontrados.</div>
         </div>
       </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ABA 2: REVISAR MEU TEXTO (TUTOR)                          -->
+    <!-- ========================================================= -->
+    <section id="aba-escrever" class="tab-pane">
+      <div class="card">
+        <div class="section-title"><span class="step-badge">1</span>Como você quer que o Tutor ajude agora?</div>
+        <div class="modo-grid" role="group" aria-label="Modo de ajuda do Tutor">
+          <button type="button" class="modo-card active" data-modo="revisao" onclick="selecionarModoVisual('revisao')">
+            <strong>📝 Revisar meu parágrafo</strong>
+            <span>Corrige português e aponta o que melhorar</span>
+          </button>
+          <button type="button" class="modo-card" data-modo="roteiro" onclick="selecionarModoVisual('roteiro')">
+            <strong>🧭 Montar um roteiro</strong>
+            <span>Organiza ideias antes de você escrever</span>
+          </button>
+          <button type="button" class="modo-card" data-modo="banca" onclick="selecionarModoVisual('banca')">
+            <strong>🎓 Simular banca</strong>
+            <span>Faz perguntas difíceis como na qualificação</span>
+          </button>
+          <button type="button" class="modo-card" data-modo="ferramentas" onclick="selecionarModoVisual('ferramentas')">
+            <strong>🧰 Dúvidas de ferramentas</strong>
+            <span>Mendeley, Overleaf, Rayyan, Artigo 3</span>
+          </button>
+        </div>
+
+        <!-- Select real mantido oculto para compatibilidade com scripts e testes -->
+        <select id="selModoTutor" aria-label="Modo pedagógico do Tutor" onchange="atualizarPlaceholderModo()" class="hidden">
+          <option value="revisao">Modo: Revisão em camadas</option>
+          <option value="roteiro">Modo: Roteiro antes de escrever</option>
+          <option value="banca">Modo: Arguição de banca</option>
+          <option value="ferramentas">Modo: Como e quando usar ferramentas</option>
+        </select>
+
+        <div id="modoExplicacao" class="card-soft" style="margin-bottom:12px; font-size:0.88rem;">
+          <strong>Para que serve:</strong> cole um parágrafo que você já escreveu para receber correção de português, checagem de ideias e perguntas de melhoria.
+        </div>
+
+        <div id="atalhosFerramentas" class="chips-row" style="display:none; margin-bottom:10px;">
+          <span class="sub">Perguntas prontas:</span>
+          <button type="button" class="chip-btn" onclick="perguntarFerramenta('Como usar o Mendeley com o cofre Obsidian, Word e Overleaf?')">Mendeley + Overleaf</button>
+          <button type="button" class="chip-btn" onclick="perguntarFerramenta('Qual ferramenta usar em cada etapa da Revisão Sistemática PRISMA 2020 (PubMed, Scopus, Rayyan, Scite)?')">Revisão PRISMA + Rayyan</button>
+          <button type="button" class="chip-btn" onclick="perguntarFerramenta('Quais ferramentas usar agora no Artigo 3 (ultrassom da bexiga e adrenais): código, figuras e referências?')">Artigo 3 (ultrassom)</button>
+          <button type="button" class="chip-btn" onclick="perguntarFerramenta('Quando usar NotebookLM, Elicit, Scite e ResearchRabbit sem infringir a Portaria CAPES 494/2026?')">IA de apoio e regras CAPES</button>
+        </div>
+
+        <div class="section-title" style="margin-top:6px;"><span class="step-badge">2</span>Escreva seu texto ou sua dúvida</div>
+        <textarea id="rascunhoTese" placeholder="Escreva aqui o seu parágrafo, com suas palavras. O Tutor aponta os erros e faz perguntas — ele nunca escreve no seu lugar."></textarea>
+
+        <div class="actions mb-0">
+          <button id="btnRevisarTutor" class="primary" type="button" onclick="revisarPreBanca()">Pedir ajuda ao Tutor</button>
+          <button class="secondary" type="button" onclick="limparModoAtual()">Limpar para nova pergunta</button>
+          <button class="secondary" type="button" onclick="portuguesRascunho()">Revisar só o português (rápido)</button>
+          <button class="secondary" type="button" onclick="checarTexto()">Checar citações e estilo</button>
+          <button class="secondary" type="button" onclick="montarDossie()">Buscar artigos de apoio</button>
+        </div>
+
+        <div id="checagemSaida" class="llm-output sub hidden" style="margin-top:12px;"></div>
+
+        <!-- Opções extras recolhidas para não poluir -->
+        <details class="avancado">
+          <summary>Mais opções (conversas salvas, capítulo, copiar para outra IA e regras)</summary>
+          <div class="actions mt-0">
+            <label class="sub">Conversa salva:
+              <select id="selSessaoTutor" aria-label="Sessão salva do Tutor" onchange="selecionarSessaoTutor()" style="min-width:220px;">
+                <option value="">Nova conversa (salva automaticamente)</option>
+              </select>
+            </label>
+            <button class="secondary btn-sm" type="button" onclick="novaSessaoTutor()">+ Nova conversa</button>
+            <button class="secondary btn-sm" type="button" onclick="excluirSessaoAtual()">Apagar conversa</button>
+          </div>
+          <div class="actions">
+            <label class="sub">Capítulo da tese:
+              <select id="selCapitulo" aria-label="Selecione o capítulo de contexto" onchange="carregarRoteiroCapitulo()">
+                <option value="">Nenhum capítulo selecionado</option>
+              </select>
+            </label>
+            <input id="ideiaParagrafo" type="text" class="flex-1" placeholder="Tema específico para buscar artigos de apoio (opcional)" />
+          </div>
+          <div class="actions mb-0">
+            <label class="chk-label">
+              <input id="chkAutoEvidencias" type="checkbox" checked /> Buscar artigos de apoio automaticamente ao consultar o Tutor
+            </label>
+            <button class="secondary btn-sm" type="button" onclick="copiarDossieParaNuvem()">Copiar texto + artigos para usar em outra IA</button>
+          </div>
+          <details class="avancado" style="margin-top:10px; background:var(--surface-soft);">
+            <summary>Regras de integridade acadêmica (CAPES 494/2026 e privacidade)</summary>
+            <div id="regrasIA" class="llm-output sub" style="min-height:60px;">Carregando as regras...</div>
+            <p class="sub" style="margin:8px 0 0;">A redação dos artigos, da qualificação e da tese é sempre sua. O Tutor orienta e explica os limites. Remova nomes de pessoas ou dados confidenciais antes de enviar.</p>
+          </details>
+        </details>
+      </div>
+
+      <!-- Resposta do Tutor em destaque -->
       <div class="card">
         <div class="card-head">
-          <strong>Correção do Dossiê do Fichamento por IA externa (além da GPU)</strong>
-          <span id="fichDossieInfo" class="sub">Pronto para gerar pacote com erros + páginas do PDF</span>
+          <strong id="tituloRespostaTutor">Resposta do Tutor</strong>
+          <span id="bancaModelo" class="sub"></span>
         </div>
-        <div class="grid">
-          <div>
-            <div class="actions mt-0">
-              <button class="secondary" type="button" onclick="copiarDossieFichamentoIA()">Copiar Dossiê para IA</button>
-            </div>
-            <div id="fichDossieSaida" class="llm-output sub">Clique em "Preparar Dossiê para IA" acima para gerar o pacote completo (regras + relatório de erros + fichamento + páginas do PDF) pronto para colar no Claude, ChatGPT ou Gemini.</div>
-          </div>
-          <div>
-            <textarea id="fichRespostaIA" placeholder="Cole aqui a resposta ou o bloco markdown devolvido pela IA externa (Claude, ChatGPT ou Gemini) para validar contra o PDF original..."></textarea>
-            <div class="actions mb-0">
-              <button class="primary" type="button" onclick="validarCorrecaoFichamentoIA()">Validar correção da IA no PDF</button>
-              <button class="secondary" type="button" onclick="copiarFichamentoValidado()">Copiar fichamento validado</button>
-            </div>
-            <div id="fichValidacaoSaida" class="llm-output sub" style="margin-top:10px;">A validação compara erros antes → depois no PDF original e mostra o resumo das mudanças.</div>
-          </div>
+        <div id="perguntaEnviadaBox" class="card-soft hidden" style="margin-bottom:10px; font-size:0.86rem;"></div>
+        <div id="bancaOutput" class="llm-output sub">Escreva seu parágrafo ou pergunta acima e clique no botão azul. Cada tipo de ajuda mantém sua própria pergunta e resposta separada, sem misturar.</div>
+        <div class="tutor-reply-row">
+          <input id="respostaTutor" type="text" class="flex-1" placeholder="Quer tirar uma dúvida sobre ESTA resposta específica? Escreva aqui..." onkeydown="if(event.key==='Enter') responderTutor()" />
+          <button id="btnResponderTutor" class="secondary" type="button" onclick="responderTutor()">Continuar esta resposta</button>
         </div>
       </div>
-    </div>
 
-    <!-- ABA 3: AUDITORIA, ABNT E PONTE IOT -->
-    <div id="aba-auditoria" class="tab-pane">
-      <div class="actions">
-        <button class="primary" onclick="rodarAuditoria()">Auditar Capítulos & Gerar ABNT (0 tokens)</button>
-        <button class="secondary" onclick="carregarPonteIoT()">Carregar Ponte Teoria ↔ IoT ↔ API</button>
-        <button class="secondary" onclick="copiarAbntPronta()">Copiar Referências ABNT Prontas</button>
+      <!-- Artigos de apoio e histórico aparecem abaixo de forma organizada -->
+      <div class="card" id="cardDossie">
+        <div class="card-head">
+          <strong>Artigos de apoio encontrados</strong>
+          <span id="dossieEco" class="sub"></span>
+        </div>
+        <div id="dossieLista" class="sub">Se quiser ver os trechos dos PDFs antes de escrever, clique em <strong>Buscar artigos de apoio</strong> acima.</div>
+        <details id="histSessaoWrap" class="avancado" style="display:none;">
+          <summary>Histórico desta conversa (<span id="histSessaoCount">0</span> mensagens)</summary>
+          <div id="histSessaoLista"></div>
+        </details>
       </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ABA 3: CONFERIR FICHAMENTO                                -->
+    <!-- ========================================================= -->
+    <section id="aba-fichamento" class="tab-pane">
+      <div class="card">
+        <div class="section-title"><span class="step-badge">1</span>Escolha o fichamento que deseja conferir</div>
+        <p class="help-text">Nada é alterado automaticamente no seu cofre. Você confere primeiro e decide o que atualizar.</p>
+        <div class="actions mt-0 mb-0">
+          <select id="selFichamento" class="flex-1" aria-label="Escolha o fichamento">
+            <option value="">Escolha um fichamento na lista...</option>
+          </select>
+          <button class="primary" type="button" onclick="conferirFichamento()">Conferir no PDF original</button>
+          <button class="secondary" type="button" onclick="portuguesFichamento(false)">Revisar português (rápido)</button>
+          <button class="secondary" type="button" onclick="portuguesFichamento(true)">Revisar português (completo)</button>
+        </div>
+      </div>
+
       <div class="grid">
-        <div id="auditoriaSaida" class="card sub">Clique em "Auditar Capítulos & Gerar ABNT" para checar todas as citações de Notas/Tese/.</div>
-        <div id="abntSaida" class="card sub">A lista ABNT ordenada apenas das fontes efetivamente citadas aparecerá aqui.</div>
+        <div class="card">
+          <div class="card-head">
+            <strong>Conferência com o PDF</strong>
+            <span id="fichPdf" class="sub"></span>
+          </div>
+          <div id="fichConferencia" class="llm-output sub">Escolha um fichamento acima e clique em <strong>Conferir no PDF original</strong>.</div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <strong>Revisão de Português</strong>
+            <span id="fichModelo" class="sub"></span>
+          </div>
+          <div id="fichPortugues" class="llm-output sub">Clique em <strong>Revisar português</strong> para ver sugestões de correção sem mudar o sentido do texto.</div>
+        </div>
       </div>
-      <div id="ponteSaida" class="card sub">Clique em "Carregar Ponte Teoria ↔ IoT ↔ API" para ver os artigos tecnológicos ligados ao seu protótipo.</div>
-    </div>
+
+      <!-- Fluxo opcional para corrigir com IA externa, recolhido para manter a tela limpa -->
+      <details class="avancado" style="padding:14px 18px;">
+        <summary>Quero corrigir este fichamento usando outra IA (Claude, ChatGPT ou Gemini)</summary>
+        <p class="help-text" style="margin-top:4px;">Siga os dois passos abaixo: primeiro copie o pacote pronto para colar na outra IA; depois cole a resposta dela aqui para conferir se tudo bate com o PDF original.</p>
+        <div class="grid">
+          <div class="card-soft">
+            <div class="card-head">
+              <strong>Passo A — Preparar e copiar</strong>
+              <span id="fichDossieInfo" class="sub"></span>
+            </div>
+            <div class="actions mt-0">
+              <button class="primary btn-sm" type="button" onclick="prepararDossieFichamentoIA()">1. Montar pacote para IA</button>
+              <button class="secondary btn-sm" type="button" onclick="copiarDossieFichamentoIA()">2. Copiar pacote</button>
+            </div>
+            <div id="fichDossieSaida" class="llm-output sub">O pacote com os erros encontrados e as páginas do PDF aparecerá aqui pronto para colar no Claude, ChatGPT ou Gemini.</div>
+          </div>
+          <div class="card-soft">
+            <div class="card-head">
+              <strong>Passo B — Conferir a resposta da IA</strong>
+            </div>
+            <textarea id="fichRespostaIA" style="min-height:110px;" placeholder="Cole aqui a resposta devolvida pelo Claude, ChatGPT ou Gemini..."></textarea>
+            <div class="actions">
+              <button class="primary btn-sm" type="button" onclick="validarCorrecaoFichamentoIA()">3. Conferir resposta no PDF</button>
+              <button class="secondary btn-sm" type="button" onclick="copiarFichamentoValidado()">4. Copiar fichamento pronto</button>
+            </div>
+            <div id="fichValidacaoSaida" class="llm-output sub">Aqui aparece se os erros foram realmente corrigidos no PDF original.</div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ABA 4: REFERÊNCIAS E ABNT                                 -->
+    <!-- ========================================================= -->
+    <section id="aba-auditoria" class="tab-pane">
+      <div class="card">
+        <div class="section-title"><span class="step-badge">1</span>Conferir citações dos capítulos e montar referências ABNT</div>
+        <p class="help-text">Verifica automaticamente todas as citações usadas nos textos da tese e gera a lista de referências pronta em formato ABNT.</p>
+        <div class="actions mt-0 mb-0">
+          <button class="primary" type="button" onclick="rodarAuditoria()">Verificar capítulos e gerar ABNT</button>
+          <button class="secondary" type="button" onclick="copiarAbntPronta()">Copiar lista ABNT pronta</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div id="auditoriaSaida" class="card sub">Clique em <strong>Verificar capítulos e gerar ABNT</strong> para ver a situação de cada capítulo.</div>
+        <div id="abntSaida" class="card sub">A lista ABNT ordenada apenas com as fontes citadas aparecerá aqui.</div>
+      </div>
+
+      <details class="avancado" style="padding:14px 18px;">
+        <summary>Ver ligação com projetos técnicos (IoT e API de diagnóstico)</summary>
+        <div class="actions mt-0">
+          <button class="secondary btn-sm" type="button" onclick="carregarPonteIoT()">Carregar resumo técnico</button>
+        </div>
+        <div id="ponteSaida" class="sub">Clique no botão acima para listar os artigos tecnológicos ligados ao protótipo.</div>
+      </details>
+    </section>
+
+    <!-- Detalhes técnicos discretos no rodapé -->
+    <details class="avancado" style="margin-top:20px;">
+      <summary>Detalhes técnicos do servidor local</summary>
+      <div id="statusBar" class="sub">Carregando informações...</div>
+    </details>
   </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     let ultimosResultados = [];
@@ -341,11 +905,125 @@
     let ultimaAvaliacaoTutor = '';
     let sessaoAtualId = null;
     let ultimasEvidenciasUsadas = [];
+    let abntProntasCache = [];
+    let toastTimer = null;
+    let modoAtual = 'revisao';
+
+    const MSG_TUTOR_VAZIO = 'Escreva seu parágrafo ou pergunta acima e clique no botão azul. Cada tipo de ajuda mantém sua própria pergunta e resposta separada, sem misturar.';
+    const estadoPorModo = {
+      revisao: { texto: '', respostaHtml: MSG_TUTOR_VAZIO, avaliacao: '', modelo: '', sessaoId: null, evidencias: [], perguntaResumo: '', respostaInput: '' },
+      roteiro: { texto: '', respostaHtml: MSG_TUTOR_VAZIO, avaliacao: '', modelo: '', sessaoId: null, evidencias: [], perguntaResumo: '', respostaInput: '' },
+      banca: { texto: '', respostaHtml: MSG_TUTOR_VAZIO, avaliacao: '', modelo: '', sessaoId: null, evidencias: [], perguntaResumo: '', respostaInput: '' },
+      ferramentas: { texto: '', respostaHtml: MSG_TUTOR_VAZIO, avaliacao: '', modelo: '', sessaoId: null, evidencias: [], perguntaResumo: '', respostaInput: '' },
+    };
+
+    function salvarEstadoModo(modo) {
+      const est = estadoPorModo[modo];
+      if (!est) return;
+      est.texto = document.getElementById('rascunhoTese')?.value || '';
+      est.respostaHtml = document.getElementById('bancaOutput')?.innerHTML || MSG_TUTOR_VAZIO;
+      est.avaliacao = ultimaAvaliacaoTutor;
+      est.modelo = document.getElementById('bancaModelo')?.textContent || '';
+      est.sessaoId = sessaoAtualId;
+      est.evidencias = ultimasEvidenciasUsadas;
+      est.perguntaResumo = document.getElementById('perguntaEnviadaBox')?.innerHTML || '';
+      est.respostaInput = document.getElementById('respostaTutor')?.value || '';
+    }
+
+    function restaurarEstadoModo(modo) {
+      const est = estadoPorModo[modo];
+      if (!est) return;
+      document.getElementById('rascunhoTese').value = est.texto;
+      document.getElementById('bancaOutput').innerHTML = est.respostaHtml || MSG_TUTOR_VAZIO;
+      document.getElementById('bancaModelo').textContent = est.modelo || '';
+      document.getElementById('respostaTutor').value = est.respostaInput || '';
+      const pBox = document.getElementById('perguntaEnviadaBox');
+      if (est.perguntaResumo) {
+        pBox.innerHTML = est.perguntaResumo;
+        pBox.classList.remove('hidden');
+      } else {
+        pBox.innerHTML = '';
+        pBox.classList.add('hidden');
+      }
+      ultimaAvaliacaoTutor = est.avaliacao || '';
+      sessaoAtualId = est.sessaoId || null;
+      ultimasEvidenciasUsadas = est.evidencias || [];
+      const selSessao = document.getElementById('selSessaoTutor');
+      if (selSessao) selSessao.value = sessaoAtualId ? String(sessaoAtualId) : '';
+      atualizarProgressoTutor();
+    }
+
+    function limparModoAtual() {
+      sessaoAtualId = null;
+      ultimaAvaliacaoTutor = '';
+      ultimasEvidenciasUsadas = [];
+      document.getElementById('rascunhoTese').value = '';
+      document.getElementById('respostaTutor').value = '';
+      document.getElementById('bancaModelo').textContent = '';
+      document.getElementById('bancaOutput').innerHTML = MSG_TUTOR_VAZIO;
+      const pBox = document.getElementById('perguntaEnviadaBox');
+      pBox.innerHTML = '';
+      pBox.classList.add('hidden');
+      document.getElementById('checagemSaida').classList.add('hidden');
+      document.getElementById('selSessaoTutor').value = '';
+      renderizarHistoricoSessao([]);
+      salvarEstadoModo(modoAtual);
+      document.getElementById('rascunhoTese').focus();
+      mostrarToast('Tela limpa para uma nova pergunta individual.');
+    }
+
+    function mostrarPerguntaEnviada(texto) {
+      const pBox = document.getElementById('perguntaEnviadaBox');
+      if (!pBox) return;
+      const curto = texto.length > 260 ? texto.slice(0, 260) + '…' : texto;
+      pBox.innerHTML = `<strong>Sua pergunta / texto enviado:</strong> ${escapeHtml(curto)}`;
+      pBox.classList.remove('hidden');
+    }
+
+    function mostrarToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function aplicarTemaSalvo() {
+      const salvo = localStorage.getItem('pandora_ia_tema') || 'light';
+      document.documentElement.setAttribute('data-theme', salvo);
+      const btn = document.getElementById('btnTema');
+      if (btn) btn.textContent = salvo === 'dark' ? '☀️ Claro' : '🌙 Escuro';
+    }
+
+    function alternarTema() {
+      const atual = document.documentElement.getAttribute('data-theme') || 'light';
+      const proximo = atual === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('pandora_ia_tema', proximo);
+      aplicarTemaSalvo();
+    }
+
+    function usarExemploBusca(texto) {
+      const inp = document.getElementById('pergunta');
+      if (!inp) return;
+      inp.value = texto;
+      buscar();
+    }
+
+    function selecionarModoVisual(modo) {
+      if (modo !== modoAtual) {
+        salvarEstadoModo(modoAtual);
+        modoAtual = modo;
+      }
+      const sel = document.getElementById('selModoTutor');
+      if (sel) sel.value = modo;
+      atualizarPlaceholderModo();
+      restaurarEstadoModo(modo);
+    }
 
     function perguntarFerramenta(texto) {
-      const sel = document.getElementById('selModoTutor');
-      if (sel) sel.value = 'ferramentas';
-      atualizarPlaceholderModo();
+      selecionarModoVisual('ferramentas');
+      sessaoAtualId = null;
       const ta = document.getElementById('rascunhoTese');
       if (ta) { ta.value = texto; ta.focus(); }
     }
@@ -355,19 +1033,32 @@
       const ta = document.getElementById('rascunhoTese');
       const btn = document.getElementById('btnRevisarTutor');
       const atalhos = document.getElementById('atalhosFerramentas');
+      const exp = document.getElementById('modoExplicacao');
+      const titResp = document.getElementById('tituloRespostaTutor');
+      document.querySelectorAll('.modo-card').forEach(c => {
+        c.classList.toggle('active', c.dataset.modo === modo);
+      });
       if (atalhos) atalhos.style.display = modo === 'ferramentas' ? 'flex' : 'none';
       if (modo === 'roteiro') {
-        ta.placeholder = 'Descreva aqui a ideia da seção ou do parágrafo que você quer planejar (objetivo, hipótese, ponto principal). O Tutor monta o roteiro e faz perguntas sem escrever o texto.';
-        btn.textContent = '2. Montar Roteiro com o Tutor (GPU + Streaming)';
+        if (exp) exp.innerHTML = '<strong>Para que serve "Montar um roteiro":</strong> use <em>antes</em> de começar a escrever. Diga qual assunto você quer explicar e o Tutor organiza a ordem das ideias em tópicos (sem escrever o parágrafo por você).';
+        if (titResp) titResp.textContent = 'Roteiro sugerido (pergunta individual)';
+        ta.placeholder = 'Ex.: Quero escrever um parágrafo explicando como o estresse ativa a bexiga de gatos com Síndrome de Pandora. Qual ordem de ideias devo seguir?';
+        btn.textContent = 'Montar roteiro';
       } else if (modo === 'banca') {
-        ta.placeholder = 'Cole o trecho, decisão metodológica ou resposta que você quer defender diante da banca de qualificação.';
-        btn.textContent = '2. Simular Arguição de Banca (GPU + Streaming)';
+        if (exp) exp.innerHTML = '<strong>Para que serve "Simular banca":</strong> cole um trecho ou decisão do seu trabalho para receber perguntas difíceis que um avaliador faria na qualificação.';
+        if (titResp) titResp.textContent = 'Perguntas da banca (pergunta individual)';
+        ta.placeholder = 'Cole o trecho ou decisão metodológica que você quer testar diante de uma banca...';
+        btn.textContent = 'Simular perguntas da banca';
       } else if (modo === 'ferramentas') {
-        ta.placeholder = 'Conte em qual etapa da tese você está ou pergunte sobre uma ferramenta (ex.: "Como usar o Mendeley com o Overleaf?", "Quando usar Rayyan vs Scite?"). O Tutor mostra como e quando usar.';
-        btn.textContent = '2. Perguntar ao Tutor sobre Ferramentas (GPU + Streaming)';
+        if (exp) exp.innerHTML = '<strong>Para que serve "Dúvidas de ferramentas":</strong> pergunte como e quando usar Mendeley, Overleaf, Rayyan, Scite, NotebookLM ou ferramentas do Artigo 3.';
+        if (titResp) titResp.textContent = 'Orientação sobre ferramentas (pergunta individual)';
+        ta.placeholder = 'Digite sua dúvida sobre alguma ferramenta (ou clique em uma pergunta pronta acima)...';
+        btn.textContent = 'Perguntar sobre ferramenta';
       } else {
-        ta.placeholder = 'Escreva aqui o seu parágrafo, com suas palavras. O Tutor aponta os erros e faz perguntas; ele não escreve por você.';
-        btn.textContent = '2. Consultar Tutor (GPU + Streaming)';
+        if (exp) exp.innerHTML = '<strong>Para que serve "Revisar meu parágrafo":</strong> cole um parágrafo que você já escreveu para receber correção de português, checagem contra os artigos e dicas de melhoria.';
+        if (titResp) titResp.textContent = 'Revisão do seu parágrafo (pergunta individual)';
+        ta.placeholder = 'Escreva aqui o seu parágrafo, com suas palavras. O Tutor aponta os erros e faz perguntas — ele nunca escreve no seu lugar.';
+        btn.textContent = 'Revisar meu parágrafo';
       }
     }
 
@@ -395,7 +1086,7 @@
         const chave = `${arqRaw.trim().toLowerCase()}|${Number(pag)}`;
         const url = urlEvidencia(mapa[chave]);
         if (url) {
-          return `<a class="pdf-cite-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="Abrir PDF na página física ${pag}">${arqRaw.trim()} · p. ${pag} ↗</a>`;
+          return `<a class="pdf-cite-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="Abrir PDF na página ${pag}">${arqRaw.trim()} · p. ${pag} ↗</a>`;
         }
         return `<span class="pdf-cite-link">${arqRaw.trim()} · p. ${pag}</span>`;
       });
@@ -413,11 +1104,11 @@
         const rotulo = `${e.codigo ? '#' + e.codigo + ' · ' : ''}${e.arquivo} (p. ${e.pagina})`;
         const url = urlEvidencia(e);
         if (url) {
-          return `<a class="pdf-cite-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="Abrir PDF na página física ${e.pagina}">${escapeHtml(rotulo)} ↗</a>`;
+          return `<a class="pdf-cite-link" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="Abrir PDF na página ${e.pagina}">${escapeHtml(rotulo)} ↗</a>`;
         }
         return `<span class="pdf-cite-link">${escapeHtml(rotulo)}</span>`;
       }).join('');
-      return `<div class="evid-chips"><span class="sub" style="align-self:center;">Evidências usadas:</span>${chips}</div>`;
+      return `<div class="evid-chips"><span class="sub" style="align-self:center;">Artigos consultados:</span>${chips}</div>`;
     }
 
     function extrairSecoesNumeradas(texto) {
@@ -450,7 +1141,6 @@
       const ajuste = !RE_SECAO_RESPONDE.test(titulo);
       return linhas.map(l => {
         const limpa = formatarTextoComLinks(l.replace(/^[-*•]\s+/, ''), evidencias);
-        // Durante o streaming o HTML é refeito a cada pedaço; caixa marcada nessa hora se perderia.
         if (!interativo) return `<div class="tutor-check-item"><span>${limpa}</span></div>`;
         return `<label class="tutor-check-item" ${ajuste ? 'data-ajuste="1"' : ''} onchange="marcarAjusteTutor(this)">
           <input type="checkbox" />
@@ -474,11 +1164,10 @@
       const el = document.getElementById('tutorProgresso');
       if (!el) return;
       const { total, feitos } = ajustesPendentesTutor();
-      el.textContent = `Ajustes feitos: ${feitos} de ${total}`;
+      el.textContent = total ? `Ajustes concluídos: ${feitos} de ${total}` : '';
       el.classList.toggle('completo', total > 0 && feitos === total);
     }
 
-    // Cartões por seção numerada; devolve '' se o texto ainda não tem seções reconhecíveis.
     function renderizarCartoes(texto, evidencias, interativo) {
       const secoes = extrairSecoesNumeradas(texto);
       if (secoes.length < 2) return '';
@@ -498,12 +1187,17 @@
       ultimaAvaliacaoTutor = data.avaliacao || '';
       ultimasEvidenciasUsadas = data.evidencias_usadas || [];
       if (data.sessao_id) sessaoAtualId = data.sessao_id;
-      document.getElementById('bancaModelo').textContent =
-        (data.modelo || '') + (data.modo ? ` · modo ${data.modo}` : '');
+      const nomesModo = {
+        revisao: 'Revisão',
+        roteiro: 'Roteiro',
+        banca: 'Simulação de banca',
+        ferramentas: 'Ferramentas'
+      };
+      document.getElementById('bancaModelo').textContent = data.modo ? (nomesModo[data.modo] || data.modo) : '';
 
       const blocosTopo = [];
       if (data.diff_resumo) {
-        blocosTopo.push(`<div class="diff-box"><strong>Evolução desde a versão anterior</strong>\n${escapeHtml(data.diff_resumo)}</div>`);
+        blocosTopo.push(`<div class="diff-box"><strong>O que melhorou desde a versão anterior</strong>\n${escapeHtml(data.diff_resumo)}</div>`);
       }
       if (data.avisos && data.avisos.length) {
         blocosTopo.push(`<div class="aviso-box">${data.avisos.map(a => '⚠ ' + escapeHtml(a)).join('\n')}</div>`);
@@ -520,16 +1214,22 @@
         blocosTopo.join('') + (cartoes ? '<div id="tutorProgresso" class="tutor-progresso"></div>' : '') + corpoHtml;
       atualizarProgressoTutor();
     }
-    let abntProntasCache = [];
 
     function abrirAba(nome, btn) {
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById('aba-' + nome).classList.add('active');
-      btn.classList.add('active');
+      const pane = document.getElementById('aba-' + nome);
+      if (pane) pane.classList.add('active');
+      if (btn) btn.classList.add('active');
+      else {
+        const alvo = document.querySelector(`.tab-btn[data-aba="${nome}"]`);
+        if (alvo) alvo.classList.add('active');
+      }
     }
 
     async function carregarStatus() {
+      const chip = document.getElementById('statusResumo');
+      const bar = document.getElementById('statusBar');
       try {
         const r = await fetch('/status');
         const d = await r.json();
@@ -537,17 +1237,35 @@
         const i = d.indice;
         const idx = d.indexacao;
 
-        document.getElementById('statusBar').innerHTML = `
-          <span class="pill ${o.ollama_online ? 'ok' : 'err'}">Ollama: ${o.ollama_online ? 'Online' : 'Offline'}</span>
-          <span class="pill ${o.embed_ok ? 'ok' : 'warn'}">bge-m3: ${o.embed_ok ? 'OK' : 'Não encontrado'}</span>
-          <span class="pill ${o.llm_ok ? 'ok' : 'warn'}">${o.llm_modelo}: ${o.llm_ok ? 'OK' : 'Não encontrado'}</span>
-          <span class="pill">Índice: ${i.documentos} docs / ${i.chunks} trechos (~${i.tokens_indexados.toLocaleString('pt-BR')} tokens)</span>
-          <span class="sub">${idx.rodando ? '⏳ ' + idx.ultima_mensagem : idx.ultima_mensagem}</span>
+        if (idx.rodando) {
+          chip.className = 'status-chip warn';
+          chip.innerHTML = `<span class="status-dot"></span>Atualizando biblioteca...`;
+        } else if (o.ollama_online && o.embed_ok && o.llm_ok) {
+          chip.className = 'status-chip ok';
+          chip.innerHTML = `<span class="status-dot"></span>Pronto para usar · ${i.documentos} documentos`;
+        } else if (o.ollama_online) {
+          chip.className = 'status-chip warn';
+          chip.innerHTML = `<span class="status-dot"></span>Quase pronto (verifique os modelos)`;
+        } else {
+          chip.className = 'status-chip err';
+          chip.innerHTML = `<span class="status-dot"></span>Assistente desligado`;
+        }
+
+        bar.innerHTML = `
+          <div>
+            <strong>Motor local (Ollama):</strong> ${o.ollama_online ? 'Ligado' : 'Desligado'} ·
+            <strong>Busca:</strong> ${o.embed_ok ? 'OK (bge-m3)' : 'Indisponível'} ·
+            <strong>Modelo de texto:</strong> ${escapeHtml(o.llm_modelo || '')} (${o.llm_ok ? 'OK' : 'Indisponível'}) ·
+            <strong>Biblioteca:</strong> ${i.documentos} documentos / ${i.chunks} trechos (~${Number(i.tokens_indexados || 0).toLocaleString('pt-BR')} tokens)
+          </div>
+          <div style="margin-top:4px;">${idx.rodando ? '⏳ ' : ''}${escapeHtml(idx.ultima_mensagem || '')}</div>
         `;
         document.getElementById('btnIndexar').disabled = idx.rodando;
         if (idx.rodando) setTimeout(carregarStatus, 2500);
       } catch (e) {
-        document.getElementById('statusBar').innerHTML = '<span class="pill err">API local offline</span>';
+        chip.className = 'status-chip err';
+        chip.innerHTML = `<span class="status-dot"></span>Servidor desligado`;
+        bar.textContent = 'Não foi possível conectar ao servidor local.';
       }
     }
 
@@ -556,7 +1274,7 @@
         const r = await fetch('/tese/capitulos');
         const d = await r.json();
         const sel = document.getElementById('selCapitulo');
-        sel.innerHTML = '<option value="">Selecione o capítulo de contexto...</option>' +
+        sel.innerHTML = '<option value="">Nenhum capítulo selecionado</option>' +
           d.capitulos.map(c => `<option value="${c.arquivo}">${c.titulo} (${c.palavras} palavras)</option>`).join('');
       } catch (e) {}
     }
@@ -567,22 +1285,27 @@
       const r = await fetch('/tese/capitulo/' + encodeURIComponent(nome));
       const d = await r.json();
       if (r.ok && !document.getElementById('rascunhoTese').value.trim()) {
-        document.getElementById('rascunhoTese').placeholder = 'Roteiro carregado (' + d.arquivo + '). Escreva seu parágrafo próprio aqui...';
+        document.getElementById('rascunhoTese').placeholder = 'Capítulo selecionado (' + d.arquivo + '). Escreva seu parágrafo aqui...';
       }
     }
 
     async function atualizarIndice() {
       await fetch('/indexar', { method: 'POST' });
+      mostrarToast('Atualizando biblioteca...');
       carregarStatus();
     }
 
     async function buscar() {
       const pergunta = document.getElementById('pergunta').value.trim();
-      if (!pergunta) return;
+      if (!pergunta) {
+        mostrarToast('Digite uma pergunta para pesquisar.');
+        document.getElementById('pergunta').focus();
+        return;
+      }
       const categoria = document.getElementById('categoria').value;
       const top_k = parseInt(document.getElementById('topK').value, 10);
 
-      document.getElementById('resultados').innerHTML = '<div class="card">Buscando com bge-m3 na GPU...</div>';
+      document.getElementById('resultados').innerHTML = '<div class="card">Procurando nos seus artigos...</div>';
       const resp = await fetch('/buscar', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -590,24 +1313,25 @@
       });
       const data = await resp.json();
       if (!resp.ok) {
-        document.getElementById('resultados').innerHTML = `<div class="card err">${data.detail}</div>`;
+        document.getElementById('resultados').innerHTML = `<div class="card err">${escapeHtml(data.detail || 'Erro na busca.')}</div>`;
         return;
       }
 
       ultimosResultados = data.resultados;
       const eco = data.economia;
+      const barra = document.getElementById('barraAcoesBusca');
       document.getElementById('economiaInfo').textContent =
-        `Economia: ${eco.percentual}% (${eco.tokens_trechos} vs ${eco.tokens_originais} tokens)`;
+        ultimosResultados.length ? `${ultimosResultados.length} trecho(s) encontrado(s) · leitura reduzida em ${eco.percentual}%` : '';
 
       if (!ultimosResultados.length) {
-        document.getElementById('resultados').innerHTML = '<div class="card">Nenhum trecho encontrado.</div>';
+        barra.classList.add('hidden');
+        document.getElementById('resultados').innerHTML = '<div class="card">Nenhum trecho encontrado. Tente usar outras palavras.</div>';
         return;
       }
 
-      // Renderiza imediatamente (< 0.5s) sem travar a tela
+      barra.classList.remove('hidden');
       renderizarResultados();
 
-      // Se tradução estiver marcada, traduz card por card progressivamente
       if (document.getElementById('chkTraduzir').checked) {
         for (let i = 0; i < ultimosResultados.length; i++) {
           await traduzirCard(i);
@@ -619,22 +1343,26 @@
       document.getElementById('resultados').innerHTML = ultimosResultados.map((t, i) => {
         const titulo = t.titulo_artigo ? `${t.codigo ? '#' + t.codigo + ' — ' : ''}${t.titulo_artigo}` : t.arquivo;
         const linkPdf = t.categoria === 'PDF'
-          ? `<a href="/pdf?caminho=${encodeURIComponent(t.caminho_relativo)}#page=${t.pagina}" target="_blank" style="color:var(--accent); font-weight:600;">Abrir PDF (p. ${t.pagina})</a>`
-          : `<span>p. ${t.pagina}</span>`;
+          ? `<a class="pdf-cite-link" href="/pdf?caminho=${encodeURIComponent(t.caminho_relativo)}#page=${t.pagina}" target="_blank">Abrir PDF · p. ${t.pagina} ↗</a>`
+          : `<span class="sub">p. ${t.pagina}</span>`;
+        const relevancia = typeof t.score === 'number' ? `Relevância ${Math.round(t.score * 100)}%` : '';
         return `
-        <div class="card" id="card-${i}">
-          <div class="card-head">
-            <label><input type="checkbox" class="chk-trecho" data-idx="${i}" checked /> <strong>${escapeHtml(titulo)}</strong> ${t.procedencia || ''}</label>
-            <span>${linkPdf} • score ${t.score}</span>
+        <div class="res-item" id="card-${i}">
+          <div class="res-head">
+            <label class="res-title">
+              <input type="checkbox" class="chk-trecho" data-idx="${i}" checked />
+              <span>${escapeHtml(titulo)} ${t.procedencia || ''}</span>
+            </label>
+            <div class="res-meta">${linkPdf}${relevancia ? `<span>${relevancia}</span>` : ''}</div>
           </div>
-          ${t.abnt ? `<div class="sub" style="font-size:0.8rem; margin-bottom:6px;">${escapeHtml(t.abnt)}</div>` : ''}
+          ${t.abnt ? `<div class="sub" style="font-size:0.8rem; margin-bottom:8px;">${escapeHtml(t.abnt)}</div>` : ''}
           <div class="snippet" id="snippet-${i}">${textoTrecho(t.texto)}</div>
-          <div style="margin-top:8px; display:flex; gap:10px; align-items:center;">
-            <button class="secondary" style="padding:4px 10px; font-size:0.8rem;" onclick="traduzirCard(${i})">Traduzir PT</button>
-            <span class="sub" id="tr-status-${i}" style="font-size:0.8rem;"></span>
+          <div class="actions mb-0" style="margin-top:10px;">
+            <button class="secondary btn-sm" type="button" onclick="traduzirCard(${i})">Traduzir para português</button>
+            <span class="sub" id="tr-status-${i}" style="font-size:0.82rem;"></span>
           </div>
           ${blocoAlertas(t, `ultimosResultados[${i}]`)}
-          ${t.texto_original ? `<details style="margin-top:6px;"><summary class="sub" style="cursor:pointer;">Ver original do PDF</summary><div class="snippet sub" style="margin-top:4px;">${textoTrecho(t.texto_original)}</div></details>` : ''}
+          ${t.texto_original ? `<details class="avancado" style="margin-top:8px;"><summary>Ver texto original do PDF</summary><div class="snippet sub">${textoTrecho(t.texto_original)}</div></details>` : ''}
         </div>
       `;
       }).join('');
@@ -644,7 +1372,7 @@
       const t = ultimosResultados[i];
       if (!t || t.traduzido) return;
       const st = document.getElementById(`tr-status-${i}`);
-      if (st) st.textContent = 'Traduzindo na GPU...';
+      if (st) st.textContent = 'Traduzindo...';
       try {
         const trResp = await fetch('/traduzir', {
           method: 'POST',
@@ -656,7 +1384,7 @@
           const novo = trData.traducoes[0] || t.texto;
           if (novo.startsWith('[Erro ao traduzir')) {
             const stE = document.getElementById(`tr-status-${i}`);
-            if (stE) stE.textContent = 'Erro ao traduzir (clique em Traduzir PT para tentar de novo)';
+            if (stE) stE.textContent = 'Não foi possível traduzir agora. Tente novamente.';
             return;
           }
           if (novo !== t.texto) {
@@ -667,12 +1395,12 @@
           t.alertas = (trData.alertas || [])[0] || [];
           renderizarResultados();
           const st2 = document.getElementById(`tr-status-${i}`);
-          if (st2) st2.textContent = t.alertas.length ? `⚠ ${t.alertas.length} alerta(s) (${trData.modelo})` : `✓ conferido (${trData.modelo})`;
+          if (st2) st2.textContent = t.alertas.length ? `⚠ ${t.alertas.length} ponto(s) para conferir` : '✓ Traduzido';
         } else if (st) {
-          st.textContent = 'Erro ao traduzir';
+          st.textContent = 'Não foi possível traduzir.';
         }
       } catch (e) {
-        if (st) st.textContent = 'Erro ao traduzir';
+        if (st) st.textContent = 'Não foi possível traduzir.';
       }
     }
 
@@ -683,28 +1411,82 @@
 
     async function analisarQwen() {
       const trechos = pegarSelecionados();
-      if (!trechos.length) return alert('Selecione ao menos um trecho.');
+      if (!trechos.length) return mostrarToast('Marque ao menos um trecho para resumir.');
       const pergunta = document.getElementById('pergunta').value.trim() || 'Resumir trechos';
       const modo = document.getElementById('modoQwen').value;
+      const out = document.getElementById('qwenOutput');
+      const modEl = document.getElementById('modeloUsado');
 
-      document.getElementById('qwenOutput').textContent = 'Processando na GPU com qwen3:14b...';
-      const resp = await fetch('/estudar', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ pergunta, trechos, modo })
-      });
-      const data = await resp.json();
-      if (!resp.ok) {
-        document.getElementById('qwenOutput').textContent = 'Erro: ' + data.detail;
-        return;
+      modEl.textContent = 'Gerando...';
+      out.textContent = 'Lendo os trechos selecionados...';
+
+      try {
+        const resp = await fetch('/estudar/stream', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pergunta, trechos, modo })
+        });
+        if (resp.status === 404) {
+          // Fallback caso o servidor ainda esteja rodando a versão sem /estudar/stream
+          const r2 = await fetch('/estudar', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pergunta, trechos, modo })
+          });
+          const d2 = await r2.json();
+          if (!r2.ok) { out.textContent = 'Erro: ' + d2.detail; modEl.textContent = ''; return; }
+          modEl.textContent = 'Concluído';
+          out.textContent = d2.resposta;
+          return;
+        }
+        if (!resp.ok) {
+          let detalhe = resp.statusText;
+          try { detalhe = (await resp.json()).detail || detalhe; } catch (e) {}
+          out.textContent = 'Erro: ' + detalhe;
+          modEl.textContent = '';
+          return;
+        }
+        const reader = resp.body.getReader();
+        const decoder = new TextDecoder('utf-8');
+        let buffer = '';
+        let acumulado = '';
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const blocos = buffer.split('\n\n');
+          buffer = blocos.pop() || '';
+          for (const bloco of blocos) {
+            let evento = 'message';
+            let dadosStr = '';
+            bloco.split('\n').forEach(l => {
+              if (l.startsWith('event:')) evento = l.slice(6).trim();
+              else if (l.startsWith('data:')) dadosStr += l.slice(5).trim();
+            });
+            if (!dadosStr) continue;
+            let dados;
+            try { dados = JSON.parse(dadosStr); } catch (e) { continue; }
+            if (evento === 'chunk') {
+              acumulado += dados.texto || '';
+              out.textContent = acumulado;
+            } else if (evento === 'done') {
+              out.textContent = dados.resposta || acumulado;
+              modEl.textContent = 'Concluído';
+            } else if (evento === 'error') {
+              out.textContent = 'Erro: ' + (dados.detail || 'Falha ao gerar resumo.');
+              modEl.textContent = '';
+            }
+          }
+        }
+      } catch (e) {
+        out.textContent = 'Erro de conexão: ' + e.message;
+        modEl.textContent = '';
       }
-      document.getElementById('modeloUsado').textContent = data.modelo;
-      document.getElementById('qwenOutput').textContent = data.resposta;
     }
 
     async function copiarRecorte() {
       const trechos = pegarSelecionados();
-      if (!trechos.length) return alert('Selecione ao menos um trecho.');
+      if (!trechos.length) return mostrarToast('Marque ao menos um trecho para copiar.');
       const pergunta = document.getElementById('pergunta').value.trim();
       const texto = [
         `Pergunta: ${pergunta}`,
@@ -712,13 +1494,13 @@
         ...trechos.map(t => `### [${t.arquivo} | p. ${t.pagina}]\n${t.texto}`)
       ].join('\n\n');
       await navigator.clipboard.writeText(texto);
-      alert('Recorte copiado!');
+      mostrarToast('Trechos copiados!');
     }
 
     async function montarDossie() {
       const ideia = document.getElementById('ideiaParagrafo').value.trim() || document.getElementById('rascunhoTese').value.trim();
-      if (!ideia) return alert('Digite a ideia do parágrafo ou um rascunho.');
-      document.getElementById('dossieLista').innerHTML = 'Buscando fichamentos e PDFs com bge-m3...';
+      if (!ideia) return mostrarToast('Escreva um texto ou ideia antes de buscar artigos de apoio.');
+      document.getElementById('dossieLista').innerHTML = 'Buscando artigos e fichamentos relacionados...';
       const resp = await fetch('/tese/dossie', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -726,14 +1508,13 @@
       });
       const data = await resp.json();
       if (!resp.ok) {
-        document.getElementById('dossieLista').innerHTML = `<span class="err">${data.detail}</span>`;
+        document.getElementById('dossieLista').innerHTML = `<span class="err">${escapeHtml(data.detail || 'Erro na busca.')}</span>`;
         return;
       }
       dossieAtual = data.evidencias;
-      document.getElementById('dossieEco').textContent = `Economia PDFs: ${data.economia_pdfs.percentual}%`;
+      document.getElementById('dossieEco').textContent = `${dossieAtual.length} trecho(s) encontrado(s)`;
       renderizarDossie();
 
-      // Traduz trecho por trecho, sem travar a lista
       if (document.getElementById('chkTraduzir').checked) {
         for (const t of dossieAtual) {
           try {
@@ -751,7 +1532,7 @@
               t.alertas = (trData.alertas || [])[0] || [];
               renderizarDossie();
             }
-          } catch (e) { /* mantém o original */ }
+          } catch (e) {}
         }
       }
     }
@@ -760,26 +1541,30 @@
       document.getElementById('dossieLista').innerHTML = dossieAtual.map(t => {
         const titulo = t.titulo_artigo ? `${t.codigo ? '#' + t.codigo + ' — ' : ''}${t.titulo_artigo}` : t.arquivo;
         const linkPdf = t.categoria === 'PDF'
-          ? `<a href="/pdf?caminho=${encodeURIComponent(t.caminho_relativo)}#page=${t.pagina}" target="_blank" style="color:var(--accent);">Abrir PDF (p. ${t.pagina})</a>`
+          ? `<a class="pdf-cite-link" href="/pdf?caminho=${encodeURIComponent(t.caminho_relativo)}#page=${t.pagina}" target="_blank">Abrir PDF · p. ${t.pagina} ↗</a>`
           : `p. ${t.pagina}`;
         return `
-        <div style="border-bottom:1px solid var(--border); padding:8px 0;">
-          <div style="color:var(--accent); font-size:0.85rem;"><strong>${escapeHtml(titulo)}</strong> (${linkPdf} • ${t.categoria} • score ${t.score})</div>
-          ${t.abnt ? `<div class="sub" style="font-size:0.78rem;">${escapeHtml(t.abnt)}</div>` : ''}
-          <div class="snippet" style="margin-top:4px;">${textoTrecho(t.texto)}</div>
+        <div style="border-bottom:1px solid var(--border); padding:10px 0;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; align-items:center;">
+            <strong>${escapeHtml(titulo)}</strong>
+            <span>${linkPdf}</span>
+          </div>
+          ${t.abnt ? `<div class="sub" style="font-size:0.79rem; margin-top:2px;">${escapeHtml(t.abnt)}</div>` : ''}
+          <div class="snippet" style="margin-top:6px;">${textoTrecho(t.texto)}</div>
           ${blocoAlertas(t, `dossieAtual[${dossieAtual.indexOf(t)}]`)}
         </div>
       `;
       }).join('');
     }
 
-    // Etapa 2: o trecho com alerta da checagem local vai ao Claude só ele (original + tradução + alertas).
     function blocoAlertas(t, ref) {
       if (!t.alertas || !t.alertas.length) return '';
-      return `<div style="margin-top:6px; padding:6px 8px; border-left:3px solid #d97706; background:rgba(217,119,6,0.08); font-size:0.8rem;">
-        <strong>⚠ Revisar antes de citar:</strong> ${t.alertas.map(escapeHtml).join('; ')}
-        <button class="secondary" style="padding:2px 8px; font-size:0.75rem; margin-left:6px;" onclick="copiarRevisao(${ref}, this)">Copiar para revisão no Claude</button>
-        <button class="secondary" style="padding:2px 8px; font-size:0.75rem; margin-left:4px;" onclick="colarRevisao(${ref})">Colar revisão do Claude</button>
+      return `<div class="aviso-box" style="margin-top:8px;">
+        <strong>⚠ Conferir antes de citar:</strong> ${t.alertas.map(escapeHtml).join('; ')}
+        <div class="actions mb-0" style="margin-top:6px;">
+          <button class="secondary btn-sm" type="button" onclick="copiarRevisao(${ref}, this)">Copiar para revisar em outra IA</button>
+          <button class="secondary btn-sm" type="button" onclick="colarRevisao(${ref})">Colar tradução revisada</button>
+        </div>
       </div>`;
     }
 
@@ -788,12 +1573,12 @@
         'não resuma nem acrescente; preserve números, siglas e citações. Devolva apenas a tradução corrigida. ' +
         'Se corrigiu algum TERMO técnico, acrescente ao final uma seção "### Glossário" com linhas "termo em inglês = termo em português".\n\n' +
         `ALERTAS DA CHECAGEM: ${t.alertas.join('; ')}\n\nORIGINAL:\n${t.texto_original || ''}\n\nTRADUÇÃO:\n${t.texto}`;
-      try { await navigator.clipboard.writeText(txt); btn.textContent = 'Copiado ✓'; }
+      try { await navigator.clipboard.writeText(txt); btn.textContent = 'Copiado ✓'; mostrarToast('Texto copiado!'); }
       catch (e) { btn.textContent = 'Não foi possível copiar'; }
     }
 
     async function colarRevisao(t) {
-      const resposta = prompt('Cole aqui a resposta do Claude (tradução corrigida e, se houver, a seção ### Glossário):');
+      const resposta = prompt('Cole aqui a tradução revisada (e, se houver, a seção ### Glossário):');
       if (!resposta || !resposta.trim()) return;
       const r = await fetch('/traduzir/revisao', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -803,7 +1588,7 @@
       if (!r.ok) return alert('Erro: ' + (d.detail || r.status));
       t.texto = d.traducao; t.alertas = [];
       renderizarResultados(); renderizarDossie();
-      if (d.aprendidos.length) alert('Glossário aprendeu: ' + d.aprendidos.join('; '));
+      if (d.aprendidos.length) mostrarToast('Glossário atualizado: ' + d.aprendidos.join('; '));
     }
 
     async function carregarSessoesTutor(selecionarId) {
@@ -812,15 +1597,15 @@
         const d = await r.json();
         const sel = document.getElementById('selSessaoTutor');
         const atual = selecionarId !== undefined ? selecionarId : sessaoAtualId;
-        sel.innerHTML = '<option value="">Nova sessão (será salva automaticamente)</option>';
+        sel.innerHTML = '<option value="">Nova conversa (salva automaticamente)</option>';
         (d.sessoes || []).forEach(s => {
           const opt = document.createElement('option');
           opt.value = String(s.id);
-          opt.textContent = `#${s.id} · ${s.titulo} (${s.total_turnos} turno${s.total_turnos === 1 ? '' : 's'})`;
+          opt.textContent = `#${s.id} · ${s.titulo} (${s.total_turnos} ${s.total_turnos === 1 ? 'mensagem' : 'mensagens'})`;
           sel.appendChild(opt);
         });
         if (atual) sel.value = String(atual);
-      } catch (e) { /* servidor offline */ }
+      } catch (e) {}
     }
 
     function renderizarHistoricoSessao(turnos) {
@@ -835,9 +1620,9 @@
       count.textContent = String(turnos.length);
       lista.innerHTML = turnos.map((t, idx) => `
         <div class="turno-hist-item">
-          <div><strong style="color:var(--accent);">Turno ${idx + 1}</strong> · <span class="sub">${escapeHtml(t.criado_em)} · modo ${escapeHtml(t.modo)}</span></div>
+          <div><strong>Mensagem ${idx + 1}</strong> · <span class="sub">${escapeHtml(t.criado_em)}</span></div>
           ${t.resposta_aluno ? `<div><em>Sua resposta:</em> ${escapeHtml(t.resposta_aluno)}</div>` : ''}
-          <div class="sub" style="margin-top:2px;">Rascunho (${(t.rascunho || '').split(/\s+/).filter(Boolean).length} palavras): ${escapeHtml((t.rascunho || '').slice(0, 140))}${(t.rascunho || '').length > 140 ? '...' : ''}</div>
+          <div class="sub" style="margin-top:2px;">Texto (${(t.rascunho || '').split(/\s+/).filter(Boolean).length} palavras): ${escapeHtml((t.rascunho || '').slice(0, 140))}${(t.rascunho || '').length > 140 ? '...' : ''}</div>
         </div>
       `).join('');
     }
@@ -876,7 +1661,7 @@
             avaliacao: ult.avaliacao_tutor || '',
           });
         }
-      } catch (e) { /* falha ao carregar sessão */ }
+      } catch (e) {}
     }
 
     async function novaSessaoTutor() {
@@ -885,17 +1670,18 @@
       ultimasEvidenciasUsadas = [];
       document.getElementById('selSessaoTutor').value = '';
       document.getElementById('bancaModelo').textContent = '';
-      document.getElementById('bancaOutput').textContent = 'Nova sessão iniciada. Escreva seu texto ou ideia e clique em Consultar Tutor.';
+      document.getElementById('bancaOutput').textContent = 'Nova conversa iniciada. Escreva seu texto ou dúvida acima e clique em Pedir ajuda ao Tutor.';
       renderizarHistoricoSessao([]);
     }
 
     async function excluirSessaoAtual() {
-      if (!sessaoAtualId) return alert('Selecione uma sessão salva para excluir.');
-      if (!confirm(`Excluir a sessão #${sessaoAtualId} do histórico local?`)) return;
+      if (!sessaoAtualId) return mostrarToast('Escolha uma conversa salva para apagar.');
+      if (!confirm(`Apagar a conversa #${sessaoAtualId} do histórico?`)) return;
       const r = await fetch(`/tese/sessoes/${sessaoAtualId}`, { method: 'DELETE' });
-      if (!r.ok) return alert('Não consegui excluir a sessão.');
+      if (!r.ok) return alert('Não consegui apagar a conversa.');
       await novaSessaoTutor();
       await carregarSessoesTutor();
+      mostrarToast('Conversa apagada.');
     }
 
     async function executarTutorStream(payload) {
@@ -904,7 +1690,7 @@
       const out = document.getElementById('bancaOutput');
       btnRev.disabled = true;
       btnResp.disabled = true;
-      out.textContent = 'Conectando ao Tutor na GPU e buscando evidências...';
+      out.textContent = 'Lendo seu texto e consultando seus artigos...';
 
       let metaAtual = { avisos: [], evidencias_usadas: [], diff_resumo: '', modelo: '', modo: payload.modo };
       let acumulado = '';
@@ -913,7 +1699,7 @@
       const renderStreamParcial = () => {
         const topo = [];
         if (metaAtual.diff_resumo) {
-          topo.push(`<div class="diff-box"><strong>Evolução desde a versão anterior</strong>\n${escapeHtml(metaAtual.diff_resumo)}</div>`);
+          topo.push(`<div class="diff-box"><strong>O que melhorou desde a versão anterior</strong>\n${escapeHtml(metaAtual.diff_resumo)}</div>`);
         }
         if (metaAtual.avisos && metaAtual.avisos.length) {
           topo.push(`<div class="aviso-box">${metaAtual.avisos.map(a => '⚠ ' + escapeHtml(a)).join('\n')}</div>`);
@@ -923,7 +1709,7 @@
         }
         const cartoes = renderizarCartoes(acumulado, metaAtual.evidencias_usadas, false);
         out.innerHTML = topo.join('') + (cartoes
-          || `<div class="tutor-sec-body">${escapeHtml(acumulado || 'Gerando resposta na GPU...')}</div>`);
+          || `<div class="tutor-sec-body">${escapeHtml(acumulado || 'Escrevendo orientações...')}</div>`);
       };
 
       try {
@@ -961,7 +1747,6 @@
             if (evento === 'meta') {
               metaAtual = dados;
               if (dados.sessao_id) sessaoAtualId = dados.sessao_id;
-              document.getElementById('bancaModelo').textContent = (dados.modelo || '') + (dados.modo ? ` · modo ${dados.modo}` : '');
               renderStreamParcial();
             } else if (evento === 'chunk') {
               acumulado += dados.texto || '';
@@ -970,7 +1755,7 @@
               recebeuDone = true;
               mostrarTutor(dados);
             } else if (evento === 'error') {
-              out.textContent = 'Erro: ' + (dados.detail || 'Falha durante a geração.');
+              out.textContent = 'Erro: ' + (dados.detail || 'Falha durante a resposta.');
               return false;
             }
           }
@@ -987,7 +1772,7 @@
         }
         return true;
       } catch (e) {
-        out.textContent = 'Erro de conexão com o Tutor: ' + e.message;
+        out.textContent = 'Não foi possível falar com o Tutor agora: ' + e.message;
         return false;
       } finally {
         btnRev.disabled = false;
@@ -997,46 +1782,56 @@
 
     async function revisarPreBanca() {
       const rascunho = document.getElementById('rascunhoTese').value.trim();
-      if (!rascunho) return alert('Escreva ou cole um parágrafo ou ideia para o Tutor.');
-      const { total, feitos } = ajustesPendentesTutor();
-      if (feitos < total && !confirm(`Você marcou ${feitos} de ${total} ajustes da última resposta. Enviar a nova versão assim mesmo?`)) return;
+      if (!rascunho) {
+        mostrarToast('Escreva um parágrafo ou dúvida primeiro.');
+        document.getElementById('rascunhoTese').focus();
+        return;
+      }
       const capitulo = document.getElementById('selCapitulo').value;
       const modo = document.getElementById('selModoTutor').value;
       const auto_evidencias = document.getElementById('chkAutoEvidencias').checked;
-      await executarTutorStream({
+      // Cada clique no botão principal inicia uma pergunta/resposta individual, sem misturar com anteriores
+      sessaoAtualId = null;
+      ultimaAvaliacaoTutor = '';
+      mostrarPerguntaEnviada(rascunho);
+      const ok = await executarTutorStream({
         capitulo, rascunho, trechos: dossieAtual,
-        sessao_id: sessaoAtualId, modo, auto_evidencias,
+        sessao_id: null, modo, auto_evidencias,
       });
+      if (ok) salvarEstadoModo(modo);
     }
 
     async function responderTutor() {
       const rascunho = document.getElementById('rascunhoTese').value.trim();
       const resposta_aluno = document.getElementById('respostaTutor').value.trim();
-      if (!rascunho || !resposta_aluno) return alert('Escreva o parágrafo e sua resposta ao Tutor.');
+      if (!rascunho || !resposta_aluno) return mostrarToast('Escreva seu texto acima e sua resposta ao Tutor.');
       const capitulo = document.getElementById('selCapitulo').value;
       const modo = document.getElementById('selModoTutor').value;
       const auto_evidencias = document.getElementById('chkAutoEvidencias').checked;
+      mostrarPerguntaEnviada(rascunho + ' → ' + resposta_aluno);
       const ok = await executarTutorStream({
         capitulo, rascunho, resposta_aluno, historico_tutor: ultimaAvaliacaoTutor,
         trechos: dossieAtual, sessao_id: sessaoAtualId, modo, auto_evidencias,
       });
-      if (ok) document.getElementById('respostaTutor').value = '';
+      if (ok) {
+        document.getElementById('respostaTutor').value = '';
+        salvarEstadoModo(modo);
+      }
     }
 
     async function copiarDossieParaNuvem() {
       const rascunho = document.getElementById('rascunhoTese').value.trim();
       const cap = document.getElementById('selCapitulo').value;
-      if (!rascunho) { alert('Escreva o seu texto antes de copiar.'); return; }
-      // Passa pelo servidor: bloqueia dado pessoal (LGPD), põe as regras na frente e registra o uso.
+      if (!rascunho) return mostrarToast('Escreva seu texto antes de copiar.');
       const resp = await fetch('/tese/copiar-nuvem', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ capitulo: cap, rascunho, trechos: dossieAtual })
       });
       const data = await resp.json();
       if (!resp.ok) { alert(data.detail || 'Não consegui preparar a cópia.'); return; }
-      if (data.bloqueado) { alert('Cópia bloqueada.\n\n' + data.avisos.join('\n')); return; }
+      if (data.bloqueado) { alert('Cópia bloqueada por segurança (LGPD).\n\n' + data.avisos.join('\n')); return; }
       await navigator.clipboard.writeText(data.texto);
-      alert('Texto + evidências copiados, com as regras na frente.\nAnote no Registro de uso de IA qual IA você usou.');
+      mostrarToast('Texto + artigos copiados com as regras!');
     }
 
     async function carregarRegras() {
@@ -1044,52 +1839,52 @@
         const resp = await fetch('/tese/regras');
         document.getElementById('regrasIA').textContent = (await resp.json()).texto;
       } catch (e) {
-        document.getElementById('regrasIA').textContent = 'Não consegui carregar as regras: ' + e;
+        document.getElementById('regrasIA').textContent = 'Não foi possível carregar as regras agora.';
       }
     }
 
     async function rodarAuditoria() {
+      document.getElementById('auditoriaSaida').innerHTML = 'Verificando capítulos...';
+      document.getElementById('abntSaida').innerHTML = 'Montando referências ABNT...';
       const resp = await fetch('/tese/auditoria');
       const d = await resp.json();
       abntProntasCache = d.abnt_prontas;
 
       document.getElementById('auditoriaSaida').innerHTML =
-        `<h3>Auditoria (${d.total_capitulos} capítulos • ${d.total_fontes_cofre} fontes)</h3>` +
+        `<div class="card-head"><strong>Situação dos capítulos (${d.total_capitulos})</strong><span class="sub">${d.total_fontes_cofre} fontes no cofre</span></div>` +
         d.capitulos.map(c => `
           <div style="margin-bottom:10px; border-bottom:1px solid var(--border); padding-bottom:8px;">
-            <div><span class="badge ${c.ok ? 'ok' : 'warn'}">${c.ok ? 'OK' : 'ALERTAS'}</span><strong>${c.arquivo}</strong> (${c.palavras} palavras • ${c.codigos_citados.length} códigos)</div>
-            ${c.alertas.length ? `<ul>${c.alertas.map(a => `<li class="warn">${escapeHtml(a)}</li>`).join('')}</ul>` : ''}
+            <div><span class="badge ${c.ok ? 'ok' : 'warn'}">${c.ok ? 'OK' : 'REVISAR'}</span><strong>${escapeHtml(c.arquivo)}</strong> <span class="sub">(${c.palavras} palavras · ${c.codigos_citados.length} citações)</span></div>
+            ${c.alertas.length ? `<ul>${c.alertas.map(a => `<li class="warn-text">${escapeHtml(a)}</li>`).join('')}</ul>` : ''}
           </div>
         `).join('');
 
       document.getElementById('abntSaida').innerHTML =
-        `<h3>Referências ABNT Citadas (${d.abnt_prontas.length} prontas / ${d.abnt_pendentes.length} pendentes)</h3>` +
-        (d.abnt_pendentes.length ? `<div class="warn"><strong>Pendentes (não usar sem conferir ✔️):</strong><ul>${d.abnt_pendentes.map(p => `<li>#${p.codigo} (${p.procedencia || '?'}) — ${escapeHtml(p.abnt || p.motivo)}</li>`).join('')}</ul></div>` : '') +
-        `<div style="margin-top:10px;"><strong>Prontas (✔️):</strong><ul>${d.abnt_prontas.map(p => `<li>${escapeHtml(p.abnt)}</li>`).join('')}</ul></div>`;
+        `<div class="card-head"><strong>Referências ABNT</strong><span class="sub">${d.abnt_prontas.length} pronta(s) · ${d.abnt_pendentes.length} pendente(s)</span></div>` +
+        (d.abnt_pendentes.length ? `<div class="aviso-box"><strong>Pendentes (conferir antes de usar):</strong><ul>${d.abnt_pendentes.map(p => `<li>#${p.codigo} (${p.procedencia || '?'}) — ${escapeHtml(p.abnt || p.motivo)}</li>`).join('')}</ul></div>` : '') +
+        `<div><strong>Prontas para copiar:</strong><ul>${d.abnt_prontas.map(p => `<li>${escapeHtml(p.abnt)}</li>`).join('')}</ul></div>`;
     }
 
     async function copiarAbntPronta() {
-      if (!abntProntasCache.length) return alert('Rode a auditoria primeiro.');
+      if (!abntProntasCache.length) return mostrarToast('Clique primeiro em "Verificar capítulos e gerar ABNT".');
       await navigator.clipboard.writeText(abntProntasCache.map(p => p.abnt).join('\n\n'));
-      alert('Lista ABNT copiada!');
+      mostrarToast('Lista ABNT copiada!');
     }
 
     async function carregarPonteIoT() {
       const resp = await fetch('/tese/ponte-iot');
       const d = await resp.json();
       document.getElementById('ponteSaida').innerHTML = `
-        <h3>Ponte Teoria ↔ Projeto IoT ↔ API Diagnóstico</h3>
-        <div><strong>Artigos tecnológicos no acervo:</strong>
+        <div style="margin-bottom:10px;"><strong>Artigos tecnológicos no acervo:</strong>
           <ul>${d.artigos_tecnologicos.map(a => `<li><strong>#${a.codigo}</strong> (${a.ano}) ${a.procedencia} — ${escapeHtml(a.titulo)}</li>`).join('')}</ul>
         </div>
-        <div class="grid" style="margin-top:10px;">
-          <div><strong>Projeto IoT (resumo):</strong><pre class="snippet">${escapeHtml(d.projeto_iot_resumo)}</pre></div>
-          <div><strong>Projeto API (resumo):</strong><pre class="snippet">${escapeHtml(d.projeto_api_resumo)}</pre></div>
+        <div class="grid">
+          <div class="card-soft"><strong>Projeto IoT:</strong><pre class="snippet">${escapeHtml(d.projeto_iot_resumo)}</pre></div>
+          <div class="card-soft"><strong>Projeto API:</strong><pre class="snippet">${escapeHtml(d.projeto_api_resumo)}</pre></div>
         </div>
       `;
     }
 
-    // Trecho com tabela: o bloco marcado vai em fonte fixa para as colunas alinharem.
     function textoTrecho(s) {
       return String(s || '').split('\n\n').map(p => p.startsWith('[Tabela, colunas alinhadas]')
         ? `<span class="tabela">${escapeHtml(p)}</span>` : escapeHtml(p)).join('\n\n');
@@ -1104,8 +1899,13 @@
         const r = await fetch('/fichamentos');
         const d = await r.json();
         const sel = document.getElementById('selFichamento');
-        d.fichamentos.forEach(n => { const o = document.createElement('option'); o.value = n; o.textContent = n.replace(/\.md$/, ''); sel.appendChild(o); });
-      } catch (e) { /* sem cofre: a lista fica vazia */ }
+        d.fichamentos.forEach(n => {
+          const o = document.createElement('option');
+          o.value = n;
+          o.textContent = n.replace(/\.md$/, '');
+          sel.appendChild(o);
+        });
+      } catch (e) {}
     }
 
     async function postJson(url, corpo) {
@@ -1117,9 +1917,9 @@
 
     async function conferirFichamento() {
       const arquivo = document.getElementById('selFichamento').value;
-      if (!arquivo) return alert('Escolha um fichamento.');
+      if (!arquivo) return mostrarToast('Escolha um fichamento na lista.');
       const saida = document.getElementById('fichConferencia');
-      saida.textContent = 'Lendo o PDF e conferindo...';
+      saida.textContent = 'Lendo o PDF original e conferindo citações e páginas...';
       try {
         const d = await postJson('/fichamento/conferir', { arquivo });
         document.getElementById('fichPdf').textContent = d.pdf;
@@ -1129,12 +1929,12 @@
 
     async function portuguesFichamento(usar_modelo) {
       const arquivo = document.getElementById('selFichamento').value;
-      if (!arquivo) return alert('Escolha um fichamento.');
+      if (!arquivo) return mostrarToast('Escolha um fichamento na lista.');
       const saida = document.getElementById('fichPortugues');
-      saida.textContent = usar_modelo ? 'Revisando com regras e modelo na GPU...' : 'Revisando com as regras fixas...';
+      saida.textContent = usar_modelo ? 'Fazendo revisão completa do português...' : 'Fazendo revisão rápida do português...';
       try {
         const d = await postJson('/fichamento/portugues', { arquivo, usar_modelo });
-        document.getElementById('fichModelo').textContent = d.modelo;
+        document.getElementById('fichModelo').textContent = usar_modelo ? 'Revisão completa' : 'Revisão rápida';
         saida.textContent = d.relatorio;
       } catch (e) { saida.textContent = 'Erro: ' + e.message; }
     }
@@ -1144,10 +1944,10 @@
 
     async function prepararDossieFichamentoIA() {
       const arquivo = document.getElementById('selFichamento').value;
-      if (!arquivo) return alert('Escolha um fichamento.');
+      if (!arquivo) return mostrarToast('Escolha um fichamento na lista acima.');
       const saida = document.getElementById('fichDossieSaida');
       const info = document.getElementById('fichDossieInfo');
-      saida.textContent = 'Montando dossiê com erros e páginas relevantes do PDF...';
+      saida.textContent = 'Montando pacote com os erros e as páginas do PDF...';
       try {
         const d = await postJson('/fichamento/dossie-ia', { arquivo });
         if (d.bloqueado) {
@@ -1158,11 +1958,11 @@
         }
         ultimoDossieFichamento = d.dossie_prompt || '';
         document.getElementById('fichPdf').textContent = d.pdf || '';
-        info.textContent = `${d.erros_totais} erro(s) no PDF · ${(d.paginas_incluidas || []).length} página(s) anexada(s)`;
+        info.textContent = `${d.erros_totais} erro(s) · ${(d.paginas_incluidas || []).length} pág. anexada(s)`;
         saida.textContent = ultimoDossieFichamento;
         try {
           await navigator.clipboard.writeText(ultimoDossieFichamento);
-          info.textContent += ' · Copiado ✓';
+          mostrarToast('Pacote pronto e copiado! Cole na outra IA.');
         } catch (e) {}
       } catch (e) {
         ultimoDossieFichamento = '';
@@ -1171,10 +1971,10 @@
     }
 
     async function copiarDossieFichamentoIA() {
-      if (!ultimoDossieFichamento) return alert('Clique primeiro em "Preparar Dossiê para IA".');
+      if (!ultimoDossieFichamento) return mostrarToast('Clique primeiro em "1. Montar pacote para IA".');
       try {
         await navigator.clipboard.writeText(ultimoDossieFichamento);
-        alert('Dossiê do fichamento copiado! Cole no Claude, ChatGPT ou Gemini e depois valide a resposta aqui contra o PDF.');
+        mostrarToast('Pacote copiado!');
       } catch (e) {
         alert('Não foi possível copiar automaticamente.');
       }
@@ -1183,17 +1983,17 @@
     async function validarCorrecaoFichamentoIA() {
       const arquivo = document.getElementById('selFichamento').value;
       const resposta_ia = document.getElementById('fichRespostaIA').value.trim();
-      if (!arquivo) return alert('Escolha o fichamento correspondente.');
-      if (!resposta_ia) return alert('Cole a correção devolvida pela IA externa antes de validar.');
+      if (!arquivo) return mostrarToast('Escolha o fichamento correspondente acima.');
+      if (!resposta_ia) return mostrarToast('Cole a resposta da outra IA antes de conferir.');
       const saida = document.getElementById('fichValidacaoSaida');
-      saida.textContent = 'Validando correção da IA contra o PDF original...';
+      saida.textContent = 'Conferindo a resposta contra o PDF original...';
       try {
         const d = await postJson('/fichamento/validar-correcao-ia', { arquivo, resposta_ia });
         ultimoFichamentoValidado = d.fichamento_extraido || '';
         const blocos = [
           d.relatorio,
-          d.diff ? `\n--- Mudanças detectadas ---\n${d.diff}` : '',
-          `\n--- Português restante (regras fixas) ---\n${d.portugues_relatorio}`,
+          d.diff ? `\n--- Mudanças encontradas ---\n${d.diff}` : '',
+          `\n--- Revisão de português ---\n${d.portugues_relatorio}`,
         ].filter(Boolean);
         saida.textContent = blocos.join('\n');
       } catch (e) {
@@ -1203,10 +2003,10 @@
     }
 
     async function copiarFichamentoValidado() {
-      if (!ultimoFichamentoValidado) return alert('Valide primeiro a correção da IA contra o PDF.');
+      if (!ultimoFichamentoValidado) return mostrarToast('Confira primeiro a resposta da IA no PDF.');
       try {
         await navigator.clipboard.writeText(ultimoFichamentoValidado);
-        alert('Fichamento validado copiado! Revise e cole no arquivo correspondente do Obsidian.');
+        mostrarToast('Fichamento pronto copiado!');
       } catch (e) {
         alert('Não foi possível copiar automaticamente.');
       }
@@ -1214,19 +2014,22 @@
 
     async function checarTexto() {
       const texto = document.getElementById('rascunhoTese').value.trim();
-      if (!texto) return alert('Escreva ou cole um texto para checar.');
+      if (!texto) return mostrarToast('Escreva ou cole um texto para checar.');
       const saida = document.getElementById('checagemSaida');
-      saida.textContent = 'Checando...';
+      saida.classList.remove('hidden');
+      saida.textContent = 'Verificando citações e estilo...';
       try {
         const d = await postJson('/tese/checar-texto', { texto, usar_busca: true });
-        saida.textContent = d.avisos.length ? d.avisos.map(a => '⚠ ' + a).join('\n') : 'Nenhum aviso.';
+        saida.textContent = d.avisos.length ? d.avisos.map(a => '⚠ ' + a).join('\n') : 'Tudo certo: nenhum aviso encontrado.';
       } catch (e) { saida.textContent = 'Erro: ' + e.message; }
     }
 
     async function portuguesRascunho() {
       const texto = document.getElementById('rascunhoTese').value.trim();
-      if (!texto) return alert('Escreva ou cole um texto para revisar.');
+      if (!texto) return mostrarToast('Escreva ou cole um texto para revisar.');
       const saida = document.getElementById('checagemSaida');
+      saida.classList.remove('hidden');
+      saida.textContent = 'Revisando português...';
       try {
         const d = await postJson('/fichamento/portugues', { texto, usar_modelo: false });
         saida.textContent = d.relatorio;
@@ -1238,8 +2041,7 @@
       const modo = params.get('modo');
       const pergunta = params.get('pergunta');
       if (modo || pergunta) {
-        const btnEscrever = document.querySelectorAll('.tab-btn')[1];
-        if (btnEscrever) abrirAba('escrever', btnEscrever);
+        abrirAba('escrever');
         const sel = document.getElementById('selModoTutor');
         if (sel && modo && [...sel.options].some(o => o.value === modo)) {
           sel.value = modo;
@@ -1252,6 +2054,7 @@
       }
     }
 
+    aplicarTemaSalvo();
     carregarStatus();
     carregarCapitulos();
     carregarRegras();

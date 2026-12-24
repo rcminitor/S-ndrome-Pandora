@@ -219,7 +219,7 @@ def gerar_embedding(texto: str) -> np.ndarray:
     # só com o modelo grande; não há mais dois modelos alternando nela.
     resp = requests.post(
         f"{OLLAMA_URL}/api/embeddings",
-        json={"model": EMBED_MODEL, "prompt": texto, "options": {"num_gpu": 0}},
+        json={"model": EMBED_MODEL, "prompt": texto, "keep_alive": "15m", "options": {"num_gpu": 0}},
         timeout=120,
     )
     resp.raise_for_status()
