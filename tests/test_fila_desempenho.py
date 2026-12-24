@@ -5,13 +5,20 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 RAIZ = Path(__file__).resolve().parents[1]
 for pasta in ("agentes_crewai", "painel_local"):
     sys.path.insert(0, str(RAIZ / pasta))
 
-import contexto_cofre  # noqa: E402
+try:
+    import contexto_cofre  # noqa: E402
+except ModuleNotFoundError as erro:          # o GitHub não instala python-dotenv, que aqui só leria o .env
+    if erro.name != "dotenv":
+        raise
+    with mock.patch.dict(sys.modules, {"dotenv": SimpleNamespace(dotenv_values=lambda *_: {})}):
+        import contexto_cofre  # noqa: E402
 import fila as modulo_fila  # noqa: E402
 from cofre import Cofre  # noqa: E402
 
