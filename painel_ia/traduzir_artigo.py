@@ -35,6 +35,7 @@ from config import IGNORAR_PASTAS, OLLAMA_URL, PASTAS_PDF, VAULT_DIR
 from pos_traducao import corrigir
 from indexar import extrair_paginas_pdf
 import gpu_segura as gpu
+from idioma import tem_chines
 import ociosidade
 from porteiro_gpu import GRANDE, GpuOcupada, reservar
 
@@ -81,7 +82,7 @@ def montar_sistema(glossario: str) -> str:
         "Tradutor científico veterinário rigoroso. Traduza para PORTUGUÊS DO BRASIL correto e claro. "
         "NÃO invente, NÃO resuma, NÃO comente. Preserve números, siglas, porcentagens, "
         "citações (Autor, ano) e nomes próprios exatamente como no original. "
-        "Responda apenas com a tradução."
+        "Responda apenas com a tradução, só em português: nunca use caracteres chineses."
     )
     if glossario:
         s += "\n\nUse sempre estes termos (origem = destino):\n" + glossario
@@ -131,6 +132,8 @@ def validar_saida(original: str, saida: str, dados: dict) -> None:
         raise ErroSaida(f"tradução curta demais ({len(saida)} de {len(original)} caracteres)", saida)
     if ainda_em_ingles(saida):
         raise ErroSaida("a resposta continua em inglês", saida)
+    if tem_chines(original, saida):
+        raise ErroSaida("a resposta trouxe caracteres chineses", saida)
 
 
 def traduzir_pagina(texto: str, sistema: str, seed: int = 42) -> str:
@@ -579,6 +582,20 @@ def checar_sentido(orig: str, trad: str) -> list[str]:
     return alertas
 
 
+def traduzir_sem_chines(texto: str, sistema: str) -> str:
+    """Último recurso: frase a frase (ou linha a linha). A frase que insistir no chinês fica no original."""
+    linhas = "\n" in texto
+    saida = []
+    for parte in texto.split("\n") if linhas else frases(texto):
+        if re.search(r"[^\W\d_]", parte):
+            try:
+                parte = traduzir_pagina(parte, sistema)
+            except ErroSaida:
+                pass
+        saida.append(parte)
+    return ("\n" if linhas else " ").join(saida)
+
+
 def traduzir_bloco(orig: str, sistema: str, glos, dica: str = "") -> tuple[str, list[str]]:
     protegido, lista = proteger(orig)
     partes, recusas = [], []
@@ -586,7 +603,8 @@ def traduzir_bloco(orig: str, sistema: str, glos, dica: str = "") -> tuple[str, 
         try:
             partes.append(traduzir_pagina_com_reset(p, sistema + dica))
         except ErroSaida as exc:  # entra com alerta (vai para o arquivo de revisão); não para o artigo
-            partes.append(exc.saida or p)
+            texto = exc.saida or p
+            partes.append(traduzir_sem_chines(p, sistema + dica) if tem_chines(p, texto) else texto)
             recusas.append(f"tradução recusada pela checagem: {exc}")
     saida, avisos_cit = consertar_citacoes(orig, restaurar(" ".join(partes), lista), len(lista))
     sentido = checar_sentido(orig, saida)  # bge-m3 na CPU: não ocupa a GPU
@@ -632,7 +650,8 @@ def traduzir_blocos(stem: str, blocos: list[dict]) -> dict:
         if not b["traduzir"]:
             cache[k] = {"t": b["o"], "alertas": [], "origem": "original", "h": _hash(b["o"])}
             continue
-        if k in cache and cache[k].get("origem") != "original":  # "original" antigo: refazer
+        # refaz o "original" antigo e o que a GPU gravou com chinês antes desta checagem
+        if k in cache and cache[k].get("origem") != "original" and not tem_chines(b["o"], cache[k]["t"]):
             feitos += 1
             continue
         if bloco_ja_portugues(b["o"]):

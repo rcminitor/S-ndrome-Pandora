@@ -15,6 +15,7 @@ bp = Blueprint("base_local", __name__)
 
 ESTUDO_LOCAL_DIR = Path(__file__).resolve().parent.parent / "painel_ia"
 sys.path.insert(0, str(ESTUDO_LOCAL_DIR))
+import idioma  # noqa: E402
 from porteiro_gpu import GRANDE, RERANKER, GpuOcupada, reservar  # noqa: E402
 _LOCK = threading.Lock()
 _ESTADO = {
@@ -332,7 +333,7 @@ def api_consultar():
                 "think": False,
                 "keep_alive": "2m",
                 "messages": [
-                    {"role": "system", "content": prompt_sistema},
+                    {"role": "system", "content": prompt_sistema + idioma.SO_PORTUGUES},
                     {
                         "role": "user",
                         "content": f"Pergunta: {pergunta}\n\nTrechos recuperados da base:\n{contexto}",
@@ -351,7 +352,7 @@ def api_consultar():
     return jsonify({
         "modelo": modelo,
         "reranked": reranked,
-        "resposta": resp.json()["message"]["content"],
+        "resposta": idioma.limpar(contexto, resp.json()["message"]["content"]),
         "trechos": [
             {
                 "arquivo": t["arquivo"],

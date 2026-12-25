@@ -19,6 +19,7 @@ from config import BASE_DIR, DB_PATH, EMBED_MODEL, LLM_MODEL_ENV, OLLAMA_URL, PR
 import cache_traducao
 import checagens_texto
 import conferir_fichamento
+import idioma
 import revisao_portugues
 import tutor_ferramentas
 import tutor_prompt
@@ -435,7 +436,7 @@ def estudar(req: EstudarReq):
                 "think": False,
                 "keep_alive": "15m",
                 "messages": [
-                    {"role": "system", "content": prompt_sistema},
+                    {"role": "system", "content": prompt_sistema + idioma.SO_PORTUGUES},
                     {"role": "user", "content": prompt_usuario},
                 ],
                 "options": {"temperature": 0.1, "num_ctx": 8192},
@@ -445,7 +446,7 @@ def estudar(req: EstudarReq):
         resp.raise_for_status()
         tutor_prompt.registrar_uso(VAULT_DIR, acao=f"Estudo ({req.modo})", resultado="Apoio à leitura do acervo",
                                    modelo=info["llm_modelo"], palavras=len(req.pergunta.split()))
-        return {"modelo": info["llm_modelo"], "resposta": resp.json()["message"]["content"]}
+        return {"modelo": info["llm_modelo"], "resposta": idioma.limpar(prompt_usuario, resp.json()["message"]["content"])}
     except Exception as exc:
         raise HTTPException(status_code=503, detail=f"Erro ao consultar {info['llm_modelo']}: {exc}")
 
@@ -494,6 +495,7 @@ def estudar_stream(req: EstudarReq):
     def gerar():
         yield _sse("meta", {"modelo": info["llm_modelo"]})
         partes: list[str] = []
+        limpador = idioma.Limpador(prompt_usuario)
         try:
             with reservar("tutor (estudar stream)", GRANDE):
                 with requests.post(
@@ -504,7 +506,7 @@ def estudar_stream(req: EstudarReq):
                         "think": False,
                         "keep_alive": "15m",
                         "messages": [
-                            {"role": "system", "content": prompt_sistema},
+                            {"role": "system", "content": prompt_sistema + idioma.SO_PORTUGUES},
                             {"role": "user", "content": prompt_usuario},
                         ],
                         "options": {"temperature": 0.1, "num_ctx": 8192},
@@ -520,7 +522,7 @@ def estudar_stream(req: EstudarReq):
                             obj = json.loads(linha)
                         except json.JSONDecodeError:
                             continue
-                        pedaco = (obj.get("message") or {}).get("content", "")
+                        pedaco = limpador.limpar((obj.get("message") or {}).get("content", ""))
                         if pedaco:
                             partes.append(pedaco)
                             yield _sse("chunk", {"texto": pedaco})
@@ -659,7 +661,7 @@ def api_ajudante_estudo(req: AjudanteEstudoReq):
                 "think": False,
                 "keep_alive": "15m",
                 "messages": [
-                    {"role": "system", "content": prompt_sistema},
+                    {"role": "system", "content": prompt_sistema + idioma.SO_PORTUGUES},
                     {"role": "user", "content": prompt_usuario},
                 ],
                 "options": {
@@ -683,7 +685,7 @@ def api_ajudante_estudo(req: AjudanteEstudoReq):
             "modelo": info["llm_modelo"],
             "avisos": avisos,
             "trechos": trechos,
-            "resposta": corpo["message"]["content"],
+            "resposta": idioma.limpar(prompt_usuario, corpo["message"]["content"]),
         }
     except Exception as exc:
         tutor_prompt.registrar_uso(resultado="Erro ao consultar o modelo", modelo=info["llm_modelo"], **registro)
@@ -965,14 +967,14 @@ def _leitura_argumento(info: dict, prep: dict) -> str:
             f"{OLLAMA_URL}/api/chat",
             json={
                 "model": info["llm_modelo"], "stream": False, "think": False, "keep_alive": "15m",
-                "messages": [{"role": "system", "content": sistema}, {"role": "user", "content": usuario}],
+                "messages": [{"role": "system", "content": sistema + idioma.SO_PORTUGUES}, {"role": "user", "content": usuario}],
                 "options": {"temperature": 0.2, "num_ctx": tutor_prompt.NUM_CTX,
                             "num_predict": tutor_prompt.NUM_PREDICT_ARGUMENTO},
             },
             timeout=120,
         )
         resp.raise_for_status()
-        return resp.json()["message"]["content"].strip()
+        return idioma.limpar(usuario, resp.json()["message"]["content"]).strip()
     except Exception as exc:
         print(f"AVISO: leitura focada no argumento falhou: {exc}", file=sys.stderr, flush=True)
         return ""
@@ -1035,7 +1037,7 @@ def api_pre_banca(req: PreBancaReq):
                 "think": False,
                 "keep_alive": "15m",
                 "messages": [
-                    {"role": "system", "content": prep["prompt_sistema"]},
+                    {"role": "system", "content": prep["prompt_sistema"] + idioma.SO_PORTUGUES},
                     {"role": "user", "content": prompt_usuario},
                 ],
                 "options": {
@@ -1050,7 +1052,7 @@ def api_pre_banca(req: PreBancaReq):
         dados = resp.json()
         if dados.get("done_reason") == "length":
             avisos.append("A resposta do Tutor chegou no limite de tamanho e pode estar incompleta.")
-        avaliacao = dados["message"]["content"]
+        avaliacao = idioma.limpar(prompt_usuario, dados["message"]["content"])
         if tutor_prompt.usa_leitura_argumento(prep["modo"]):
             with reservar("pré-banca (argumento)", GRANDE):
                 argumento = _leitura_argumento(info, prep)
@@ -1153,6 +1155,7 @@ def api_pre_banca_stream(req: PreBancaReq):
             "evidencias_usadas": prep["evidencias_usadas"],
         })
         partes: list[str] = []
+        limpador = idioma.Limpador(prompt_usuario)
         done_reason = ""
         try:
             with reservar("pré-banca (stream)", GRANDE):
@@ -1164,7 +1167,7 @@ def api_pre_banca_stream(req: PreBancaReq):
                         "think": False,
                         "keep_alive": "15m",
                         "messages": [
-                            {"role": "system", "content": prep["prompt_sistema"]},
+                            {"role": "system", "content": prep["prompt_sistema"] + idioma.SO_PORTUGUES},
                             {"role": "user", "content": prompt_usuario},
                         ],
                         "options": {
@@ -1184,7 +1187,7 @@ def api_pre_banca_stream(req: PreBancaReq):
                             obj = json.loads(linha)
                         except json.JSONDecodeError:
                             continue
-                        pedaco = (obj.get("message") or {}).get("content", "")
+                        pedaco = limpador.limpar((obj.get("message") or {}).get("content", ""))
                         if pedaco:
                             partes.append(pedaco)
                             yield _sse("chunk", {"texto": pedaco})
@@ -1442,7 +1445,7 @@ def _propostas_do_modelo(texto: str) -> tuple[list[dict], str]:
     resp = _post_gpu("revisão de português",
         f"{OLLAMA_URL}/api/chat",
         json={"model": info["llm_modelo"], "stream": False, "think": False, "keep_alive": "2m",
-              "messages": [{"role": "system", "content": sistema}, {"role": "user", "content": usuario}],
+              "messages": [{"role": "system", "content": sistema + idioma.SO_PORTUGUES}, {"role": "user", "content": usuario}],
               "options": {"temperature": 0.0, "num_ctx": tutor_prompt.NUM_CTX,
                           "num_predict": tutor_prompt.NUM_PREDICT}},
         timeout=300,

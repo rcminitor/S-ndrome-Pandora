@@ -185,3 +185,35 @@ def test_traducao_duet_acha_nome_truncado(tmp_path, monkeypatch):
     achado = ta.traducao_duet(Path("PDF/x/Review of applications of deep learning in cats.pdf"))
     assert achado and achado.name.startswith("Review of applications")
     assert ta.traducao_duet(Path("PDF/x/Outro artigo.pdf")) is None
+
+
+def test_chines_e_recusado_mas_o_que_ja_estava_no_original_fica():
+    with pytest.raises(tl.ErroSaida, match="chineses"):
+        tl.validar_saida(ORIG, PT + "显著", {"done_reason": "stop"})
+    tl.validar_saida(ORIG + "王伟", PT + "王伟", {"done_reason": "stop"})
+
+
+@pytest.mark.parametrize("sep", [" ", "\n"])
+def test_chines_insistente_nunca_chega_ao_bloco(sep):
+    def falso(texto, sistema, seed=42):
+        if "stress" in texto:
+            raise tl.ErroSaida("a resposta trouxe caracteres chineses", "Gatos com 压力.")
+        return "Os controles estavam bem."
+
+    with mock.patch.object(ta, "traduzir_pagina", side_effect=falso), mock.patch.object(ta.time, "sleep"), \
+         mock.patch.object(ta, "checar_sentido", return_value=[]):
+        trad, alertas = ta.traduzir_bloco(f"Cats had stress.{sep}Controls were fine.", "s", [])
+    assert trad == f"Cats had stress.{sep}Os controles estavam bem."
+    assert any("chineses" in a for a in alertas)
+
+
+def test_bloco_antigo_com_chines_e_refeito(tmp_path):
+    blocos = _blocos("Cats had stress.")
+    pasta = tmp_path / "x"
+    pasta.mkdir()
+    (pasta / "blocos.json").write_text(json.dumps(
+        {"0": {"t": "Gatos com 压力.", "alertas": [], "origem": "gpu", "h": ta._hash(blocos[0]["o"])}}),
+        encoding="utf-8")
+    with mock.patch.object(ta, "TRAB", tmp_path), mock.patch.object(ta.gpu, "verificar"), \
+         mock.patch.object(ta, "traduzir_bloco", return_value=("Gatos tinham estresse.", [])):
+        assert ta.traduzir_blocos("x", blocos)["0"]["t"] == "Gatos tinham estresse."

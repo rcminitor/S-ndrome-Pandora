@@ -17,6 +17,8 @@ import re
 from dataclasses import dataclass
 from difflib import SequenceMatcher
 
+from idioma import tem_chines
+
 NEGACOES = {"não", "nunca", "nem", "sem", "nenhum", "nenhuma", "jamais", "nada", "ninguém"}
 MAX_CHARS_ORIGINAL = 80
 SEMELHANCA_MIN = 0.6
@@ -178,7 +180,7 @@ def ler_resposta_modelo(resposta: str) -> list[dict]:
     except json.JSONDecodeError:
         return []
     return [d for d in dados if isinstance(d, dict) and isinstance(d.get("original"), str)
-            and isinstance(d.get("correcao"), str)]
+            and isinstance(d.get("correcao"), str) and not tem_chines(d["original"], d["correcao"])]
 
 
 def _palavras(t: str) -> list[str]:

@@ -24,6 +24,7 @@ import requests
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from config import LLM_MODEL_ENV, OLLAMA_URL  # noqa: E402
 import gpu_segura as gs  # noqa: E402
+import idioma  # noqa: E402
 import porteiro_gpu  # noqa: E402
 from porteiro_gpu import GRANDE, reservar  # noqa: E402
 
@@ -110,7 +111,7 @@ def gerar(texto: str, modelo: str) -> tuple[str, dict]:
         "model": modelo,
         # as instruções se repetem depois do artigo: num texto longo (sobretudo em português) o modelo
         # perdia as seções pedidas e fazia um resumo livre (lima2018, 13/12/2026)
-        "prompt": PROMPT + texto + LEMBRETE,
+        "prompt": PROMPT + texto + LEMBRETE + idioma.SO_PORTUGUES,
         "stream": False,
         "think": False,  # o qwen3 pensaria antes de responder: lento e verboso
         # teto e penalidade de repetição: nas fórmulas do Stephens 2000 o modelo entrava em laço
@@ -180,6 +181,9 @@ def main() -> int:
                            "objetivo podem estar inventados. Refazer com outro modelo ou fichar à mão.")
         elif fator < 1:
             alertas.append(f"> ℹ️ Artigo longo: o modelo leu {fator:.0%} do trecho habitual (início e fim do texto).")
+        corpo = idioma.limpar(texto, corpo)
+        if idioma.REMOVIDO in corpo:
+            alertas.append("> ⛔ **O modelo escreveu em chinês** em algum ponto; o trecho foi removido. Conferir no original.")
         faltam = [s for s in SECOES if s not in corpo]
         if faltam:
             alertas.append("> ⛔ **Formato fora do pedido**: faltam " + ", ".join(faltam) + ". Rascunho pouco confiável.")
