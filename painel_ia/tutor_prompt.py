@@ -322,6 +322,15 @@ def _cortar(texto: str, limite: int) -> tuple[str, bool]:
     return texto[:limite].rsplit(" ", 1)[0] + " [...]", True
 
 
+def _nota_overleaf(rascunho: str) -> str:
+    """Explica ao modelo as marcas que a leitura do LaTeX deixa no lugar de fórmula e referência cruzada."""
+    if not re.search(r"\[(?:fórmula|nº|[^\[\]]+: sem referência na lista)\]", rascunho):
+        return ""
+    return ("\n\nEste texto veio do Overleaf. [fórmula] e [nº] são marcas automáticas no lugar de uma fórmula e do número "
+            "de figura, tabela ou seção, que existem no original: não são erro nem lacuna; não as comente nem mande retirar. "
+            "[chave: sem referência na lista] quer dizer que a citação não tem entrada no arquivo .bib: diga só isso, uma vez.")
+
+
 def montar_prompt_pre_banca(
     rascunho: str,
     capitulo: str = "",
@@ -352,6 +361,7 @@ def montar_prompt_pre_banca(
     sistema = (REGRAS_TUTOR + "\n\nO que a IA pode e não pode neste projeto, pelas normas "
                "(use para orientar o Romulo quando ele perguntar ou quando o texto tocar nesses pontos):\n"
                + texto_regras())
+    sistema += _nota_overleaf(rascunho)
     sistema += ("\nAo citar evidências, use exatamente [arquivo | p. X] com o nome e a página fornecidos. "
                 "Nos PDFs, X é a página física do arquivo, não a numeração impressa. "
                 "Quando houver trecho de PDF original nas evidências, prefira citar o PDF original com [arquivo.pdf | p. X] "
@@ -479,7 +489,7 @@ def usa_leitura_argumento(modo: str) -> bool:
 
 def montar_prompt_argumento(rascunho: str, capitulo: str = "") -> tuple[str, str]:
     """(sistema, usuário) da segunda chamada. Usa o mesmo texto da primeira, que já coube no modelo."""
-    return REGRAS_ARGUMENTO, (f"Capítulo de contexto: {capitulo or 'Não especificado'}\n\n"
+    return REGRAS_ARGUMENTO + _nota_overleaf(rascunho), (f"Capítulo de contexto: {capitulo or 'Não especificado'}\n\n"
                               f"Texto escrito pelo Romulo:\n\"\"\"\n{rascunho.strip()}\n\"\"\"")
 
 

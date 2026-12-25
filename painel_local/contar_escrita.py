@@ -1,6 +1,6 @@
 """
-Contagem de palavras da escrita: Overleaf (oficial), Word e Obsidian (rascunho)
-===============================================================================
+Leitura da escrita dele: Overleaf (oficial), Word e Obsidian (rascunho)
+================================================================
 
 O texto oficial é o do Overleaf. Cada projeto entra em Notas\\Tese\\Overleaf como o ZIP
 baixado de lá (Menu → Source) ou como pasta com os .tex, por exemplo um clone do Git.
@@ -11,13 +11,15 @@ Rascunho: .docx e .md soltos em Notas\\Tese. Aparece à parte, só como total.
 O que conta no LaTeX: texto entre \\begin{document} e \\end{document}, com os arquivos
 chamados por \\input, \\include e \\subfile, inclusive títulos, legendas e notas de rodapé.
 Não conta: comentários, preâmbulo, equações, tabelas, código, referências, citações e rótulos.
-O texto nunca sai daqui: quem chama recebe só números.
+A contagem devolve só números. O texto (capitulos_overleaf) é só para leitura neste computador: Tutor e
+conferência de citações. Nunca vai para o site.
 """
 from __future__ import annotations
 
 import html
 import posixpath
 import re
+import unicodedata
 import zipfile
 from datetime import datetime
 from pathlib import Path
@@ -34,6 +36,10 @@ COMANDOS_FORA = (r"(?:[a-zA-Z]*cite[a-zA-Z]*|(?:auto|eq|page|name|c|C)?ref|label
                  r"thispagestyle|pagenumbering|newcommand|renewcommand|providecommand|hypersetup|color|"
                  r"definecolor|rule|selectlanguage|fontsize|gls[a-zA-Z]*|ac[slf]?p?|bibitem)")
 RE_INCLUSAO = re.compile(r"\\(?:input|include|subfile)\s*\{([^{}]+)\}")
+ACENTOS = {"`": "\u0300", "'": "\u0301", "^": "\u0302", "~": "\u0303", '"': "\u0308", "=": "\u0304", ".": "\u0307"}
+SIMBOLOS = {"leq": "≤", "le": "≤", "geq": "≥", "ge": "≥", "neq": "≠", "pm": "±", "times": "×", "approx": "≈", "sim": "~",
+            "cdot": "·", "alpha": "α", "beta": "β", "chi": "χ", "mu": "µ", "sigma": "σ", "rho": "ρ", "kappa": "κ",
+            "Delta": "Δ", "delta": "δ", "circ": "°", "to": "→", "rightarrow": "→"}
 RE_PALAVRA = re.compile(r"[^\W_]+(?:[-'’][^\W_]+)*")
 
 
@@ -48,34 +54,181 @@ def _sem_comentarios(tex: str) -> str:
     return re.sub(r"(?<!\\)((?:\\\\)*)%.*", r"\1", tex)
 
 
-def palavras_latex(tex: str) -> int:
-    """Palavras do texto corrido de um trecho LaTeX, já sem preâmbulo."""
+def _acentos(t: str) -> str:
+    r"""Acento no estilo antigo: \'{a}, \~ao, \c{c}."""
+    t = re.sub(r"\\c\s*\{([cC])\}", lambda m: "ç" if m[1] == "c" else "Ç", t)
+    return re.sub(r"(?<!\\)\\([`'^\"~=.])\s*(?:\{\s*\\?([a-zA-Z])\s*\}|\\?([a-zA-Z]))",
+                  lambda m: unicodedata.normalize("NFC", (m[2] or m[3]) + ACENTOS[m[1]]), t)
+
+
+def _formula(m: re.Match) -> str:
+    """Fórmula curta em texto simples ($p<0{,}05$ → p<0,05); a que não dá para ler assim vira [fórmula]."""
+    f = m[0].strip("$").replace("\\(", "").replace("\\)", "").replace("{,}", ",")
+    for cmd, simbolo in SIMBOLOS.items():
+        f = re.sub(rf"\\{cmd}(?![a-zA-Z])", simbolo, f)
+    f = re.sub(r"\\(?:mathrm|text|mathit|mathbf|operatorname)\s*(?=\{)", "", f).replace("\\%", "%").replace("\\,", " ")
+    f = re.sub(r"\s+", " ", f.replace("{", "").replace("}", "").replace("^°", "°")).strip()
+    legivel = f and len(f) <= 60 and "\\" not in f and not m[0].startswith(("$$", "\\["))
+    return f.replace("%", r"\%").replace("_", r"\_") if legivel else " [fórmula] "
+
+
+def _numerar(tex: str) -> str:
+    """Troca \\ref de figura, tabela e equação pelo número, na ordem do documento. O resto fica [nº]."""
+    numeros: dict[str, str] = {}
+    for ambientes, nome in (("figure", "Figura"), ("table|longtable", "Tabela"), ("quadro", "Quadro"),
+                            ("equation|align|gather|multline", "Equação")):
+        for n, m in enumerate(re.finditer(rf"\\begin\{{({ambientes})\*?\}}.*?\\end\{{\1\*?\}}", tex, re.S), start=1):
+            for rotulo in re.findall(r"\\label\{([^{}]*)\}", m[0]):
+                numeros[rotulo] = f"{nome} {n}"
+
+    def trocar(m: re.Match) -> str:
+        alvo = numeros.get(m[2].strip(), "")
+        if m[1] in ("auto", "c", "C"):
+            return alvo or "[nº]"
+        numero = alvo.rpartition(" ")[2] or "[nº]"
+        return f"({numero})" if m[1] == "eq" else numero
+    return re.sub(r"\\(auto|eq|page|name|c|C|)ref\*?\s*\{([^{}]*)\}", trocar, tex)
+
+
+def texto_latex(tex: str, bib: dict[str, dict] | None = None, citadas: list[str] | None = None) -> str:
+    """Texto corrido de um trecho LaTeX já sem preâmbulo: parágrafos separados por linha em branco, títulos com #.
+
+    Com `bib`, é o modo de leitura: cada \\cite vira (AUTOR, ano), fórmula curta vira texto e as chaves
+    citadas entram em `citadas`. Sem `bib`, tudo isso sai, porque não conta como palavra dele.
+    """
+    ler = bib is not None
     t = _sem_comentarios(tex)
     for amb in AMBIENTES_FORA:
         t = re.sub(rf"\\begin\{{{amb}\*?\}}.*?\\end\{{{amb}\*?\}}", " ", t, flags=re.S)
-    t = re.sub(r"(?<!\\)\$\$.*?(?<!\\)\$\$|\\\[.*?\\\]|\\\(.*?\\\)", " ", t, flags=re.S)
-    t = re.sub(r"(?<!\\)\$[^$]*(?<!\\)\$", " ", t)
-    t = re.sub(r"\\(?:begin|end)\s*\{[^{}]*\}(?:\s*\[[^\]]*\])?", " ", t)
-    t = re.sub(r"\\href\s*\{[^{}]*\}", " ", t)                                   # fica só o texto do link
-    t = re.sub(rf"\\{COMANDOS_FORA}\*?(?![a-zA-Z])\s*(?:\[[^\]]*\])*(?:\{{(?:[^{{}}]|\{{[^{{}}]*\}})*\}})*", " ", t)
-    t = re.sub(r"\\[`'^\"~=.]\s*\{?\\?([a-zA-Z])\}?", r"\1", t)                   # acento antigo: \'{a}, \~ao
-    t = re.sub(r"\\c\s*\{([cC])\}", r"\1", t)
-    t = re.sub(r"\\[a-zA-Z]+\*?(?:\s*\[[^\]]*\])?", " ", t)                       # comando sai, argumento fica
-    t = re.sub(r"\\.", " ", t)
-    return len(RE_PALAVRA.findall(re.sub(r"[{}~]", " ", t)))
+    t = re.sub(r"\\\\\*?(?:\[[^\]]*\])?", " ", t)                                 # quebra de linha, antes de \[ ... \]
+    t = re.sub(r"(?<!\\)\$\$.*?(?<!\\)\$\$|\\\[.*?\\\]|\\\(.*?\\\)|(?<!\\)\$[^$]*(?<!\\)\$",
+               _formula if ler else " ", t, flags=re.S)
+    t = _acentos(t)
 
+    def citar(m: re.Match) -> str:
+        chaves = [k.strip() for g in re.findall(r"\{([^{}]*)\}", m[3]) for k in g.split(",") if k.strip()]
+        if not ler or m[1].lower() == "nocite":
+            return " "
+        if citadas is not None:
+            citadas.extend(chaves)
+        return _citacao(m[1], re.findall(r"\[([^\]]*)\]", m[2]), chaves, bib)
+    t = re.sub(r"\\([a-zA-Z]*cite[a-zA-Z]*|apud(?:online)?)\*?\s*((?:\[[^\]]*\])*)((?:\{[^{}]*\})+)", citar, t)
+    arg = r"\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}"
+    for nivel, nome in enumerate(("chapter", "section", "subsection", "subsubsection"), start=1):
+        t = re.sub(rf"\\{nome}\*?\s*(?:\[[^\]]*\])?\s*{arg}", lambda m: f"\n\n{'#' * nivel} {m[1]}\n\n", t)
+    t = re.sub(rf"\\caption\*?\s*(?:\[[^\]]*\])?\s*{arg}", r"\n\n\1\n\n", t)
+    t = re.sub(rf"\\footnote\s*{arg}", r" (\1)", t)
+    t = re.sub(r"\\item\b\s*(?:\[([^\]]*)\])?", r"\n- \1 ", t)
+    t = re.sub(r"\\(?:begin|end)\s*\{[^{}]*\}(?:\s*\[[^\]]*\])?", "\n\n", t)
+    t = re.sub(r"\\(?:href|textcolor|colorbox)\s*\{[^{}]*\}", "", t)               # fica só o texto
+    t = re.sub(rf"\\{COMANDOS_FORA}\*?(?![a-zA-Z])\s*(?:\[[^\]]*\])*(?:\{{(?:[^{{}}]|\{{[^{{}}]*\}})*\}})*", " ", t)
+    t = re.sub(r"\\l?dots\b", "…", t)
+    t = re.sub(r"\\par\b", "\n\n", t)
+    t = re.sub(r"\\[a-zA-Z]+\*?(?:\s*\[[^\]]*\])?(?=\{)", "", t)                    # comando sai, argumento fica
+    t = re.sub(r"\\[a-zA-Z]+\*?(?:\s*\[[^\]]*\])?", " ", t)
+    t = re.sub(r"\\([%&$#_])", r"\1", t)
+    t = re.sub(r"\\.", " ", t)
+    t = t.replace("}{", " ").replace("{", "").replace("}", "").replace("~", " ")
+    t = t.replace("---", "—").replace("--", "–").replace("``", "“").replace("''", "”")
+    blocos = []
+    for b in re.split(r"\n\s*\n", t):
+        b = re.sub(r"\s*\n(?!\s*- )\s*", " ", b.strip())
+        b = re.sub(r"[ \t]+(?=\n|$)", "", re.sub(r"[ \t]+", " ", re.sub(r"[ \t]+([,.;:!?)])", r"\1", b))).strip()
+        if RE_PALAVRA.search(b):
+            blocos.append(b)
+    return "\n\n".join(blocos)
+
+
+def palavras_latex(tex: str) -> int:
+    """Palavras do texto corrido de um trecho LaTeX, já sem preâmbulo."""
+    return len(RE_PALAVRA.findall(texto_latex(tex)))
+
+
+# ---------------------------------------------------------------- referências (.bib)
+
+def _valor_bib(corpo: str, campo: str) -> str:
+    m = re.search(rf"(?:^|[,\s]){campo}\s*=\s*", corpo, re.I)
+    if not m:
+        return ""
+    resto = corpo[m.end():]
+    if resto[:1] not in ('{', '"'):
+        return re.match(r"[^,}\s]*", resto)[0]
+    nivel, inicio = 0, 1
+    for i, c in enumerate(resto):
+        if c == "{":
+            nivel += 1
+        elif c == "}":
+            nivel -= 1
+        if i and nivel == 0 and c == ("}" if resto[0] == "{" else '"'):
+            return resto[inicio:i]
+    return resto[inicio:]
+
+
+def _sobrenome(autor: str) -> str:
+    autor = _acentos(autor).strip()
+    if autor.startswith("{") and autor.endswith("}"):       # entidade: {World Health Organization}
+        return autor.strip("{}")
+    nome = autor.split(",")[0] if "," in autor else (autor.split() or [""])[-1]
+    return re.sub(r"[{}\\]", "", nome).strip()
+
+
+def ler_bib(texto: str) -> dict[str, dict]:
+    """{chave: autores (sobrenomes), ano e título} de um arquivo .bib."""
+    saida = {}
+    entradas = list(re.finditer(r"@(\w+)\s*\{\s*([^,\s{}]+)\s*,", texto))
+    for m, prox in zip(entradas, entradas[1:] + [None]):
+        corpo = texto[m.end():prox.start() if prox else len(texto)]
+        autores = [_sobrenome(a) for a in re.split(r"\s+and\s+", _valor_bib(corpo, "author") or _valor_bib(corpo, "editor"))]
+        ano = re.search(r"\d{4}", _valor_bib(corpo, "year") or _valor_bib(corpo, "date"))
+        titulo = re.sub(r"\s+", " ", re.sub(r"[{}\\]", "", _acentos(_valor_bib(corpo, "title")))).strip()
+        saida[m[2]] = {"autores": [a for a in autores if a], "ano": ano[0] if ano else "s.d.", "titulo": titulo}
+    return saida
+
+
+def _citacao(comando: str, opcoes: list[str], chaves: list[str], bib: dict[str, dict]) -> str:
+    """Chamada autor-data para leitura. Chave que não está no .bib aparece como tal, nunca adivinhada."""
+    cmd = comando.lower()
+    pagina = re.sub(r"[~\s]+", " ", opcoes[-1].replace("\\", "")).replace("--", "-").strip() if opcoes else ""
+    pagina = f", p. {pagina}" if re.fullmatch(r"[\d\s,–-]+", pagina) else f", {pagina}" if pagina else ""
+    no_texto = "online" in cmd or cmd in ("textcite", "citet", "citeauthor")
+    partes = []
+    for k in chaves:
+        r = bib.get(k)
+        if not r or not r["autores"]:
+            partes.append((f"[{k}: sem referência na lista]", ""))
+            continue
+        nomes = [a for a in r["autores"] if a != "others"]
+        if len(nomes) > 3 or len(nomes) < len(r["autores"]):
+            autor = f"{nomes[0]} et al."
+        elif no_texto:
+            autor = ", ".join(nomes[:-1]) + " e " + nomes[-1] if len(nomes) > 1 else nomes[0]
+        else:
+            autor = "; ".join(nomes)
+        partes.append((autor, r["ano"]))
+    if "citeyear" in cmd:
+        return ", ".join(ano or nome for nome, ano in partes)
+    if "citeauthor" in cmd:
+        return "; ".join(nome for nome, _ in partes)
+    if no_texto:
+        return " e ".join(f"{nome} ({ano}{pagina})" if ano else nome for nome, ano in partes)
+    ligacao = " apud " if cmd == "apud" else "; "
+    return "(" + ligacao.join(f"{nome}, {ano}" if ano else nome for nome, ano in partes) + pagina + ")"
+
+
+# ---------------------------------------------------------------- montagem do projeto
 
 def _corpo(tex: str) -> str:
     m = re.search(r"\\begin\{document\}(.*?)(?:\\end\{document\}|\Z)", tex, re.S)
     return m.group(1) if m else tex
 
 
-def palavras_projeto(arquivos: dict[str, str]) -> tuple[int, list[str]]:
-    """(palavras, arquivos chamados e não encontrados) de um projeto {caminho: conteúdo}.
+def corpo_projeto(arquivos: dict[str, str]) -> tuple[str, list[str]]:
+    """(LaTeX do documento inteiro, arquivos chamados e não encontrados) de um projeto {caminho: conteúdo}.
 
-    Parte do arquivo principal e segue as inclusões: capítulo desligado do projeto não conta.
+    Parte do arquivo principal e segue as inclusões: capítulo desligado do projeto não entra.
     """
-    limpos = {posixpath.normpath(k.replace("\\", "/")): _sem_comentarios(v) for k, v in arquivos.items()}
+    limpos = {posixpath.normpath(k.replace("\\", "/")): _sem_comentarios(v) for k, v in arquivos.items()
+              if k.lower().endswith(".tex")}
     faltam: list[str] = []
 
     def montar(nome: str, base: str, pilha: tuple[str, ...]) -> str:
@@ -87,7 +240,7 @@ def palavras_projeto(arquivos: dict[str, str]) -> tuple[int, list[str]]:
                 if cand in pilha:
                     return " "
                 if cand in limpos:
-                    return " " + montar(cand, base, pilha + (cand,)) + " "
+                    return "\n" + montar(cand, base, pilha + (cand,)) + "\n"
             faltam.append(alvo)
             return " "
         return RE_INCLUSAO.sub(trocar, _corpo(limpos[nome]))
@@ -95,16 +248,50 @@ def palavras_projeto(arquivos: dict[str, str]) -> tuple[int, list[str]]:
     principais = [n for n, t in limpos.items()
                   if re.search(r"\\documentclass(?!\s*\[[^\]]*\]\s*\{subfiles\})", t) and "\\begin{document}" in t]
     if not principais:
-        return sum(palavras_latex(_corpo(t)) for t in limpos.values()), []
+        return "\n\n".join(_corpo(t) for t in limpos.values()), []
     # Projeto com mais de um documento (carta, material de apoio): vale main.tex ou, sem ele, o maior.
     main = sorted((n for n in principais if posixpath.basename(n).lower() == "main.tex"), key=lambda n: n.count("/"))
-    total, perdidos = -1, []
+    melhor = (-1, "", [])
     for nome in main[:1] or principais:
         faltam.clear()
-        n = palavras_latex(montar(nome, posixpath.dirname(nome), (nome,)))
-        if n > total:
-            total, perdidos = n, sorted(set(faltam))
-    return total, perdidos
+        tex = montar(nome, posixpath.dirname(nome), (nome,))
+        melhor = max(melhor, (palavras_latex(tex), tex, sorted(set(faltam))), key=lambda x: x[0])
+    return melhor[1], melhor[2]
+
+
+def palavras_projeto(arquivos: dict[str, str]) -> tuple[int, list[str]]:
+    """(palavras, arquivos chamados e não encontrados)."""
+    tex, faltam = corpo_projeto(arquivos)
+    return palavras_latex(tex), faltam
+
+
+def capitulos_projeto(arquivos: dict[str, str]) -> list[dict]:
+    """Capítulos (ou seções, num artigo): titulo, texto, citacoes [{chave, autores, ano, titulo}] e sem_referencia."""
+    tex = _numerar(corpo_projeto(arquivos)[0])
+    bib: dict[str, dict] = {}
+    for k, v in arquivos.items():
+        if k.lower().endswith(".bib"):
+            bib.update(ler_bib(v))
+    nivel = "chapter" if re.search(r"\\chapter\b", tex) else "section"
+    partes = re.split(rf"(?=\\{nivel}\*?\s*[\[{{])", tex)
+    saida, usados = [], {}
+    for parte in partes:
+        chaves: list[str] = []
+        texto = texto_latex(parte, bib, chaves)
+        if not texto:
+            continue
+        titulo, _, resto = texto.partition("\n\n")
+        if titulo.startswith("#"):
+            titulo = titulo.lstrip("# ")
+        else:
+            titulo, resto = "Início e resumo", texto
+        usados[titulo] = usados.get(titulo, 0) + 1
+        chaves = list(dict.fromkeys(chaves))
+        saida.append({"titulo": titulo + (f" ({usados[titulo]})" if usados[titulo] > 1 else ""), "texto": resto,
+                      "palavras": palavras_latex(parte),
+                      "citacoes": [{"chave": k, **bib[k]} for k in chaves if k in bib],
+                      "sem_referencia": [k for k in chaves if k not in bib]})
+    return saida
 
 
 # ---------------------------------------------------------------- projetos do Overleaf
@@ -127,13 +314,13 @@ def _ler(p: Path) -> dict[str, str]:
         if p.is_file():
             with zipfile.ZipFile(p) as z:
                 arqs = {i.filename: _decodificar(z.read(i)) for i in z.infolist()
-                        if i.filename.lower().endswith(".tex") and i.file_size <= TETO_TEX}
+                        if i.filename.lower().endswith((".tex", ".bib")) and i.file_size <= TETO_TEX}
         else:
-            arqs = {a.relative_to(p).as_posix(): _decodificar(a.read_bytes()) for a in p.rglob("*.tex")
-                    if ".git" not in a.parts and a.stat().st_size <= TETO_TEX}
+            arqs = {a.relative_to(p).as_posix(): _decodificar(a.read_bytes()) for a in p.rglob("*")
+                    if a.suffix.lower() in (".tex", ".bib") and ".git" not in a.parts and a.stat().st_size <= TETO_TEX}
     except (OSError, zipfile.BadZipFile, RuntimeError, NotImplementedError) as e:
         raise CopiaIlegivel(str(e)) from e
-    if not arqs:
+    if not any(k.lower().endswith(".tex") for k in arqs):
         raise CopiaIlegivel("nenhum arquivo .tex")
     return arqs
 
@@ -144,8 +331,8 @@ def _data(p: Path) -> float:
     return max((a.stat().st_mtime for a in p.rglob("*.tex")), default=p.stat().st_mtime)
 
 
-def ler_overleaf(tese: Path) -> list[dict]:
-    """Um registro por projeto, da cópia mais nova: nome, palavras (None se ilegível), data e aviso."""
+def _copias(tese: Path) -> list[tuple[float, Path]]:
+    """(data, ZIP ou pasta) da cópia mais nova de cada projeto."""
     pasta = Path(tese) / PASTA
     if not pasta.is_dir():
         return []
@@ -156,8 +343,13 @@ def ler_overleaf(tese: Path) -> list[dict]:
         chave, data = _nome_projeto(p).casefold(), _data(p)
         if chave not in novas or data > novas[chave][0]:
             novas[chave] = (data, p)
+    return sorted(novas.values(), key=lambda x: x[1].name.casefold())
+
+
+def ler_overleaf(tese: Path) -> list[dict]:
+    """Um registro por projeto, da cópia mais nova: nome, palavras (None se ilegível), data e aviso."""
     saida = []
-    for data, p in sorted(novas.values(), key=lambda x: x[1].name.casefold()):
+    for data, p in _copias(tese):
         reg = {"nome": _nome_projeto(p), "palavras": None, "copia": datetime.fromtimestamp(data).date().isoformat(), "aviso": ""}
         try:
             reg["palavras"], faltam = palavras_projeto(_ler(p))
@@ -167,6 +359,25 @@ def ler_overleaf(tese: Path) -> list[dict]:
             reg["aviso"] = f"cópia ilegível ({e}); baixe o ZIP de novo"
         saida.append(reg)
     return saida
+
+
+def capitulos_overleaf(tese: Path) -> list[dict]:
+    """Capítulos de todos os projetos legíveis, com nome 'Projeto › Capítulo' e a data da cópia."""
+    saida = []
+    for data, p in _copias(tese):
+        try:
+            caps = capitulos_projeto(_ler(p))
+        except CopiaIlegivel:
+            continue                        # o aviso aparece na tela Hoje, por ler_overleaf
+        copia = datetime.fromtimestamp(data).date().isoformat()
+        saida += [{**c, "nome": f"{_nome_projeto(p)} › {c['titulo']}", "copia": copia} for c in caps]
+    return saida
+
+
+def secoes_da_tese(tese: Path) -> dict[str, str]:
+    """{nome: texto} de tudo o que ele escreveu: seções .md de Notas\\Tese e capítulos do Overleaf."""
+    secoes = {p.stem: p.read_text(encoding="utf-8", errors="replace") for p in sorted(Path(tese).glob("*.md"))}
+    return secoes | {c["nome"]: c["texto"] for c in capitulos_overleaf(tese)}
 
 
 # ---------------------------------------------------------------- rascunho

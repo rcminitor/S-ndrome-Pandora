@@ -59,7 +59,8 @@ def citacoes(texto):
         for m in re.finditer(r"(?:^|;)\s*([^,\d]+),\s*((?:19|20)\d{2})([a-z]?)", bloco, re.I):
             autor = re.split(r";|\s+(?:et\s+al\.?|e|and|&)\s*", m[1], maxsplit=1, flags=re.I)[0]
             pares.append((autor.strip(), m[2] + m[3]))
-    for m in re.finditer(r"\b([A-ZÀ-Ý][A-Za-zÀ-ÿ'’-]+)(?:\s+et\s+al\.?|(?:,?\s+(?:e\s+|and\s+|&\s+)?[A-ZÀ-Ý][A-Za-zÀ-ÿ'’-]+)*)?\s*\(((?:19|20)\d{2}[a-z]?)(?:,\s*pp?\.\s*[\d–\-, ]+)?\)", texto):
+    # "Segundo Lima (2026)": a palavra que abre a frase não é o autor.
+    for m in re.finditer(r"\b(?!(?:Segundo|Conforme|Consoante|Para|Como|Já|Em|No|Na|Por|Assim|Enquanto|Também)\s)([A-ZÀ-Ý][A-Za-zÀ-ÿ'’-]+)(?:\s+et\s+al\.?|(?:,?\s+(?:e\s+|and\s+|&\s+)?[A-ZÀ-Ý][A-Za-zÀ-ÿ'’-]+)*)?\s*\(((?:19|20)\d{2}[a-z]?)(?:,\s*pp?\.\s*[\d–\-, ]+)?\)", texto):
         pares.append((m[1], m[2]))
     return list(dict.fromkeys(pares))
 

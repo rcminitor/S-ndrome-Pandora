@@ -248,7 +248,11 @@ def conferir_citacoes_texto(texto: str, fontes: dict[str, dict],
 
     paginas_da_fonte(fonte) -> ({página do PDF: texto}, deslocamento do fichamento ou None).
     """
-    resultado = []
+    # Marca deixada pela leitura do Overleaf (contar_escrita.py) quando a chave do \\cite não está no .bib.
+    resultado = [{"linha": n, "citacao": m.group(1), "paginas": [], "situacao": "fora_do_acervo",
+                  "detalhe": "esta citação não tem referência no arquivo .bib do Overleaf"}
+                 for n, linha in enumerate((texto or "").splitlines(), start=1)
+                 for m in re.finditer(r"\[([^\[\]]+): sem referência na lista\]", linha)]
     for c in citacoes_do_texto(texto):
         item = {"linha": c["linha"], "citacao": f"{c['autor']}, {c['ano']}", "paginas": c["paginas"],
                 "situacao": "", "detalhe": ""}

@@ -12,7 +12,7 @@ Duas coisas, feitas SEM IA (só leitura do que está no cofre — nada é deduzi
    que não existe fica "— não consta no fichamento", nunca preenchida por dedução.
 
 2. RASTREABILIDADE DA ESCRITA  (Notas\\Rastreabilidade da escrita.md + painel)
-   Para cada parágrafo das seções de Notas\\Tese, acha as fontes citadas —
+   Para cada parágrafo das seções de Notas\\Tese e dos projetos do Overleaf, acha as fontes citadas —
    ABNT "(STELLA; LORD; BUFFINGTON, 2011)", narrativa "Stella et al. (2011)",
    #código ou [[nota da fonte]] — e aponta:
      ⛔ citação que não casa com nenhuma fonte do cofre (fora do inventário)
@@ -37,6 +37,7 @@ from datetime import date
 from pathlib import Path
 
 from cofre import ORDEM, TRAVA, nivel
+from contar_escrita import secoes_da_tese
 
 LIDO = ORDEM.index("leitura concluida")
 FICHADO = ORDEM.index("fichamento concluido")
@@ -241,14 +242,14 @@ class Rastreio:
         """(código → seções que o citam, seção → resultado da conferência)."""
         uso, por_secao = {}, {}
         if self.tese and self.tese.is_dir():
-            for arq in sorted(self.tese.glob("*.md")):
-                pars = self.conferir_texto(arq.read_text(encoding="utf-8"), fontes)
-                por_secao[arq.stem] = pars
+            for secao, texto in secoes_da_tese(self.tese).items():
+                pars = self.conferir_texto(texto, fontes)
+                por_secao[secao] = pars
                 for p in pars:
                     for c in p["fontes"]:
                         uso.setdefault(c, [])
-                        if arq.stem not in uso[c]:
-                            uso[c].append(arq.stem)
+                        if secao not in uso[c]:
+                            uso[c].append(secao)
         return uso, por_secao
 
     def _escrever(self, arq: Path, titulo: str, conteudo: str) -> bool:
@@ -303,7 +304,8 @@ class Rastreio:
              f"| Fichadas e ainda fora do texto | {len(nao_usadas)} |", ""]
         for sec, pars in por_secao.items():
             com = [p for p in pars if p["alertas"]]
-            R.append(f"### [[{sec}]] — {len(pars)} parágrafo(s), {len(com)} com alerta")
+            nome = f"[[{sec}]]" if (self.tese / f"{sec}.md").is_file() else sec       # capítulo do Overleaf não é nota
+            R.append(f"### {nome} — {len(pars)} parágrafo(s), {len(com)} com alerta")
             for p in com:
                 R.append(f"- §{p['n']} “{p['inicio']}”")
                 R += [f"    - {a}" for a in p["alertas"]]

@@ -724,6 +724,17 @@
         </div>
 
         <div class="section-title" style="margin-top:6px;"><span class="step-badge">2</span>Escreva seu texto ou sua dúvida</div>
+        <div class="actions mt-0">
+          <label class="sub">Trazer do meu texto, capítulo:
+            <select id="selCapitulo" aria-label="Selecione o capítulo" onchange="carregarRoteiroCapitulo()" style="max-width:320px;">
+              <option value="">Nenhum capítulo selecionado</option>
+            </select>
+          </label>
+          <label id="rotuloParagrafo" class="sub hidden">Parágrafo:
+            <select id="selParagrafo" aria-label="Selecione o parágrafo para o Tutor ler" onchange="trazerParagrafo()" style="max-width:420px;"></select>
+          </label>
+          <span id="origemCapitulo" class="sub" role="status"></span>
+        </div>
         <textarea id="rascunhoTese" placeholder="Escreva aqui o seu parágrafo, com suas palavras. O Tutor aponta os erros e faz perguntas — ele nunca escreve no seu lugar."></textarea>
 
         <div class="actions mb-0">
@@ -738,7 +749,7 @@
 
         <!-- Opções extras recolhidas para não poluir -->
         <details class="avancado">
-          <summary>Mais opções (conversas salvas, capítulo, copiar para outra IA e regras)</summary>
+          <summary>Mais opções (conversas salvas, copiar para outra IA e regras)</summary>
           <div class="actions mt-0">
             <label class="sub">Conversa salva:
               <select id="selSessaoTutor" aria-label="Sessão salva do Tutor" onchange="selecionarSessaoTutor()" style="min-width:220px;">
@@ -749,11 +760,6 @@
             <button class="secondary btn-sm" type="button" onclick="excluirSessaoAtual()">Apagar conversa</button>
           </div>
           <div class="actions">
-            <label class="sub">Capítulo da tese:
-              <select id="selCapitulo" aria-label="Selecione o capítulo de contexto" onchange="carregarRoteiroCapitulo()">
-                <option value="">Nenhum capítulo selecionado</option>
-              </select>
-            </label>
             <input id="ideiaParagrafo" type="text" class="flex-1" placeholder="Tema específico para buscar artigos de apoio (opcional)" />
           </div>
           <div class="actions mb-0">
@@ -1269,24 +1275,49 @@
       }
     }
 
+    let capitulosTese = [], paragrafosCapitulo = [], paragrafoTrazido = '';
+
     async function carregarCapitulos() {
       try {
         const r = await fetch('/tese/capitulos');
         const d = await r.json();
         const sel = document.getElementById('selCapitulo');
-        sel.innerHTML = '<option value="">Nenhum capítulo selecionado</option>' +
-          d.capitulos.map(c => `<option value="${c.arquivo}">${c.titulo} (${c.palavras} palavras)</option>`).join('');
+        capitulosTese = d.capitulos;
+        sel.replaceChildren(new Option('Nenhum capítulo selecionado', ''),
+          ...d.capitulos.map(c => new Option(`${c.titulo} (${c.palavras} palavras)`, c.arquivo)));
       } catch (e) {}
     }
 
     async function carregarRoteiroCapitulo() {
       const nome = document.getElementById('selCapitulo').value;
+      const cap = capitulosTese.find(c => c.arquivo === nome);
+      document.getElementById('origemCapitulo').textContent = cap && cap.status.startsWith('Overleaf') ? cap.status : '';
+      document.getElementById('rotuloParagrafo').classList.add('hidden');
       if (!nome) return;
       const r = await fetch('/tese/capitulo/' + encodeURIComponent(nome));
       const d = await r.json();
+      if (document.getElementById('selCapitulo').value !== nome) return;   // trocou de capítulo enquanto carregava
+      if (r.ok) {
+        paragrafosCapitulo = d.conteudo.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').split(/\r?\n\s*\r?\n/)
+          .map(p => p.trim()).filter(p => p && !p.startsWith('#') && p !== '---');
+        document.getElementById('selParagrafo').replaceChildren(new Option('Escolha o parágrafo', ''),
+          ...paragrafosCapitulo.map((p, i) => new Option(`${i + 1}. ${p.length > 70 ? p.slice(0, 70) + '…' : p}`, i)));
+        document.getElementById('rotuloParagrafo').classList.toggle('hidden', !paragrafosCapitulo.length);
+      }
       if (r.ok && !document.getElementById('rascunhoTese').value.trim()) {
         document.getElementById('rascunhoTese').placeholder = 'Capítulo selecionado (' + d.arquivo + '). Escreva seu parágrafo aqui...';
       }
+    }
+
+    function trazerParagrafo() {
+      const sel = document.getElementById('selParagrafo'), caixa = document.getElementById('rascunhoTese');
+      if (sel.value === '') return;
+      const atual = caixa.value.trim();
+      if (atual && atual !== paragrafoTrazido && !confirm('Trocar o texto da caixa por este parágrafo?')) { sel.value = ''; return; }
+      paragrafoTrazido = paragrafosCapitulo[+sel.value];
+      caixa.value = paragrafoTrazido;
+      caixa.dispatchEvent(new Event('input', { bubbles: true }));
+      caixa.focus();
     }
 
     async function atualizarIndice() {

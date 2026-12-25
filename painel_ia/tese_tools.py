@@ -2,10 +2,16 @@
 """Ferramentas determinísticas de auditoria, ABNT e ponte IoT/API para a tese."""
 
 import re
+import sys
 import time
+from datetime import date
 from pathlib import Path
 
+import checagens_texto as ct
 from config import VAULT_DIR
+
+sys.path.append(str(Path(__file__).resolve().parent.parent / "painel_local"))
+from contar_escrita import capitulos_overleaf  # noqa: E402
 
 FONTES_DIR = VAULT_DIR / "Fontes"
 FICHAMENTOS_DIR = VAULT_DIR / "Fichamentos"
@@ -107,9 +113,20 @@ def mapear_pdfs_para_fontes() -> dict[str, dict]:
 
 
 def listar_capitulos() -> list[dict]:
+    """Seções .md de Notas/Tese e capítulos dos projetos do Overleaf (só leitura)."""
     if not TESE_DIR.exists():
         return []
     caps = []
+    for c in capitulos_overleaf(TESE_DIR):
+        caps.append(
+            {
+                "arquivo": c["nome"],
+                "titulo": c["nome"],
+                "status": f"Overleaf, cópia de {date.fromisoformat(c['copia']):%d/%m/%Y}",
+                "caracteres": len(c["texto"]),
+                "palavras": c["palavras"],
+            }
+        )
     for p in sorted(TESE_DIR.glob("*.md")):
         txt = p.read_text(encoding="utf-8", errors="replace")
         caps.append(
@@ -125,15 +142,44 @@ def listar_capitulos() -> list[dict]:
 
 
 def ler_capitulo(nome_arquivo: str) -> str:
+    for c in capitulos_overleaf(TESE_DIR):
+        if c["nome"] == nome_arquivo:
+            return c["texto"]
     p = TESE_DIR / nome_arquivo
-    if not p.exists():
+    if Path(nome_arquivo).name != nome_arquivo or not p.is_file():
         raise FileNotFoundError(f"Capítulo não encontrado: {nome_arquivo}")
     return p.read_text(encoding="utf-8", errors="replace")
+
+
+def _chave_titulo(titulo: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", ct._sem_acento(titulo or "").lower()).strip()
+
+
+def localizar_referencia(cit: dict, fontes: dict[str, dict]) -> tuple[dict | None, str]:
+    """(fonte do acervo, alerta) de uma entrada do .bib: título primeiro; depois primeiro autor e ano."""
+    rotulo = f"{(cit['autores'] or ['?'])[0]} ({cit['ano']}) [{cit['chave']}]"
+    alvo = _chave_titulo(cit["titulo"])
+    if len(alvo) >= 15:
+        for f in fontes.values():
+            titulo = _chave_titulo(f["titulo"])
+            if len(titulo) >= 15 and (titulo.startswith(alvo) or alvo.startswith(titulo)):
+                difere = f["ano"][:4].isdigit() and f["ano"][:4] != cit["ano"]
+                return f, f"{rotulo}: no acervo, #{f['codigo']} é de {f['ano']}; confira o ano." if difere else ""
+    autor = ct._sem_acento((cit["autores"] or [""])[0]).upper()
+    candidatas = [f for f in fontes.values() if autor and f["ano"][:4] == cit["ano"]
+                  and ct._sem_acento(re.split(r"[,;]", f["abnt"])[0]).upper().strip() == autor]
+    if not candidatas:
+        return None, f"{rotulo}: não achei esta obra em Fontes/; fica NÃO CONFIRMADO."
+    codigos = ", ".join("#" + f["codigo"] for f in candidatas)
+    if len(candidatas) > 1:
+        return None, f"{rotulo}: mais de uma obra com o mesmo autor e ano ({codigos}); confira qual foi citada."
+    return candidatas[0], f"{rotulo}: autor e ano batem com {codigos}, mas o título é diferente; confira se é a mesma obra."
 
 
 def auditar_tese() -> dict:
     """Executa auditoria determinística de citações, procedência e regras do cofre."""
     fontes = carregar_fontes()
+    overleaf = {c["nome"]: c for c in capitulos_overleaf(TESE_DIR)}
     capitulos = listar_capitulos()
 
     codigos_citados_geral: set[str] = set()
@@ -143,12 +189,22 @@ def auditar_tese() -> dict:
     re_codigo = re.compile(r"#([SNM]?\d+)\b", flags=re.IGNORECASE)
 
     for cap in capitulos:
-        txt = ler_capitulo(cap["arquivo"])
-        codigos = sorted(set(c.upper() for c in re_codigo.findall(txt)))
-        for c in codigos:
-            codigos_citados_geral.add(c)
-
+        do_overleaf = overleaf.get(cap["arquivo"])
+        txt = do_overleaf["texto"] if do_overleaf else ler_capitulo(cap["arquivo"])
+        codigos = set(c.upper() for c in re_codigo.findall(txt))
         alertas = []
+        if do_overleaf:
+            if do_overleaf["sem_referencia"]:
+                alertas.append("Citações sem entrada no arquivo .bib: " + ", ".join(do_overleaf["sem_referencia"]))
+            for cit in do_overleaf["citacoes"]:
+                fonte, alerta = localizar_referencia(cit, fontes)
+                if fonte:
+                    codigos.add(fonte["codigo"].upper())
+                if alerta:
+                    alertas.append(alerta)
+        codigos = sorted(codigos)
+        codigos_citados_geral.update(codigos)
+
         pendentes_ref = []
         ausentes_acervo = []
 

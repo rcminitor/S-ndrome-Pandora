@@ -38,6 +38,7 @@ from datetime import date
 from pathlib import Path
 
 from cofre import ORDEM, TRAVA, _norm, nivel
+from contar_escrita import secoes_da_tese
 
 PESOS = {"ler_primeiro": 40, "outra_fase": 15, "na_tese": 35, "andamento": 20,
          "citada_relevante": 12, "citada_lista": 5, "teto_citacoes": 48,
@@ -140,11 +141,11 @@ class Fila:
         saida: dict[str, list[str]] = defaultdict(list)
         if not self.tese or not self.tese.is_dir():
             return saida
-        for arq in sorted(self.tese.glob("*.md")):
-            t = _sem_blocos_painel(arq.read_text(encoding="utf-8"))
+        for secao, texto in secoes_da_tese(self.tese).items():
+            t = _sem_blocos_painel(texto)
             for f in fontes:
                 if _mencoes(t, f):
-                    saida[f["codigo"]].append(arq.stem)
+                    saida[f["codigo"]].append(secao)
         return saida
 
     # ------------------------------------------------------------ ordem
