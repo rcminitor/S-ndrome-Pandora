@@ -6,16 +6,17 @@ Junta, por semana (segunda a domingo), o que já acontece no painel e no cofre:
 
   artigosLidos / paginasLidas  ← seus "Eu li" (páginas = tamanho do PDF)
   fichamentos                  ← Fichamentos\\ do cofre (campo data_do_fichamento)
-  pagTese / pagArtigo          ← palavras escritas nas seções de Notas\\Tese
-                                  (seção cujo nome começa com "Artigo" conta para a
-                                  qualificação; as demais, para a tese).
+  pagTese / pagArtigo          ← palavras dos projetos do Overleaf, em Notas\\Tese\\Overleaf
+                                  (projeto cujo nome começa com "Artigo" ou "Qualificação"
+                                  conta para a qualificação; os demais, para a tese).
+                                  Word e Obsidian são rascunho: ver contar_escrita.py.
                                   1 página = PALAVRAS_POR_PAGINA (padrão 300).
   leiturasIA, revisoes, acerto, conversas ← leituras da IA, cartões respondidos,
                                   debates com o orientador
 
 As palavras são fotografadas a cada salvamento e ao ligar o painel
-(Leitura\\progresso_escrita.json), então o que você escrever direto no Obsidian
-também conta. O site recebe só números (dados_progresso.js). Horas de estudo e
+(Leitura\\progresso_escrita.json). O texto do Overleaf só muda aqui quando chega uma
+cópia nova do projeto. O site recebe só números (dados_progresso.js). Horas de estudo e
 tarefas do IoT continuam manuais no Registro Semanal do site.
 """
 from __future__ import annotations
@@ -24,6 +25,8 @@ import json
 import re
 from datetime import date, datetime, timedelta
 from pathlib import Path
+
+from contar_escrita import ler_overleaf, rascunho
 
 
 def segunda(d: date) -> date:
@@ -46,8 +49,12 @@ class Progresso:
         self.ppp = int(cfg.get("PALAVRAS_POR_PAGINA") or 300)
 
     # ------------------------------------------------------------ escrita
-    def _secoes(self) -> dict[str, int]:
-        return {p.stem: contar_palavras(p.read_text(encoding="utf-8")) for p in sorted(self.tese.glob("*.md"))}
+    def _secoes(self, projetos: list[dict] | None = None) -> dict[str, int]:
+        """{projeto: palavras}. Cópia ilegível mantém o último número, para não parecer texto apagado."""
+        projetos = ler_overleaf(self.tese) if projetos is None else projetos
+        hist = self._historico() if any(p["palavras"] is None for p in projetos) else {}
+        ultimo = hist[max(hist)] if hist else {}
+        return {p["nome"]: ultimo.get(p["nome"], 0) if p["palavras"] is None else p["palavras"] for p in projetos}
 
     def _historico(self) -> dict[str, dict[str, int]]:
         """{dia: {seção: palavras}}. Um arquivo ilegível (já apareceu um só com bytes
@@ -63,9 +70,17 @@ class Progresso:
         self.arq.replace(self.arq.with_name(f"{self.arq.name}.ilegivel-{datetime.now():%Y%m%d-%H%M%S}"))
         return {}
 
-    def fotografar(self) -> dict[str, int]:
+    def escrita(self) -> dict:
+        """Situação da escrita para a tela Hoje: oficial (Overleaf) e rascunho (Word e Obsidian)."""
+        projetos = ler_overleaf(self.tese)
+        atual = self.fotografar(projetos)
+        return {"palavras": sum(atual.values()), "ppp": self.ppp,
+                "projetos": [{**p, "palavras": atual[p["nome"]]} for p in projetos],
+                "rascunho": rascunho(self.tese, contar_palavras)}
+
+    def fotografar(self, projetos: list[dict] | None = None) -> dict[str, int]:
         """Guarda a contagem de palavras de hoje (a última do dia vale)."""
-        atual = self._secoes()
+        atual = self._secoes(projetos)
         hist = self._historico()
         hoje = date.today().isoformat()
         if hist.get(hoje) != atual:
@@ -78,7 +93,7 @@ class Progresso:
 
     @staticmethod
     def _tipo(secao: str) -> str:
-        return "artigo" if secao.lower().startswith("artigo") else "tese"
+        return "artigo" if secao.lower().startswith(("artigo", "qualifica")) else "tese"
 
     def _palavras_por_semana(self) -> dict[str, dict[str, int]]:
         """{segunda-feira: {'tese': palavras no fim da semana, 'artigo': ...}}"""

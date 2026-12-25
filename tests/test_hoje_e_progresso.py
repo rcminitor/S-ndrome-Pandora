@@ -1,15 +1,19 @@
 """Tela Hoje do Painel e histórico de palavras do painel local."""
 import json
+import os
 import re
 import sys
 import tempfile
+import time
 import unittest
+import zipfile
 from datetime import date
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "painel_local"))
 
+import contar_escrita as ce  # noqa: E402
 from progresso import Progresso  # noqa: E402
 
 
@@ -69,10 +73,20 @@ class HistoricoDePalavras(unittest.TestCase):
         self.bib.mkdir()
         self.tese.mkdir()
         (self.tese / "Introdução.md").write_text("---\ntags: [x]\n---\nUm texto com seis palavras aqui.\n", encoding="utf-8")
+        self.overleaf = self.tese / "Overleaf"
+        self.overleaf.mkdir()
+        self.zipar("Artigo_3.zip", {"main.tex": r"\documentclass{article}\begin{document}Quatro palavras contadas aqui.\end{document}"})
         self.prog = Progresso(self.bib, self.tese, None, _Vazio(), _SemRevisao(), base, {})
 
     def tearDown(self):
         self.tmp.cleanup()
+
+    def zipar(self, nome, arquivos, mtime=None):
+        with zipfile.ZipFile(self.overleaf / nome, "w") as z:
+            for k, v in arquivos.items():
+                z.writestr(k, v)
+        if mtime:
+            os.utime(self.overleaf / nome, (mtime, mtime))
 
     def test_arquivo_zerado_vai_para_o_lado_e_o_historico_recomeca(self):
         arq = self.bib / "progresso_escrita.json"
@@ -84,10 +98,54 @@ class HistoricoDePalavras(unittest.TestCase):
 
     def test_fotografar_grava_json_valido_sem_sobra_temporaria(self):
         atual = self.prog.fotografar()
-        self.assertEqual(atual, {"Introdução": 6})
+        self.assertEqual(atual, {"Artigo 3": 4})
         hist = json.loads((self.bib / "progresso_escrita.json").read_text(encoding="utf-8"))
-        self.assertEqual(hist[date.today().isoformat()], {"Introdução": 6})
+        self.assertEqual(hist[date.today().isoformat()], {"Artigo 3": 4})
         self.assertEqual(list(self.bib.glob("*.tmp")), [])
+
+    def test_overleaf_e_oficial_e_o_resto_e_rascunho(self):
+        with zipfile.ZipFile(self.tese / "Notas.docx", "w") as z:
+            z.writestr("word/document.xml", '<w:p><w:r><w:t>Uma pala</w:t></w:r><w:r><w:t xml:space="preserve">vra só</w:t></w:r></w:p><w:p><w:t>fim</w:t></w:p>')
+        e = self.prog.escrita()
+        self.assertEqual(e["palavras"], 4)
+        self.assertEqual(e["rascunho"], {"obsidian": 6, "word": 4})
+
+    def test_copia_nova_do_mesmo_projeto_substitui_a_antiga(self):
+        self.zipar("Artigo_3 (1).zip", {"main.tex": r"\documentclass{article}\begin{document}Agora são cinco palavras aqui.\end{document}"}, time.time() + 60)
+        self.assertEqual(self.prog.fotografar(), {"Artigo 3": 5})
+
+    def test_zip_incompleto_mantem_o_ultimo_numero_e_avisa(self):
+        self.prog.fotografar()
+        (self.overleaf / "Artigo_3.zip").write_bytes(b"PK incompleto")
+        e = self.prog.escrita()
+        self.assertEqual(e["palavras"], 4)
+        self.assertIn("ilegível", e["projetos"][0]["aviso"])
+
+    def test_qualificacao_e_artigos_contam_para_a_qualificacao(self):
+        self.assertEqual([Progresso._tipo(n) for n in ("Artigo 3", "Qualificação", "Tese")], ["artigo", "artigo", "tese"])
+
+
+class PalavrasLatex(unittest.TestCase):
+    def test_conta_so_o_texto_corrido(self):
+        tex = r"""\section{Gatos com FIC} % comentário fora
+O estresse \textbf{altera} a rotina \cite[p.~3]{buff2014}, com 50\% dos casos.
+\begin{equation} a = b + c \end{equation} Valor $x_1 = 2$ aqui.
+\begin{figure}[h]\includegraphics[width=3cm]{fig/a.png}\caption{Bexiga vazia}\label{fig:a}\end{figure}
+\begin{tabular}{ll} a & b \\ \end{tabular} \href{http://x.y}{Fonte} e bem-estar."""
+        # Gatos com FIC | O estresse altera a rotina com 50 dos casos | Valor aqui | Bexiga vazia | Fonte e bem-estar
+        self.assertEqual(ce.palavras_latex(tex), 3 + 9 + 2 + 2 + 3)
+
+    def test_acento_no_estilo_antigo_nao_parte_a_palavra(self):
+        self.assertEqual(ce.palavras_latex(r"Miss\~ao, cora\c{c}\~ao e c\'{e}rebro"), 4)
+
+    def test_segue_inclusoes_e_ignora_capitulo_desligado(self):
+        n, faltam = ce.palavras_projeto({
+            "main.tex": "\\documentclass{abntex2}\n\\title{Fora}\n\\begin{document}\n\\input{cap/intro}\n%\\include{cap/velho}\n\\include{cap/some}\n\\end{document}",
+            "cap/intro.tex": "Três palavras aqui. \\input{cap/intro}",
+            "cap/velho.tex": "Não deve contar nada disso.",
+            "exemplo.tex": "\\documentclass{article}\\begin{document}" + "palavra " * 50 + "\\end{document}",
+        })
+        self.assertEqual((n, faltam), (3, ["cap/some.tex"]))
 
 
 if __name__ == "__main__":

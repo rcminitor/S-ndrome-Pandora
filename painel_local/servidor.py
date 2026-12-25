@@ -992,9 +992,9 @@ def resumo_agora():
 
 @app.get("/api/progresso")
 def progresso():
+    escrita = PROG.escrita()          # fotografa antes, para a semana já incluir a cópia nova
     sem = PROG.semanas()
-    atual = PROG.fotografar()
-    return jsonify({"semana": sem[-1] if sem else None, "palavras": sum(atual.values()), "ppp": PROG.ppp})
+    return jsonify({"semana": sem[-1] if sem else None, **escrita})
 
 
 @app.get("/api/revisao")

@@ -1106,9 +1106,18 @@
   function textoPalavras() {
     const p = hojeEstado.palavras;
     if (p === undefined) return 'Contando as palavras no painel local…';
-    if (!p) return 'Palavras: ligue o painel local (Iniciar painel.bat) para contar o que está em Notas\\Tese.';
+    if (!p) return 'Palavras: ligue o painel local (Iniciar painel.bat) para contar o que está em Notas\\Tese\\Overleaf.';
     const pag = p.semana && p.semana.semana === segundaLocal() ? (+p.semana.pagTese || 0) + (+p.semana.pagArtigo || 0) : 0;
-    return `Palavras em Notas\\Tese: <strong>${fmt(p.palavras, 0)}</strong> · nesta semana: <strong>${fmt(pag)}</strong> página(s) (cerca de ${fmt(pag * p.ppp, 0)} palavras).`;
+    const projetos = p.projetos || [], ras = p.rascunho || {};
+    const totalRas = (+ras.word || 0) + (+ras.obsidian || 0);
+    const rasHtml = totalRas ? `<br>Rascunho, à parte: Word ${fmt(ras.word, 0)} · Obsidian ${fmt(ras.obsidian, 0)} palavras.` : '';
+    if (!projetos.length) return `Overleaf: guarde o ZIP do projeto (Menu → Source) em Notas\\Tese\\Overleaf para contar as palavras.${rasHtml}`;
+    const lista = projetos.map((x) => {
+      const dias = -diasAte(x.copia);
+      const velha = dias > 7 ? ` <strong>Há ${dias} dias sem cópia nova.</strong>` : '';
+      return `<br>${esc(x.nome)}: ${fmt(x.palavras, 0)} palavras, cópia de ${dataBR(x.copia)}.${velha}${x.aviso ? ` <strong>Atenção: ${esc(x.aviso)}.</strong>` : ''}`;
+    }).join('');
+    return `Overleaf: <strong>${fmt(p.palavras, 0)}</strong> palavras · nesta semana: <strong>${fmt(pag)}</strong> página(s) (cerca de ${fmt(pag * p.ppp, 0)} palavras).${lista}${rasHtml}`;
   }
 
   function renderHoje() {
