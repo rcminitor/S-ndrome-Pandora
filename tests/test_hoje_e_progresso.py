@@ -43,6 +43,19 @@ class TelaHoje(unittest.TestCase):
             minutos[tipo] += (h2 * 60 + m2) - (h1 * 60 + m1)
         self.assertEqual(minutos, {"escrita": 360, "leitura": 180, "gatos": 150})
 
+    def test_copia_leva_cronograma_e_tempo_de_foco(self):
+        copia = self.js[self.js.index("function montarCopia"):self.js.index("const DATA_ISO")]
+        for parte in ("metas", "registros: manuais", "cronograma", "foco: lerObjeto(FOCO_KEY)"):
+            self.assertIn(parte, copia)
+        self.assertIn("JSON.stringify(montarCopia()", self.js)
+        self.assertIn("aplicarCopia(JSON.parse(", self.js)
+
+    def test_prazo_da_qualificacao_e_o_mesmo_em_todo_lugar(self):
+        for arq in ("ferramentas_guia.js", "painel_ia/tutor_ferramentas.py", "painel_ia/tutor_prompt.py"):
+            texto = (RAIZ / arq).read_text(encoding="utf-8")
+            self.assertIn("31/03/2027", texto, arq)
+            self.assertNotIn("31/05/2027", texto, arq)
+
     def test_pomodoro_usa_a_data_local(self):
         self.assertIn("'pandora.pomo.' + diaLocal()", self.js)
         self.assertNotIn("'pandora.pomo.' + new Date().toISOString()", self.js)

@@ -44,6 +44,14 @@ def url_pdf(item):
     return "http://127.0.0.1:8765/pdf?id=" + quote("acervo:" + rel[4:], safe="") + f"#page={pagina}"
 
 
+# Código do inventário: #51, N92, S1, M4. Letra solta só vale com N, S ou M e sem hífen antes (Cortex-M4 não é fonte).
+RE_CODIGO = re.compile(r"#\s*([NSM]?\d+)\b|(?<![\w-])([NSM]\d+)\b", re.I)
+
+
+def codigos(texto):
+    return {(m[0] or m[1]).upper() for m in RE_CODIGO.findall(texto or "")}
+
+
 def citacoes(texto):
     # Grupos parentéticos, inclusive várias obras separadas por ponto e vírgula.
     pares = []
@@ -74,7 +82,7 @@ def recuperar(texto, anexados, db_path, fontes, embedding, limite=MAX_EVIDENCIAS
     por_pdf = {caminho(f.get("pdf_rel")).casefold(): f for f in fontes.values() if f.get("pdf_rel")}
     itens, vetores = [], []
     for ident, arquivo, rel, cat, pag, conteudo, blob in rows:
-        cod = re.match(r"^([NS]?\d+)\s", arquivo, re.I)
+        cod = re.match(r"^([NSM]?\d+)\s", arquivo, re.I)
         fonte = por_pdf.get(caminho(rel).casefold(), {}) if cat == "PDF" else fontes.get(cod[1].upper(), {}) if cod else {}
         itens.append(dict(id=ident, arquivo=arquivo, caminho_relativo=caminho(rel), categoria=cat,
                           pagina=pag, texto=conteudo, codigo=fonte.get("codigo", cod[1].upper() if cod else ""),
@@ -102,7 +110,7 @@ def recuperar(texto, anexados, db_path, fontes, embedding, limite=MAX_EVIDENCIAS
     grupos = []
     falha_semantica = False
     for frase in unidades[:MAX_AFIRMACOES]:
-        codigos = {m[0] or m[1] for m in re.findall(r"#\s*([NS]?\d+)\b|\b([NS]\d+)\b", frase.upper())}
+        citados = codigos(frase)
         for autor, ano in citacoes(frase):
             candidatos = [f for f in fontes.values()
                           if normalizar(re.split(r"[,;]", f.get("abnt", ""))[0]) == normalizar(autor)
@@ -111,7 +119,7 @@ def recuperar(texto, anexados, db_path, fontes, embedding, limite=MAX_EVIDENCIAS
                 avisos.append(f"Citação {autor}, {ano}: correspondência exata ausente; NÃO CONFIRMADO.")
             if len(candidatos) > 1:
                 avisos.append(f"Citação {autor}, {ano}: mais de uma obra candidata; confira qual foi citada.")
-            codigos.update(str(f["codigo"]).upper() for f in candidatos)
+            citados.update(str(f["codigo"]).upper() for f in candidatos)
         termos = ct._termos(frase)
         scores = [0.0] * len(itens)
         if not falha_semantica:
@@ -151,8 +159,8 @@ def recuperar(texto, anexados, db_path, fontes, embedding, limite=MAX_EVIDENCIAS
                 categorias.add(cat)
                 selecionados.append(dict(itens[i], score=score))
             return selecionados[:2]
-        if codigos:
-            for codigo in sorted(codigos):
+        if citados:
+            for codigo in sorted(citados):
                 grupo = selecionar(codigo)
                 if not grupo:
                     avisos.append(f"#{codigo}: nenhum trecho pertinente recuperado; NÃO CONFIRMADO.")

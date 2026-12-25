@@ -125,7 +125,7 @@ RE_CITACAO_TEXTO = re.compile(
     r"(?:,\s*pp?\.\s*([\d–\-, ]+))?\)"
     r"|\b([A-ZÀ-Ý][a-zà-ÿ'\-]+)(?:\s+(?:et\s+al\.?|e\s+[A-ZÀ-Ý][a-zà-ÿ'\-]+))?\s+\((\d{4}[a-z]?)(?:,\s*pp?\.\s*([\d–\-, ]+))?\)"
 )
-RE_OUTRA_CITACAO = re.compile(r"#\s*[SN]?\d+\b|\[\d+(?:[,–-]\s*\d+)*\]|\bapud\b|\(pp?\.\s*\d", re.IGNORECASE)
+RE_OUTRA_CITACAO = re.compile(r"#\s*[SNM]?\d+\b|\[\d+(?:[,–-]\s*\d+)*\]|\bapud\b|\(pp?\.\s*\d", re.IGNORECASE)
 MARCAS_FORTES = (
     "todos", "todas", "sempre", "nunca", "jamais", "nenhum", "nenhuma", "comprova", "comprovam",
     "comprovado", "comprovada", "comprovadamente", "certamente", "indiscutivelmente", "é consenso",

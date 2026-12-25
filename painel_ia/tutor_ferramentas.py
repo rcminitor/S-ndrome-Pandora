@@ -7,7 +7,7 @@ Baseado nos infográficos do projeto:
 - Imagens/Ferramentas-e-Metodo/Mendeley.jpeg
 
 Cada ficha descreve o que a ferramenta faz, quando usar na tese de Síndrome de Pandora
-(Qualificação 31/05/2027, Artigo 3 US bexiga/adrenais, Artigo 1 prontuários/classe latente,
+(Qualificação 31/03/2027, Artigo 3 US bexiga/adrenais, Artigo 1 prontuários/classe latente,
 Artigo 2 ECG/VFC e Revisão Sistemática PRISMA 2020), como usar passo a passo, como integra
 ao cofre Obsidian e ao Painel, e os cuidados de integridade (Portaria CAPES nº 494/2026 e LGPD).
 """
@@ -521,7 +521,7 @@ FERRAMENTAS: tuple[dict, ...] = (
         "momentos": ["escrita_abnt"],
         "resumo": "Editor LaTeX online para escrever tese em normas ABNT/UFC (pacote abntex2) e artigos Elsevier (template elsarticle) com .bib automático.",
         "quando_usar": (
-            "Na redação e formatação final da Qualificação (31/05/2027), da Tese (UFC) e dos manuscritos dos Artigos 1, 2 e 3 (Elsevier), especialmente com fórmulas, tabelas e muitas referências."
+            "Na redação e formatação final da Qualificação (31/03/2027), da Tese (UFC) e dos manuscritos dos Artigos 1, 2 e 3 (Elsevier), especialmente com fórmulas, tabelas e muitas referências."
         ),
         "quando_nao_usar": (
             "Se o orientador pedir revisão em arquivo .docx com controle de alterações, use Word + Mendeley Cite nessa rodada e mantenha a fonte organizada."
@@ -776,7 +776,7 @@ FERRAMENTAS: tuple[dict, ...] = (
         "momentos": ["figuras_slides"],
         "resumo": "Design ágil de apresentações, slides de qualificação, infográficos de estudo e materiais visuais.",
         "quando_usar": (
-            "Para preparar os slides da apresentação da Qualificação (31/05/2027), reuniões com o orientador e infográficos de síntese visual."
+            "Para preparar os slides da apresentação da Qualificação (31/03/2027), reuniões com o orientador e infográficos de síntese visual."
         ),
         "quando_nao_usar": (
             "Evite usar Canva para gráficos científicos com dados estatísticos (use Python) ou diagramas técnicos de engenharia que exigem vetor preciso (use draw.io/SVG)."
@@ -829,7 +829,7 @@ FERRAMENTAS: tuple[dict, ...] = (
         "momentos": ["controle"],
         "resumo": "Sincronização, backup seguro e organização de metas, tarefas, cronograma e arquivos da pesquisa.",
         "quando_usar": (
-            "Continuamente ao longo do doutorado para garantir backup do cofre, acompanhar prazos (orientador 02/01/2027, CEUA maio/2027, qualificação 31/05/2027) e quebrar metas em ações semanais."
+            "Continuamente ao longo do doutorado para garantir backup do cofre, acompanhar prazos (orientador 02/01/2027, CEUA maio/2027, qualificação 31/03/2027) e quebrar metas em ações semanais."
         ),
         "quando_nao_usar": (
             "Evite espalhar a mesma lista de tarefas em 4 aplicativos diferentes; escolha um núcleo central (no seu caso, Cofre Obsidian + Painel Pandora) e use os outros apenas para o que fazem melhor."

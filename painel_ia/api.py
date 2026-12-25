@@ -834,7 +834,7 @@ def _carregar_evidencias_salvas(evidencias_meta: list[dict]) -> list[dict]:
 
 
 def _citacoes_ou_codigos(texto: str) -> set[str]:
-    cods = {m[0] or m[1] for m in re.findall(r"#\s*([NS]?\d+)\b|\b([NS]\d+)\b", (texto or "").upper())}
+    cods = tutor_evidencias.codigos(texto)
     cits = {f"{a.lower()}:{ano}" for a, ano in tutor_evidencias.citacoes(texto or "")}
     return cods | cits
 

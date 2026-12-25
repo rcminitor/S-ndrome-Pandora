@@ -391,6 +391,46 @@
     const ant = media(registros.slice(-5, -1).map(f));
     return ant ? ((ult - ant) / ant) * 100 : null;
   }
+  // ----------------------------------------------------- cópia em arquivo
+  // Tudo que o Painel guarda só no navegador e que ele não consegue recalcular.
+  function montarCopia() {
+    return {
+      exportado: new Date().toISOString(), metas, registros: manuais,
+      cronograma, foco: lerObjeto(FOCO_KEY),
+    };
+  }
+  const DATA_ISO = /^\d{4}-\d{2}-\d{2}$/;
+  const etapaValida = (e) => e && typeof e === 'object' && e.id && e.nome && DATA_ISO.test(e.prazo)
+    && (!e.inicio || DATA_ISO.test(e.inicio)) && (!e.dataConclusao || DATA_ISO.test(e.dataConclusao));
+  // Junta o tempo de foco por dia e fica com o maior valor: importar uma cópia antiga não apaga o que veio depois.
+  function juntarFoco(atual, copia) {
+    const saida = { ...atual };
+    Object.entries(copia && typeof copia === 'object' ? copia : {}).forEach(([dia, t]) => {
+      if (!DATA_ISO.test(dia) || !t) return;
+      const a = saida[dia] || {};
+      saida[dia] = {
+        escrita: Math.max(+a.escrita || 0, +t.escrita || 0),
+        leitura: Math.max(+a.leitura || 0, +t.leitura || 0),
+      };
+    });
+    return saida;
+  }
+  // Cópias antigas, sem cronograma nem foco, continuam valendo.
+  function aplicarCopia(j) {
+    if (!j || !Array.isArray(j.registros)) throw new Error('formato');
+    const etapas = Array.isArray(j.cronograma) ? j.cronograma : [];
+    if (!etapas.every(etapaValida)) throw new Error('cronograma');
+    const partes = [`${j.registros.length} semana(s)`];
+    manuais = j.registros;
+    if (j.metas) { metas = Object.assign({}, METAS_PADRAO, j.metas); gravar(METAS_KEY, metas); renderMetasForm(); }
+    if (j.foco) { gravar(FOCO_KEY, juntarFoco(lerObjeto(FOCO_KEY), j.foco)); partes.push('tempo de foco'); }
+    if (etapas.length && confirm(`Trocar o cronograma deste navegador pelo do arquivo (${etapas.length} etapas)?`)) {
+      cronograma = etapas; salvarCronograma(); partes.push('cronograma');
+    }
+    salvarRegistros();
+    return partes.join(', ');
+  }
+
   // ----------------------------------------------------------- registro
   function renderTabela() {
     const t = $('#pnTabela');
@@ -419,17 +459,14 @@
       if (ed) { const r = manuais.find((x) => x.semana === ed.dataset.edit) || { semana: ed.dataset.edit }; f.reset(); setTimeout(() => { Object.keys(r).forEach((k) => { if (f[k]) f[k].value = r[k]; }); f.semana.value = ed.dataset.edit; }); f.scrollIntoView({ behavior: 'smooth' }); toast(`Semana de ${dataBR(ed.dataset.edit)} carregada no formulário acima.`); }
     });
     $('#pnExport').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify({ exportado: new Date().toISOString(), metas, registros: manuais }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(montarCopia(), null, 2)], { type: 'application/json' });
       const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: 'acompanhamento_semanal.json' });
       a.click(); URL.revokeObjectURL(a.href);
     });
     $('#pnImport').addEventListener('change', async (e) => {
       const file = e.target.files[0]; if (!file) return;
       try {
-        const j = JSON.parse(await file.text());
-        if (!Array.isArray(j.registros)) throw new Error('formato');
-        manuais = j.registros; if (j.metas) { metas = Object.assign({}, METAS_PADRAO, j.metas); gravar(METAS_KEY, metas); renderMetasForm(); }
-        salvarRegistros(); toast(`${manuais.length} semana(s) importada(s).`);
+        toast(`Importado: ${aplicarCopia(JSON.parse(await file.text()))}.`);
       } catch (err) { toast('Arquivo inválido.'); }
       e.target.value = '';
     });

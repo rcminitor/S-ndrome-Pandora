@@ -140,7 +140,7 @@ def auditar_tese() -> dict:
     relatorio_caps = []
 
     # Padrão para códigos como #51, #S2, #N33
-    re_codigo = re.compile(r"#([SN]?\d+)\b", flags=re.IGNORECASE)
+    re_codigo = re.compile(r"#([SNM]?\d+)\b", flags=re.IGNORECASE)
 
     for cap in capitulos:
         txt = ler_capitulo(cap["arquivo"])

@@ -73,6 +73,18 @@ class EvidenciasTest(unittest.TestCase):
         itens, _ = self.buscar('Foram 53 animais com estresse #51.')
         self.assertEqual({t['codigo'] for t in itens}, {'51'})
 
+    def test_reconhece_todos_os_codigos_do_inventario(self):
+        self.assertEqual(te.codigos('Ver #51, N92, S1, M4 e #M10.'), {'51', 'N92', 'S1', 'M4', 'M10'})
+        self.assertEqual(te.codigos('Placa Cortex-M4 com 53 animais.'), set())
+
+    def test_codigo_m_recupera_o_fichamento(self):
+        with sqlite3.connect(self.db) as c:
+            c.execute('INSERT INTO documentos VALUES(?,?,?,?)', (4, 'M4 — Fichamento.md', 'Fichamentos/M4.md', 'Fichamento'))
+            c.execute('INSERT INTO chunks VALUES(?,?,?,?,?)', (4, 4, 1, 'Ausência de dados.', np.array([1, 0], dtype=np.float32).tobytes()))
+        c.close()
+        itens, _ = self.buscar('A ausência de dados segue M4.')
+        self.assertEqual({t['codigo'] for t in itens}, {'M4'})
+
     def test_multiplas_afirmacoes_e_citacoes(self):
         itens, _ = self.buscar('Há estresse (Buffington, 2014). Eventos alteram comportamentos (Stella, 2011).')
         self.assertEqual({t['codigo'] for t in itens}, {'51', '53'})

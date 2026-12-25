@@ -162,7 +162,7 @@
         'Inspecione conexões anteriores e posteriores para detectar lacunas ou estudos recentes.',
         'Ative alertas no Litmaps e registre qualquer inclusão extra como busca em citações no PRISMA.',
       ],
-      noPandora: 'Mantém atualizadas as 195 fontes do cofre até a qualificação (31/05/2027) e a defesa.',
+      noPandora: 'Mantém atualizadas as 195 fontes do cofre até a qualificação (31/03/2027) e a defesa.',
       integridade: 'Confirme DOI e texto integral de cada novo artigo antes de citar.',
       infografico: 'Imagens/Ferramentas-e-Metodo/Ferramentas de Apoio.jpeg',
       perguntaTutor: 'Quando usar ResearchRabbit, Connected Papers e Litmaps para ampliar o acervo da minha tese?',
@@ -193,7 +193,7 @@
       etapaNome: 'Escrita acadêmica',
       momentos: ['escrita_abnt'],
       resumo: 'Editor LaTeX online para formatar a qualificação/tese (abntex2 / BU-UFC) e manuscritos Elsevier (elsarticle) com bibliografia .bib automática.',
-      quandoUsar: 'Na escrita e formatação dos documentos da Qualificação (31/05/2027) e dos manuscritos dos Artigos 1, 2 e 3.',
+      quandoUsar: 'Na escrita e formatação dos documentos da Qualificação (31/03/2027) e dos manuscritos dos Artigos 1, 2 e 3.',
       quandoNaoUsar: 'Se o orientador pedir comentários em Word (.docx), use Word + Mendeley Cite nessa revisão.',
       passos: [
         'Abra o template abntex2 (UFC) para a tese/qualificação ou elsarticle para os artigos Elsevier.',
@@ -257,7 +257,7 @@
         'Exporte figuras de artigo em SVG ou PNG/TIFF 300 DPI e guarde o arquivo editável.',
         'Em slides para orientador/banca, cite artigos por autor, ano e título (nunca por código #51, N40).',
       ],
-      noPandora: 'Prepara as figuras dos manuscritos Elsevier e a apresentação da Qualificação (31/05/2027).',
+      noPandora: 'Prepara as figuras dos manuscritos Elsevier e a apresentação da Qualificação (31/03/2027).',
       integridade: 'Indique autoria/fonte nas legendas e confira licença de publicação (ex.: BioRender) antes de submeter.',
       infografico: 'Imagens/Ferramentas-e-Metodo/Ferramentas.jpeg',
       perguntaTutor: 'Qual ferramenta visual (BioRender, draw.io, Mermaid, Canva ou Figma) devo usar para cada figura da qualificação e do Artigo 3?',
@@ -314,7 +314,7 @@
         <div class="pn-card-head">
           <div>
             <h3 class="card-title pn-m0">Ferramentas de apoio à tese — como e quando usar</h3>
-            <p class="pn-muted pn-m0">Guia prático baseado nos seus infográficos (Ferramentas, 6 Ferramentas de Apoio e Mendeley), adaptado à Qualificação (31/05/2027), aos Artigos 1, 2 e 3 e ao Tutor Socrático.</p>
+            <p class="pn-muted pn-m0">Guia prático baseado nos seus infográficos (Ferramentas, 6 Ferramentas de Apoio e Mendeley), adaptado à Qualificação (31/03/2027), aos Artigos 1, 2 e 3 e ao Tutor Socrático.</p>
           </div>
           <div class="pn-actions pn-wrap">
             <a class="pn-btn pn-btn-primary pn-btn-sm" href="${esc(urlTutorComPergunta('Estou trabalhando na minha tese agora. Quais ferramentas devo usar nesta etapa e em que ordem?'))}" target="_blank" rel="noopener">Abrir Tutor no modo Ferramentas ↗</a>
