@@ -65,6 +65,43 @@ class CapitulosDoOverleaf(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.intro = tese_tools.ler_capitulo("Qualificação › Introdução")
 
+    def test_modelo_de_dissertacao_real(self):
+        """O que só apareceu num projeto de verdade (modelo ABNT, BibTeX), aqui com texto inventado."""
+        main = r"""\documentclass{abntex2}
+\begin{document}
+\pdfbookmark[0]{Sumario}{toc}
+\begin{otherlanguage*}{english}Short abstract.\end{otherlanguage*}
+\chapter{Um}
+\section{A}
+\section*{Sem conta}
+\section{Medida - \texorpdfstring{$V_c$}{Vc}}\label{sec:b}
+A taxa ($\eta$) segue \cite{STELLA}, na Seção~\ref{sec:b} e nas Figuras \ref{fig:x}, \ref{fig:y} e \ref{fig:z}.
+\begin{figure}
+\begin{minipage}[]{0.45\linewidth}
+\subfloat[\label{fig:x}]{\includegraphics{x.png}}
+\end{minipage}
+\subfloat[\label{fig:y}]{\includegraphics{y.png}}
+\caption{Gatos.\label{fig:z}}
+\end{figure}
+\begin{minipage}{5cm}{\small Texto da caixa.}\end{minipage}
+\begin{description}\item[$\hat{y}$] Previsto.\end{description}
+\appendix
+\chapter{Extra}\label{ap}
+Ver \ref{ap} e \ref{naoexiste}.
+\end{document}"""
+        inicio, um, extra = ce.capitulos_projeto({"main.tex": main, "r.bib": BIB})
+        self.assertEqual(inicio["texto"], "Short abstract.")
+        self.assertIn("## Medida - V_c\n", um["texto"])
+        self.assertIn("A taxa (η) segue (Stella; Lord; Buffington, 2011), na Seção 1.2 e nas Figuras 1a, 1b e 1.", um["texto"])
+        self.assertIn("Texto da caixa.", um["texto"])
+        self.assertIn("- [fórmula] Previsto.", um["texto"])
+        self.assertNotIn("0.45", um["texto"])
+        self.assertEqual(um["sem_referencia"], [])
+        self.assertEqual(extra["texto"], "Ver [nº] e [nº].")
+        # O biblatex diferencia maiúsculas: ali a chave trocada é erro de verdade.
+        com_biblatex = main.replace(r"\begin{document}", "\\addbibresource{r.bib}\n\\begin{document}", 1)
+        self.assertEqual(ce.capitulos_projeto({"main.tex": com_biblatex, "r.bib": BIB})[1]["sem_referencia"], ["STELLA"])
+
     def test_lista_capitulos_do_overleaf_e_do_obsidian(self):
         self.assertEqual([c["arquivo"] for c in tese_tools.listar_capitulos()],
                          ["Qualificação › Início e resumo", "Qualificação › Introdução", "Qualificação › Método", "Notas soltas.md"])
@@ -107,8 +144,11 @@ class CapitulosDoOverleaf(unittest.TestCase):
     def test_referencia_duvidosa_nunca_e_adivinhada(self):
         cit = {"chave": "k", "autores": ["Buffington"], "ano": "2014", "titulo": "Outro artigo do mesmo ano"}
         achada, alerta = tese_tools.localizar_referencia(cit, FONTES)
+        self.assertIsNone(achada)
+        self.assertIn("batem com #51, mas o título é outro", alerta)
+        achada, alerta = tese_tools.localizar_referencia(cit | {"titulo": "Pandora syndrome: from FUS to where"}, FONTES)
         self.assertEqual(achada["codigo"], "51")
-        self.assertIn("título é diferente", alerta)
+        self.assertIn("título é parecido", alerta)
         duas = FONTES | {"60": fonte("60", "2014", "Mais um", "BUFFINGTON, C. A. T. Mais um.")}
         achada, alerta = tese_tools.localizar_referencia(cit, duas)
         self.assertIsNone(achada)

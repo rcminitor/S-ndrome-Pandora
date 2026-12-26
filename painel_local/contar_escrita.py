@@ -34,12 +34,13 @@ COMANDOS_FORA = (r"(?:[a-zA-Z]*cite[a-zA-Z]*|(?:auto|eq|page|name|c|C)?ref|label
                  r"bibliographystyle|addbibresource|printbibliography|usepackage|documentclass|url|input|include|"
                  r"subfile|graphicspath|vspace|hspace|setlength|addtolength|setcounter|addtocounter|pagestyle|"
                  r"thispagestyle|pagenumbering|newcommand|renewcommand|providecommand|hypersetup|color|"
-                 r"definecolor|rule|selectlanguage|fontsize|gls[a-zA-Z]*|ac[slf]?p?|bibitem)")
+                 r"definecolor|rule|pdfbookmark|selectlanguage|fontsize|gls[a-zA-Z]*|ac[slf]?p?|bibitem)")
 RE_INCLUSAO = re.compile(r"\\(?:input|include|subfile)\s*\{([^{}]+)\}")
 ACENTOS = {"`": "\u0300", "'": "\u0301", "^": "\u0302", "~": "\u0303", '"': "\u0308", "=": "\u0304", ".": "\u0307"}
 SIMBOLOS = {"leq": "≤", "le": "≤", "geq": "≥", "ge": "≥", "neq": "≠", "pm": "±", "times": "×", "approx": "≈", "sim": "~",
             "cdot": "·", "alpha": "α", "beta": "β", "chi": "χ", "mu": "µ", "sigma": "σ", "rho": "ρ", "kappa": "κ",
-            "Delta": "Δ", "delta": "δ", "circ": "°", "to": "→", "rightarrow": "→"}
+            "Delta": "Δ", "delta": "δ", "epsilon": "ε", "varepsilon": "ε", "eta": "η", "gamma": "γ", "lambda": "λ",
+            "theta": "θ", "pi": "π", "phi": "φ", "omega": "ω", "tau": "τ", "circ": "°", "to": "→", "rightarrow": "→"}
 RE_PALAVRA = re.compile(r"[^\W_]+(?:[-'’][^\W_]+)*")
 
 
@@ -73,13 +74,35 @@ def _formula(m: re.Match) -> str:
 
 
 def _numerar(tex: str) -> str:
-    """Troca \\ref de figura, tabela e equação pelo número, na ordem do documento. O resto fica [nº]."""
+    """Troca \\ref de capítulo, seção, figura, tabela e equação pelo número, na ordem do documento.
+
+    O que não dá para numerar com segurança (apêndice, anexo, rótulo que não existe) fica [nº].
+    """
     numeros: dict[str, str] = {}
+    niveis = ("chapter", "section", "subsection", "subsubsection")
+    if not re.search(r"\\chapter\b", tex):
+        niveis = niveis[1:]
+    conta, atual = [0] * len(niveis), ""
+    for m in re.finditer(r"\\(chapter|section|subsection|subsubsection)(\*?)\s*[\[{]|\\label\{([^{}]*)\}|"
+                         r"\\appendix\b|\\begin\{(?:apendicesenv|anexosenv|appendices)\}", tex):
+        if m[3] is not None:
+            if atual:
+                numeros[m[3].strip()] = atual
+        elif not m[1]:
+            break
+        elif not m[2] and m[1] in niveis:
+            i = niveis.index(m[1])
+            conta[i:] = [conta[i] + 1] + [0] * (len(niveis) - i - 1)
+            atual = f"{'Capítulo' if m[1] == 'chapter' else 'Seção'} {'.'.join(map(str, conta[:i + 1]))}"
     for ambientes, nome in (("figure", "Figura"), ("table|longtable", "Tabela"), ("quadro", "Quadro"),
                             ("equation|align|gather|multline", "Equação")):
         for n, m in enumerate(re.finditer(rf"\\begin\{{({ambientes})\*?\}}.*?\\end\{{\1\*?\}}", tex, re.S), start=1):
             for rotulo in re.findall(r"\\label\{([^{}]*)\}", m[0]):
-                numeros[rotulo] = f"{nome} {n}"
+                numeros[rotulo.strip()] = f"{nome} {n}"
+            partes = re.findall(r"\\subfloat\s*\[(.*?)\]\s*\{|\\begin\{subfigure\}(.*?)\\end\{subfigure\}", m[0], re.S)
+            for letra, parte in zip("abcdefghijklmnopqrstuvwxyz", partes):
+                for rotulo in re.findall(r"\\label\{([^{}]*)\}", "".join(parte)):
+                    numeros[rotulo.strip()] = f"{nome} {n}{letra}"
 
     def trocar(m: re.Match) -> str:
         alvo = numeros.get(m[2].strip(), "")
@@ -114,11 +137,15 @@ def texto_latex(tex: str, bib: dict[str, dict] | None = None, citadas: list[str]
         return _citacao(m[1], re.findall(r"\[([^\]]*)\]", m[2]), chaves, bib)
     t = re.sub(r"\\([a-zA-Z]*cite[a-zA-Z]*|apud(?:online)?)\*?\s*((?:\[[^\]]*\])*)((?:\{[^{}]*\})+)", citar, t)
     arg = r"\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}"
+    t = re.sub(rf"\\texorpdfstring\s*{arg}\s*{arg}", r"\1", t)                      # a 2ª versão é só do sumário do PDF
     for nivel, nome in enumerate(("chapter", "section", "subsection", "subsubsection"), start=1):
         t = re.sub(rf"\\{nome}\*?\s*(?:\[[^\]]*\])?\s*{arg}", lambda m: f"\n\n{'#' * nivel} {m[1]}\n\n", t)
     t = re.sub(rf"\\caption\*?\s*(?:\[[^\]]*\])?\s*{arg}", r"\n\n\1\n\n", t)
     t = re.sub(rf"\\footnote\s*{arg}", r" (\1)", t)
-    t = re.sub(r"\\item\b\s*(?:\[([^\]]*)\])?", r"\n- \1 ", t)
+    t = re.sub(r"\\item\b\s*(?:\[((?:[^\[\]]|\[[^\]]*\])*)\])?", r"\n- \1 ", t)
+    # Largura da caixa e nome do idioma são ajustes do ambiente, não texto.
+    t = re.sub(r"\\begin\s*\{(?:(?:minipage|subfigure|subtable|adjustbox|multicols|otherlanguage)\*?\}|wrap(?:figure|table)\}"
+               r"(?:\s*\[[^\]]*\])*\s*\{[^{}]*\})(?:\s*\[[^\]]*\])*\s*\{[^{}]*\}", "\n\n", t)
     t = re.sub(r"\\(?:begin|end)\s*\{[^{}]*\}(?:\s*\[[^\]]*\])?", "\n\n", t)
     t = re.sub(r"\\(?:href|textcolor|colorbox)\s*\{[^{}]*\}", "", t)               # fica só o texto
     t = re.sub(rf"\\{COMANDOS_FORA}\*?(?![a-zA-Z])\s*(?:\[[^\]]*\])*(?:\{{(?:[^{{}}]|\{{[^{{}}]*\}})*\}})*", " ", t)
@@ -133,7 +160,7 @@ def texto_latex(tex: str, bib: dict[str, dict] | None = None, citadas: list[str]
     blocos = []
     for b in re.split(r"\n\s*\n", t):
         b = re.sub(r"\s*\n(?!\s*- )\s*", " ", b.strip())
-        b = re.sub(r"[ \t]+(?=\n|$)", "", re.sub(r"[ \t]+", " ", re.sub(r"[ \t]+([,.;:!?)])", r"\1", b))).strip()
+        b = re.sub(r"[ \t]+(?=\n|$)", "", re.sub(r"[ \t]+", " ", re.sub(r"[ \t]+([,.;:!?)])|(?<=\()[ \t]+", r"\1", b))).strip()
         if RE_PALAVRA.search(b):
             blocos.append(b)
     return "\n\n".join(blocos)
@@ -180,7 +207,7 @@ def ler_bib(texto: str) -> dict[str, dict]:
         corpo = texto[m.end():prox.start() if prox else len(texto)]
         autores = [_sobrenome(a) for a in re.split(r"\s+and\s+", _valor_bib(corpo, "author") or _valor_bib(corpo, "editor"))]
         ano = re.search(r"\d{4}", _valor_bib(corpo, "year") or _valor_bib(corpo, "date"))
-        titulo = re.sub(r"\s+", " ", re.sub(r"[{}\\]", "", _acentos(_valor_bib(corpo, "title")))).strip()
+        titulo = re.sub(r"\s+", " ", re.sub(r"\\[a-zA-Z]+\s*|[{}\\]", "", _acentos(_valor_bib(corpo, "title")))).strip()
         saida[m[2]] = {"autores": [a for a in autores if a], "ano": ano[0] if ano else "s.d.", "titulo": titulo}
     return saida
 
@@ -272,6 +299,14 @@ def capitulos_projeto(arquivos: dict[str, str]) -> list[dict]:
     for k, v in arquivos.items():
         if k.lower().endswith(".bib"):
             bib.update(ler_bib(v))
+    # O BibTeX acha a referência mesmo com maiúscula trocada na chave; o biblatex, não.
+    biblatex = any("\\addbibresource" in v for k, v in arquivos.items() if k.lower().endswith((".tex", ".cls", ".sty")))
+    if not biblatex:
+        sem_caixa = {k.lower(): k for k in reversed(bib)}
+        for k in {k.strip() for m in re.finditer(r"\\[a-zA-Z]*(?:cite|apud)[a-zA-Z]*\*?\s*(?:\[[^\]]*\])*((?:\{[^{}]*\})+)", tex)
+                  for g in re.findall(r"\{([^{}]*)\}", m[1]) for k in g.split(",")}:
+            if k not in bib and k.lower() in sem_caixa:
+                bib[k] = bib[sem_caixa[k.lower()]]
     nivel = "chapter" if re.search(r"\\chapter\b", tex) else "section"
     partes = re.split(rf"(?=\\{nivel}\*?\s*[\[{{])", tex)
     saida, usados = [], {}
