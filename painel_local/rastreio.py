@@ -37,7 +37,7 @@ from datetime import date
 from pathlib import Path
 
 from cofre import ORDEM, TRAVA, nivel
-from contar_escrita import secoes_da_tese
+from contar_escrita import outra_obra, secoes_e_obras
 from falhas import vigiar
 
 LIDO = ORDEM.index("leitura concluida")
@@ -155,8 +155,8 @@ class Rastreio:
         primeiro = cit["autores"][0]
         return [f for f in fontes if f["ano4"] == cit["ano"] and f["sobrenomes"] and f["sobrenomes"][0] == primeiro]
 
-    def conferir_texto(self, texto: str, fontes: list[dict] | None = None) -> list[dict]:
-        """Um item por parágrafo: fontes citadas e alertas."""
+    def conferir_texto(self, texto: str, fontes: list[dict] | None = None, obras: list[dict] | None = None) -> list[dict]:
+        """Um item por parágrafo: fontes citadas e alertas. `obras`: citações do capítulo com o título do .bib."""
         fontes = fontes if fontes is not None else self._fontes()
         texto = re.sub(r"^---\n.*?\n---\n", "", texto, count=1, flags=re.S)
         texto = re.sub(r"<!--.*?-->", " ", texto, flags=re.S)
@@ -170,8 +170,12 @@ class Rastreio:
                     achadas[f["codigo"]] = f
             cits = self._citacoes(par)
             for c in cits:
-                cand = self._casar(c, fontes)
-                if not cand:
+                mesmos = self._casar(c, fontes)
+                cand = [f for f in mesmos if not outra_obra(c["autores"][0], c["ano"], f, obras)]
+                if mesmos and not cand:
+                    alertas.append(("⛔", f"{c['bruto']} não é " + ", ".join("#" + f["codigo"] for f in mesmos)
+                                    + ": mesmo autor e ano, mas o título no .bib é outro; a obra citada não está no cofre"))
+                elif not cand:
                     alertas.append(("⛔", f"{c['bruto']} não corresponde a nenhuma fonte do cofre (fora do inventário ou ano/autor diferente)"))
                 elif len(cand) > 1:
                     alertas.append(("❓", f"{c['bruto']} é ambígua: " + ", ".join("#" + f["codigo"] for f in cand)))
@@ -243,8 +247,8 @@ class Rastreio:
         """(código → seções que o citam, seção → resultado da conferência)."""
         uso, por_secao = {}, {}
         if self.tese and self.tese.is_dir():
-            for secao, texto in secoes_da_tese(self.tese).items():
-                pars = self.conferir_texto(texto, fontes)
+            for secao, (texto, obras) in secoes_e_obras(self.tese).items():
+                pars = self.conferir_texto(texto, fontes, obras)
                 por_secao[secao] = pars
                 for p in pars:
                     for c in p["fontes"]:

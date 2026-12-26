@@ -29,7 +29,7 @@ import tutor_evidencias
 from porteiro_gpu import GRANDE, reservar, situacao as situacao_gpu
 from indexar import gerar_embedding, indexar_tudo, init_db, limpar_texto_pdf
 from tese_tools import (FICHAMENTOS_DIR, auditar_tese, carregar_fontes, gerar_ponte_iot_api, ler_capitulo,
-                        listar_capitulos, mapear_pdfs_para_fontes)
+                        listar_capitulos, mapear_pdfs_para_fontes, obras_citadas)
 from acesso_remoto import endereco_remoto, origens_remotas   # painel_local, que tese_tools põe no sys.path
 
 def _post_gpu(nome: str, *args, **kwargs):
@@ -869,10 +869,10 @@ def _citacoes_ou_codigos(texto: str) -> set[str]:
     return cods | cits
 
 
-def _buscar_evidencias_automaticas(rascunho, ja_anexados, max_total=tutor_evidencias.MAX_EVIDENCIAS):
+def _buscar_evidencias_automaticas(rascunho, ja_anexados, max_total=tutor_evidencias.MAX_EVIDENCIAS, capitulo=""):
     return tutor_evidencias.recuperar(
         rascunho, _enriquecer_trechos_com_caminho([dict(t) for t in ja_anexados]),
-        DB_PATH, carregar_fontes(), gerar_embedding, max_total)
+        DB_PATH, carregar_fontes(), gerar_embedding, max_total, obras_citadas(capitulo))
 
 
 def _evidencias_resumo(trechos: list[dict]) -> list[dict]:
@@ -949,7 +949,8 @@ def _preparar_chamada_tutor(req: PreBancaReq) -> dict:
                     )
         if not reaproveitou_sessao:
             if req.auto_evidencias:
-                trechos_usados, avisos_extras = _buscar_evidencias_automaticas(rascunho, trechos_iniciais)
+                trechos_usados, avisos_extras = _buscar_evidencias_automaticas(
+                    rascunho, trechos_iniciais, capitulo=req.capitulo or sessao.get("capitulo", ""))
             else:
                 trechos_usados = _enriquecer_trechos_com_caminho(trechos_iniciais)
 
@@ -1045,7 +1046,7 @@ def api_pre_banca(req: PreBancaReq):
         }
 
     if prep["modo"] != "ferramentas":
-        achados = _checar_texto(prep["rascunho"], usar_busca=False)
+        achados = _checar_texto(prep["rascunho"], usar_busca=False, capitulo=prep["capitulo"])
         avisos.extend(achados["avisos"])
         prompt_usuario = checagens_texto.anexar_ao_prompt(prep["prompt_sistema"], prep["prompt_usuario"], achados)
     else:
@@ -1163,7 +1164,7 @@ def api_pre_banca_stream(req: PreBancaReq):
         return StreamingResponse(gen_recusa(), media_type="text/event-stream")
 
     if prep["modo"] != "ferramentas":
-        achados = _checar_texto(prep["rascunho"], usar_busca=False)
+        achados = _checar_texto(prep["rascunho"], usar_busca=False, capitulo=prep["capitulo"])
         avisos.extend(achados["avisos"])
         prompt_usuario = checagens_texto.anexar_ao_prompt(prep["prompt_sistema"], prep["prompt_usuario"], achados)
     else:
@@ -1323,6 +1324,7 @@ class PortuguesReq(BaseModel):
 class ChecarTextoReq(BaseModel):
     texto: str
     usar_busca: bool = True
+    capitulo: str = ""
 
 
 def _dentro_do_cofre(rel: str) -> Path | None:
@@ -1521,7 +1523,7 @@ def api_portugues(req: PortuguesReq):
     }
 
 
-def _checar_texto(texto: str, usar_busca: bool = True) -> dict:
+def _checar_texto(texto: str, usar_busca: bool = True, capitulo: str = "") -> dict:
     fontes = carregar_fontes()
     fichamentos = {}
     if FICHAMENTOS_DIR.exists():
@@ -1555,7 +1557,7 @@ def _checar_texto(texto: str, usar_busca: bool = True) -> dict:
         return saida
 
     return checagens_texto.checar_texto(texto, fontes, tutor_prompt.carregar_perfil(VAULT_DIR),
-                                        buscar if usar_busca else None, paginas_da_fonte)
+                                        buscar if usar_busca else None, paginas_da_fonte, obras_citadas(capitulo))
 
 
 @app.post("/tese/checar-texto")
@@ -1563,4 +1565,4 @@ def api_checar_texto(req: ChecarTextoReq):
     """Estilo, frase sem fonte (com sugestão do acervo) e citações conferidas no acervo e no PDF. Sem modelo."""
     if not req.texto.strip():
         raise HTTPException(status_code=400, detail="Cole um texto para checar.")
-    return _checar_texto(req.texto, req.usar_busca)
+    return _checar_texto(req.texto, req.usar_busca, req.capitulo)

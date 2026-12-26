@@ -154,6 +154,45 @@ Ver \ref{ap} e \ref{naoexiste}.
         self.assertIsNone(achada)
         self.assertIn("mais de uma obra", alerta)
 
+    def test_mesmo_autor_e_ano_com_titulo_de_outra_obra(self):
+        """Kim (2018) da cistite não pode ser confundido com o Kim (2018) da usinagem."""
+        gato = fonte("N36", "2018", "Epidemiological study of feline idiopathic cystitis in Seoul", "KIM, Y.; KIM, H. Epidemiological study.")
+        usinagem = {"chave": "k", "autores": ["Kim", "others"], "ano": "2018", "titulo": "Smart machining process using machine learning"}
+        cistite = usinagem | {"titulo": "Epidemiological study of feline idiopathic cystitis"}
+        texto = "A usinagem gasta energia (Kim et al., 2018)."
+        fontes = {"N36": gato}
+
+        # Conferência de citações do Tutor
+        situacao = lambda obras: checagens_texto.conferir_citacoes_texto(texto, fontes, obras=obras)[0]["situacao"]
+        self.assertEqual(situacao([usinagem]), "fora_do_acervo")
+        for obras in (None, [], [cistite], [usinagem, cistite], [usinagem | {"titulo": ""}]):
+            self.assertEqual(situacao(obras), "no_acervo", obras)
+
+        # Rastreabilidade
+        r = Rastreio(None, self.tese, self.tese)
+        nota = gato | {"stem": "N36 Kim", "sobrenomes": ["kim"], "ano4": "2018", "status": "leitura concluida"}
+        par = r.conferir_texto(texto, [nota], [usinagem])[0]
+        self.assertEqual(par["fontes"], [])
+        self.assertIn("não é #N36", par["alertas"][0])
+        self.assertEqual(r.conferir_texto(texto, [nota], [cistite])[0]["fontes"], ["N36"])
+        self.assertEqual(r.conferir_texto(texto, [nota])[0]["fontes"], ["N36"])
+
+        # Nota com título traduzido: a referência ABNT guarda o original
+        traduzida = gato | {"titulo": "Estudo epidemiológico em Seul", "abnt": "KIM, Y. Epidemiological study of feline idiopathic cystitis in Seoul. JFMS"}
+        self.assertFalse(ce.outra_obra("Kim", "2018", traduzida, [cistite]))
+        self.assertTrue(ce.outra_obra("Kim", "2018", traduzida, [usinagem]))
+
+    def test_obras_citadas_por_capitulo(self):
+        self.assertEqual({o["chave"] for o in tese_tools.obras_citadas("Qualificação › Introdução")}, {"buff2014", "stella", "lima2026"})
+        self.assertEqual(tese_tools.obras_citadas("Qualificação › Método"), [])
+        self.assertEqual(tese_tools.obras_citadas("Notas soltas.md"), [])
+        self.assertEqual(len(tese_tools.obras_citadas("")), 3)
+
+    def test_zip_novo_substitui_a_leitura_guardada(self):
+        with zipfile.ZipFile(self.tese / "Overleaf" / "Qualificação.zip", "w") as z:
+            z.writestr("main.tex", MAIN.replace("Outro par", "Mais um texto e outro par"))
+        self.assertIn("Mais um texto", tese_tools.ler_capitulo("Qualificação › Introdução"))
+
     def test_rastreabilidade_confere_os_paragrafos_do_overleaf(self):
         r = Rastreio(None, self.tese, self.tese)
         fontes = [{"codigo": "51", "stem": "51 Buffington", "sobrenomes": ["buffington"], "ano4": "2014",

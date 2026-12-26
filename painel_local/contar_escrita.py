@@ -22,6 +22,7 @@ import re
 import unicodedata
 import zipfile
 from datetime import datetime
+from functools import lru_cache
 from pathlib import Path
 
 PASTA = "Overleaf"
@@ -242,6 +243,35 @@ def _citacao(comando: str, opcoes: list[str], chaves: list[str], bib: dict[str, 
     return "(" + ligacao.join(f"{nome}, {ano}" if ano else nome for nome, ano in partes) + pagina + ")"
 
 
+def _simples(t: str) -> str:
+    sem = "".join(c for c in unicodedata.normalize("NFD", t or "") if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", " ", sem.lower()).strip()
+
+
+def titulo_combina(titulo: str, fonte: dict) -> bool:
+    """O título do .bib pode ser o desta fonte do acervo? Compara com o título e com a referência ABNT da nota,
+    porque há nota com título traduzido. Sem nada para comparar, não descarta."""
+    def palavras(t: str) -> set[str]:
+        return {p for p in _simples(t).split() if len(p) > 3}
+    a, b, ref = palavras(titulo), palavras(fonte.get("titulo", "")), palavras(fonte.get("abnt", ""))
+    if not a or not (b or ref):
+        return True
+    return bool(b) and len(a & b) * 2 >= min(len(a), len(b)) or len(a & ref) * 5 >= len(a) * 3
+
+
+def outra_obra(autor: str, ano: str, fonte: dict, obras: list[dict] | None) -> bool:
+    """Autor e ano batem com a fonte, mas o .bib mostra que a obra citada é outra (Kim, 2018: gato ou usinagem?).
+
+    `obras` são as citações do capítulo (capitulos_projeto). Sem elas, não há como saber: devolve False.
+    """
+    alvo, titulos = _simples(autor), []
+    for o in obras or []:
+        primeiro = _simples((o["autores"] or [""])[0])
+        if alvo and o["titulo"] and o["ano"] == str(ano)[:4] and alvo in {primeiro, *primeiro.split()[:1], *primeiro.split()[-1:]}:
+            titulos.append(o["titulo"])
+    return bool(titulos) and not any(titulo_combina(t, fonte) for t in titulos)
+
+
 # ---------------------------------------------------------------- montagem do projeto
 
 def _corpo(tex: str) -> str:
@@ -396,12 +426,18 @@ def ler_overleaf(tese: Path) -> list[dict]:
     return saida
 
 
+@lru_cache(maxsize=8)
+def _capitulos_zip(caminho: str, _mtime_ns: int, _tamanho: int) -> list[dict]:
+    """O mesmo ZIP é lido várias vezes por pergunta ao Tutor; só muda quando ele baixa outro."""
+    return capitulos_projeto(_ler(Path(caminho)))
+
+
 def capitulos_overleaf(tese: Path) -> list[dict]:
     """Capítulos de todos os projetos legíveis, com nome 'Projeto › Capítulo' e a data da cópia."""
     saida = []
     for data, p in _copias(tese):
         try:
-            caps = capitulos_projeto(_ler(p))
+            caps = _capitulos_zip(str(p), p.stat().st_mtime_ns, p.stat().st_size) if p.is_file() else capitulos_projeto(_ler(p))
         except CopiaIlegivel:
             continue                        # o aviso aparece na tela Hoje, por ler_overleaf
         copia = datetime.fromtimestamp(data).date().isoformat()
@@ -409,10 +445,15 @@ def capitulos_overleaf(tese: Path) -> list[dict]:
     return saida
 
 
+def secoes_e_obras(tese: Path) -> dict[str, tuple[str, list[dict]]]:
+    """{nome: (texto, obras citadas com título)}. Seção .md não tem .bib, então vai sem obras."""
+    secoes = {p.stem: (p.read_text(encoding="utf-8", errors="replace"), []) for p in sorted(Path(tese).glob("*.md"))}
+    return secoes | {c["nome"]: (c["texto"], c["citacoes"]) for c in capitulos_overleaf(tese)}
+
+
 def secoes_da_tese(tese: Path) -> dict[str, str]:
     """{nome: texto} de tudo o que ele escreveu: seções .md de Notas\\Tese e capítulos do Overleaf."""
-    secoes = {p.stem: p.read_text(encoding="utf-8", errors="replace") for p in sorted(Path(tese).glob("*.md"))}
-    return secoes | {c["nome"]: c["texto"] for c in capitulos_overleaf(tese)}
+    return {nome: texto for nome, (texto, _) in secoes_e_obras(tese).items()}
 
 
 # ---------------------------------------------------------------- rascunho

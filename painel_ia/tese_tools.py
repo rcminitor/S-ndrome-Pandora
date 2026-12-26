@@ -11,7 +11,7 @@ import checagens_texto as ct
 from config import VAULT_DIR
 
 sys.path.append(str(Path(__file__).resolve().parent.parent / "painel_local"))
-from contar_escrita import capitulos_overleaf  # noqa: E402
+from contar_escrita import capitulos_overleaf, titulo_combina  # noqa: E402
 
 FONTES_DIR = VAULT_DIR / "Fontes"
 FICHAMENTOS_DIR = VAULT_DIR / "Fichamentos"
@@ -151,6 +151,15 @@ def ler_capitulo(nome_arquivo: str) -> str:
     return p.read_text(encoding="utf-8", errors="replace")
 
 
+def obras_citadas(capitulo: str) -> list[dict]:
+    """Obras (autores, ano, título) citadas no capítulo do Overleaf; se não for um deles, as de todos.
+    Seção .md não tem .bib: lista vazia."""
+    if capitulo.endswith(".md"):
+        return []
+    caps = capitulos_overleaf(TESE_DIR)
+    return [o for c in [c for c in caps if c["nome"] == capitulo] or caps for o in c["citacoes"]]
+
+
 def _chave_titulo(titulo: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", ct._sem_acento(titulo or "").lower()).strip()
 
@@ -174,8 +183,7 @@ def localizar_referencia(cit: dict, fontes: dict[str, dict]) -> tuple[dict | Non
     if len(candidatas) > 1:
         return None, f"{rotulo}: mais de uma obra com o mesmo autor e ano ({codigos}); confira qual foi citada."
     # Autor e ano iguais não bastam (Kim, 2018 existe em cistite felina e em usinagem): só liga se os títulos se parecem.
-    a, b = ({p for p in _chave_titulo(t).split() if len(p) > 3} for t in (cit["titulo"], candidatas[0]["titulo"]))
-    if a and b and len(a & b) * 2 >= min(len(a), len(b)):
+    if cit["titulo"] and titulo_combina(cit["titulo"], candidatas[0]):
         return candidatas[0], f"{rotulo}: autor e ano batem com {codigos}, e o título é parecido; confira se é a mesma obra."
     return None, f"{rotulo}: autor e ano batem com {codigos}, mas o título é outro; se for a mesma obra, corrija o título no .bib."
 

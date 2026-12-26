@@ -14,12 +14,17 @@ Só aponta. Quem escreve e corrige é ele.
 from __future__ import annotations
 
 import re
+import sys
 import unicodedata
+from pathlib import Path
 from typing import Callable
 
 import conferir_fichamento as cf
 import revisao_portugues as rp
 import tutor_prompt as tp
+
+sys.path.append(str(Path(__file__).resolve().parent.parent / "painel_local"))
+from contar_escrita import outra_obra  # noqa: E402
 
 # ---------------------------------------------------------------- 1. estilo
 
@@ -231,22 +236,24 @@ def citacoes_do_texto(texto: str) -> list[dict]:
     return saida
 
 
-def localizar_fonte(autor: str, ano: str, fontes: dict[str, dict]) -> dict | None:
-    """Fonte do acervo cujo primeiro autor (na referência ABNT) e ano batem."""
+def localizar_fonte(autor: str, ano: str, fontes: dict[str, dict], obras: list[dict] | None = None) -> dict | None:
+    """Fonte do acervo cujo primeiro autor (na referência ABNT) e ano batem, e o título do .bib não é de outra obra."""
     alvo = _sem_acento(autor).upper()
     for f in fontes.values():
         abnt = _sem_acento(f.get("abnt", "")).upper()
         primeiro = re.split(r"[,;]", abnt, maxsplit=1)[0].strip()
-        if primeiro.startswith(alvo) and (f.get("ano", "") == ano or ano in abnt):
+        if primeiro.startswith(alvo) and (f.get("ano", "") == ano or ano in abnt) and not outra_obra(autor, ano, f, obras):
             return f
     return None
 
 
 def conferir_citacoes_texto(texto: str, fontes: dict[str, dict],
-                            paginas_da_fonte: Callable[[dict], tuple[dict[int, str], int | None]] | None = None) -> list[dict]:
+                            paginas_da_fonte: Callable[[dict], tuple[dict[int, str], int | None]] | None = None,
+                            obras: list[dict] | None = None) -> list[dict]:
     """Para cada citação: está no acervo? Referência confirmada? Citação direta bate com o PDF?
 
     paginas_da_fonte(fonte) -> ({página do PDF: texto}, deslocamento do fichamento ou None).
+    obras: citações do capítulo com o título do .bib, para não trocar uma obra por outra de mesmo autor e ano.
     """
     # Marca deixada pela leitura do Overleaf (contar_escrita.py) quando a chave do \\cite não está no .bib.
     resultado = [{"linha": n, "citacao": m.group(1), "paginas": [], "situacao": "fora_do_acervo",
@@ -256,7 +263,7 @@ def conferir_citacoes_texto(texto: str, fontes: dict[str, dict],
     for c in citacoes_do_texto(texto):
         item = {"linha": c["linha"], "citacao": f"{c['autor']}, {c['ano']}", "paginas": c["paginas"],
                 "situacao": "", "detalhe": ""}
-        fonte = localizar_fonte(c["autor"], c["ano"], fontes)
+        fonte = localizar_fonte(c["autor"], c["ano"], fontes, obras)
         if not fonte:
             item.update(situacao="fora_do_acervo",
                         detalhe="não achei esta obra em Fontes/; fica NÃO CONFIRMADO até conferir a referência")
@@ -357,11 +364,12 @@ def avisos_para_tela(estilo: list[dict], sem_fonte: list[dict], citacoes: list[d
 
 def checar_texto(texto: str, fontes: dict[str, dict] | None = None, perfil: str = "",
                  buscar: Callable[[str], list[dict]] | None = None,
-                 paginas_da_fonte: Callable[[dict], tuple[dict[int, str], int | None]] | None = None) -> dict:
+                 paginas_da_fonte: Callable[[dict], tuple[dict[int, str], int | None]] | None = None,
+                 obras: list[dict] | None = None) -> dict:
     fontes = fontes or {}
     estilo = marcas_de_estilo(texto, perfil)
     sem_fonte = frases_sem_fonte(texto, fontes, buscar)
-    citacoes = conferir_citacoes_texto(texto, fontes, paginas_da_fonte) if fontes else []
+    citacoes = conferir_citacoes_texto(texto, fontes, paginas_da_fonte, obras) if fontes else []
     portugues = correcoes_portugues(texto)
     causal = linguagem_causal(texto)
     return {"estilo": estilo, "sem_fonte": sem_fonte, "citacoes": citacoes,

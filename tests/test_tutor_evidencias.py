@@ -43,6 +43,18 @@ class EvidenciasTest(unittest.TestCase):
     def buscar(self, texto, anexos=None, embed=None):
         return te.recuperar(texto, anexos or [], self.db, self.fontes, embed or (lambda _: np.array([1, 0])))
 
+    def test_nao_traz_outra_obra_de_mesmo_autor_e_ano(self):
+        self.fontes['51']['titulo'] = 'From FUS to Pandora syndrome'
+        obra = dict(chave='b', autores=['Buffington'], ano='2014', titulo='Machining energy in steel turning')
+        def buscar(obras):
+            return te.recuperar('O ambiente produz estresse (Buffington, 2014).', [], self.db, self.fontes,
+                                lambda _: np.array([1, 0]), obras=obras)
+        _, avisos = buscar([obra])
+        self.assertTrue(any('não é #51' in a for a in avisos), avisos)
+        itens, avisos = buscar([obra | {'titulo': 'From FUS to Pandora Syndrome: where are we'}])
+        self.assertEqual({i['codigo'] for i in itens}, {'51'})
+        self.assertFalse(any('não é #51' in a for a in avisos))
+
     def test_quatro_anexos_nao_bloqueiam_autor_ano(self):
         anexos = [dict(arquivo=f'Manual{i}.pdf', pagina=1, texto='Manual') for i in range(4)]
         itens, _ = self.buscar('O ambiente produz estresse (Buffington, 2014).', anexos)

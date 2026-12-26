@@ -2066,7 +2066,7 @@
       saida.classList.remove('hidden');
       saida.textContent = 'Verificando citações e estilo...';
       try {
-        const d = await postJson('/tese/checar-texto', { texto, usar_busca: true });
+        const d = await postJson('/tese/checar-texto', { texto, usar_busca: true, capitulo: document.getElementById('selCapitulo').value });
         saida.textContent = d.avisos.length ? d.avisos.map(a => '⚠ ' + a).join('\n') : 'Tudo certo: nenhum aviso encontrado.';
       } catch (e) { saida.textContent = 'Erro: ' + e.message; }
     }

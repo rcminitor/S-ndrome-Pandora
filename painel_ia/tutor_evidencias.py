@@ -8,6 +8,7 @@ from urllib.parse import quote
 
 import numpy as np
 import checagens_texto as ct
+from checagens_texto import outra_obra
 
 MAX_EVIDENCIAS = 12
 MAX_AFIRMACOES = 12
@@ -65,7 +66,8 @@ def citacoes(texto):
     return list(dict.fromkeys(pares))
 
 
-def recuperar(texto, anexados, db_path, fontes, embedding, limite=MAX_EVIDENCIAS):
+def recuperar(texto, anexados, db_path, fontes, embedding, limite=MAX_EVIDENCIAS, obras=None):
+    """`obras`: citações do capítulo com o título do .bib; evita trazer outra obra de mesmo autor e ano."""
     avisos = []
     if not Path(db_path).is_file():
         return list(anexados), ["Busca automática indisponível: índice ausente; conteúdo sem evidência permanece NÃO CONFIRMADO."]
@@ -116,6 +118,11 @@ def recuperar(texto, anexados, db_path, fontes, embedding, limite=MAX_EVIDENCIAS
             candidatos = [f for f in fontes.values()
                           if normalizar(re.split(r"[,;]", f.get("abnt", ""))[0]) == normalizar(autor)
                           and str(f.get("ano", "")) == ano]
+            outras = [f for f in candidatos if outra_obra(autor, ano, f, obras)]
+            if outras:
+                candidatos = [f for f in candidatos if f not in outras]
+                avisos.append(f"Citação {autor}, {ano}: não é " + ", ".join(f"#{f['codigo']}" for f in outras)
+                              + "; mesmo autor e ano, mas o título no .bib é outro.")
             if not candidatos:
                 avisos.append(f"Citação {autor}, {ano}: correspondência exata ausente; NÃO CONFIRMADO.")
             if len(candidatos) > 1:
