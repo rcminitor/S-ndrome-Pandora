@@ -48,6 +48,29 @@ function getActiveFichamentos() {
     .filter(item => activeCodes.has(String(item.codigo)));
 }
 
+// No site publicado, os textos longos (fichamentos e leitura comentada) só são baixados quando a pessoa
+// abre um deles: a lista leve traz em `textos` o arquivo completo (painel_local/aliviar_site.py).
+// Aberto direto do disco, os dados já vêm completos e a resposta é imediata.
+const textosBaixando = {};
+window.pandoraBaixarTextos = function (variavel) {
+  const dados = window[variavel];
+  if (!dados || !dados.textos) return Promise.resolve(dados);
+  if (!textosBaixando[variavel]) {
+    textosBaixando[variavel] = new Promise((pronto, falhou) => {
+      const script = document.createElement('script');
+      script.src = dados.textos;
+      script.onload = () => pronto(window[variavel]);
+      script.onerror = () => {
+        script.remove();
+        delete textosBaixando[variavel];          // sem internet agora: a próxima tentativa baixa de novo
+        falhou(new Error('Não consegui baixar o texto. Confira a internet e tente de novo.'));
+      };
+      document.head.appendChild(script);
+    });
+  }
+  return textosBaixando[variavel];
+};
+
 window.PANDORA_ACERVO = {
   inventario: getActiveInventoryData,
   codigos: getActiveInventoryCodes,

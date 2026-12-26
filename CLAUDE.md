@@ -122,6 +122,8 @@ Abas removidas (não recriar): Guia, Roteiro, Núcleos, Leitura. Registro e PDFs
 
 O site é implantado automaticamente via GitHub Pages na branch `main`. Após commit e push, aguarde ~1 minuto para as mudanças aparecerem online.
 
+Só na publicação, `painel_local/aliviar_site.py` troca os dois arquivos pesados (textos dos fichamentos e da leitura comentada) por `dados_leves.js`, com as listas sem os textos, e calcula o `?v=` de cada arquivo pelo conteúdo. No navegador, `pandoraBaixarTextos` (em `app.js`) busca o texto quando a pessoa abre um. Código novo que precise desses textos deve passar por ela: no site publicado, `DADOS_FICHAMENTOS` e `DADOS_LEITURA_COMENTADA` chegam sem eles.
+
 ```
 cd C:\Users\rcmin\Projetos\S-ndrome-Pandora
 git add <arquivos>

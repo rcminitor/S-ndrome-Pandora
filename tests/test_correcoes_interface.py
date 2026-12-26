@@ -228,6 +228,18 @@ class AjudanteDoTutor(unittest.TestCase):
         """)
 
 
+class ComputadorDesatualizado(unittest.TestCase):
+    def test_aviso_com_botao_so_quando_ha_o_que_atualizar(self):
+        node(trecho("painel_local/index.html", "function avisoAtualizacao(st) {", "async function sincronizarSite") + """
+        assert.equal(avisoAtualizacao({}), ''); assert.equal(avisoAtualizacao({faltam: 0, a_enviar: 0, religar: false}), '');
+        assert.match(avisoAtualizacao({faltam: 7, a_enviar: 2}), /7 mudanças do GitHub ainda não chegaram aqui e 2 mudanças daqui ainda não subiram\\. <button/);
+        assert.match(avisoAtualizacao({faltam: 1, a_enviar: 0}), /desatualizado: 1 mudança do GitHub ainda não chegou aqui\\. <button/);
+        assert.equal(avisoAtualizacao({faltam: 7, enviando: true}), '');                  // já está atualizando
+        assert.doesNotMatch(avisoAtualizacao({faltam: 7, ok: false}), /button/);          // o "Tentar de novo" já aparece
+        assert.match(avisoAtualizacao({religar: true}), /próxima vez que você o abrir/);
+        """)
+
+
 class CargaDaPagina(unittest.TestCase):
     def test_estudo_so_desenha_quando_e_aberto(self):
         for arquivo in ("leitura.js", "leitura_comentada.js"):

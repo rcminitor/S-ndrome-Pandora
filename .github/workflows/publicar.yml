@@ -43,6 +43,9 @@ jobs:
         with:
           python-version: "3.12"
       - uses: actions/configure-pages@v6
+      # O celular nao precisa baixar 5 MB de textos para abrir o Painel: eles vem quando a pessoa abre um.
+      - name: Aliviar a abertura do site
+        run: python painel_local/aliviar_site.py .
       # Um nome por tentativa: ao repetir o deploy, o pacote da tentativa anterior ainda existe, e com
       # o mesmo nome o deploy-pages recusa ("Multiple artifacts named github-pages").
       - uses: actions/upload-pages-artifact@v5

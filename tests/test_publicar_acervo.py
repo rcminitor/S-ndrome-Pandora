@@ -98,6 +98,27 @@ class PcAtrasadoTeste(unittest.TestCase):
         self.assertEqual(git(self.hub, "log", "--format=%s", "main").splitlines(),
                          ["Registro de leituras: teste", "pc", "github", "base"])
 
+    def test_painel_conta_o_que_falta_e_zera_depois_de_atualizar(self):
+        registro.SITE.update(faltam=0, a_enviar=0, religar=False)
+        (self.outro / "painel_local").mkdir()
+        self.gravar(self.outro, "github", "index.html")
+        self.gravar(self.outro, "github 2", "painel_local/novo.py")
+        git(self.outro, "push", "-q")
+        self.gravar(self.pc, "pc", "dados.js")
+        antes = git(self.pc, "rev-parse", "HEAD")
+        contagem = lambda: [registro.SITE[k] for k in ("faltam", "a_enviar", "religar")]  # noqa: E731
+        registro.Registro(self.pc, self.pc, publicar=False).conferir_github()             # envio desligado: nem consulta
+        self.assertEqual(contagem(), [0, 0, False])
+        registro.Registro(self.pc, self.pc).conferir_github()
+        self.assertEqual(contagem(), [2, 1, False])
+        self.assertEqual((git(self.pc, "rev-parse", "HEAD"), git(self.pc, "status", "--porcelain")), (antes, ""))
+        self.assertEqual(self.enviar_pelo_registro(), "")
+        self.assertEqual(contagem(), [0, 0, True])
+        self.hub.rename(self.hub.with_name("fora-do-ar.git"))                              # sem internet
+        registro.Registro(self.pc, self.pc).conferir_github()
+        self.assertEqual(contagem(), [0, 0, True])
+        registro.SITE["religar"] = False
+
     def test_commits_do_pc_ja_juntados_no_github_so_avancam(self):
         self.gravar(self.outro, "github", "index.html")
         self.gravar(self.pc, "pc", "index.html")
