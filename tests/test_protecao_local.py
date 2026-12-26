@@ -13,12 +13,17 @@ from unittest.mock import Mock
 from flask import Flask, abort, jsonify, request
 
 RAIZ = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(RAIZ / "painel_local"))
+from acesso_remoto import endereco_remoto, origens_remotas  # noqa: E402
+
+CELULAR = "meu-pc.minha-rede.ts.net"
 ESTRANHO = {"Origin": "https://site-qualquer.example"}
 SITE = {"Origin": "https://rcminitor.github.io"}
-FUNCOES = {"recusar_estranhos", "permitir_site", "secao_path", "versao_de", "ler_secao", "salvar_secao", "salvar_fichamento"}
+FUNCOES = {"recusar_estranhos", "permitir_site", "secao_path", "versao_de", "ler_secao", "salvar_secao", "salvar_fichamento",
+           "pelo_celular", "desligar", "desligar_ia_local"}
 
 
-def painel_de_teste(pasta: Path):
+def painel_de_teste(pasta: Path, remoto: str = ""):
     """As rotas verdadeiras de servidor.py, sem importar o módulo (importar inicia rotinas e escreve no cofre)."""
     arvore = ast.parse((RAIZ / "painel_local/servidor.py").read_text(encoding="utf-8"))
     corpo = [n for n in arvore.body
@@ -27,6 +32,7 @@ def painel_de_teste(pasta: Path):
     app = Flask("teste", static_folder=None)
     ns = dict(app=app, request=request, jsonify=jsonify, abort=abort, Path=Path, hashlib=hashlib, threading=threading,
               TESE=pasta, COFRE=pasta, RAIZ=pasta, BASE=pasta, codigos_ativos=lambda *a: {"14", "200"},
+              REMOTO=remoto, origens_remotas=origens_remotas, _encerrar_porta=Mock(return_value=True),
               PROG=Mock(), REG=Mock(), FICH=Mock(), atualizar_fila=Mock())
     exec(compile(ast.Module(body=corpo, type_ignores=[]), "servidor_isolado", "exec"), ns)
     return app.test_client()
@@ -65,6 +71,41 @@ class OrigemPainelDeEstudo(ComPasta):
     def test_leitura_por_outro_site_nao_ganha_liberacao(self):
         r = self.c.get("/api/secao?nome=Qualquer", headers={"Host": "127.0.0.1:8765", **ESTRANHO})
         self.assertNotIn("Access-Control-Allow-Origin", r.headers)
+
+
+class CelularPeloTailscale(ComPasta):
+    def setUp(self):
+        super().setUp()
+        self.c = painel_de_teste(self.pasta, CELULAR)
+
+    def test_celular_le_e_grava(self):
+        self.assertEqual(self.c.get("/api/secao?nome=Qualquer", headers={"Host": CELULAR}).status_code != 403, True)
+        r = self.secao({"Host": CELULAR, "Origin": f"https://{CELULAR}"}, nome="Do celular", texto="x")
+        self.assertEqual(r.status_code, 200)
+
+    def test_outro_endereco_continua_recusado(self):
+        for host in ("outro-pc.minha-rede.ts.net", f"{CELULAR}.example", "site-qualquer.example", ""):
+            self.assertEqual(self.c.get("/api/secao?nome=Q", headers={"Host": host}).status_code, 403, host)
+        r = self.secao({"Host": CELULAR, **ESTRANHO}, nome="Invasao", texto="x")
+        self.assertEqual(r.status_code, 403)
+
+    def test_desligar_so_no_computador(self):
+        for rota in ("/api/desligar", "/api/desligar-ia-local"):
+            self.assertEqual(self.c.post(rota, headers={"Host": CELULAR}).status_code, 403, rota)
+        self.assertEqual(self.c.post("/api/desligar-ia-local", headers={"Host": "127.0.0.1:8765"}).status_code, 200)
+
+    def test_sem_configuracao_o_endereco_do_tailscale_nao_entra(self):
+        self.assertEqual(painel_de_teste(self.pasta).get("/api/secao?nome=Q", headers={"Host": CELULAR}).status_code, 403)
+
+    def test_arquivo_so_aceita_nome_completo_do_tailscale(self):
+        arq = self.pasta / "endereco.txt"
+        self.assertEqual(endereco_remoto(arq), "")
+        for ruim in ("", "*", "*.ts.net", "ts.net", "minha-rede.ts.net", "site.example", f"https://{CELULAR}", f"{CELULAR}\nsite.example"):
+            arq.write_text(ruim, encoding="utf-8")
+            self.assertEqual(endereco_remoto(arq), "", ruim)
+        arq.write_text(f"\ufeff{CELULAR.upper()}\r\n", encoding="utf-8")
+        self.assertEqual(endereco_remoto(arq), CELULAR)
+        self.assertEqual(origens_remotas(""), [])
 
 
 class SalvarSecao(ComPasta):

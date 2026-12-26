@@ -22,7 +22,7 @@ Abre no navegador (http://localhost:8765) e roda os agentes no seu PC:
                 + orientador que questiona, revisa e debate.
 
 Iniciar: dois cliques em "Iniciar painel.bat" (ou: python painel_local/servidor.py)
-Só aceita conexões do próprio computador (127.0.0.1).
+Só aceita conexões do próprio computador (127.0.0.1); no celular, pelo Tailscale (acesso_remoto.py).
 """
 from __future__ import annotations
 
@@ -68,6 +68,7 @@ from publicar_acervo import ErroPublicacao, PublicadorAcervo  # noqa: E402
 import ia  # noqa: E402
 import traducoes  # noqa: E402
 import contexto_cofre  # noqa: E402
+from acesso_remoto import endereco_remoto, origens_remotas  # noqa: E402
 
 CFG = orientador.CFG
 COFRE = Path(r"C:\Users\rcmin\OneDrive - IFCE\Síndrome de Pandora")
@@ -160,15 +161,16 @@ PORTA = 8765
 ADICIONADOR_PDF = AdicionadorPDF(BASE, RAIZ)
 RETIRADOR_FONTE = RetiradorFonte(BASE, RAIZ)
 PUBLICADOR_ACERVO = PublicadorAcervo(BASE, RAIZ)
-# O site publicado pode conversar com este painel (só ele e o próprio PC).
-ORIGENS = {"https://rcminitor.github.io", f"http://localhost:{PORTA}", f"http://127.0.0.1:{PORTA}"}
+REMOTO = endereco_remoto()      # este PC na rede do Tailscale, para o celular; "" = só no próprio PC
+# O site publicado pode conversar com este painel (só ele, o próprio PC e o endereço do Tailscale).
+ORIGENS = {"https://rcminitor.github.io", f"http://localhost:{PORTA}", f"http://127.0.0.1:{PORTA}", *origens_remotas(REMOTO)}
 
 
 @app.before_request
 def recusar_estranhos():
     """Outro site aberto no navegador não lê nem comanda este painel. Sem Origin (os .bat, curl) continua valendo:
     o navegador sempre informa a origem quando um site manda gravar alguma coisa."""
-    if request.host.split(":")[0] not in ("127.0.0.1", "localhost"):      # domínio alheio apontado para este PC
+    if request.host.split(":")[0].lower() not in {"127.0.0.1", "localhost", REMOTO} - {""}:      # domínio alheio apontado para este PC
         return jsonify({"erro": "Acesso permitido só pelo endereço local."}), 403
     origem = request.headers.get("Origin")
     if (request.method not in ("GET", "HEAD", "OPTIONS") and origem
@@ -273,9 +275,15 @@ def _encerrar_porta(porta: int) -> bool:
     return _esperar_porta_fechar(porta)
 
 
+def pelo_celular() -> bool:
+    """O tailscale serve repassa o pedido a partir de 127.0.0.1; o que distingue é o endereço pedido.
+    Desligar fica só no PC: pelo celular não haveria como ligar de novo."""
+    return bool(REMOTO) and request.host.split(":")[0].lower() == REMOTO
+
+
 @app.post("/api/desligar")
 def desligar():
-    if request.remote_addr not in ("127.0.0.1", "::1"):
+    if request.remote_addr not in ("127.0.0.1", "::1") or pelo_celular():
         abort(403)
     _encerrar_porta(8000)
     threading.Timer(0.5, lambda: __import__("os")._exit(0)).start()
@@ -284,7 +292,7 @@ def desligar():
 
 @app.post("/api/desligar-ia-local")
 def desligar_ia_local():
-    if request.remote_addr not in ("127.0.0.1", "::1"):
+    if request.remote_addr not in ("127.0.0.1", "::1") or pelo_celular():
         abort(403)
     if not _encerrar_porta(8000):
         return jsonify({"ok": False, "erro": "O Painel IA continua ligado: não foi possível encerrar o processo da porta 8000."}), 500

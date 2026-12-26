@@ -26,13 +26,13 @@ NETSTAT = """
 def funcoes():
     # Importar servidor.py inicia rotinas e escreve no cofre real.
     arvore = ast.parse((RAIZ / "painel_local/servidor.py").read_text(encoding="utf-8"))
-    nomes = {"_porta_ativa", "_pids_na_porta", "_esperar_porta_fechar", "_encerrar_porta", "desligar_ia_local"}
+    nomes = {"_porta_ativa", "_pids_na_porta", "_esperar_porta_fechar", "_encerrar_porta", "desligar_ia_local", "pelo_celular"}
     corpo = [n for n in arvore.body if isinstance(n, ast.FunctionDef) and n.name in nomes]
     for n in corpo:
         n.decorator_list = []
     ns = dict(socket=socket, subprocess=subprocess, os=os, signal=signal, time=time, _IA_LOCAL_PROC=None,
               abort=Mock(side_effect=RuntimeError), jsonify=lambda d: d,
-              request=types.SimpleNamespace(remote_addr="127.0.0.1"))
+              REMOTO="", request=types.SimpleNamespace(remote_addr="127.0.0.1", host="127.0.0.1:8765"))
     futuro = ast.parse("from __future__ import annotations").body
     exec(compile(ast.Module(body=futuro + corpo, type_ignores=[]), "servidor_isolado", "exec"), ns)
     return ns

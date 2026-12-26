@@ -1081,9 +1081,15 @@
       return mapa;
     }
 
+    // No celular (Tailscale), 127.0.0.1 seria o próprio celular: o Painel de Estudo está no mesmo nome, porta 443.
+    function urlDestePainel(url) {
+      return location.hostname.endsWith('.ts.net')
+        ? url.replace('http://127.0.0.1:8765', `https://${location.hostname}`) : url;
+    }
+
     function urlEvidencia(e) {
       const url = String(e?.url_pdf || '');
-      return /^http:\/\/127\.0\.0\.1:8765\/pdf\?id=acervo%3A[^#]+#page=[1-9]\d*$/.test(url) ? url : '';
+      return /^http:\/\/127\.0\.0\.1:8765\/pdf\?id=acervo%3A[^#]+#page=[1-9]\d*$/.test(url) ? urlDestePainel(url) : '';
     }
 
     function linkarCitacoesPdf(textoHtml, evidencias) {

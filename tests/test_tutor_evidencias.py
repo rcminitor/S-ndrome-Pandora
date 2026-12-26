@@ -142,12 +142,16 @@ class EvidenciasTest(unittest.TestCase):
         ev['url_pdf'] = te.url_pdf(ev)
         js = '''const assert = require('node:assert/strict');
         function escapeHtml(s) {return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+        let location = {hostname: '127.0.0.1'};
         ''' + funcoes + '\nconst ev = ' + json.dumps(ev) + ''';
         assert.match(formatarTextoComLinks('[Artigo & ação.pdf | p. 7]', [ev]), /<a /);
         assert.doesNotMatch(formatarTextoComLinks('[Artigo & ação.pdf | p. 8]', [ev]), /<a /);
         assert.doesNotMatch(formatarTextoComLinks('[Artigo | p. 7]', [ev]), /<a /);
         assert.doesNotMatch(formatarTextoComLinks('[Artigo & ação.pdf | p. 7]', [ev, {...ev, caminho_relativo:'PDF/outro.pdf'}]), /<a /);
         assert.doesNotMatch(renderizarEvidenciasChips([{...ev,url_pdf:'javascript:alert(1)'}]), /<a /);
+        assert.match(formatarTextoComLinks('[Artigo & ação.pdf | p. 7]', [ev]), /href="http:\\/\\/127\\.0\\.0\\.1:8765\\/pdf/);
+        location = {hostname: 'meu-pc.minha-rede.ts.net'};
+        assert.match(formatarTextoComLinks('[Artigo & ação.pdf | p. 7]', [ev]), /href="https:\\/\\/meu-pc\\.minha-rede\\.ts\\.net\\/pdf/);
         '''
         r = subprocess.run(['node', '-e', js], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)

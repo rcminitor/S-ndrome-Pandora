@@ -30,6 +30,7 @@ from porteiro_gpu import GRANDE, reservar, situacao as situacao_gpu
 from indexar import gerar_embedding, indexar_tudo, init_db, limpar_texto_pdf
 from tese_tools import (FICHAMENTOS_DIR, auditar_tese, carregar_fontes, gerar_ponte_iot_api, ler_capitulo,
                         listar_capitulos, mapear_pdfs_para_fontes)
+from acesso_remoto import endereco_remoto, origens_remotas   # painel_local, que tese_tools põe no sys.path
 
 def _post_gpu(nome: str, *args, **kwargs):
     """Chamada ao modelo grande só com a vez garantida pelo porteiro da GPU (uma grande por vez)."""
@@ -38,7 +39,8 @@ def _post_gpu(nome: str, *args, **kwargs):
 
 
 # Só o site publicado e o Painel de Estudo conversam com este painel, além dele mesmo.
-ORIGENS = ["https://rcminitor.github.io", "http://127.0.0.1:8765", "http://localhost:8765"]
+REMOTO = endereco_remoto()      # este PC na rede do Tailscale, para o celular; "" = só no próprio PC
+ORIGENS = ["https://rcminitor.github.io", "http://127.0.0.1:8765", "http://localhost:8765", *origens_remotas(REMOTO)]
 
 
 def recusar_estranhos(request: Request):
@@ -58,7 +60,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])   # domínio alheio apontado para este PC
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", *([REMOTO] if REMOTO else [])])   # domínio alheio apontado para este PC
 
 STATIC_DIR = BASE_DIR / "static"
 SESSOES_DB_PATH = BASE_DIR / "tutor_sessoes.db"
