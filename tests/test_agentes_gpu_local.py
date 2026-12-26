@@ -115,6 +115,14 @@ def test_pedido_que_nao_cabe_nem_sozinho_da_erro():
     assert not s.pedidos
 
 
+def test_estimativa_de_tamanho_deixa_folga_com_o_que_a_placa_mediu():
+    medido = 2.89       # caracteres por token no qwen3:14b, RTX 5060 Ti (26/12/2026)
+    for saida in (ia.SAIDA_CONVERSA_LOCAL, 2400):
+        with patch.dict(ia.ESTADO, reserva=False):
+            tokens = ia.limite_de_entrada(LOCAL, "barato", saida) / medido
+        assert tokens + saida <= ia.NUM_CTX_LOCAL - ia.FOLGA_CTX / 2
+
+
 # ---------------------------------------------------------------- equipe de estudo
 def test_equipe_local_roda_os_tres_passos_na_vez_da_placa():
     import estudo_crew as E

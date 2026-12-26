@@ -27,7 +27,7 @@ from pathlib import Path
 # fichamento: quando o num_ctx muda de uma chamada para outra, o Ollama recarrega o modelo inteiro.
 NUM_CTX_LOCAL = 12288
 FOLGA_CTX = 400                 # marcas do modelo de chat
-CHARS_POR_TOKEN = 3.0           # conservador para português e inglês científico
+CHARS_POR_TOKEN = 2.8           # o qwen3:14b mediu 2,89 na RTX 5060 Ti (26/12/2026); fica abaixo, com margem
 SAIDA_CONVERSA_LOCAL = 1800     # o mesmo teto do Tutor; o parecer de banca não cabe em 700
 PAINEL_IA = str(Path(__file__).resolve().parent.parent / "painel_ia")
 
