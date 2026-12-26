@@ -41,7 +41,7 @@ validação em cada envio para `main`.
 | O mesmo painel, sem o site | `Iniciar painel.bat` ou http://127.0.0.1:8765 |
 | Ler um PDF solto | arrastar o PDF para `Ler com o agente.bat` |
 | Preencher trechos e citações do Registro de leituras | dois cliques em `Contar trechos e citacoes.bat` (sem IA; só os PDFs novos ou alterados são relidos) |
-| Estatísticas do acervo (aba do site) | `python analise\estatisticas.py` |
+| Estatísticas do acervo (gera `dados_estatisticas.js`; o site não mostra) | `python analise\estatisticas.py` |
 | Configurar a IA (OmniRoute gratuito ou chave) | `python agentes_crewai\configurar.py` |
 
 Primeira vez: `pip install -r agentes_crewai\requirements.txt` e depois `python agentes_crewai\configurar.py`.

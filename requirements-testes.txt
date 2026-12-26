@@ -1,0 +1,13 @@
+# O que os testes de tests/ precisam. Usado pelo GitHub (validar.yml e publicar.yml) e em qualquer
+# computador: python -m pip install -r requirements-testes.txt
+# Um teste novo que importa outra biblioteca: acrescente aqui no mesmo commit.
+Flask
+PyMuPDF
+pytest
+fastapi
+httpx
+numpy
+psutil
+pydantic
+python-dotenv
+requests

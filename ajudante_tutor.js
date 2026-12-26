@@ -98,11 +98,7 @@
       }
     });
 
-    const fichMap = {};
-    const fichs = window.DADOS_FICHAMENTOS && typeof window.DADOS_FICHAMENTOS === 'object'
-      ? window.DADOS_FICHAMENTOS
-      : {};
-    Object.keys(fichs).forEach((k) => { fichMap[String(k)] = true; });
+    const fichados = new Set(((window.DADOS_FICHAMENTOS || {}).fichamentos || []).map((f) => String(f.codigo)));
 
     const guiaPorCod = {};
     const guiaPorPdf = {};
@@ -132,7 +128,7 @@
           cautela: item.cautela || '',
           referencia: item.referencia || '',
           arquivo: item.arquivo,
-          tem_fichamento: Boolean(fichMap[cod]),
+          tem_fichamento: fichados.has(cod),
           traducao_url: tradPorNome[base] || '',
           guia,
           temasMap,
@@ -468,7 +464,7 @@
           <section class="content-card" aria-label="Comentários sobre o artigo para estudo e criação de artigos">
             <div class="pn-card-head">
               <h3 class="card-title pn-m0">Comentários sobre o artigo</h3>
-              <span class="pn-muted aj-small" id="ajComentSalvo">${coment.atualizado_em ? 'Salvo em ' + esc(coment.atualizado_em.slice(0, 16).replace('T', ' ')) : 'Ainda sem comentários salvos'}</span>
+              <span class="pn-muted aj-small" id="ajComentSalvo">${coment.atualizado_em ? 'Salvo em ' + esc(horaLocal(coment.atualizado_em)) : 'Ainda sem comentários salvos'}</span>
             </div>
             <p class="pn-muted aj-small">Registre seus comentários de leitura e ideias de uso para a qualificação e os artigos. Esses comentários ficam salvos no navegador e podem ser enviados ao Tutor.</p>
             <div class="aj-form">
@@ -501,6 +497,9 @@
     ligarEventos(art, filtrados);
   }
 
+  // O registro fica em UTC; na tela aparece a hora daqui.
+  const horaLocal = (iso) => new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+
   function salvarComentarioAtual(art, silencioso) {
     const chave = chaveArtigo(art);
     const mapa = lerComentariosMapa();
@@ -520,7 +519,7 @@
     };
     salvarComentariosMapa(mapa);
     const st = document.getElementById('ajComentSalvo');
-    if (st) st.textContent = 'Salvo em ' + agora.slice(0, 16).replace('T', ' ');
+    if (st) st.textContent = 'Salvo em ' + horaLocal(agora);
     if (!silencioso) avisar('Comentários salvos.');
     return mapa[chave];
   }
@@ -764,10 +763,9 @@
     if (!catalogo.length) iniciar();
     const id = String(e.detail || '').trim().toLowerCase();
     if (id) {
-      const achado = catalogo.find((a) =>
-        String(a.codigo).toLowerCase() === id ||
-        String(a.arquivo).toLowerCase().includes(id)
-      );
+      // O código vem primeiro: "9" também aparece no nome do arquivo de outros artigos.
+      const achado = catalogo.find((a) => String(a.codigo).toLowerCase() === id)
+        || catalogo.find((a) => String(a.arquivo).toLowerCase().includes(id));
       if (achado) selecionarArtigo(achado);
     }
     checarServidores(false);

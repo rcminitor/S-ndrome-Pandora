@@ -15,12 +15,15 @@
   const box = document.getElementById('comentadaConteudo');
   if (!box) return;
 
-  const DADOS = (window.DADOS_LEITURA_COMENTADA && typeof window.DADOS_LEITURA_COMENTADA === 'object')
-    ? window.DADOS_LEITURA_COMENTADA : { itens: [], secoes: [], total_acervo: 0 };
-  const ITENS = Array.isArray(DADOS.itens) ? DADOS.itens : [];
-  const SECOES = Array.isArray(DADOS.secoes) ? DADOS.secoes : [];
   const GUIA = (window.DADOS_LEITURA && Array.isArray(window.DADOS_LEITURA.pdfs)) ? window.DADOS_LEITURA.pdfs : [];
-  const TOTAL = DADOS.total_acervo || GUIA.length;
+  let DADOS, ITENS, SECOES, TOTAL;
+  function usar(dados) {
+    DADOS = dados && typeof dados === 'object' ? dados : {};
+    ITENS = Array.isArray(DADOS.itens) ? DADOS.itens : [];
+    SECOES = Array.isArray(DADOS.secoes) ? DADOS.secoes : [];
+    TOTAL = DADOS.total_acervo || GUIA.length;
+  }
+  usar(window.DADOS_LEITURA_COMENTADA);
   // Releituras pedidas pelo Romulo (dados_releituras.js): só o que é novo, por código.
   const RELEITURAS = new Map(((window.DADOS_RELEITURAS && window.DADOS_RELEITURAS.itens) || []).map((r) => [String(r.codigo), r]));
 
@@ -187,7 +190,19 @@
     if (typeof window.cofreUrl === 'function') window.open(`${window.cofreUrl(arquivo)}#page=${pg}`, '_blank', 'noopener');
   }
 
+  // No site publicado os textos são baixados aqui, na primeira vez que a pessoa abre esta tela.
+  async function mostrar() {
+    if (DADOS.textos) box.innerHTML = '<div class="content-card"><p class="pn-muted" role="status">Baixando a leitura comentada…</p></div>';
+    try {
+      usar(await window.pandoraBaixarTextos('DADOS_LEITURA_COMENTADA'));
+      render();
+    } catch (erro) {
+      box.innerHTML = `<div class="content-card"><p role="alert">${esc(erro.message)}</p><button type="button" class="pn-btn" data-lc-tentar>Tentar de novo</button></div>`;
+    }
+  }
+
   box.addEventListener('click', (e) => {
+    if (e.target.closest('[data-lc-tentar]')) { mostrar(); return; }
     const f = e.target.closest('[data-lc-filtro]');
     if (f) { filtro[f.dataset.lcFiltro] = f.dataset.lcValor; render(); return; }
     const p = e.target.closest('[data-lc-pagina]');
@@ -199,5 +214,10 @@
 
   const badge = document.getElementById('comentadaCount');
   if (badge) badge.textContent = String(ITENS.length);
-  render();
+
+  // São quase 200 artigos com tabelas: só desenha quando a pessoa abre este botão do Estudo.
+  let desenhado = false;
+  const desenhar = () => { if (!desenhado) { desenhado = true; mostrar(); } };
+  document.addEventListener('pandora:estudo-ver', (e) => { if (e.detail === 'comentada') desenhar(); });
+  if (!box.closest('[hidden]')) desenhar();
 })();

@@ -62,12 +62,12 @@ Nunca misture: commits do painel ficam em `C:\Users\rcmin\Projetos\S-ndrome-Pand
 | Arquivo | Função |
 |---|---|
 | `index.html` | Estrutura de abas e modais |
-| `painel.js` | KPIs, gráficos, aba PDFs, Pomodoro, Gantt |
+| `painel.js` | KPIs, gráficos, metas e cronograma (`METAS_PADRAO`, `CRONOGRAMA_PADRAO`), aba PDFs, Pomodoro, Gantt |
 | `app.js` | Aba Acervo (inventário, drawer, filtros) |
 | `painel.css` | Estilo global |
-| `dados_inventario.js` | 64 registros do acervo (exportados do cofre) |
+| `dados_inventario.js` | Registros do acervo, exportados do cofre (195 em 26/12/2026) |
 | `dados_pdfs.js` | Lista de PDFs disponíveis (exportados do cofre) |
-| `dados_metas.js` | Metas e cronograma |
+| `requirements-testes.txt` | Bibliotecas dos testes, usadas pelo GitHub; teste novo com biblioteca nova entra aqui no mesmo commit |
 | `dados_estadoarte.js` | Fichamentos para a aba Estado da Arte |
 | `dados_traducoes.js` | Traduções dos artigos (só nome + ID do PDF traduzido no Drive privado; nunca o texto) |
 | `dados_releituras.js` | Releituras feitas pela IA a pedido: só o que há de novo, por código. Arquivo próprio do painel, não regravado pela sincronização do cofre; aparece na Leitura comentada e no Registro |
@@ -104,11 +104,13 @@ O site tem estas abas (em ordem):
 | ID | Rótulo |
 |---|---|
 | `tab-painel` | Painel (padrão ao carregar) |
-| `tab-estadoarte` | Estado da Arte |
 | `tab-metas` | Metas |
+| `tab-agentes` | Estudo |
+| `tab-estadoarte` | Estado da Arte |
 | `tab-estudo` | Normas |
 | `tab-inventory` | Acervo |
-| `tab-overview` | Visão Geral |
+
+`#tab-overview` (Visão Geral) e `#tab-galeria` são seções do Painel; `#tab-fichamentos` abre o Acervo.
 
 Abas removidas (não recriar): Guia, Roteiro, Núcleos, Leitura. Registro e PDFs continuam no HTML (o Registro alimenta o Painel; PDFs é atalho da aba Estudo).
 
@@ -119,6 +121,8 @@ Abas removidas (não recriar): Guia, Roteiro, Núcleos, Leitura. Registro e PDFs
 ## Deploy
 
 O site é implantado automaticamente via GitHub Pages na branch `main`. Após commit e push, aguarde ~1 minuto para as mudanças aparecerem online.
+
+Só na publicação, `painel_local/aliviar_site.py` troca os dois arquivos pesados (textos dos fichamentos e da leitura comentada) por `dados_leves.js`, com as listas sem os textos, e calcula o `?v=` de cada arquivo pelo conteúdo. No navegador, `pandoraBaixarTextos` (em `app.js`) busca o texto quando a pessoa abre um. Código novo que precise desses textos deve passar por ela: no site publicado, `DADOS_FICHAMENTOS` e `DADOS_LEITURA_COMENTADA` chegam sem eles.
 
 ```
 cd C:\Users\rcmin\Projetos\S-ndrome-Pandora

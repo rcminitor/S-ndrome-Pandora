@@ -8,8 +8,7 @@
   'use strict';
 
   const box = document.getElementById('fiConteudo');
-  const D = window.DADOS_FICHAMENTOS || { fichamentos: [] };
-  const baseLista = Array.isArray(D.fichamentos) ? D.fichamentos : [];
+  let baseLista = (window.DADOS_FICHAMENTOS || {}).fichamentos || [];
   const inventarioAtivo = () => window.PANDORA_ACERVO
     ? window.PANDORA_ACERVO.inventario()
     : (Array.isArray(window.DADOS_INVENTARIO) ? window.DADOS_INVENTARIO : []);
@@ -57,7 +56,7 @@
             codigo: cod,
             titulo: tit,
             arquivo: `${cod} — Fichamento — ${tit.replace(/[\\/:*?"<>|]/g, '')}.md`,
-            data: new Date().toISOString().slice(0, 10),
+            data: diaLocal(),
             paginas: '',
             nucleo: rawMd.includes('nucleo/1') ? '1' : (rawMd.includes('nucleo/2') ? '2' : ''),
             md: rawMd,
@@ -71,11 +70,19 @@
     return list;
   }
 
-  // Expõe busca de fichamento para o app.js
-  window.obterFichamentoArtigo = function (codigo) {
-    const todos = getConsolidatedFichamentos();
-    return todos.find((x) => String(x.codigo) === String(codigo)) || null;
-  };
+  // No site publicado a lista vem sem os textos, que são baixados na primeira vez que um é aberto.
+  // Devolve null, com aviso, quando não deu para baixar: nunca abre um fichamento como se estivesse vazio.
+  async function comTexto(f) {
+    if (!f || f.md != null) return f;
+    if (window.pandoraToast) window.pandoraToast('Baixando o texto do fichamento…');
+    try {
+      baseLista = (await window.pandoraBaixarTextos('DADOS_FICHAMENTOS')).fichamentos;
+      return getConsolidatedFichamentos().find((x) => String(x.codigo) === String(f.codigo)) || null;
+    } catch (erro) {
+      alert(erro.message);
+      return null;
+    }
+  }
 
   // Renderiza índice de cards
   function renderIndice() {
@@ -129,10 +136,10 @@
   }
 
   // Renderiza leitura do fichamento
-  function abrir(arquivo) {
+  async function abrir(arquivo) {
     if (!box) return;
     const lista = getConsolidatedFichamentos();
-    const f = lista.find((x) => x.arquivo === arquivo);
+    const f = await comTexto(lista.find((x) => x.arquivo === arquivo));
     if (!f) return renderIndice();
 
     box.innerHTML = `
@@ -177,14 +184,21 @@
     }, 150);
   }
 
+  // Data daqui, e não a de Greenwich: depois das 21h em Fortaleza lá já é o dia seguinte.
+  function diaLocal(d = new Date()) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
   // Gera template padrão para um artigo
   function gerarTemplateFichamento(artigo) {
     const hoje = new Date();
-    const hojeISO = hoje.toISOString().slice(0, 10);
+    const hojeISO = diaLocal(hoje);
     const hojeBR = hoje.toLocaleDateString('pt-BR');
     const cod = artigo.codigo || '00';
     const tit = artigo.titulo || 'Título do Artigo';
-    const nucleoTag = artigo.nucleo && artigo.nucleo.includes('1') ? 'nucleo/1' : 'nucleo/2';
+    // Fonte da metodologia ou ainda sem núcleo não recebe a etiqueta de nenhum dos dois.
+    const nucleo = /^n[uú]cleo ([12])\b/i.exec(artigo.nucleo || '');
+    const nucleoTag = nucleo ? `\n  - nucleo/${nucleo[1]}` : '';
     const ref = artigo.referencia && artigo.referencia !== 'NAO CONFIRMADO' ? artigo.referencia : '[Inserir referência ABNT conferida]';
 
     return `---
@@ -194,8 +208,7 @@ fonte: "${tit}"
 data_do_fichamento: ${hojeISO}
 paginas_lidas: ""
 tags:
-  - fichamento
-  - ${nucleoTag}
+  - fichamento${nucleoTag}
 ---
 
 # Fichamento — ${tit}
@@ -269,13 +282,15 @@ ${artigo.cautelas && artigo.cautelas !== 'NÃO CONFIRMADO' ? artigo.cautelas : '
   let editorArquivoAtual = null;
   let modoEditor = 'editor'; // 'editor' ou 'preview'
 
-  window.abrirEditorFichamento = function (codigo, tituloOpt, artigoOpt) {
+  window.abrirEditorFichamento = async function (codigo, tituloOpt, artigoOpt) {
     if (!codigosNoAcervo().has(String(codigo))) {
       alert('Este código não pertence ao acervo publicado. Sem PDF válido, não é possível criar ou editar um fichamento.');
       return;
     }
     const lista = getConsolidatedFichamentos();
-    let f = lista.find((x) => String(x.codigo) === String(codigo));
+    const naLista = lista.find((x) => String(x.codigo) === String(codigo));
+    const f = await comTexto(naLista);
+    if (naLista && !f) return;
     let artigo = artigoOpt;
 
     if (!artigo) {
@@ -407,9 +422,9 @@ ${artigo.cautelas && artigo.cautelas !== 'NÃO CONFIRMADO' ? artigo.cautelas : '
         // Atualizar lista e drawer
         renderIndice();
         if (window.renderArticles) window.renderArticles();
-        if (window.drawerArticle && String(window.drawerArticle.codigo) === String(editorCodigoAtual)) {
-          if (window.renderDrawerView) window.renderDrawerView(window.drawerArticle);
-        }
+        // drawerArticle é um "let" do app.js: existe na página, mas não em window.
+        const aberta = typeof drawerArticle !== 'undefined' ? drawerArticle : null;
+        if (aberta && String(aberta.codigo) === String(editorCodigoAtual) && window.renderDrawerView) window.renderDrawerView(aberta);
 
         const oldBtn = btnSalvar.textContent;
         btnSalvar.textContent = '✓ Salvo no navegador';
@@ -418,12 +433,14 @@ ${artigo.cautelas && artigo.cautelas !== 'NÃO CONFIRMADO' ? artigo.cautelas : '
     }
 
     if (btnRestaurar) {
-      btnRestaurar.onclick = () => {
+      btnRestaurar.onclick = async () => {
         if (!editorCodigoAtual) return;
         if (confirm('Deseja descartar as alterações locais e restaurar a versão original do cofre?')) {
+          // O rascunho só é apagado depois que o original do cofre está na mão.
+          const doCofre = () => baseLista.find((x) => String(x.codigo) === String(editorCodigoAtual));
+          if (!(await comTexto(doCofre()))) return;
           localStorage.removeItem('pandora_fich_' + editorCodigoAtual);
-          const orig = baseLista.find((x) => String(x.codigo) === String(editorCodigoAtual));
-          if (orig && textarea) textarea.value = orig.md;
+          if (textarea) textarea.value = doCofre().md;
           btnRestaurar.style.display = 'none';
           if (statusEl) {
             statusEl.textContent = '✔️ Original do acervo restaurado';

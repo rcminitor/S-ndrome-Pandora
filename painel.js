@@ -70,11 +70,11 @@
     etapa('crono-q8', 'Artigo 1 (CMPB): ajustes e submissão', 'artigo', 'Artigo Científico', '2027-06-01', '2027-06-30',
       'Data provisória: depende da CEUA, prevista para maio de 2027. A defesa exige artigo aceito em revista A1/A2 da Engenharias IV (Art. 55, V).'),
     etapa('crono-2', 'Especificação e Arquitetura de Sensores IoT', 'iot', 'Projeto IoT', '2027-04-01', '2027-04-30',
-      'Dimensionamento de células de carga, microfone INMP441, AHT10 e placa ESP32-S3-CAM. Fase da tese, depois da qualificação.'),
+      'Dimensionamento de células de carga, microfone INMP441, AHT10 e placa ESP32-S3-CAM. Fase da tese, com prazo final em 31/05/2027.'),
     etapa('crono-ceua', 'CEUA: submissão do protocolo', 'pesquisa', 'Ética', '2027-05-01', '2027-05-31',
       'Prevista para maio de 2027, com a carta de anuência do HV-UECE.'),
     etapa('crono-3', 'Montagem e Calibração dos Dispositivos (Bancada IoT)', 'iot', 'Projeto IoT', '2027-05-01', '2027-05-31',
-      'Prototipagem da caixa de areia instrumentada e da fonte de água com pesagem contínua. Fase da tese, depois da qualificação.'),
+      'Prototipagem da caixa de areia instrumentada e da fonte de água com pesagem contínua. Fase da tese, com prazo final em 31/05/2027.'),
     etapa('crono-5', 'Coleta Experimental de Dados Comportamentais', 'pesquisa', 'Experimentos', '2027-06-01', '2027-07-31',
       'Depende da CEUA (maio de 2027); datas a confirmar. Registro contínuo de frequência de uso, permanência, peso e eventos externos.'),
     etapa('crono-7', 'Desenvolvimento do Pipeline de IA e Análise de Padrões', 'ia', 'Inteligência Artificial', '2027-06-01', '2027-07-31',
@@ -85,6 +85,26 @@
       'Homologação final e defesa pública perante a comissão examinadora do Programa na UFC.',
       { prazoLimite: '2028-05-31' }),
   ];
+
+  // 31/05/2027 é a data final da qualificação e não muda (Romulo, 26/12/2026): nem por arrasto, edição,
+  // exclusão, cópia importada ou cronograma antigo salvo no navegador. As etapas que levam até ela
+  // e as de sensores IoT não passam desse dia.
+  const QUALIFICACAO = '2027-05-31';
+  const ATE_A_QUALIFICACAO = /^crono-(q[0-7]a?|2|3)$/;
+  function recusaData(id, inicio, prazo) {
+    if (id === 'crono-6' && (inicio !== QUALIFICACAO || prazo !== QUALIFICACAO)) return 'A data da qualificação é fixa: 31/05/2027.';
+    if (ATE_A_QUALIFICACAO.test(id) && prazo > QUALIFICACAO) return 'Esta etapa termina até 31/05/2027, data final da qualificação.';
+    return '';
+  }
+  function fixarQualificacao(etapas) {
+    const padrao = (id) => CRONOGRAMA_PADRAO.find((p) => p.id === id);
+    etapas.forEach((e) => {
+      if (recusaData(e.id, e.inicio, e.prazo)) Object.assign(e, { inicio: padrao(e.id).inicio, prazo: padrao(e.id).prazo });
+      if (e.obs) e.obs = String(e.obs).replace('Fase da tese, depois da qualificação.', 'Fase da tese, com prazo final em 31/05/2027.');
+    });
+    if (!etapas.some((e) => e.id === 'crono-6')) etapas.push({ ...padrao('crono-6') });
+    return etapas.sort((a, b) => a.prazo.localeCompare(b.prazo));
+  }
 
   let cronograma = lerArray(CRONOGRAMA_KEY, CRONOGRAMA_PADRAO)
     .filter((item) => item && typeof item === 'object' && item.id && item.nome && item.prazo);
@@ -108,6 +128,7 @@
     gravar(CRONOGRAMA_KEY, cronograma);
     gravar(chave, true);
   });
+  fixarQualificacao(cronograma);
   let filtroCronoAtual = 'todos';
 
   // Gantt helpers (module-level so initGantt can read after each renderGantt)
@@ -123,8 +144,8 @@
   }
 
   const METAS_PADRAO = {
-    iot:    { nome: '1. Elaborar os projetos IoT', unidade: 'tarefas', total: 12, feitoBase: 0, prazo: '2027-05-31', campo: 'tarefasIot' },
-    artigo: { nome: '2. Qualificação — escrever o artigo', unidade: 'páginas', total: 20, feitoBase: 0, prazo: '2027-05-31', campo: 'pagArtigo' },
+    iot:    { nome: '1. Elaborar os projetos IoT', unidade: 'tarefas', total: 12, feitoBase: 0, prazo: '2027-05-31', prazoFixo: true, campo: 'tarefasIot' },
+    artigo: { nome: '2. Qualificação — escrever o artigo', unidade: 'páginas', total: 20, feitoBase: 0, prazo: '2027-05-31', prazoFixo: true, campo: 'pagArtigo' },
     tese:   { nome: '3. Apresentar a tese', unidade: 'páginas', total: 150, feitoBase: 0, prazo: '2027-09-30', prazoLimite: '2028-05-31', campo: 'pagTese' },
   };
 
@@ -209,12 +230,13 @@
   }
   mesclar();
   const metasSalvas = lerObjeto(METAS_KEY);
-  let metas = Object.fromEntries(Object.entries(METAS_PADRAO).map(([k, padrao]) => {
-    const salva = metasSalvas[k];
-    return [k, { ...padrao, ...(salva && typeof salva === 'object' && !Array.isArray(salva) ? salva : {}) }];
+  // Junta o que está salvo (ou veio de uma cópia) ao padrão; prazo fixo sempre vem do padrão.
+  const montarMetas = (salvas) => Object.fromEntries(Object.entries(METAS_PADRAO).map(([k, padrao]) => {
+    const salva = salvas[k];
+    return [k, { ...padrao, ...(salva && typeof salva === 'object' && !Array.isArray(salva) ? salva : {}),
+      ...(padrao.prazoFixo ? { prazo: padrao.prazo, prazoFixo: true } : {}) }];
   }));
-  // 31/03/2027 era o prazo padrão da qualificação até 26/12/2026; quem o tinha salvo recebe o novo.
-  if (metas.artigo.prazo === '2027-03-31') metas.artigo.prazo = METAS_PADRAO.artigo.prazo;
+  let metas = montarMetas(metasSalvas);
   const salvarRegistros = () => { manuais.sort((a, b) => a.semana.localeCompare(b.semana)); gravar(STORE_KEY, manuais); mesclar(); renderTudo(); };
 
   const escrita = (r) => (+r.pagArtigo || 0) + (+r.pagTese || 0);
@@ -281,8 +303,14 @@
     }
     else if (id === 'tab-inventory' && !inicial) modoAcervo('fontes');
     const pane = document.getElementById(id);
-    const btn = $(`.tab-btn[data-tab="${id}"]`);
     if (!pane) return;
+    if (!pane.classList.contains('tab-pane')) {   // âncora de dentro de uma aba (ex.: #leitura-card-51)
+      const dona = pane.closest('.tab-pane');
+      if (dona && !dona.classList.contains('active')) irPara(dona.id, true);
+      if (dona) pane.scrollIntoView({ block: 'start' });
+      return;
+    }
+    const btn = $(`.tab-btn[data-tab="${id}"]`);
     $$('.tab-btn').forEach((b) => { b.classList.toggle('active', b === btn); b.setAttribute('aria-selected', b === btn); });
     $$('.tab-pane').forEach((p) => p.classList.toggle('active', p.id === id));
     if (!inicial && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
@@ -422,14 +450,16 @@
     });
     return saida;
   }
-  // Cópias antigas, sem cronograma nem foco, continuam valendo.
+  // Cópias antigas, sem cronograma nem foco, continuam valendo. Confere o arquivo inteiro antes de
+  // trocar qualquer dado: um registro ruim não pode deixar metade da cópia aplicada.
+  const semanaValida = (r) => r && typeof r === 'object' && DATA_ISO.test(r.semana);
   function aplicarCopia(j) {
-    if (!j || !Array.isArray(j.registros)) throw new Error('formato');
+    if (!j || !Array.isArray(j.registros) || !j.registros.every(semanaValida)) throw new Error('formato');
     const etapas = Array.isArray(j.cronograma) ? j.cronograma : [];
     if (!etapas.every(etapaValida)) throw new Error('cronograma');
     const partes = [`${j.registros.length} semana(s)`];
     manuais = j.registros;
-    if (j.metas) { metas = Object.assign({}, METAS_PADRAO, j.metas); gravar(METAS_KEY, metas); renderMetasForm(); }
+    if (j.metas) { metas = montarMetas(j.metas); gravar(METAS_KEY, metas); renderMetasForm(); }
     if (j.foco) { gravar(FOCO_KEY, juntarFoco(lerObjeto(FOCO_KEY), j.foco)); partes.push('tempo de foco'); }
     if (etapas.length && confirm(`Trocar o cronograma deste navegador pelo do arquivo (${etapas.length} etapas)?`)) {
       cronograma = etapas; salvarCronograma(); partes.push('cronograma');
@@ -446,7 +476,7 @@
       registros.slice().reverse().map((r) => `<tr><td>${dataBR(r.semana)}</td><td title="${r.derivado ? 'Calculado dos dados do cofre' : ''}${r.auto ? ' · Painel de Estudo (progresso.py)' : ''}${r.manual ? ' · complemento manual' : ''}">${r.derivado ? '📊' : ''}${r.auto ? '🤖' : ''}${r.manual ? '✍️' : ''}</td><td>${fmt(r.paginasLidas)}</td><td>${fmt(r.artigosLidos)}</td><td>${fmt(r.fichamentos)}</td><td>${fmt(r.pagArtigo)}</td><td>${fmt(r.pagTese)}</td><td>${fmt(r.tarefasIot)}</td><td>${fmt(r.horas)}</td><td>${esc(r.obs || '')}</td><td><button class="pn-btn pn-btn-sm" data-edit="${r.semana}" type="button">${r.manual ? 'Editar' : 'Completar'}</button>${r.manual ? ` <button class="pn-btn pn-btn-sm pn-btn-danger" data-del="${r.semana}" type="button">Excluir manual</button>` : ''}</td></tr>`).join('') + '</tbody>' +
       `<caption class="pn-muted" style="caption-side:bottom;text-align:left;padding-top:8px">📊 = calculado dos dados do cofre (fichamentos e leituras) · 🤖 = Painel de Estudo (progresso.py) · ✍️ = complemento manual. Um valor digitado prevalece sobre o automático; horas, IoT e páginas são só manuais.${window.DADOS_PROGRESSO ? ` Painel atualizado em ${dataBR(window.DADOS_PROGRESSO.atualizado.slice(0, 10))}.` : ''}</caption>`;
   }
-  function segundaDe(d) { const x = new Date(d); const dia = (x.getDay() + 6) % 7; x.setDate(x.getDate() - dia); return x.toISOString().slice(0, 10); }
+  function segundaDe(d) { const x = new Date(d); const dia = (x.getDay() + 6) % 7; x.setDate(x.getDate() - dia); return diaLocal(x); }
   function initRegistro() {
     const f = $('#pnForm');
     f.semana.value = segundaDe(hoje());
@@ -486,13 +516,13 @@
       <fieldset class="pn-fieldset"><legend>${esc(m.nome)}</legend>
         <label>Meta total (${m.unidade})<input type="number" min="1" step="1" data-k="${k}" data-f="total" value="${m.total}"></label>
         <label>Já feito antes dos registros<input type="number" min="0" step="0.5" data-k="${k}" data-f="feitoBase" value="${m.feitoBase}"></label>
-        <label>Prazo<input type="date" data-k="${k}" data-f="prazo" value="${m.prazo}"></label>
+        <label>Prazo${m.prazoFixo ? ' (data fixa)' : ''}<input type="date" data-k="${k}" data-f="prazo" value="${m.prazo}"${m.prazoFixo ? ' disabled' : ''}></label>
         ${m.prazoLimite ? `<label>Prazo limite<input type="date" data-k="${k}" data-f="prazoLimite" value="${m.prazoLimite}"></label>` : ''}
         <label style="display:flex; align-items:center; gap:8px; cursor:pointer; margin-top:6px;">
           <input type="checkbox" data-k="${k}" data-f="concluidoManual" ${m.concluidoManual ? 'checked' : ''} style="cursor:pointer; width:auto;">
           <span>Marco concluído</span>
         </label>
-      </fieldset>`).join('') + `<p class="pn-muted pn-span3">Os valores iniciais são apenas exemplos editáveis — ajuste-os à sua realidade e às normas do programa.</p>`;
+      </fieldset>`).join('') + `<p class="pn-muted pn-span3">Os valores iniciais são apenas exemplos editáveis — ajuste-os à sua realidade e às normas do programa. O prazo de 31/05/2027 é fixo.</p>`;
   }
 
   function renderGantt() {
@@ -514,14 +544,16 @@
     while (mIt <= ceDate) { months.push(new Date(mIt)); mIt.setMonth(mIt.getMonth() + 1); }
 
     const todayMs = new Date().setHours(12, 0, 0, 0);
-    const todayL = todayMs >= csDate.getTime() && todayMs <= ceDate.getTime() ? pL(todayMs) : null;
+    // A linha do tempo começa depois da coluna de nomes: a fração vale só para o espaço que sobra.
+    const todayPos = todayMs >= csDate.getTime() && todayMs <= ceDate.getTime()
+      ? ((todayMs - csDate.getTime()) / gTotalMs).toFixed(4) : null;
     const minW = Math.max(680, months.length * 80);
 
     el.innerHTML = `
 <div class="gantt-scroll">
   <div class="gantt-canvas" style="min-width:${minW}px">
     <div class="gantt-head">
-      <div class="gantt-namecol" style="width:200px"></div>
+      <div class="gantt-namecol"></div>
       <div class="gantt-tlcol" style="height:28px">
         ${months.map((m) => `<div class="gantt-mlbl" style="left:${pL(m)}">${MESES[m.getMonth()]} ${m.getFullYear()}</div>`).join('')}
       </div>
@@ -530,10 +562,10 @@
       const ini = gIni(e, i);
       const color = CAT_C[e.cat] || CAT_C.geral;
       return `<div class="gantt-row" data-id="${e.id}">
-        <div class="gantt-namecol" style="width:200px">
+        <div class="gantt-namecol">
           <span class="gantt-dot" style="background:${color}"></span>
           <span class="gantt-lbl" title="${esc(e.nome)}">${esc(e.nome)}</span>
-          <button type="button" class="gantt-delbtn" data-gdel="${e.id}" title="Excluir">×</button>
+          ${e.id === 'crono-6' ? '' : `<button type="button" class="gantt-delbtn" data-gdel="${e.id}" title="Excluir">×</button>`}
         </div>
         <div class="gantt-tlcol">
           ${months.map((m) => `<div class="gantt-gridln" style="left:${pL(m)}"></div>`).join('')}
@@ -546,7 +578,7 @@
         </div>
       </div>`;
     }).join('')}
-    ${todayL ? `<div class="gantt-today" style="left:${todayL}"></div>` : ''}
+    ${todayPos != null ? `<div class="gantt-today" title="Hoje" style="left:calc(var(--gantt-nomes) + (100% - var(--gantt-nomes)) * ${todayPos})"></div>` : ''}
   </div>
 </div>
 <div class="gantt-footer">
@@ -603,6 +635,8 @@
         modal.querySelector('#geNome').value = item.nome;
         modal.querySelector('#geInicio').value = item.inicio || gIni(item, idx);
         modal.querySelector('#gePrazo').value = item.prazo;
+        modal.querySelector('#gePrazo').max = ATE_A_QUALIFICACAO.test(id) ? QUALIFICACAO : '';
+        ['#geInicio', '#gePrazo'].forEach((s) => { modal.querySelector(s).disabled = id === 'crono-6'; });
         modal.querySelector('#geCat').value = item.cat || 'geral';
         modal.querySelector('#geObs').value = item.obs || '';
         modal.removeAttribute('hidden'); modal.classList.add('open');
@@ -622,13 +656,17 @@
         if (!item) return;
         const newIni = modal.querySelector('#geInicio').value;
         const newPrazo = modal.querySelector('#gePrazo').value;
-        if (newIni >= newPrazo) { toast('O início deve ser anterior ao prazo.'); return; }
+        if (!newIni || !newPrazo || newIni > newPrazo) { toast('O início não pode ser depois do prazo.'); return; }   // um dia só vale
+        const recusa = recusaData(id, newIni, newPrazo);
+        if (recusa) { toast(recusa); return; }
         item.nome = modal.querySelector('#geNome').value.trim();
         item.inicio = newIni;
         item.prazo = newPrazo;
         const catEl = modal.querySelector('#geCat');
-        item.cat = catEl.value;
-        item.catNome = catEl.selectedOptions[0]?.textContent || item.cat;
+        if (item.cat !== catEl.value) {   // sem trocar a categoria, a etiqueta da etapa ("Qualificação") fica
+          item.cat = catEl.value;
+          item.catNome = catEl.selectedOptions[0]?.textContent || item.cat;
+        }
         item.obs = modal.querySelector('#geObs').value.trim();
         fecharModal();
         salvarCronograma();
@@ -636,78 +674,85 @@
       });
     }
 
-    // Arrastar barra para mover datas
+    // Arrastar barra para mover datas (mouse e toque usam as mesmas três funções)
     let drag = null;
+    const pegarBarra = (bar, x) => {
+      const item = cronograma.find((e) => e.id === bar.dataset.gedit);
+      if (!item || item.id === 'crono-6') return;   // a data da qualificação é fixa
+      const ini = item.inicio || gIni(item, cronograma.indexOf(item));
+      const tlcol = bar.closest('.gantt-tlcol');
+      drag = { bar, item, origIni: ini, origPrazo: item.prazo, startX: x, tlW: tlcol.getBoundingClientRect().width };
+      bar.classList.add('dragging');
+    };
+    const moverBarra = (x) => {
+      const delta = ((x - drag.startX) / drag.tlW) * gTotalMs;
+      const durMs = gMs(drag.origPrazo) - gMs(drag.origIni);
+      const newIniMs = gMs(drag.origIni) + delta;
+      drag.bar.style.left = ((newIniMs - gCS.getTime()) / gTotalMs * 100).toFixed(2) + '%';
+      drag.previewIni = diaLocal(new Date(newIniMs));
+      drag.previewPrazo = diaLocal(new Date(newIniMs + durMs));
+    };
+    const soltarBarra = () => {
+      const { bar, item, origIni, previewIni, previewPrazo } = drag;
+      drag = null;
+      bar.classList.remove('dragging');
+      const recusa = previewIni ? recusaData(item.id, previewIni, previewPrazo) : '';
+      if (recusa) { toast(recusa); renderGantt(); return; }
+      if (previewIni && previewIni !== origIni) {
+        item.inicio = previewIni;
+        item.prazo = previewPrazo;
+        salvarCronograma();
+        toast('Etapa movida.');
+      }
+    };
     el.addEventListener('mousedown', (ev) => {
       const bar = ev.target.closest('[data-gedit]');
-      if (!bar || !gCS) return;
+      if (!bar || !gCS || ev.button !== 0) return;
       ev.preventDefault();
-      const id = bar.dataset.gedit;
-      const item = cronograma.find((x) => x.id === id);
-      if (!item) return;
-      const ini = item.inicio || gIni(item, cronograma.indexOf(item));
-      const tlcol = bar.closest('.gantt-tlcol');
-      drag = { bar, item, origIni: ini, origPrazo: item.prazo, startX: ev.clientX, tlW: tlcol.getBoundingClientRect().width };
-      bar.classList.add('dragging');
+      pegarBarra(bar, ev.clientX);
     });
-    document.addEventListener('mousemove', (ev) => {
-      if (!drag || !gCS) return;
-      const dx = ev.clientX - drag.startX;
-      const delta = (dx / drag.tlW) * gTotalMs;
-      const durMs = gMs(drag.origPrazo) - gMs(drag.origIni);
-      const newIniMs = gMs(drag.origIni) + delta;
-      drag.bar.style.left = ((newIniMs - gCS.getTime()) / gTotalMs * 100).toFixed(2) + '%';
-      drag.previewIni = new Date(newIniMs).toISOString().slice(0, 10);
-      drag.previewPrazo = new Date(newIniMs + durMs).toISOString().slice(0, 10);
-    });
-    document.addEventListener('mouseup', () => {
-      if (!drag) return;
-      if (drag.previewIni && drag.previewIni !== drag.origIni) {
-        drag.item.inicio = drag.previewIni;
-        drag.item.prazo = drag.previewPrazo;
-        salvarCronograma();
-        toast('Etapa movida.');
-      }
-      drag.bar.classList.remove('dragging');
-      drag = null;
-    });
+    document.addEventListener('mousemove', (ev) => { if (drag && gCS) moverBarra(ev.clientX); });
+    document.addEventListener('mouseup', () => { if (drag) soltarBarra(); });
 
-    // Suporte a toque (mobile)
+    // No celular o dedo que passa pela barra quase sempre está rolando a tela. Só segurar a barra
+    // por um instante a solta para arrastar; antes disso, rolar é rolar e as datas não mudam.
+    const ESPERA_TOQUE = 400, FOLGA_TOQUE = 8;
+    let espera = null, toque = null;
+    const largarEspera = () => { clearTimeout(espera); espera = null; toque = null; };
     el.addEventListener('touchstart', (ev) => {
+      largarEspera();
       const bar = ev.target.closest('[data-gedit]');
-      if (!bar || !gCS) return;
+      if (!bar || !gCS || ev.touches.length !== 1) return;
       const t = ev.touches[0];
-      const id = bar.dataset.gedit;
-      const item = cronograma.find((x) => x.id === id);
-      if (!item) return;
-      const ini = item.inicio || gIni(item, cronograma.indexOf(item));
-      const tlcol = bar.closest('.gantt-tlcol');
-      drag = { bar, item, origIni: ini, origPrazo: item.prazo, startX: t.clientX, tlW: tlcol.getBoundingClientRect().width };
+      toque = { x: t.clientX, y: t.clientY };
+      espera = setTimeout(() => {
+        espera = null;
+        pegarBarra(bar, toque.x);
+        if (drag && navigator.vibrate) navigator.vibrate(15);
+      }, ESPERA_TOQUE);
     }, { passive: true });
-    document.addEventListener('touchmove', (ev) => {
-      if (!drag || !gCS) return;
-      const dx = ev.touches[0].clientX - drag.startX;
-      const delta = (dx / drag.tlW) * gTotalMs;
-      const durMs = gMs(drag.origPrazo) - gMs(drag.origIni);
-      const newIniMs = gMs(drag.origIni) + delta;
-      drag.bar.style.left = ((newIniMs - gCS.getTime()) / gTotalMs * 100).toFixed(2) + '%';
-      drag.previewIni = new Date(newIniMs).toISOString().slice(0, 10);
-      drag.previewPrazo = new Date(newIniMs + durMs).toISOString().slice(0, 10);
-    }, { passive: true });
-    document.addEventListener('touchend', () => {
-      if (!drag) return;
-      if (drag.previewIni && drag.previewIni !== drag.origIni) {
-        drag.item.inicio = drag.previewIni;
-        drag.item.prazo = drag.previewPrazo;
-        salvarCronograma();
-        toast('Etapa movida.');
-      }
-      drag = null;
+    el.addEventListener('touchmove', (ev) => {
+      const t = ev.touches[0];
+      if (drag && gCS) { ev.preventDefault(); moverBarra(t.clientX); return; }
+      if (toque && Math.hypot(t.clientX - toque.x, t.clientY - toque.y) > FOLGA_TOQUE) largarEspera();
+    }, { passive: false });
+    el.addEventListener('touchend', (ev) => {
+      largarEspera();
+      if (!drag) return;                       // toque curto: segue para o clique, que abre a edição
+      ev.preventDefault();
+      soltarBarra();
     });
+    el.addEventListener('touchcancel', () => {
+      largarEspera();
+      if (drag) { drag = null; renderGantt(); }   // o sistema interrompeu o gesto: nada muda
+    });
+    // Segurar a barra não pode abrir o menu do navegador no meio do gesto.
+    el.addEventListener('contextmenu', (ev) => { if (drag || espera) ev.preventDefault(); });
   }
 
   // -------------------------------------------------------- cronograma
   function salvarCronograma() {
+    fixarQualificacao(cronograma);
     gravar(CRONOGRAMA_KEY, cronograma);
     renderCronograma();
     renderGantt();
@@ -749,7 +794,7 @@
         badgePrazo = `<span class="crono-prazo-badge" style="color:#ef4444; border-color:rgba(239,68,68,0.3); background:rgba(239,68,68,0.1);">Atrasado (${dataBR(e.prazo)})</span>`;
       } else {
         const dias = Math.ceil((dPrazo - agora) / (1000 * 60 * 60 * 24));
-        badgePrazo = `<span class="crono-prazo-badge">Prazo: ${dataBR(e.prazo)} (${dias}d)</span>`;
+        badgePrazo = `<span class="crono-prazo-badge">${e.id === 'crono-6' ? 'Data fixa' : 'Prazo'}: ${dataBR(e.prazo)} (${dias}d)</span>`;
       }
 
       return `
@@ -768,7 +813,7 @@
           </div>
           <div class="crono-right">
             ${badgePrazo}
-            <button type="button" class="crono-del-btn" data-action="del" title="Excluir etapa" aria-label="Excluir">🗑</button>
+            ${e.id === 'crono-6' ? '' : '<button type="button" class="crono-del-btn" data-action="del" title="Excluir etapa" aria-label="Excluir">🗑</button>'}
           </div>
         </div>
       `;
@@ -791,7 +836,7 @@
 
         if (btn.dataset.action === 'toggle') {
           item.concluido = !item.concluido;
-          item.dataConclusao = item.concluido ? new Date().toISOString().slice(0, 10) : null;
+          item.dataConclusao = item.concluido ? diaLocal() : null;
           salvarCronograma();
           toast(item.concluido ? `Etapa "${item.nome}" marcada como CONCLUÍDA!` : `Etapa "${item.nome}" marcada como pendente.`);
         } else if (btn.dataset.action === 'del') {
@@ -864,7 +909,6 @@
         };
 
         cronograma.push(nova);
-        cronograma.sort((a, b) => a.prazo.localeCompare(b.prazo));
         salvarCronograma();
         fechaModal();
         form.reset();
@@ -1005,17 +1049,16 @@
   function initPomodoro() {
     const el = $('#pomoTempo'); if (!el) return;
     let resta = 25 * 60, timer = null, modo = 'foco';
-    const hojeK = 'pandora.pomo.' + diaLocal();
-    let ciclos = +ler(hojeK, 0);
+    const hojeK = () => 'pandora.pomo.' + diaLocal();      // a página pode ficar aberta de um dia para o outro
     const pinta = () => {
       el.textContent = String(Math.floor(resta / 60)).padStart(2, '0') + ':' + String(resta % 60).padStart(2, '0');
-      $('#pomoCiclos').textContent = ciclos + ' bloco(s) concluído(s) hoje';
+      $('#pomoCiclos').textContent = +ler(hojeK(), 0) + ' bloco(s) concluído(s) hoje';
     };
     const para = () => { clearInterval(timer); timer = null; $('#pomoIniciar').textContent = 'Continuar'; };
     const tick = () => {
       if (--resta > 0) return pinta();
       para();
-      if (modo === 'foco') { ciclos++; gravar(hojeK, ciclos); toast('Bloco concluído. Faça uma pausa.'); }
+      if (modo === 'foco') { gravar(hojeK(), +ler(hojeK(), 0) + 1); toast('Bloco concluído. Faça uma pausa.'); }
       else toast('Pausa encerrada. Hora de voltar.');
       modo = 'foco'; resta = 25 * 60; $('#pomoIniciar').textContent = 'Iniciar'; pinta();
     };
@@ -1136,7 +1179,7 @@
     const el = $('#pnHoje'); if (!el) return;
     const agora = new Date(), dia = diaLocal(agora);
     const blocos = blocosDeHoje(agora);
-    const qualif = (cronograma.find((e) => e.id === 'crono-6') || {}).prazo || '2027-05-31';
+    const qualif = QUALIFICACAO;
     const faltam = diasAte(qualif);
     const { ativa, proxima, vencidas } = etapaDaVez(dia);
     const foco = focoDoDia(dia), ativo = focoAtivo();
