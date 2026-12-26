@@ -1,11 +1,19 @@
 #!/bin/sh
 set -eu
 
-echo "[acervo] Executando Guardião antes do commit..."
-python painel_local/guardiao_acervo.py --raiz .
-
 # o git exporta GIT_INDEX_FILE/GIT_DIR ao hook; sem isto os testes que criam repositórios temporários escrevem no índice e na config deste repositório
 unset GIT_DIR GIT_INDEX_FILE GIT_WORK_TREE GIT_PREFIX
 
-echo "[acervo] Executando testes de regressão..."
-python -m unittest discover -s tests -p "test_*.py"
+# Iniciado com o Windows, o PATH pode trazer antes o Python da Microsoft Store, sem as bibliotecas
+# do projeto: os testes nem abriam e todo commit do vigia era recusado (11 a 24/12/2026).
+PY=""
+for candidato in python "${LOCALAPPDATA:-}/Programs/Python/Python312/python.exe" python3; do
+  if "$candidato" -c "import flask, numpy, pymupdf, pytest" >/dev/null 2>&1; then PY="$candidato"; break; fi
+done
+if [ -z "$PY" ]; then
+  echo "[acervo] COMMIT RECUSADO: nenhum Python com flask, numpy, pymupdf e pytest foi encontrado."
+  exit 1
+fi
+
+"$PY" scripts/trava_sessao.py commit
+exec "$PY" scripts/conferir_commit.py

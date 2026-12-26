@@ -51,17 +51,31 @@ class TravaSessaoTest(unittest.TestCase):
         shutil.copytree(self.modelo, self.principal)
         self.wt = raiz / "wt"
         self.git(self.principal, "worktree", "add", "-q", "-b", "ramo", str(self.wt))
+        self.cofre = raiz / "cofre"
+        self.cofre.mkdir()
         self.sessoes = raiz / "sessoes"
         self.sessoes.mkdir()
         self.cont = self.principal / "_local" / "continuidade"
 
-    def rodar(self, script, *args, pasta=None, sessao="sessao-a"):
+    def rodar(self, script, *args, pasta=None, sessao="sessao-a", cwd=None, entrada=None):
         env = {k: v for k, v in os.environ.items() if not k.startswith(("GIT_", "CLAUDE"))}
-        env.update(PYTHONIOENCODING="utf-8", PANDORA_SESSOES_CLAUDE=str(self.sessoes))
+        env.update(PYTHONIOENCODING="utf-8", PANDORA_SESSOES_CLAUDE=str(self.sessoes),
+                   PANDORA_COFRE=str(self.cofre))
         if sessao:
             env["CLAUDE_CODE_SESSION_ID"] = sessao
         return subprocess.run([sys.executable, str((pasta or self.wt) / "scripts" / script), *args],
-                              capture_output=True, text=True, encoding="utf-8", env=env)
+                              capture_output=True, text=True, encoding="utf-8", env=env,
+                              cwd=cwd, input=entrada)
+
+    def editar(self, alvo, sessao="sessao-b"):
+        """Resposta do gancho do Claude Code: motivo da recusa, ou vazio se a edição pode seguir."""
+        r = self.rodar("trava_sessao.py", "gancho", pasta=self.principal, sessao=None, entrada=json.dumps(
+            {"session_id": sessao, "cwd": str(self.principal), "tool_input": {"file_path": str(alvo)}}))
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return json.loads(r.stdout)["hookSpecificOutput"]["permissionDecisionReason"] if r.stdout else ""
+
+    def commit(self, pasta, sessao="sessao-b"):
+        return self.rodar("trava_sessao.py", "commit", pasta=self.principal, sessao=sessao, cwd=pasta)
 
     def assumir(self, sessao="sessao-a", *extra, pasta=None):
         return self.rodar("trava_sessao.py", "assumir", "--agente", "Teste", "--tarefa", "lote",
@@ -132,6 +146,44 @@ class TravaSessaoTest(unittest.TestCase):
     def test_sem_identificacao_de_sessao_nao_assume(self):
         self.assertNotEqual(self.assumir(None).returncode, 0)
         self.assertFalse((self.cont / "responsavel.lock").exists())
+
+    # -------- onde a trava vale: gancho do Claude Code e commit
+
+    def test_trava_de_outra_sessao_protege_pasta_principal_e_cofre(self):
+        worktree_da_b = self.principal / ".claude" / "worktrees" / "b"
+        worktree_da_b.mkdir(parents=True)
+        self.assertEqual(self.editar(self.principal / "dados.js"), "")          # sem trava, livre
+        self.assertEqual(self.assumir("sessao-a").returncode, 0)
+        for alvo in (self.principal / "dados.js", "dados.js", self.cofre / "Notas" / "nova.md"):
+            self.assertIn("outra sessão", self.editar(alvo), alvo)
+        for alvo in (worktree_da_b / "dados.js", self.sessoes / "memoria.md", str(self.principal) + "-outro/a.md"):
+            self.assertEqual(self.editar(alvo), "", alvo)
+        self.assertEqual(self.editar(self.principal / "dados.js", "sessao-a"), "")   # a dona edita
+
+        self.assertEqual(self.commit(self.principal).returncode, 1)
+        self.assertEqual(self.commit(self.cofre).returncode, 1)
+        self.assertEqual(self.commit(worktree_da_b).returncode, 0)
+        self.assertEqual(self.commit(self.principal, "sessao-a").returncode, 0)
+        romulo = self.commit(self.principal, None)                              # terminal, painel e vigia
+        self.assertEqual(romulo.returncode, 0)
+        self.assertIn("AVISO", romulo.stdout)
+
+    def test_parada_global_bloqueia_todos_ate_no_worktree(self):
+        self.assertEqual(self.assumir("sessao-a").returncode, 0)
+        (self.cont / "PARAR_TODOS").write_text("", encoding="utf-8")
+        for alvo in (self.principal / "dados.js", self.principal / ".claude/worktrees/b/dados.js", self.cofre / "a.md"):
+            self.assertIn("PARAR_TODOS", self.editar(alvo, "sessao-a"))
+        self.assertEqual(self.editar(self.sessoes / "memoria.md", "sessao-a"), "")
+        self.assertEqual(self.commit(self.principal, "sessao-a").returncode, 1)
+
+    def test_defeito_no_gancho_nao_bloqueia_outros_projetos(self):
+        r = self.rodar("trava_sessao.py", "gancho", entrada="isto não é JSON")
+        self.assertEqual(r.returncode, 1)          # 2 bloquearia a edição
+
+    def test_recusa_mostra_ha_quanto_tempo_a_dona_esta_parada(self):
+        self.outra_sessao(idade_s=5 * 3600)
+        self.assertEqual(self.assumir("sessao-b").returncode, 0)
+        self.assertIn("gravada há 5 h", self.assumir("sessao-a").stdout)
 
     # -------- outra sessão ativa e conteúdo já na main
 

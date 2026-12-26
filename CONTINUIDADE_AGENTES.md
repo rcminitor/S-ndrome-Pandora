@@ -12,8 +12,9 @@ O usuário autorizou investigar a ponte, preparar a continuidade e implementar/t
 um supervisor exclusivamente em simulação (`scripts/SUPERVISOR.md`).
 Também autorizou preparar os adaptadores reais e testar cancelamento com processos
 fictícios (`scripts/ADAPTADORES.md`), sem ativar agentes nem leitura.
-Claude Code e leitura do acervo permanecem bloqueados até pedido explícito posterior.
-Autorização anterior para leitura não supera essa pausa mais recente.
+Execução automática do Claude Code e leitura do acervo só com pedido explícito.
+O que está liberado hoje é o que dizem a última instrução do Romulo e `estado.json`, nessa
+ordem; não repetir aqui o estado atual. Uma autorização antiga não supera pausa mais recente.
 Não iniciar agente, requisição de inferência, extração, OCR ou leitura de PDF com
 base apenas neste protocolo. Não há execução automática ao abrir estes arquivos.
 
@@ -56,8 +57,18 @@ python scripts/trava_sessao.py liberar
 - Tempo decorrido não autoriza remover a trava. Se a sessão dona não existir mais,
   pedir autorização ao Romulo.
 
-A trava só protege quem a consulta: os serviços do painel e o vigia do cofre ainda não
-a consultam.
+A trava reserva a pasta principal do painel e o cofre. O worktree é da sessão que o usa:
+ali dá para editar e fazer commit mesmo com a trava em nome de outra sessão. A parada
+global vale em todos esses lugares. Quem a faz cumprir:
+
+- **Edições do Claude Code** (Edit, Write, NotebookEdit): `trava_sessao.py gancho`, chamado
+  por `~/.claude/settings.json`, recusa a edição. Defeito no gancho avisa e não bloqueia.
+- **Commits do painel e do cofre**: recusados para sessão identificada que não seja a dona.
+  Sem sessão (Romulo no terminal, Painel de Estudo, vigia), só aparece um aviso.
+- **Vigia de fichamentos**: espera a liberação e então fecha o ciclo pendente.
+
+Não cobre comandos de terminal que gravam arquivos, os serviços do painel, o Codex nem o
+Antigravity: esses precisam consultar a trava por conta própria.
 
 Após obter o lock, reler a versão do estado. Salvar arquivos de evidências e o
 registro do artigo antes de avançar a cobertura global. Gravar JSON em arquivo

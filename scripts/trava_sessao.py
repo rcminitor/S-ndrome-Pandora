@@ -10,6 +10,11 @@ Comandos:
   assumir    cria a trava responsavel.lock. Recusa com parada global, trava de outra sessão
              ou outra sessão ativa ainda não conferida.
   liberar    apaga a trava, só se for desta sessão.
+  commit     usado pelos ganchos do Git: recusa o commit de uma sessão que não pode gravar ali.
+  gancho     usado pelo Claude Code antes de editar um arquivo (PreToolUse em ~/.claude/settings.json).
+
+O que a trava protege: a pasta principal do painel e o cofre. Cada worktree é da sessão que o usa e
+continua livre. A parada global (PARAR_TODOS) vale em todos esses lugares.
 
 A trava nunca vence por tempo (ver CONTINUIDADE_AGENTES.md). Se a sessão dona não existir mais,
 só o Romulo autoriza apagar o arquivo.
@@ -47,6 +52,8 @@ RAIZ = Path(__file__).resolve().parents[1]
 PRINCIPAL = raiz_principal(RAIZ)
 CONTROLE = PRINCIPAL / "_local" / "continuidade"
 TRAVA = CONTROLE / "responsavel.lock"
+WORKTREES = PRINCIPAL / ".claude" / "worktrees"
+COFRE = Path(os.environ.get("PANDORA_COFRE") or r"C:\Users\rcmin\OneDrive - IFCE\Síndrome de Pandora")
 
 
 def parado() -> bool:
@@ -69,9 +76,45 @@ def _descrever(dono: dict) -> str:
             f"{dono.get('tarefa') or 'tarefa não informada'} · desde {dono.get('desde_utc') or '?'}")
 
 
+def _dentro(alvo: Path, pasta: Path) -> bool:
+    # normcase: no Windows, C:\\Users e c:\\users são a mesma pasta
+    a, p = (os.path.normcase(os.path.realpath(x)) for x in (alvo, pasta))
+    return a == p or a.startswith(p.rstrip(os.sep) + os.sep)
+
+
+def impedimento(sessao: str, alvo: Path) -> str:
+    """Por que `sessao` não pode gravar em `alvo`. Texto vazio: pode."""
+    no_worktree = _dentro(alvo, WORKTREES) or (RAIZ != PRINCIPAL and _dentro(alvo, RAIZ))
+    if not (no_worktree or _dentro(alvo, PRINCIPAL) or _dentro(alvo, COFRE)):
+        return ""
+    if parado():
+        return ("parada global ativa (PARAR_TODOS). Pare o trabalho; só o Romulo autoriza retomar "
+                "e retirar o marcador.")
+    dono = dono_da_trava()
+    if no_worktree or dono is None or (sessao and dono.get("sessao") == sessao):
+        return ""
+    return (f"a trava é de outra sessão: {_descrever(dono)}. Espere ela liberar ou trabalhe em um "
+            "worktree próprio. Não apague a trava sem autorização do Romulo.")
+
+
+def _ultima_gravacao(sessao: str) -> str:
+    """Ajuda o Romulo a decidir sobre uma trava esquecida. Não libera nada."""
+    if not sessao:
+        return "sessão dona não identificada"
+    marcas = [arq.stat().st_mtime for arq in _pasta_das_conversas().glob(f"*/{sessao}.jsonl")]
+    if not marcas:
+        return "conversa da dona não encontrada no Claude Code (pode ser Codex ou Antigravity)"
+    minutos = int((time.time() - max(marcas)) // 60)
+    return f"conversa da dona gravada há {minutos // 60} h {minutos % 60:02d} min"
+
+
+def _pasta_das_conversas() -> Path:
+    return Path(os.environ.get("PANDORA_SESSOES_CLAUDE") or Path.home() / ".claude" / "projects")
+
+
 def outras_sessoes(sessao: str) -> list[str]:
     """Conversas do Claude Code neste projeto com gravação recente. Não enxerga Codex nem Antigravity."""
-    base = Path(os.environ.get("PANDORA_SESSOES_CLAUDE") or Path.home() / ".claude" / "projects")
+    base = _pasta_das_conversas()
     slug = re.sub(r"[^A-Za-z0-9]", "-", str(PRINCIPAL))
     ativas = []
     for pasta in base.glob(slug + "*"):
@@ -136,6 +179,10 @@ def verificar(sessao: str) -> int:
     print(f"pasta de controle: {CONTROLE}")
     print(f"PARAR_TODOS: {'PRESENTE: pare e não limpe' if parado() else 'ausente'}")
     print(f"trava: {'livre' if dono is None else _descrever(dono) + (' (esta sessão)' if minha else '')}")
+    if dono is not None and not minha:
+        print(f"  {_ultima_gravacao(dono.get('sessao') or '')}")
+        if RAIZ != PRINCIPAL and not parado():
+            print("  neste worktree você pode editar e fazer commit; a pasta principal e o cofre estão reservados")
     print(f"outras sessões do Claude Code ativas: {'; '.join(outras_sessoes(sessao)) or 'nenhuma'}")
     print("Codex e Antigravity só aparecem aqui se tiverem criado a trava.")
     _relatar_copias()
@@ -168,6 +215,7 @@ def assumir(sessao: str, agente: str, tarefa: str, conferida: str = "") -> int:
             print(f"trava já é desta sessão: {_descrever(dono)}")
             return 0
         print(f"RECUSADO: trava de {_descrever(dono)}")
+        print(_ultima_gravacao(dono.get("sessao") or ""))
         print(f"Se essa sessão não existir mais, peça ao Romulo autorização para apagar {TRAVA}")
         return 1
     print(f"trava criada: {_descrever(dados)}")
@@ -187,10 +235,38 @@ def liberar(sessao: str) -> int:
     return 0
 
 
+def commit(sessao: str) -> int:
+    """Gancho do Git, na pasta do commit. Sem sessão (Romulo no terminal, painel, vigia) só avisa."""
+    motivo = impedimento(sessao, Path.cwd())
+    if motivo:
+        print(f"[trava] {'COMMIT RECUSADO' if sessao else 'AVISO'}: {motivo}")
+    return int(bool(motivo and sessao))
+
+
+def gancho() -> int:
+    """PreToolUse do Claude Code: recusa a edição pela resposta em JSON, sempre com código 0.
+
+    Erro inesperado sai com 1, que o Claude Code relata sem bloquear: defeito aqui não pode
+    impedir o trabalho em outros projetos.
+    """
+    dados = json.loads(sys.stdin.buffer.read().decode("utf-8"))
+    entrada = dados.get("tool_input") or {}
+    nome = entrada.get("file_path") or entrada.get("notebook_path")
+    if not nome:
+        return 0
+    motivo = impedimento(dados.get("session_id") or "", Path(dados.get("cwd") or ".") / nome)
+    if motivo:
+        print(json.dumps({"hookSpecificOutput": {      # ASCII: não depende da codificação do terminal
+            "hookEventName": "PreToolUse", "permissionDecision": "deny",
+            "permissionDecisionReason": f"Trava do projeto Síndrome de Pandora: {motivo}"}}))
+    return 0
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
-    for nome in ("verificar", "assumir", "liberar"):
+    sub.add_parser("gancho")
+    for nome in ("verificar", "assumir", "liberar", "commit"):
         s = sub.add_parser(nome)
         s.add_argument("--sessao", default=os.environ.get("CLAUDE_CODE_SESSION_ID", ""),
                        help="identificação da sessão; no Claude Code é automática")
@@ -199,6 +275,10 @@ def main() -> int:
             s.add_argument("--tarefa", required=True)
             s.add_argument("--outra-sessao-conferida", default="", metavar="O_QUE_ELA_FAZ")
     a = p.parse_args()
+    if a.cmd == "gancho":
+        return gancho()
+    if a.cmd == "commit":
+        return commit(a.sessao)
     if a.cmd == "assumir":
         return assumir(a.sessao, a.agente, a.tarefa, a.outra_sessao_conferida)
     return verificar(a.sessao) if a.cmd == "verificar" else liberar(a.sessao)
