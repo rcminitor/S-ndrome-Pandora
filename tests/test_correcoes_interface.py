@@ -50,13 +50,14 @@ class Cronograma(unittest.TestCase):
     const gMs = (iso) => new Date(iso + 'T12:00:00').getTime(), gIni = (e) => e.inicio;
     const gCS = new Date('2026-07-01T12:00:00'), gTotalMs = 100 * 864e5;
     let cronograma = [{id: 'a', nome: 'Etapa', inicio: '2026-07-11', prazo: '2026-07-20'}], salvou = 0, redesenhou = 0;
-    const salvarCronograma = () => { salvou += 1; }, renderGantt = () => { redesenhou += 1; }, toast = () => {}, navigator = {};
+    const salvarCronograma = () => { salvou += 1; }, renderGantt = () => { redesenhou += 1; }, toast = (m) => avisos.push(m), navigator = {};
     const ouvir = (h) => ({addEventListener: (t, f) => { h[t] = f; }}), noEl = {}, naPagina = {};
     const el = ouvir(noEl), document = ouvir(naPagina);
     const barra = {dataset: {gedit: 'a'}, style: {}, classList: {add() {}, remove() {}}, closest: () => ({getBoundingClientRect: () => ({width: 1000})})};
+    const avisos = []; const QUALIFICACAO = '2027-05-31', ATE_A_QUALIFICACAO = /^crono-(q[0-7]a?|2|3)$/;
     let agenda = null; const setTimeout = (f) => { agenda = f; return 1; }, clearTimeout = () => { agenda = null; };
     const ev = (x, y = 0) => ({target: {closest: () => barra}, touches: [{clientX: x, clientY: y}], clientX: x, button: 0, parou: 0, preventDefault() { this.parou += 1; }});
-    """ + trecho("painel.js", "    // Arrastar barra para mover datas", "  }\n\n  // -------------------------------------------------------- cronograma")
+    """ + trecho("painel.js", "  function recusaData(", "  function fixarQualificacao(") + trecho("painel.js", "    // Arrastar barra para mover datas", "  }\n\n  // -------------------------------------------------------- cronograma")
 
     def test_rolar_a_tela_sobre_a_barra_nao_muda_datas(self):
         node(self.BASE + """
@@ -148,6 +149,50 @@ class Acervo(unittest.TestCase):
         self.assertIn("el.replaceWith(el.campoOriginal)", app)
         self.assertIn(".filter-pill[data-filter]", app)
         self.assertIn('id="drawerUndoEditBtn"', (RAIZ / "index.html").read_text(encoding="utf-8"))
+
+
+class DataDaQualificacao(unittest.TestCase):
+    PLANO = (trecho("painel.js", "  const etapa = (id, nome,", "  let cronograma = lerArray(")
+             + "const p = () => JSON.parse(JSON.stringify(CRONOGRAMA_PADRAO)), acha = (l, id) => l.find((e) => e.id === id), datas = (e) => [e.inicio, e.prazo];\n")
+
+    def test_data_salva_diferente_volta_para_31_de_maio(self):
+        node(self.PLANO + """
+        const l = p(); Object.assign(acha(l, 'crono-6'), {inicio: '2027-06-10', prazo: '2027-06-10', concluido: true});
+        Object.assign(acha(l, 'crono-q7'), {inicio: '2027-05-20', prazo: '2027-06-05'});           // passaria da qualificação
+        Object.assign(acha(l, 'crono-q4'), {inicio: '2027-04-20', prazo: '2027-04-24'});           // ajuste dele, dentro do prazo
+        Object.assign(acha(l, 'crono-3'), {prazo: '2027-07-01', obs: 'Meu texto. Fase da tese, depois da qualificação.'});
+        fixarQualificacao(l);
+        assert.deepEqual(datas(acha(l, 'crono-6')), ['2027-05-31', '2027-05-31']); assert.equal(acha(l, 'crono-6').concluido, true);
+        assert.deepEqual(datas(acha(l, 'crono-q7')), ['2027-05-11', '2027-05-28']);
+        assert.deepEqual(datas(acha(l, 'crono-q4')), ['2027-04-20', '2027-04-24']);
+        assert.equal(acha(l, 'crono-3').prazo, '2027-05-31'); assert.equal(acha(l, 'crono-3').obs, 'Meu texto. Fase da tese, com prazo final em 31/05/2027.');
+        assert.deepEqual(datas(acha(fixarQualificacao([]), 'crono-6')), ['2027-05-31', '2027-05-31']);   // cópia sem a etapa
+        """)
+
+    def test_plano_padrao_respeita_a_data_final(self):
+        node(self.PLANO + """
+        assert.deepEqual(fixarQualificacao(p()).map((e) => [e.id, ...datas(e)]).sort(), p().map((e) => [e.id, ...datas(e)]).sort());
+        assert.ok(!p().some((e) => /depois da qualificação/.test(e.obs)));
+        """)
+
+    def test_barra_da_qualificacao_nao_arrasta_e_as_outras_nao_passam_dela(self):
+        node(Cronograma.BASE + """
+        const arrasta = (id, inicio, prazo) => {
+          cronograma[0] = {id, nome: id, inicio, prazo}; barra.dataset.gedit = id;
+          noEl.mousedown(ev(100)); naPagina.mousemove(ev(200)); naPagina.mouseup(); return cronograma[0].prazo;   // 10 dias
+        };
+        assert.equal(arrasta('crono-6', '2027-05-31', '2027-05-31'), '2027-05-31');
+        assert.equal(arrasta('crono-q7', '2027-05-11', '2027-05-28'), '2027-05-28'); assert.match(avisos[0], /31\\/05\\/2027/);
+        assert.equal(salvou, 0); assert.equal(redesenhou, 1);
+        assert.equal(arrasta('crono-q4', '2027-04-19', '2027-04-23'), '2027-05-03'); assert.equal(salvou, 1);
+        """)
+
+    def test_metas_de_31_de_maio_tem_prazo_fixo(self):
+        node(trecho("painel.js", "  const METAS_PADRAO = {", "  // ----")
+             + trecho("painel.js", "  const montarMetas = ", "  let metas = ") + """
+        const m = montarMetas({artigo: {prazo: '2027-03-31', total: 30}, iot: {prazo: '2027-08-01'}, tese: {prazo: '2027-10-15'}});
+        assert.deepEqual([m.artigo.prazo, m.artigo.total, m.iot.prazo, m.tese.prazo], ['2027-05-31', 30, '2027-05-31', '2027-10-15']);
+        """)
 
 
 class DataLocal(unittest.TestCase):
