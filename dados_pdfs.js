@@ -122,6 +122,12 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/Artigo 3 US",
+  "nome": "Akkus 2020 - Bexiga e detrusor em US",
+  "arquivo": "PDF/Artigo 3 US/Akkus 2020 - Bexiga e detrusor em US.pdf",
+  "kb": 1653
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
   "nome": "Alekseev e Bobe 2019 - GaborNet",
   "arquivo": "PDF/Artigo 3 US/Alekseev e Bobe 2019 - GaborNet.pdf",
   "kb": 1138
@@ -389,6 +395,12 @@ window.DADOS_PDFS = [
   "nome": "TransUNet--Rethinking-the-U-Net-architecture-design-for-med_2024_Medical-Ima",
   "arquivo": "PDF/Artigo 3 US/TransUNet--Rethinking-the-U-Net-architecture-design-for-med_2024_Medical-Ima.pdf",
   "kb": 1590
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Ueng 2014 - Filtro de US por estrutura",
+  "arquivo": "PDF/Artigo 3 US/Ueng 2014 - Filtro de US por estrutura.pdf",
+  "kb": 4749
  },
  {
   "pasta": "PDF/Artigo 3 US",

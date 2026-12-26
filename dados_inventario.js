@@ -3738,5 +3738,39 @@ window.DADOS_INVENTARIO = [
         "ano": "2024",
         "titulo": "U-WNO:U-Net-enhanced Wavelet Neural Operator for fetal head segmentation",
         "nucleo": "Núcleo 2"
+    },
+    {
+        "fase": "Artigo 3 — Qualificação",
+        "fichamento": "",
+        "cautelas": "Ainda não fichado: método e resultados não foram lidos.",
+        "codigo": "N175",
+        "grupo": "Bexiga / Adrenais em US ou TC — processamento/segmentação ultrassonográfica (Artigo 3 / Qualificação)",
+        "tipoEstudo": "NÃO CONFIRMADO",
+        "procedencia": "✔️ confirmada na fonte — título, autores, periódico, ano, volume, artigo e DOI conferidos na p. 1 do PDF; o fascículo (`n. 15`) vem do Crossref, consultado em 26/12/2026.",
+        "porQueLer": "Pelo título: segmentação automática da bexiga e medida da espessura da parede (detrusor) em ultrassom transabdominal, o mesmo tipo de medida do Artigo 3.",
+        "comoUsar": "NÃO CONFIRMADO — definir após a leitura do PDF.",
+        "arquivo": "PDF/Artigo 3 US/Akkus 2020 - Bexiga e detrusor em US.pdf",
+        "referencia": "AKKUS, Zeynettin et al. Fully Automated Segmentation of Bladder Sac and Measurement of Detrusor Wall Thickness from Transabdominal Ultrasound Images. Sensors, v. 20, n. 15, art. 4175, 2020. DOI: 10.3390/s20154175.",
+        "status": "arquivo obtido",
+        "ano": "2020",
+        "titulo": "Fully Automated Segmentation of Bladder Sac and Measurement of Detrusor Wall Thickness from Transabdominal Ultrasound Images",
+        "nucleo": "Núcleo 2"
+    },
+    {
+        "fase": "Artigo 3 — Qualificação",
+        "fichamento": "",
+        "cautelas": "Ainda não fichado: método e resultados não foram lidos.",
+        "codigo": "N176",
+        "grupo": "Física de US / Despeckling / Priors — processamento/segmentação ultrassonográfica (Artigo 3 / Qualificação)",
+        "tipoEstudo": "NÃO CONFIRMADO",
+        "procedencia": "✔️ confirmada na fonte — título, autores, periódico, volume, identificador do artigo e ano conferidos na p. 1 do PDF.",
+        "porQueLer": "Filtragem de imagem de ultrassom guiada pela estrutura, contra o ruído speckle (pelo título e pela abertura do resumo); assunto ligado à peça ATSB da WMA-Net.",
+        "comoUsar": "NÃO CONFIRMADO — definir após a leitura do PDF.",
+        "arquivo": "PDF/Artigo 3 US/Ueng 2014 - Filtro de US por estrutura.pdf",
+        "referencia": "UENG, Shyh-Kuang; YEN, Cho-Li; CHEN, Guan-Zhi. Ultrasound Image Enhancement Using Structure-Based Filtering. Computational and Mathematical Methods in Medicine, v. 2014, art. 758439, 2014. DOI: 10.1155/2014/758439.",
+        "status": "arquivo obtido",
+        "ano": "2014",
+        "titulo": "Ultrasound Image Enhancement Using Structure-Based Filtering",
+        "nucleo": "Núcleo 2"
     }
 ];
