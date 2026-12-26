@@ -17,6 +17,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "painel_local"))
 from registro import Registro, SITE, faixa_paginas
 from cofre import Cofre, estado_leitura, status_da_marcacao
+from falhas import vigiar
 
 
 def funcoes_servidor():
@@ -29,7 +30,7 @@ def funcoes_servidor():
     def abortar(codigo):
         raise RuntimeError(f"abort {codigo}")
     ns = dict(Path=Path, shutil=shutil, hashlib=hashlib, TRAVA_SECAO=threading.Lock(), abort=abortar, estado_leitura=estado_leitura,
-              jsonify=lambda d: d, request=Mock(), PROG=Mock(), REG=Mock(), atualizar_fila=Mock())
+              jsonify=lambda d: d, request=Mock(), PROG=Mock(), REG=Mock(), atualizar_fila=Mock(), vigiar=vigiar)
     exec(compile(ast.Module(body=funcoes, type_ignores=[]), "servidor_isolado", "exec"), ns)
     return ns
 

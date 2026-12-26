@@ -79,6 +79,10 @@ textarea#editor { width: 100%; min-height: calc(100vh - 250px); resize: vertical
 .euli { border: 1px solid var(--ok); border-radius: 10px; padding: 12px; margin: 8px 0; display: grid; gap: 8px; font-size: .88rem; }
 .euli textarea { width: 100%; min-height: 60px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: var(--bg); color: var(--ink); font: inherit; }
 .site-ok { color: var(--ok); }
+#aviso .falhas { margin-top: 4px; }
+#aviso .falhas ul { margin: 4px 0 0; padding-left: 18px; }
+#falha { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); width: max-content; max-width: min(92vw, 640px); z-index: 50; display: flex; gap: 12px; align-items: center; padding: 10px 14px; background: var(--card); color: var(--bad); border: 1px solid var(--bad); border-radius: var(--radius); }
+#falha[hidden] { display: none; }
 .rev-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 8px; }
 .rev-kpis div { border: 1px solid var(--line); border-radius: 10px; padding: 8px; text-align: center; display: grid; }
 .rev-kpis b { font-size: 1.5rem; font-variant-numeric: tabular-nums; }
@@ -132,6 +136,7 @@ body.embed main { padding: 12px 4px; }
   <a class="btn" href="/notebooklm" target="_blank" rel="noopener">NotebookLM</a>
   <span id="aviso"></span>
 </header>
+<div id="falha" role="alert" hidden><span id="falhaTxt"></span><button class="btn" id="falhaFechar" type="button">Fechar</button></div>
 
 <main>
   <!-- LEITURA (Para ler / Lidos / Acervo usam o mesmo layout) -->
@@ -280,12 +285,19 @@ const $ = (s) => document.querySelector(s);
 if (new URLSearchParams(location.search).has('embed')) document.body.classList.add('embed');
 const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const api = async (url, corpo) => {
-  const r = await fetch(url, corpo ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) } : {});
+  let r;
+  try { r = await fetch(url, corpo ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) } : {}); }
+  catch (e) { throw new Error('o painel não respondeu; confira se ele está ligado'); }
   const ct = r.headers.get('content-type') || '';
   const d = ct.includes('json') ? await r.json() : await r.text();
-  if (!r.ok) throw Object.assign(new Error((d && d.erro) || r.statusText), { conflito: !!(d && d.conflito) });
+  if (!r.ok) throw Object.assign(new Error((d && d.erro) || `o painel respondeu com erro ${r.status}`), { conflito: !!(d && d.conflito) });
   return d;
 };
+
+// Nenhuma falha passa calada: o que a ação não tratou aparece na faixa do pé da página.
+function avisarFalha(msg) { $('#falhaTxt').textContent = '⚠ ' + msg; $('#falha').hidden = false; }
+$('#falhaFechar').onclick = () => { $('#falha').hidden = true; };
+window.addEventListener('unhandledrejection', (e) => avisarFalha('Não foi concluído: ' + ((e.reason && e.reason.message) || e.reason)));
 
 let estado = {}, aba = 'ler', atual = null, secao = null, historico = [], sujo = false;
 let versaoSecao = '', salvando = Promise.resolve(true);
@@ -340,7 +352,14 @@ async function carregar() {
     : st.enviando ? '↑ enviando registro ao site…'
     : st.ok === false ? `⚠ registro não subiu para o site: ${esc(st.erro)} <button class="btn" id="bRepub" type="button">Tentar de novo</button>`
     : st.ok ? `<span class="site-ok">✓ site atualizado às ${dataBR(st.quando).slice(-5)}</span>` : '';
-  if ($('#bBackup')) $('#bBackup').onclick = async () => { $('#bBackup').disabled = true; await api('/api/backup', {}); carregar(); };
+  const fs = [...(estado.falhas || [])], rs = estado.resumo || {};
+  if (rs.ultimo_erro) fs.push({ tarefa: 'E-mail do resumo semanal', quando: rs.quando_erro, erro: rs.ultimo_erro });
+  if (fs.length) $('#aviso').insertAdjacentHTML('beforeend', `<details class="falhas"><summary>⚠ ${fs.length} tarefa(s) do painel com falha</summary><ul>${
+    fs.map((f) => `<li><b>${esc(f.tarefa)}</b> (${dataBR(f.quando)}): ${esc(f.erro)}</li>`).join('')}</ul></details>`);
+  if ($('#bBackup')) $('#bBackup').onclick = async () => {
+    $('#bBackup').disabled = true;
+    try { await api('/api/backup', {}); } finally { await carregar(); }
+  };
   if ($('#bRepub')) $('#bRepub').onclick = async () => { await api('/api/publicar', {}); setTimeout(carregar, 4000); };
   if (aba === 'tese') listarSecoes(); else listar();
 }
@@ -623,7 +642,8 @@ function citacaoAbnt(f, p) {
 async function carregarGuiaArtigo(id) {
   const box = $('#guiaArtigo'); if (!box) return;
   let d;
-  try { d = await api('/api/leitura/guia?id=' + encodeURIComponent(id)); } catch (e) { return; }
+  try { d = await api('/api/leitura/guia?id=' + encodeURIComponent(id)); }
+  catch (e) { box.hidden = false; box.innerHTML = `<h3>Guia de leitura</h3><p class="dica">Não consegui carregar o guia: ${esc(e.message)}.</p>`; return; }
   if ($('#guiaArtigo') !== box) return;                       // já abriu outro artigo
   if (!d.ficha) { box.hidden = false; box.innerHTML = '<h3>Guia de leitura</h3><p class="dica">Este PDF não está no guia de leitura.</p>'; return; }
   const f = d.ficha, T = d.temas || {}, D = d.destinos || {};
@@ -677,10 +697,17 @@ async function carregarMateriais(id) {
 async function ler() {
   $('#bLer').disabled = true;
   $('#job').hidden = false;
-  const job = await api('/api/analisar', { id: atual.id, profundidade: +$('#oProf').value, sem_triagem_ia: $('#oSemIA').checked });
+  let job;
+  try { job = await api('/api/analisar', { id: atual.id, profundidade: +$('#oProf').value, sem_triagem_ia: $('#oSemIA').checked }); }
+  catch (e) { $('#jobSt').textContent = `A leitura não começou: ${e.message}.`; $('#bLer').disabled = false; return; }
   const nome = job.arquivo;
   const tick = async () => {
-    const j = await api('/api/job/' + job.id);
+    let j;
+    try { j = await api('/api/job/' + job.id); }
+    catch (e) {
+      if ($('#jobSt')) $('#jobSt').textContent = `Perdi o acompanhamento: ${e.message}. A leitura pode ter continuado; recarregue a página antes de pedir outra.`;
+      return;
+    }
     $('#jobSt').textContent = j.status === 'rodando' ? (job.reutilizado ? 'Este artigo já está em análise. Acompanhando a leitura em andamento, sem iniciar outra.' : 'O agente está lendo… (pode levar alguns minutos)') : j.status === 'ok' ? 'Concluído.' : 'Terminou com erro — veja o registro abaixo.';
     $('#jobLog').textContent = j.log.join('\n');
     $('#jobLog').scrollTop = 1e9;
@@ -714,7 +741,7 @@ async function semanaTese() {
     $('#stSemana').innerHTML = s
       ? `📈 Esta semana: <b>${s.pagTese}</b> pág. da tese · <b>${s.pagArtigo}</b> pág. do artigo · ${s.conversas} conversa(s) com o orientador — vai para o Registro Semanal do site sozinho.`
       : '📈 Esta semana ainda sem páginas novas. Seções cujo nome começa com "Artigo" contam para a qualificação.';
-  } catch (e) {}
+  } catch (e) { $('#stSemana').textContent = `Não consegui ler o progresso da semana: ${e.message}.`; }
 }
 // Um salvamento por vez: o segundo Ctrl+S já parte da versão que o primeiro gravou.
 function salvar() { return (salvando = salvando.then(gravarSecao)); }
@@ -965,7 +992,8 @@ async function carregarBaseLocal() {
 $('#blAbrirPasta').onclick = async () => { try { await api('/api/base_local/abrir_pasta', {}); } catch (e) { alert(e.message); } };
 $('#blIndexar').onclick = async () => {
   $('#blStatus').textContent = 'Iniciando sincronização e indexação…';
-  await api('/api/base_local/indexar', {});
+  try { await api('/api/base_local/indexar', {}); }
+  catch (e) { $('#blStatus').textContent = `A indexação não começou: ${e.message}.`; return; }
   setTimeout(carregarBaseLocal, 1500);
 };
 $('#blSalvarPrompt').onclick = async () => {

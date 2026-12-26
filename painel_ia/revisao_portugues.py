@@ -170,15 +170,15 @@ def montar_prompt_modelo(texto: str) -> tuple[str, str]:
     return PROMPT_SISTEMA_MODELO, f"Texto:\n\"\"\"\n{texto.strip()}\n\"\"\""
 
 
-def ler_resposta_modelo(resposta: str) -> list[dict]:
-    """Extrai a lista JSON da resposta do modelo; resposta fora do formato vira lista vazia."""
+def ler_resposta_modelo(resposta: str) -> list[dict] | None:
+    """Extrai a lista JSON da resposta do modelo; None = veio fora do formato (não é o mesmo que nenhuma correção)."""
     m = re.search(r"\[.*\]", resposta or "", re.DOTALL)
     if not m:
-        return []
+        return None
     try:
         dados = json.loads(m.group(0))
     except json.JSONDecodeError:
-        return []
+        return None
     return [d for d in dados if isinstance(d, dict) and isinstance(d.get("original"), str)
             and isinstance(d.get("correcao"), str) and not tem_chines(d["original"], d["correcao"])]
 

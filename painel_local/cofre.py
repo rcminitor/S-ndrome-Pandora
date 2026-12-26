@@ -29,6 +29,8 @@ import unicodedata
 from datetime import date, datetime
 from pathlib import Path
 
+from falhas import anotar
+
 TRAVA = threading.Lock()
 
 # ordem de avanço — o painel nunca volta um status para trás
@@ -139,15 +141,18 @@ class Cofre:
         marca = (len(arqs), max((p.stat().st_mtime for p in arqs), default=0))
         if self._cache and self._cache[0] == marca:
             return self._cache[1]
-        notas = []
+        notas, ilegiveis = [], []
         for arq in arqs:
             try:
                 d = self._ler_fonte(arq)
             except Exception:
+                ilegiveis.append(arq.name)
                 continue
             if d:
                 notas.append(d)
-        self._cache = (marca, notas)
+        anotar("Notas de Fontes", f"não consegui ler {len(ilegiveis)} nota(s), que ficaram fora das listas: "
+                                  + ", ".join(ilegiveis[:5]) if ilegiveis else "")
+        self._cache = None if ilegiveis else (marca, notas)     # com nota ilegível, tenta de novo na próxima
         return notas
 
     def fontes_por_pdf(self) -> dict[str, dict]:

@@ -48,6 +48,8 @@ sys.path.insert(0, str(AGENTES))
 import orientador  # noqa: E402  (lê o mesmo .env de agentes_crewai)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from cofre import Cofre, estado_leitura  # noqa: E402
+import falhas  # noqa: E402
+from falhas import vigiar  # noqa: E402
 from registro import COFRE_ST, SITE, Registro  # noqa: E402
 from revisao import Revisao  # noqa: E402
 from progresso import Progresso  # noqa: E402
@@ -107,11 +109,10 @@ def atualizar_fila() -> None:
     """Recalcula (em segundo plano) o que é derivado do cofre: a Fila de leitura, a Matriz de
     síntese e a Rastreabilidade da escrita. Não copia PDFs: o guia de leitura aponta para o acervo."""
     def rodar():
-        for tarefa in (FILA.escrever_obsidian, RAST.escrever_obsidian):
-            try:
-                tarefa()
-            except Exception:
-                pass
+        with vigiar("Fila de leitura"):
+            FILA.escrever_obsidian()
+        with vigiar("Matriz de síntese e rastreabilidade"):
+            RAST.escrever_obsidian()
     threading.Thread(target=rodar, daemon=True).start()
 
 
@@ -126,25 +127,19 @@ def rotinas() -> None:
     time.sleep(90)                                  # deixa o painel e o OneDrive assentarem
     while True:
         if COFRE_OBJ.ativo:
-            try:
+            with vigiar("Backup do cofre"):
                 if BACKUP.precisa(24 * 15):
                     BACKUP.fazer("quinzenal")
-            except Exception:
-                pass
-            try:
+            with vigiar("Resumo semanal"):
                 if RESUMO.precisa():
                     RESUMO.rodar()
-            except Exception:
-                pass
         time.sleep(3600)
 
 
 if __name__ == "__main__":
     threading.Thread(target=rotinas, daemon=True).start()
-try:
+with vigiar("Contagem de palavras"):
     PROG.fotografar()                       # conta também o que foi escrito direto no Obsidian
-except Exception:
-    pass
 
 app = Flask(__name__, static_folder=None)
 app.config["MAX_CONTENT_LENGTH"] = 100 * 1024 * 1024
@@ -577,6 +572,7 @@ def estado():
         "site": SITE,
         "cofre": {**COFRE_ST, "ativo": COFRE_OBJ.ativo},
         "backup": BACKUP.status(),
+        "falhas": falhas.listar(),
         "resumo": {"email": RESUMO.email_configurado, **{k: v for k, v in RESUMO._status().items() if k != "nota"}},
     })
 
@@ -1023,12 +1019,11 @@ def salvar_secao():
         tmp.write_text(d["texto"], encoding="utf-8")
         tmp.replace(p)
         versao = versao_de(p)
-    try:
+    with vigiar("Contagem de palavras"):
         PROG.fotografar()
+    with vigiar("Envio do registro ao site"):
         atualizar_fila()                         # fonte citada no texto e ainda não lida sobe na fila
         REG.publicar_depois("escrita da tese")
-    except Exception:
-        pass
     return jsonify({"ok": True, "nome": p.stem, "versao": versao})
 
 
@@ -1061,10 +1056,8 @@ def salvar_fichamento():
     arquivo_dest = pasta_fich / nome_arq
     with arquivo_dest.open("x", encoding="utf-8") as arquivo:
         arquivo.write(texto)
-    try:
+    with vigiar("Arquivo do site dados_fichamentos.js"):
         FICH.escrever_site()
-    except Exception:
-        pass
     return jsonify({"ok": True, "arquivo": arquivo_dest.name})
 
 
@@ -1077,10 +1070,8 @@ def conversar():
     try:
         alertas = ""
         if d.get("modo") in ("revisar", "questionar", "avaliar"):
-            try:
+            with vigiar("Conferência das citações para o orientador"):
                 alertas = RAST.alertas_em_texto(RAST.conferir_secao(secao_path(d["secao"]).stem))
-            except Exception:
-                pass
         resp, tok = orientador.responder(d.get("texto") or texto, d.get("historico", []), d.get("modo", "debater"),
                                          alertas=alertas)
     except Exception as e:                                   # mostra o erro na página em vez de travar

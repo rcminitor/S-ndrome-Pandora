@@ -21,6 +21,8 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
+from falhas import anotar
+
 INTERVALOS = [1, 3, 7, 21, 60]          # dias até a próxima revisão, por degrau
 FIRME = 3                               # degrau a partir do qual o cartão conta como firme
 TRAVA = threading.Lock()
@@ -54,7 +56,10 @@ class Revisao:
             try:
                 return json.loads(self.arq.read_text(encoding="utf-8"))
             except Exception:
-                self.arq.replace(self.arq.with_suffix(".json.bak"))
+                copia = self.arq.with_suffix(".json.bak")
+                self.arq.replace(copia)
+                anotar("Cartões de revisão", "o arquivo estava ilegível e o painel recomeçou sem cartões; "
+                                             f"guardei a cópia {copia.name} na pasta Leitura")
         return []
 
     def _salvar(self, cartoes: list[dict]) -> None:

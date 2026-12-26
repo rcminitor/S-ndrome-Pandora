@@ -15,6 +15,7 @@ from flask import Flask, abort, jsonify, request
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "painel_local"))
 from acesso_remoto import endereco_remoto, origens_remotas  # noqa: E402
+from falhas import vigiar  # noqa: E402
 
 CELULAR = "meu-pc.minha-rede.ts.net"
 ESTRANHO = {"Origin": "https://site-qualquer.example"}
@@ -33,7 +34,7 @@ def painel_de_teste(pasta: Path, remoto: str = ""):
     ns = dict(app=app, request=request, jsonify=jsonify, abort=abort, Path=Path, hashlib=hashlib, threading=threading,
               TESE=pasta, COFRE=pasta, RAIZ=pasta, BASE=pasta, codigos_ativos=lambda *a: {"14", "200"},
               REMOTO=remoto, origens_remotas=origens_remotas, _encerrar_porta=Mock(return_value=True),
-              PROG=Mock(), REG=Mock(), FICH=Mock(), atualizar_fila=Mock())
+              PROG=Mock(), REG=Mock(), FICH=Mock(), atualizar_fila=Mock(), vigiar=vigiar)
     exec(compile(ast.Module(body=corpo, type_ignores=[]), "servidor_isolado", "exec"), ns)
     return app.test_client()
 

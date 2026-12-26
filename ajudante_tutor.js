@@ -66,7 +66,7 @@
   function salvarComentariosMapa(mapa) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(mapa));
-    } catch (e) { /* modo privado */ }
+    } catch (e) { window.pandoraNaoGravou?.(); }
   }
 
   function chaveArtigo(art) {

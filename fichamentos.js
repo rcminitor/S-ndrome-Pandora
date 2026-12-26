@@ -387,32 +387,21 @@ ${artigo.cautelas && artigo.cautelas !== 'NÃO CONFIRMADO' ? artigo.cautelas : '
     }
 
     if (btnSalvar && textarea) {
-      btnSalvar.onclick = async () => {
+      btnSalvar.onclick = () => {
         if (!editorCodigoAtual) return;
-        const texto = textarea.value;
-        localStorage.setItem('pandora_fich_' + editorCodigoAtual, texto);
-
-        if (statusEl) {
-          statusEl.textContent = '● Salvo localmente!';
-          statusEl.style.color = 'var(--accent)';
-        }
-
-        // Tentar enviar para o servidor local Python (se estiver em execução na porta 8765)
         try {
-          const resp = await fetch('/api/fichamento', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              codigo: editorCodigoAtual,
-              arquivo: editorArquivoAtual,
-              texto: texto
-            })
-          });
-          if (resp.ok) {
-            if (statusEl) statusEl.textContent = '✅ Salvo no cofre e no navegador!';
+          localStorage.setItem('pandora_fich_' + editorCodigoAtual, textarea.value);
+        } catch (e) {
+          if (statusEl) {
+            statusEl.textContent = '⚠ NÃO salvo: o navegador recusou (sem espaço ou em modo privado). Use "Baixar .md" para não perder o texto.';
+            statusEl.style.color = '#b91c1c';
           }
-        } catch (_) {
-          // Servidor local não ativo (ex: rodando no GitHub Pages) — salvamento local garantido
+          return;
+        }
+        // O fichamento oficial é a nota do cofre, que se edita no Obsidian; aqui fica só um rascunho.
+        if (statusEl) {
+          statusEl.textContent = '● Salvo só neste navegador. O cofre não mudou: para valer lá, use "Baixar .md" ou edite no Obsidian.';
+          statusEl.style.color = 'var(--accent)';
         }
 
         // Atualizar lista e drawer
@@ -423,7 +412,7 @@ ${artigo.cautelas && artigo.cautelas !== 'NÃO CONFIRMADO' ? artigo.cautelas : '
         }
 
         const oldBtn = btnSalvar.textContent;
-        btnSalvar.textContent = '✓ Fichamento Salvo!';
+        btnSalvar.textContent = '✓ Salvo no navegador';
         setTimeout(() => { btnSalvar.textContent = oldBtn; }, 2000);
       };
     }

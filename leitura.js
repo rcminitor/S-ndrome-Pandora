@@ -82,9 +82,9 @@
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
 
-  function avisar(msg) {
+  function avisar(msg, ms) {
     if (typeof window.pandoraToast === 'function') {
-      window.pandoraToast(msg);
+      window.pandoraToast(msg, ms);
     } else {
       console.info('[Leitura]', msg);
     }
@@ -128,7 +128,7 @@
     };
     try {
       localStorage.setItem(chaveStorage(item), JSON.stringify(limpo));
-    } catch (e) { /* modo privado */ }
+    } catch (e) { window.pandoraNaoGravou?.(); }
   }
 
   function exportarProgressoJson() {
@@ -596,6 +596,7 @@
     } catch (e) {
       marcasCofre = null;
     }
+    if (!marcasCofre) avisar('Não consegui ler as suas marcações no cofre. A lista mostra as últimas publicadas no site.', 9000);
   }
 
   // Uma vez só: o que ele marcou antes no navegador (Lido/Lendo) vai para o cofre,

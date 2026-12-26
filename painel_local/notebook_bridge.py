@@ -12,6 +12,8 @@ from uuid import UUID, uuid4
 
 from flask import Blueprint, current_app, jsonify, request, send_file
 
+from falhas import vigiar
+
 bp = Blueprint("notebooklm", __name__)
 PERFIS = {"pro": "pandora-pro", "plus": "pandora-plus"}
 TRAVAS = {conta: threading.Lock() for conta in PERFIS}
@@ -68,11 +70,9 @@ def importar_material(conta, caderno, material, artigo=None):
         (tmp / "registro.json").write_text(json.dumps(registro, ensure_ascii=False, indent=2), encoding="utf-8")
         tmp.rename(destino)
         if tipo in ("report", "audio"):
-            try:
+            with vigiar("Material do NotebookLM na base local"):
                 from base_local import disparar_sync_background
                 disparar_sync_background(pasta_historico().parent.parent)
-            except Exception:
-                pass
         return registro
     finally:
         if tmp.exists():

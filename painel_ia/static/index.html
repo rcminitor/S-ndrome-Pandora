@@ -986,13 +986,27 @@
       pBox.classList.remove('hidden');
     }
 
-    function mostrarToast(msg) {
+    function mostrarToast(msg, ms = 2600) {
       const el = document.getElementById('toast');
       if (!el) return;
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      toastTimer = setTimeout(() => el.classList.remove('show'), ms);
+    }
+
+    // Nenhuma falha passa calada: o que a ação não tratou aparece aqui, por mais tempo que um aviso comum.
+    function avisarFalha(msg) { mostrarToast('⚠ ' + msg, 9000); }
+    window.addEventListener('unhandledrejection', e => avisarFalha('Não foi concluído: ' + ((e.reason && e.reason.message) || e.reason)));
+
+    async function pedirJson(url, opcoes) {
+      let resp;
+      try { resp = await fetch(url, opcoes); }
+      catch (e) { throw new Error('o Painel IA não respondeu; confira se ele está ligado'); }
+      const data = await resp.json().catch(() => null);
+      if (!resp.ok) throw new Error((data && typeof data.detail === 'string' && data.detail) || `o Painel IA respondeu com erro ${resp.status}`);
+      if (data === null) throw new Error('não entendi a resposta do Painel IA');
+      return data;
     }
 
     function aplicarTemaSalvo() {
@@ -1285,13 +1299,12 @@
 
     async function carregarCapitulos() {
       try {
-        const r = await fetch('/tese/capitulos');
-        const d = await r.json();
+        const d = await pedirJson('/tese/capitulos');
         const sel = document.getElementById('selCapitulo');
         capitulosTese = d.capitulos;
         sel.replaceChildren(new Option('Nenhum capítulo selecionado', ''),
           ...d.capitulos.map(c => new Option(`${c.titulo} (${c.palavras} palavras)`, c.arquivo)));
-      } catch (e) {}
+      } catch (e) { avisarFalha('Não consegui listar os capítulos: ' + e.message); }
     }
 
     async function carregarRoteiroCapitulo() {
@@ -1300,17 +1313,14 @@
       document.getElementById('origemCapitulo').textContent = cap && cap.status.startsWith('Overleaf') ? cap.status : '';
       document.getElementById('rotuloParagrafo').classList.add('hidden');
       if (!nome) return;
-      const r = await fetch('/tese/capitulo/' + encodeURIComponent(nome));
-      const d = await r.json();
+      const d = await pedirJson('/tese/capitulo/' + encodeURIComponent(nome));
       if (document.getElementById('selCapitulo').value !== nome) return;   // trocou de capítulo enquanto carregava
-      if (r.ok) {
-        paragrafosCapitulo = d.conteudo.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').split(/\r?\n\s*\r?\n/)
-          .map(p => p.trim()).filter(p => p && !p.startsWith('#') && p !== '---');
-        document.getElementById('selParagrafo').replaceChildren(new Option('Escolha o parágrafo', ''),
-          ...paragrafosCapitulo.map((p, i) => new Option(`${i + 1}. ${p.length > 70 ? p.slice(0, 70) + '…' : p}`, i)));
-        document.getElementById('rotuloParagrafo').classList.toggle('hidden', !paragrafosCapitulo.length);
-      }
-      if (r.ok && !document.getElementById('rascunhoTese').value.trim()) {
+      paragrafosCapitulo = d.conteudo.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '').split(/\r?\n\s*\r?\n/)
+        .map(p => p.trim()).filter(p => p && !p.startsWith('#') && p !== '---');
+      document.getElementById('selParagrafo').replaceChildren(new Option('Escolha o parágrafo', ''),
+        ...paragrafosCapitulo.map((p, i) => new Option(`${i + 1}. ${p.length > 70 ? p.slice(0, 70) + '…' : p}`, i)));
+      document.getElementById('rotuloParagrafo').classList.toggle('hidden', !paragrafosCapitulo.length);
+      if (!document.getElementById('rascunhoTese').value.trim()) {
         document.getElementById('rascunhoTese').placeholder = 'Capítulo selecionado (' + d.arquivo + '). Escreva seu parágrafo aqui...';
       }
     }
@@ -1327,8 +1337,8 @@
     }
 
     async function atualizarIndice() {
-      await fetch('/indexar', { method: 'POST' });
-      mostrarToast('Atualizando biblioteca...');
+      const d = await pedirJson('/indexar', { method: 'POST' });
+      mostrarToast(d.iniciado ? 'Atualizando biblioteca...' : d.mensagem);
       carregarStatus();
     }
 
@@ -1343,14 +1353,10 @@
       const top_k = parseInt(document.getElementById('topK').value, 10);
 
       document.getElementById('resultados').innerHTML = '<div class="card">Procurando nos seus artigos...</div>';
-      const resp = await fetch('/buscar', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ pergunta, top_k, categoria })
-      });
-      const data = await resp.json();
-      if (!resp.ok) {
-        document.getElementById('resultados').innerHTML = `<div class="card err">${escapeHtml(data.detail || 'Erro na busca.')}</div>`;
+      let data;
+      try { data = await postJson('/buscar', { pergunta, top_k, categoria }); }
+      catch (e) {
+        document.getElementById('resultados').innerHTML = `<div class="card err">A busca falhou: ${escapeHtml(e.message)}</div>`;
         return;
       }
 
@@ -1487,6 +1493,7 @@
         const decoder = new TextDecoder('utf-8');
         let buffer = '';
         let acumulado = '';
+        let terminou = false;
         while (true) {
           const { value, done } = await reader.read();
           if (done) break;
@@ -1507,13 +1514,20 @@
               acumulado += dados.texto || '';
               out.textContent = acumulado;
             } else if (evento === 'done') {
+              terminou = true;
               out.textContent = dados.resposta || acumulado;
               modEl.textContent = 'Concluído';
             } else if (evento === 'error') {
-              out.textContent = 'Erro: ' + (dados.detail || 'Falha ao gerar resumo.');
-              modEl.textContent = '';
+              terminou = true;
+              const erro = 'Erro: ' + (dados.detail || 'Falha ao gerar resumo.');
+              out.textContent = acumulado ? `⚠ RESPOSTA INCOMPLETA. ${erro}\n\n${acumulado}` : erro;
+              modEl.textContent = acumulado ? 'Incompleta' : '';
             }
           }
+        }
+        if (!terminou) {
+          out.textContent = '⚠ RESPOSTA INCOMPLETA. A ligação com o Painel IA caiu antes do fim. Peça de novo.\n\n' + acumulado;
+          modEl.textContent = 'Incompleta';
         }
       } catch (e) {
         out.textContent = 'Erro de conexão: ' + e.message;
@@ -1538,14 +1552,10 @@
       const ideia = document.getElementById('ideiaParagrafo').value.trim() || document.getElementById('rascunhoTese').value.trim();
       if (!ideia) return mostrarToast('Escreva um texto ou ideia antes de buscar artigos de apoio.');
       document.getElementById('dossieLista').innerHTML = 'Buscando artigos e fichamentos relacionados...';
-      const resp = await fetch('/tese/dossie', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ideia_paragrafo: ideia, top_k: 6 })
-      });
-      const data = await resp.json();
-      if (!resp.ok) {
-        document.getElementById('dossieLista').innerHTML = `<span class="err">${escapeHtml(data.detail || 'Erro na busca.')}</span>`;
+      let data;
+      try { data = await postJson('/tese/dossie', { ideia_paragrafo: ideia, top_k: 6 }); }
+      catch (e) {
+        document.getElementById('dossieLista').innerHTML = `<span class="err">A busca falhou: ${escapeHtml(e.message)}</span>`;
         return;
       }
       dossieAtual = data.evidencias;
@@ -1553,24 +1563,21 @@
       renderizarDossie();
 
       if (document.getElementById('chkTraduzir').checked) {
+        let semTraducao = 0;
         for (const t of dossieAtual) {
           try {
-            const trResp = await fetch('/traduzir', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ trechos: [t] })
-            });
-            if (!trResp.ok) continue;
-            const trData = await trResp.json();
+            const trData = await postJson('/traduzir', { trechos: [t] });
             const novo = trData.traducoes[0];
-            if (novo && !novo.startsWith('[Erro ao traduzir') && novo !== t.texto) {
+            if (!novo || novo.startsWith('[Erro ao traduzir')) { semTraducao += 1; continue; }
+            if (novo !== t.texto) {
               t.texto_original = t.texto;
               t.texto = novo;
               t.alertas = (trData.alertas || [])[0] || [];
               renderizarDossie();
             }
-          } catch (e) {}
+          } catch (e) { semTraducao += 1; }
         }
+        if (semTraducao) avisarFalha(`${semTraducao} trecho(s) não foram traduzidos e ficaram no idioma original.`);
       }
     }
 
@@ -1630,8 +1637,7 @@
 
     async function carregarSessoesTutor(selecionarId) {
       try {
-        const r = await fetch('/tese/sessoes');
-        const d = await r.json();
+        const d = await pedirJson('/tese/sessoes');
         const sel = document.getElementById('selSessaoTutor');
         const atual = selecionarId !== undefined ? selecionarId : sessaoAtualId;
         sel.innerHTML = '<option value="">Nova conversa (salva automaticamente)</option>';
@@ -1642,7 +1648,7 @@
           sel.appendChild(opt);
         });
         if (atual) sel.value = String(atual);
-      } catch (e) {}
+      } catch (e) { avisarFalha('Não consegui listar as conversas salvas: ' + e.message); }
     }
 
     function renderizarHistoricoSessao(turnos) {
@@ -1673,9 +1679,7 @@
         return;
       }
       try {
-        const r = await fetch(`/tese/sessoes/${encodeURIComponent(val)}`);
-        if (!r.ok) return;
-        const s = await r.json();
+        const s = await pedirJson(`/tese/sessoes/${encodeURIComponent(val)}`);
         sessaoAtualId = s.id;
         if (s.modo) {
           document.getElementById('selModoTutor').value = s.modo;
@@ -1698,7 +1702,7 @@
             avaliacao: ult.avaliacao_tutor || '',
           });
         }
-      } catch (e) {}
+      } catch (e) { avisarFalha('Não consegui abrir esta conversa: ' + e.message); }
     }
 
     async function novaSessaoTutor() {
@@ -1749,6 +1753,9 @@
           || `<div class="tutor-sec-body">${escapeHtml(acumulado || 'Escrevendo orientações...')}</div>`);
       };
 
+      const mostrarIncompleta = motivo => mostrarTutor({ ...metaAtual, avaliacao: acumulado,
+        avisos: [`RESPOSTA INCOMPLETA, não a use como parecer final. ${motivo} Peça de novo.`, ...((metaAtual || {}).avisos || [])] });
+
       try {
         const resp = await fetch('/tese/pre-banca/stream', {
           method: 'POST',
@@ -1792,24 +1799,27 @@
               recebeuDone = true;
               mostrarTutor(dados);
             } else if (evento === 'error') {
-              out.textContent = 'Erro: ' + (dados.detail || 'Falha durante a resposta.');
+              const erro = dados.detail || 'Falha durante a resposta.';
+              if (acumulado) mostrarIncompleta(erro); else out.textContent = 'Erro: ' + erro;
               return false;
             }
           }
         }
-        if (!recebeuDone && acumulado) {
-          mostrarTutor({ ...metaAtual, avaliacao: acumulado });
+        if (!recebeuDone) {
+          mostrarIncompleta('A ligação com o Painel IA caiu antes do fim.');
+          return false;
         }
         await carregarSessoesTutor(sessaoAtualId);
         if (sessaoAtualId) {
           try {
             const rs = await fetch(`/tese/sessoes/${sessaoAtualId}`);
             if (rs.ok) renderizarHistoricoSessao((await rs.json()).turnos || []);
-          } catch (e) {}
+          } catch (e) { avisarFalha('A resposta chegou, mas não consegui atualizar o histórico da conversa.'); }
         }
         return true;
       } catch (e) {
-        out.textContent = 'Não foi possível falar com o Tutor agora: ' + e.message;
+        if (acumulado) mostrarIncompleta(e.message);
+        else out.textContent = 'Não foi possível falar com o Tutor agora: ' + e.message;
         return false;
       } finally {
         btnRev.disabled = false;
@@ -1883,8 +1893,13 @@
     async function rodarAuditoria() {
       document.getElementById('auditoriaSaida').innerHTML = 'Verificando capítulos...';
       document.getElementById('abntSaida').innerHTML = 'Montando referências ABNT...';
-      const resp = await fetch('/tese/auditoria');
-      const d = await resp.json();
+      let d;
+      try { d = await pedirJson('/tese/auditoria'); }
+      catch (e) {
+        document.getElementById('auditoriaSaida').textContent = 'A verificação falhou: ' + e.message;
+        document.getElementById('abntSaida').textContent = 'As referências não foram montadas.';
+        return;
+      }
       abntProntasCache = d.abnt_prontas;
 
       document.getElementById('auditoriaSaida').innerHTML =
@@ -1909,8 +1924,7 @@
     }
 
     async function carregarPonteIoT() {
-      const resp = await fetch('/tese/ponte-iot');
-      const d = await resp.json();
+      const d = await pedirJson('/tese/ponte-iot');
       document.getElementById('ponteSaida').innerHTML = `
         <div style="margin-bottom:10px;"><strong>Artigos tecnológicos no acervo:</strong>
           <ul>${d.artigos_tecnologicos.map(a => `<li><strong>#${a.codigo}</strong> (${a.ano}) ${a.procedencia} — ${escapeHtml(a.titulo)}</li>`).join('')}</ul>
@@ -1933,8 +1947,7 @@
 
     async function carregarFichamentos() {
       try {
-        const r = await fetch('/fichamentos');
-        const d = await r.json();
+        const d = await pedirJson('/fichamentos');
         const sel = document.getElementById('selFichamento');
         d.fichamentos.forEach(n => {
           const o = document.createElement('option');
@@ -1942,14 +1955,11 @@
           o.textContent = n.replace(/\.md$/, '');
           sel.appendChild(o);
         });
-      } catch (e) {}
+      } catch (e) { avisarFalha('Não consegui listar os fichamentos: ' + e.message); }
     }
 
-    async function postJson(url, corpo) {
-      const resp = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
-      const data = await resp.json();
-      if (!resp.ok) throw new Error(data.detail || resp.statusText);
-      return data;
+    function postJson(url, corpo) {
+      return pedirJson(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
     }
 
     async function conferirFichamento() {
@@ -2000,7 +2010,7 @@
         try {
           await navigator.clipboard.writeText(ultimoDossieFichamento);
           mostrarToast('Pacote pronto e copiado! Cole na outra IA.');
-        } catch (e) {}
+        } catch (e) { avisarFalha('Pacote pronto, mas o navegador não deixou copiar. Use o botão de copiar.'); }
       } catch (e) {
         ultimoDossieFichamento = '';
         saida.textContent = 'Erro: ' + e.message;

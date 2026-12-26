@@ -13,11 +13,11 @@ try { lidos = JSON.parse(localStorage.getItem(LIDOS_KEY)) || {}; } catch (e) {}
 try { edits = JSON.parse(localStorage.getItem(EDITS_KEY)) || {}; } catch (e) {}
 
 function saveLidos() {
-  try { localStorage.setItem(LIDOS_KEY, JSON.stringify(lidos)); } catch (e) {}
+  try { localStorage.setItem(LIDOS_KEY, JSON.stringify(lidos)); } catch (e) { window.pandoraNaoGravou?.(); }
 }
 
 function saveEdits() {
-  try { localStorage.setItem(EDITS_KEY, JSON.stringify(edits)); } catch (e) {}
+  try { localStorage.setItem(EDITS_KEY, JSON.stringify(edits)); } catch (e) { window.pandoraNaoGravou?.(); }
 }
 
 function getAuthorizedPdfPaths() {

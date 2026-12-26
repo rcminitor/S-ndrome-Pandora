@@ -145,7 +145,7 @@
     const v = ler(key, {});
     return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
   }
-  function gravar(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { /* modo privado */ } }
+  function gravar(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { naoGravou(); } }
 
   // Semanas: derivadas dos dados do cofre + automáticas (dados_progresso.js) + complemento manual.
   // Fichamentos e artigos lidos são calculados dos dados_fichamentos.js e dados_leituras.js.
@@ -867,10 +867,14 @@
   }
 
   // -------------------------------------------------------------- toast
-  function toast(msg) {
+  function toast(msg, ms = 2600) {
     let t = $('#pnToast');
     if (!t) { t = Object.assign(document.createElement('div'), { id: 'pnToast', className: 'pn-toast' }); t.setAttribute('role', 'status'); document.body.appendChild(t); }
-    t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600);
+    t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), ms);
+  }
+  // Navegador cheio ou em modo privado: o que foi digitado some ao fechar a página, e o Romulo precisa saber.
+  function naoGravou() {
+    toast('⚠ Não gravei: o navegador recusou (sem espaço ou em modo privado). Isto se perde ao fechar a página.', 9000);
   }
 
   function renderIotCusto() {
@@ -906,6 +910,7 @@
   window.cofreUrl = cofreUrl;
   window.painelLocalLigado = painelLocalLigado;
   window.pandoraToast = toast;
+  window.pandoraNaoGravou = naoGravou;
   function linkPublico(caminho, nome) {
     const alvo = String(caminho || '').replace(/\\/g, '/');
     const item = (window.DADOS_INVENTARIO || []).find((a) => String(a.arquivo || '').replace(/\\/g, '/') === alvo);

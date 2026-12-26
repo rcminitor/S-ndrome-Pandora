@@ -27,6 +27,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from contar_escrita import ler_overleaf, rascunho
+from falhas import anotar
 
 
 def segunda(d: date) -> date:
@@ -67,7 +68,9 @@ class Progresso:
                 return hist
         except (UnicodeDecodeError, json.JSONDecodeError):
             pass
-        self.arq.replace(self.arq.with_name(f"{self.arq.name}.ilegivel-{datetime.now():%Y%m%d-%H%M%S}"))
+        copia = self.arq.with_name(f"{self.arq.name}.ilegivel-{datetime.now():%Y%m%d-%H%M%S}")
+        self.arq.replace(copia)
+        anotar("Histórico de palavras", f"o arquivo estava ilegível e a contagem recomeçou do zero; guardei a cópia {copia.name}")
         return {}
 
     def escrita(self) -> dict:

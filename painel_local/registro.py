@@ -23,6 +23,7 @@ from datetime import datetime
 from pathlib import Path
 
 from cofre import estado_leitura
+from falhas import anotar, vigiar
 
 TRAVA = threading.Lock()
 TRAVA_SITE = threading.Lock()
@@ -74,7 +75,10 @@ class Registro:
             try:
                 return json.loads(self.arq.read_text(encoding="utf-8"))
             except Exception:
-                shutil.copy2(self.arq, self.arq.with_suffix(".json.bak"))   # nunca perde o antigo
+                copia = self.arq.with_suffix(".json.bak")
+                shutil.copy2(self.arq, copia)                               # nunca perde o antigo
+                anotar("Registro de leituras", "o arquivo com as suas marcações estava ilegível e o painel recomeçou vazio; "
+                                               f"guardei a cópia {copia.name} na pasta Leitura")
         return {}
 
     def _salvar(self, reg: dict) -> None:
@@ -296,11 +300,9 @@ class Registro:
         return mudou
 
     def escrever_site(self) -> None:
-        for _, escrever in self.extras:
-            try:
+        for nome, escrever in self.extras:
+            with vigiar(f"Arquivo do site {nome}"):
                 escrever()
-            except Exception:
-                pass
         self.sincronizar_inventario_site()
         self.site_js.write_text(
             "// Gerado pelo Painel de Estudo (painel_local/registro.py). Só títulos, datas e contagens.\n"

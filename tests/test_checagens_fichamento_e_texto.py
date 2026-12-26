@@ -146,7 +146,8 @@ class RevisaoPortugues(unittest.TestCase):
         self.assertEqual(len(r["recusadas"]), 2)
 
     def test_resposta_do_modelo_fora_do_formato(self):
-        self.assertEqual(rp.ler_resposta_modelo("não sei"), [])
+        self.assertIsNone(rp.ler_resposta_modelo("não sei"))
+        self.assertEqual(rp.ler_resposta_modelo("[]"), [])
         self.assertEqual(len(rp.ler_resposta_modelo('ok [{"original": "a", "correcao": "b"}]')), 1)
 
 

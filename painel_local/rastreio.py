@@ -38,6 +38,7 @@ from pathlib import Path
 
 from cofre import ORDEM, TRAVA, nivel
 from contar_escrita import secoes_da_tese
+from falhas import vigiar
 
 LIDO = ORDEM.index("leitura concluida")
 FICHADO = ORDEM.index("fichamento concluido")
@@ -279,15 +280,13 @@ class Rastreio:
                      "Para editar, mude o fichamento — esta tabela é refeita.*\n\n" + "\n".join(tab)
                      + "\n\nEspelho para Excel: `Leitura\\matriz_de_sintese.csv`.")
         self._escrever(self.cofre.notas / "Matriz de síntese.md", "Matriz de síntese", matriz_md)
-        try:
+        with vigiar("Planilha matriz_de_sintese.csv (feche-a no Excel)"):
             self.csv.parent.mkdir(parents=True, exist_ok=True)
             with self.csv.open("w", encoding="utf-8-sig", newline="") as fh:        # utf-8-sig: Excel abre com acento
                 w = csv.writer(fh, delimiter=";")
                 w.writerow(["Código"] + cols)
                 for l in linhas:
                     w.writerow([l["Código"]] + [l[c] for c in cols])
-        except PermissionError:
-            pass                                                                     # CSV aberto no Excel
 
         # --- rastreabilidade
         todos = [p for ps in por_secao.values() for p in ps]

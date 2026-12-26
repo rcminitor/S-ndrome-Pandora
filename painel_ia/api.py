@@ -539,12 +539,16 @@ def estudar_stream(req: EstudarReq):
                             obj = json.loads(linha)
                         except json.JSONDecodeError:
                             continue
+                        if obj.get("error"):              # o Ollama avisa a falha no meio do fluxo com HTTP 200
+                            raise RuntimeError(obj["error"])
                         pedaco = limpador.limpar((obj.get("message") or {}).get("content", ""))
                         if pedaco:
                             partes.append(pedaco)
                             yield _sse("chunk", {"texto": pedaco})
                         if obj.get("done"):
                             break
+                    else:
+                        raise RuntimeError("a resposta foi interrompida antes do fim")
             tutor_prompt.registrar_uso(VAULT_DIR, acao=f"Estudo ({req.modo})", resultado="Apoio à leitura do acervo",
                                        modelo=info["llm_modelo"], palavras=len(req.pergunta.split()))
             yield _sse("done", {"modelo": info["llm_modelo"], "resposta": "".join(partes)})
@@ -558,8 +562,11 @@ def estudar_stream(req: EstudarReq):
     )
 
 
-def _buscar_trechos_do_artigo(arquivo: str, codigo: str, titulo: str, foco: str, top_k: int = 4) -> list[dict]:
-    """Busca trechos do PDF/fichamento do artigo no índice local; usa busca semântica quando há foco."""
+def _buscar_trechos_do_artigo(arquivo: str, codigo: str, titulo: str, foco: str, top_k: int = 4,
+                              falhas: list[str] | None = None) -> list[dict]:
+    """Busca trechos do PDF/fichamento do artigo no índice local; usa busca semântica quando há foco.
+    O que falhar na busca entra em `falhas`, para a resposta avisar."""
+    falhas = [] if falhas is None else falhas
     if not DB_PATH.exists():
         return []
     nome_arq = Path(arquivo).name.lower() if arquivo else ""
@@ -599,7 +606,8 @@ def _buscar_trechos_do_artigo(arquivo: str, codigo: str, titulo: str, foco: str,
         try:
             busca = _executar_busca(consulta, max(1, min(top_k, 4)), None)
             return busca.get("resultados", [])
-        except Exception:
+        except Exception as exc:
+            falhas.append(f"A busca no acervo falhou ({exc}); a resposta não tem trechos do artigo como apoio.")
             return []
 
     k = max(1, min(top_k, len(rows), 4))
@@ -611,7 +619,8 @@ def _buscar_trechos_do_artigo(arquivo: str, codigo: str, titulo: str, foco: str,
             scores = matriz @ q_emb
             top_idx = np.argsort(scores)[::-1][:k]
             selecionados = [rows[int(i)] for i in top_idx]
-        except Exception:
+        except Exception as exc:
+            falhas.append(f"A busca pelo foco falhou ({exc}); usei os primeiros trechos do artigo, que podem não tratar do foco.")
             selecionados = rows[:k]
 
     return [
@@ -632,7 +641,8 @@ def api_ajudante_estudo(req: AjudanteEstudoReq):
     if not (req.titulo.strip() or req.arquivo.strip() or req.codigo.strip()):
         raise HTTPException(status_code=400, detail="Selecione um artigo antes de consultar o Ajudante do Tutor.")
 
-    trechos = _buscar_trechos_do_artigo(req.arquivo, req.codigo, req.titulo, req.foco, req.top_k)
+    falhas_busca: list[str] = []
+    trechos = _buscar_trechos_do_artigo(req.arquivo, req.codigo, req.titulo, req.foco, req.top_k, falhas_busca)
 
     try:
         prompt_sistema, prompt_usuario, avisos = tutor_prompt.montar_prompt_ajudante_tutor(
@@ -645,6 +655,7 @@ def api_ajudante_estudo(req: AjudanteEstudoReq):
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
+    avisos.extend(falhas_busca)
 
     registro = {
         "vault_dir": VAULT_DIR,
@@ -1204,6 +1215,8 @@ def api_pre_banca_stream(req: PreBancaReq):
                             obj = json.loads(linha)
                         except json.JSONDecodeError:
                             continue
+                        if obj.get("error"):              # o Ollama avisa a falha no meio do fluxo com HTTP 200
+                            raise RuntimeError(obj["error"])
                         pedaco = limpador.limpar((obj.get("message") or {}).get("content", ""))
                         if pedaco:
                             partes.append(pedaco)
@@ -1211,6 +1224,8 @@ def api_pre_banca_stream(req: PreBancaReq):
                         if obj.get("done"):
                             done_reason = obj.get("done_reason") or ""
                             break
+                    else:
+                        raise RuntimeError("a resposta foi interrompida antes do fim")
                 if tutor_prompt.usa_leitura_argumento(prep["modo"]):
                     argumento = _leitura_argumento(info, prep)
                     if argumento:
@@ -1454,7 +1469,7 @@ def api_validar_correcao_fichamento_ia(req: ValidarCorrecaoFichamentoReq):
     }
 
 
-def _propostas_do_modelo(texto: str) -> tuple[list[dict], str]:
+def _propostas_do_modelo(texto: str) -> tuple[list[dict] | None, str]:
     info = detectar_modelos_ollama()
     if not info["ollama_online"]:
         raise HTTPException(status_code=503, detail="Ollama não está respondendo; use só as regras fixas.")
@@ -1491,6 +1506,10 @@ def api_portugues(req: PortuguesReq):
                                    resultado="Correções pontuais propostas; o aluno decide",
                                    modelo=modelo, capitulo=req.arquivo, palavras=len(texto.split()))
     resultado = revisao_portugues.revisar(texto, propostas)
+    relatorio = revisao_portugues.relatorio(resultado)
+    if req.usar_modelo and propostas is None:
+        relatorio = ("⚠ O modelo não devolveu a lista de correções. O que está abaixo vem só das regras fixas; "
+                     "tente a revisão completa de novo.\n\n") + relatorio
     return {
         "modelo": modelo,
         "correcoes": resultado["correcoes"],
@@ -1498,7 +1517,7 @@ def api_portugues(req: PortuguesReq):
         "recusadas": resultado["recusadas"],
         "caracteres_antes": resultado["caracteres_antes"],
         "caracteres_depois": resultado["caracteres_depois"],
-        "relatorio": revisao_portugues.relatorio(resultado),
+        "relatorio": relatorio,
     }
 
 
