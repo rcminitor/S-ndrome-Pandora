@@ -737,7 +737,9 @@ async function semanaTese() {
   try {
     const d = await api('/api/progresso');
     const seg = new Date(); seg.setDate(seg.getDate() - ((seg.getDay() + 6) % 7));
-    const s = d.semana && d.semana.semana === seg.toISOString().slice(0, 10) ? d.semana : null;
+    // data daqui, e não a de Greenwich: depois das 21h em Fortaleza lá já é o dia seguinte
+    const segunda = `${seg.getFullYear()}-${String(seg.getMonth() + 1).padStart(2, '0')}-${String(seg.getDate()).padStart(2, '0')}`;
+    const s = d.semana && d.semana.semana === segunda ? d.semana : null;
     $('#stSemana').innerHTML = s
       ? `📈 Esta semana: <b>${s.pagTese}</b> pág. da tese · <b>${s.pagArtigo}</b> pág. do artigo · ${s.conversas} conversa(s) com o orientador — vai para o Registro Semanal do site sozinho.`
       : '📈 Esta semana ainda sem páginas novas. Seções cujo nome começa com "Artigo" contam para a qualificação.';

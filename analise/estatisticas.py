@@ -3,8 +3,8 @@ Estatísticas do acervo — Síndrome de Pandora
 ============================================
 
 Lê o inventário do site (dados_inventario.js), calcula estatísticas descritivas
-e dois testes de hipótese, e grava dados_estatisticas.js, que a aba
-"Estatísticas" do index.html desenha.
+e dois testes de hipótese, e grava dados_estatisticas.js. O site não tem mais a
+aba "Estatísticas": o arquivo serve para consulta.
 
 Uso (na raiz do repositório):
     pip install pandas scipy
@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 from datetime import date
 from pathlib import Path
 
@@ -31,21 +32,30 @@ SAIDA = RAIZ / "dados_estatisticas.js"
 
 
 # ----------------------------------------------------------------- leitura
+def simples(valor) -> str:
+    """Sem acento e em minúsculas: o cofre já escreveu "Nucleo 1" e hoje escreve "Núcleo 1"."""
+    return unicodedata.normalize("NFKD", str(valor or "")).encode("ascii", "ignore").decode().lower().strip()
+
+
+def etapa(status) -> str:
+    """Aceita a observação entre parênteses, como "fichamento concluído (pp. 1–20 de 20 lidas)"."""
+    s = simples(status)
+    if s.startswith("fichamento concluido"):
+        return "Fichado"
+    if s.startswith(("arquivo obtido", "fichamento parcial")):
+        return "Arquivo obtido"
+    return "Não obtido" if s == "ainda nao obtido" else "Outro"
+
+
 def carregar_inventario() -> pd.DataFrame:
     texto = ENTRADA.read_text(encoding="utf-8-sig")
     inicio, fim = texto.index("["), texto.rindex("]") + 1
     df = pd.DataFrame(json.loads(texto[inicio:fim]))
-    df["nucleo_curto"] = df["nucleo"].str.extract(r"Nucleo (\d)")[0].map(
+    df["nucleo_curto"] = df["nucleo"].map(simples).str.extract(r"nucleo (\d)")[0].map(
         {"1": "Núcleo 1", "2": "Núcleo 2"}
     )
     df["ano_num"] = pd.to_numeric(df["ano"], errors="coerce")
-    df["etapa"] = df["status"].map(
-        {
-            "ainda nao obtido": "Não obtido",
-            "arquivo obtido": "Arquivo obtido",
-            "fichamento concluido": "Fichado",
-        }
-    ).fillna("Outro")
+    df["etapa"] = df["status"].map(etapa)
     df["procedencia_cat"] = df["procedencia"].map(classificar_procedencia)
     return df
 
@@ -182,7 +192,7 @@ def main() -> None:
         "procedencia": contagem(
             df["procedencia_cat"], ["Confirmada", "Parcial", "A conferir", "Sem procedência"]
         ),
-        "fase": contagem(df["fase"], ["Ler primeiro", "Ler depois", "Ler com cautela"]),
+        "fase": contagem(df["fase"], sorted(df["fase"].dropna().unique())),
         "anos": anos_por_nucleo(df),
         "resumo_ano": resumo_ano(df),
         "testes": [teste_mann_whitney(df), teste_qui_quadrado(df)],

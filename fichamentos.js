@@ -57,7 +57,7 @@
             codigo: cod,
             titulo: tit,
             arquivo: `${cod} — Fichamento — ${tit.replace(/[\\/:*?"<>|]/g, '')}.md`,
-            data: new Date().toISOString().slice(0, 10),
+            data: diaLocal(),
             paginas: '',
             nucleo: rawMd.includes('nucleo/1') ? '1' : (rawMd.includes('nucleo/2') ? '2' : ''),
             md: rawMd,
@@ -177,14 +177,21 @@
     }, 150);
   }
 
+  // Data daqui, e não a de Greenwich: depois das 21h em Fortaleza lá já é o dia seguinte.
+  function diaLocal(d = new Date()) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
   // Gera template padrão para um artigo
   function gerarTemplateFichamento(artigo) {
     const hoje = new Date();
-    const hojeISO = hoje.toISOString().slice(0, 10);
+    const hojeISO = diaLocal(hoje);
     const hojeBR = hoje.toLocaleDateString('pt-BR');
     const cod = artigo.codigo || '00';
     const tit = artigo.titulo || 'Título do Artigo';
-    const nucleoTag = artigo.nucleo && artigo.nucleo.includes('1') ? 'nucleo/1' : 'nucleo/2';
+    // Fonte da metodologia ou ainda sem núcleo não recebe a etiqueta de nenhum dos dois.
+    const nucleo = /^n[uú]cleo ([12])\b/i.exec(artigo.nucleo || '');
+    const nucleoTag = nucleo ? `\n  - nucleo/${nucleo[1]}` : '';
     const ref = artigo.referencia && artigo.referencia !== 'NAO CONFIRMADO' ? artigo.referencia : '[Inserir referência ABNT conferida]';
 
     return `---
@@ -194,8 +201,7 @@ fonte: "${tit}"
 data_do_fichamento: ${hojeISO}
 paginas_lidas: ""
 tags:
-  - fichamento
-  - ${nucleoTag}
+  - fichamento${nucleoTag}
 ---
 
 # Fichamento — ${tit}
@@ -407,9 +413,9 @@ ${artigo.cautelas && artigo.cautelas !== 'NÃO CONFIRMADO' ? artigo.cautelas : '
         // Atualizar lista e drawer
         renderIndice();
         if (window.renderArticles) window.renderArticles();
-        if (window.drawerArticle && String(window.drawerArticle.codigo) === String(editorCodigoAtual)) {
-          if (window.renderDrawerView) window.renderDrawerView(window.drawerArticle);
-        }
+        // drawerArticle é um "let" do app.js: existe na página, mas não em window.
+        const aberta = typeof drawerArticle !== 'undefined' ? drawerArticle : null;
+        if (aberta && String(aberta.codigo) === String(editorCodigoAtual) && window.renderDrawerView) window.renderDrawerView(aberta);
 
         const oldBtn = btnSalvar.textContent;
         btnSalvar.textContent = '✓ Salvo no navegador';

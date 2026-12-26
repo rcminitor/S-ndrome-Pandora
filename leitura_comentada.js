@@ -199,5 +199,10 @@
 
   const badge = document.getElementById('comentadaCount');
   if (badge) badge.textContent = String(ITENS.length);
-  render();
+
+  // São quase 200 artigos com tabelas: só desenha quando a pessoa abre este botão do Estudo.
+  let desenhado = false;
+  const desenhar = () => { if (!desenhado) { desenhado = true; render(); } };
+  document.addEventListener('pandora:estudo-ver', (e) => { if (e.detail === 'comentada') desenhar(); });
+  if (!box.closest('[hidden]')) desenhar();
 })();

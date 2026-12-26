@@ -54,6 +54,14 @@ window.PANDORA_ACERVO = {
   fichamentos: getActiveFichamentos,
 };
 
+// Aceita as variações reais do cofre: com acento e com observação entre parênteses,
+// como "fichamento concluído (pp. 795–809 lidas)".
+function isKnownStatus(status) {
+  const valor = normalizeForMatch(status).trim();
+  return ['fichamento concluido', 'fichamento parcial', 'utilizado no texto', 'arquivo obtido', 'ainda nao obtido', 'nao iniciado']
+    .some(base => valor === base || valor.startsWith(base + ' ('));
+}
+
 function getMergedData() {
   return getActiveInventoryData().map(item => {
     const edit = edits[item.codigo];
@@ -63,8 +71,7 @@ function getMergedData() {
     // deslocados (por exemplo, uma cautela no lugar do status e texto de
     // conferência no campo de arquivo). Não deixe esse estado local obsoleto
     // ocultar os dados corretos que vieram do inventário.
-    const validStatuses = ['fichamento concluido', 'arquivo obtido', 'ainda nao obtido', 'nao iniciado'];
-    const hasInvalidStatus = edit.status && !validStatuses.includes(String(edit.status).toLowerCase());
+    const hasInvalidStatus = edit.status && edit.status !== item.status && !isKnownStatus(edit.status);
     const hasUnexpectedFileEdit = Object.prototype.hasOwnProperty.call(edit, 'arquivo');
 
     if (hasInvalidStatus || hasUnexpectedFileEdit) return item;
@@ -337,11 +344,11 @@ function initInventory() {
   updateKpis(data);
 
   const searchInput = document.getElementById('searchInput');
-  const filterPills = document.querySelectorAll('.filter-pill');
+  const filterPills = document.querySelectorAll('.filter-pill[data-filter]');   // as outras abas têm os seus próprios filtros
 
   if (searchInput) {
     searchInput.addEventListener('input', (e) => {
-      currentSearch = e.target.value.toLowerCase().trim();
+      currentSearch = e.target.value;
       renderArticles();
     });
   }
@@ -383,6 +390,17 @@ function updateKpis(data) {
   }
 }
 
+// Busca sem diferença de acento nem de maiúsculas; todas as palavras precisam aparecer.
+// "#51" procura só o código.
+function matchesSearch(item, busca) {
+  const termo = normalizeForMatch(busca).trim();
+  if (!termo) return true;
+  const codigo = normalizeForMatch(item.codigo);
+  if (/^#\S+$/.test(termo)) return codigo === termo.slice(1);
+  const alvo = normalizeForMatch([item.codigo, item.titulo, item.grupo, item.ano, item.referencia].join(' '));
+  return termo.split(/\s+/).every(palavra => alvo.includes(palavra));
+}
+
 function renderArticles() {
   const container = document.getElementById('articlesGrid');
   const countLabel = document.getElementById('resultCount');
@@ -392,14 +410,7 @@ function renderArticles() {
   const fichamentoCodes = new Set(getActiveFichamentos().map(f => String(f.codigo)));
 
   const filtered = data.filter(item => {
-    const searchMatch = !currentSearch ||
-      (item.titulo || '').toLowerCase().includes(currentSearch) ||
-      (item.codigo || '').toLowerCase().includes(currentSearch) ||
-      (item.grupo || '').toLowerCase().includes(currentSearch) ||
-      (item.ano || '').toLowerCase().includes(currentSearch) ||
-      (item.referencia || '').toLowerCase().includes(currentSearch);
-
-    if (!searchMatch) return false;
+    if (!matchesSearch(item, currentSearch)) return false;
 
     if (currentFilter === 'all') return true;
     if (currentFilter === 'n1') return normalizeForMatch(item.nucleo).includes('nucleo 1');
@@ -466,7 +477,7 @@ function renderArticles() {
           <p class="article-why">${safeWhy}</p>
         </div>
         <div class="article-footer">
-          <span class="status-badge ${statusClass}">${statusText}</span>
+          <span class="status-badge ${statusClass}">${escapeHtml(statusText)}</span>
           <div class="article-actions">
             <button class="btn-lido${isLido ? ' btn-lido-ativo' : ''}" type="button" data-lido-code="${safeCode}" title="${isLido ? 'Marcar como não lido' : 'Marcar como lido'}">
               ${isLido ? '✓ Lido' : 'Eu li'}
@@ -548,7 +559,9 @@ function initDrawer() {
 
   if (editBtn) editBtn.addEventListener('click', enterEditMode);
   if (saveBtn) saveBtn.addEventListener('click', saveEdit);
-  if (cancelBtn) cancelBtn.addEventListener('click', exitEditMode);
+  if (cancelBtn) cancelBtn.addEventListener('click', cancelEdit);
+  const undoBtn = document.getElementById('drawerUndoEditBtn');
+  if (undoBtn) undoBtn.addEventListener('click', desfazerEdicao);
   if (retirarBtn) retirarBtn.addEventListener('click', retirarFonteAtual);
 }
 
@@ -743,8 +756,8 @@ const EDIT_FIELDS = [
   { id: 'drawerTitle',     key: 'titulo',     type: 'input' },
   { id: 'drawerYear',      key: 'ano',        type: 'input' },
   { id: 'drawerGroup',     key: 'grupo',      type: 'input' },
-  { id: 'drawerFase',      key: 'fase',       type: 'select', options: ['Ler primeiro', 'Ler depois', 'Ler com cautela', 'A classificar'] },
-  { id: 'drawerNucleo',    key: 'nucleo',     type: 'select', options: ['Nucleo 1 - base historica, clinica e fisiologica', 'Nucleo 2 - ambiente, comportamento e tecnologia', 'Não classificado'] },
+  { id: 'drawerFase',      key: 'fase',       type: 'select', options: ['Ler primeiro', 'Ler depois', 'Ler com cautela', 'Artigo 3 — Qualificação', 'Para conhecimento', 'A classificar'] },
+  { id: 'drawerNucleo',    key: 'nucleo',     type: 'select', options: ['Núcleo 1', 'Núcleo 2', 'Qualificação (metodologia)', 'A classificar'] },
   { id: 'drawerStatus',    key: 'status',     type: 'select', options: ['fichamento concluido', 'arquivo obtido', 'ainda nao obtido', 'nao iniciado'] },
   { id: 'drawerStudyType', key: 'tipoEstudo', type: 'input' },
   { id: 'drawerWhy',       key: 'porQueLer',  type: 'textarea' },
@@ -753,28 +766,48 @@ const EDIT_FIELDS = [
   { id: 'drawerRef',       key: 'referencia', type: 'textarea' },
 ];
 
+// O valor que a fonte já tem entra sempre na lista: sem isso o navegador escolheria a primeira
+// opção sozinho e salvar outro campo trocaria a fase ou o núcleo sem ninguém pedir.
+function editOptions(options, current) {
+  const atual = String(current || '');
+  return !atual || options.includes(atual) ? options : [atual, ...options];
+}
+
+// Só o que difere do acervo vira edição local. Assim as correções que vierem do cofre
+// nos outros campos continuam aparecendo.
+function editPatch(original, valores) {
+  const limpo = valor => String(valor ?? '').replace(/\s+/g, ' ').trim();
+  const patch = {};
+  Object.entries(valores).forEach(([key, valor]) => {
+    const novo = String(valor ?? '').trim() || 'NÃO CONFIRMADO';
+    const antes = limpo(original[key]) || 'NÃO CONFIRMADO';
+    if (limpo(novo) !== antes) patch[key] = novo;
+  });
+  return patch;
+}
+
+function originalDoAcervo(codigo) {
+  return getActiveInventoryData().find(a => String(a.codigo) === String(codigo)) || {};
+}
+
 function enterEditMode() {
   if (!drawerArticle) return;
 
   EDIT_FIELDS.forEach(({ id, key, type, options }) => {
     const el = document.getElementById(id);
-    if (!el) return;
+    if (!el || el.dataset.editKey) return;
     const currentVal = drawerArticle[key] || '';
     let input;
     if (type === 'select') {
       input = document.createElement('select');
       input.className = 'drawer-edit-select';
-      options.forEach((opt) => {
+      editOptions(options, currentVal).forEach((opt) => {
         const o = document.createElement('option');
         o.value = opt;
         o.textContent = opt;
-        const curStr = String(currentVal).toLowerCase();
-        const optStr = opt.toLowerCase();
-        if (curStr === optStr || (opt.includes('1') && curStr.includes('1')) || (opt.includes('2') && curStr.includes('2'))) {
-          o.selected = true;
-        }
         input.appendChild(o);
       });
+      input.value = currentVal || 'A classificar';
     } else {
       input = document.createElement(type);
       input.className = 'drawer-edit-input';
@@ -783,6 +816,7 @@ function enterEditMode() {
     }
     input.dataset.editKey = key;
     input.id = id;
+    input.campoOriginal = el;          // volta para o lugar ao salvar ou cancelar
     el.replaceWith(input);
   });
 
@@ -795,20 +829,19 @@ function enterEditMode() {
 function saveEdit() {
   if (!drawerArticle) return;
 
-  const patch = {};
+  const valores = {};
   EDIT_FIELDS.forEach(({ id, key }) => {
     const el = document.getElementById(id);
-    if (el && el.dataset.editKey) {
-      patch[key] = el.value.trim() || 'NÃO CONFIRMADO';
-    }
+    if (el && el.dataset.editKey) valores[key] = el.value;
   });
+  aplicarEdicao(drawerArticle.codigo, editPatch(originalDoAcervo(drawerArticle.codigo), valores));
+}
 
-  // Mesclar com edição anterior e salvar
-  edits[drawerArticle.codigo] = { ...(edits[drawerArticle.codigo] || {}), ...patch };
+function aplicarEdicao(codigo, patch) {
+  if (Object.keys(patch).length) edits[codigo] = patch;
+  else delete edits[codigo];
   saveEdits();
-
-  // Atualizar drawerArticle
-  drawerArticle = { ...drawerArticle, ...patch };
+  drawerArticle = { ...originalDoAcervo(codigo), ...patch };
 
   exitEditMode();
   renderDrawerView(drawerArticle);
@@ -816,21 +849,21 @@ function saveEdit() {
   updateKpis(getMergedData());
 }
 
+function cancelEdit() {
+  exitEditMode();
+  if (drawerArticle) renderDrawerView(drawerArticle);
+}
+
+function desfazerEdicao() {
+  if (!drawerArticle) return;
+  if (!confirm('Apagar a edição feita neste navegador e voltar aos dados do acervo?')) return;
+  aplicarEdicao(drawerArticle.codigo, {});
+}
+
 function exitEditMode() {
   EDIT_FIELDS.forEach(({ id }) => {
     const el = document.getElementById(id);
-    if (el && el.dataset && el.dataset.editKey) {
-      const div = document.createElement(id === 'drawerTitle' ? 'h2' : 'div');
-      div.id = id;
-      if (id === 'drawerTitle') {
-        div.style.cssText = 'font-size: 1.25rem; font-weight: 800; line-height: 1.4;';
-      } else if (id === 'drawerRef') {
-        div.className = 'drawer-code-block';
-      } else {
-        div.className = 'drawer-text';
-      }
-      el.replaceWith(div);
-    }
+    if (el && el.campoOriginal) el.replaceWith(el.campoOriginal);
   });
 
   const editBtn = document.getElementById('drawerEditBtn');
