@@ -61,6 +61,12 @@ Pastas criadas no cofre: `Leitura\1_Para_ler`, `Leitura\2_Lido` e `Notas\Tese`.
 
 `python configurar.py` oferece: **1** OmniRoute (gratuito, no PC) · **2** Gemini direto (chave do Google AI Studio) · **3** Anthropic (paga) · **4** OpenAI (paga). Para testar a escolha: `python testar_ia.py`.
 
+### Na sua placa de vídeo (Ollama)
+
+No `.env`, `MODELO_BARATO=ollama_chat/qwen3:14b` põe a triagem, os cartões, o Examinador e o Revisor na GPU; `MODELO_TUTOR` com o mesmo valor põe também o Tutor e o orientador. Use o mesmo modelo do Painel IA: dois modelos grandes não cabem juntos nos 16 GB.
+
+Todo pedido local passa pelo porteiro da GPU (uma tarefa pesada por vez) e usa o mesmo contexto do Tutor (12288 tokens). O que não cabe é dividido ou dá erro com aviso; nada é cortado em silêncio. JSON inválido é refeito na placa antes de a reserva paga entrar.
+
 ### Gratuito primeiro, pago quando o gratuito acabar
 
 Com o OmniRoute ou o Gemini como principal e uma **chave paga de reserva** (Anthropic `sk-ant-…` ou OpenAI `sk-…`) (o `configurar.py` pergunta), todos os agentes tentam primeiro o gratuito. Se ele falhar (limite estourado, fora do ar, chave recusada), a mesma tarefa é refeita com a chave paga, sozinha. A reserva vale por 30 minutos (`RESERVA_MINUTOS`) e depois o gratuito é tentado de novo. O registro avisa sempre que a reserva paga entra.

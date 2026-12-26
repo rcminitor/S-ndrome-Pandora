@@ -176,7 +176,43 @@ def criar_llm(papel: str, max_tokens: int):
     return ia.criar_llm(CFG, papel, max_tokens)
 
 
+TUTOR = "Professor de fisiologia felina e comportamento. " + REGRAS
+EXAMINADOR = "Faz perguntas curtas de revisão ativa. " + REGRAS
+REVISOR = "Confere cada frase contra os cartões. " + REGRAS
+PEDIDO_EXPLICAR = (
+    "Tema: {tema}\n\nCARTÕES DO ACERVO:\n{contexto}\n\n"
+    "Explique o tema em até 250 palavras (nível acadêmico) e depois em até 100 palavras "
+    "para um leigo. Termine com 'O que ainda falta ler:' listando códigos relevantes.")
+FORMATO_EXPLICAR = "Markdown com as seções: Explicação acadêmica · Versão simples · O que ainda falta ler"
+PEDIDO_CARTOES = "A partir SÓ da explicação anterior, crie 5 flashcards de revisão ativa."
+PEDIDO_REVISAR = (
+    "CARTÕES:\n{contexto}\n\nListe, em tópicos curtos, cada frase da explicação que não "
+    "se apoia nos cartões ou que cita código errado. Se estiver tudo certo, diga 'Sem problemas'.")
+
+
+def rodar_local(tema: str, contexto: str) -> dict:
+    """A mesma equipe na GPU, sem o CrewAI: cada passo espera a vez no porteiro, com o contexto certo.
+    Se só um dos papéis for local, o outro continua na nuvem (quem escolhe é o ia.py)."""
+    explicacao, t1 = ia.conversar(
+        CFG, "forte", int(CFG["MAX_TOKENS_TUTOR"]),
+        [{"role": "system", "content": TUTOR},
+         {"role": "user", "content": PEDIDO_EXPLICAR.format(tema=tema, contexto=contexto)
+          + "\n\nFormato: " + FORMATO_EXPLICAR}], 0.2)
+    baralho, t2 = ia.pedir_json(
+        CFG, "barato", max(1200, int(CFG["MAX_TOKENS_BARATO"])), EXAMINADOR,
+        f"EXPLICAÇÃO:\n{explicacao}\n\n{PEDIDO_CARTOES} Em 'fonte', o código entre colchetes, ex. [50], ou NÃO "
+        'CONFIRMADO. Formato: {"cards": [{"pergunta": "...", "resposta": "...", "fonte": "[50]"}]}', Baralho)
+    revisao, t3 = ia.conversar(
+        CFG, "barato", int(CFG["MAX_TOKENS_BARATO"]),
+        [{"role": "system", "content": REVISOR},
+         {"role": "user", "content": PEDIDO_REVISAR.format(contexto=contexto) + f"\n\nEXPLICAÇÃO:\n{explicacao}"}], 0)
+    return {"explicacao": explicacao, "cards": [c.model_dump() for c in baralho.cards], "revisao": revisao,
+            "uso": {"total_tokens": t1 + t2 + t3}}
+
+
 def rodar(tema: str, contexto: str) -> dict:
+    if any(ia.modelo_local(CFG, papel) for papel in ("forte", "barato")):
+        return rodar_local(tema, contexto)
     from crewai import Agent, Crew, Process, Task
 
     forte = criar_llm("forte", int(CFG["MAX_TOKENS_TUTOR"]))
@@ -184,27 +220,24 @@ def rodar(tema: str, contexto: str) -> dict:
     comum = dict(allow_delegation=False, max_iter=2, memory=False, verbose=False, respect_context_window=True)
 
     tutor = Agent(role="Tutor", goal="Ensinar o tema com precisão e clareza",
-                  backstory="Professor de fisiologia felina e comportamento. " + REGRAS, llm=forte, **comum)
+                  backstory=TUTOR, llm=forte, **comum)
     examinador = Agent(role="Examinador", goal="Criar flashcards fiéis à explicação",
-                       backstory="Faz perguntas curtas de revisão ativa. " + REGRAS, llm=barato, **comum)
+                       backstory=EXAMINADOR, llm=barato, **comum)
     revisor = Agent(role="Revisor de rastreabilidade", goal="Achar afirmações sem fonte",
-                    backstory="Confere cada frase contra os cartões. " + REGRAS, llm=barato, **comum)
+                    backstory=REVISOR, llm=barato, **comum)
 
     t_explicar = Task(
-        description=f"Tema: {tema}\n\nCARTÕES DO ACERVO:\n{contexto}\n\n"
-                    "Explique o tema em até 250 palavras (nível acadêmico) e depois em até 100 palavras "
-                    "para um leigo. Termine com 'O que ainda falta ler:' listando códigos relevantes.",
-        expected_output="Markdown com as seções: Explicação acadêmica · Versão simples · O que ainda falta ler",
+        description=PEDIDO_EXPLICAR.format(tema=tema, contexto=contexto),
+        expected_output=FORMATO_EXPLICAR,
         agent=tutor,
     )
     t_cards = Task(
-        description="A partir SÓ da explicação anterior, crie 5 flashcards de revisão ativa.",
+        description=PEDIDO_CARTOES,
         expected_output="JSON com a lista 'cards' (pergunta, resposta, fonte)",
         agent=examinador, context=[t_explicar], output_pydantic=Baralho,
     )
     t_revisar = Task(
-        description=f"CARTÕES:\n{contexto}\n\nListe, em tópicos curtos, cada frase da explicação que não "
-                    "se apoia nos cartões ou que cita código errado. Se estiver tudo certo, diga 'Sem problemas'.",
+        description=PEDIDO_REVISAR.format(contexto=contexto),
         expected_output="Lista curta em Markdown",
         agent=revisor, context=[t_explicar],
     )

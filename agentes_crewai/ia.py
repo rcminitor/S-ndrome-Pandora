@@ -19,7 +19,17 @@ Configuração no .env desta pasta:
 """
 from __future__ import annotations
 
+import sys
 import time
+from pathlib import Path
+
+# Modelo local (GPU). O contexto é o mesmo do Tutor (painel_ia/tutor_prompt.py) e do rascunho de
+# fichamento: quando o num_ctx muda de uma chamada para outra, o Ollama recarrega o modelo inteiro.
+NUM_CTX_LOCAL = 12288
+FOLGA_CTX = 400                 # marcas do modelo de chat
+CHARS_POR_TOKEN = 2.8           # o qwen3:14b mediu 2,89 na RTX 5060 Ti (26/12/2026); fica abaixo, com margem
+SAIDA_CONVERSA_LOCAL = 1800     # o mesmo teto do Tutor; o parecer de banca não cabe em 700
+PAINEL_IA = str(Path(__file__).resolve().parent.parent / "painel_ia")
 
 ESTADO = {"reserva": False, "desde": 0.0, "minutos": 30.0}
 
@@ -63,9 +73,35 @@ def _limites(modelo: str, max_tokens: int, temperature: float) -> dict:
     return {"max_tokens": max_tokens, "temperature": temperature}
 
 
+def _modelo_principal(cfg: dict, papel: str) -> str:
+    return cfg.get(PAPEIS[papel][0]) or cfg.get("MODELO_TUTOR" if papel == "orientador" else "MODELO_BARATO") or ""
+
+
+def modelo_local(cfg: dict, papel: str) -> str:
+    """Nome no Ollama (ex.: qwen3:14b) se este papel roda na GPU agora; vazio se vai para a nuvem."""
+    modelo = "" if usando_reserva() else _modelo_principal(cfg, papel)
+    if not modelo.startswith("ollama"):
+        return ""
+    return modelo.split("/", 1)[1] if "/" in modelo else modelo      # ollama_chat/qwen3:14b -> qwen3:14b
+
+
+def limite_de_entrada(cfg: dict, papel: str, max_tokens: int) -> int:
+    """Quantos caracteres cabem num pedido ao modelo local; 0 = nuvem, sem limite prático."""
+    if not modelo_local(cfg, papel):
+        return 0
+    return int((NUM_CTX_LOCAL - max_tokens - FOLGA_CTX) * CHARS_POR_TOKEN)
+
+
+def _porteiro():
+    if PAINEL_IA not in sys.path:
+        sys.path.insert(0, PAINEL_IA)
+    import porteiro_gpu
+    return porteiro_gpu
+
+
 def criar_llm(cfg: dict, papel: str, max_tokens: int, temperature: float = 0.2):
     from crewai import LLM
-    chave_modelo, chave_reserva = PAPEIS[papel]
+    chave_reserva = PAPEIS[papel][1]
     if usando_reserva():
         chave = cfg["RESERVA_API_KEY"]
         anthropic = chave.startswith("sk-ant-")          # sk-ant-… = Anthropic; outro sk-… = OpenAI
@@ -76,22 +112,20 @@ def criar_llm(cfg: dict, papel: str, max_tokens: int, temperature: float = 0.2):
         if not anthropic:
             max_tokens += int(cfg.get("FOLGA_RACIOCINIO") or 6000)
         return LLM(model=modelo, api_key=chave, **_limites(modelo, max_tokens, temperature))
-    modelo = cfg.get(chave_modelo) or cfg.get("MODELO_TUTOR" if papel == "orientador" else "MODELO_BARATO")
+    modelo = _modelo_principal(cfg, papel)
+    if modelo.startswith("ollama"):
+        # o CrewAI fala com o Ollama por /v1/chat/completions, que não leva num_ctx nem think e não passa
+        # pelo porteiro: valeriam 4096 tokens de contexto e duas tarefas pesadas poderiam se cruzar na placa
+        raise ValueError("modelo local não passa pelo CrewAI: use conversar() ou pedir_json()")
     if not modelo.startswith("anthropic/"):
         # modelos que "pensam" antes de responder (Gemini, GPT-5…) gastam parte do limite
         # raciocinando; sem essa folga a resposta sai cortada (LengthFinishReasonError)
         max_tokens += int(cfg.get("FOLGA_RACIOCINIO") or 6000)
     extra = {}
-    if modelo.startswith("ollama"):
-        # modelo local (GPU): ignora o gateway/chave da nuvem; o Ollama não usa chave.
-        # O contexto vem do modelo (gpt-oss-pandora, criado por ollama/criar_modelo.cmd):
-        # o padrão do Ollama (4096) estoura com o raciocínio do gpt-oss e a resposta vem vazia.
-        extra["base_url"] = cfg.get("OLLAMA_URL") or "http://127.0.0.1:11434"
-    else:
-        if cfg.get("LLM_BASE_URL"):
-            extra["base_url"] = cfg["LLM_BASE_URL"]
-        if cfg.get("LLM_API_KEY"):
-            extra["api_key"] = cfg["LLM_API_KEY"]
+    if cfg.get("LLM_BASE_URL"):
+        extra["base_url"] = cfg["LLM_BASE_URL"]
+    if cfg.get("LLM_API_KEY"):
+        extra["api_key"] = cfg["LLM_API_KEY"]
     return LLM(model=modelo, **_limites(modelo, max_tokens, temperature), **extra)
 
 
@@ -114,26 +148,14 @@ def pedir_json(cfg: dict, papel: str, max_tokens: int, sistema: str, pedido: str
     """Pedido simples (sem 'resposta estruturada' do provedor): o modelo devolve texto com
     um JSON dentro e nós validamos. Funciona igual no OmniRoute e na Anthropic.
     Devolve (objeto validado, tokens)."""
-    import json
-    import re
     mensagens = [{"role": "system", "content": sistema},
                  {"role": "user", "content": pedido + "\n\nResponda SOMENTE com o JSON, sem comentários."}]
-    modelo = "" if usando_reserva() else (cfg.get(PAPEIS[papel][0]) or cfg.get("MODELO_BARATO") or "")
-    llm = None
-    if modelo.startswith("ollama"):
-        texto, tokens_locais = _ollama_json(cfg, modelo, mensagens, max_tokens)
-    else:
-        llm = criar_llm(cfg, papel, max_tokens, temperature=0)
-        texto = str(llm.call(mensagens))
-    bloco = re.search(r"\{.*\}", re.sub(r"```(?:json)?", "", texto), re.S)
-    if not bloco:
-        raise ValueError(f"o modelo não devolveu JSON (resposta: {texto[:150]!r})")
-    try:
-        obj = Modelo.model_validate(json.loads(bloco.group(0)))
-    except Exception as e:
-        raise ValueError(f"JSON incompleto ou inválido — resposta cortada? ({type(e).__name__})") from e
-    if llm is None:
-        return obj, tokens_locais
+    local = modelo_local(cfg, papel)
+    if local:
+        return _json_local(cfg, local, mensagens, max_tokens, Modelo)
+    llm = criar_llm(cfg, papel, max_tokens, temperature=0)
+    texto = str(llm.call(mensagens))
+    obj = _validar(texto, Modelo)
     try:
         tokens = int(llm.get_token_usage_summary().total_tokens)
     except Exception:
@@ -141,26 +163,84 @@ def pedir_json(cfg: dict, papel: str, max_tokens: int, sistema: str, pedido: str
     return obj, tokens
 
 
-def _ollama_json(cfg: dict, modelo: str, mensagens: list[dict], max_tokens: int) -> tuple[str, int]:
+def _validar(texto: str, Modelo):
+    import json
+    import re
+    bloco = re.search(r"\{.*\}", re.sub(r"```(?:json)?", "", texto), re.S)
+    if not bloco:
+        raise ValueError(f"o modelo não devolveu JSON (resposta: {texto[:150]!r})")
+    try:
+        return Modelo.model_validate(json.loads(bloco.group(0)))
+    except Exception as e:
+        raise ValueError(f"JSON incompleto ou inválido — resposta cortada? ({type(e).__name__})") from e
+
+
+def _json_local(cfg: dict, modelo: str, mensagens: list[dict], max_tokens: int, Modelo):
+    """O esquema vai no campo `format`: o Ollama só deixa o modelo escrever JSON com esses campos.
+    Se ainda assim falhar, tenta mais uma vez na GPU (com mais espaço) antes de a reserva paga entrar."""
+    esquema, gastos = Modelo.model_json_schema(), 0
+    for tentativa in (1, 2):
+        texto, tokens, cortada = _ollama_chat(cfg, modelo, mensagens, max_tokens * tentativa,
+                                              0 if tentativa == 1 else 0.3, "leitura do agente (triagem/cartões)", esquema)
+        gastos += tokens
+        try:
+            return _validar(texto, Modelo), gastos
+        except ValueError as erro:
+            if tentativa == 2:
+                raise
+            print(f"  ↻ {'resposta cortada' if cortada else erro}: tentando de novo no modelo local")
+
+
+def conversar(cfg: dict, papel: str, max_tokens: int, mensagens: list[dict], temperature: float) -> tuple[str, int]:
+    """Resposta em texto corrido. Na GPU vai direto ao Ollama, pelo porteiro; na nuvem, pelo CrewAI."""
+    local = modelo_local(cfg, papel)
+    if local:
+        texto, tokens, cortada = _ollama_chat(cfg, local, mensagens, max(max_tokens, SAIDA_CONVERSA_LOCAL),
+                                              temperature, papel)
+        return texto + ("\n\n[resposta cortada no limite de tamanho]" if cortada else ""), tokens
+    llm = criar_llm(cfg, papel, max_tokens, temperature=temperature)
+    texto = str(llm.call(mensagens))
+    try:
+        return texto, int(llm.get_token_usage_summary().total_tokens)
+    except Exception:
+        return texto, (sum(len(m["content"]) for m in mensagens) + len(texto)) // 4
+
+
+def _caber(mensagens: list[dict], max_tokens: int) -> list[dict]:
+    """O Ollama corta em silêncio o começo do pedido que não cabe, e as regras ficam no começo.
+    Aqui saem primeiro as trocas mais antigas; as regras e a última mensagem ficam sempre."""
+    teto = (NUM_CTX_LOCAL - max_tokens - FOLGA_CTX) * CHARS_POR_TOKEN
+    mensagens = list(mensagens)
+    while sum(len(m["content"]) for m in mensagens) > teto and len(mensagens) > 2:
+        del mensagens[1]
+    total = sum(len(m["content"]) for m in mensagens)
+    if total > teto:
+        raise ValueError(f"o pedido (~{total / CHARS_POR_TOKEN:.0f} tokens) não cabe no contexto do modelo "
+                         f"local ({NUM_CTX_LOCAL}): divida o texto")
+    return mensagens
+
+
+def _ollama_chat(cfg: dict, modelo: str, mensagens: list[dict], max_tokens: int, temperature: float,
+                 tarefa: str, esquema: dict | None = None) -> tuple[str, int, bool]:
     """Pedido ao modelo local (GPU) pelo porteiro da GPU, como o Tutor do Painel IA: espera a vez
     (nunca junto com a tradução/Marker) e, enquanto roda, o Windows não suspende nem apaga a tela.
-    Sem "pensar" (think=False): o qwen3 responde direto e o JSON não vem misturado com raciocínio."""
-    import sys
-    from pathlib import Path
-
+    Sem "pensar" (think=False): o qwen3 responde direto. Devolve (texto, tokens, resposta cortada?)."""
     import requests
-    pasta = str(Path(__file__).resolve().parent.parent / "painel_ia")
-    if pasta not in sys.path:
-        sys.path.insert(0, pasta)
-    from porteiro_gpu import GRANDE, reservar
-
-    nome = modelo.split("/", 1)[1] if "/" in modelo else modelo     # ollama_chat/qwen3:14b -> qwen3:14b
+    pg = _porteiro()
+    corpo = {
+        "model": modelo, "messages": _caber(mensagens, max_tokens), "stream": False, "think": False,
+        "keep_alive": "2m", "truncate": False,       # não coube? erro claro, em vez de corte em silêncio
+        "options": {"temperature": temperature, "num_ctx": NUM_CTX_LOCAL, "num_predict": max_tokens},
+    }
+    if esquema:
+        corpo["format"] = esquema
     url = (cfg.get("OLLAMA_URL") or "http://127.0.0.1:11434").rstrip("/") + "/api/chat"
-    with reservar("leitura do agente (triagem/cartões)", GRANDE):
-        r = requests.post(url, json={
-            "model": nome, "messages": mensagens, "stream": False, "think": False, "format": "json",
-            "keep_alive": "2m", "options": {"temperature": 0, "num_ctx": 8192, "num_predict": max_tokens},
-        }, timeout=600)
-    r.raise_for_status()
+    with pg.reservar(tarefa, pg.classe_do_modelo(modelo), modelo=modelo):
+        r = requests.post(url, json=corpo, timeout=600)
+    if r.status_code >= 400:
+        raise RuntimeError(f"Ollama respondeu {r.status_code}: {r.text[:200]}")
     d = r.json()
-    return d.get("message", {}).get("content", ""), int(d.get("prompt_eval_count", 0)) + int(d.get("eval_count", 0))
+    lidos = int(d.get("prompt_eval_count", 0))
+    if abs(lidos - NUM_CTX_LOCAL // 2) <= 8:         # marca do corte (ver foi_cortado em fichar_rascunho.py)
+        raise ValueError("o Ollama cortou o começo do pedido: divida o texto")
+    return d.get("message", {}).get("content", ""), lidos + int(d.get("eval_count", 0)), d.get("done_reason") == "length"

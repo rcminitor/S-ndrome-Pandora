@@ -571,7 +571,7 @@ def estado():
         **listas_de_leitura(),
         "secoes": [p.stem for p in sorted(TESE.glob("*.md"))],
         "pastas": {"para_ler": str(PARA_LER), "lido": str(LIDO), "acervo": str(ACERVO), "tese": str(TESE)},
-        "ia": bool(CFG.get("LLM_API_KEY")),
+        "ia": bool(CFG.get("LLM_API_KEY") or ia.modelo_local(CFG, "orientador")),
         "site": SITE,
         "cofre": {**COFRE_ST, "ativo": COFRE_OBJ.ativo},
         "backup": BACKUP.status(),
@@ -1067,7 +1067,7 @@ def salvar_fichamento():
 @app.post("/api/orientador")
 def conversar():
     d = request.get_json()
-    if not CFG.get("LLM_API_KEY"):
+    if not (CFG.get("LLM_API_KEY") or ia.modelo_local(CFG, "orientador")):     # na placa não precisa de chave
         return jsonify({"erro": "Configure a IA primeiro: python agentes_crewai/configurar.py"}), 400
     texto = secao_path(d["secao"]).read_text(encoding="utf-8") if secao_path(d["secao"]).exists() else d.get("texto", "")
     try:

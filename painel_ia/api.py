@@ -456,7 +456,7 @@ def estudar(req: EstudarReq):
                     {"role": "system", "content": prompt_sistema + idioma.SO_PORTUGUES},
                     {"role": "user", "content": prompt_usuario},
                 ],
-                "options": {"temperature": 0.1, "num_ctx": 8192},
+                "options": {"temperature": 0.1, "num_ctx": tutor_prompt.NUM_CTX},
             },
             timeout=180,
         )
@@ -526,7 +526,7 @@ def estudar_stream(req: EstudarReq):
                             {"role": "system", "content": prompt_sistema + idioma.SO_PORTUGUES},
                             {"role": "user", "content": prompt_usuario},
                         ],
-                        "options": {"temperature": 0.1, "num_ctx": 8192},
+                        "options": {"temperature": 0.1, "num_ctx": tutor_prompt.NUM_CTX},
                     },
                     stream=True,
                     timeout=180,

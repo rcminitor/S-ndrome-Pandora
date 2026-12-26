@@ -249,10 +249,10 @@ def main() -> int:
 
     if args.com_modelo:
         from config import LLM_MODEL_ENV, OLLAMA_URL
-        from porteiro_gpu import GRANDE, reservar
+        from porteiro_gpu import classe_do_modelo, reservar
         modelo = args.modelo or LLM_MODEL_ENV
         print(f"\nTutor com {modelo} (temperatura {TEMPERATURA_AVALIACAO}, semente {SEMENTE}):", flush=True)
-        with reservar("avaliação do Tutor", GRANDE):
+        with reservar("avaliação do Tutor", classe_do_modelo(modelo), modelo=modelo):
             mod = avaliar_modelo(dados, modelo, OLLAMA_URL, args.caso)
         saida.update(modelo=mod, modelo_nome=modelo)
         print(resumo_modelo(mod, dados))

@@ -275,17 +275,43 @@ if _nucleos:                                   # os dois núcleos do cofre orien
     TRIADOR += "\nA tese se organiza em dois núcleos:" + _nucleos.group(1)[:900]
 
 
+def _lotes(linhas: list[str], limite: int) -> list[str]:
+    """Junta as linhas em blocos de até `limite` caracteres (0 = tudo num bloco só)."""
+    blocos: list[list[str]] = [[]]
+    tamanho = 0
+    for linha in linhas:
+        if limite and blocos[-1] and tamanho + len(linha) + 1 > limite:
+            blocos.append([])
+            tamanho = 0
+        blocos[-1].append(linha)
+        tamanho += len(linha) + 1
+    return ["\n".join(b) for b in blocos]
+
+
 def triagem_ia(cands: list[Trecho]) -> tuple[set[int], int]:
-    lista = "\n".join(f"{t.id}: {t.texto[:350]}" for t in cands)
-    pedido = (f"Trechos (id: início do texto):\n{lista}\n\nQuais ids têm conteúdo científico útil à tese "
-              "(resultados, métodos, conceitos, discussão)? Exclua agradecimentos, financiamento, conflito de "
-              'interesse e cabeçalhos. Formato: {"ids": [1, 2, 3]}')
+    linhas = [f"{t.id}: {t.texto[:350]}" for t in cands]
+    lista = "\n".join(linhas)
+    validos = {t.id for t in cands}
+
+    def tamanho_do_lote() -> int:       # 0 = nuvem, tudo num pedido só; 2400 = espaço da segunda tentativa
+        limite = ia.limite_de_entrada(CFG, "barato", 2400)
+        return max(1, limite - len(TRIADOR) - 600) if limite else 0
 
     def gerar():
-        obj, tok = ia.pedir_json(CFG, "barato", 1200, TRIADOR, pedido, Selecao)
-        return obj.ids, tok
+        # artigo longo não cabe no contexto do modelo local: sem os lotes, metade dos trechos sumia em silêncio
+        ids, total = [], 0
+        for bloco in _lotes(linhas, tamanho_do_lote()):
+            pedido = (f"Trechos (id: início do texto):\n{bloco}\n\nQuais ids têm conteúdo científico útil à tese "
+                      "(resultados, métodos, conceitos, discussão)? Exclua agradecimentos, financiamento, conflito de "
+                      'interesse e cabeçalhos. Formato: {"ids": [1, 2, 3]}')
+            obj, tok = ia.pedir_json(CFG, "barato", 1200, TRIADOR, pedido, Selecao)
+            ids += [i for i in obj.ids if i in validos]         # id que não existe no artigo não entra
+            total += tok
+        return ids, total
 
-    ids, tokens = _cache("triagem|" + CFG["MODELO_BARATO"] + lista, lambda: ia.com_reserva(CFG, gerar, "triagem"))
+    # a triagem em lotes não reaproveita o cache antigo, que foi gravado com o artigo cortado
+    prefixo = "triagem-lotes|" if len(_lotes(linhas, tamanho_do_lote())) > 1 else "triagem|"
+    ids, tokens = _cache(prefixo + CFG["MODELO_BARATO"] + lista, lambda: ia.com_reserva(CFG, gerar, "triagem"))
     return set(ids), tokens
 
 
