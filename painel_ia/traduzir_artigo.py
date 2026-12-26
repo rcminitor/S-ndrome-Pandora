@@ -261,6 +261,9 @@ METADADO = re.compile(r"\bdoi\b|doi\.org|©|\bcopyright\b|\blicen[cs]ed? under\b
                       r"\be-?mail\s*:|@\w+\.\w|\borcid\b|^\W*citation\s*:|\bissn\b|"
                       r"^\W*(received|accepted|revised|published( online)?)\b[^.]{0,40}\d{4}", re.I | re.M)
 LIMITE_METADADO = 400
+# Referência autor-data ("Grbic, S., et al. (2018)."): em artigo de duas colunas, o Marker às vezes
+# deixa o fim da lista depois do título do suplemento. Só vale depois de a lista ter aberto.
+REF_AUTOR_DATA = re.compile(r"\b[A-Z]\.,\s(?:et al\.?|(?:and|&)\s[^()]{2,40}?)\s*\(\d{4}[a-z]?\)")
 # Lista de referências sem título (o Marker às vezes perde o "References"): muitos "volume, páginas"
 # ("8, 259–267" ou "23(4):925–935"), coisa que parágrafo de texto, mesmo cheio de citações, não tem.
 VOL_PAGINAS = re.compile(r"\b\d+\s*(?:\(\d+\))?\s*[,:]\s*\d+\s*[–-]\s*\d+\b")
@@ -359,16 +362,17 @@ def dividir_blocos(md: str) -> list[dict]:
     de referências."""
     brutos = [b.strip() for b in re.split(r"\n\s*\n", md.strip()) if b.strip()]
     inicio = _inicio_do_texto(brutos)
-    blocos, em_refs = [], False
+    blocos, em_refs, abriu_refs = [], False, False
     for i, b in enumerate(brutos):
         if _abre_referencias(b):
-            em_refs = True
+            em_refs = abriu_refs = True
         elif DEPOIS_REFS.match(b):
             em_refs = False
         so_marcas = not re.sub(PROT, "", b).strip()
         sem_palavras = not re.search(r"[^\W\d_]{2,}", re.sub(PROT, "", b))  # "4224-0929", "12 (3)"
         metadado = i < inicio or (len(b) <= LIMITE_METADADO and bool(METADADO.search(b)))
-        refs = em_refs or (i > len(brutos) // 2 and parece_referencias(b))
+        refs = (em_refs or (i > len(brutos) // 2 and parece_referencias(b))
+                or (abriu_refs and bool(REF_AUTOR_DATA.search(b))))
         # fragmento de figura ("Output", "t prompt", "ing"): o modelo inventa texto em cima dele
         fragmento = len(re.sub(PROT, "", b).strip()) < 15 and not b.startswith("#")
         blocos.append({"o": b, "traduzir": not (refs or so_marcas or sem_palavras or metadado or fragmento)})

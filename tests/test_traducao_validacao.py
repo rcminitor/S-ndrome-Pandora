@@ -165,6 +165,14 @@ def test_suplemento_depois_das_referencias_e_traduzido():
     assert [b["traduzir"] for b in bl] == [True, True, False, False, True, True, False, False]
 
 
+def test_referencia_perdida_depois_do_suplemento_fica_no_original():
+    texto = "Cats with cystitis were followed. " * 15
+    perdida = "Xu, Z., Huo, Y., Grbic, S., et al. (2018). Less is more: view classification. MICCAI 11071."
+    bl = ta.dividir_blocos(f"## Abstract\n\n{texto}\n\n## References\n\nSmith J. Cats.\n\n"
+                           f"## Supplementary material\n\n{texto}\n\n{perdida}")
+    assert [b["traduzir"] for b in bl[-2:]] == [True, False]
+
+
 def test_bloco_so_com_numeros_fica_no_original():
     md = "## Abstract\n\n" + "Cats with cystitis were followed. " * 15 + "\n\n4224-0929\n\nMore text about cats here."
     bl = ta.dividir_blocos(md)
