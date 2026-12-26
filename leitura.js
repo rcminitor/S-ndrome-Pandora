@@ -312,9 +312,6 @@
   }
 
   function renderTopo(c) {
-    const badge = document.getElementById('leituraCount');
-    if (badge) badge.textContent = String(PDFS.length);
-
     return `
       <div class="leitura-aviso-fixo" role="note">
         <strong>Aviso de paginação:</strong> Página = página do PDF; a impressa foi detectada automaticamente: confira no PDF antes de citar.
@@ -896,8 +893,32 @@
     }
   }
 
+  // "Ver cartão e trechos": o cartão fica na mesma página e pode estar escondido pelos filtros.
+  function irParaCartao(id) {
+    let alvo = document.getElementById(id);
+    if (!alvo) {
+      filtroDestino = 'todos';
+      filtroGrupo = 'todos';
+      filtroTema = 'todos';
+      buscaTexto = '';
+      renderTudo();
+      alvo = document.getElementById(id);
+      if (alvo) avisar('Limpei os filtros para mostrar este cartão.');
+    }
+    if (!alvo) return;
+    alvo.setAttribute('tabindex', '-1');
+    alvo.focus({ preventScroll: true });
+    alvo.scrollIntoView({ block: 'start' });      // salto direto: o guia é longo demais para rolagem suave
+  }
+
   // Eventos delegados na aba Leitura
   box.addEventListener('click', (e) => {
+    const linkCartao = e.target.closest('a[href^="#leitura-card-"]');
+    if (linkCartao) {
+      e.preventDefault();
+      irParaCartao(decodeURIComponent(linkCartao.getAttribute('href').slice(1)));
+      return;
+    }
     const btnVisao = e.target.closest('[data-leitura-visao]');
     if (btnVisao) {
       visaoDestino = btnVisao.dataset.leituraVisao;
@@ -1036,8 +1057,14 @@
   });
 
   // Só consulta o painel local quando o guia é aberto no Estudo (ou se a página já carregar nele)
+  // e só desenha o guia nessa hora: são centenas de cartões que a maioria das visitas não abre.
+  let desenhado = false;
+  function abrirGuia() {
+    if (!desenhado) { desenhado = true; renderTudo(); }
+    checarPainelECarregarTrechos(false);
+  }
   document.addEventListener('pandora:estudo-ver', (e) => {
-    if (e.detail === 'guia') checarPainelECarregarTrechos(false);
+    if (e.detail === 'guia') abrirGuia();
   });
   // O painel do PC (dentro do Estudo) avisa quando você marca uma leitura por lá
   window.addEventListener('message', (e) => {
@@ -1045,8 +1072,7 @@
     if (painelLigado) carregarMarcas().then(renderTudo);
   });
 
-  renderTudo();
-  if (location.hash === '#tab-leitura' || window.pandoraEstudoInicial === 'guia') {
-    checarPainelECarregarTrechos(false);
-  }
+  const badge = document.getElementById('leituraCount');
+  if (badge) badge.textContent = String(PDFS.length);
+  if (location.hash === '#tab-leitura' || window.pandoraEstudoInicial === 'guia') abrirGuia();
 })();

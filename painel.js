@@ -281,8 +281,14 @@
     }
     else if (id === 'tab-inventory' && !inicial) modoAcervo('fontes');
     const pane = document.getElementById(id);
-    const btn = $(`.tab-btn[data-tab="${id}"]`);
     if (!pane) return;
+    if (!pane.classList.contains('tab-pane')) {   // âncora de dentro de uma aba (ex.: #leitura-card-51)
+      const dona = pane.closest('.tab-pane');
+      if (dona && !dona.classList.contains('active')) irPara(dona.id, true);
+      if (dona) pane.scrollIntoView({ block: 'start' });
+      return;
+    }
+    const btn = $(`.tab-btn[data-tab="${id}"]`);
     $$('.tab-btn').forEach((b) => { b.classList.toggle('active', b === btn); b.setAttribute('aria-selected', b === btn); });
     $$('.tab-pane').forEach((p) => p.classList.toggle('active', p.id === id));
     if (!inicial && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
@@ -422,9 +428,11 @@
     });
     return saida;
   }
-  // Cópias antigas, sem cronograma nem foco, continuam valendo.
+  // Cópias antigas, sem cronograma nem foco, continuam valendo. Confere o arquivo inteiro antes de
+  // trocar qualquer dado: um registro ruim não pode deixar metade da cópia aplicada.
+  const semanaValida = (r) => r && typeof r === 'object' && DATA_ISO.test(r.semana);
   function aplicarCopia(j) {
-    if (!j || !Array.isArray(j.registros)) throw new Error('formato');
+    if (!j || !Array.isArray(j.registros) || !j.registros.every(semanaValida)) throw new Error('formato');
     const etapas = Array.isArray(j.cronograma) ? j.cronograma : [];
     if (!etapas.every(etapaValida)) throw new Error('cronograma');
     const partes = [`${j.registros.length} semana(s)`];
@@ -446,7 +454,7 @@
       registros.slice().reverse().map((r) => `<tr><td>${dataBR(r.semana)}</td><td title="${r.derivado ? 'Calculado dos dados do cofre' : ''}${r.auto ? ' · Painel de Estudo (progresso.py)' : ''}${r.manual ? ' · complemento manual' : ''}">${r.derivado ? '📊' : ''}${r.auto ? '🤖' : ''}${r.manual ? '✍️' : ''}</td><td>${fmt(r.paginasLidas)}</td><td>${fmt(r.artigosLidos)}</td><td>${fmt(r.fichamentos)}</td><td>${fmt(r.pagArtigo)}</td><td>${fmt(r.pagTese)}</td><td>${fmt(r.tarefasIot)}</td><td>${fmt(r.horas)}</td><td>${esc(r.obs || '')}</td><td><button class="pn-btn pn-btn-sm" data-edit="${r.semana}" type="button">${r.manual ? 'Editar' : 'Completar'}</button>${r.manual ? ` <button class="pn-btn pn-btn-sm pn-btn-danger" data-del="${r.semana}" type="button">Excluir manual</button>` : ''}</td></tr>`).join('') + '</tbody>' +
       `<caption class="pn-muted" style="caption-side:bottom;text-align:left;padding-top:8px">📊 = calculado dos dados do cofre (fichamentos e leituras) · 🤖 = Painel de Estudo (progresso.py) · ✍️ = complemento manual. Um valor digitado prevalece sobre o automático; horas, IoT e páginas são só manuais.${window.DADOS_PROGRESSO ? ` Painel atualizado em ${dataBR(window.DADOS_PROGRESSO.atualizado.slice(0, 10))}.` : ''}</caption>`;
   }
-  function segundaDe(d) { const x = new Date(d); const dia = (x.getDay() + 6) % 7; x.setDate(x.getDate() - dia); return x.toISOString().slice(0, 10); }
+  function segundaDe(d) { const x = new Date(d); const dia = (x.getDay() + 6) % 7; x.setDate(x.getDate() - dia); return diaLocal(x); }
   function initRegistro() {
     const f = $('#pnForm');
     f.semana.value = segundaDe(hoje());
@@ -514,14 +522,16 @@
     while (mIt <= ceDate) { months.push(new Date(mIt)); mIt.setMonth(mIt.getMonth() + 1); }
 
     const todayMs = new Date().setHours(12, 0, 0, 0);
-    const todayL = todayMs >= csDate.getTime() && todayMs <= ceDate.getTime() ? pL(todayMs) : null;
+    // A linha do tempo começa depois da coluna de nomes: a fração vale só para o espaço que sobra.
+    const todayPos = todayMs >= csDate.getTime() && todayMs <= ceDate.getTime()
+      ? ((todayMs - csDate.getTime()) / gTotalMs).toFixed(4) : null;
     const minW = Math.max(680, months.length * 80);
 
     el.innerHTML = `
 <div class="gantt-scroll">
   <div class="gantt-canvas" style="min-width:${minW}px">
     <div class="gantt-head">
-      <div class="gantt-namecol" style="width:200px"></div>
+      <div class="gantt-namecol"></div>
       <div class="gantt-tlcol" style="height:28px">
         ${months.map((m) => `<div class="gantt-mlbl" style="left:${pL(m)}">${MESES[m.getMonth()]} ${m.getFullYear()}</div>`).join('')}
       </div>
@@ -530,7 +540,7 @@
       const ini = gIni(e, i);
       const color = CAT_C[e.cat] || CAT_C.geral;
       return `<div class="gantt-row" data-id="${e.id}">
-        <div class="gantt-namecol" style="width:200px">
+        <div class="gantt-namecol">
           <span class="gantt-dot" style="background:${color}"></span>
           <span class="gantt-lbl" title="${esc(e.nome)}">${esc(e.nome)}</span>
           <button type="button" class="gantt-delbtn" data-gdel="${e.id}" title="Excluir">×</button>
@@ -546,7 +556,7 @@
         </div>
       </div>`;
     }).join('')}
-    ${todayL ? `<div class="gantt-today" style="left:${todayL}"></div>` : ''}
+    ${todayPos != null ? `<div class="gantt-today" title="Hoje" style="left:calc(var(--gantt-nomes) + (100% - var(--gantt-nomes)) * ${todayPos})"></div>` : ''}
   </div>
 </div>
 <div class="gantt-footer">
@@ -622,7 +632,7 @@
         if (!item) return;
         const newIni = modal.querySelector('#geInicio').value;
         const newPrazo = modal.querySelector('#gePrazo').value;
-        if (newIni >= newPrazo) { toast('O início deve ser anterior ao prazo.'); return; }
+        if (!newIni || !newPrazo || newIni > newPrazo) { toast('O início não pode ser depois do prazo.'); return; }   // um dia só vale
         item.nome = modal.querySelector('#geNome').value.trim();
         item.inicio = newIni;
         item.prazo = newPrazo;
@@ -636,78 +646,83 @@
       });
     }
 
-    // Arrastar barra para mover datas
+    // Arrastar barra para mover datas (mouse e toque usam as mesmas três funções)
     let drag = null;
+    const pegarBarra = (bar, x) => {
+      const item = cronograma.find((e) => e.id === bar.dataset.gedit);
+      if (!item) return;
+      const ini = item.inicio || gIni(item, cronograma.indexOf(item));
+      const tlcol = bar.closest('.gantt-tlcol');
+      drag = { bar, item, origIni: ini, origPrazo: item.prazo, startX: x, tlW: tlcol.getBoundingClientRect().width };
+      bar.classList.add('dragging');
+    };
+    const moverBarra = (x) => {
+      const delta = ((x - drag.startX) / drag.tlW) * gTotalMs;
+      const durMs = gMs(drag.origPrazo) - gMs(drag.origIni);
+      const newIniMs = gMs(drag.origIni) + delta;
+      drag.bar.style.left = ((newIniMs - gCS.getTime()) / gTotalMs * 100).toFixed(2) + '%';
+      drag.previewIni = diaLocal(new Date(newIniMs));
+      drag.previewPrazo = diaLocal(new Date(newIniMs + durMs));
+    };
+    const soltarBarra = () => {
+      const { bar, item, origIni, previewIni, previewPrazo } = drag;
+      drag = null;
+      bar.classList.remove('dragging');
+      if (previewIni && previewIni !== origIni) {
+        item.inicio = previewIni;
+        item.prazo = previewPrazo;
+        salvarCronograma();
+        toast('Etapa movida.');
+      }
+    };
     el.addEventListener('mousedown', (ev) => {
       const bar = ev.target.closest('[data-gedit]');
-      if (!bar || !gCS) return;
+      if (!bar || !gCS || ev.button !== 0) return;
       ev.preventDefault();
-      const id = bar.dataset.gedit;
-      const item = cronograma.find((x) => x.id === id);
-      if (!item) return;
-      const ini = item.inicio || gIni(item, cronograma.indexOf(item));
-      const tlcol = bar.closest('.gantt-tlcol');
-      drag = { bar, item, origIni: ini, origPrazo: item.prazo, startX: ev.clientX, tlW: tlcol.getBoundingClientRect().width };
-      bar.classList.add('dragging');
+      pegarBarra(bar, ev.clientX);
     });
-    document.addEventListener('mousemove', (ev) => {
-      if (!drag || !gCS) return;
-      const dx = ev.clientX - drag.startX;
-      const delta = (dx / drag.tlW) * gTotalMs;
-      const durMs = gMs(drag.origPrazo) - gMs(drag.origIni);
-      const newIniMs = gMs(drag.origIni) + delta;
-      drag.bar.style.left = ((newIniMs - gCS.getTime()) / gTotalMs * 100).toFixed(2) + '%';
-      drag.previewIni = new Date(newIniMs).toISOString().slice(0, 10);
-      drag.previewPrazo = new Date(newIniMs + durMs).toISOString().slice(0, 10);
-    });
-    document.addEventListener('mouseup', () => {
-      if (!drag) return;
-      if (drag.previewIni && drag.previewIni !== drag.origIni) {
-        drag.item.inicio = drag.previewIni;
-        drag.item.prazo = drag.previewPrazo;
-        salvarCronograma();
-        toast('Etapa movida.');
-      }
-      drag.bar.classList.remove('dragging');
-      drag = null;
-    });
+    document.addEventListener('mousemove', (ev) => { if (drag && gCS) moverBarra(ev.clientX); });
+    document.addEventListener('mouseup', () => { if (drag) soltarBarra(); });
 
-    // Suporte a toque (mobile)
+    // No celular o dedo que passa pela barra quase sempre está rolando a tela. Só segurar a barra
+    // por um instante a solta para arrastar; antes disso, rolar é rolar e as datas não mudam.
+    const ESPERA_TOQUE = 400, FOLGA_TOQUE = 8;
+    let espera = null, toque = null;
+    const largarEspera = () => { clearTimeout(espera); espera = null; toque = null; };
     el.addEventListener('touchstart', (ev) => {
+      largarEspera();
       const bar = ev.target.closest('[data-gedit]');
-      if (!bar || !gCS) return;
+      if (!bar || !gCS || ev.touches.length !== 1) return;
       const t = ev.touches[0];
-      const id = bar.dataset.gedit;
-      const item = cronograma.find((x) => x.id === id);
-      if (!item) return;
-      const ini = item.inicio || gIni(item, cronograma.indexOf(item));
-      const tlcol = bar.closest('.gantt-tlcol');
-      drag = { bar, item, origIni: ini, origPrazo: item.prazo, startX: t.clientX, tlW: tlcol.getBoundingClientRect().width };
+      toque = { x: t.clientX, y: t.clientY };
+      espera = setTimeout(() => {
+        espera = null;
+        pegarBarra(bar, toque.x);
+        if (drag && navigator.vibrate) navigator.vibrate(15);
+      }, ESPERA_TOQUE);
     }, { passive: true });
-    document.addEventListener('touchmove', (ev) => {
-      if (!drag || !gCS) return;
-      const dx = ev.touches[0].clientX - drag.startX;
-      const delta = (dx / drag.tlW) * gTotalMs;
-      const durMs = gMs(drag.origPrazo) - gMs(drag.origIni);
-      const newIniMs = gMs(drag.origIni) + delta;
-      drag.bar.style.left = ((newIniMs - gCS.getTime()) / gTotalMs * 100).toFixed(2) + '%';
-      drag.previewIni = new Date(newIniMs).toISOString().slice(0, 10);
-      drag.previewPrazo = new Date(newIniMs + durMs).toISOString().slice(0, 10);
-    }, { passive: true });
-    document.addEventListener('touchend', () => {
-      if (!drag) return;
-      if (drag.previewIni && drag.previewIni !== drag.origIni) {
-        drag.item.inicio = drag.previewIni;
-        drag.item.prazo = drag.previewPrazo;
-        salvarCronograma();
-        toast('Etapa movida.');
-      }
-      drag = null;
+    el.addEventListener('touchmove', (ev) => {
+      const t = ev.touches[0];
+      if (drag && gCS) { ev.preventDefault(); moverBarra(t.clientX); return; }
+      if (toque && Math.hypot(t.clientX - toque.x, t.clientY - toque.y) > FOLGA_TOQUE) largarEspera();
+    }, { passive: false });
+    el.addEventListener('touchend', (ev) => {
+      largarEspera();
+      if (!drag) return;                       // toque curto: segue para o clique, que abre a edição
+      ev.preventDefault();
+      soltarBarra();
     });
+    el.addEventListener('touchcancel', () => {
+      largarEspera();
+      if (drag) { drag = null; renderGantt(); }   // o sistema interrompeu o gesto: nada muda
+    });
+    // Segurar a barra não pode abrir o menu do navegador no meio do gesto.
+    el.addEventListener('contextmenu', (ev) => { if (drag || espera) ev.preventDefault(); });
   }
 
   // -------------------------------------------------------- cronograma
   function salvarCronograma() {
+    cronograma.sort((a, b) => a.prazo.localeCompare(b.prazo));
     gravar(CRONOGRAMA_KEY, cronograma);
     renderCronograma();
     renderGantt();
@@ -791,7 +806,7 @@
 
         if (btn.dataset.action === 'toggle') {
           item.concluido = !item.concluido;
-          item.dataConclusao = item.concluido ? new Date().toISOString().slice(0, 10) : null;
+          item.dataConclusao = item.concluido ? diaLocal() : null;
           salvarCronograma();
           toast(item.concluido ? `Etapa "${item.nome}" marcada como CONCLUÍDA!` : `Etapa "${item.nome}" marcada como pendente.`);
         } else if (btn.dataset.action === 'del') {
@@ -864,7 +879,6 @@
         };
 
         cronograma.push(nova);
-        cronograma.sort((a, b) => a.prazo.localeCompare(b.prazo));
         salvarCronograma();
         fechaModal();
         form.reset();
@@ -1005,17 +1019,16 @@
   function initPomodoro() {
     const el = $('#pomoTempo'); if (!el) return;
     let resta = 25 * 60, timer = null, modo = 'foco';
-    const hojeK = 'pandora.pomo.' + diaLocal();
-    let ciclos = +ler(hojeK, 0);
+    const hojeK = () => 'pandora.pomo.' + diaLocal();      // a página pode ficar aberta de um dia para o outro
     const pinta = () => {
       el.textContent = String(Math.floor(resta / 60)).padStart(2, '0') + ':' + String(resta % 60).padStart(2, '0');
-      $('#pomoCiclos').textContent = ciclos + ' bloco(s) concluído(s) hoje';
+      $('#pomoCiclos').textContent = +ler(hojeK(), 0) + ' bloco(s) concluído(s) hoje';
     };
     const para = () => { clearInterval(timer); timer = null; $('#pomoIniciar').textContent = 'Continuar'; };
     const tick = () => {
       if (--resta > 0) return pinta();
       para();
-      if (modo === 'foco') { ciclos++; gravar(hojeK, ciclos); toast('Bloco concluído. Faça uma pausa.'); }
+      if (modo === 'foco') { gravar(hojeK(), +ler(hojeK(), 0) + 1); toast('Bloco concluído. Faça uma pausa.'); }
       else toast('Pausa encerrada. Hora de voltar.');
       modo = 'foco'; resta = 25 * 60; $('#pomoIniciar').textContent = 'Iniciar'; pinta();
     };
