@@ -122,6 +122,12 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/Artigo 3 US",
+  "nome": "Alekseev e Bobe 2019 - GaborNet",
+  "arquivo": "PDF/Artigo 3 US/Alekseev e Bobe 2019 - GaborNet.pdf",
+  "kb": 1138
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
   "nome": "An Improved Vision Mamba Unet",
   "arquivo": "PDF/Artigo 3 US/An Improved Vision Mamba Unet.pdf",
   "kb": 1424
@@ -143,6 +149,24 @@ window.DADOS_PDFS = [
   "nome": "BWS-Net_An_Optimal_Deep_Learning_Architecture_for_the_Anterior_Bladder_Wall_Segmentation_Using_Ultrasound_Imaging",
   "arquivo": "PDF/Artigo 3 US/BWS-Net_An_Optimal_Deep_Learning_Architecture_for_the_Anterior_Bladder_Wall_Segmentation_Using_Ultrasound_Imaging.pdf",
   "kb": 7133
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Cao 2021 - Swin-Unet",
+  "arquivo": "PDF/Artigo 3 US/Cao 2021 - Swin-Unet.pdf",
+  "kb": 2828
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Chen 2018 - DeepLabV3+",
+  "arquivo": "PDF/Artigo 3 US/Chen 2018 - DeepLabV3+.pdf",
+  "kb": 4094
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Chen 2021 - TransUNet",
+  "arquivo": "PDF/Artigo 3 US/Chen 2021 - TransUNet.pdf",
+  "kb": 630
  },
  {
   "pasta": "PDF/Artigo 3 US",
@@ -182,6 +206,12 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/Artigo 3 US",
+  "nome": "Gao 2026 - UltraSeg (original, colonoscopia)",
+  "arquivo": "PDF/Artigo 3 US/Gao 2026 - UltraSeg (original, colonoscopia).pdf",
+  "kb": 2607
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
   "nome": "GCAESeg--Grouped-Channel-Attention-Enhanced-network-for-_2025_Pattern-Recogn",
   "arquivo": "PDF/Artigo 3 US/GCAESeg--Grouped-Channel-Attention-Enhanced-network-for-_2025_Pattern-Recogn.pdf",
   "kb": 1198
@@ -194,9 +224,63 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/Artigo 3 US",
+  "nome": "Isensee 2021 - nnU-Net (versão arXiv)",
+  "arquivo": "PDF/Artigo 3 US/Isensee 2021 - nnU-Net (versão arXiv).pdf",
+  "kb": 9114
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Khaledyan 2023 - WATUNet",
+  "arquivo": "PDF/Artigo 3 US/Khaledyan 2023 - WATUNet.pdf",
+  "kb": 1590
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Lee 2014 - Deeply-Supervised Nets",
+  "arquivo": "PDF/Artigo 3 US/Lee 2014 - Deeply-Supervised Nets.pdf",
+  "kb": 776
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
   "nome": "Lightweight image segmentation for",
   "arquivo": "PDF/Artigo 3 US/Lightweight image segmentation for.pdf",
   "kb": 2441
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Lin 2017 - Focal Loss",
+  "arquivo": "PDF/Artigo 3 US/Lin 2017 - Focal Loss.pdf",
+  "kb": 1267
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Liu 2018 - Multi-level Wavelet-CNN",
+  "arquivo": "PDF/Artigo 3 US/Liu 2018 - Multi-level Wavelet-CNN.pdf",
+  "kb": 6032
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Liu 2024 - VMamba",
+  "arquivo": "PDF/Artigo 3 US/Liu 2024 - VMamba.pdf",
+  "kb": 3161
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Luan 2017 - Gabor Convolutional Networks",
+  "arquivo": "PDF/Artigo 3 US/Luan 2017 - Gabor Convolutional Networks.pdf",
+  "kb": 2346
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Ma 2024 - MedSAM (versão arXiv)",
+  "arquivo": "PDF/Artigo 3 US/Ma 2024 - MedSAM (versão arXiv).pdf",
+  "kb": 3811
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Ma 2024 - U-Mamba",
+  "arquivo": "PDF/Artigo 3 US/Ma 2024 - U-Mamba.pdf",
+  "kb": 13056
  },
  {
   "pasta": "PDF/Artigo 3 US",
@@ -218,6 +302,18 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/Artigo 3 US",
+  "nome": "Meyer 2024 - UltraSam",
+  "arquivo": "PDF/Artigo 3 US/Meyer 2024 - UltraSam.pdf",
+  "kb": 20000
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Milletari 2016 - V-Net (perda Dice)",
+  "arquivo": "PDF/Artigo 3 US/Milletari 2016 - V-Net (perda Dice).pdf",
+  "kb": 4251
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
   "nome": "MSL-Net--A-lightweight-self-supervised-multi-task-framework-fo_2025_Internet",
   "arquivo": "PDF/Artigo 3 US/MSL-Net--A-lightweight-self-supervised-multi-task-framework-fo_2025_Internet.pdf",
   "kb": 2747
@@ -227,6 +323,12 @@ window.DADOS_PDFS = [
   "nome": "Neurourology and Urodynamics - 2025 - Jeong - Portable Ultrasound Bladder Volume Measurement Over Entire Volume Range Using",
   "arquivo": "PDF/Artigo 3 US/Neurourology and Urodynamics - 2025 - Jeong - Portable Ultrasound Bladder Volume Measurement Over Entire Volume Range Using.pdf",
   "kb": 519
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Oktay 2018 - Attention U-Net",
+  "arquivo": "PDF/Artigo 3 US/Oktay 2018 - Attention U-Net.pdf",
+  "kb": 3568
  },
  {
   "pasta": "PDF/Artigo 3 US",
@@ -248,6 +350,18 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/Artigo 3 US",
+  "nome": "Ronneberger 2015 - U-Net",
+  "arquivo": "PDF/Artigo 3 US/Ronneberger 2015 - U-Net.pdf",
+  "kb": 1610
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Ruan 2024 - VM-UNet",
+  "arquivo": "PDF/Artigo 3 US/Ruan 2024 - VM-UNet.pdf",
+  "kb": 1248
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
   "nome": "Segment Anything in 3D Medical",
   "arquivo": "PDF/Artigo 3 US/Segment Anything in 3D Medical.pdf",
   "kb": 9233
@@ -257,6 +371,12 @@ window.DADOS_PDFS = [
   "nome": "SegProtoNet",
   "arquivo": "PDF/Artigo 3 US/SegProtoNet.pdf",
   "kb": 1878
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Seth 2024 - U-WNO",
+  "arquivo": "PDF/Artigo 3 US/Seth 2024 - U-WNO.pdf",
+  "kb": 148
  },
  {
   "pasta": "PDF/Artigo 3 US",
@@ -287,6 +407,36 @@ window.DADOS_PDFS = [
   "nome": "Use of a three-dimensional ultrasound device for",
   "arquivo": "PDF/Artigo 3 US/Use of a three-dimensional ultrasound device for.pdf",
   "kb": 829
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Xie 2021 - SegFormer",
+  "arquivo": "PDF/Artigo 3 US/Xie 2021 - SegFormer.pdf",
+  "kb": 5645
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Xue 2019 - Signed Distance Maps",
+  "arquivo": "PDF/Artigo 3 US/Xue 2019 - Signed Distance Maps.pdf",
+  "kb": 933
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Zhang 2018 - ResUNet",
+  "arquivo": "PDF/Artigo 3 US/Zhang 2018 - ResUNet.pdf",
+  "kb": 2151
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Zhang 2025 - FreqDINO",
+  "arquivo": "PDF/Artigo 3 US/Zhang 2025 - FreqDINO.pdf",
+  "kb": 3281
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Zhang e Liu 2023 - SAMed",
+  "arquivo": "PDF/Artigo 3 US/Zhang e Liu 2023 - SAMed.pdf",
+  "kb": 1580
  },
  {
   "pasta": "PDF/Para conhecimento",
