@@ -57,8 +57,19 @@ class TelaHoje(unittest.TestCase):
     def test_prazo_da_qualificacao_e_o_mesmo_em_todo_lugar(self):
         for arq in ("ferramentas_guia.js", "painel_ia/tutor_ferramentas.py", "painel_ia/tutor_prompt.py"):
             texto = (RAIZ / arq).read_text(encoding="utf-8")
-            self.assertIn("31/03/2027", texto, arq)
-            self.assertNotIn("31/05/2027", texto, arq)
+            self.assertIn("31/05/2027", texto, arq)
+            self.assertNotIn("31/03/2027", texto, arq)
+
+    def test_etapas_da_qualificacao_seguem_em_ordem_ate_31_de_maio(self):
+        etapas = dict((i, (ini, fim)) for i, ini, fim in re.findall(
+            r"etapa\('(crono-[\w-]+)',.*?'(\d{4}-\d\d-\d\d)', '(\d{4}-\d\d-\d\d)'", self.js))
+        ordem = ["crono-q0", "crono-q1", "crono-q2", "crono-q3a", "crono-q3", "crono-q4", "crono-q5", "crono-q6", "crono-q7", "crono-6"]
+        for antes, depois in zip(ordem, ordem[1:]):
+            self.assertLessEqual(*etapas[antes])
+            self.assertLess(etapas[antes][1], etapas[depois][0], f"{antes} invade {depois}")
+        self.assertEqual(etapas["crono-6"][1], "2027-05-31")
+        self.assertGreater(etapas["crono-q8"][0], "2027-05-31")
+        self.assertRegex(self.js, r"artigo: \{[^}]*prazo: '2027-05-31'")
 
     def test_pomodoro_usa_a_data_local(self):
         self.assertIn("'pandora.pomo.' + diaLocal()", self.js)

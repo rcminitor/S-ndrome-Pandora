@@ -38,7 +38,7 @@
     ['Ferramentas e método', 'Imagens/Ferramentas-e-Metodo/Mendeley.jpeg', 'Mendeley'],
   ];
 
-  // Plano de trás para frente a partir do prazo da qualificação: quarta, 31/03/2027.
+  // Plano de trás para frente a partir do prazo da qualificação: segunda, 31/05/2027.
   // Chave nova (v3): os cronogramas anteriores (v1, v2) continuam guardados no navegador.
   const CRONOGRAMA_KEY = 'pandora.cronograma.v3';
   const etapa = (id, nome, cat, catNome, inicio, prazo, obs, extra = {}) =>
@@ -53,22 +53,22 @@
       'Fichamentos e Estado da Arte já prontos: ler só as fontes desta parte.'),
     etapa('crono-q2', 'Qualificação: metodologia e proposta (rascunho)', 'artigo', 'Qualificação', '2027-01-25', '2027-02-05',
       'Começar pelo método do Artigo 3 (ultrassom) e seguir para o do Artigo 1. O que depende da CEUA (maio de 2027) entra como proposta.'),
-    etapa('crono-q3a', 'Artigo 3 (CBM): manuscrito para a qualificação — prioridade', 'artigo', 'Artigo Científico', '2027-02-08', '2027-02-19',
-      'Ultrassom da bexiga e das adrenais. Vai à qualificação como manuscrito. Carnaval: 08 a 10/02.'),
-    etapa('crono-q3', 'Artigo 1 (CMPB): manuscrito para a qualificação', 'artigo', 'Artigo Científico', '2027-02-22', '2027-02-26',
+    etapa('crono-q3a', 'Artigo 3 (CBM): manuscrito para a qualificação — prioridade', 'artigo', 'Artigo Científico', '2027-02-08', '2027-03-25',
+      'Ultrassom da bexiga e das adrenais. Vai à qualificação como manuscrito. O que depende da CEUA entra sem resultado de dados reais. Carnaval: 08 a 10/02.'),
+    etapa('crono-q3', 'Artigo 1 (CMPB): manuscrito para a qualificação', 'artigo', 'Artigo Científico', '2027-03-29', '2027-04-16',
       'Depois do Artigo 3, que tem prioridade. Vai à qualificação como manuscrito.'),
-    etapa('crono-q4', 'Qualificação: versão completa revisada', 'artigo', 'Qualificação', '2027-03-01', '2027-03-05',
-      'Juntar as partes e os dois manuscritos e revisar. Versão completa em 05/03.'),
-    etapa('crono-q5', 'Leitura do orientador', 'artigo', 'Qualificação', '2027-03-08', '2027-03-16',
+    etapa('crono-q4', 'Qualificação: versão completa revisada', 'artigo', 'Qualificação', '2027-04-19', '2027-04-23',
+      'Juntar as partes e os dois manuscritos e revisar. Entrega ao orientador em 23/04.'),
+    etapa('crono-q5', 'Leitura do orientador', 'artigo', 'Qualificação', '2027-04-26', '2027-05-04',
       'Sete dias úteis para o orientador ler a versão completa.'),
-    etapa('crono-q6', 'Ajustes finais, ABNT e envio à banca', 'artigo', 'Qualificação', '2027-03-17', '2027-03-19',
-      'Envio à banca em 19/03 (ajustar ao prazo de antecedência do PPGEE).'),
-    etapa('crono-q7', 'Apresentação da qualificação', 'artigo', 'Qualificação', '2027-03-22', '2027-03-30',
-      'Slides e ensaio. Sexta-feira Santa: 26/03.'),
-    etapa('crono-6', 'Qualificação: prazo final (UFC)', 'artigo', 'Qualificação', '2027-03-31', '2027-03-31',
-      'Qualificação até quarta-feira, 31/03/2027.'),
-    etapa('crono-q8', 'Artigo 1 (CMPB): ajustes e submissão', 'artigo', 'Artigo Científico', '2027-04-01', '2027-04-16',
-      'Data a rever: a CEUA está prevista para maio de 2027. A defesa exige artigo aceito em revista A1/A2 da Engenharias IV (Art. 55, V).'),
+    etapa('crono-q6', 'Ajustes finais, ABNT e envio à banca', 'artigo', 'Qualificação', '2027-05-05', '2027-05-10',
+      'Envio à banca em 10/05, três semanas antes. Confirmar a antecedência com o orientador.'),
+    etapa('crono-q7', 'Apresentação da qualificação', 'artigo', 'Qualificação', '2027-05-11', '2027-05-28',
+      'Slides e ensaio.'),
+    etapa('crono-6', 'Qualificação: prazo final (UFC)', 'artigo', 'Qualificação', '2027-05-31', '2027-05-31',
+      'Qualificação na segunda-feira, 31/05/2027.'),
+    etapa('crono-q8', 'Artigo 1 (CMPB): ajustes e submissão', 'artigo', 'Artigo Científico', '2027-06-01', '2027-06-30',
+      'Data provisória: depende da CEUA, prevista para maio de 2027. A defesa exige artigo aceito em revista A1/A2 da Engenharias IV (Art. 55, V).'),
     etapa('crono-2', 'Especificação e Arquitetura de Sensores IoT', 'iot', 'Projeto IoT', '2027-04-01', '2027-04-30',
       'Dimensionamento de células de carga, microfone INMP441, AHT10 e placa ESP32-S3-CAM. Fase da tese, depois da qualificação.'),
     etapa('crono-ceua', 'CEUA: submissão do protocolo', 'pesquisa', 'Ética', '2027-05-01', '2027-05-31',
@@ -89,11 +89,16 @@
   let cronograma = lerArray(CRONOGRAMA_KEY, CRONOGRAMA_PADRAO)
     .filter((item) => item && typeof item === 'object' && item.id && item.nome && item.prazo);
   if (!cronograma.length) cronograma = JSON.parse(JSON.stringify(CRONOGRAMA_PADRAO));
-  // Decisão de 23/12/2026 (Artigos 3 e 1 na qualificação, prioridade para o 3): atualiza uma única vez
-  // só estas etapas no cronograma já salvo no navegador; conclusões e demais edições são mantidas.
-  const CRONOGRAMA_AJUSTE_KEY = 'pandora.cronograma.ajuste-20261223';
-  if (!ler(CRONOGRAMA_AJUSTE_KEY, false)) {
-    ['crono-q2', 'crono-q3a', 'crono-q3', 'crono-q4', 'crono-q8', 'crono-ceua'].forEach((id) => {
+  // Decisões do Romulo que mudam etapas de um cronograma já salvo no navegador: cada uma é aplicada
+  // uma única vez, só nas etapas listadas; conclusões e demais edições são mantidas.
+  const CRONOGRAMA_AJUSTES = [
+    // 23/12/2026: Artigos 3 e 1 na qualificação, prioridade para o 3.
+    ['pandora.cronograma.ajuste-20261223', ['crono-q2', 'crono-q3a', 'crono-q3', 'crono-q4', 'crono-q8', 'crono-ceua']],
+    // 26/12/2026: qualificação em 31/05/2027.
+    ['pandora.cronograma.ajuste-20261226', ['crono-q3a', 'crono-q3', 'crono-q4', 'crono-q5', 'crono-q6', 'crono-q7', 'crono-6', 'crono-q8']],
+  ];
+  CRONOGRAMA_AJUSTES.filter(([chave]) => !ler(chave, false)).forEach(([chave, ids]) => {
+    ids.forEach((id) => {
       const nova = JSON.parse(JSON.stringify(CRONOGRAMA_PADRAO.find((e) => e.id === id)));
       const atual = cronograma.find((e) => e.id === id);
       if (atual) Object.assign(atual, nova, { concluido: atual.concluido, dataConclusao: atual.dataConclusao });
@@ -101,8 +106,8 @@
     });
     cronograma.sort((a, b) => a.prazo.localeCompare(b.prazo));
     gravar(CRONOGRAMA_KEY, cronograma);
-    gravar(CRONOGRAMA_AJUSTE_KEY, true);
-  }
+    gravar(chave, true);
+  });
   let filtroCronoAtual = 'todos';
 
   // Gantt helpers (module-level so initGantt can read after each renderGantt)
@@ -119,7 +124,7 @@
 
   const METAS_PADRAO = {
     iot:    { nome: '1. Elaborar os projetos IoT', unidade: 'tarefas', total: 12, feitoBase: 0, prazo: '2027-05-31', campo: 'tarefasIot' },
-    artigo: { nome: '2. Qualificação — escrever o artigo', unidade: 'páginas', total: 20, feitoBase: 0, prazo: '2027-03-31', campo: 'pagArtigo' },
+    artigo: { nome: '2. Qualificação — escrever o artigo', unidade: 'páginas', total: 20, feitoBase: 0, prazo: '2027-05-31', campo: 'pagArtigo' },
     tese:   { nome: '3. Apresentar a tese', unidade: 'páginas', total: 150, feitoBase: 0, prazo: '2027-09-30', prazoLimite: '2028-05-31', campo: 'pagTese' },
   };
 
@@ -208,6 +213,8 @@
     const salva = metasSalvas[k];
     return [k, { ...padrao, ...(salva && typeof salva === 'object' && !Array.isArray(salva) ? salva : {}) }];
   }));
+  // 31/03/2027 era o prazo padrão da qualificação até 26/12/2026; quem o tinha salvo recebe o novo.
+  if (metas.artigo.prazo === '2027-03-31') metas.artigo.prazo = METAS_PADRAO.artigo.prazo;
   const salvarRegistros = () => { manuais.sort((a, b) => a.semana.localeCompare(b.semana)); gravar(STORE_KEY, manuais); mesclar(); renderTudo(); };
 
   const escrita = (r) => (+r.pagArtigo || 0) + (+r.pagTese || 0);
@@ -1020,8 +1027,8 @@
 
   // ------------------------------------------------------------- Hoje
   // Rotina combinada com o Romulo, igual à do Google Agenda: blocos de seg a sáb
-  // de 21/12/2026 até a véspera da qualificação; gatos todos os dias.
-  const ROTINA_INICIO = '2026-12-21', ROTINA_FIM = '2027-03-30';
+  // de 21/12/2026 até 28/05/2027, a sexta antes da qualificação; gatos todos os dias.
+  const ROTINA_INICIO = '2026-12-21', ROTINA_FIM = '2027-05-28';
   const ROTINA_DIA = [
     ['06:00', '07:30', 'gatos', 'Gatos'],
     ['08:00', '09:30', 'escrita', 'Escrita 1'],
@@ -1129,7 +1136,7 @@
     const el = $('#pnHoje'); if (!el) return;
     const agora = new Date(), dia = diaLocal(agora);
     const blocos = blocosDeHoje(agora);
-    const qualif = (cronograma.find((e) => e.id === 'crono-6') || {}).prazo || '2027-03-31';
+    const qualif = (cronograma.find((e) => e.id === 'crono-6') || {}).prazo || '2027-05-31';
     const faltam = diasAte(qualif);
     const { ativa, proxima, vencidas } = etapaDaVez(dia);
     const foco = focoDoDia(dia), ativo = focoAtivo();

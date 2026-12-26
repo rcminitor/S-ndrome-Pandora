@@ -89,7 +89,7 @@ Responda exatamente nestas 5 seções, sem texto antes delas:
 
 FORMATO_FERRAMENTAS = """Você está no modo **Guia de Ferramentas de Apoio** (ensinar como e quando usar as ferramentas científicas do projeto na tese do Romulo). Use apenas as fichas de ferramentas fornecidas e o contexto real do projeto; não invente menus, botões ou recursos não confirmados (use NÃO CONFIRMADO se algum detalhe não constar). Nunca escreva texto da qualificação, da tese ou dos artigos.
 Responda exatamente nestas 5 seções, sem texto antes delas:
-1. **Ferramentas recomendadas para este momento** (quais ferramentas usar agora e por quê, ligando à etapa real da tese: Qualificação 31/03/2027, Artigo 3 US bexiga/adrenais, Artigo 1 prontuários/classe latente, Artigo 2 ECG/VFC ou Revisão Sistemática PRISMA 2020).
+1. **Ferramentas recomendadas para este momento** (quais ferramentas usar agora e por quê, ligando à etapa real da tese: Qualificação 31/05/2027, Artigo 3 US bexiga/adrenais, Artigo 1 prontuários/classe latente, Artigo 2 ECG/VFC ou Revisão Sistemática PRISMA 2020).
 2. **Quando usar (e quando NÃO usar)** (momento certo no fluxo da pesquisa e como evitar duplicar trabalho com o cofre Obsidian ou com o Painel).
 3. **Como usar na prática (passo a passo)** (passos numerados e objetivos, começando pela primeira ação concreta).
 4. **Integração com o projeto Pandora e cuidados de integridade** (como ligar ao cofre Obsidian, arquivos .bib, Painel IA ou repositórios Git; alertas da Portaria CAPES nº 494/2026 e LGPD, incluindo registro em Notas/Registro de uso de IA.md quando houver IA).
