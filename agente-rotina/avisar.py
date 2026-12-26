@@ -1,4 +1,4 @@
-"""Lembretes diários de 6 horas de escrita e 3 de leitura, por WhatsApp e e-mail.
+"""Lembretes de 6 horas de escrita e 3 de leitura, de segunda a sábado, por WhatsApp e e-mail.
 
 Roda em dois lugares possíveis (coloque a chave em UM só, senão as mensagens chegam em dobro):
   - nuvem: GitHub Actions (.github/workflows/avisos.yml), mesmo com o PC desligado;
@@ -11,7 +11,7 @@ Configuração — variáveis de ambiente (nuvem) ou %USERPROFILE%\\.agente-roti
     AGENTE_COFRE (opcional)        caminho do cofre; padrão = "cofre" em rotina.json
     AGENTE_ESTADO (opcional)       arquivo de estado; padrão = ~/.agente-rotina/enviados.json
     AGENTE_TOLERANCIA (opcional)   minutos de atraso aceitos para um aviso; padrão 15
-    ROTINA_JSON (opcional)         conteúdo de rotina.json (na nuvem vem de um secret, para não ficar público)
+    ROTINA_JSON (opcional)         conteúdo de rotina.json; os avisos só usam dele o "fuso" (padrão America/Fortaleza)
     AGENTE_PAUSA_ATE (opcional)    AAAA-MM-DD: pausa até essa data (variável do repositório no GitHub)
 
 Uso:
@@ -106,18 +106,30 @@ def enviar(cfg, texto):
         enviar_canal(canal, cfg, texto)
 
 
+# Os mesmos blocos e datas do painel (ROTINA_DIA, ROTINA_INICIO e ROTINA_FIM em painel.js);
+# tests/test_avisos_rotina.py falha se um dos dois mudar sozinho.
+ROTINA_INICIO, ROTINA_FIM = date(2026, 12, 21), date(2027, 5, 28)
+BLOCOS = [
+    ("08:00", "09:30", "escrita", 1), ("09:45", "11:15", "escrita", 2),
+    ("11:30", "12:30", "leitura", 1), ("13:30", "15:00", "escrita", 3),
+    ("15:15", "16:45", "escrita", 4), ("17:00", "18:00", "leitura", 2),
+    ("20:45", "21:45", "leitura", 3),
+]
+
+
+def dia_de_rotina(dia):
+    return dia.weekday() != 6 and ROTINA_INICIO <= dia <= ROTINA_FIM
+
+
 def lembretes_diarios():
-    for hora, fim, tipo, numero in [
-        ("08:00", "09:30", "escrita", 1), ("09:45", "11:15", "escrita", 2),
-        ("11:30", "12:30", "leitura", 1), ("14:00", "15:30", "escrita", 3),
-        ("15:45", "17:15", "escrita", 4), ("17:30", "18:30", "leitura", 2),
-        ("20:30", "21:30", "leitura", 3),
-    ]:
+    for hora, fim, tipo, numero in BLOCOS:
         yield hora, f"{hora}–{fim}: {tipo}, bloco {numero}. Meta diária: 6 h de escrita e 3 h de leitura. Registre o tempo efetivamente cumprido, descontando as pausas."
-    yield "21:40", "Fechamento do dia: você completou 6 h de escrita e 3 h de leitura? Registre as horas efetivamente cumpridas e o que ficou pendente. Este aviso não mede seu trabalho nem lê respostas."
+    yield "21:55", "Fechamento do dia: você completou 6 h de escrita e 3 h de leitura? Registre as horas efetivamente cumpridas e o que ficou pendente. Este aviso não mede seu trabalho nem lê respostas."
 
 
 def executar_diario(cfg, agora, estado, salvar):
+    if not dia_de_rotina(agora.date()):
+        return False
     enviados = estado.setdefault("diarios", {})
     hoje = agora.date().isoformat()
     # Retenção limitada; uma entrega por horário, data e canal.
@@ -312,26 +324,24 @@ def aviso_quinzenal(rotina, agora, semana):
 
 
 def carregar_rotina():
-    """Rotina do secret ROTINA_JSON (nuvem) ou de rotina.json (local); None se não houver."""
+    """Rotina do secret ROTINA_JSON (nuvem) ou de rotina.json (local); vazia se não houver ou não abrir."""
     bruto = os.environ.get("ROTINA_JSON", "").strip()
     if not bruto and (AQUI / "rotina.json").exists():
         bruto = (AQUI / "rotina.json").read_text(encoding="utf-8")
     if not bruto:
-        return None
+        return {}
     try:
-        return json.loads(bruto)
+        rotina = json.loads(bruto)
     except json.JSONDecodeError as e:
-        log(f"ROTINA_JSON não é um JSON válido (linha {e.lineno}): cole o arquivo inteiro, sem cortes")
-        sys.exit(1)
+        # Só o fuso vem daqui: um JSON cortado não pode calar os avisos do dia.
+        log(f"ROTINA_JSON não é um JSON válido (linha {e.lineno}); usando o fuso padrão", True)
+        return {}
+    return rotina if isinstance(rotina, dict) else {}
 
 
 def main():
     rotina = carregar_rotina()
-    so_canal = any(a in sys.argv for a in ("--teste", "--telegram-chat-id"))
-    if rotina is None and not so_canal:
-        log("rotina não encontrada: cadastre o secret ROTINA_JSON (conteúdo de rotina.json) no GitHub")
-        sys.exit(1)
-    agora = datetime.now(ZoneInfo((rotina or {}).get("fuso", "America/Fortaleza")))
+    agora = datetime.now(ZoneInfo(rotina.get("fuso", "America/Fortaleza")))
     hoje = agora.date()
 
     if "--pausar" in sys.argv:
@@ -340,6 +350,8 @@ def main():
         PAUSA.unlink(missing_ok=True)
         return print("pausa encerrada")
     if "--hoje" in sys.argv:
+        if not dia_de_rotina(hoje):
+            return print("Hoje não há avisos: domingo ou fora do período da rotina.")
         for hora, texto in lembretes_diarios():
             print(f"{hora}  {texto}")
         return
