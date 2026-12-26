@@ -10,8 +10,9 @@ from pathlib import Path
 
 import numpy as np
 import requests
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel
 
@@ -36,14 +37,28 @@ def _post_gpu(nome: str, *args, **kwargs):
         return requests.post(*args, **kwargs)
 
 
-app = FastAPI(title="Pandora Estudo & Tese Local (GPU)")
+# Só o site publicado e o Painel de Estudo conversam com este painel, além dele mesmo.
+ORIGENS = ["https://rcminitor.github.io", "http://127.0.0.1:8765", "http://localhost:8765"]
+
+
+def recusar_estranhos(request: Request):
+    """Outro site aberto no navegador não comanda este painel. Sem Origin (scripts, .bat) continua valendo:
+    o navegador sempre informa a origem quando um site manda gravar ou executar alguma coisa."""
+    origem = request.headers.get("origin")
+    if (request.method not in ("GET", "HEAD", "OPTIONS") and origem
+            and origem not in ORIGENS and origem != f"http://{request.headers.get('host')}"):
+        raise HTTPException(status_code=403, detail="Pedido recusado: veio de outro site.")
+
+
+app = FastAPI(title="Pandora Estudo & Tese Local (GPU)", dependencies=[Depends(recusar_estranhos)])
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=ORIGENS,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])   # domínio alheio apontado para este PC
 
 STATIC_DIR = BASE_DIR / "static"
 SESSOES_DB_PATH = BASE_DIR / "tutor_sessoes.db"
@@ -275,7 +290,7 @@ def favicon():
 @app.get("/pdf")
 def abrir_pdf(caminho: str):
     alvo = (VAULT_DIR / caminho).resolve()
-    if not str(alvo).startswith(str(VAULT_DIR.resolve())) or not alvo.exists() or alvo.suffix.lower() != ".pdf":
+    if not alvo.is_relative_to(VAULT_DIR.resolve()) or not alvo.exists() or alvo.suffix.lower() != ".pdf":
         raise HTTPException(status_code=404, detail="PDF não encontrado.")
     return FileResponse(alvo, media_type="application/pdf", headers={"Content-Disposition": f'inline; filename="{alvo.name}"'})
 

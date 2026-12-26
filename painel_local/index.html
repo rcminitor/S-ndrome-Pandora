@@ -71,6 +71,7 @@ textarea#editor { width: 100%; min-height: calc(100vh - 250px); resize: vertical
 .msg small { display: block; color: var(--muted); font-size: .72rem; margin-top: 4px; }
 #entrada { width: 100%; min-height: 70px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: var(--bg); color: var(--ink); font: inherit; resize: vertical; }
 .status { font-size: .8rem; color: var(--muted); }
+.status .falhou { color: var(--bad); }
 .st-bloco { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); font-size: .86rem; margin-bottom: 4px; }
 .st-eu.ok { color: var(--ok); }
 .selo.cofre { border-color: var(--accent); color: var(--accent); }
@@ -282,11 +283,12 @@ const api = async (url, corpo) => {
   const r = await fetch(url, corpo ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) } : {});
   const ct = r.headers.get('content-type') || '';
   const d = ct.includes('json') ? await r.json() : await r.text();
-  if (!r.ok) throw new Error((d && d.erro) || r.statusText);
+  if (!r.ok) throw Object.assign(new Error((d && d.erro) || r.statusText), { conflito: !!(d && d.conflito) });
   return d;
 };
 
 let estado = {}, aba = 'ler', atual = null, secao = null, historico = [], sujo = false;
+let versaoSecao = '', salvando = Promise.resolve(true);
 const TEXTOS = {
   ler: ['Para ler', 'Clique num PDF e em “Ler com o agente”: ele traz só o relevante, as citações e baixa os artigos citados para a pasta “- citados”.'],
   lido: ['Lidos', 'O que você marcou: li inteiro ou li uma parte. O PDF continua onde está; a marcação vai para a nota do artigo no cofre.'],
@@ -698,7 +700,7 @@ function listarSecoes() {
 async function abrirSecao(nome) {
   if (sujo && !confirm('Há alterações não salvas. Sair mesmo assim?')) return;
   const d = await api('/api/secao?nome=' + encodeURIComponent(nome));
-  secao = d.nome; historico = []; sujo = false;
+  secao = d.nome; versaoSecao = d.versao; historico = []; sujo = false;
   $('#tSecao').textContent = secao;
   $('#editor').disabled = false; $('#editor').value = d.texto;
   $('#chat').innerHTML = ''; $('#stSalvo').textContent = ''; $('#rastreio').innerHTML = '';
@@ -714,16 +716,47 @@ async function semanaTese() {
       : '📈 Esta semana ainda sem páginas novas. Seções cujo nome começa com "Artigo" contam para a qualificação.';
   } catch (e) {}
 }
-async function salvar() {
-  if (!secao) return;
-  await api('/api/secao', { nome: secao, texto: $('#editor').value });
-  sujo = false; $('#stSalvo').textContent = 'Salvo às ' + new Date().toLocaleTimeString('pt-BR').slice(0, 5);
+// Um salvamento por vez: o segundo Ctrl+S já parte da versão que o primeiro gravou.
+function salvar() { return (salvando = salvando.then(gravarSecao)); }
+async function gravarSecao() {
+  if (!secao) return true;
+  const nome = secao, texto = $('#editor').value;
+  let d;
+  try { d = await api('/api/secao', { nome, texto, versao: versaoSecao }); }
+  catch (e) {
+    if (secao !== nome) { alert(`A seção “${nome}” não foi salva: ${e.message}`); return false; }
+    $('#stSalvo').innerHTML = `<b class="falhou">${e.conflito
+      ? 'NÃO salvo: esta seção mudou fora desta página (no Obsidian, por exemplo). Seu texto continua aqui.'
+      : `NÃO salvo: ${esc(e.message)}. Seu texto continua aqui; tente de novo.`}</b> `;
+    if (e.conflito) {
+      const b = Object.assign(document.createElement('button'),
+        { type: 'button', className: 'btn', id: 'guardarOutra', textContent: 'Guardar meu texto em outra seção' });
+      b.onclick = guardarEmOutra;
+      $('#stSalvo').append(b);
+    }
+    return false;
+  }
+  if (secao !== nome) return true;
+  versaoSecao = d.versao;
+  sujo = $('#editor').value !== texto;               // o que foi digitado durante o salvamento ainda não está salvo
+  $('#stSalvo').textContent = sujo ? 'não salvo' : 'Salvo às ' + new Date().toLocaleTimeString('pt-BR').slice(0, 5);
   semanaTese();
-  if ($('#rastreio').innerHTML) conferir();          // mantém a conferência em dia depois de salvar
+  if (!sujo && $('#rastreio').innerHTML) conferir(); // mantém a conferência em dia depois de salvar
+  return true;
+}
+async function guardarEmOutra() {
+  const original = secao, hora = new Date().toLocaleString('sv-SE').slice(0, 16).replace(':', 'h');
+  const fim = ` (meu texto ${hora})`;                 // o servidor corta o nome em 70 letras
+  let d;
+  try { d = await api('/api/secao', { nome: original.slice(0, 70 - fim.length) + fim, texto: $('#editor').value, criar: true }); }
+  catch (e) { return alert(`Não foi possível guardar: ${e.message}. Seu texto continua no editor.`); }
+  sujo = false;
+  await carregar(); await abrirSecao(original);
+  $('#stSalvo').textContent = `Seu texto ficou em “${d.nome}”. Aqui está a versão que mudou fora do painel; junte as duas quando quiser.`;
 }
 async function conferir() {
   if (!secao) return;
-  if (sujo) await salvar();
+  if (sujo && !await salvar()) return;
   try {
     const d = await api('/api/rastreio?secao=' + encodeURIComponent(secao));
     if (!d.ativo) { $('#rastreio').innerHTML = '<div class="rast">Cofre não encontrado — a conferência usa as notas de Fontes.</div>'; return; }
@@ -747,7 +780,7 @@ function balao(quem, texto, extra = '') {
 }
 async function orientar(modo, mensagem) {
   if (!secao) return alert('Escolha ou crie uma seção primeiro.');
-  if (sujo) await salvar();
+  if (sujo && !await salvar()) return;
   if (mensagem) { historico.push({ role: 'user', content: mensagem }); balao('eu', mensagem); }
   $('#stChat').textContent = 'O orientador está pensando…';
   document.querySelectorAll('[data-modo], #enviar').forEach((b) => (b.disabled = true));

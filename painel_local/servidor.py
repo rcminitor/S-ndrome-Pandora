@@ -26,6 +26,7 @@ Só aceita conexões do próprio computador (127.0.0.1).
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import shutil
 import signal
@@ -161,6 +162,18 @@ RETIRADOR_FONTE = RetiradorFonte(BASE, RAIZ)
 PUBLICADOR_ACERVO = PublicadorAcervo(BASE, RAIZ)
 # O site publicado pode conversar com este painel (só ele e o próprio PC).
 ORIGENS = {"https://rcminitor.github.io", f"http://localhost:{PORTA}", f"http://127.0.0.1:{PORTA}"}
+
+
+@app.before_request
+def recusar_estranhos():
+    """Outro site aberto no navegador não lê nem comanda este painel. Sem Origin (os .bat, curl) continua valendo:
+    o navegador sempre informa a origem quando um site manda gravar alguma coisa."""
+    if request.host.split(":")[0] not in ("127.0.0.1", "localhost"):      # domínio alheio apontado para este PC
+        return jsonify({"erro": "Acesso permitido só pelo endereço local."}), 403
+    origem = request.headers.get("Origin")
+    if (request.method not in ("GET", "HEAD", "OPTIONS") and origem
+            and origem not in ORIGENS and origem != f"http://{request.host}"):
+        return jsonify({"erro": "Pedido recusado: veio de outro site."}), 403
 
 
 @app.after_request
@@ -1021,32 +1034,50 @@ def secao_path(nome: str) -> Path:
     return TESE / f"{limpo}.md"
 
 
+TRAVA_SECAO = threading.Lock()
+
+
+def versao_de(p: Path) -> str:
+    """Impressão digital do arquivo como está no disco ("" se não existe): muda se o Obsidian mexer nele."""
+    return hashlib.sha256(p.read_bytes()).hexdigest() if p.exists() else ""
+
+
 @app.get("/api/secao")
 def ler_secao():
     p = secao_path(request.args["nome"])
-    return jsonify({"nome": p.stem, "texto": p.read_text(encoding="utf-8") if p.exists() else ""})
+    with TRAVA_SECAO:
+        return jsonify({"nome": p.stem, "texto": p.read_text(encoding="utf-8") if p.exists() else "",
+                        "versao": versao_de(p)})
 
 
 @app.post("/api/secao")
 def salvar_secao():
+    """Só grava por cima da versão que a página abriu; se o arquivo mudou depois, recusa e não perde nenhum dos dois."""
     d = request.get_json()
     p = secao_path(d["nome"])
-    try:
-        with p.open("x" if d.get("criar") else "w", encoding="utf-8") as arquivo:
-            arquivo.write(d["texto"])
-    except FileExistsError:
-        return jsonify({"erro": "Já existe uma seção com esse nome. Abra a seção existente ou escolha outro nome."}), 409
+    with TRAVA_SECAO:
+        if p.exists():
+            if d.get("criar"):
+                return jsonify({"erro": "Já existe uma seção com esse nome. Abra a seção existente ou escolha outro nome."}), 409
+            if d.get("versao") != versao_de(p):
+                return jsonify({"conflito": True, "erro": "Esta seção mudou fora desta página depois que foi aberta."}), 409
+        tmp = p.with_name(p.name + ".painel.tmp")          # troca de uma vez: queda no meio não deixa texto cortado
+        tmp.write_text(d["texto"], encoding="utf-8")
+        tmp.replace(p)
+        versao = versao_de(p)
     try:
         PROG.fotografar()
         atualizar_fila()                         # fonte citada no texto e ainda não lida sobe na fila
         REG.publicar_depois("escrita da tese")
     except Exception:
         pass
-    return jsonify({"ok": True, "nome": p.stem})
+    return jsonify({"ok": True, "nome": p.stem, "versao": versao})
 
 
 @app.post("/api/fichamento")
 def salvar_fichamento():
+    """Só cria fichamento novo. O texto do site vem sem o cabeçalho da nota (código, fonte, data):
+    gravar por cima de um fichamento existente apagaria esses dados. Os existentes se editam no Obsidian."""
     d = request.get_json() or {}
     codigo = str(d.get("codigo", "")).strip()
     nome_arq = d.get("arquivo", "")
@@ -1062,18 +1093,16 @@ def salvar_fichamento():
     if not pasta_fich.exists():
         return jsonify({"erro": "Pasta Fichamentos não encontrada no cofre."}), 404
 
-    arquivo_dest = None
-    for f in pasta_fich.glob("*.md"):
-        if f.name.startswith(f"{codigo} —") or f.name.startswith(f"{codigo} "):
-            arquivo_dest = f
-            break
-
-    if not arquivo_dest:
-        if not nome_arq or not nome_arq.endswith(".md"):
-            nome_arq = f"{codigo} — Fichamento.md"
-        arquivo_dest = pasta_fich / nome_arq
-
-    arquivo_dest.write_text(texto, encoding="utf-8")
+    if not nome_arq or not nome_arq.endswith(".md"):
+        nome_arq = f"{codigo} — Fichamento.md"
+    if not nome_arq.startswith(f"{codigo} ") or any(c in '\\/:*?"<>|' for c in nome_arq):
+        return jsonify({"erro": "Nome de arquivo inválido para este fichamento."}), 400
+    existente = next((f.name for f in pasta_fich.glob("*.md") if f.name.startswith(f"{codigo} ")), None)
+    if existente:
+        return jsonify({"erro": f"Já existe fichamento desta fonte no cofre ({existente}). Edite no Obsidian."}), 409
+    arquivo_dest = pasta_fich / nome_arq
+    with arquivo_dest.open("x", encoding="utf-8") as arquivo:
+        arquivo.write(texto)
     try:
         FICH.escrever_site()
     except Exception:

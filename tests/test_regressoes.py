@@ -1,5 +1,6 @@
 """Testes isolados: nunca iniciam o servidor, acessam o cofre ou executam Git."""
 import ast
+import hashlib
 from pathlib import Path
 import shutil
 import subprocess
@@ -21,13 +22,13 @@ from cofre import Cofre, estado_leitura, status_da_marcacao
 def funcoes_servidor():
     # Importar servidor.py inicia rotinas e escreve no cofre real.
     arvore = ast.parse((RAIZ / "painel_local/servidor.py").read_text(encoding="utf-8"))
-    nomes = {"secao_path", "salvar_secao", "leitura_marcar", "listas_de_leitura", "analisar", "identidade_artigo"}
+    nomes = {"secao_path", "versao_de", "salvar_secao", "leitura_marcar", "listas_de_leitura", "analisar", "identidade_artigo"}
     funcoes = [n for n in arvore.body if isinstance(n, ast.FunctionDef) and n.name in nomes]
     for n in funcoes:
         n.decorator_list = []
     def abortar(codigo):
         raise RuntimeError(f"abort {codigo}")
-    ns = dict(Path=Path, shutil=shutil, abort=abortar, estado_leitura=estado_leitura,
+    ns = dict(Path=Path, shutil=shutil, hashlib=hashlib, TRAVA_SECAO=threading.Lock(), abort=abortar, estado_leitura=estado_leitura,
               jsonify=lambda d: d, request=Mock(), PROG=Mock(), REG=Mock(), atualizar_fila=Mock())
     exec(compile(ast.Module(body=funcoes, type_ignores=[]), "servidor_isolado", "exec"), ns)
     return ns
@@ -55,8 +56,9 @@ class Arquivos(unittest.TestCase):
 
     def test_criar_e_salvar(self):
         self.ns["request"].get_json.return_value = dict(nome="Nova", texto="", criar=True)
-        self.assertTrue(self.ns["salvar_secao"]()["ok"])
-        self.ns["request"].get_json.return_value = dict(nome="Nova", texto="Revisao")
+        criada = self.ns["salvar_secao"]()
+        self.assertTrue(criada["ok"])
+        self.ns["request"].get_json.return_value = dict(nome="Nova", texto="Revisao", versao=criada["versao"])
         self.assertTrue(self.ns["salvar_secao"]()["ok"])
         self.assertEqual((self.base / "Nova.md").read_text(), "Revisao")
 
