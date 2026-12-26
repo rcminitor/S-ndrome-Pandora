@@ -22,6 +22,7 @@ import threading
 from datetime import datetime
 from pathlib import Path
 
+from atualizar_repo import puxar
 from cofre import estado_leitura
 from falhas import anotar, vigiar
 
@@ -332,9 +333,7 @@ class Registro:
         with TRAVA_SITE:
             SITE["enviando"] = True
             try:
-                p = self._git("pull", "--rebase", "--autostash", "-q")
-                if p.returncode != 0:
-                    raise RuntimeError("git pull: " + (p.stderr or p.stdout).strip()[:200])
+                puxar(self._git)
                 self.escrever_site()
                 arqs = ["dados_leituras.js", "dados_inventario.js"] + [n for n, _ in self.extras
                                                                       if (self.raiz_site / n).exists()]
