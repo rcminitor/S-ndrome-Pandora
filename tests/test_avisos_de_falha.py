@@ -18,7 +18,6 @@ sys.path.insert(0, str(RAIZ / "painel_ia"))
 import falhas  # noqa: E402
 from cofre import Cofre  # noqa: E402
 from registro import Registro  # noqa: E402
-from revisao import Revisao  # noqa: E402
 
 
 def node(codigo: str) -> None:
@@ -86,13 +85,20 @@ class TarefasDeFundo(unittest.TestCase):
         outro.assert_called_once()
         self.assertEqual([f["tarefa"] for f in falhas.listar()], ["Arquivo do site dados_revisao.js"])
 
-    def test_marcacoes_ou_cartoes_ilegiveis_avisam_e_guardam_copia(self):
-        for nome, abrir, vazio in (("registro_leituras.json", lambda: Registro(self.pasta, self.pasta, publicar=False), {}),
-                                   ("revisao_cartoes.json", lambda: Revisao(self.pasta, None, self.pasta), [])):
-            (self.pasta / nome).write_bytes(b"\x00" * 8)
-            self.assertEqual(abrir().carregar(), vazio)
-            self.assertEqual((self.pasta / nome).with_suffix(".json.bak").read_bytes(), b"\x00" * 8)
-        self.assertEqual({f["tarefa"] for f in falhas.listar()}, {"Registro de leituras", "Cartões de revisão"})
+    def conferir_ilegivel(self, nome, abrir, vazio, tarefa):
+        (self.pasta / nome).write_bytes(b"\x00" * 8)
+        self.assertEqual(abrir().carregar(), vazio)
+        self.assertEqual((self.pasta / nome).with_suffix(".json.bak").read_bytes(), b"\x00" * 8)
+        self.assertEqual([f["tarefa"] for f in falhas.listar()], [tarefa])
+
+    def test_marcacoes_ilegiveis_avisam_e_guardam_copia(self):
+        self.conferir_ilegivel("registro_leituras.json", lambda: Registro(self.pasta, self.pasta, publicar=False), {},
+                               "Registro de leituras")
+
+    def test_cartoes_ilegiveis_avisam_e_guardam_copia(self):
+        pytest.importorskip("pydantic", reason="revisao.py precisa de pydantic (ausente no CI)")
+        from revisao import Revisao
+        self.conferir_ilegivel("revisao_cartoes.json", lambda: Revisao(self.pasta, None, self.pasta), [], "Cartões de revisão")
 
     def test_pagina_do_painel_mostra_as_falhas_e_o_que_ninguem_tratou(self):
         html = (RAIZ / "painel_local/index.html").read_text(encoding="utf-8")
