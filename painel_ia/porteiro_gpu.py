@@ -21,7 +21,6 @@ from __future__ import annotations
 
 import contextlib
 import json
-import msvcrt
 import os
 import threading
 import time
@@ -31,6 +30,12 @@ import psutil
 import requests
 
 import gpu_segura as gs
+
+try:
+    import msvcrt
+except ImportError:          # fora do Windows (testes do GitHub): a mesma trava, com fcntl
+    msvcrt = None
+    import fcntl
 
 # Custos estimados em MB de VRAM (qwen3:14b ~9,3 GB de pesos + contexto).
 GRANDE = ("grande", 10500)
@@ -49,6 +54,23 @@ class GpuOcupada(RuntimeError):
     pass
 
 
+def _travar(f) -> None:
+    """Trava o arquivo sem esperar; OSError se outro processo já o tem."""
+    if msvcrt:
+        f.seek(0)
+        msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+    else:
+        fcntl.flock(f.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+
+def _destravar(f) -> None:
+    if msvcrt:
+        f.seek(0)
+        msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+    else:
+        fcntl.flock(f.fileno(), fcntl.LOCK_UN)
+
+
 @contextlib.contextmanager
 def _trava():
     """Trava curta entre processos, só para ler/gravar as reservas."""
@@ -57,16 +79,14 @@ def _trava():
     try:
         while True:
             try:
-                f.seek(0)
-                msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+                _travar(f)
                 break
             except OSError:
                 time.sleep(0.05)
         yield
     finally:
         try:
-            f.seek(0)
-            msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+            _destravar(f)
         except OSError:
             pass
         f.close()

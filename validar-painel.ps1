@@ -5,8 +5,7 @@ if (-not $Python) {
     exit 1
 }
 
-& $Python.Source (Join-Path $PSScriptRoot 'painel_local\guardiao_acervo.py') --raiz $PSScriptRoot
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
-& $Python.Source -m unittest discover -s (Join-Path $PSScriptRoot 'tests') -p 'test_*.py'
+# Guardiao do acervo e todos os testes, com o pytest, como no GitHub e antes de cada commit.
+# O "unittest discover" deixava de fora os testes escritos como funcao.
+& $Python.Source (Join-Path $PSScriptRoot 'scripts\conferir_commit.py')
 exit $LASTEXITCODE

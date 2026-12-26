@@ -12,8 +12,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-testes.txt
       - name: Dependencias dos validadores
-        run: python -m pip install Flask PyMuPDF pytest
+        run: python -m pip install -r requirements-testes.txt
       - name: Guardiao do acervo
         run: python painel_local/guardiao_acervo.py --raiz .
       - name: Testes de regressao
