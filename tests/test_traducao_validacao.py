@@ -242,3 +242,43 @@ def test_bloco_antigo_com_chines_e_refeito(tmp_path):
     with mock.patch.object(ta, "TRAB", tmp_path), mock.patch.object(ta.gpu, "verificar"), \
          mock.patch.object(ta, "traduzir_bloco", return_value=("Gatos tinham estresse.", [])):
         assert ta.traduzir_blocos("x", blocos)["0"]["t"] == "Gatos tinham estresse."
+
+
+def test_rodada_nova_nao_apaga_bloco_revisado(tmp_path):
+    pasta = tmp_path / "x"
+    pasta.mkdir()
+    blocos = [{"o": "Cats were stressed.", "traduzir": True}, {"o": "Lima, Peru. Early detection.", "traduzir": False},
+              {"o": "Dogs were calm.", "traduzir": False}]
+    antes = {"0": {"t": "Gatos estressados.", "origem": "revisado", "alertas": [], "h": ta._hash(blocos[0]["o"])},
+             "1": {"t": "Lima, Peru. Detecção precoce.", "origem": "revisado", "alertas": [], "h": ta._hash(blocos[1]["o"])},
+             "2": {"t": "Cães calmos.", "origem": "gpu", "alertas": [], "h": ta._hash(blocos[2]["o"])}}
+    (pasta / "blocos.json").write_text(json.dumps(antes), encoding="utf-8")
+    with mock.patch.object(ta, "TRAB", tmp_path), mock.patch.object(ta, "traduzir_bloco") as gpu:
+        depois = ta.traduzir_blocos("x", blocos)
+    gpu.assert_not_called()
+    assert depois["0"] == antes["0"] and depois["1"] == antes["1"]
+    assert depois["2"]["t"] == "Dogs were calm."
+    assert json.loads((pasta / "blocos.anterior.json").read_text(encoding="utf-8")) == antes
+
+
+def test_titulo_que_ficou_em_ingles_gera_alerta():
+    for t in ("## V. DISCUSSION AND LIMITATIONS", "The best results are highlighted in bold.", "## S2 Dataset Inventory"):
+        assert any("ficou em inglês" in a for a in ta.checar(t, t, [])), t
+    for t in ("SonoBase SAM2 MedSAM2", "| the | of |", "[1] Smith J. The cat.", "A revisão não foi feita, mas de novo."):
+        assert not any("ficou em inglês" in a for a in ta.checar(t, t, [])), t
+
+
+def test_titulo_em_maiusculas_nao_e_sigla():
+    assert not ta.checar("THE SEGMENTATION RESULT", "O RESULTADO DA SEGMENTAÇÃO", [])
+    assert any("MRI" in a for a in ta.checar("The MRI was used in cats.", "O exame foi usado em gatos.", []))
+
+
+def test_sentido_aceita_sinonimo_e_ainda_pega_inversao():
+    with mock.patch.dict("sys.modules", {"indexar": mock.Mock(gerar_embedding=mock.Mock(side_effect=OSError))}):
+        def direcao(o, t):
+            return [a for a in ta.checar_sentido(o, t) if "indica" in a]
+        assert not direcao("TFSeg outperforms the others.", "O TFSeg teve desempenho maior que os outros.")
+        assert not direcao("Stress was higher.", "O estresse foi superior.")
+        assert not direcao("A training-free method.", "Um método sem treinamento.")
+        assert direcao("Stress increased in cats.", "O estresse reduziu nos gatos.")
+        assert direcao("Cats did not improve.", "Os gatos melhoraram.")

@@ -49,6 +49,11 @@ _EN = frozenset("the of and to in is that for with as are was were be by on this
 _PT = frozenset("de da do das dos que para com não uma um em os as por mais como foi são ao aos pela pelo seu sua entre também mas ou se na no nas nos".split())
 
 
+# palavras de título de seção, onde quase não há artigo nem preposição
+_TITULO_EN = frozenset("discussion conclusion conclusions results methods analysis comparison transfer inventory "
+                       "weights study studies dataset datasets evaluation limitations acknowledgements".split())
+
+
 def ja_em_portugues(texto: str) -> bool:
     palavras = re.findall(r"[a-zçãõáéíóúâêô]+", texto.lower())
     if len(palavras) < 20:
@@ -514,8 +519,23 @@ def numeros(t: str) -> list[str]:
     return sorted(n.replace(",", ".") for n in re.findall(r"\d+(?:[.,]\d+)?", t))
 
 
+def ficou_no_original(orig: str, trad: str) -> bool:
+    """Título ou frase curta devolvida em inglês: `ainda_em_ingles` só julga textos de 30 palavras ou mais.
+
+    Exige palavra comum do inglês, para não acusar nome próprio, sigla ou rótulo ("SonoBase SAM2")."""
+    if orig.lstrip().startswith("|") or trad.strip() != orig.strip():
+        return False
+    if re.match(r"(?:#+\s*)?(?:references\s*)?\[\d+\]", orig.strip(), re.I) or VOL_PAGINAS.search(orig):
+        return False  # referência bibliográfica fica mesmo no original
+    palavras = re.findall(r"[a-zà-ú]+", re.sub(PROT, " ", orig).lower())
+    en = sum(p in _EN or p in _TITULO_EN for p in palavras)
+    return len(palavras) >= 2 and en > sum(p in _PT for p in palavras)
+
+
 def checar(orig: str, trad: str, glos) -> list[str]:
     alertas = []
+    if ficou_no_original(orig, trad):
+        alertas.append("ficou em inglês, igual ao original")
     o_txt, _ = proteger(orig)
     t_txt, _ = proteger(trad)
     if sorted(HOLD.findall(o_txt)) != sorted(HOLD.findall(t_txt)):
@@ -527,7 +547,9 @@ def checar(orig: str, trad: str, glos) -> list[str]:
     sobra = [n for n in set(nt) if nt.count(n) > no.count(n)]
     if sobra:
         alertas.append("números novos na tradução: " + ", ".join(sorted(sobra)[:8]))
-    siglas = {s for s in re.findall(r"\b[A-Z][A-Z0-9]{2,}\b", o_txt)}
+    # linha toda em maiúsculas é título ("THE SEGMENTATION RESULT"): as palavras dela não são siglas
+    com_minuscula = "\n".join(l for l in o_txt.splitlines() if re.search(r"[a-z]{2,}", l))
+    siglas = set(re.findall(r"\b[A-Z][A-Z0-9]{2,}\b", com_minuscula))
     trocas = siglas_glossario()  # sigla que o glossário manda trocar (FIC -> CIF) não é perda
     perd = [s for s in siglas if s not in t_txt and not (trocas.get(s) and trocas[s] in t_txt)]
     if perd:
@@ -562,24 +584,37 @@ SISTEMA_EXTRA = (
 # de direção pega inversões (aumentou/reduziu) que a similaridade sozinha deixa passar.
 # Limite calibrado em 11/12/2026 com 9 pares: certos 0,877–0,896; errados 0,52–0,83.
 LIMITE_SENTIDO = 0.85
-_DIRECAO = {  # grupo: (palavras em inglês, radicais em português)
-    "aumento": (r"increas\w*|higher|elevat\w*|greater|more|rais\w*",
-                r"aument\w*|maior\w*|mais|elevad\w*|elev\w*"),
-    "redução": (r"decreas\w*|reduc\w*|lower(?! urinary)|less|fewer|declin\w*",
-                r"reduz\w*|redu\w*|diminu\w*|menor\w*|menos|queda|caiu"),
-    "negação": (r"\bnot\b|\bno\b|\bnever\b|without|n't",
-                r"\bnão\b|\bnenhum\w*|\bnunca\b|\bsem\b"),
+# grupo: (gatilho em inglês, gatilho em português, também aceito em inglês, também aceito em português).
+# O gatilho abre o alerta; os aceitos só o dispensam ("outperforms" traduzido por "supera"). Lista curta
+# de propósito: medida em 25/12/2026 em 5.912 blocos, corta 75% dos alarmes falsos e ainda acusa 96% das
+# inversões plantadas que a versão anterior acusava. Palavra genérica aqui esconde erro de verdade.
+_DIRECAO = {
+    "aumento": (r"\bincreas\w*|\bhigher\b|\belevat\w*|\bgreater\b|\bmore\b|\brais\w*",
+                r"\baument\w*|\bmaior\w*|\bmais\b|\belev\w*",
+                r"\bhighest\b|\bgreatest\b|\bmost\b|\blarge(?:r|st)\b|\bimprov\w*|\benhanc\w*|\bsuperior\w*"
+                r"|\boutperform\w*|\bsurpass\w*|\bexceed\w*|\bfurther\b|\blonger\b|\bstronger\b|\bolder\b"
+                r"|\bbroader\b|\bwider\b|\bdeeper\b|\bfaster\b|\bbetter\b|\w+ier\b",
+                r"\bsuperior\w*|\bsuper(?:a|am|ou|aram|ando)\b"),
+    "redução": (r"\bdecreas\w*|\breduc\w*|\blower\b(?! urinary)|\bless\b|\bfewer\b|\bdeclin\w*",
+                r"\breduz\w*|\bredu[çt]\w*|\bdiminu\w*|\bmenor\w*|\bmenos\b|\bqueda\b|\bcaiu\b",
+                r"\blowest\b|\bleast\b|\bsmall(?:er|est)\b|\bminim\w*|\bbelow\b|\bdrop\w*|\bfell\b|\bworse\b"
+                r"|\binferior\b|\bshorter\b",
+                r"\binferior\w*|\babaixo\b|\bca[ií]ram\b|\bdecr[eé]\w*|\bdeclín\w*"),
+    "negação": (r"\bnot\b|\bno\b|\bnever\b|\bwithout\b|n['’]t\b",
+                r"\bnão\b|\bnenhum\w*|\bnunca\b|\bsem\b",
+                r"\bnone\b|\bnor\b|\bneither\b|\bcannot\b|\bnon-?\w+|\w+-free\b|\bfree of\b|\bfail\w*|\black\w*"
+                r"|\bun(?:able|seen|changed|affected|known|corrected|clear|likely|labell?ed|prompted|supervised|used)\b",
+                r"\bnem\b|\bjamais\b"),
 }
 
 
 def checar_sentido(orig: str, trad: str) -> list[str]:
     alertas = []
     lo, lt = orig.lower(), trad.lower()
-    for nome, (en, pt) in _DIRECAO.items():
-        n_en, n_pt = len(re.findall(en, lo)), len(re.findall(pt, lt))
-        if n_en and not n_pt:
+    for nome, (en, pt, en_aceito, pt_aceito) in _DIRECAO.items():
+        if re.search(en, lo) and not re.search(f"{pt}|{pt_aceito}", lt):
             alertas.append(f"sentido: o original indica {nome} e a tradução não")
-        elif n_pt and not n_en:
+        elif re.search(pt, lt) and not re.search(f"{en}|{en_aceito}", lo):
             alertas.append(f"sentido: a tradução indica {nome} que o original não tem")
     try:
         from indexar import gerar_embedding
@@ -650,12 +685,17 @@ def traduzir_blocos(stem: str, blocos: list[dict]) -> dict:
     pasta = TRAB / stem
     cache_f = pasta / "blocos.json"
     cache = carregar_cache(cache_f, blocos)
+    if cache_f.exists():  # também guarda o que carregar_cache descartou por não corresponder
+        shutil.copy2(cache_f, cache_f.with_name("blocos.anterior.json"))
     sistema = montar_sistema(ler_glossario()) + SISTEMA_EXTRA
     glos = pares_glossario()
     n_trad = sum(b["traduzir"] for b in blocos)
     feitos = 0
     for i, b in enumerate(blocos):
         k = str(i)
+        if cache.get(k, {}).get("origem") == "revisado":  # correção conferida: a rodada nova não apaga
+            feitos += b["traduzir"]
+            continue
         if not b["traduzir"]:
             cache[k] = {"t": b["o"], "alertas": [], "origem": "original", "h": _hash(b["o"])}
             continue
