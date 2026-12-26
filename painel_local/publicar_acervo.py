@@ -7,6 +7,7 @@ import sys
 import threading
 from pathlib import Path
 
+from atualizar_repo import puxar
 from guardiao_acervo import validar_publicacao
 
 
@@ -34,14 +35,14 @@ class PublicadorAcervo:
             raise ErroPublicacao(f"{' '.join(comando[:3])}: {detalhe}")
         return resultado
 
-    def _git(self, repo: Path, *args: str, aceitar: tuple[int, ...] = (0,)) -> subprocess.CompletedProcess:
+    def _git(self, repo: Path, *args: str, aceitar: tuple[int, ...] | None = (0,)) -> subprocess.CompletedProcess:
         resultado = subprocess.run(
             ["git", "-C", str(repo), *args], capture_output=True, text=True,
             encoding="utf-8", errors="replace", timeout=240,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},
         )
-        if resultado.returncode not in aceitar:
+        if aceitar is not None and resultado.returncode not in aceitar:
             detalhe = (resultado.stderr or resultado.stdout).strip()[-1000:]
             raise ErroPublicacao(f"git {args[0]}: {detalhe}")
         return resultado
@@ -61,7 +62,10 @@ class PublicadorAcervo:
 
     def _commit_e_push(self, repo: Path, caminhos: list[str], mensagem: str) -> dict:
         remoto, ramo = self._destino_remoto(repo)
-        self._git(repo, "pull", "--rebase", "--autostash", remoto, ramo)
+        try:
+            puxar(lambda *args: self._git(repo, *args, aceitar=None), remoto, ramo)
+        except RuntimeError as exc:
+            raise ErroPublicacao(str(exc)) from exc
         self._git(repo, "add", "-A", "--", *caminhos)
         mudou = self._git(repo, "diff", "--cached", "--quiet", "--", *caminhos, aceitar=(0, 1))
         if mudou.returncode == 1:

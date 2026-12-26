@@ -22,12 +22,15 @@ import threading
 from datetime import datetime
 from pathlib import Path
 
+from atualizar_repo import puxar
 from cofre import estado_leitura
 from falhas import anotar, vigiar
 
 TRAVA = threading.Lock()
 TRAVA_SITE = threading.Lock()
-SITE = {"ok": None, "quando": "", "erro": "", "enviando": False}
+# faltam: mudanças do GitHub que este PC não tem; a_enviar: commits daqui que não subiram;
+# religar: chegou código novo do painel, que só vale quando ele for aberto de novo.
+SITE = {"ok": None, "quando": "", "erro": "", "enviando": False, "faltam": 0, "a_enviar": 0, "religar": False}
 COFRE_ST = {"ok": None, "quando": "", "erro": ""}
 ESTADOS_LEITURA = ("nao_lido", "parte", "inteiro")
 
@@ -326,15 +329,30 @@ class Registro:
     def _git(self, *args: str) -> subprocess.CompletedProcess:
         return subprocess.run(["git", "-C", str(self.raiz_site), *args], capture_output=True, text=True,
                               encoding="utf-8", errors="replace", timeout=180,
+                              creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),   # sem piscar janelas pretas
                               env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+
+    def conferir_github(self) -> None:
+        """Conta o que falta neste PC e o que ainda não subiu. Só consulta: não muda nenhum arquivo daqui."""
+        if not self.publicar_ativo:
+            return
+        with TRAVA_SITE:
+            if self._git("fetch", "-q").returncode != 0:
+                return                                  # sem internet: vale a última contagem
+            r = self._git("rev-list", "--left-right", "--count", "HEAD...@{upstream}")
+            if r.returncode == 0:
+                a_enviar, faltam = map(int, r.stdout.split())
+                SITE.update(faltam=faltam, a_enviar=a_enviar)
 
     def _publicar(self, motivo: str) -> None:
         with TRAVA_SITE:
             SITE["enviando"] = True
             try:
-                p = self._git("pull", "--rebase", "--autostash", "-q")
-                if p.returncode != 0:
-                    raise RuntimeError("git pull: " + (p.stderr or p.stdout).strip()[:200])
+                antes = self._git("rev-parse", "HEAD").stdout.strip()
+                puxar(self._git)
+                if antes and self._git("diff", "--quiet", antes, "HEAD", "--",
+                                       "painel_local/*.py", "painel_ia/*.py").returncode == 1:
+                    SITE["religar"] = True
                 self.escrever_site()
                 arqs = ["dados_leituras.js", "dados_inventario.js"] + [n for n, _ in self.extras
                                                                       if (self.raiz_site / n).exists()]
@@ -352,7 +370,7 @@ class Registro:
                 s = self._git("push", "-q")
                 if s.returncode != 0:
                     raise RuntimeError("git push: " + (s.stderr or s.stdout).strip()[:200])
-                SITE.update(ok=True, quando=self.agora(), erro="")
+                SITE.update(ok=True, quando=self.agora(), erro="", faltam=0, a_enviar=0)
             except Exception as e:
                 SITE.update(ok=False, quando=self.agora(), erro=str(e))
             finally:

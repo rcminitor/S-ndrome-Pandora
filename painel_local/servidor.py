@@ -122,10 +122,13 @@ RESUMO = Resumo(CFG, COFRE_OBJ, PROG, REV, FILA, RAST, BACKUP, BIBLIOTECA)
 
 
 def rotinas() -> None:
-    """Enquanto o painel está ligado: backup do cofre a cada 15 dias e resumo semanal 1×/semana."""
+    """Enquanto o painel está ligado: comparação com o GitHub de hora em hora, backup do cofre a cada
+    15 dias e resumo semanal 1×/semana."""
     import time
     time.sleep(90)                                  # deixa o painel e o OneDrive assentarem
     while True:
+        with vigiar("Comparação com o GitHub"):
+            REG.conferir_github()
         if COFRE_OBJ.ativo:
             with vigiar("Backup do cofre"):
                 if BACKUP.precisa(24 * 15):

@@ -7,7 +7,8 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "painel_local"))
-from publicar_acervo import PublicadorAcervo  # noqa: E402
+import registro  # noqa: E402
+from publicar_acervo import ErroPublicacao, PublicadorAcervo  # noqa: E402
 
 
 class PublicadorFalso(PublicadorAcervo):
@@ -21,6 +22,114 @@ class PublicadorFalso(PublicadorAcervo):
     def _commit_e_push(self, repo, caminhos, mensagem):
         self.chamadas.append((Path(repo), caminhos, mensagem))
         return {"commit": "abc1234", "remoto": "origin", "ramo": "main"}
+
+
+def git(pasta: Path, *args: str) -> str:
+    return subprocess.run(["git", "-C", str(pasta), *args], check=True, capture_output=True,
+                          text=True, encoding="utf-8").stdout.strip()
+
+
+class PcAtrasadoTeste(unittest.TestCase):
+    """O PC tem um commit que o GitHub não tem, e o GitHub tem outro que o PC não tem."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        base = Path(tmp.name)
+        self.hub, self.pc, self.outro = base / "github.git", base / "pc", base / "outro"
+        git(base, "init", "-q", "--bare", "-b", "main", str(self.hub))
+        for pasta in (self.pc, self.outro):
+            git(base, "clone", "-q", str(self.hub), str(pasta))
+            git(pasta, "config", "user.name", "Teste")
+            git(pasta, "config", "user.email", "teste@example.com")
+            if pasta == self.pc:
+                git(pasta, "checkout", "-q", "-b", "main")
+                self.gravar(pasta, "base", "index.html", "dados.js", "rascunho.js")
+                git(pasta, "push", "-q", "-u", "origin", "main")
+
+    def gravar(self, pasta: Path, texto: str, *nomes: str) -> None:
+        for nome in nomes:
+            (pasta / nome).write_text(texto + "\n", encoding="utf-8")
+        git(pasta, "add", *nomes)
+        git(pasta, "commit", "-q", "-m", texto)
+
+    def enviar_pelo_registro(self) -> str:
+        reg = registro.Registro(self.pc, self.pc)
+        reg.escrever_site = lambda: [(self.pc / n).write_text("site\n", encoding="utf-8")
+                                     for n in ("dados_leituras.js", "dados_inventario.js")]
+        reg._publicar("teste")
+        return registro.SITE["erro"]
+
+    def enviar_pelo_acervo(self) -> str:
+        try:
+            PublicadorAcervo(self.pc, self.pc)._commit_e_push(self.pc, ["dados.js"], "teste")
+        except ErroPublicacao as exc:
+            return str(exc)
+        return ""
+
+    def test_conflito_e_desfeito_e_o_pc_fica_como_estava(self):
+        self.gravar(self.outro, "github", "index.html")
+        git(self.outro, "push", "-q")
+        self.gravar(self.pc, "pc", "index.html")
+        (self.pc / "rascunho.js").write_text("ainda sem commit\n", encoding="utf-8")
+        antes = git(self.pc, "rev-parse", "HEAD")
+        for enviar in (self.enviar_pelo_registro, self.enviar_pelo_acervo):
+            with self.subTest(enviar.__name__):
+                erro = enviar()
+                self.assertIn("mesmas linhas de index.html", erro)
+                self.assertEqual((git(self.pc, "branch", "--show-current"), git(self.pc, "rev-parse", "HEAD")), ("main", antes))
+                self.assertFalse((self.pc / ".git" / "rebase-merge").exists())
+                self.assertEqual((self.pc / "index.html").read_text(encoding="utf-8"), "pc\n")
+                self.assertEqual((self.pc / "rascunho.js").read_text(encoding="utf-8"), "ainda sem commit\n")
+                self.assertEqual(git(self.hub, "log", "-1", "--format=%s", "main"), "github")
+
+    def test_atualizacao_comecada_por_outro_agente_nao_e_desfeita(self):
+        (self.pc / ".git" / "rebase-merge").mkdir()
+        for enviar in (self.enviar_pelo_registro, self.enviar_pelo_acervo):
+            with self.subTest(enviar.__name__):
+                self.assertIn("pela metade", enviar())
+                self.assertTrue((self.pc / ".git" / "rebase-merge").is_dir())
+
+    def test_sem_conflito_junta_os_dois_lados_e_envia(self):
+        self.gravar(self.outro, "github", "index.html")
+        git(self.outro, "push", "-q")
+        self.gravar(self.pc, "pc", "dados.js")
+        self.assertEqual(self.enviar_pelo_registro(), "")
+        self.assertEqual(git(self.hub, "log", "--format=%s", "main").splitlines(),
+                         ["Registro de leituras: teste", "pc", "github", "base"])
+
+    def test_painel_conta_o_que_falta_e_zera_depois_de_atualizar(self):
+        registro.SITE.update(faltam=0, a_enviar=0, religar=False)
+        (self.outro / "painel_local").mkdir()
+        self.gravar(self.outro, "github", "index.html")
+        self.gravar(self.outro, "github 2", "painel_local/novo.py")
+        git(self.outro, "push", "-q")
+        self.gravar(self.pc, "pc", "dados.js")
+        antes = git(self.pc, "rev-parse", "HEAD")
+        contagem = lambda: [registro.SITE[k] for k in ("faltam", "a_enviar", "religar")]  # noqa: E731
+        registro.Registro(self.pc, self.pc, publicar=False).conferir_github()             # envio desligado: nem consulta
+        self.assertEqual(contagem(), [0, 0, False])
+        registro.Registro(self.pc, self.pc).conferir_github()
+        self.assertEqual(contagem(), [2, 1, False])
+        self.assertEqual((git(self.pc, "rev-parse", "HEAD"), git(self.pc, "status", "--porcelain")), (antes, ""))
+        self.assertEqual(self.enviar_pelo_registro(), "")
+        self.assertEqual(contagem(), [0, 0, True])
+        self.hub.rename(self.hub.with_name("fora-do-ar.git"))                              # sem internet
+        registro.Registro(self.pc, self.pc).conferir_github()
+        self.assertEqual(contagem(), [0, 0, True])
+        registro.SITE["religar"] = False
+
+    def test_commits_do_pc_ja_juntados_no_github_so_avancam(self):
+        self.gravar(self.outro, "github", "index.html")
+        self.gravar(self.pc, "pc", "index.html")
+        git(self.pc, "push", "-q", "origin", "HEAD:refs/heads/pc-romulo")
+        git(self.outro, "fetch", "-q")
+        git(self.outro, "merge", "-q", "-X", "ours", "--no-edit", "origin/pc-romulo")      # conflito resolvido fora do PC
+        git(self.outro, "push", "-q")
+        self.assertEqual(self.enviar_pelo_registro(), "")
+        self.assertEqual(git(self.pc, "log", "--format=%s").splitlines().count("pc"), 1)
+        self.assertEqual((self.pc / "index.html").read_text(encoding="utf-8"), "github\n")
+        self.assertEqual(git(self.pc, "status", "--porcelain"), "")
 
 
 class PublicarAcervoTeste(unittest.TestCase):

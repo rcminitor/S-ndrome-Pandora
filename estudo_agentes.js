@@ -151,7 +151,7 @@
     };
     // Sem contagem de trechos, mostra os pontos com página da leitura comentada: é outra medida, por isso o rótulo.
     const pontos = new Map(((window.DADOS_LEITURA_COMENTADA || {}).itens || [])
-      .map((i) => [String(i.codigo), (i.pontos_principais || []).filter((p) => p.pagina_pdf).length]));
+      .map((i) => [String(i.codigo), i.pontos ?? (i.pontos_principais || []).filter((p) => p.pagina_pdf).length]));
     const auto = (x) => x.contagem_automatica ? '<br><small>contagem automática</small>' : '';
     const celTrechos = (x) => {
       const n = pontos.get(String(x.codigo));

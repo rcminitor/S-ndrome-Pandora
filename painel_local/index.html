@@ -336,6 +336,22 @@ function seloFichamento(fonte) {
   return `<span class="selo cofre">${fonte ? '#' + esc(fonte.codigo) + ' · ' : ''}${esc(situacaoFichamento(fonte))}</span>`;
 }
 
+// Este computador e o GitHub andam separados até alguém juntar os dois; aqui basta um botão.
+function avisoAtualizacao(st) {
+  const n = (q, um, varios) => `${q} ${q === 1 ? um : varios}`;
+  const partes = [];
+  if (st.faltam) partes.push(`${n(st.faltam, 'mudança do GitHub ainda não chegou', 'mudanças do GitHub ainda não chegaram')} aqui`);
+  if (st.a_enviar) partes.push(`${n(st.a_enviar, 'mudança daqui ainda não subiu', 'mudanças daqui ainda não subiram')}`);
+  // Depois de uma falha, o "Tentar de novo" já está na tela e faz a mesma coisa.
+  const botao = st.ok === false ? '' : ' <button class="btn" id="bAtualizar" type="button">Atualizar agora</button>';
+  return (partes.length && !st.enviando ? ` <span>⚠ Computador desatualizado: ${partes.join(' e ')}.${botao}</span>` : '')
+    + (st.religar ? ' <span>Chegou uma versão nova do painel local: ela vale na próxima vez que você o abrir.</span>' : '');
+}
+async function sincronizarSite(e) {
+  e.target.disabled = true;
+  await api('/api/publicar', {});
+  do { await new Promise((r) => setTimeout(r, 2000)); await carregar(); } while ((estado.site || {}).enviando);
+}
 async function carregar() {
   estado = await api('/api/estado');
   vincularCopias(estado);
@@ -360,7 +376,8 @@ async function carregar() {
     $('#bBackup').disabled = true;
     try { await api('/api/backup', {}); } finally { await carregar(); }
   };
-  if ($('#bRepub')) $('#bRepub').onclick = async () => { await api('/api/publicar', {}); setTimeout(carregar, 4000); };
+  $('#aviso').insertAdjacentHTML('beforeend', avisoAtualizacao(st));
+  ['#bRepub', '#bAtualizar'].forEach((b) => { if ($(b)) $(b).onclick = sincronizarSite; });
   if (aba === 'tese') listarSecoes(); else listar();
 }
 

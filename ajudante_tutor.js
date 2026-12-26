@@ -98,11 +98,7 @@
       }
     });
 
-    const fichMap = {};
-    const fichs = window.DADOS_FICHAMENTOS && typeof window.DADOS_FICHAMENTOS === 'object'
-      ? window.DADOS_FICHAMENTOS
-      : {};
-    Object.keys(fichs).forEach((k) => { fichMap[String(k)] = true; });
+    const fichados = new Set(((window.DADOS_FICHAMENTOS || {}).fichamentos || []).map((f) => String(f.codigo)));
 
     const guiaPorCod = {};
     const guiaPorPdf = {};
@@ -132,7 +128,7 @@
           cautela: item.cautela || '',
           referencia: item.referencia || '',
           arquivo: item.arquivo,
-          tem_fichamento: Boolean(fichMap[cod]),
+          tem_fichamento: fichados.has(cod),
           traducao_url: tradPorNome[base] || '',
           guia,
           temasMap,
