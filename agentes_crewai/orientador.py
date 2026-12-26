@@ -75,10 +75,6 @@ MODOS = {
 }
 
 
-def _llm():
-    return ia.criar_llm(CFG, "orientador", int(CFG["MAX_TOKENS_ORIENTADOR"]), temperature=0.4)
-
-
 def resumo_leituras(biblioteca: Path | None = None) -> str:
     """Cartões curtos das leituras já processadas (o que o orientador pode citar)."""
     raiz = biblioteca or (Path(CFG["BIBLIOTECA"]) if CFG["BIBLIOTECA"] else None)
@@ -132,14 +128,10 @@ def responder(texto_secao: str, historico: list[dict], modo: str = "debater",
                                                         "revisar": "Revise esse texto.",
                                                         "avaliar": "Aja como Examinador da Banca de Doutorado (UFC) e emita seu parecer crítico sobre esta seção da tese."}.get(modo, "Vamos debater.")}]
     def chamar():
-        llm = _llm()
-        return llm, str(llm.call([{"role": "system", "content": contexto}, *janela]))
+        return ia.conversar(CFG, "orientador", int(CFG["MAX_TOKENS_ORIENTADOR"]),
+                            [{"role": "system", "content": contexto}, *janela], temperature=0.4)
 
-    llm, resposta = ia.com_reserva(CFG, chamar, "orientador")
-    try:
-        tokens = int(llm.get_token_usage_summary().total_tokens)
-    except Exception:
-        tokens = (len(contexto) + sum(len(m["content"]) for m in janela) + len(resposta)) // 4
+    resposta, tokens = ia.com_reserva(CFG, chamar, "orientador")
     return resposta.strip(), tokens
 
 

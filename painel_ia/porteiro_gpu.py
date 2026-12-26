@@ -40,6 +40,7 @@ except ImportError:          # fora do Windows (testes do GitHub): a mesma trava
 # Custos estimados em MB de VRAM (qwen3:14b ~9,3 GB de pesos + contexto).
 GRANDE = ("grande", 10500)
 RERANKER = ("pequeno", 2500)   # bge-reranker-v2-m3 (CrossEncoder)
+CONTEXTO_MB = 2200             # contexto de ~12 mil tokens + buffers, somado aos pesos de outro modelo
 
 ORCAMENTO_MB = gs.LIMITE_USO_OLLAMA_MB     # total - folga do monitor
 MODELO_GRANDE = os.environ.get("PANDORA_LLM_MODEL", "qwen3:14b")
@@ -107,15 +108,31 @@ def _ativas() -> list[dict]:
     return ativas
 
 
-def _grande_carregado() -> bool:
+def _grande_carregado(modelo: str = "") -> bool:
+    """O modelo pedido (e não outro qualquer) já está na placa?"""
     try:
         r = requests.get(f"{OLLAMA_URL}/api/ps", timeout=3)
-        return any(m.get("name", "").startswith(MODELO_GRANDE) for m in r.json().get("models", []))
+        return any(m.get("name", "").startswith(modelo or MODELO_GRANDE) for m in r.json().get("models", []))
     except Exception:
         return False
 
 
-def _motivo_recusa(tipo: str, custo: int, ativas: list[dict]) -> str | None:
+def classe_do_modelo(modelo: str) -> tuple[str, int]:
+    """Custo do modelo pedido. GRANDE vale para o modelo padrão do projeto; outro modelo custa o
+    tamanho dele no Ollama + contexto. Sem isso, um modelo de 13 GB entrava como se tivesse 10,5 GB."""
+    if modelo == MODELO_GRANDE:
+        return GRANDE
+    try:
+        r = requests.get(f"{OLLAMA_URL}/api/tags", timeout=3)
+        for m in r.json().get("models", []):
+            if m.get("name") in (modelo, f"{modelo}:latest"):
+                return ("grande", int(m["size"]) // 2**20 + CONTEXTO_MB)
+    except Exception:
+        pass
+    return GRANDE
+
+
+def _motivo_recusa(tipo: str, custo: int, ativas: list[dict], modelo: str = "") -> str | None:
     """None se pode entrar; senão, o motivo."""
     gs.verificar_memoria()
     usado, temp = gs.ler()
@@ -126,7 +143,7 @@ def _motivo_recusa(tipo: str, custo: int, ativas: list[dict]) -> str | None:
         if grandes:
             g = grandes[0]
             return f"já há uma tarefa grande na GPU: {g['nome']} (desde {g['inicio']})"
-        extra = 0 if _grande_carregado() else custo
+        extra = 0 if _grande_carregado(modelo) else custo
     else:
         if grandes:
             g = grandes[0]
@@ -140,9 +157,13 @@ def _motivo_recusa(tipo: str, custo: int, ativas: list[dict]) -> str | None:
 
 
 @contextlib.contextmanager
-def reservar(nome: str, classe: tuple[str, int] = GRANDE, espera_s: int | None = None):
-    """Espera a vez na GPU (até espera_s) e libera ao sair. Levanta GpuOcupada se não der."""
+def reservar(nome: str, classe: tuple[str, int] = GRANDE, espera_s: int | None = None, modelo: str = ""):
+    """Espera a vez na GPU (até espera_s) e libera ao sair. Levanta GpuOcupada se não der.
+    `modelo`: informe quando não for o modelo padrão (com classe_do_modelo)."""
     tipo, custo = classe
+    if custo > ORCAMENTO_MB:      # nunca vai caber: avisa já, em vez de esperar 10 minutos
+        raise GpuOcupada(f"'{modelo or nome}' precisa de cerca de {custo} MB e o orçamento da placa é "
+                         f"{ORCAMENTO_MB} MB (o monitor usa a mesma GPU). Use {MODELO_GRANDE} ou um modelo menor.")
     atual = getattr(_local, "classe", None)
     if atual is not None and (atual == "grande" or tipo == "pequeno"):
         # já dentro de uma reserva igual ou maior nesta thread (ex.: indexação inteira): não repete o custo
@@ -155,7 +176,7 @@ def reservar(nome: str, classe: tuple[str, int] = GRANDE, espera_s: int | None =
     while True:
         with _trava():
             ativas = _ativas()
-            motivo = _motivo_recusa(tipo, custo, ativas)
+            motivo = _motivo_recusa(tipo, custo, ativas, modelo)
             if motivo is None:
                 arq.write_text(json.dumps({
                     "pid": os.getpid(), "nome": nome, "tipo": tipo, "custo": custo,
