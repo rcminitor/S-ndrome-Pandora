@@ -71,6 +71,21 @@ class Arquivos(unittest.TestCase):
         self.ns["REG"].marcar_leitura.assert_called_once_with(Path("a.pdf"), "parte", "1-5", "")
         self.assertEqual(r["marca"]["paginas_lidas"], "1–5")
 
+    def test_marcar_li_inteiro_so_registra(self):
+        """Decisão do Romulo (25/12/2026): a marcação não dispara IA, não copia PDF nem baixa artigos."""
+        pdf = self.base / "a.pdf"
+        pdf.write_bytes(b"%PDF")
+        self.ns["resolver_id"] = Mock(return_value=pdf)
+        self.ns["REG"].resumo.return_value = None
+        self.ns.update(AGENTES=self.base, ANALISES_ATIVAS={}, TRAVA_ANALISES=threading.Lock(), JOBS={},
+                       uuid=uuid, sys=sys, threading=Mock(), subprocess=Mock())
+        self.ns["request"].get_json.return_value = dict(id="acervo:a.pdf", estado="inteiro")
+        self.assertTrue(self.ns["leitura_marcar"]()["ok"])
+        self.ns["REG"].marcar_leitura.assert_called_once_with(pdf, "inteiro", "", "")
+        self.assertEqual(self.ns["JOBS"], {})
+        self.ns["threading"].Thread.assert_not_called()
+        self.assertEqual(list(self.ler.iterdir()), [])
+
     def test_marcar_recusa_caminho_fora_do_acervo_e_paginas_invalidas(self):
         self.ns["resolver_id"] = Mock(return_value=Path("a.pdf"))
         self.ns["request"].get_json.return_value = dict(arquivo="../Notas/x.md", estado="inteiro")
