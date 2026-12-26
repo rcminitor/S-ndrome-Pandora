@@ -148,6 +148,23 @@ def test_cache_antigo_sem_hash_so_vale_se_alinhado(tmp_path):
     assert ta.carregar_cache(f, deslocados) == {}
 
 
+def test_rotulo_reference_nao_abre_lista_de_referencias():
+    texto = "Cats with cystitis were followed. " * 15
+    for rotulo in ("Reference-Target Sequence", "## Reference Point"):
+        bl = ta.dividir_blocos(f"## Abstract\n\n{texto}\n\n{rotulo}\n\n{texto}")
+        assert bl[-1]["traduzir"], rotulo
+    for titulo in ("## References", "**REFERENCES**", "## 7. References", "References cited", "References  \n1. Ballstaedt L"):
+        bl = ta.dividir_blocos(f"## Abstract\n\n{texto}\n\n{titulo}\n\nSmith J. Cats and stress.")
+        assert not bl[-1]["traduzir"], titulo
+
+
+def test_suplemento_depois_das_referencias_e_traduzido():
+    texto = "Cats with cystitis were followed. " * 15
+    bl = ta.dividir_blocos(f"## Abstract\n\n{texto}\n\n## References\n\nSmith J. Cats and stress.\n\n"
+                           f"## Supplementary Information\n\n{texto}\n\n## References\n\nJones K. More cats.")
+    assert [b["traduzir"] for b in bl] == [True, True, False, False, True, True, False, False]
+
+
 def test_bloco_so_com_numeros_fica_no_original():
     md = "## Abstract\n\n" + "Cats with cystitis were followed. " * 15 + "\n\n4224-0929\n\nMore text about cats here."
     bl = ta.dividir_blocos(md)

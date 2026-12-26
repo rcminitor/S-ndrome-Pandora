@@ -248,8 +248,11 @@ PAUSA_PADRAO_MIN = 3          # entre artigos, com o modelo descarregado, para a
 TEMP_RETOMAR_C = 55           # depois da pausa, só segue com a placa abaixo disso (espera até 2x a pausa)
 
 # Lista de referências: título como heading ("## References") ou linha curta sozinha ("**References**").
+# Só o título: "Reference Point" ou "Reference-Target Sequence" (rótulo de figura) não abre a lista.
 REFS = re.compile(r"^(?:#+\s*)?\**\s*(?:\d+\.?\s*)?(references?|reference list|bibliography|literature cited|"
-                  r"works cited|cited literature|referências)\b", re.I)
+                  r"works cited|cited literature|referências)(?:\s+(?:cited|and notes))?[\s*:.]*(?:$|[\[(]?\d)", re.I)
+# Título que encerra a lista: o que vem depois dela é texto e volta a ser traduzido.
+DEPOIS_REFS = re.compile(r"^#+\s*\**\s*(?:\d+\.?\s*)?(supplement(?:ary|al)?|appendix|appendices|glossary)\b", re.I)
 # Onde começa o texto do artigo: tudo antes (título, autores, afiliações, revista, ano, DOI) fica no original.
 INICIO_TEXTO = re.compile(r"^(?:#+\s*)?\**\s*(?:\d+\.?\s*)?(abstract|summary|simple summary|lay summary|"
                           r"introduction|background|highlights|resumo)\b", re.I)
@@ -360,6 +363,8 @@ def dividir_blocos(md: str) -> list[dict]:
     for i, b in enumerate(brutos):
         if _abre_referencias(b):
             em_refs = True
+        elif DEPOIS_REFS.match(b):
+            em_refs = False
         so_marcas = not re.sub(PROT, "", b).strip()
         sem_palavras = not re.search(r"[^\W\d_]{2,}", re.sub(PROT, "", b))  # "4224-0929", "12 (3)"
         metadado = i < inicio or (len(b) <= LIMITE_METADADO and bool(METADADO.search(b)))
