@@ -321,7 +321,7 @@
         <div class="aj-selector-bar">
           <input type="text" class="search-input aj-search" id="ajBusca" value="${esc(busca)}" placeholder="Buscar por código, título, autor ou tema..." aria-label="Buscar artigo">
           <select class="pn-select-field" id="ajDestino" aria-label="Para qual trabalho">
-            ${[['todos', 'Qualquer trabalho'], ['Q', 'Qualificação'], ['A1', 'Artigo 1'], ['A2', 'Artigo 2'], ['A3', 'Artigo 3']]
+            ${[['todos', 'Qualquer trabalho'], ['Q', 'Qualificação'], ['A3', 'Artigo 3'], ['A1', 'Artigo 1'], ['A2', 'Artigo 2']]
               .map(([v, r]) => `<option value="${v}" ${filtroDestino === v ? 'selected' : ''}>${r}</option>`).join('')}
           </select>
         </div>

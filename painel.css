@@ -2203,3 +2203,10 @@
 }
 
 /* Guia de Ferramentas de Apoio (aba Estudo com agentes) */
+
+.escrita-bloco { margin-block: .75rem; }
+.escrita-bloco summary { cursor: pointer; padding: .55rem; overflow-wrap: anywhere; }
+.escrita-bloco .pn-form { margin: .65rem; }
+.escrita-bloco textarea { min-height: 4rem; }
+.escrita-lista { padding: .5rem; overflow-wrap: anywhere; }
+.escrita-modal { padding-inline: 1rem; overflow-y: auto; max-height: 45vh; flex-shrink: 0; }

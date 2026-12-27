@@ -176,7 +176,7 @@
   // Semanas: derivadas dos dados do cofre + automáticas (dados_progresso.js) + complemento manual.
   // Fichamentos e artigos lidos são calculados dos dados_fichamentos.js e dados_leituras.js.
   // Um valor digitado (> 0) prevalece sobre o automático; horas, IoT e páginas são só manuais.
-  const CAMPOS = ['paginasLidas', 'artigosLidos', 'fichamentos', 'pagArtigo', 'pagTese', 'tarefasIot', 'horas'];
+  const CAMPOS = ['paginasLidas', 'artigosLidos', 'fichamentos', 'pagQualificacao', 'pagArtigo', 'pagTese', 'tarefasIot', 'horas'];
   const autoBruto = window.DADOS_PROGRESSO && window.DADOS_PROGRESSO.semanas;
   const AUTO = Array.isArray(autoBruto) ? autoBruto : [];
   let manuais = lerArray(STORE_KEY, [])
@@ -239,7 +239,7 @@
   let metas = montarMetas(metasSalvas);
   const salvarRegistros = () => { manuais.sort((a, b) => a.semana.localeCompare(b.semana)); gravar(STORE_KEY, manuais); mesclar(); renderTudo(); };
 
-  const escrita = (r) => (+r.pagArtigo || 0) + (+r.pagTese || 0);
+  const escrita = (r) => (+r.pagQualificacao || 0) + (+r.pagArtigo || 0) + (+r.pagTese || 0);
   const METRICAS = {
     leitura: { nome: 'Páginas lidas', f: (r) => +r.paginasLidas || 0, cor: 'var(--blue-light)' },
     escrita: { nome: 'Páginas escritas', f: escrita, cor: 'var(--orange-primary)' },
@@ -469,8 +469,8 @@
   function renderTabela() {
     const t = $('#pnTabela');
     if (!registros.length) { t.innerHTML = '<tbody><tr><td>Nenhuma semana registrada.</td></tr></tbody>'; return; }
-    t.innerHTML = `<thead><tr><th>Semana</th><th>Origem</th><th>Pág. lidas</th><th>Artigos</th><th>Fichamentos</th><th>Artigo (pág.)</th><th>Tese (pág.)</th><th>IoT</th><th>Horas</th><th>Obs.</th><th></th></tr></thead><tbody>` +
-      registros.slice().reverse().map((r) => `<tr><td>${dataBR(r.semana)}</td><td title="${r.derivado ? 'Calculado dos dados do cofre' : ''}${r.auto ? ' · Painel de Estudo (progresso.py)' : ''}${r.manual ? ' · complemento manual' : ''}">${r.derivado ? '📊' : ''}${r.auto ? '🤖' : ''}${r.manual ? '✍️' : ''}</td><td>${fmt(r.paginasLidas)}</td><td>${fmt(r.artigosLidos)}</td><td>${fmt(r.fichamentos)}</td><td>${fmt(r.pagArtigo)}</td><td>${fmt(r.pagTese)}</td><td>${fmt(r.tarefasIot)}</td><td>${fmt(r.horas)}</td><td>${esc(r.obs || '')}</td><td><button class="pn-btn pn-btn-sm" data-edit="${r.semana}" type="button">${r.manual ? 'Editar' : 'Completar'}</button>${r.manual ? ` <button class="pn-btn pn-btn-sm pn-btn-danger" data-del="${r.semana}" type="button">Excluir manual</button>` : ''}</td></tr>`).join('') + '</tbody>' +
+    t.innerHTML = `<thead><tr><th>Semana</th><th>Origem</th><th>Pág. lidas</th><th>Artigos</th><th>Fichamentos</th><th>Qualificação (pág.)</th><th>Artigo (pág.)</th><th>Tese (pág.)</th><th>IoT</th><th>Horas</th><th>Obs.</th><th></th></tr></thead><tbody>` +
+      registros.slice().reverse().map((r) => `<tr><td>${dataBR(r.semana)}</td><td title="${r.derivado ? 'Calculado dos dados do cofre' : ''}${r.auto ? ' · Painel de Estudo (progresso.py)' : ''}${r.manual ? ' · complemento manual' : ''}">${r.derivado ? '📊' : ''}${r.auto ? '🤖' : ''}${r.manual ? '✍️' : ''}</td><td>${fmt(r.paginasLidas)}</td><td>${fmt(r.artigosLidos)}</td><td>${fmt(r.fichamentos)}</td><td>${fmt(r.pagQualificacao || 0)}</td><td>${fmt(r.pagArtigo)}</td><td>${fmt(r.pagTese)}</td><td>${fmt(r.tarefasIot)}</td><td>${fmt(r.horas)}</td><td>${esc(r.obs || '')}</td><td><button class="pn-btn pn-btn-sm" data-edit="${r.semana}" type="button">${r.manual ? 'Editar' : 'Completar'}</button>${r.manual ? ` <button class="pn-btn pn-btn-sm pn-btn-danger" data-del="${r.semana}" type="button">Excluir manual</button>` : ''}</td></tr>`).join('') + '</tbody>' +
       `<caption class="pn-muted" style="caption-side:bottom;text-align:left;padding-top:8px">📊 = calculado dos dados do cofre (fichamentos e leituras) · 🤖 = Painel de Estudo (progresso.py) · ✍️ = complemento manual. Um valor digitado prevalece sobre o automático; horas, IoT e páginas são só manuais.${window.DADOS_PROGRESSO ? ` Painel atualizado em ${dataBR(window.DADOS_PROGRESSO.atualizado.slice(0, 10))}.` : ''}</caption>`;
   }
   function segundaDe(d) { const x = new Date(d); const dia = (x.getDay() + 6) % 7; x.setDate(x.getDate() - dia); return diaLocal(x); }
@@ -481,7 +481,7 @@
       e.preventDefault();
       const r = Object.fromEntries(new FormData(f));
       r.semana = segundaDe(parseData(r.semana));
-      ['paginasLidas', 'artigosLidos', 'fichamentos', 'pagArtigo', 'pagTese', 'tarefasIot', 'horas'].forEach((k) => { r[k] = Math.max(0, +r[k] || 0); });
+      ['paginasLidas', 'artigosLidos', 'fichamentos', 'pagQualificacao', 'pagArtigo', 'pagTese', 'tarefasIot', 'horas'].forEach((k) => { r[k] = Math.max(0, +r[k] || 0); });
       manuais = manuais.filter((x) => x.semana !== r.semana).concat(r);
       salvarRegistros();
       toast(`Semana de ${dataBR(r.semana)} salva.`);
@@ -1294,7 +1294,7 @@
     const p = hojeEstado.palavras;
     if (p === undefined) return 'Contando as palavras no painel local…';
     if (!p) return 'Palavras: ligue o painel local (Iniciar painel.bat) para contar o que está em Notas\\Tese\\Overleaf.';
-    const pag = p.semana && p.semana.semana === segundaLocal() ? (+p.semana.pagTese || 0) + (+p.semana.pagArtigo || 0) : 0;
+    const pag = p.semana && p.semana.semana === segundaLocal() ? (+p.semana.pagQualificacao || 0) + (+p.semana.pagTese || 0) + (+p.semana.pagArtigo || 0) : 0;
     const projetos = p.projetos || [], ras = p.rascunho || {};
     const totalRas = (+ras.word || 0) + (+ras.obsidian || 0);
     const rasHtml = totalRas ? `<br>Rascunho, à parte: Word ${fmt(ras.word, 0)} · Obsidian ${fmt(ras.obsidian, 0)} palavras.` : '';

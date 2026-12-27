@@ -154,21 +154,23 @@
           <button class="pn-btn" type="button" id="fiBaixarAtual" data-codigo="${esc(f.codigo)}" data-arquivo="${esc(f.arquivo)}">⬇️ Baixar .md</button>
         </div>
       </div>
+      <details class="content-card escrita-bloco"><summary>Evidências e ensaio de banca desta fonte</summary><div id="escritaLeitura"></div></details>
       <article class="content-card fi-texto">${renderHtml(f.md)}</article>`;
 
+    window.pandoraEscrita.montar(document.getElementById('escritaLeitura'), String(f.codigo), f.titulo);
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
     // Botões da barra de leitura
     document.getElementById('fiEditarAtual').onclick = () => window.abrirEditorFichamento(f.codigo, f.titulo);
     document.getElementById('fiCopiarAtual').onclick = (e) => {
-      navigator.clipboard.writeText(f.md).then(() => {
+      navigator.clipboard.writeText(window.pandoraEscrita.comEvidencias(f.md, f.codigo)).then(() => {
         const btn = e.target;
         const old = btn.textContent;
         btn.textContent = 'Copiado!';
         setTimeout(() => { btn.textContent = old; }, 2000);
       });
     };
-    document.getElementById('fiBaixarAtual').onclick = () => baixarArquivoMd(f.arquivo, f.md);
+    document.getElementById('fiBaixarAtual').onclick = () => baixarArquivoMd(f.arquivo, window.pandoraEscrita.comEvidencias(f.md, f.codigo));
   }
 
   // Função utilitária para download de .md
@@ -324,6 +326,8 @@ ${artigo.cautelas && artigo.cautelas !== 'NÃO CONFIRMADO' ? artigo.cautelas : '
     const statusEl = document.getElementById('fichEditorStatus');
     const btnRestaurar = document.getElementById('btnFichRestaurar');
 
+    document.getElementById('escritaModal').open = false;
+    window.pandoraEscrita.montar(document.getElementById('escritaFonte'), String(codigo), titulo);
     if (badge) badge.textContent = `#${codigo}`;
     if (tituloEl) tituloEl.textContent = `Fichamento — ${titulo}`;
     if (textarea) textarea.value = conteudoMd;
@@ -389,7 +393,7 @@ ${artigo.cautelas && artigo.cautelas !== 'NÃO CONFIRMADO' ? artigo.cautelas : '
 
     if (btnCopiar && textarea) {
       btnCopiar.onclick = () => {
-        navigator.clipboard.writeText(textarea.value).then(() => {
+        navigator.clipboard.writeText(window.pandoraEscrita.comEvidencias(textarea.value, editorCodigoAtual)).then(() => {
           const old = btnCopiar.textContent;
           btnCopiar.textContent = 'Copiado!';
           setTimeout(() => { btnCopiar.textContent = old; }, 2000);
@@ -399,7 +403,7 @@ ${artigo.cautelas && artigo.cautelas !== 'NÃO CONFIRMADO' ? artigo.cautelas : '
 
     if (btnBaixar && textarea) {
       btnBaixar.onclick = () => {
-        baixarArquivoMd(editorArquivoAtual || `${editorCodigoAtual} — Fichamento.md`, textarea.value);
+        baixarArquivoMd(editorArquivoAtual || `${editorCodigoAtual} — Fichamento.md`, window.pandoraEscrita.comEvidencias(textarea.value, editorCodigoAtual));
       };
     }
 

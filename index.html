@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500;1,8..60,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="styles.css?v=20261226c">
-  <link rel="stylesheet" href="painel.css?v=20261227f">
+  <link rel="stylesheet" href="painel.css?v=20261227g">
   <link rel="stylesheet" href="tema.css?v=20261226c">
 </head>
 <body>
@@ -162,6 +162,7 @@
       </div>
       </div>
       <div id="acervoFichamentos" hidden>
+        <details class="content-card escrita-bloco"><summary>Caderno de escrita por seção</summary><p class="pn-muted">Ordem de escrita dos artigos: 3 (segmentação ultrassonográfica), 1 e 2 (variabilidade da frequência cardíaca). Os registros ficam neste navegador. Abra uma ficha para vincular evidências e ensaiar perguntas da banca.</p><div id="cadernoEscrita"></div></details>
         <div id="fiConteudo"></div>
       </div>
     </div>
@@ -407,6 +408,7 @@
             <label>Páginas lidas<input type="number" name="paginasLidas" min="0" step="1" value="0"></label>
             <label>Artigos lidos<input type="number" name="artigosLidos" min="0" step="1" value="0"></label>
             <label>Fichamentos concluídos<input type="number" name="fichamentos" min="0" step="1" value="0"></label>
+            <label>Páginas escritas — qualificação<input type="number" name="pagQualificacao" min="0" step="0.5" value="0"></label>
             <label>Páginas escritas — artigo<input type="number" name="pagArtigo" min="0" step="0.5" value="0"></label>
             <label>Páginas escritas — tese<input type="number" name="pagTese" min="0" step="0.5" value="0"></label>
             <label>Tarefas IoT concluídas<input type="number" name="tarefasIot" min="0" step="1" value="0"></label>
@@ -861,7 +863,7 @@
       <h2 id="t1">Como ler os KPIs</h2>
       <ul>
         <li><strong>Leitura (pág./semana)</strong> — média das últimas 4 semanas registradas.</li>
-        <li><strong>Escrita (pág./semana)</strong> — páginas do artigo + da tese, média das últimas 4 semanas.</li>
+        <li><strong>Escrita (pág./semana)</strong> — páginas da qualificação + do artigo + da tese, média das últimas 4 semanas.</li>
         <li><strong>Constância</strong> — semanas com algum registro ÷ semanas desde o primeiro registro.</li>
         <li><strong>Fichamentos</strong> — os do inventário com <em>status = fichamento concluido</em> mais os registrados aqui.</li>
         <li><strong>Dias até o prazo</strong> — até a data da defesa configurada em <em>Metas</em>.</li>
@@ -979,6 +981,7 @@
         </div>
       </div>
 
+      <details class="escrita-bloco escrita-modal" id="escritaModal"><summary>Evidências e ensaio de banca desta fonte</summary><div id="escritaFonte"></div></details>
       <div class="pn-fichedit-body">
         <div class="pn-fichedit-pane pane-editor" id="paneFichEditor">
           <textarea id="fichEditorTextarea" class="fich-textarea" spellcheck="false" placeholder="Escreva o fichamento em Markdown..."></textarea>
@@ -1028,15 +1031,16 @@
   <script src="dados_leituras.js?v=f9e1e6d519"></script>
   <script src="dados_progresso.js?v=20260927a"></script>
   <script src="app.js?v=20261226e"></script>
-  <script src="painel.js?v=20261227f"></script>
+  <script src="painel.js?v=20261227g"></script>
   <script src="estadoarte.js?v=20261213a"></script>
   <script src="estudo_foco.js?v=20261227f" defer></script>
   <script src="marcas.js?v=20261227f" defer></script>
-  <script src="fichamentos.js?v=20261227a" defer></script>
+  <script src="caderno_escrita.js?v=20261227a" defer></script>
+  <script src="fichamentos.js?v=20261227b" defer></script>
   <script src="dados_releituras.js?v=20261224a"></script>
   <script src="estudo_agentes.js?v=20261227f" defer></script>
   <script src="perguntas.js?v=20261227f" defer></script>
-  <script src="ajudante_tutor.js?v=20261227f" defer></script>
+  <script src="ajudante_tutor.js?v=20261227g" defer></script>
   <script src="dados_leitura_comentada.js?v=ab36fb7d06"></script>
   <script src="leitura_comentada.js?v=20261227f" defer></script>
   <script src="dados_traducoes.js?v=20261222e"></script>
