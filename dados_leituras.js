@@ -1815,10 +1815,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 2,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 42,
+  "citadas": 31,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -1831,7 +1831,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/M1.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Rank-normalization, folding, and localization: an improved R-hat for assessing convergence of MCMC (with discussion)",
@@ -1842,9 +1845,9 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 11,
   "traduzidos": null,
-  "referencias": null,
+  "referencias": 3,
   "citadas": null,
   "baixadas": null,
   "eu_li": "",
@@ -1858,7 +1861,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/M10.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": [
+   "citações no texto não reconhecidas"
+  ]
  },
  {
   "titulo": "Verification of forecasts expressed in terms of probability",
@@ -1869,7 +1877,7 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 0,
   "traduzidos": null,
   "referencias": null,
   "citadas": null,
@@ -1885,7 +1893,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/M2.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": [
+   "lista de referências não reconhecida"
+  ]
  },
  {
   "titulo": "Use of Brier score to assess binary predictions",
@@ -1896,10 +1909,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 0,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 13,
+  "citadas": 8,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -1912,7 +1925,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/M3.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Inference and missing data",
@@ -1923,7 +1939,7 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 2,
   "traduzidos": null,
   "referencias": null,
   "citadas": null,
@@ -1939,7 +1955,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/M4.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": [
+   "lista de referências não reconhecida"
+  ]
  },
  {
   "titulo": "Dealing with label switching in mixture models",
@@ -1950,7 +1971,7 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 0,
   "traduzidos": null,
   "referencias": null,
   "citadas": null,
@@ -1966,7 +1987,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/M5.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": [
+   "lista de referências não reconhecida"
+  ]
  },
  {
   "titulo": "On Calibration of Modern Neural Networks",
@@ -1977,10 +2003,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 6,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 4,
+  "citadas": 2,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -1993,7 +2019,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/M6.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "The No-U-Turn Sampler: adaptively setting path lengths in Hamiltonian Monte Carlo",
@@ -2004,10 +2033,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 21,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 1,
+  "citadas": 1,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2020,7 +2049,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/M7.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-26",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Practical Bayesian model evaluation using leave-one-out cross-validation and WAIC",
@@ -2031,10 +2063,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 8,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 29,
+  "citadas": 28,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2047,7 +2079,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/M8.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Owner-reported experiences of transitioning cats from outdoor to indoor living",
@@ -2118,9 +2153,9 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 20,
   "traduzidos": null,
-  "referencias": null,
+  "referencias": 14,
   "citadas": null,
   "baixadas": null,
   "eu_li": "",
@@ -2134,7 +2169,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N100.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": [
+   "citações no texto não reconhecidas"
+  ]
  },
  {
   "titulo": "Effects of stressors on the behavior and physiology of domestic cats",
@@ -2145,7 +2185,7 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 52,
   "traduzidos": null,
   "referencias": null,
   "citadas": null,
@@ -2161,7 +2201,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N101.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": [
+   "lista de referências não reconhecida"
+  ]
  },
  {
   "titulo": "IEU-Net: Sequence learning of internal texture and external morphology for sonographic kidney segmentation",
@@ -2172,10 +2217,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 16,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 37,
+  "citadas": 37,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2188,7 +2233,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N102.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "A dual-branch encoder context-aware fusion network for ultrasound image segmentation",
@@ -2199,10 +2247,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 8,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 56,
+  "citadas": 56,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2215,7 +2263,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N103.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "AUS-SAM: Automatic ultrasound SAM model with automatic point and mask prompts for ultrasound image segmentation",
@@ -2226,10 +2277,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 7,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 51,
+  "citadas": 51,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2242,7 +2293,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N104.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Lightweight Medical SAM with Self-prompting for Ultrasound Breast Tumor Segmentation",
@@ -2253,10 +2307,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 7,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 17,
+  "citadas": 17,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2269,7 +2323,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N105.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Ultrasonographical examination of feline adrenal glands: intra- and inter-observer variability",
@@ -2280,10 +2337,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 32,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 8,
+  "citadas": 8,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2296,7 +2353,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N106.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-21",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Automatic Prostate Volume Estimation in Transabdominal Ultrasound Images",
@@ -2307,10 +2367,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 7,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 21,
+  "citadas": 21,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2323,7 +2383,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N107.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Adapting Vision Foundation Models for Real-time Ultrasound Image Segmentation",
@@ -2334,10 +2397,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 3,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 48,
+  "citadas": 48,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2350,7 +2413,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N108.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "USEANet: Ultrasound-Specific Edge-Aware Multi-Branch Network for Lightweight Medical Image Segmentation",
@@ -2361,7 +2427,7 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 4,
   "traduzidos": null,
   "referencias": null,
   "citadas": null,
@@ -2377,7 +2443,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N109.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": [
+   "lista de referências não reconhecida"
+  ]
  },
  {
   "titulo": "TinyUSFM: Towards Compact and Efficient Ultrasound Foundation Models",
@@ -2388,10 +2459,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 9,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 61,
+  "citadas": 61,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2404,7 +2475,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N110.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "IRSDE-Despeckle: A Physics-Grounded Diffusion Model for Generalizable Ultrasound Despeckling",
@@ -2415,10 +2489,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 7,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 46,
+  "citadas": 40,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2431,7 +2505,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N111.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "EchoPilot: Training-Free Ultrasound Video Segmentation via Scale-Space Semantic Prompting and Reliability-Gated Memory",
@@ -2442,10 +2519,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 15,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 18,
+  "citadas": 18,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2458,7 +2535,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N112.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "An Edge-aware Prompt-enhanced SAM for Ultrasound Image Segmentation",
@@ -2469,10 +2549,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 3,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 36,
+  "citadas": 36,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2485,7 +2565,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N113.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Efficient Ultrasound Image Segmentation with Token-Conditioned Neural Cellular Automata",
@@ -2496,10 +2579,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 10,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 43,
+  "citadas": 37,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2512,7 +2595,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N114.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "BAP-MOS: Bandit-Based Adaptive Prompting for Boundary-Sensitive Multi-Organ Segmentation",
@@ -2523,10 +2609,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 11,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 40,
+  "citadas": 38,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2539,7 +2625,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N115.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Zero-Shot Adaptation of Medical Vision Foundation Models for High-Frequency Micro-Ultrasound Prostate Segmentation",
@@ -2550,10 +2639,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 5,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 16,
+  "citadas": 16,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2566,7 +2655,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N116.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Open ultrasound foundation model for robust segmentation and clinical measurement across heterogeneous settings",
@@ -2577,10 +2669,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 16,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 51,
+  "citadas": 45,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2593,7 +2685,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N117.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "A cloud-edge adaptive lightweight network with dynamic inference enables real-time ultrasound image segmentation",
@@ -2604,10 +2699,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 13,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 61,
+  "citadas": 58,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2620,7 +2715,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N118.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "UltraSAM: A foundational medical ultrasound segmentation model with limited training data",
@@ -2631,10 +2729,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 10,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 41,
+  "citadas": 37,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2647,7 +2745,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N119.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Advances in Cytokines and Inflammatory Mechanisms in the Pathogenesis of Interstitial Cystitis/Bladder Pain Syndrome",
@@ -2688,9 +2789,9 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 7,
   "traduzidos": null,
-  "referencias": null,
+  "referencias": 2,
   "citadas": null,
   "baixadas": null,
   "eu_li": "",
@@ -2704,7 +2805,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N120.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": [
+   "citações no texto não reconhecidas"
+  ]
  },
  {
   "titulo": "A 23-µJ-per-Frame All-on-Chip TinyML U-Net Processor for Real-Time Autonomous Image Segmentation in Miniaturized Ultrasound Devices",
@@ -2715,10 +2821,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 48,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 29,
+  "citadas": 28,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2731,7 +2837,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N121.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "MS-UMamba: An Improved Vision Mamba Unet for Fetal Abdominal Medical Image Segmentation",
@@ -2742,10 +2851,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 3,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 11,
+  "citadas": 11,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2758,7 +2867,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N122.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "EchoFAM: Frequency Prior-Driven Adaptation of SAM2 for Echocardiography Video Segmentation",
@@ -2769,10 +2881,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 7,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 28,
+  "citadas": 28,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2785,7 +2897,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N123.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Automated Pleuritis Diagnosis in Cats Using AI on AWS Cloud",
@@ -2796,10 +2911,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 27,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 13,
+  "citadas": 13,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2812,7 +2927,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N124.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "BWS-Net: An Optimal Deep Learning Architecture for the Anterior Bladder Wall Segmentation Using Ultrasound Imaging",
@@ -2823,10 +2941,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 51,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 37,
+  "citadas": 37,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2839,7 +2957,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N125.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Deep Learning for Medical Ultrasound Image Segmentation: A Systematic Review of the Current Research",
@@ -2850,10 +2971,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 10,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 21,
+  "citadas": 21,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2866,7 +2987,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N126.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Enabling Real-Time Point-of-Care Ultrasound Segmentation: A GPU-Free Deployment in Resource-Limited Settings",
@@ -2877,10 +3001,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 13,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 37,
+  "citadas": 37,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2893,7 +3017,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N127.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "AI-assisted anatomical structure recognition and segmentation via mamba-transformer architecture in abdominal ultrasound images",
@@ -2904,10 +3031,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 11,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 40,
+  "citadas": 39,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -2920,7 +3047,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N128.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "FS-SAM: Lightweight Cross-Domain Few-Shot Segmentation for Breast Ultrasound Image",
@@ -2931,7 +3061,7 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 3,
   "traduzidos": null,
   "referencias": null,
   "citadas": null,
@@ -2947,7 +3077,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N129.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": [
+   "lista de referências não reconhecida"
+  ]
  },
  {
   "titulo": "Semelhanças entre a doença idiopática do trato urinário inferior dos felinos e a cistite intersticial humana",
@@ -2990,10 +3125,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 16,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 35,
+  "citadas": 3,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3006,7 +3141,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N130.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Deep learning for diagnostic and clinical decision support in companion animals: a systematic review of CNN- and LSTM-based approaches",
@@ -3017,10 +3155,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 37,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 96,
+  "citadas": 2,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3033,7 +3171,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N131.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "GCAESeg: Grouped Channel Attention Enhanced network for thyroid nodule segmentation in ultrasound images",
@@ -3044,10 +3185,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 8,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 11,
+  "citadas": 11,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3060,7 +3201,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N132.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Physics-Informed Neural Networks with Embedded Shape Priors for Ultrasound Image Segmentation",
@@ -3071,7 +3215,7 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 11,
   "traduzidos": null,
   "referencias": null,
   "citadas": null,
@@ -3087,7 +3231,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N133.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": [
+   "lista de referências não reconhecida"
+  ]
  },
  {
   "titulo": "Lightweight image segmentation for echocardiography",
@@ -3098,10 +3247,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 0,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 6,
+  "citadas": 6,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3114,7 +3263,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N134.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-21",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Mamba based anisotropic diffusion model for speckle noise reduction in ultrasound images",
@@ -3125,10 +3277,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 7,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 22,
+  "citadas": 22,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3141,7 +3293,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N135.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Lightweight Mamba Model for 3D Tumor Segmentation in Automated Breast Ultrasounds",
@@ -3152,10 +3307,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 12,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 47,
+  "citadas": 47,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3168,7 +3323,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N136.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "MCBL-UNet: A Hybrid Mamba-CNN Boundary Enhanced Light-weight UNet for Placenta Ultrasound Image Segmentation",
@@ -3179,10 +3337,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 16,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 7,
+  "citadas": 7,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3195,7 +3353,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N137.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "MSL-Net: A lightweight self-supervised multi-task framework for IoMT-enabled medical image segmentation and landmark localization",
@@ -3206,10 +3367,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 13,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 47,
+  "citadas": 47,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3222,7 +3383,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N138.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Portable Ultrasound Bladder Volume Measurement Over Entire Volume Range Using a Deep Learning Artificial Intelligence Model in a Selected Cohort: A Proof of Principle Study",
@@ -3233,10 +3397,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 28,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 24,
+  "citadas": 24,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3249,7 +3413,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N139.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "PSF-SRDN: Point Spread Function-Aware Speckle Reducing Diffusion Network",
@@ -3260,7 +3427,7 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 4,
   "traduzidos": null,
   "referencias": null,
   "citadas": null,
@@ -3276,7 +3443,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N140.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": [
+   "lista de referências não reconhecida"
+  ]
  },
  {
   "titulo": "Naka-SAM: A Cognition-Inspired Framework with Nakagami Prior for Ultrasound Segmentation",
@@ -3287,10 +3459,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 8,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 21,
+  "citadas": 21,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3303,7 +3475,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N141.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Robust and Label-Efficient Adrenal Gland Segmentation in Abdominal CT",
@@ -3314,10 +3489,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 10,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 14,
+  "citadas": 14,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3330,7 +3505,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N142.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-21",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "MedSAM2: Segment Anything in 3D Medical Images and Videos",
@@ -3341,10 +3519,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 15,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 27,
+  "citadas": 25,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3357,7 +3535,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N143.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "SegProtoNet: a two-stage deep learning framework for SCC-defined mastitis classification using teat ultrasonograms in buffalo",
@@ -3368,10 +3549,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 12,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 36,
+  "citadas": 36,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3384,7 +3565,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N144.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Training-Free Breast Ultrasound Image Segmentation With Retrieval-Based SAM2",
@@ -3395,10 +3579,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 9,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 64,
+  "citadas": 64,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3411,7 +3595,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N145.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "TransUNet: Rethinking the U-Net architecture design for medical image segmentation through the lens of transformers",
@@ -3422,10 +3609,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 6,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 44,
+  "citadas": 43,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3438,7 +3625,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N146.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Unified Medical Image Segmentation with State Space Modeling Snake",
@@ -3449,10 +3639,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 10,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 50,
+  "citadas": 48,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3465,7 +3655,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N147.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "UniUltra: Interactive Parameter-Efficient SAM2 for Universal Ultrasound Segmentation",
@@ -3476,10 +3669,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 9,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 63,
+  "citadas": 59,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3492,7 +3685,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N148.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Use of a three-dimensional ultrasound device for noninvasive urine bladder volume measurement in dogs and cats",
@@ -3503,10 +3699,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 40,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 29,
+  "citadas": 28,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3519,7 +3715,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N149.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Diagnosticando a cistite idiopática felina: Revisão",
@@ -3562,10 +3761,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 2,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 14,
+  "citadas": 14,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3578,7 +3777,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N150.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Attention U-Net: Learning Where to Look for the Pancreas",
@@ -3589,10 +3791,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 6,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 18,
+  "citadas": 18,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3605,7 +3807,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N151.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Road Extraction by Deep Residual U-Net",
@@ -3616,10 +3821,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 6,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 26,
+  "citadas": 22,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3632,7 +3837,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N152.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation",
@@ -3643,10 +3851,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 2,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 46,
+  "citadas": 46,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3659,7 +3867,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N153.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation",
@@ -3670,10 +3881,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 13,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 18,
+  "citadas": 18,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3686,7 +3897,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N154.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers",
@@ -3697,10 +3911,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 2,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 5,
+  "citadas": 5,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3713,7 +3927,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N155.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "TransUNet: Transformers Make Strong Encoders for Medical Image Segmentation",
@@ -3724,10 +3941,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 1,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 20,
+  "citadas": 20,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3740,7 +3957,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N156.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Swin-Unet: Unet-Like Pure Transformer for Medical Image Segmentation",
@@ -3751,10 +3971,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 3,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 3,
+  "citadas": 3,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3767,7 +3987,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N157.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "U-Mamba: Enhancing Long-range Dependency for Biomedical Image Segmentation",
@@ -3778,10 +4001,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 4,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 3,
+  "citadas": 3,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3794,7 +4017,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N158.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "VM-UNet: Vision Mamba UNet for Medical Image Segmentation",
@@ -3805,9 +4031,9 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 3,
   "traduzidos": null,
-  "referencias": null,
+  "referencias": 10,
   "citadas": null,
   "baixadas": null,
   "eu_li": "",
@@ -3821,7 +4047,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N159.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": [
+   "citações no texto não reconhecidas"
+  ]
  },
  {
   "titulo": "VMamba: Visual State Space Model",
@@ -3832,10 +4063,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 4,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 32,
+  "citadas": 31,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3848,7 +4079,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N160.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Sub-0.3 M Parameters for Real-Time Colonoscopic Polyp Segmentation: A Bottom-Up Ultra-Lightweight Architecture for Resource-Limited Clinical Settings",
@@ -3859,10 +4093,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 12,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 18,
+  "citadas": 18,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3875,7 +4109,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N161.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Segment anything in medical images",
@@ -3886,10 +4123,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 12,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 22,
+  "citadas": 22,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3902,7 +4139,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N162.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Customized Segment Anything Model for Medical Image Segmentation",
@@ -3913,10 +4153,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 2,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 37,
+  "citadas": 37,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3929,7 +4169,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N163.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "UltraSam: a foundation model for ultrasound using large open-access segmentation datasets",
@@ -3940,10 +4183,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 3,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 16,
+  "citadas": 16,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3956,7 +4199,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N164.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Multi-level Wavelet-CNN for Image Restoration",
@@ -3967,10 +4213,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 2,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 58,
+  "citadas": 58,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -3983,7 +4229,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N165.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Gabor Convolutional Networks",
@@ -3994,10 +4243,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 2,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 43,
+  "citadas": 39,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -4010,7 +4259,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N166.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "GaborNet: Gabor filters with learnable parameters in deep convolutional neural network",
@@ -4021,10 +4273,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 1,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 19,
+  "citadas": 19,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -4037,7 +4289,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N167.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Shape-Aware Organ Segmentation by Predicting Signed Distance Maps",
@@ -4048,10 +4303,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 9,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 28,
+  "citadas": 28,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -4064,7 +4319,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N168.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "V-Net: Fully Convolutional Neural Networks for Volumetric Medical Image Segmentation",
@@ -4075,10 +4333,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 3,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 12,
+  "citadas": 12,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -4091,7 +4349,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N169.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Exploring Viewer Perceptions of Videos Depicting Cat-Dissented “Play” and Their Potential to Contribute to Harmful Interactions",
@@ -4132,9 +4393,9 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 2,
   "traduzidos": null,
-  "referencias": null,
+  "referencias": 5,
   "citadas": null,
   "baixadas": null,
   "eu_li": "",
@@ -4148,7 +4409,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N170.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": [
+   "citações no texto não reconhecidas"
+  ]
  },
  {
   "titulo": "Deeply-Supervised Nets",
@@ -4159,10 +4425,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 5,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 13,
+  "citadas": 13,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -4175,7 +4441,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N171.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "WATUNet: a deep neural network for segmentation of volumetric sweep imaging ultrasound",
@@ -4186,10 +4455,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 4,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 54,
+  "citadas": 1,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -4202,7 +4471,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N172.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "FreqDINO: Frequency-Guided Adaptation for Generalized Boundary-Aware Ultrasound Image Segmentation",
@@ -4213,7 +4485,7 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 1,
   "traduzidos": null,
   "referencias": null,
   "citadas": null,
@@ -4229,7 +4501,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N173.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": [
+   "lista de referências não reconhecida"
+  ]
  },
  {
   "titulo": "U-WNO:U-Net-enhanced Wavelet Neural Operator for fetal head segmentation",
@@ -4240,10 +4517,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 7,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 6,
+  "citadas": 6,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -4256,7 +4533,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N174.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Fully Automated Segmentation of Bladder Sac and Measurement of Detrusor Wall Thickness from Transabdominal Ultrasound Images",
@@ -4267,10 +4547,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 34,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 30,
+  "citadas": 30,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -4283,7 +4563,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N175.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Ultrasound Image Enhancement Using Structure-Based Filtering",
@@ -4294,10 +4577,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 4,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 15,
+  "citadas": 15,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -4310,7 +4593,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N176.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Manejo Cat Friendly: implementação e avaliação em hospital veterinário sobre a percepção de médicos veterinários, graduandos e tutores",
@@ -4321,7 +4607,7 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 11,
   "traduzidos": null,
   "referencias": null,
   "citadas": null,
@@ -4337,7 +4623,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N20.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": [
+   "lista de referências não reconhecida"
+  ]
  },
  {
   "titulo": "Interstitial Cystitis/Bladder Pain Syndrome (IC/BPS) Diagnosis: Current Limitations and a Pragmatic Clinical Diagnostic Definition",
@@ -5414,10 +5705,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 48,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 51,
+  "citadas": 45,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5430,7 +5721,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N75.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Recurrence rate and long-term course of cats with feline lower urinary tract disease",
@@ -5441,10 +5735,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 51,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 42,
+  "citadas": 42,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5457,7 +5751,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N76.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Cat owners' perceptions of multimodal environmental modification advice for obstructive feline idiopathic cystitis",
@@ -5468,10 +5765,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 59,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 14,
+  "citadas": 14,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5484,7 +5781,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N77.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Multi-Institutional, Retrospective Evaluation of Risk Factors Predicting Complications Associated With Perineal Urethrostomy in Cats With Urethral Obstruction (2009–2019): 140 Cases",
@@ -5495,9 +5795,9 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 5,
   "traduzidos": null,
-  "referencias": null,
+  "referencias": 2,
   "citadas": null,
   "baixadas": null,
   "eu_li": "",
@@ -5511,7 +5811,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N78.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": [
+   "citações no texto não reconhecidas"
+  ]
  },
  {
   "titulo": "Quantification of Urine Elimination Behaviors in Cats with a Video Recording System",
@@ -5522,10 +5827,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 30,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 13,
+  "citadas": 11,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5538,7 +5843,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N79.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Water intake and consumption behavior of colony and privately-owned healthy domestic cats fed 100% dry, 50% dry and 50% wet, and 100% wet diets: a comparison of research and home environments",
@@ -5549,10 +5857,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 23,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 30,
+  "citadas": 29,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5565,7 +5873,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N80.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Hair cortisol levels in cats with and without behavioural problems",
@@ -5576,10 +5887,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 35,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 32,
+  "citadas": 32,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5592,7 +5903,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N81.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Assessing chronic stress in cats: measuring hair cortisol using an ELISA",
@@ -5603,10 +5917,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 36,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 10,
+  "citadas": 10,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5619,7 +5933,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N82.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Automated recognition of pain in cats",
@@ -5630,10 +5947,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 16,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 69,
+  "citadas": 69,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5646,7 +5963,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N83.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Explainable automated pain recognition in cats",
@@ -5657,10 +5977,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 17,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 50,
+  "citadas": 48,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5673,7 +5993,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N84.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Fully automated deep learning models with smartphone applicability for prediction of pain using the Feline Grimace Scale",
@@ -5684,10 +6007,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 8,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 51,
+  "citadas": 51,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5700,7 +6023,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N85.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Automated video-based pain recognition in cats using facial landmarks",
@@ -5711,10 +6037,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 14,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 59,
+  "citadas": 53,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5727,7 +6053,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N86.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Automated Pipeline for Robust Cat Activity Detection Based on Deep Learning and Wearable Sensor Data",
@@ -5738,10 +6067,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 58,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 52,
+  "citadas": 46,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5754,7 +6083,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N87.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Behaviour Real-Time Spatial Tracking Identification (BeRSTID) used for Cat Behaviour Monitoring in an Animal Shelter",
@@ -5765,10 +6097,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 39,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 35,
+  "citadas": 28,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5781,7 +6113,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N88.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Automated analysis of feline posture using deep learning and geometric modeling",
@@ -5792,10 +6127,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 64,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 49,
+  "citadas": 6,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5808,7 +6143,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N89.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Predicting early risk of chronic kidney disease in cats using routine clinical laboratory tests and machine learning",
@@ -5819,10 +6157,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 8,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 33,
+  "citadas": 9,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5835,7 +6173,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N90.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "An artificial neural network-based model to predict chronic kidney disease in aged cats",
@@ -5846,10 +6187,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 4,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 36,
+  "citadas": 7,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5862,7 +6203,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N91.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "A study of environmental and behavioural factors that may be associated with feline idiopathic cystitis",
@@ -5873,10 +6217,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 36,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 22,
+  "citadas": 14,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5889,7 +6233,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N92.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-21",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "A randomized placebo-controlled study evaluating the efficacy of a multi-nutrient supplement on lower urinary tract health in male cats with feline idiopathic cystitis",
@@ -5900,10 +6247,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 37,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 21,
+  "citadas": 21,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5916,7 +6263,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N93.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Síndrome de Pandora em felinos: revisão de literatura",
@@ -5927,10 +6277,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 27,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 34,
+  "citadas": 27,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5943,7 +6293,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N94.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Advances in Understanding and Treatment of Feline Inappropriate Elimination",
@@ -5954,10 +6307,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 38,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 33,
+  "citadas": 33,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5970,7 +6323,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N95.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Urine spraying in cats: presence of concurrent disease and effects of a pheromone treatment",
@@ -5981,9 +6337,9 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 52,
   "traduzidos": null,
-  "referencias": null,
+  "referencias": 20,
   "citadas": null,
   "baixadas": null,
   "eu_li": "",
@@ -5997,7 +6353,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N96.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": [
+   "citações no texto não reconhecidas"
+  ]
  },
  {
   "titulo": "The impact of paternity and early socialisation on the development of cats' behaviour to people and novel objects",
@@ -6008,10 +6369,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 35,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 34,
+  "citadas": 17,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6024,7 +6385,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N97.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Feline Aggression Toward Family Members: A Guide for Practitioners",
@@ -6035,10 +6399,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 75,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 7,
+  "citadas": 7,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6051,7 +6415,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N98.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": []
  },
  {
   "titulo": "Aggression in Feline Housemates: A Case Study",
@@ -6062,9 +6429,9 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 6,
   "traduzidos": null,
-  "referencias": null,
+  "referencias": 5,
   "citadas": null,
   "baixadas": null,
   "eu_li": "",
@@ -6078,7 +6445,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N99.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-27",
+  "contagem_avisos": [
+   "citações no texto não reconhecidas"
+  ]
  },
  {
   "titulo": "A systematic review of social and environmental factors and their implications for indoor cat welfare",
