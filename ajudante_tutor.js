@@ -414,7 +414,7 @@
       </div>
 
       <div class="aj-workspace">
-        <!-- COLUNA 1: LEITURA DO PDF -->
+        <!-- LINHA 1: LEITURA DO PDF, na largura toda -->
         <section class="content-card aj-pdf-pane" aria-label="Leitura do PDF do artigo">
           <div class="pn-card-head">
             <div>
@@ -426,8 +426,7 @@
           ${renderLeitorPdf(art)}
         </section>
 
-        <!-- COLUNA 2: PROPOSTA DE ESTUDO + COMENTÁRIOS + AJUDANTE DO TUTOR -->
-        <div class="aj-side-pane">
+        <!-- LINHA 2: PROPOSTA DE ESTUDO e COMENTÁRIOS, lado a lado -->
           <section class="content-card" aria-label="Proposta de estudo do artigo">
             <h3 class="card-title">Proposta de estudo</h3>
             ${renderPropostaBase(art)}
@@ -453,7 +452,7 @@
             </div>
           </section>
 
-          <section class="content-card" aria-label="Comentários sobre o artigo para estudo e criação de artigos">
+          <section class="content-card aj-coment-pane" aria-label="Comentários sobre o artigo para estudo e criação de artigos">
             <div class="pn-card-head">
               <h3 class="card-title pn-m0">Comentários sobre o artigo</h3>
               <span class="pn-muted aj-small" id="ajComentSalvo">${coment.atualizado_em ? 'Salvo em ' + esc(horaLocal(coment.atualizado_em)) : 'Ainda sem comentários salvos'}</span>
@@ -483,7 +482,6 @@
               </div>
             </div>
           </section>
-        </div>
       </div>`;
 
     ligarEventos(art, filtrados);
