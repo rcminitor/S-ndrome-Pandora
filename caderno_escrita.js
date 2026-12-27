@@ -18,6 +18,58 @@
   function registros() {
     return Object.keys(localStorage).filter(k => k.startsWith(prefixo)).map(k => JSON.parse(localStorage.getItem(k))).sort((a,b) => (destinos.indexOf(a.destino) - destinos.indexOf(b.destino)) || a.id.localeCompare(b.id));
   }
+  const pendentes = new Map();
+  function estadoCofre(r) {
+    if (r.cofreSalvo) return 'Salvo no cofre · ' + r.notaCofre;
+    return r.erroCofre || 'Salvo no navegador · aguardando o cofre';
+  }
+  function mostrarEstado(r) {
+    document.querySelectorAll('[data-estado-cofre]').forEach(el => {
+      if (el.dataset.estadoCofre === r.id) el.textContent = estadoCofre(r);
+    });
+  }
+  async function enviar(id) {
+    const chave = prefixo + id;
+    for (;;) {
+      const bruto = localStorage.getItem(chave);
+      if (!bruto) return;
+      const r = JSON.parse(bruto);
+      if (r.cofreSalvo || r.tipo !== 'evidencia') return;
+      let resultado;
+      let erro = '';
+      try {
+        const url = (window.PAINEL_LOCAL_URL || 'http://127.0.0.1:8765') + '/api/escrita/evidencia';
+        const resposta = await fetch(url, { method: 'POST', headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({...r, versao:r.versaoCofre || ''}), signal: AbortSignal.timeout(15000) });
+        resultado = await resposta.json();
+        if (!resposta.ok || !resultado.ok || !resultado.versao) throw new Error(resultado.erro || 'Gravação não confirmada.');
+      } catch (e) {
+        erro = 'Pendente no cofre · ' + (e instanceof TypeError || e.name === 'TimeoutError' || e instanceof SyntaxError
+          ? 'Conecte o Painel de Estudo e tente novamente.' : e.message);
+        resultado = null;
+      }
+      const depois = localStorage.getItem(chave);
+      if (!depois) return;
+      const atual = JSON.parse(depois);
+      if (depois !== bruto && atual.cofreSalvo) return;
+      if (resultado) {
+        atual.versaoCofre = resultado.versao;
+        atual.notaCofre = resultado.nota;
+      }
+      atual.cofreSalvo = Boolean(resultado) && bruto === depois;
+      atual.erroCofre = erro;
+      localStorage.setItem(chave, JSON.stringify(atual));
+      mostrarEstado(atual);
+      if (erro || atual.cofreSalvo) return;
+    }
+  }
+  function sincronizar(id) {
+    if (!pendentes.has(id)) pendentes.set(id, enviar(id).finally(() => pendentes.delete(id)));
+    return pendentes.get(id);
+  }
+  async function sincronizarPendentes() {
+    for (const r of registros().filter(r => r.tipo === 'evidencia' && !r.cofreSalvo)) await sincronizar(r.id);
+  }
   function formulario(tipo, codigo, titulo, existente) {
     const form = document.createElement('form');
     form.className = 'pn-form';
@@ -37,6 +89,7 @@
         input.value = dataLocal(amanha);
         input.defaultValue = input.value;
       }
+      if (tipo === 'evidencia' && campo === 'destino') input.querySelectorAll('option').forEach(op => { op.defaultSelected = op.value === 'Artigo 3'; });
       if (existente) input.value = existente[campo];
       label.append(input);
       form.append(label);
@@ -50,12 +103,18 @@
       const valores = Object.fromEntries(Array.from(new FormData(form), ([k,v]) => [k,v.trim()]));
       if (Object.entries(valores).some(([k,v]) => k !== 'manuscrito' && !v)) { alert('Preencha os campos com texto.'); return; }
       const id = existente?.id || crypto.randomUUID();
+      const atual = existente && JSON.parse(localStorage.getItem(prefixo + id));
+      if (existente && (!atual || Object.keys(campos[tipo]).some(k => atual[k] !== existente[k]))) {
+        alert('Este registro mudou durante a edição. Reabra o registro para conferir.');
+        return;
+      }
       try {
-        localStorage.setItem(prefixo + id, JSON.stringify({ id, tipo, codigo, titulo, ...valores }));
+        localStorage.setItem(prefixo + id, JSON.stringify({ ...atual, id, tipo, codigo, titulo, ...valores, ...(tipo === 'evidencia' ? {cofreSalvo:false, erroCofre:''} : {}) }));
       } catch { alert('O navegador recusou a gravação. Os campos continuam disponíveis para cópia.'); return; }
       if (existente) form.remove();
       else form.reset();
       atualizar();
+      if (tipo === 'evidencia') sincronizar(id);
     };
     return form;
   }
@@ -139,6 +198,18 @@
         }
       };
       d.append(p,editar,excluir);
+      if (r.tipo === 'evidencia') {
+        const estado = document.createElement('p');
+        estado.dataset.estadoCofre = r.id;
+        estado.setAttribute('role','status');
+        estado.textContent = estadoCofre(r);
+        const enviarAgora = document.createElement('button');
+        enviarAgora.type = 'button';
+        enviarAgora.className = 'pn-btn';
+        enviarAgora.textContent = 'Sincronizar com o cofre';
+        enviarAgora.onclick = () => sincronizar(r.id);
+        d.append(estado,enviarAgora);
+      }
       lista.append(d);
     }
   }
@@ -151,4 +222,6 @@
     return itens.length ? md + '\n\n## Evidências para a escrita\n\n' + itens.map(texto).join('\n\n') + '\n' : md;
   }};
   montar(document.getElementById('cadernoEscrita'));
+  window.addEventListener('online', sincronizarPendentes);
+  sincronizarPendentes();
 })();

@@ -152,6 +152,8 @@ from notebook_bridge import bp as notebooklm_bp
 app.register_blueprint(notebooklm_bp)
 from base_local import bp as base_local_bp
 app.register_blueprint(base_local_bp)
+from evidencias_escrita import rotas as rotas_escrita
+app.register_blueprint(rotas_escrita(COFRE_OBJ))
 JOBS: dict[str, dict] = {}
 ANALISES_ATIVAS: dict[Path, dict] = {}
 TRAVA_ANALISES = threading.Lock()
