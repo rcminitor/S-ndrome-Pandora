@@ -964,16 +964,21 @@
   window.painelLocalLigado = painelLocalLigado;
   window.pandoraToast = toast;
   window.pandoraNaoGravou = naoGravou;
-  function linkPublico(caminho, nome) {
+  // Sem o painel do computador, o artigo abre do Drive privado dele, nunca de DOI ou busca na internet.
+  function originalDrive(caminho) {
     const alvo = String(caminho || '').replace(/\\/g, '/');
-    const item = (window.DADOS_INVENTARIO || []).find((a) => String(a.arquivo || '').replace(/\\/g, '/') === alvo);
-    const ref = item ? String(item.referencia || '') : '';
-    const doi = ref.match(/10\.\d{4,9}\/[^\s"<>]+/i);
-    if (doi) return { url: 'https://doi.org/' + doi[0].replace(/[.,;)\]]+$/, ''), rotulo: 'Abrir pelo DOI ↗' };
-    const titulo = (item && item.titulo) || nome || '';
-    return { url: 'https://scholar.google.com/scholar?q=' + encodeURIComponent(titulo), rotulo: 'Buscar o artigo ↗' };
+    const itens = (window.DADOS_TRADUCOES && window.DADOS_TRADUCOES.itens) || [];
+    const t = itens.find((i) => `${i.pasta}/${i.nome}.pdf` === alvo);
+    const id = String((t && t.original) || ((window.DADOS_ORIGINAIS && window.DADOS_ORIGINAIS.itens) || {})[alvo] || '');
+    return /^[A-Za-z0-9_-]{20,}$/.test(id) ? id : '';
   }
-  window.linkPublicoDoPdf = linkPublico;   // usado pelo guia de leitura (leitura.js) com o painel desligado
+  function linkPublico(caminho) {
+    const id = originalDrive(caminho);
+    if (id) return { url: `https://drive.google.com/file/d/${id}/view`, rotulo: 'Abrir no meu Drive ↗' };
+    const arquivo = String(caminho || '').replace(/\\/g, '/').split('/').pop();
+    return { url: 'https://drive.google.com/drive/search?q=' + encodeURIComponent(arquivo), rotulo: 'Procurar no meu Drive ↗' };
+  }
+  window.linkPublicoDoPdf = linkPublico;   // usado pelo guia de leitura e pelo Ajudante com o painel desligado
 
   // Artigo em inglês com tradução no Drive privado (dados_traducoes.js): abre a tradução.
   // Só os artigos em inglês têm entrada lá; os demais continuam abrindo o PDF original.
@@ -1023,8 +1028,8 @@
         return;
       }
       if (!(await painelLocalLigado())) {
-        const pub = linkPublico(pdf, nome);
-        toast('O PDF fica só no seu cofre. Ligue o Painel de Estudo no PC para ler aqui.');
+        const pub = linkPublico(pdf);
+        toast('Painel de Estudo desligado: abrindo o PDF pelo seu Drive.');
         window.open(pub.url, '_blank', 'noopener');
         return;
       }

@@ -94,8 +94,11 @@ Para abrir um PDF:
 
 - `cofreUrl(caminho)` em `painel.js` aponta para o Painel de Estudo local:
   `http://127.0.0.1:8765/pdf?id=acervo:<caminho sem o prefixo PDF/>`, que lê do cofre.
-- Antes de abrir, o site testa `/api/ping`. Com o painel desligado, avisa e abre o DOI
-  da referência (ou a busca do título no Google Acadêmico).
+- Antes de abrir, o site testa `/api/ping`. Com o painel desligado, abre o PDF do Google Drive
+  privado do Romulo (nunca DOI nem busca na internet): o ID vem de `original` em
+  `dados_traducoes.js` ou de `dados_originais.js`; sem ID, busca o nome do arquivo no Drive dele.
+- Artigo novo: atualizar `dados_originais.js` (ou `dados_traducoes.js`) com o ID do original.
+  O inventário só publica fonte com PDF em `dados_pdfs.js`; senão o Guardião bloqueia a publicação.
 
 ---
 

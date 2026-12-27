@@ -233,9 +233,8 @@
     painelLigado = ligadoAgora;
     if (!ligadoAgora) {
       // Mesmo comportamento do resto do site: o PDF fica só no cofre; sem o painel, abre o DOI ou a busca do título.
-      const item = PDFS.find((p) => p.arquivo === arquivo);
-      const pub = typeof window.linkPublicoDoPdf === 'function' ? window.linkPublicoDoPdf(arquivo, item && item.titulo) : null;
-      avisar(`O PDF fica só no seu cofre. Ligue o Painel de Estudo no PC para abrir direto na p. ${pg}.${pub ? ' Abrindo a referência pública.' : ''}`);
+      const pub = typeof window.linkPublicoDoPdf === 'function' ? window.linkPublicoDoPdf(arquivo) : null;
+      avisar(`Painel de Estudo desligado.${pub ? ` Abrindo o PDF pelo seu Drive: vá até a p. ${pg}.` : ' Ligue-o no PC para abrir o PDF.'}`);
       if (pub && pub.url) window.open(pub.url, '_blank', 'noopener');
       return;
     }
@@ -392,6 +391,7 @@
             ${ficha.paginas_pdf ? `<span class="leitura-meta-pill">${esc(ficha.paginas_pdf)} p.</span>` : ''}
             ${marca && marca.estado !== 'nao_lido' ? `<span class="leitura-meta-pill">${esc(ROTULO_MARCA[marca.estado])}</span>` : ''}
             ${i.chave ? `<a href="#leitura-card-${esc(i.chave)}" class="leitura-ordem-link" aria-label="Ver o cartão completo de ${esc(cit)}">ver cartão e trechos</a>` : ''}
+            ${ficha.arquivo ? botaoTraducao(ficha.arquivo, cit) : ''}
           </div>
           <div class="leitura-temas-lista">${temas}</div>
         </li>`;
@@ -533,6 +533,7 @@
                     data-leitura-pagina="${pgIni}"
                     aria-label="Abrir PDF de ${esc(cit)} na página ${pgIni}"
                   >Abrir PDF</button>
+                  ${botaoTraducao(item.arquivo, cit)}
                 </div>
               </li>
             `;
@@ -540,6 +541,14 @@
         </ol>
       </section>
     `;
+  }
+
+  // Tradução no Drive privado (dados_traducoes.js); artigo já em português é avisado como tal.
+  function botaoTraducao(arquivo, cit) {
+    const id = typeof window.traducaoDoPdf === 'function' ? window.traducaoDoPdf(arquivo) : '';
+    if (id) return `<a class="pn-btn pn-btn-sm" href="https://drive.google.com/file/d/${esc(id)}/view" target="_blank" rel="noopener" aria-label="Ler a tradução de ${esc(cit)}">Ler tradução ↗</a>`;
+    const emPortugues = ((window.DADOS_ORIGINAIS && window.DADOS_ORIGINAIS.portugues) || []).includes(arquivo);
+    return `<span class="pn-muted">${emPortugues ? 'Original em português' : 'Sem tradução registrada'}</span>`;
   }
 
   function seletorMarca(item, cit) {
@@ -731,6 +740,7 @@
             data-leitura-pagina="${pgIni}"
             aria-label="Abrir PDF de ${esc(cit)} na página ${pgIni}"
           >Abrir PDF (p. ${pgIni})</button>
+          ${botaoTraducao(item.arquivo, cit)}
           <button
             type="button"
             class="pn-btn pn-btn-sm"
