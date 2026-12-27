@@ -1105,7 +1105,7 @@ window.DADOS_TRADUCOES = {
   {
    "pasta": "PDF/Artigo 3 US",
    "nome": "Xue 2019 - Signed Distance Maps",
-   "traducao": "1XnrzHbh7d6jUT-sOCsjkXnm5PEIGWSRl",
+   "traducao": "1dlUURPOVuYFI9RPdjSx8UQmG1De0p-lv",
    "original": "1DNLnuEEseM7mk5M7sDuZLRc7ZKgaEZ0x"
   },
   {
