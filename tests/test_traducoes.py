@@ -52,6 +52,21 @@ class TraducoesTeste(unittest.TestCase):
         with tempfile.TemporaryDirectory() as vazio:
             self.assertEqual({}, traducoes.carregar(Path(vazio)))
 
+    def test_originais_no_drive_cobrem_o_acervo(self):
+        originais = ler_js("dados_originais.js", "DADOS_ORIGINAIS")
+        arquivos = {f"{pasta}/{nome}.pdf" for pasta, nome in self.pdfs}
+        self.assertEqual(set(), set(originais["itens"]) - arquivos)
+        self.assertEqual(set(), set(originais["portugues"]) - arquivos)
+        for file_id in originais["itens"].values():
+            self.assertRegex(file_id, ID_DRIVE)
+        self.assertNotIn("http", (RAIZ / "dados_originais.js").read_text(encoding="utf-8"))
+        self.assertIn("dados_originais.js", (RAIZ / "index.html").read_text(encoding="utf-8"))
+
+    def test_sem_o_painel_o_pdf_nao_vai_para_a_internet(self):
+        painel = (RAIZ / "painel.js").read_text(encoding="utf-8")
+        for fora in ("scholar.google", "doi.org/' +"):
+            self.assertNotIn(fora, painel)
+
     def test_traducoes_ficam_no_painel_de_estudo(self):
         html = (RAIZ / "index.html").read_text(encoding="utf-8")
         self.assertIn("dados_traducoes.js", html)          # o site usa para abrir a tradução

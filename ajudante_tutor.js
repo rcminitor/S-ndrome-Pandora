@@ -5,7 +5,7 @@
    Regras respeitadas:
    - Somente artigos do acervo com PDF válido (window.PANDORA_ACERVO).
    - PDFs nunca são publicados no repositório: no PC abrem pelo Painel Local
-     (127.0.0.1:8765); sem ele, abre a referência pública (DOI / Google Acadêmico).
+     (127.0.0.1:8765); sem ele, abre o PDF do Drive privado.
    - O Ajudante do Tutor complementa o Tutor de Tese (Painel IA, porta 8000):
      propõe roteiro de estudo, comenta o artigo e formula perguntas, sem nunca
      escrever texto da qualificação, da tese ou dos artigos.
@@ -317,7 +317,7 @@
   }
 
   function renderLeitorPdf(art) {
-    const pub = typeof window.linkPublicoDoPdf === 'function' ? window.linkPublicoDoPdf(art.arquivo, art.titulo) : null;
+    const pub = typeof window.linkPublicoDoPdf === 'function' ? window.linkPublicoDoPdf(art.arquivo) : null;
     const temTrad = Boolean(art.traducao_url);
 
     if (mostrarTraducao && temTrad) {
@@ -346,10 +346,10 @@
     return `
       <div class="aj-pdf-offline">
         <h4>Leitura do PDF (cofre local)</h4>
-        <p class="pn-muted">Por direitos autorais, os PDFs não ficam publicados no GitHub Pages — eles abrem direto do seu computador quando o <strong>Painel de Estudo local</strong> (porta 8765) está ligado.</p>
+        <p class="pn-muted">Por direitos autorais, os PDFs não ficam publicados no GitHub Pages — eles abrem direto do seu computador quando o <strong>Painel de Estudo local</strong> (porta 8765) está ligado. Com ele desligado, abrem pelo seu Drive privado.</p>
         <div class="pn-actions pn-wrap">
           <button type="button" class="pn-btn pn-btn-primary pn-btn-sm" id="ajReconectar">Tentar conectar ao painel local</button>
-          ${pub && pub.url ? `<a class="pn-btn pn-btn-sm" href="${esc(pub.url)}" target="_blank" rel="noopener">Abrir referência pública (DOI / Busca) ↗</a>` : ''}
+          ${pub && pub.url ? `<a class="pn-btn pn-btn-sm" href="${esc(pub.url)}" target="_blank" rel="noopener">${esc(pub.rotulo)}</a>` : ''}
           ${temTrad ? '<button type="button" class="pn-btn pn-btn-sm" id="ajToggleTrad">Ver tradução (Drive)</button>' : ''}
         </div>
         <p class="pn-muted aj-mt-8">Arquivo no cofre: <code>${esc(art.arquivo)}</code></p>

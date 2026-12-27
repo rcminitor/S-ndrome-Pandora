@@ -194,9 +194,8 @@
     const pg = Number(pagina) > 0 ? Number(pagina) : 1;
     const ligado = typeof window.painelLocalLigado === 'function' ? await window.painelLocalLigado() : false;
     if (!ligado) {
-      const item = GUIA.find((p) => p.arquivo === arquivo);
-      const pub = typeof window.linkPublicoDoPdf === 'function' ? window.linkPublicoDoPdf(arquivo, item && item.titulo) : null;
-      avisar(`O PDF fica só no seu cofre. Ligue o Painel de Estudo no PC para abrir direto na p. ${pg}.${pub ? ' Abrindo a referência pública.' : ''}`);
+      const pub = typeof window.linkPublicoDoPdf === 'function' ? window.linkPublicoDoPdf(arquivo) : null;
+      avisar(`Painel de Estudo desligado.${pub ? ` Abrindo o PDF pelo seu Drive: vá até a p. ${pg}.` : ' Ligue-o no PC para abrir o PDF.'}`);
       if (pub && pub.url) window.open(pub.url, '_blank', 'noopener');
       return;
     }
