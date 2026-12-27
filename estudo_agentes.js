@@ -12,7 +12,11 @@
   if (!box || !btn) return;
   let ligado = false;
   let conectando = false;
-  let artigoPendente = '';   // artigo pedido pelo Acervo ("Estudar no painel")
+  let modoAtual = 'ajudante';  // tela aberta no Estudo
+  let artigoNoPainel = null;   // o que o painel do PC está mostrando (null = painel ainda não desenhado)
+  let esperaPainel = 0;
+  const leituraAtiva = () => (window.pandoraFoco ? window.pandoraFoco.artigo() : null);
+  const idNoPainel = (a) => (a ? 'acervo:' + String(a.arquivo || '').replace(/\\/g, '/').replace(/^PDF\//, '') : '');
   let iaVerificado = false;
 
   async function ping() {
@@ -44,15 +48,36 @@
   }
 
   function mostrar() {
+    const id = idNoPainel(leituraAtiva());
+    artigoNoPainel = id;
+    const artigo = id ? 'artigo=' + encodeURIComponent(id) : '';
     box.innerHTML = `
       <div class="pn-toolbar" style="margin-bottom:14px;align-items:center">
         <span class="ag-status"><span class="ag-status-dot"></span>Conectado ao painel do seu computador</span>
-        <a class="pn-btn pn-btn-primary" href="${URL_PAINEL}" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
+        <a class="pn-btn pn-btn-primary" id="agTelaCheia" href="${URL_PAINEL}${artigo ? '/?' + artigo : ''}" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
       </div>
       <div class="ag-frame-wrap">
-        <iframe class="ag-frame" src="${URL_PAINEL}/?embed=1${artigoPendente ? '&artigo=' + encodeURIComponent(artigoPendente) : ''}" title="Painel de Estudo" allow="local-network-access"></iframe>
+        <iframe class="ag-frame" id="agFrame" src="${URL_PAINEL}/?embed=1${artigo ? '&foco=1&' + artigo : ''}" title="Painel de Estudo" allow="local-network-access"></iframe>
       </div>`;
   }
+
+  // Leva a leitura ativa ao painel do PC sem recarregá-lo, para não perder texto aberto lá dentro.
+  // Se ele não confirmar (versão antiga no PC), recarrega com o artigo no endereço.
+  function atualizarPainel() {
+    if (!ligado || modoAtual !== 'painel') return;
+    const id = idNoPainel(leituraAtiva());
+    if (artigoNoPainel === id) return;
+    const frame = document.getElementById('agFrame');
+    if (artigoNoPainel === null || !frame) { mostrar(); return; }
+    artigoNoPainel = id;
+    document.getElementById('agTelaCheia').href = URL_PAINEL + (id ? '/?artigo=' + encodeURIComponent(id) : '');
+    clearTimeout(esperaPainel);
+    esperaPainel = setTimeout(mostrar, 4000);
+    frame.contentWindow.postMessage({ tipo: 'pandora:abrir-artigo', id }, URL_PAINEL);
+  }
+  window.addEventListener('message', (e) => {
+    if (e.origin === URL_PAINEL && e.data && e.data.tipo === 'pandora:artigo-aberto' && e.data.id === artigoNoPainel) clearTimeout(esperaPainel);
+  });
 
   function limparTitulo(t) {
     return String(t)
@@ -198,6 +223,15 @@
     } catch (e) { return null; } finally { clearTimeout(t); }
   }
 
+  // Com uma leitura ativa, o Tutor abre em arguição com a pergunta sobre ela escrita; quem envia é o Romulo.
+  function urlTutor() {
+    const a = leituraAtiva();
+    if (!a) return URL_IA_LOCAL;
+    const quem = [a.autor, a.ano].filter(Boolean).join(', ');
+    const pergunta = `Estou estudando só este artigo: “${a.titulo}”${quem ? ` (${quem})` : ''}. Faça perguntas sobre ele, uma de cada vez, e espere a minha resposta.`;
+    return `${URL_IA_LOCAL}/?modo=banca&pergunta=${encodeURIComponent(pergunta)}`;
+  }
+
   function renderIaLocal(dados, aviso) {
     if (!iaBox) return;
     const msgAviso = aviso
@@ -234,8 +268,9 @@
             <span class="ag-status"><span class="ag-status-dot"></span>Assistente de Estudo pronto (${docs} documentos na biblioteca)</span>
           </div>
           <div class="pn-actions">
+            <button class="pn-btn" id="agIaLeitura" type="button" ${leituraAtiva() ? '' : 'hidden'}>Levar a leitura ativa ao Tutor</button>
             <button class="pn-btn" id="agIaEmbutir" type="button">Abrir aqui na página</button>
-            <a class="pn-btn pn-btn-primary" href="${URL_IA_LOCAL}" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
+            <a class="pn-btn pn-btn-primary" id="agIaTelaCheia" href="${urlTutor()}" target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
             <button class="pn-btn" id="agIaDesligar" type="button">Desligar</button>
           </div>
         </div>
@@ -252,6 +287,12 @@
     const wrap = document.getElementById('agIaFrameWrap');
     const frame = document.getElementById('agIaFrame');
     if (btnDesligar) btnDesligar.onclick = desligarIaLocal;
+    const btnLeitura = document.getElementById('agIaLeitura');
+    if (btnLeitura) btnLeitura.onclick = () => {
+      frame.src = urlTutor();
+      wrap.hidden = false;
+      btnEmbutir.textContent = 'Fechar visualização aqui';
+    };
     if (btnEmbutir && wrap && frame) {
       btnEmbutir.onclick = () => {
         const aberto = !wrap.hidden;
@@ -259,7 +300,7 @@
           wrap.hidden = true;
           btnEmbutir.textContent = 'Abrir aqui na página';
         } else {
-          if (!frame.src) frame.src = URL_IA_LOCAL;
+          if (!frame.src) frame.src = urlTutor();
           wrap.hidden = false;
           btnEmbutir.textContent = 'Fechar visualização aqui';
         }
@@ -331,20 +372,25 @@
   // outra aba). Com o painel desligado, tenta de novo a cada 10 s enquanto a aba estiver aberta.
   const pane = document.getElementById('tab-agentes');
   const visivel = () => Boolean(pane && pane.classList.contains('active')) && !document.hidden;
+  let telasProntas = false;     // as outras telas (scripts seguintes) já escutam os avisos
+  let telaAberta = false;
   function aoAbrir() {
     if (!visivel()) return;
+    if (telasProntas && !telaAberta) { telaAberta = true; ver(modoAtual); }
     if (!ligado) conectar();
     if (!iaVerificado) conectarIaLocal();
   }
   if (pane) new MutationObserver(aoAbrir).observe(pane, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('visibilitychange', aoAbrir);
   setInterval(() => { if (!ligado && visivel()) conectar(); }, 10000);
+  document.addEventListener('DOMContentLoaded', () => { telasProntas = true; aoAbrir(); });
   aoAbrir();
 
   // Estudo mostra o painel do PC, as perguntas automáticas, o guia de leitura, o Ajudante do Tutor, a leitura comentada ou o guia de ferramentas.
   // O registro de leituras fica em Metas, numa janela própria, para não atrapalhar o estudo.
   function ver(qual) {
-    const modo = ['perguntas', 'guia', 'ajudante', 'comentada', 'ferramentas'].includes(qual) ? qual : 'painel';
+    const modo = ['perguntas', 'guia', 'painel', 'comentada', 'ferramentas'].includes(qual) ? qual : 'ajudante';
+    modoAtual = modo;
     const elPerguntas = document.getElementById('estudoPerguntas');
     const elGuia = document.getElementById('estudoGuia');
     const elAjudante = document.getElementById('estudoAjudante');
@@ -363,8 +409,17 @@
       b.setAttribute('aria-pressed', String(on));
     });
     document.dispatchEvent(new CustomEvent('pandora:estudo-ver', { detail: modo }));
+    atualizarPainel();
   }
   window.pandoraEstudoVer = ver;
+  // Mudou a leitura ativa: painel do PC e link do Tutor passam a ser dela.
+  document.addEventListener('pandora:foco', () => {
+    atualizarPainel();
+    const btnLeitura = document.getElementById('agIaLeitura');
+    if (btnLeitura) btnLeitura.hidden = !leituraAtiva();
+    const link = document.getElementById('agIaTelaCheia');
+    if (link) link.href = urlTutor();
+  });
   window.pandoraAbrirFerramentas = (filtro) => {
     if (window.pandoraIrPara) window.pandoraIrPara('tab-agentes');
     ver('ferramentas');
@@ -389,10 +444,12 @@
 
   // Acervo ou guia → "Estudar no painel": abre esta aba com o artigo já selecionado no painel local.
   window.pandoraEstudar = (caminho) => {
-    artigoPendente = 'acervo:' + String(caminho || '').replace(/\\/g, '/').replace(/^PDF\//, '');
+    const alvoPdf = String(caminho || '').replace(/\\/g, '/');
+    const artigo = window.pandoraFoco && window.pandoraFoco.artigos().find((a) => String(a.arquivo).replace(/\\/g, '/') === alvoPdf);
+    if (artigo) window.pandoraFoco.escolher(artigo.codigo);
     if (window.pandoraIrPara) window.pandoraIrPara('tab-agentes');
     ver('painel');
-    if (ligado) mostrar(); else conectar();
+    if (!ligado) conectar();
     const alvo = document.getElementById('estudoPainel');
     if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
@@ -403,7 +460,7 @@
     if (!box.querySelector('#agTentar')) box.innerHTML = '<p class="pn-muted" style="padding:24px 0">Procurando o painel no seu computador…</p>';
     try {
       ligado = await ping();
-      ligado ? mostrar() : desligado();
+      if (ligado) atualizarPainel(); else desligado();
     } finally { conectando = false; }
   }
 })();

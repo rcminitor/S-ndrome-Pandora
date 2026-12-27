@@ -1907,6 +1907,46 @@
   scroll-margin-top: 155px;   /* a barra de abas fica fixa no topo */
 }
 
+/* Leitura ativa: barra igual em todas as telas do Estudo (estudo_foco.js) */
+.ef-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  border-left: 4px solid var(--blue-primary);
+}
+.ef-barra[hidden] { display: none; }
+.ef-texto { display: grid; gap: 3px; flex: 1 1 320px; min-width: 0; overflow-wrap: anywhere; }
+.ef-texto small, .ef-item small { display: block; color: var(--text-muted); }
+.ef-rotulo { font-size: 0.8rem; font-weight: 600; color: var(--blue-primary); }
+.ef-telas { margin-bottom: 14px; }
+.ef-marca, .ef-paginas { width: auto; max-width: 190px; }
+.ef-paginas {
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-glass);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 0.86rem;
+}
+.em-foco .ef-telas .tab-badge { display: none; }   /* a contagem é do acervo todo, não da leitura */
+.ef-lista { list-style: none; margin: 0 0 12px; padding: 0; }
+.ef-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-glass);
+}
+.ef-item > div { min-width: 0; overflow-wrap: anywhere; }
+.ef-item .ef-rotulo { display: block; }
+.ef-item .pn-btn { flex: none; }
+.ef-primeiro { padding: 14px; border: 1px solid var(--blue-primary); border-radius: 10px; margin-bottom: 6px; }
+
 /* o display:flex acima anula o atributo hidden: sem isto, as três telas do Estudo aparecem empilhadas */
 #estudoPainel[hidden],
 #estudoAjudante[hidden],

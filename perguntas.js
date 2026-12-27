@@ -91,6 +91,7 @@
   let sabidas = 0;
   let respondidas = 0;
   let desenhado = false;
+  let pronto = false;     // perguntas já montadas
 
   function hoje() {
     const d = new Date();
@@ -109,8 +110,24 @@
     catch (e) { window.pandoraNaoGravou?.(); }
   }
 
+  const leituraAtiva = () => (window.pandoraFoco ? window.pandoraFoco.artigo() : null);
+
+  // Com uma leitura ativa, só as perguntas dela; o filtro de núcleo deixa de valer.
+  function doFiltro() {
+    const ativa = leituraAtiva();
+    return todas.filter((p) => (ativa ? p.codigo === ativa.codigo : !nucleo || p.nucleo === nucleo) && (!tipo || p.tipo === tipo));
+  }
+
+  function vazio() {
+    if (!leituraAtiva()) return 'Nenhuma pergunta para hoje com este filtro. Escolha outro botão acima ou volte amanhã.';
+    const volta = doFiltro().map((p) => notas[p.id] && notas[p.id].volta).filter(Boolean).sort()[0];
+    return volta
+      ? `Você já respondeu as perguntas desta leitura. A próxima volta em ${volta.split('-').reverse().join('/')}.`
+      : 'O fichamento desta leitura não tem trecho com página para virar pergunta neste filtro.';
+  }
+
   function sortearFila() {
-    restantes = fila(todas.filter((p) => (!nucleo || p.nucleo === nucleo) && (!tipo || p.tipo === tipo)), notas, hoje());
+    restantes = fila(doFiltro(), notas, hoje());
     aberta = false;
   }
 
@@ -120,12 +137,12 @@
   function desenhar() {
     const p = restantes[0];
     const filtros = `
-      <div class="pn-actions pn-wrap" role="group" aria-label="Núcleo">${NUCLEOS.map(([v, r]) => botao('pg-nucleo', v, r, nucleo === v)).join('')}</div>
+      ${leituraAtiva() ? '' : `<div class="pn-actions pn-wrap" role="group" aria-label="Núcleo">${NUCLEOS.map(([v, r]) => botao('pg-nucleo', v, r, nucleo === v)).join('')}</div>`}
       <div class="pn-actions pn-wrap" role="group" aria-label="Tipo de pergunta" style="margin-top:8px">${[['', 'Todas'], ...TIPOS.map((t) => [t.id, t.nome])].map(([v, r]) => botao('pg-tipo', v, r, tipo === v)).join('')}</div>
       <p class="pn-muted" style="margin:12px 0">Para hoje: <b>${restantes.length}</b> · nesta rodada você sabia <b>${sabidas}</b> de <b>${respondidas}</b></p>`;
 
     if (!p) {
-      box.innerHTML = `<div class="content-card">${filtros}<p>Nenhuma pergunta para hoje com este filtro. Escolha outro botão acima ou volte amanhã.</p></div>`;
+      box.innerHTML = `<div class="content-card">${filtros}<p>${esc(vazio())}</p></div>`;
       return;
     }
 
@@ -166,6 +183,7 @@
     notas = lerNotas();
     sortearFila();
     desenhar();
+    pronto = true;
   }
 
   box.addEventListener('click', (e) => {
@@ -193,4 +211,11 @@
     if (!desenhado) { desenhado = true; iniciar(); }
   }
   document.addEventListener('pandora:estudo-ver', (e) => aoAbrir(e.detail));
+  document.addEventListener('pandora:foco', () => {
+    if (!pronto) return;
+    sabidas = 0;
+    respondidas = 0;
+    sortearFila();
+    desenhar();
+  });
 })();

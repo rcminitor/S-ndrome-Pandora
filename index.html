@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500;1,8..60,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="styles.css?v=20261226c">
-  <link rel="stylesheet" href="painel.css?v=20261227b">
+  <link rel="stylesheet" href="painel.css?v=20261227c">
   <link rel="stylesheet" href="tema.css?v=20261226c">
 </head>
 <body>
@@ -560,16 +560,18 @@
     <div class="tab-pane" id="tab-agentes" role="tabpanel">
       <div class="pn-toolbar"><div>
         <h3 class="card-title pn-m0">Estudo com agentes</h3>
-        <p class="pn-muted">Painel de estudo · Perguntas automáticas · Guia de leitura · Ajudante do Tutor · Leitura comentada (IA) · Ferramentas de apoio.</p>
-      </div>
-      <div class="pn-actions pn-wrap" role="group" aria-label="O que mostrar no Estudo">
-        <button class="pn-btn pn-btn-primary" type="button" data-estudo-ver="painel" aria-pressed="true">Painel de estudo</button>
-        <button class="pn-btn" type="button" data-estudo-ver="perguntas" aria-pressed="false">Perguntas automáticas</button>
-        <button class="pn-btn" type="button" data-estudo-ver="guia" aria-pressed="false">Guia de leitura <span class="tab-badge" id="leituraCount">0</span></button>
-        <button class="pn-btn" type="button" data-estudo-ver="ajudante" aria-pressed="false">Ajudante do Tutor (PDF) <span class="tab-badge" id="ajudanteCount">0</span></button>
-        <button class="pn-btn" type="button" data-estudo-ver="comentada" aria-pressed="false">Leitura comentada (IA) <span class="tab-badge" id="comentadaCount">0</span></button>
-        <button class="pn-btn" type="button" data-estudo-ver="ferramentas" aria-pressed="false">Ferramentas de apoio <span class="tab-badge" id="ferramentasCount">0</span></button>
+        <p class="pn-muted">Escolha uma leitura no Ajudante do Tutor. As outras telas passam a mostrar só ela.</p>
       </div></div>
+      <!-- Leitura ativa: a mesma em todas as telas do Estudo — estudo_foco.js -->
+      <div id="estudoFoco" class="content-card ef-barra" role="region" aria-label="Leitura ativa"></div>
+      <div class="pn-actions pn-wrap ef-telas" role="group" aria-label="O que mostrar no Estudo">
+        <button class="pn-btn pn-btn-primary" type="button" data-estudo-ver="ajudante" aria-pressed="true">Ajudante do Tutor (PDF) <span class="tab-badge" id="ajudanteCount">0</span></button>
+        <button class="pn-btn" type="button" data-estudo-ver="guia" aria-pressed="false">Guia de leitura <span class="tab-badge" id="leituraCount">0</span></button>
+        <button class="pn-btn" type="button" data-estudo-ver="comentada" aria-pressed="false">Leitura comentada (IA) <span class="tab-badge" id="comentadaCount">0</span></button>
+        <button class="pn-btn" type="button" data-estudo-ver="perguntas" aria-pressed="false">Perguntas automáticas</button>
+        <button class="pn-btn" type="button" data-estudo-ver="painel" aria-pressed="false">Painel de estudo</button>
+        <button class="pn-btn" type="button" data-estudo-ver="ferramentas" aria-pressed="false">Ferramentas de apoio <span class="tab-badge" id="ferramentasCount">0</span></button>
+      </div>
       <div class="content-card pn-sec pn-sec-pink">
         <div class="pn-card-head"><h3 class="card-title">Cronômetro de foco</h3><span class="pn-muted" id="pomoCiclos">0 blocos concluídos hoje</span></div>
         <div class="pn-pomo">
@@ -587,7 +589,7 @@
         <div id="leituraConteudo"></div>
       </div>
       <!-- Ajudante do Tutor: leitura do PDF, proposta de estudo e comentários para artigos -->
-      <div id="estudoAjudante" hidden>
+      <div id="estudoAjudante">
         <div id="ajudanteConteudo"></div>
       </div>
       <!-- Leitura comentada pela IA: impressão, pontos com página, como e onde usar — leitura_comentada.js -->
@@ -602,7 +604,7 @@
       <div id="estudoPerguntas" hidden>
         <div id="perguntasConteudo"></div>
       </div>
-      <div id="estudoPainel">
+      <div id="estudoPainel" hidden>
       <div id="agIaLocal"></div>
       <div id="agRegistro"></div>
       <div id="agConteudo"><p class="pn-muted">Conectando ao painel do seu computador… Se esta mensagem não sumir, inicie o painel: execute <code>Iniciar painel.bat</code> em <code>C:\Users\rcmin\Projetos\S-ndrome-Pandora\</code>.</p></div>
@@ -1036,15 +1038,16 @@
   <script src="app.js?v=20261226e"></script>
   <script src="painel.js?v=20261226e"></script>
   <script src="estadoarte.js?v=20261213a"></script>
-  <script src="leitura.js?v=20261226c" defer></script>
+  <script src="estudo_foco.js?v=20261227a" defer></script>
+  <script src="leitura.js?v=20261227a" defer></script>
   <script src="fichamentos.js?v=20261227a" defer></script>
   <script src="dados_releituras.js?v=20261224a"></script>
-  <script src="estudo_agentes.js?v=20261227b" defer></script>
-  <script src="perguntas.js?v=20261227a" defer></script>
-  <script src="ajudante_tutor.js?v=20261227a" defer></script>
-  <script src="ferramentas_guia.js?v=20261227b" defer></script>
+  <script src="estudo_agentes.js?v=20261227c" defer></script>
+  <script src="perguntas.js?v=20261227c" defer></script>
+  <script src="ajudante_tutor.js?v=20261227c" defer></script>
+  <script src="ferramentas_guia.js?v=20261227c" defer></script>
   <script src="dados_leitura_comentada.js?v=ab36fb7d06"></script>
-  <script src="leitura_comentada.js?v=20261226e" defer></script>
+  <script src="leitura_comentada.js?v=20261227c" defer></script>
   <script src="dados_traducoes.js?v=20261222e"></script>
 </body>
 </html>

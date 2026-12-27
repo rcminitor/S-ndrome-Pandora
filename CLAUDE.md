@@ -65,6 +65,7 @@ Nunca misture: commits do painel ficam em `C:\Users\rcmin\Projetos\S-ndrome-Pand
 | `painel.js` | KPIs, gráficos, metas e cronograma (`METAS_PADRAO`, `CRONOGRAMA_PADRAO`), aba PDFs, Pomodoro, Gantt |
 | `app.js` | Aba Acervo (inventário, drawer, filtros) |
 | `perguntas.js` | Perguntas automáticas do Estudo: copiadas dos fichamentos, só o que cita página e sem interpretação; nada é gerado por IA; o "Sei / Não sei" fica só no navegador |
+| `estudo_foco.js` | Leitura ativa da aba Estudo: escolha única, ordem sugerida e barra do topo. As telas leem `pandoraFoco.artigo()` e escutam `pandora:foco` |
 | `painel.css` | Estilo global |
 | `dados_inventario.js` | Registros do acervo, exportados do cofre (195 em 26/12/2026) |
 | `dados_pdfs.js` | Lista de PDFs disponíveis (exportados do cofre) |
@@ -115,7 +116,7 @@ O site tem estas abas (em ordem):
 
 Abas removidas (não recriar): Guia, Roteiro, Núcleos, Leitura. Registro e PDFs continuam no HTML (o Registro alimenta o Painel). Os cartões "Revisão espaçada" e "Acesso rápido" da aba Estudo foram arquivados em 27/12/2026 (código em `estudo_agentes.js`, sem exibir; não recriar).
 
-**Leitura fica dentro do Estudo (pedido do Romulo, 18/12/2026).** O guia de leitura (`leitura.js`) é o botão "Guia de leitura" da aba Estudo (`tab-agentes`); `#tab-leitura` redireciona para lá. O grupo A–D é só orientação. Quem marca o que leu é ele: não li / li uma parte (páginas) / li inteiro, gravado na nota da fonte no cofre por `/api/leitura/marcar`. O painel não copia PDFs para `1_Para_ler` nem move para `2_Lido`.
+**Leitura fica dentro do Estudo (pedido do Romulo, 18/12/2026).** O guia de leitura (`leitura.js`) é o botão "Guia de leitura" da aba Estudo (`tab-agentes`); `#tab-leitura` redireciona para lá. **Uma leitura por vez (pedido do Romulo, 27/12/2026).** O Ajudante do Tutor é a primeira tela: sugere o que estudar primeiro e o Romulo escolhe. As demais telas do Estudo mostram só a leitura ativa; tela nova no Estudo segue a mesma regra. O grupo A–D é só orientação. Quem marca o que leu é ele: não li / li uma parte (páginas) / li inteiro, gravado na nota da fonte no cofre por `/api/leitura/marcar`. O painel não copia PDFs para `1_Para_ler` nem move para `2_Lido`.
 
 ---
 

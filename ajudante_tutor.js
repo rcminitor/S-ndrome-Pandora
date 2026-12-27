@@ -113,11 +113,11 @@
           nucleo: item.nucleo || '',
           fase: item.fase || '',
           status: item.status || '',
-          tema: item.tema || '',
-          tipo: item.tipo || '',
-          porque_ler: item.porque_ler || '',
-          como_usar: item.como_usar || '',
-          cautela: item.cautela || '',
+          tema: item.grupo || '',
+          tipo: item.tipoEstudo || '',
+          porque_ler: item.porQueLer || '',
+          como_usar: item.comoUsar || '',
+          cautela: item.cautelas || '',
           referencia: item.referencia || '',
           arquivo: item.arquivo,
           tem_fichamento: fichados.has(cod),
@@ -132,7 +132,9 @@
   }
 
   let catalogo = [];
-  let selecionado = null;
+  let selecionado = null;      // sempre a leitura ativa (estudo_foco.js)
+  let escolhendo = false;      // tela de escolha aberta por "Trocar leitura"
+  let quantos = 8;             // artigos mostrados na tela de escolha
   let paginaAtual = 1;
   let mostrarTraducao = false;
   let busca = '';
@@ -164,6 +166,8 @@
     const [okLocal, okIa] = await Promise.all([pingLocal(), pingIa()]);
     painelLocalOn = okLocal;
     iaLocalOn = okIa;
+    const leitura = window.pandoraLeitura;
+    if (okLocal && leitura) leitura.conectar(!leitura.ligado());     // marcações de leitura do cofre, para a ordem sugerida
     render();
   }
 
@@ -225,22 +229,22 @@
     return [passo1, passo2, passo3, passo4];
   }
 
-  function filtrarCatalogo() {
+  // Sem busca: a ordem sugerida, só com o que falta ler. Com busca: tudo o que combina, até o já lido.
+  function listaDaEscolha() {
+    const foco = window.pandoraFoco;
     const comentMapa = lerComentariosMapa();
     const q = norm(busca.trim());
-    return catalogo.filter((art) => {
-      if (filtroDestino === 'comentados') {
-        const c = comentMapa[chaveArtigo(art)];
-        if (!c || (!c.estudo && !c.artigos)) return false;
-      } else if (filtroDestino !== 'todos') {
-        const dests = (art.guia && art.guia.destinos) || [];
-        if (!dests.includes(filtroDestino)) return false;
-      }
-      if (q) {
-        const alvo = norm(`${art.codigo} ${art.titulo} ${art.autor} ${art.ano} ${art.tema} ${art.nucleo}`);
-        if (!alvo.includes(q)) return false;
-      }
-      return true;
+    const porCodigo = new Map(catalogo.map((a) => [a.codigo, a]));
+    const destino = filtroDestino === 'comentados' ? 'todos' : filtroDestino;
+    const ordenados = foco.ordem(destino).map((a) => porCodigo.get(a.codigo)).filter(Boolean);
+    if (!q && filtroDestino !== 'comentados') return ordenados;
+    const naOrdem = new Set(ordenados);
+    const resto = catalogo.filter((a) => !naOrdem.has(a)
+      && (destino === 'todos' || foco.achar(a.codigo).destinos.includes(destino)));
+    return [...ordenados, ...resto].filter((art) => {
+      const c = comentMapa[chaveArtigo(art)];
+      if (filtroDestino === 'comentados' && !(c && (c.estudo || c.artigos))) return false;
+      return !q || norm(`#${art.codigo} ${art.titulo} ${art.autor} ${art.ano} ${art.tema} ${art.nucleo}`).includes(q);
     });
   }
 
@@ -260,10 +264,20 @@
     return 1;
   }
 
-  function selecionarArtigo(art, pgInicial) {
-    selecionado = art || null;
-    mostrarTraducao = false;
-    paginaAtual = pgInicial || primeiraPagina(selecionado);
+  // Escolher aqui muda a leitura ativa: todas as telas do Estudo acompanham pelo evento "pandora:foco".
+  function selecionarArtigo(art) {
+    window.pandoraFoco.escolher(art.codigo);
+  }
+
+  function seguirFoco(artigo) {
+    const novo = artigo ? catalogo.find((a) => a.codigo === artigo.codigo) || null : null;
+    const mudou = novo !== selecionado;
+    selecionado = novo;
+    escolhendo = false;
+    if (mudou) {
+      mostrarTraducao = false;
+      paginaAtual = novo ? primeiraPagina(novo) : 1;
+    }
     render();
   }
 
@@ -348,16 +362,8 @@
       return;
     }
 
-    const filtrados = filtrarCatalogo();
-    if (!selecionado || !filtrados.some((a) => chaveArtigo(a) === chaveArtigo(selecionado))) {
-      if (filtrados.length) {
-        selecionado = filtrados[0];
-        paginaAtual = primeiraPagina(selecionado);
-        mostrarTraducao = false;
-      }
-    }
-
-    const art = selecionado || catalogo[0];
+    if (!selecionado || escolhendo) { renderEscolha(); return; }
+    const art = selecionado;
     const chave = chaveArtigo(art);
     const comentMapa = lerComentariosMapa();
     const coment = comentMapa[chave] || {
@@ -367,7 +373,6 @@
       foco: '',
       atualizado_em: '',
     };
-    const totalComentados = Object.values(comentMapa).filter((c) => c && (c.estudo || c.artigos)).length;
     const iaData = respostaIaPorChave[chave] || null;
 
     box.innerHTML = `
@@ -383,33 +388,13 @@
           </div>
         </div>
 
-        <div class="aj-selector-bar">
-          <input type="text" class="search-input aj-search" id="ajBusca" value="${esc(busca)}" placeholder="Filtrar por código (#51, S2), título, autor ou tema..." aria-label="Filtrar artigos no Ajudante do Tutor">
-          <div class="pill-filters aj-filtros" role="group" aria-label="Filtrar por destino">
-            ${[
-              ['todos', `Todos (${catalogo.length})`],
-              ['Q', 'Qualificação'],
-              ['A1', 'Artigo 1'],
-              ['A2', 'Artigo 2'],
-              ['A3', 'Artigo 3'],
-              ['comentados', `Com comentários (${totalComentados})`],
-            ].map(([id, rot]) => `<button type="button" class="filter-pill ${filtroDestino === id ? 'active' : ''}" data-aj-filtro="${id}">${esc(rot)}</button>`).join('')}
-          </div>
-          <div class="aj-select-row">
-            <select id="ajSelectArtigo" class="pn-select-field aj-select" aria-label="Escolher artigo para estudar">
-              ${filtrados.length
-                ? filtrados.map((a) => {
-                  const temCom = comentMapa[chaveArtigo(a)] && (comentMapa[chaveArtigo(a)].estudo || comentMapa[chaveArtigo(a)].artigos);
-                  const lbl = `${a.codigo ? '#' + a.codigo + ' — ' : ''}${a.titulo}${a.ano ? ' (' + a.ano + ')' : ''}${temCom ? ' ★' : ''}`;
-                  return `<option value="${esc(chaveArtigo(a))}" ${chaveArtigo(a) === chave ? 'selected' : ''}>${esc(lbl)}</option>`;
-                }).join('')
-                : '<option value="">Nenhum artigo corresponde ao filtro</option>'}
-            </select>
+        <div class="pn-actions pn-wrap pn-mt-12">
             ${art.tem_fichamento && typeof window.abrirEditorFichamento === 'function'
               ? '<button type="button" class="pn-btn pn-btn-sm" id="ajVerFichamento">Ver fichamento</button>'
               : ''}
+            <button type="button" class="pn-btn pn-btn-sm" data-estudo-ver="comentada">Ver a leitura comentada</button>
+            <button type="button" class="pn-btn pn-btn-sm" data-estudo-ver="perguntas">Treinar as perguntas</button>
             <button type="button" class="pn-btn pn-btn-sm" id="ajAbrirPainelLocal">Abrir no Painel local</button>
-          </div>
         </div>
       </div>
 
@@ -484,7 +469,70 @@
           </section>
       </div>`;
 
-    ligarEventos(art, filtrados);
+    ligarEventos(art);
+  }
+
+  // Tela de escolha: diz qual estudar primeiro e por quê; quem escolhe é o Romulo.
+  function renderEscolha() {
+    const foco = window.pandoraFoco;
+    const lista = listaDaEscolha();
+    const comentMapa = lerComentariosMapa();
+    const totalComentados = Object.values(comentMapa).filter((c) => c && (c.estudo || c.artigos)).length;
+    const sugerindo = !busca.trim() && filtroDestino !== 'comentados';
+    const linha = (a, i) => {
+      const resumo = foco.achar(a.codigo);
+      const primeiro = sugerindo && i === 0;
+      const estado = foco.marca(resumo).estado;
+      return `
+        <li class="ef-item ${primeiro ? 'ef-primeiro' : ''}">
+          <div>
+            ${primeiro ? '<span class="ef-rotulo">Estude primeiro</span>' : ''}
+            <strong>#${esc(a.codigo)} — ${esc(a.titulo)}</strong>
+            <small>${esc([a.autor, a.ano].filter(Boolean).join(', '))}${a.guia && a.guia.paginas_pdf ? ` · ${esc(a.guia.paginas_pdf)} páginas` : ''}${a.traducao_url ? ' · tem tradução' : ''}${estado === 'inteiro' ? ' · você já leu inteiro' : ''}</small>
+            <small>${esc(foco.porQue(resumo))}</small>
+            ${primeiro && a.porque_ler ? `<p class="pn-m0">${esc(a.porque_ler)}</p>` : ''}
+          </div>
+          <button type="button" class="pn-btn pn-btn-sm ${primeiro ? 'pn-btn-primary' : ''}" data-foco-estudar="${esc(a.codigo)}" aria-label="Estudar ${esc(a.titulo)}">Estudar este</button>
+        </li>`;
+    };
+    box.innerHTML = `
+      <div class="content-card aj-header-card">
+        <div class="pn-card-head">
+          <div>
+            <h3 class="card-title pn-m0">Ajudante do Tutor: qual leitura agora?</h3>
+            <p class="pn-muted pn-m0">A ordem vem do seu guia: termine o que começou, depois o grupo A, o B e o C. É sugestão; você escolhe.</p>
+          </div>
+          ${selecionado ? '<button type="button" class="pn-btn pn-btn-sm" id="ajVoltarLeitura">Voltar à leitura atual</button>' : ''}
+        </div>
+        <div class="aj-selector-bar">
+          <input type="text" class="search-input aj-search" id="ajBusca" value="${esc(busca)}" placeholder="Buscar por código (#51, S2), título, autor ou tema..." aria-label="Buscar artigo para estudar">
+          <div class="pill-filters aj-filtros" role="group" aria-label="Para qual trabalho">
+            ${[['todos', 'Todos'], ['Q', 'Qualificação'], ['A1', 'Artigo 1'], ['A2', 'Artigo 2'], ['A3', 'Artigo 3'], ['comentados', `Com comentários (${totalComentados})`]]
+              .map(([id, rot]) => `<button type="button" class="filter-pill ${filtroDestino === id ? 'active' : ''}" data-aj-filtro="${id}" aria-pressed="${filtroDestino === id}">${esc(rot)}</button>`).join('')}
+          </div>
+        </div>
+        <p class="pn-muted" role="status">${lista.length} artigo(s) ${sugerindo ? 'por estudar nesta ordem' : 'encontrados'}</p>
+        <ol class="ef-lista">${lista.slice(0, quantos).map(linha).join('')}</ol>
+        ${lista.length > quantos ? '<button type="button" class="pn-btn" id="ajMais">Mostrar mais</button>' : ''}
+      </div>`;
+
+    const elBusca = document.getElementById('ajBusca');
+    elBusca.oninput = (e) => {
+      busca = e.target.value;
+      quantos = 8;
+      const pos = e.target.selectionStart;
+      render();
+      const novo = document.getElementById('ajBusca');
+      novo.focus();
+      novo.setSelectionRange(pos, pos);
+    };
+    box.querySelectorAll('[data-aj-filtro]').forEach((b) => {
+      b.onclick = () => { filtroDestino = b.dataset.ajFiltro; quantos = 8; render(); };
+    });
+    const mais = document.getElementById('ajMais');
+    if (mais) mais.onclick = () => { quantos += 20; render(); };
+    const voltar = document.getElementById('ajVoltarLeitura');
+    if (voltar) voltar.onclick = () => { escolhendo = false; render(); };
   }
 
   // O registro fica em UTC; na tela aparece a hora daqui.
@@ -566,32 +614,12 @@
     }
   }
 
-  function ligarEventos(art, filtrados) {
-    const elBusca = document.getElementById('ajBusca');
-    if (elBusca) {
-      elBusca.oninput = (e) => {
-        busca = e.target.value;
-        const pos = e.target.selectionStart;
-        render();
-        const novo = document.getElementById('ajBusca');
-        if (novo) { novo.focus(); try { novo.setSelectionRange(pos, pos); } catch (err) {} }
-      };
-    }
-
-    box.querySelectorAll('[data-aj-filtro]').forEach((b) => {
-      b.onclick = () => {
-        filtroDestino = b.dataset.ajFiltro;
-        render();
-      };
+  function ligarEventos(art) {
+    // O que ele digita fica salvo na hora: trocar de leitura ou de tela não perde comentário.
+    ['ajComentEstudo', 'ajComentArtigos', 'ajFocoIa', 'ajComentDestino'].forEach((id) => {
+      const campo = document.getElementById(id);
+      if (campo) campo.addEventListener('input', () => salvarComentarioAtual(art, true));
     });
-
-    const sel = document.getElementById('ajSelectArtigo');
-    if (sel) {
-      sel.onchange = () => {
-        const achado = filtrados.find((a) => chaveArtigo(a) === sel.value);
-        if (achado) selecionarArtigo(achado);
-      };
-    }
 
     const btnFich = document.getElementById('ajVerFichamento');
     if (btnFich && typeof window.abrirEditorFichamento === 'function') {
@@ -735,12 +763,25 @@
     const res = montarCatalogo();
     catalogo = res.lista;
     atualizarBadge();
-    if (catalogo.length && !selecionado) {
-      selecionado = catalogo[0];
-      paginaAtual = primeiraPagina(selecionado);
-    }
-    render();
+    seguirFoco(window.pandoraFoco.artigo());
   }
+
+  // Chamado pelo guia e pela leitura comentada: página da leitura ativa abre no leitor daqui.
+  window.pandoraPaginaNoTutor = (arquivo, pagina) => {
+    if (!selecionado || nomeBasePdf(arquivo) !== nomeBasePdf(selecionado.arquivo)) return false;
+    paginaAtual = Math.max(1, Number(pagina) || 1);
+    mostrarTraducao = false;
+    escolhendo = false;
+    painelLocalOn = true;        // quem chama acabou de confirmar que o painel do PC respondeu
+    render();
+    window.pandoraEstudoVer?.('ajudante');
+    document.getElementById('estudoAjudante')?.scrollIntoView({ block: 'start' });
+    return true;
+  };
+
+  document.addEventListener('pandora:foco', (e) => seguirFoco(e.detail));
+  document.addEventListener('pandora:foco-trocar', () => { escolhendo = true; render(); });
+  document.addEventListener('pandora:marcas', () => { if (!selecionado || escolhendo) render(); });
 
   document.addEventListener('pandora:estudo-ver', (e) => {
     if (e.detail === 'ajudante') {

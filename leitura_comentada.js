@@ -40,7 +40,10 @@
   const dataBR = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; };
   const avisar = (msg) => { if (typeof window.pandoraToast === 'function') window.pandoraToast(msg); };
 
+  const leituraAtiva = () => (window.pandoraFoco ? window.pandoraFoco.artigo() : null);
+
   function usosVisiveis(item) {
+    if (leituraAtiva()) return item.onde_usar || [];
     return (item.onde_usar || []).filter((u) =>
       (filtro.destino === 'todos' || u.destino === filtro.destino)
       && (filtro.secao === 'todas' || u.secao === filtro.secao));
@@ -81,7 +84,7 @@
 
   function cartao(item) {
     const usos = usosVisiveis(item);
-    const filtrando = filtro.destino !== 'todos' || filtro.secao !== 'todas';
+    const filtrando = !leituraAtiva() && (filtro.destino !== 'todos' || filtro.secao !== 'todas');
     const pontos = (item.pontos_principais || []).map((p) => `<li>${esc(p.ponto)} ${pagBtn(item, p.pagina_pdf)}${p.pagina_impressa ? ` <span class="pn-muted">(p. ${esc(p.pagina_impressa)} impressa)</span>` : ''}</li>`).join('');
     const linhasUso = usos.map((u) => `
       <tr>
@@ -130,6 +133,16 @@
   }
 
   function render() {
+    const ativa = leituraAtiva();
+    if (ativa) {
+      const item = ITENS.find((i) => String(i.codigo) === ativa.codigo);
+      box.innerHTML = item
+        ? `<p class="pn-muted">Material de preparação feito pela IA. O texto é seu; antes de citar, confira no PDF.</p>${cartao(item)}`
+        : '<div class="content-card"><p>Este artigo ainda não tem leitura comentada pela IA.</p></div>';
+      const d = box.querySelector('details[data-lc-codigo]');
+      if (d) d.open = true;
+      return;
+    }
     const lidos = new Set(ITENS.map((i) => String(i.codigo)));
     const faltam = GUIA.filter((p) => !lidos.has(String(p.codigo)));
     const mostrados = ITENS.filter(passa).sort((a, b) =>
@@ -187,6 +200,7 @@
       if (pub && pub.url) window.open(pub.url, '_blank', 'noopener');
       return;
     }
+    if (window.pandoraPaginaNoTutor && window.pandoraPaginaNoTutor(arquivo, pg)) return;   // leitura ativa: abre no Ajudante
     if (typeof window.cofreUrl === 'function') window.open(`${window.cofreUrl(arquivo)}#page=${pg}`, '_blank', 'noopener');
   }
 
@@ -195,6 +209,7 @@
     if (DADOS.textos) box.innerHTML = '<div class="content-card"><p class="pn-muted" role="status">Baixando a leitura comentada…</p></div>';
     try {
       usar(await window.pandoraBaixarTextos('DADOS_LEITURA_COMENTADA'));
+      pronto = true;
       render();
     } catch (erro) {
       box.innerHTML = `<div class="content-card"><p role="alert">${esc(erro.message)}</p><button type="button" class="pn-btn" data-lc-tentar>Tentar de novo</button></div>`;
@@ -217,7 +232,9 @@
 
   // São quase 200 artigos com tabelas: só desenha quando a pessoa abre este botão do Estudo.
   let desenhado = false;
+  let pronto = false;     // textos já baixados
   const desenhar = () => { if (!desenhado) { desenhado = true; mostrar(); } };
   document.addEventListener('pandora:estudo-ver', (e) => { if (e.detail === 'comentada') desenhar(); });
+  document.addEventListener('pandora:foco', () => { if (pronto) render(); });
   if (!box.closest('[hidden]')) desenhar();
 })();

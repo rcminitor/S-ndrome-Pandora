@@ -239,6 +239,7 @@
       if (pub && pub.url) window.open(pub.url, '_blank', 'noopener');
       return;
     }
+    if (window.pandoraPaginaNoTutor && window.pandoraPaginaNoTutor(arquivo, pg)) return;   // leitura ativa: abre no Ajudante
     const urlBase = typeof window.cofreUrl === 'function'
       ? window.cofreUrl(arquivo)
       : `${basePainelLocal()}/pdf?id=${encodeURIComponent('acervo:' + String(arquivo).replace(/\\/g, '/').replace(/^PDF\//, ''))}`;
@@ -574,8 +575,11 @@
       const json = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(json.erro || `O painel respondeu ${r.status}.`);
       if (!marcasCofre) marcasCofre = {};
-      if (json.marca) marcasCofre[nomePdf(item)] = json.marca;
-      else delete marcasCofre[nomePdf(item)];
+      // a marcação pode estar guardada pelo nome do arquivo e pelo código: as duas mudam juntas
+      [nomePdf(item), item.codigo ? `#${item.codigo}` : ''].filter(Boolean).forEach((k) => {
+        if (json.marca) marcasCofre[k] = json.marca;
+        else delete marcasCofre[k];
+      });
       return true;
     } catch (e) {
       avisar(`Não consegui gravar a marcação: ${e.message}`);
@@ -827,7 +831,28 @@
     `;
   }
 
+  // Com uma leitura ativa, o guia mostra só o cartão dela.
+  function renderFoco(foco) {
+    const item = PDFS.find((p) => String(p.codigo) === foco.codigo) || PDFS.find((p) => nomePdf(p) === nomePdf(foco));
+    return `
+      <div class="leitura-aviso-fixo" role="note">
+        <strong>Aviso de paginação:</strong> Página = página do PDF; a impressa foi detectada automaticamente: confira no PDF antes de citar.
+      </div>
+      ${item ? `<div class="leitura-cards-grid">${renderCartao(item)}</div>`
+        : `<div class="content-card"><p>Este artigo está no acervo, mas ainda não entrou no guia de leitura (grupos A a D). Os pontos com página estão na Leitura comentada.</p>
+           <button type="button" class="pn-btn pn-btn-primary" data-estudo-ver="comentada">Abrir a Leitura comentada</button></div>`}`;
+  }
+
   function renderTudo() {
+    document.dispatchEvent(new CustomEvent('pandora:marcas'));   // a barra e o Ajudante usam as mesmas marcações
+    if (!desenhado) return;                                       // marcação feita fora do guia: nada a redesenhar aqui
+    const ativo = window.pandoraFoco && window.pandoraFoco.artigo();
+    if (ativo) {
+      const focado = lembrarFoco();
+      box.innerHTML = renderFoco(ativo);
+      restaurarFoco(focado);
+      return;
+    }
     const c = contadores();
     const filtrados = PDFS
       .filter((item) => itemPassaFiltros(item, false))
@@ -1067,6 +1092,13 @@
     if (e.detail === 'guia') abrirGuia();
   });
   // O painel do PC (dentro do Estudo) avisa quando você marca uma leitura por lá
+  document.addEventListener('pandora:foco', () => { if (desenhado) renderTudo(); });
+  window.pandoraLeitura = {
+    marcaDe,
+    marcar,
+    ligado: () => painelLigado,
+    conectar: checarPainelECarregarTrechos,
+  };
   window.addEventListener('message', (e) => {
     if (e.origin !== basePainelLocal() || !e.data || e.data.tipo !== 'pandora:leitura-marcada') return;
     if (painelLigado) carregarMarcas().then(renderTudo);

@@ -359,8 +359,14 @@
     });
   }
 
+  // Com uma leitura ativa, a pergunta ao Tutor já diz qual é o artigo.
+  function comLeitura(pergunta) {
+    const a = window.pandoraFoco && window.pandoraFoco.artigo();
+    return a ? `${pergunta}\nLeitura ativa: “${a.titulo}”${a.autor || a.ano ? ` (${[a.autor, a.ano].filter(Boolean).join(', ')})` : ''}. Responda pensando só neste artigo.` : pergunta;
+  }
+
   function urlTutorComPergunta(pergunta) {
-    return `${URL_IA}/?modo=ferramentas&pergunta=${encodeURIComponent(pergunta)}`;
+    return `${URL_IA}/?modo=ferramentas&pergunta=${encodeURIComponent(comLeitura(pergunta))}`;
   }
 
   function render() {
@@ -459,7 +465,7 @@
       b.onclick = async () => {
         const item = FERRAMENTAS.find((x) => x.id === b.dataset.fgCopiar);
         if (!item) return;
-        const texto = `[Modo: Como e quando usar ferramentas — ${item.nome}]\n${item.perguntaTutor}`;
+        const texto = `[Modo: Como e quando usar ferramentas — ${item.nome}]\n${comLeitura(item.perguntaTutor)}`;
         try {
           await navigator.clipboard.writeText(texto);
           avisar(`Pergunta sobre ${item.nome} copiada para o Tutor!`);
@@ -469,6 +475,14 @@
       };
     });
   }
+
+  // Ao escolher uma leitura, o guia abre nas ferramentas de estudo; as outras etapas ficam a um clique.
+  function seguirLeitura(artigo) {
+    momentoAtivo = artigo ? 'leitura_ia' : 'todos';
+    etapaAtiva = '';
+    busca = '';
+  }
+  document.addEventListener('pandora:foco', (e) => { seguirLeitura(e.detail); render(); });
 
   document.addEventListener('pandora:ferramentas-filtrar', (e) => {
     const filtro = String(e.detail || '').trim();
@@ -484,5 +498,6 @@
     render();
   });
 
+  if (window.pandoraFoco) seguirLeitura(window.pandoraFoco.artigo());
   render();
 })();

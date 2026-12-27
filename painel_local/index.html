@@ -26,6 +26,8 @@ nav button.on { background: var(--accent-soft); color: var(--accent); font-weigh
 nav b { font-weight: 500; color: var(--muted); margin-left: 4px; font-size: .85em; }
 #aviso { margin-left: auto; font-size: .82rem; color: var(--warn); }
 main { padding: 18px 20px; }
+body.foco #vLeitura { grid-template-columns: 1fr; }   /* leitura ativa do site: só o artigo, sem a lista */
+body.foco #vLeitura > .card:first-child { display: none; }
 .duas { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 18px; align-items: start; }
 .tres { display: grid; grid-template-columns: 220px 1fr 380px; gap: 16px; align-items: start; }
 @media (max-width: 1000px) { .duas, .tres { grid-template-columns: 1fr; } }
@@ -901,6 +903,7 @@ function mostrarCartao() {
 }
 document.querySelector('nav').onclick = (e) => {
   const b = e.target.closest('button'); if (!b) return;
+  document.body.classList.remove('foco');          // escolheu outra lista aqui: ela volta a aparecer
   aba = b.dataset.aba; atual = null; marcarAba();
   if (aba === 'revisao') return carregarRevisao();
   if (aba === 'fila') return carregarFila();
@@ -974,14 +977,28 @@ $('#vFila').onclick = async (e) => {
 // Vindo do site (Acervo → "Estudar no painel"): ?artigo=acervo:<pasta>/<arquivo>.pdf abre o artigo.
 // Se ele estiver em Para ler ou Lidos, abre por lá; a marcação de leitura vale em qualquer aba.
 async function abrirDoEndereco() {
-  const alvo = new URLSearchParams(location.search).get('artigo');
-  if (!alvo) return;
+  const url = new URLSearchParams(location.search);
+  if (url.get('artigo') && await abrirArtigo(url.get('artigo')) && url.has('foco')) focar();
+}
+function focar() { document.body.classList.add('foco'); rev.filtro = atual.nome; }
+// A aba Estudo do site manda a leitura ativa sem recarregar esta página (texto aberto aqui não se perde).
+window.addEventListener('message', async (e) => {
+  if (e.source !== window.parent || e.source === window || !e.data || e.data.tipo !== 'pandora:abrir-artigo') return;
+  if (e.origin !== 'https://rcminitor.github.io' && !/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(e.origin)) return;
+  const id = String(e.data.id || '');
+  document.body.classList.remove('foco');
+  rev.filtro = null;
+  if (id && await abrirArtigo(id)) focar();
+  e.source.postMessage({ tipo: 'pandora:artigo-aberto', id }, e.origin);
+});
+async function abrirArtigo(alvo) {
   const nome = alvo.split('/').pop().replace(/\.pdf$/i, '');
   await carregar();
   for (const [a, lista] of [['ler', estado.para_ler], ['lido', estado.lido], ['acervo', estado.acervo]]) {
     const i = (lista || []).find((x) => x.id === alvo) || (lista || []).find((x) => x.nome === nome);
-    if (i) { aba = a; marcarAba(); listar(); abrir(i.id); return; }
+    if (i) { aba = a; marcarAba(); listar(); abrir(i.id); return true; }
   }
+  return false;
 }
 setTimeout(abrirDoEndereco, 0);
 
