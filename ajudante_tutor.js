@@ -89,12 +89,12 @@
     const temasMap = Object.fromEntries((Array.isArray(leitura.temas) ? leitura.temas : []).map((t) => [t.id, t.nome]));
     const destinosMap = Object.fromEntries((Array.isArray(leitura.destinos) ? leitura.destinos : []).map((d) => [d.id, d.nome]));
 
-    const trads = Array.isArray(window.DADOS_TRADUCOES) ? window.DADOS_TRADUCOES : [];
+    const trads = (window.DADOS_TRADUCOES && window.DADOS_TRADUCOES.itens) || [];
     const tradPorNome = {};
     trads.forEach((tr) => {
-      if (tr && tr.nome && tr.drive_id) {
+      if (tr && tr.nome && tr.traducao) {
         tradPorNome[String(tr.nome).replace(/\.pdf$/i, '').toLowerCase()] =
-          `https://drive.google.com/file/d/${tr.drive_id}/view`;
+          `https://drive.google.com/file/d/${tr.traducao}/view`;
       }
     });
 

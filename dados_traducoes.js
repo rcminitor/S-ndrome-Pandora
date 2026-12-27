@@ -1157,6 +1157,12 @@ window.DADOS_TRADUCOES = {
    "pasta": "PDF/Síndrome CIF",
    "nome": "N100_Hawkins_Thesis_Stress_enrichment_shelter_cats",
    "traducao": "1RjImM_ODxFvQYT87imVhQC_B4tspUe9I"
+  },
+  {
+   "pasta": "PDF/Síndrome CIF",
+   "nome": "N92_Cameron_2004_Environmental_behavioural_FIC",
+   "traducao": "1ClzdggYKzxs5Ew_GxtUE2xvEZv20QxYR",
+   "original": "1rXDB8Cm8IGrE_6PR0lAxe3wLcJs1Io8T"
   }
  ]
 };
