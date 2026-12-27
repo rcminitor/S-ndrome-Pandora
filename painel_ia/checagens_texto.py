@@ -138,6 +138,8 @@ MARCAS_FORTES = (
     "a principal", "o principal", "principal causa", "diversos autores", "vários autores",
     "muitos autores", "diversos estudos", "vários estudos", "muitos estudos", "estudos mostram",
     "a literatura mostra", "a literatura aponta", "está bem estabelecido", "bem estabelecida",
+    "a literatura demonstra", "a literatura indica", "a literatura evidencia", "estudos demonstram",
+    "estudos indicam", "pesquisas mostram", "pesquisas indicam",
     "evidente", "evidentemente", "inquestionável", "garante", "garantem", "elimina",
 )
 
@@ -181,6 +183,8 @@ def sugerir_por_termos(frase: str, fontes: dict[str, dict], limite: int = 3) -> 
     alvo = _termos(frase)
     pontos = []
     for f in fontes.values():
+        if f.get("nao_citar"):
+            continue
         comuns = alvo & _termos(f"{f.get('titulo', '')} {f.get('abnt', '')}")
         if comuns:
             pontos.append((len(comuns), f))
@@ -210,7 +214,8 @@ def frases_sem_fonte(texto: str, fontes: dict[str, dict] | None = None,
         sugestoes: list[dict] = []
         if buscar:
             try:
-                sugestoes = [s for s in buscar(f) if s.get("codigo")][:3]
+                sugestoes = [s for s in buscar(f) if s.get("codigo")
+                             and not (fontes or {}).get(str(s["codigo"]).upper(), {}).get("nao_citar")][:3]
             except Exception:  # a busca semântica é opcional; sem Ollama, fica a busca por termos
                 sugestoes = []
         if not sugestoes and fontes:
@@ -270,6 +275,10 @@ def conferir_citacoes_texto(texto: str, fontes: dict[str, dict],
             resultado.append(item)
             continue
         item["codigo"] = fonte.get("codigo", "")
+        if fonte.get("nao_citar"):
+            item.update(situacao="nao_citar", detalhe=f"o fichamento de #{fonte.get('codigo')} diz para não citar esta fonte")
+            resultado.append(item)
+            continue
         if fonte.get("procedencia") != "✔️":
             item.update(situacao="referencia_pendente",
                         detalhe=f"a referência de #{fonte.get('codigo')} ainda está {fonte.get('procedencia')}; confira no PDF")

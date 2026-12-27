@@ -18,6 +18,7 @@ FICHAMENTOS_DIR = VAULT_DIR / "Fichamentos"
 TESE_DIR = VAULT_DIR / "Notas" / "Tese"
 NOTAS_DIR = VAULT_DIR / "Notas"
 
+RE_NAO_CITAR = re.compile(r"\*\*Uso recomendado:\*\*\s*não citar", re.IGNORECASE)
 _CACHE_FONTES: dict = {"chave": None, "ts": 0.0, "dados": None}
 _CACHE_TTL_SEG = 30.0
 
@@ -95,6 +96,11 @@ def carregar_fontes() -> dict[str, dict]:
             "pdf_rel": pdf_rel,
             "arquivo": arq.name,
         }
+    # O fichamento manda não citar (#30: a lista de referências dele não confere): a checagem avisa e não sugere.
+    for arq in FICHAMENTOS_DIR.glob("*.md") if FICHAMENTOS_DIR.exists() else ():
+        fonte = fontes.get(arq.name.split(" ", 1)[0].upper())
+        if fonte and RE_NAO_CITAR.search(arq.read_text(encoding="utf-8", errors="replace")):
+            fonte["nao_citar"] = True
     _CACHE_FONTES["chave"] = chave
     _CACHE_FONTES["ts"] = agora
     _CACHE_FONTES["dados"] = fontes

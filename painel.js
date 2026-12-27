@@ -753,9 +753,11 @@
   // -------------------------------------------------------- cronograma
   function salvarCronograma() {
     fixarQualificacao(cronograma);
+    carimbarMudancas();
     gravar(CRONOGRAMA_KEY, cronograma);
     renderCronograma();
     renderGantt();
+    sincronizarTutor();
   }
 
   function renderCronograma() {
@@ -1068,6 +1070,132 @@
     pinta();
   }
 
+  // ------------------------------------------------------------- Tutor
+  // O Tutor (Painel IA, neste computador) também guarda datas e tempo de foco, para o celular e o
+  // notebook mostrarem o mesmo dia. Com ele desligado, o site segue sozinho, como antes.
+  const TUTOR = 'http://127.0.0.1:8000';
+  const APARELHO_KEY = 'pandora.aparelho';
+  const EXCLUIDAS_KEY = 'pandora.cronograma.excluidas';   // { id: quando }: apagar também precisa chegar lá
+  const CAMPOS_DA_ETAPA = ['nome', 'inicio', 'prazo', 'obs', 'concluido'];
+  const doTutor = { foco: {}, ativo: null, ligado: false };
+  let filaDoTutor = Promise.resolve();
+
+  const etapaMudou = (a, b) => CAMPOS_DA_ETAPA.some((c) => String(a[c] ?? '') !== String(b[c] ?? ''));
+
+  // Cada etapa mudada guarda a hora da mudança: entre o site e o Tutor vale a mais nova.
+  function carimbarMudancas() {
+    const antes = new Map(lerArray(CRONOGRAMA_KEY, CRONOGRAMA_PADRAO).map((e) => [e.id, e]));
+    const apagadas = lerObjeto(EXCLUIDAS_KEY);
+    cronograma.forEach((e) => {
+      const a = antes.get(e.id);
+      if (!a || etapaMudou(a, e)) e.em = Math.max(Date.now(), ((a && a.em) || 0) + 1);
+      antes.delete(e.id);
+      delete apagadas[e.id];
+    });
+    antes.forEach((a, id) => { apagadas[id] = Math.max(Date.now(), (a.em || 0) + 1); });
+    gravar(EXCLUIDAS_KEY, apagadas);
+  }
+
+  // O que já estava mudado neste navegador antes desta ligação vai como a mudança mais antiga possível
+  // (logo depois da última decisão de plano), para não passar por cima de nada feito no Tutor.
+  function carimbarAntigas() {
+    const plano = Math.max(...CRONOGRAMA_AJUSTES.map(([chave]) =>
+      parseData(chave.slice(-8).replace(/(\d{4})(\d\d)(\d\d)/, '$1-$2-$3')).getTime())) + 1;
+    const apagadas = lerObjeto(EXCLUIDAS_KEY);
+    let alguma = false;
+    cronograma.forEach((e) => {
+      const p = CRONOGRAMA_PADRAO.find((x) => x.id === e.id);
+      if (!e.em && (!p || etapaMudou({ ...p, obs: e.obs }, e))) { e.em = plano; alguma = true; }
+    });
+    CRONOGRAMA_PADRAO.forEach((p) => {
+      if (!apagadas[p.id] && !cronograma.some((e) => e.id === p.id)) { apagadas[p.id] = plano; alguma = true; }
+    });
+    if (!alguma) return;
+    gravar(EXCLUIDAS_KEY, apagadas);
+    gravar(CRONOGRAMA_KEY, cronograma);
+  }
+
+  // Traz para cá o que mudou no Tutor (pelo celular, por exemplo).
+  function juntarDoTutor(edicoes) {
+    const apagadas = lerObjeto(EXCLUIDAS_KEY);
+    let alguma = false;
+    edicoes.forEach(({ do_plano, ...vinda }) => {
+      const i = cronograma.findIndex((e) => e.id === vinda.id), aqui = cronograma[i];
+      if (vinda.em <= ((aqui ? aqui.em : apagadas[vinda.id]) || 0)) return;
+      if (vinda.excluida) {
+        if (!aqui) return;
+        cronograma.splice(i, 1);
+        apagadas[vinda.id] = vinda.em;
+      } else {
+        if (aqui) cronograma[i] = { ...aqui, ...vinda };
+        else cronograma.push(vinda);
+        delete apagadas[vinda.id];
+      }
+      alguma = true;
+    });
+    if (!alguma) return;
+    fixarQualificacao(cronograma);
+    gravar(EXCLUIDAS_KEY, apagadas);
+    gravar(CRONOGRAMA_KEY, cronograma);
+    renderCronograma();
+    renderGantt();
+  }
+
+  function esteNavegador() {
+    let id = ler(APARELHO_KEY, '');
+    if (!id) { id = 'site-' + Math.random().toString(36).slice(2, 10); gravar(APARELHO_KEY, id); }
+    return id;
+  }
+
+  async function pedirTutor(caminho, corpo) {
+    const r = await fetch(TUTOR + caminho, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo), signal: AbortSignal.timeout(4000),
+    });
+    if (!r.ok) throw new Error(`o Tutor respondeu com erro ${r.status}`);
+    return r.json();
+  }
+
+  // Um pedido de cada vez: o que mudar no meio vai no seguinte.
+  function sincronizarTutor() {
+    filaDoTutor = filaDoTutor.then(trocarComTutor).catch((e) => console.warn('[Painel] Tutor:', e.message));
+    return filaDoTutor;
+  }
+
+  async function trocarComTutor() {
+    const local = lerObjeto(FOCO_ATIVO_KEY);
+    let r;
+    try {
+      r = await pedirTutor('/tutor/sincronizar', {
+        aparelho: esteNavegador(), foco: lerObjeto(FOCO_KEY),
+        edicoes: [...cronograma.filter((e) => e.em),
+          ...Object.entries(lerObjeto(EXCLUIDAS_KEY)).map(([id, em]) => ({ id, em, excluida: true }))],
+        ativo: local.inicio ? { tipo: local.tipo, inicio: local.inicio } : null,
+      });
+    } catch (e) { doTutor.ligado = false; return; }          // Tutor desligado: nada muda aqui
+    doTutor.ligado = true;
+    doTutor.foco = r.foco;
+    doTutor.ativo = r.ativo && { tipo: r.ativo.tipo, dia: r.ativo.dia, duracao: r.ativo.duracao,
+      inicio: Date.now() - r.ativo.feitos * 1000, noTutor: true };
+    const aqui = lerObjeto(FOCO_ATIVO_KEY);
+    if (doTutor.ativo && aqui.inicio) {
+      // Um cronômetro só. Se o do Tutor não é este mesmo, o daqui conta até o outro começar.
+      if (r.assumiu) localStorage.removeItem(FOCO_ATIVO_KEY);
+      else encerrarFoco({ ...aqui, duracao: Math.min(aqui.duracao, Math.max(0, (doTutor.ativo.inicio - aqui.inicio) / 1000)) }, false);
+    }
+    juntarDoTutor(r.edicoes);
+    renderHoje();
+  }
+
+  async function pararNoTutor() {
+    try {
+      const r = await pedirTutor('/tutor/foco/parar', {});
+      doTutor.ativo = null;
+      if (r.aviso) toast(r.aviso);
+    } catch (e) { return toast('O Tutor não respondeu; o bloco continua contando. Confira se o Painel IA está ligado.', 9000); }
+    await sincronizarTutor();
+    renderHoje();
+  }
+
   // ------------------------------------------------------------- Hoje
   // Rotina combinada com o Romulo, igual à do Google Agenda: blocos de seg a sáb
   // de 21/12/2026 até 28/05/2027, a sexta antes da qualificação; gatos todos os dias.
@@ -1123,11 +1251,13 @@
     return { ativa: ativa && ativa.e, proxima, vencidas };
   }
 
+  // O tempo deste navegador mais o que veio do Tutor (celular, notebook, outro navegador).
   function focoDoDia(dia = diaLocal()) {
-    const t = lerObjeto(FOCO_KEY)[dia] || {};
-    return { escrita: +t.escrita || 0, leitura: +t.leitura || 0 };
+    const t = lerObjeto(FOCO_KEY)[dia] || {}, fora = doTutor.foco[dia] || {};
+    return { escrita: (+t.escrita || 0) + (+fora.escrita || 0), leitura: (+t.leitura || 0) + (+fora.leitura || 0) };
   }
   function focoAtivo() {
+    if (doTutor.ativo) return doTutor.ativo;
     const a = lerObjeto(FOCO_ATIVO_KEY);
     return a.inicio && NOME_FOCO[a.tipo] && a.duracao > 0 ? a : null;
   }
@@ -1220,6 +1350,7 @@
           <h4>Etapa da vez</h4>
           ${etapaHtml}
           <button class="pn-btn" data-goto="tab-metas" type="button">Ver o cronograma</button>
+          ${doTutor.ligado ? `<a class="pn-btn" href="${TUTOR}" target="_blank" rel="noopener">Abrir o Tutor</a>` : ''}
           <h4>Foco de hoje</h4>
           ${barraFoco('escrita', foco.escrita)}
           ${barraFoco('leitura', foco.leitura)}
@@ -1249,7 +1380,8 @@
     const a = focoAtivo();
     if (!a) { clearInterval(hojeRelogio); hojeRelogio = null; return renderHoje(); }
     if (decorrido(a) >= a.duracao) {
-      encerrarFoco(a, false);
+      if (a.noTutor) { doTutor.ativo = null; sincronizarTutor(); }      // o Tutor conta o bloco inteiro
+      else encerrarFoco(a, false);
       toast(`Bloco de ${NOME_FOCO[a.tipo].toLowerCase()} concluído: ${durTexto(a.duracao)}. Faça uma pausa.`);
       return renderHoje();
     }
@@ -1276,6 +1408,7 @@
       const acao = e.target.closest('[data-hoje-acao]');
       if (!acao) return;
       const ativo = focoAtivo();
+      if (ativo && ativo.noTutor) return pararNoTutor();
       if (ativo) encerrarFoco(ativo, true);
       else {
         const tipo = tipoSugerido(blocosDeHoje());
@@ -1284,10 +1417,17 @@
       }
       renderHoje();
       const b = $('#pnHoje [data-hoje-acao]'); if (b) b.focus();
+      sincronizarTutor();
     });
+    carimbarAntigas();
     renderHoje();
     carregarPalavras();
-    setInterval(() => { if (!hojeRelogio) renderHoje(); }, 60 * 1000);
+    sincronizarTutor();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) sincronizarTutor(); });
+    setInterval(() => {
+      if (doTutor.ligado && !document.hidden) sincronizarTutor();
+      else if (!hojeRelogio) renderHoje();
+    }, 60 * 1000);
   }
 
   const falhasPainel = new Set();

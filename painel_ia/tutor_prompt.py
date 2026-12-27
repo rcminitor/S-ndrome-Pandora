@@ -95,11 +95,19 @@ Responda exatamente nestas 5 seções, sem texto antes delas:
 4. **Integração com o projeto Pandora e cuidados de integridade** (como ligar ao cofre Obsidian, arquivos .bib, Painel IA ou repositórios Git; alertas da Portaria CAPES nº 494/2026 e LGPD, incluindo registro em Notas/Registro de uso de IA.md quando houver IA).
 5. **Perguntas do Tutor e próxima ação** (até 2 perguntas diretas para confirmar o objetivo do Romulo e, no fim, 1 única próxima ação prática)."""
 
+FORMATO_PLANO = """Você está no modo **Meu plano**: acompanhe o Romulo no cronograma da qualificação. Use só as datas, os horários, os números e as perguntas do plano conferido pelo código, abaixo. Não invente data, prazo, número nem etapa. Se ele perguntar algo que o plano não diz, responda que não está no plano. Não escreva texto da tese. Frases curtas, sem jargão.
+A seção "1. O que fazer agora" o código já escreveu, e ele está lendo. Não a repita e não diga o que fazer neste momento nem em que horário.
+Responda exatamente nestas 3 seções, sem texto antes delas:
+2. **Onde você está** (a etapa da vez, quantos dias faltam e o que está atrasado, em poucas linhas).
+3. **Depois** (no máximo três próximos passos, na ordem das datas).
+4. **Pergunta para você** (uma única pergunta curta, para ele responder com as palavras dele)."""
+
 FORMATOS_POR_MODO = {
     "revisao": FORMATO_RESPOSTA,
     "roteiro": FORMATO_ROTEIRO,
     "banca": FORMATO_BANCA,
     "ferramentas": FORMATO_FERRAMENTAS,
+    "plano": FORMATO_PLANO,
 }
 
 # Sinais de conteúdo oculto ou de instrução para manipular avaliador ou sistema automático
@@ -344,6 +352,7 @@ def montar_prompt_pre_banca(
     evidencias_selecionadas: list[dict] | None = None,
     avisos_evidencias: list[str] | None = None,
     contexto_ferramentas: str = "",
+    contexto_plano: str = "",
 ) -> tuple[str, str, list[str]]:
     """Monta (prompt_sistema, prompt_usuario, avisos). Os avisos vão para a tela do Romulo.
 
@@ -419,7 +428,9 @@ def montar_prompt_pre_banca(
         )
 
     def montar_usuario(blocos_usados: list[str]) -> str:
-        if modo_ok == "ferramentas":
+        if modo_ok == "plano":
+            evid_padrao = "(Este modo não usa o acervo: responda pelo plano abaixo.)"
+        elif modo_ok == "ferramentas":
             evid_padrao = "(Sem trechos de PDF anexados; baseie a orientação prática nas fichas de ferramentas do projeto abaixo.)"
         else:
             evid_padrao = "(Nenhuma evidência anexada. Avalie português, estrutura e clareza, e marque como NÃO CONFIRMADO toda afirmação que precisa de fonte.)"
@@ -432,11 +443,15 @@ def montar_prompt_pre_banca(
         if contexto_ferramentas and contexto_ferramentas.strip():
             ferr_curto, _ = _cortar(contexto_ferramentas, 4500)
             bloco_ferramentas = f"\n\nFichas das ferramentas de apoio do projeto Pandora:\n{ferr_curto}"
+        if contexto_plano:
+            plano_curto, _ = _cortar(contexto_plano, 4500)
+            bloco_ferramentas += f"\n\nPlano do Romulo, conferido pelo código agora:\n{plano_curto}"
         alertas = ""
         if alertas_integridade:
             alertas = ("\n\nAlertas de integridade conferidos no código (explique cada um na seção 4, "
                        "com o item da camada E):\n" + "\n".join(f"- {a}" for a in alertas_integridade))
         rotulo_texto = (
+            "Pergunta do Romulo sobre o plano dele" if modo_ok == "plano" else
             "Dúvida ou etapa da pesquisa informada pelo Romulo"
             if modo_ok == "ferramentas"
             else ("Ideia / plano do Romulo" if modo_ok == "roteiro" else "Texto escrito pelo Romulo")

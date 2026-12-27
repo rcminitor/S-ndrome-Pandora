@@ -1,0 +1,129 @@
+/* Aba Hoje e o que o Tutor ganhou junto. Escrita (índigo) e leitura (verde-água) são um par conferido
+   para daltonismo nos dois temas. */
+:root { --cor-escrita: #4338ca; --cor-leitura: #0d9488; }
+:root[data-theme="dark"] { --cor-escrita: #7c83f0; --cor-leitura: #12a594; }
+
+/* Menu: a aba Hoje vem primeiro; no celular os botões ficam baixos para o conteúdo aparecer logo. */
+.nav-grid { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 900px) {
+  .nav-grid { grid-template-columns: repeat(2, 1fr); }
+  .tab-btn[data-aba="hoje"] { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .nav-grid { gap: 8px; }
+  .tab-btn { padding: 9px 10px; }
+  .tab-btn .tab-desc { display: none; }
+  .container { padding: 14px 12px 32px; }
+}
+.hj-contador { background: var(--red); color: var(--bg); border-radius: 999px; font-size: 0.75rem; padding: 0 7px; }
+.hj-contador:empty { display: none; }
+
+#aba-hoje { max-width: 760px; margin: 0 auto; }
+#aba-hoje p { margin: 6px 0; }
+.hj-data { font-weight: 700; font-size: 1.1rem; }
+.hj-data::first-letter { text-transform: uppercase; }
+.hj-faltam strong { font-size: 1.8rem; }
+
+/* Faça agora */
+.hj-agora { border: 2px solid var(--accent); }
+.hj-rotulo { color: var(--muted); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.hj-titulo { font-size: 1.35rem; font-weight: 700; line-height: 1.3; margin: 2px 0; }
+.hj-acoes { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin: 12px 0; }
+button.hj-grande { font-size: 1.1rem; padding: 14px 24px; }
+.hj-relogio { font-size: 3rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.hj-outros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.hj-passo { background: var(--accent-soft); border-radius: var(--radius-sm); padding: 8px 10px; }
+.hj-rodape { display: flex; flex-wrap: wrap; gap: 4px; border-top: 1px solid var(--border); padding-top: 8px; margin-top: 10px; }
+
+.hj-medidor { margin: 8px 0; }
+.hj-medidor-topo { display: flex; justify-content: space-between; gap: 8px; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.hj-chave { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
+.hj-legenda .hj-chave ~ .hj-chave { margin-left: 10px; }
+.hj-chave.escrita, .hj-barra .escrita, .hj-pilha .escrita, .hj-trilho.escrita span { background: var(--cor-escrita); }
+.hj-chave.leitura, .hj-barra .leitura, .hj-pilha .leitura, .hj-trilho.leitura span { background: var(--cor-leitura); }
+.hj-chave.meta { width: 16px; height: 0; border-top: 1.5px dashed var(--muted); border-radius: 0; vertical-align: middle; }
+.hj-trilho { height: 10px; border-radius: 4px; overflow: hidden; }
+.hj-trilho.escrita { background: color-mix(in srgb, var(--cor-escrita) 18%, var(--card)); }
+.hj-trilho.leitura { background: color-mix(in srgb, var(--cor-leitura) 18%, var(--card)); }
+.hj-trilho span { display: block; height: 100%; border-radius: 0 4px 4px 0; }
+
+/* Cobranças */
+.hj-cobranca { border-left: 5px solid var(--border-strong); }
+.hj-cobranca.agora { border-left-color: var(--red); background: var(--red-bg); }
+.hj-cobranca.atencao { border-left-color: var(--amber); background: var(--amber-bg); }
+.hj-nivel { font-weight: 700; font-size: 0.82rem; }
+
+/* Formulários */
+#aba-hoje form label { display: block; margin: 8px 0; font-weight: 600; font-size: 0.92rem; }
+#aba-hoje form textarea, #aba-hoje form input { display: block; width: 100%; margin-top: 4px; font-weight: 400; }
+#aba-hoje form textarea { min-height: 60px; }
+input[type="date"] {
+  background: var(--card); color: var(--text); border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm); padding: 9px 12px; font: inherit;
+}
+#hjSom .chk-label { margin-right: 14px; }
+
+/* Listas de datas */
+.hj-lista { list-style: none; padding: 0; margin: 6px 0; }
+.hj-lista li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; padding: 9px 0; border-top: 1px solid var(--border); }
+.hj-lista li > div:first-child { flex: 1 1 240px; }
+.hj-lista li.feita strong { text-decoration: line-through; color: var(--muted); }
+.hj-lista li.vencida .sub { color: var(--red); font-weight: 600; }
+.hj-botoes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.hj-link { font-size: 0.84rem; color: var(--accent); }
+
+/* Calendário */
+.hj-nav { display: inline-flex; align-items: center; gap: 4px; }
+.hj-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.hj-cab { text-align: center; font-size: 0.75rem; color: var(--muted); font-weight: 700; }
+button.hj-dia { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 2px; min-height: 54px; padding: 4px 1px; border: 1px solid var(--border); border-radius: 8px; font-weight: 500; }
+button.hj-dia.fora { opacity: 0.45; }
+button.hj-dia.hoje { border: 2px solid var(--accent); font-weight: 800; }
+button.hj-dia.sel { background: var(--accent-soft); }
+.hj-num { font-size: 0.88rem; }
+.hj-marcas { font-size: 0.68rem; line-height: 1; min-height: 0.75rem; white-space: nowrap; }
+.hj-barra { display: flex; gap: 2px; width: 80%; height: 5px; overflow: hidden; }
+.hj-barra span { height: 100%; border-radius: 2px; }
+
+/* Últimos sete dias */
+.hj-grafico { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; height: 140px; margin-top: 14px; border-bottom: 1px solid var(--border-strong); }
+.hj-coluna { display: flex; justify-content: center; height: 100%; }
+.hj-coluna:hover .hj-pilha, .hj-coluna:focus-visible .hj-pilha { filter: brightness(1.18); }
+.hj-pilha { display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; width: 100%; max-width: 24px; height: 100%; }
+.hj-pilha span { display: block; min-height: 2px; }
+.hj-pilha span:first-child { border-radius: 4px 4px 0 0; }
+.hj-linha-meta { position: absolute; left: 0; right: 0; border-top: 1.5px dashed var(--muted); pointer-events: none; }
+.hj-eixo { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 4px; text-align: center; font-size: 0.75rem; color: var(--muted); }
+.hj-eixo strong, .hj-eixo small { display: block; color: var(--text); }
+.hj-dica { position: absolute; top: -12px; transform: translateX(-50%); width: 210px; padding: 5px 9px; border-radius: 8px; background: var(--text); color: var(--bg); font-size: 0.78rem; text-align: center; pointer-events: none; z-index: 5; }
+.hj-tabela { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+.hj-tabela th, .hj-tabela td { border-top: 1px solid var(--border); padding: 4px 6px; text-align: right; font-variant-numeric: tabular-nums; }
+.hj-tabela th:first-child, .hj-tabela td:first-child { text-align: left; }
+
+/* Como escrever */
+summary.section-title { display: list-item; cursor: pointer; margin: 0; }
+details[open] > summary.section-title { margin-bottom: 8px; }
+#hjGuiaCorpo summary { cursor: pointer; padding: 6px 0; }
+.hj-perguntas { list-style: none; padding: 0; }
+.hj-perguntas li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 10px; padding: 8px 0; border-top: 1px solid var(--border); }
+.hj-perguntas li span { flex: 1 1 260px; }
+
+/* Verificar tudo */
+#checagemSaida .ver { white-space: normal; }
+.ver h4 { margin: 14px 0 6px; }
+.ver-certo { margin: 4px 0; }
+.ver-item { margin: 6px 0; }
+.ver-item summary { cursor: pointer; }
+.ver-links { display: flex; flex-wrap: wrap; gap: 14px; margin: 2px 0 8px; }
+.ver-links a { color: var(--accent); }
+
+/* Horários de hoje */
+.hj-horarios summary { cursor: pointer; color: var(--muted); font-size: 0.9rem; }
+.hj-horarios ul { list-style: none; padding: 0; margin: 6px 0; font-size: 0.9rem; }
+.hj-horarios li { padding: 3px 0; }
+.hj-horarios li.feito { color: var(--muted); }
+.hj-horarios li.agora { font-weight: 700; }
+
+/* "Revisar meu texto" ganhou o quinto modo */
+.modo-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 900px) { .modo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

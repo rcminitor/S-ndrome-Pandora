@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "painel_local"))
 from flask import Flask
+import base_local
 import notebook_bridge as nb
 
 
@@ -13,6 +14,10 @@ class Historico(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
+        # Sem isto, importar um áudio de mentira indexava o cofre verdadeiro e ligava o Whisper na placa.
+        sincronia = patch.object(base_local, 'disparar_sync_background')
+        self.sincronia = sincronia.start()
+        self.addCleanup(sincronia.stop)
         self.raiz = Path(tmp.name)
         self.app = Flask(__name__)
         self.app.config['NOTEBOOKLM_HISTORICO'] = str(self.raiz / 'historico')

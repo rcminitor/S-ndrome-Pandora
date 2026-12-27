@@ -134,6 +134,8 @@ body.embed main { padding: 12px 4px; }
     <button data-aba="base-local">Base Local (GPU)</button>
   </nav>
   <a class="btn" href="/notebooklm" target="_blank" rel="noopener">NotebookLM</a>
+  <a class="btn" id="linkTutor" href="http://127.0.0.1:8000" target="_blank" rel="noopener">Tutor</a>
+  <script>if (location.hostname.endsWith('.ts.net')) document.getElementById('linkTutor').href = `https://${location.hostname}:8443`;</script>
   <span id="aviso"></span>
 </header>
 <div id="falha" role="alert" hidden><span id="falhaTxt"></span><button class="btn" id="falhaFechar" type="button">Fechar</button></div>

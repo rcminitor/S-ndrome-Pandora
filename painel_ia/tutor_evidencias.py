@@ -152,7 +152,9 @@ def recuperar(texto, anexados, db_path, fontes, embedding, limite=MAX_EVIDENCIAS
                     continue
                 # Prioriza o PDF original (página física citável) sobre nota derivada (fichamento).
                 fonte = fontes.get(str(item["codigo"]).upper(), {})
-                conferido = (item["categoria"] == "Fichamento" and item["procedencia"] == "✔️"
+                if fonte.get("nao_citar") and not codigo:   # só aparece se ele mesmo citar, nunca como sugestão
+                    continue
+                conferido =(item["categoria"] == "Fichamento" and item["procedencia"] == "✔️"
                              and fonte.get("status") == "fichamento concluido")
                 prioridade = 2 if item["categoria"] == "PDF" else 1 if conferido else 0
                 penalidade_ref = 0.35 if (item["categoria"] == "PDF" and _parece_referencias(item["texto"])) else 0.0

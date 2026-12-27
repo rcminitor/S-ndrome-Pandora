@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Assistente de Estudo — Síndrome de Pandora</title>
   <link rel="icon" href="/favicon.ico" />
+  <link rel="manifest" href="/static/manifest.json" />
+  <link rel="apple-touch-icon" href="/static/icone-180.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Tutor" />
+  <meta name="theme-color" content="#4338ca" />
   <style>
     :root {
       color-scheme: light;
@@ -568,6 +573,7 @@
       color: var(--muted);
     }
   </style>
+  <link rel="stylesheet" href="/static/hoje.css" />
 </head>
 <body>
   <div class="container">
@@ -575,7 +581,7 @@
     <header class="topbar">
       <div class="brand">
         <h1>Assistente de Estudo — Síndrome de Pandora</h1>
-        <p>Pesquise nos seus artigos, revise seu texto e confira fichamentos em um só lugar.</p>
+        <p>Veja o que fazer hoje, revise seu texto e pesquise nos seus artigos.</p>
       </div>
       <div class="topbar-right">
         <span id="statusResumo" class="status-chip"><span class="status-dot"></span>Verificando...</span>
@@ -586,7 +592,11 @@
 
     <!-- NAVEGAÇÃO POR TAREFA -->
     <nav class="nav-grid" aria-label="Escolha o que deseja fazer">
-      <button class="tab-btn active" data-aba="busca" type="button" onclick="abrirAba('busca', this)">
+      <button class="tab-btn active" data-aba="hoje" type="button" onclick="abrirAba('hoje', this)">
+        <span class="tab-title">📅 Hoje <span id="hjContador" class="hj-contador"></span></span>
+        <span class="tab-desc">O que fazer agora, datas e calendário</span>
+      </button>
+      <button class="tab-btn" data-aba="busca" type="button" onclick="abrirAba('busca', this)">
         <span class="tab-title">🔍 Pesquisar nos PDFs</span>
         <span class="tab-desc">Ache trechos, páginas e resumos nos artigos</span>
       </button>
@@ -605,9 +615,89 @@
     </nav>
 
     <!-- ========================================================= -->
+    <!-- ABA HOJE: o dia, a cobrança, as datas e o calendário       -->
+    <!-- ========================================================= -->
+    <section id="aba-hoje" class="tab-pane active">
+      <div id="hjFalha" class="aviso-box hidden" role="alert"></div>
+      <div id="hjTopo" class="card">Carregando o seu dia...</div>
+      <div id="hjAgora" class="card hj-agora"></div>
+      <div id="hjCobrancas"></div>
+
+      <form id="hjFechar" class="card hidden">
+        <strong id="hjFecharTitulo">Fechar o dia</strong>
+        <label>O que você fez?<textarea name="feito" maxlength="600"></textarea></label>
+        <label>Onde travou?<textarea name="travou" maxlength="600"></textarea></label>
+        <label>Primeiro passo de amanhã<input type="text" name="amanha" maxlength="600" /></label>
+        <div class="actions mb-0">
+          <button type="submit" class="primary">Salvar</button>
+          <button type="button" class="ghost" data-acao="cancelar-fechar">Cancelar</button>
+        </div>
+      </form>
+
+      <details id="hjGuia" class="card" open>
+        <summary class="section-title" id="hjGuiaTitulo">✍️ Como escrever</summary>
+        <div id="hjGuiaCorpo">Carregando...</div>
+      </details>
+
+      <div class="card">
+        <div class="card-head">
+          <strong>🗓️ Calendário</strong>
+          <span class="hj-nav">
+            <button type="button" class="ghost" data-acao="mes-antes" aria-label="Mês anterior">‹</button>
+            <span id="hjMes"></span>
+            <button type="button" class="ghost" data-acao="mes-depois" aria-label="Próximo mês">›</button>
+          </span>
+        </div>
+        <div id="hjCal"></div>
+        <div id="hjDiaSel"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <strong>Próximas datas</strong>
+          <button type="button" class="secondary btn-sm" data-acao="nova-data">+ Nova data</button>
+        </div>
+        <form id="hjData" class="card-soft hidden">
+          <strong id="hjDataTitulo">Nova data</strong>
+          <input type="hidden" name="id" />
+          <label>Nome<input type="text" name="nome" required maxlength="200" /></label>
+          <label>Começa em (vazio se for um dia só)<input type="date" name="inicio" /></label>
+          <label>Prazo<input type="date" name="prazo" required /></label>
+          <label>Anotação<input type="text" name="obs" maxlength="1000" /></label>
+          <div class="actions mb-0">
+            <button type="submit" class="primary">Salvar</button>
+            <button type="button" class="ghost" data-acao="cancelar-data">Cancelar</button>
+            <button type="button" class="ghost hidden" id="hjApagar" data-acao="apagar">Apagar</button>
+          </div>
+        </form>
+        <div id="hjDatas"></div>
+      </div>
+
+      <div class="card">
+        <strong>Últimos sete dias</strong>
+        <div id="hjSemana"></div>
+      </div>
+
+      <details id="hjSom" class="card">
+        <summary class="section-title">🔔 Som, voz e avisos</summary>
+        <label class="chk-label"><input type="checkbox" id="chkSom" /> Som</label>
+        <label class="chk-label"><input type="checkbox" id="chkVoz" /> Voz (lê os avisos)</label>
+        <button type="button" class="secondary btn-sm" data-acao="testar-som">Testar o som</button>
+        <p>Avisos com a página fechada (o computador de casa precisa estar ligado):</p>
+        <div class="actions mt-0">
+          <button type="button" class="secondary btn-sm" data-acao="ligar-avisos">Ligar avisos neste aparelho</button>
+          <button type="button" class="ghost" data-acao="testar-aviso">Mandar um aviso de teste</button>
+          <button type="button" class="ghost" data-acao="desligar-avisos">Desligar</button>
+        </div>
+        <p id="hjAvisoEstado" class="sub" role="status"></p>
+        <p class="sub">No iPhone: abra o Tutor no Safari, toque em Compartilhar, depois em “Adicionar à Tela de Início”, abra pelo ícone novo e então ligue os avisos.</p>
+      </details>
+    </section>
+
+    <!-- ========================================================= -->
     <!-- ABA 1: PESQUISAR NOS PDFS                                 -->
     <!-- ========================================================= -->
-    <section id="aba-busca" class="tab-pane active">
+    <section id="aba-busca" class="tab-pane">
       <div class="card">
         <div class="section-title"><span class="step-badge">1</span>O que você quer encontrar nos seus artigos?</div>
         <div class="search-hero">
@@ -701,6 +791,10 @@
             <strong>🧰 Dúvidas de ferramentas</strong>
             <span>Mendeley, Overleaf, Rayyan, Artigo 3</span>
           </button>
+          <button type="button" class="modo-card" data-modo="plano" onclick="selecionarModoVisual('plano')">
+            <strong>📅 Meu plano</strong>
+            <span>Datas, o que fazer agora e como recuperar atraso</span>
+          </button>
         </div>
 
         <!-- Select real mantido oculto para compatibilidade com scripts e testes -->
@@ -709,6 +803,7 @@
           <option value="roteiro">Modo: Roteiro antes de escrever</option>
           <option value="banca">Modo: Arguição de banca</option>
           <option value="ferramentas">Modo: Como e quando usar ferramentas</option>
+          <option value="plano">Modo: Meu plano</option>
         </select>
 
         <div id="modoExplicacao" class="card-soft" style="margin-bottom:12px; font-size:0.88rem;">
@@ -721,6 +816,13 @@
           <button type="button" class="chip-btn" onclick="perguntarFerramenta('Qual ferramenta usar em cada etapa da Revisão Sistemática PRISMA 2020 (PubMed, Scopus, Rayyan, Scite)?')">Revisão PRISMA + Rayyan</button>
           <button type="button" class="chip-btn" onclick="perguntarFerramenta('Quais ferramentas usar agora no Artigo 3 (ultrassom da bexiga e adrenais): código, figuras e referências?')">Artigo 3 (ultrassom)</button>
           <button type="button" class="chip-btn" onclick="perguntarFerramenta('Quando usar NotebookLM, Elicit, Scite e ResearchRabbit sem infringir a Portaria CAPES 494/2026?')">IA de apoio e regras CAPES</button>
+        </div>
+
+        <div id="atalhosPlano" class="chips-row" style="display:none; margin-bottom:10px;">
+          <span class="sub">Perguntas prontas:</span>
+          <button type="button" class="chip-btn" onclick="perguntarFerramenta('O que eu faço agora?', 'plano')">O que faço agora?</button>
+          <button type="button" class="chip-btn" onclick="perguntarFerramenta('Estou atrasado. Como recupero sem virar a noite?', 'plano')">Estou atrasado</button>
+          <button type="button" class="chip-btn" onclick="perguntarFerramenta('O que vem depois desta etapa?', 'plano')">O que vem depois?</button>
         </div>
 
         <div class="section-title" style="margin-top:6px;"><span class="step-badge">2</span>Escreva seu texto ou sua dúvida</div>
@@ -740,12 +842,12 @@
         <div class="actions mb-0">
           <button id="btnRevisarTutor" class="primary" type="button" onclick="revisarPreBanca()">Pedir ajuda ao Tutor</button>
           <button class="secondary" type="button" onclick="limparModoAtual()">Limpar para nova pergunta</button>
-          <button class="secondary" type="button" onclick="portuguesRascunho()">Revisar só o português (rápido)</button>
-          <button class="secondary" type="button" onclick="checarTexto()">Checar citações e estilo</button>
+          <button id="btnVerificar" class="secondary" type="button" title="Integridade, português, citações e estilo, sem usar a placa de vídeo">✅ Verificar tudo</button>
+          <button id="btnOuvir" class="secondary" type="button">🔊 Ouvir meu texto</button>
           <button class="secondary" type="button" onclick="montarDossie()">Buscar artigos de apoio</button>
         </div>
 
-        <div id="checagemSaida" class="llm-output sub hidden" style="margin-top:12px;"></div>
+        <div id="checagemSaida" class="llm-output hidden" style="margin-top:12px;"></div>
 
         <!-- Opções extras recolhidas para não poluir -->
         <details class="avancado">
@@ -781,6 +883,7 @@
         <div class="card-head">
           <strong id="tituloRespostaTutor">Resposta do Tutor</strong>
           <span id="bancaModelo" class="sub"></span>
+          <button id="btnOuvirResposta" class="ghost" type="button">🔊 Ouvir</button>
         </div>
         <div id="perguntaEnviadaBox" class="card-soft hidden" style="margin-bottom:10px; font-size:0.86rem;"></div>
         <div id="bancaOutput" class="llm-output sub">Escreva seu parágrafo ou pergunta acima e clique no botão azul. Cada tipo de ajuda mantém sua própria pergunta e resposta separada, sem misturar.</div>
@@ -921,6 +1024,7 @@
       roteiro: { texto: '', respostaHtml: MSG_TUTOR_VAZIO, avaliacao: '', modelo: '', sessaoId: null, evidencias: [], perguntaResumo: '', respostaInput: '' },
       banca: { texto: '', respostaHtml: MSG_TUTOR_VAZIO, avaliacao: '', modelo: '', sessaoId: null, evidencias: [], perguntaResumo: '', respostaInput: '' },
       ferramentas: { texto: '', respostaHtml: MSG_TUTOR_VAZIO, avaliacao: '', modelo: '', sessaoId: null, evidencias: [], perguntaResumo: '', respostaInput: '' },
+      plano: { texto: '', respostaHtml: MSG_TUTOR_VAZIO, avaliacao: '', modelo: '', sessaoId: null, evidencias: [], perguntaResumo: '', respostaInput: '' },
     };
 
     function salvarEstadoModo(modo) {
@@ -1041,8 +1145,8 @@
       restaurarEstadoModo(modo);
     }
 
-    function perguntarFerramenta(texto) {
-      selecionarModoVisual('ferramentas');
+    function perguntarFerramenta(texto, modo = 'ferramentas') {
+      selecionarModoVisual(modo);
       sessaoAtualId = null;
       const ta = document.getElementById('rascunhoTese');
       if (ta) { ta.value = texto; ta.focus(); }
@@ -1059,6 +1163,7 @@
         c.classList.toggle('active', c.dataset.modo === modo);
       });
       if (atalhos) atalhos.style.display = modo === 'ferramentas' ? 'flex' : 'none';
+      document.getElementById('atalhosPlano').style.display = modo === 'plano' ? 'flex' : 'none';
       if (modo === 'roteiro') {
         if (exp) exp.innerHTML = '<strong>Para que serve "Montar um roteiro":</strong> use <em>antes</em> de começar a escrever. Diga qual assunto você quer explicar e o Tutor organiza a ordem das ideias em tópicos (sem escrever o parágrafo por você).';
         if (titResp) titResp.textContent = 'Roteiro sugerido (pergunta individual)';
@@ -1074,6 +1179,11 @@
         if (titResp) titResp.textContent = 'Orientação sobre ferramentas (pergunta individual)';
         ta.placeholder = 'Digite sua dúvida sobre alguma ferramenta (ou clique em uma pergunta pronta acima)...';
         btn.textContent = 'Perguntar sobre ferramenta';
+      } else if (modo === 'plano') {
+        if (exp) exp.innerHTML = '<strong>Para que serve "Meu plano":</strong> pergunte sobre as suas datas, o que fazer agora e como recuperar atraso. O Tutor usa só o seu cronograma e o que você já fez; ele não inventa data.';
+        if (titResp) titResp.textContent = 'Sobre o seu plano (pergunta individual)';
+        ta.placeholder = 'Ex.: Estou atrasado no capítulo 1. O que eu faço hoje?';
+        btn.textContent = 'Perguntar sobre meu plano';
       } else {
         if (exp) exp.innerHTML = '<strong>Para que serve "Revisar meu parágrafo":</strong> cole um parágrafo que você já escreveu para receber correção de português, checagem contra os artigos e dicas de melhoria.';
         if (titResp) titResp.textContent = 'Revisão do seu parágrafo (pergunta individual)';
@@ -1217,7 +1327,8 @@
         revisao: 'Revisão',
         roteiro: 'Roteiro',
         banca: 'Simulação de banca',
-        ferramentas: 'Ferramentas'
+        ferramentas: 'Ferramentas',
+        plano: 'Meu plano'
       };
       document.getElementById('bancaModelo').textContent = data.modo ? (nomesModo[data.modo] || data.modo) : '';
 
@@ -2059,30 +2170,6 @@
       }
     }
 
-    async function checarTexto() {
-      const texto = document.getElementById('rascunhoTese').value.trim();
-      if (!texto) return mostrarToast('Escreva ou cole um texto para checar.');
-      const saida = document.getElementById('checagemSaida');
-      saida.classList.remove('hidden');
-      saida.textContent = 'Verificando citações e estilo...';
-      try {
-        const d = await postJson('/tese/checar-texto', { texto, usar_busca: true, capitulo: document.getElementById('selCapitulo').value });
-        saida.textContent = d.avisos.length ? d.avisos.map(a => '⚠ ' + a).join('\n') : 'Tudo certo: nenhum aviso encontrado.';
-      } catch (e) { saida.textContent = 'Erro: ' + e.message; }
-    }
-
-    async function portuguesRascunho() {
-      const texto = document.getElementById('rascunhoTese').value.trim();
-      if (!texto) return mostrarToast('Escreva ou cole um texto para revisar.');
-      const saida = document.getElementById('checagemSaida');
-      saida.classList.remove('hidden');
-      saida.textContent = 'Revisando português...';
-      try {
-        const d = await postJson('/fichamento/portugues', { texto, usar_modelo: false });
-        saida.textContent = d.relatorio;
-      } catch (e) { saida.textContent = 'Erro: ' + e.message; }
-    }
-
     function aplicarParametrosUrl() {
       const params = new URLSearchParams(window.location.search);
       const modo = params.get('modo');
@@ -2110,5 +2197,8 @@
     atualizarPlaceholderModo();
     aplicarParametrosUrl();
   </script>
+  <script src="/static/som.js"></script>
+  <script src="/static/verificar.js"></script>
+  <script src="/static/hoje.js"></script>
 </body>
 </html>

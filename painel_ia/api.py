@@ -6,6 +6,7 @@ import re
 import sqlite3
 import sys
 import threading
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 import numpy as np
@@ -14,6 +15,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import FileResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from config import BASE_DIR, DB_PATH, EMBED_MODEL, LLM_MODEL_ENV, OLLAMA_URL, PROMPT_SISTEMA_PATH, VAULT_DIR
@@ -23,7 +25,10 @@ import conferir_fichamento
 import idioma
 import revisao_portugues
 import tutor_ferramentas
+import tutor_guia
 import tutor_prompt
+import tutor_push
+import tutor_rotina
 import tutor_sessoes
 import tutor_evidencias
 from porteiro_gpu import GRANDE, reservar, situacao as situacao_gpu
@@ -52,18 +57,45 @@ def recusar_estranhos(request: Request):
         raise HTTPException(status_code=403, detail="Pedido recusado: veio de outro site.")
 
 
-app = FastAPI(title="Pandora Estudo & Tese Local (GPU)", dependencies=[Depends(recusar_estranhos)])
+@asynccontextmanager
+async def _ligado(_app: FastAPI):
+    """Enquanto o Painel IA está de pé, uma ronda por minuto manda os avisos (só para quem os ligou)."""
+    parar = threading.Event()
+    threading.Thread(target=tutor_push.vigiar, args=(ROTINA_DB_PATH, _dia_de_hoje, parar), daemon=True).start()
+    try:
+        yield
+    finally:
+        parar.set()
+
+
+app = FastAPI(title="Pandora Estudo & Tese Local (GPU)", dependencies=[Depends(recusar_estranhos)], lifespan=_ligado)
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ORIGENS,
     allow_methods=["*"],
     allow_headers=["*"],
+    allow_private_network=True,          # o site publicado lê o dia de hoje neste computador (Chrome)
 )
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", *([REMOTO] if REMOTO else [])])   # domínio alheio apontado para este PC
 
 STATIC_DIR = BASE_DIR / "static"
 SESSOES_DB_PATH = BASE_DIR / "tutor_sessoes.db"
+ROTINA_DB_PATH = BASE_DIR / "tutor_rotina.db"      # tempo de foco, datas mudadas, fechamento do dia e avisos
+
+
+class _Paginas(StaticFiles):
+    """A página e os arquivos dela são conferidos a cada visita (o celular não fica com versão velha) e o
+    vigia de avisos (sw.js) vale para o painel inteiro."""
+
+    async def get_response(self, path, scope):
+        resposta = await super().get_response(path, scope)
+        resposta.headers["Cache-Control"] = "no-cache"
+        resposta.headers["Service-Worker-Allowed"] = "/"
+        return resposta
+
+
+app.mount("/static", _Paginas(directory=STATIC_DIR), name="static")
 
 _index_lock = threading.Lock()
 _index_estado = {
@@ -281,12 +313,12 @@ def _executar_busca(pergunta: str, top_k: int, categoria: str | None = None) -> 
 
 @app.get("/")
 def home():
-    return FileResponse(STATIC_DIR / "index.html")
+    return FileResponse(STATIC_DIR / "index.html", headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/favicon.ico")
 def favicon():
-    return FileResponse(BASE_DIR / "pandora_painel.ico")
+    return FileResponse(STATIC_DIR / "icone-192.png", media_type="image/png")
 
 
 @app.get("/pdf")
@@ -890,6 +922,32 @@ def _evidencias_resumo(trechos: list[dict]) -> list[dict]:
     ]
 
 
+MODOS_SEM_CHECAGEM = ("ferramentas", "plano")      # o que vai na caixa é pergunta, não é texto da tese
+
+
+def _dia_de_hoje() -> dict:
+    return tutor_rotina.hoje(ROTINA_DB_PATH, vault_dir=VAULT_DIR)
+
+
+def _contexto_do_plano() -> tuple[str, str]:
+    """Para o modo Meu plano: o que o modelo recebe (datas, blocos, números e perguntas de hoje, conferidos no
+    código) e o começo da resposta. "O que fazer agora" é escrito aqui porque o modelo trocava o horário dos blocos."""
+    dia = _dia_de_hoje()
+    guia = tutor_guia.como_escrever(VAULT_DIR, dia["datas"], dia["dia"])
+    contexto = "\n".join(x for x in (tutor_rotina.contexto_para_o_tutor(dia), tutor_guia.perguntas_em_texto(guia)) if x)
+    faca = dia["faca_agora"]
+    agora = f"{faca['titulo']}. {faca['texto']}".strip()
+    if faca["acao"] == "comecar":
+        agora += " Ligue o cronômetro na aba Hoje."
+    return contexto, f"1. **O que fazer agora**\n{agora}\n\n"
+
+
+def _avisar_datas(prep: dict, resposta: str, avisos: list[str]) -> None:
+    fora = tutor_rotina.datas_fora_do_plano(resposta, prep["contexto_plano"]) if prep["modo"] == "plano" else []
+    if fora:
+        avisos.append(f"Data que não está no seu plano: {', '.join(fora)}. Não confie nela; vale a aba Hoje.")
+
+
 def _preparar_chamada_tutor(req: PreBancaReq) -> dict:
     rascunho = req.rascunho.strip()
     if not rascunho:
@@ -910,7 +968,7 @@ def _preparar_chamada_tutor(req: PreBancaReq) -> dict:
         )
 
     diff_resumo = ""
-    if turnos_anteriores:
+    if turnos_anteriores and modo != "plano":
         ultimo_rascunho = turnos_anteriores[-1].get("rascunho", "")
         diff_resumo = tutor_sessoes.resumir_diff_rascunho(ultimo_rascunho, rascunho)
 
@@ -929,8 +987,14 @@ def _preparar_chamada_tutor(req: PreBancaReq) -> dict:
     ]
     avisos_extras: list[str] = []
     reaproveitou_sessao = False
-    contexto_ferramentas = ""
-    if modo == "ferramentas":
+    contexto_ferramentas = contexto_plano = abertura = ""
+    if modo == "plano":
+        try:
+            contexto_plano, abertura = _contexto_do_plano()
+        except ValueError as exc:
+            raise HTTPException(status_code=500, detail=f"Não consegui ler o seu plano: {exc}") from exc
+        trechos_usados = []
+    elif modo == "ferramentas":
         consulta_ferr = f"{req.capitulo} {rascunho} {req.resposta_aluno}".strip()
         ferramentas_sel = tutor_ferramentas.buscar_ferramentas_relevantes(consulta_ferr, max_itens=4)
         contexto_ferramentas = tutor_ferramentas.formatar_contexto_ferramentas(ferramentas_sel)
@@ -962,13 +1026,14 @@ def _preparar_chamada_tutor(req: PreBancaReq) -> dict:
             trechos=trechos_usados,
             resposta_aluno=req.resposta_aluno,
             historico_tutor=historico_tutor,
-            perfil=tutor_prompt.carregar_perfil(VAULT_DIR),
+            perfil="" if modo == "plano" else tutor_prompt.carregar_perfil(VAULT_DIR),
             diff_rascunho=diff_resumo,
             modo=modo,
             max_trechos=tutor_evidencias.MAX_EVIDENCIAS,
             evidencias_selecionadas=evidencias_selecionadas,
             avisos_evidencias=avisos_extras,
             contexto_ferramentas=contexto_ferramentas,
+            contexto_plano=contexto_plano,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
@@ -978,6 +1043,8 @@ def _preparar_chamada_tutor(req: PreBancaReq) -> dict:
         "sessao_id": int(sessao["id"]),
         "modo": modo,
         "rascunho": rascunho,
+        "contexto_plano": contexto_plano,
+        "abertura": abertura,
         "capitulo": req.capitulo or sessao.get("capitulo", ""),
         "resposta_aluno": req.resposta_aluno.strip(),
         "diff_resumo": diff_resumo,
@@ -1045,7 +1112,7 @@ def api_pre_banca(req: PreBancaReq):
             "avaliacao": recusa,
         }
 
-    if prep["modo"] != "ferramentas":
+    if prep["modo"] not in MODOS_SEM_CHECAGEM:
         achados = _checar_texto(prep["rascunho"], usar_busca=False, capitulo=prep["capitulo"])
         avisos.extend(achados["avisos"])
         prompt_usuario = checagens_texto.anexar_ao_prompt(prep["prompt_sistema"], prep["prompt_usuario"], achados)
@@ -1081,7 +1148,7 @@ def api_pre_banca(req: PreBancaReq):
         dados = resp.json()
         if dados.get("done_reason") == "length":
             avisos.append("A resposta do Tutor chegou no limite de tamanho e pode estar incompleta.")
-        avaliacao = idioma.limpar(prompt_usuario, dados["message"]["content"])
+        avaliacao = prep.get("abertura", "") + idioma.limpar(prompt_usuario, dados["message"]["content"])
         if tutor_prompt.usa_leitura_argumento(prep["modo"]):
             with reservar("pré-banca (argumento)", GRANDE):
                 argumento = _leitura_argumento(info, prep)
@@ -1089,6 +1156,7 @@ def api_pre_banca(req: PreBancaReq):
                 avaliacao = tutor_prompt.juntar_argumento(avaliacao, argumento)
             else:
                 avisos.append(AVISO_SEM_ARGUMENTO)
+        _avisar_datas(prep, avaliacao, avisos)
         tutor_prompt.registrar_uso(
             resultado="Análise feita (aponta e pergunta, sem escrever)",
             modelo=info["llm_modelo"],
@@ -1163,7 +1231,7 @@ def api_pre_banca_stream(req: PreBancaReq):
 
         return StreamingResponse(gen_recusa(), media_type="text/event-stream")
 
-    if prep["modo"] != "ferramentas":
+    if prep["modo"] not in MODOS_SEM_CHECAGEM:
         achados = _checar_texto(prep["rascunho"], usar_busca=False, capitulo=prep["capitulo"])
         avisos.extend(achados["avisos"])
         prompt_usuario = checagens_texto.anexar_ao_prompt(prep["prompt_sistema"], prep["prompt_usuario"], achados)
@@ -1186,6 +1254,9 @@ def api_pre_banca_stream(req: PreBancaReq):
         partes: list[str] = []
         limpador = idioma.Limpador(prompt_usuario)
         done_reason = ""
+        if prep.get("abertura"):
+            partes.append(prep["abertura"])
+            yield _sse("chunk", {"texto": prep["abertura"]})
         try:
             with reservar("pré-banca (stream)", GRANDE):
                 with requests.post(
@@ -1239,6 +1310,7 @@ def api_pre_banca_stream(req: PreBancaReq):
             if done_reason == "length":
                 avisos.append("A resposta do Tutor chegou no limite de tamanho e pode estar incompleta.")
             avaliacao = "".join(partes)
+            _avisar_datas(prep, avaliacao, avisos)
             tutor_prompt.registrar_uso(
                 resultado="Análise feita (aponta e pergunta, sem escrever)",
                 modelo=info["llm_modelo"],
@@ -1566,3 +1638,144 @@ def api_checar_texto(req: ChecarTextoReq):
     if not req.texto.strip():
         raise HTTPException(status_code=400, detail="Cole um texto para checar.")
     return _checar_texto(req.texto, req.usar_busca, req.capitulo)
+
+
+@app.post("/tese/verificar-tudo")
+def api_verificar_tudo(req: ChecarTextoReq):
+    """Tudo o que o código confere no texto dele, num relatório só. Não usa o modelo que escreve respostas."""
+    texto = req.texto.strip()
+    if not texto:
+        raise HTTPException(status_code=400, detail="Escreva ou cole o seu texto.")
+    integridade = tutor_prompt.verificar_conteudo_oculto(texto) + tutor_prompt.verificar_dados_pessoais(texto)
+    achados = _checar_texto(texto, usar_busca=req.usar_busca, capitulo=req.capitulo)
+    return tutor_guia.verificar(achados, integridade, carregar_fontes())
+
+
+# ---------------------------------------------------------------- o dia do Romulo (aba Hoje)
+
+class ComecarReq(BaseModel):
+    tipo: str
+
+
+class FecharDiaReq(BaseModel):
+    dia: str = ""
+    feito: str = ""
+    travou: str = ""
+    amanha: str = ""
+
+
+class FolgaReq(BaseModel):
+    folga: bool = True
+
+
+class EtapaReq(BaseModel):
+    id: str = ""
+    nome: str | None = None
+    inicio: str | None = None
+    prazo: str | None = None
+    obs: str | None = None
+    concluido: bool | None = None
+    excluir: bool = False
+
+
+class SincronizarReq(BaseModel):
+    aparelho: str
+    foco: dict = {}
+    edicoes: list = []
+    ativo: dict | None = None
+
+
+class AssinaturaReq(BaseModel):
+    endpoint: str
+    keys: dict = {}
+
+
+def _pelo_tutor(acao):
+    """Pedido recusado (data fixa, mês errado...) volta como frase em português, não como falha do servidor."""
+    try:
+        return acao()
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+def _dia_com(aviso: str = "") -> dict:
+    return {**_dia_de_hoje(), "aviso": aviso}
+
+
+@app.get("/tutor/hoje")
+def api_hoje():
+    return _pelo_tutor(_dia_com)
+
+
+@app.post("/tutor/foco/comecar")
+def api_comecar(req: ComecarReq):
+    return _pelo_tutor(lambda: _dia_com(tutor_rotina.comecar(ROTINA_DB_PATH, req.tipo)))
+
+
+@app.post("/tutor/foco/parar")
+def api_parar():
+    return _pelo_tutor(lambda: _dia_com(tutor_rotina.parar(ROTINA_DB_PATH)))
+
+
+@app.post("/tutor/dia/fechar")
+def api_fechar_dia(req: FecharDiaReq):
+    def fechar():
+        tutor_rotina.fechar_dia(ROTINA_DB_PATH, req.dia, req.feito, req.travou, req.amanha)
+        return _dia_com("Anotado. O dia está fechado.")
+    return _pelo_tutor(fechar)
+
+
+@app.post("/tutor/dia/folga")
+def api_folga(req: FolgaReq):
+    def folga():
+        tutor_rotina.marcar_folga(ROTINA_DB_PATH, req.folga)
+        return _dia_com("Folga marcada. A cobrança volta amanhã." if req.folga else "Folga desfeita.")
+    return _pelo_tutor(folga)
+
+
+@app.post("/tutor/etapa")
+def api_etapa(req: EtapaReq):
+    pedido = {k: v for k, v in req.model_dump().items() if v not in (None, "")}
+    return _pelo_tutor(lambda: _dia_com(tutor_rotina.mudar_etapa(ROTINA_DB_PATH, pedido)))
+
+
+@app.get("/tutor/calendario")
+def api_calendario(mes: str):
+    return _pelo_tutor(lambda: tutor_rotina.calendario(ROTINA_DB_PATH, mes))
+
+
+@app.get("/tutor/como-escrever")
+def api_como_escrever():
+    def guia():
+        dia = _dia_de_hoje()
+        return tutor_guia.como_escrever(VAULT_DIR, dia["datas"], dia["dia"])
+    return _pelo_tutor(guia)
+
+
+@app.post("/tutor/sincronizar")
+def api_sincronizar(req: SincronizarReq):
+    return _pelo_tutor(lambda: tutor_rotina.sincronizar(ROTINA_DB_PATH, req.aparelho, req.foco, req.edicoes, req.ativo))
+
+
+@app.get("/tutor/avisos")
+def api_avisos():
+    return tutor_push.situacao(ROTINA_DB_PATH)
+
+
+@app.post("/tutor/avisos/ligar")
+def api_ligar_avisos(req: AssinaturaReq):
+    return _pelo_tutor(lambda: {"mensagem": tutor_push.ligar(ROTINA_DB_PATH, req.model_dump())})
+
+
+@app.post("/tutor/avisos/desligar")
+def api_desligar_avisos(req: AssinaturaReq):
+    return {"mensagem": tutor_push.desligar(ROTINA_DB_PATH, req.endpoint)}
+
+
+@app.post("/tutor/avisos/testar")
+def api_testar_aviso(req: AssinaturaReq):
+    aviso = {"titulo": "Aviso de teste", "texto": "É assim que o Tutor vai chamar você.", "chave": "teste"}
+    if not tutor_push.entregar(ROTINA_DB_PATH, aviso, req.endpoint):
+        raise HTTPException(status_code=502, detail="O serviço de avisos não aceitou. Desligue os avisos neste "
+                                                    "aparelho e ligue de novo.")
+    return {"mensagem": "Aviso enviado. Se não aparecer em um minuto, veja se o sistema deixa este navegador notificar."}
