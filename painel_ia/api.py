@@ -995,7 +995,7 @@ def _preparar_chamada_tutor(req: PreBancaReq) -> dict:
             raise HTTPException(status_code=500, detail=f"Não consegui ler o seu plano: {exc}") from exc
         trechos_usados = []
     elif modo == "ferramentas":
-        consulta_ferr = f"{req.capitulo} {rascunho} {req.resposta_aluno}".strip()
+        consulta_ferr = tutor_ferramentas.consulta_do_tutor(req.capitulo, rascunho, req.resposta_aluno)
         ferramentas_sel = tutor_ferramentas.buscar_ferramentas_relevantes(consulta_ferr, max_itens=4)
         contexto_ferramentas = tutor_ferramentas.formatar_contexto_ferramentas(ferramentas_sel)
         trechos_usados = _enriquecer_trechos_com_caminho(trechos_iniciais)
