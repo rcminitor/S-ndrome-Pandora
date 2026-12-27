@@ -1019,6 +1019,36 @@ window.DADOS_TRADUCOES = {
    "original": "1Eq3PIE7ekknaqnSdtV_EziKX1fWjC7K0"
   },
   {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Alekseev e Bobe 2019 - GaborNet",
+   "traducao": "11_d6HuDY9JVOAesabtddG3P6wyDC-99Y",
+   "original": "15hgsbmE8N8IjtOOxllpjk5-R9y115wel"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Zhang 2025 - FreqDINO",
+   "traducao": "1uj-SE6vjzu17D_8djPm_SlUdB-Sttx6G",
+   "original": "1CKuy3T-eVJ4HS9mI3aZDX2DV4FRP8t2U"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Milletari 2016 - V-Net (perda Dice)",
+   "traducao": "1jNTZ2pR2fu_EWvEfQjkE7GfOEcNkVqFv",
+   "original": "1G0KdLnWaQZegPIQZaCqvpFe6dFkJfpX8"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Zhang 2018 - ResUNet",
+   "traducao": "16aGqrZAfxeiuhyDCLSIUlxYOFv0OmdtU",
+   "original": "1xEOzArfCZi1A8BEHGG5n1l9Wm4YMg57t"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Chen 2021 - TransUNet",
+   "traducao": "1i3Pc74LiH6NnZ8QcaeNxvrPVSnh0_lIp",
+   "original": "1rDIw16pqolKB_DhnKy8OQh33WMwYHhr6"
+  },
+  {
    "pasta": "PDF/Síndrome CIF",
    "nome": "N100_Hawkins_Thesis_Stress_enrichment_shelter_cats",
    "traducao": "1RjImM_ODxFvQYT87imVhQC_B4tspUe9I"
