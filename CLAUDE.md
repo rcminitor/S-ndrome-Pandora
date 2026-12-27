@@ -119,7 +119,7 @@ O site tem estas abas (em ordem):
 
 Abas removidas (não recriar): Guia, Roteiro, Núcleos, Leitura. Registro e PDFs continuam no HTML (o Registro alimenta o Painel). Os cartões "Revisão espaçada" e "Acesso rápido" da aba Estudo foram arquivados em 27/12/2026 (código em `estudo_agentes.js`, sem exibir; não recriar).
 
-**Leitura fica dentro do Estudo (pedido do Romulo, 18/12/2026).** O guia de leitura (`leitura.js`) é o botão "Guia de leitura" da aba Estudo (`tab-agentes`); `#tab-leitura` redireciona para lá. **Uma leitura por vez (pedido do Romulo, 27/12/2026).** O Ajudante do Tutor é a primeira tela: sugere o que estudar primeiro e o Romulo escolhe. As demais telas do Estudo mostram só a leitura ativa; tela nova no Estudo segue a mesma regra. O grupo A–D é só orientação. Quem marca o que leu é ele: não li / li uma parte (páginas) / li inteiro, gravado na nota da fonte no cofre por `/api/leitura/marcar`. O painel não copia PDFs para `1_Para_ler` nem move para `2_Lido`.
+**Estudo é uma tela só (pedido do Romulo, 27/12/2026).** Sem telas paralelas nem menus: o artigo da vez, os passos 1 a 5 (resumo da IA, PDF, teste, anotação, Tutor) e a fila numerada "O que ler" com todos os artigos. O que não for usado é apagado, não escondido. A ordem vem de `dados_leitura.js` (`estudo_foco.js`).
 
 ---
 

@@ -38,12 +38,6 @@ class Navegacao(unittest.TestCase):
         irPara('leitura-card-51'); assert.deepEqual(ativas(), ['tab-agentes']); assert.equal(rolou, 1);
         """)
 
-    def test_guia_trata_o_link_do_cartao_sem_mudar_o_endereco(self):
-        guia = (RAIZ / "leitura.js").read_text(encoding="utf-8")
-        self.assertIn("""closest('a[href^="#leitura-card-"]')""", guia)
-        self.assertIn("function irParaCartao(id)", guia)
-
-
 class Cronograma(unittest.TestCase):
     BASE = """
     const diaLocal = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -254,10 +248,9 @@ class ComputadorDesatualizado(unittest.TestCase):
 
 class CargaDaPagina(unittest.TestCase):
     def test_estudo_so_desenha_quando_e_aberto(self):
-        for arquivo in ("leitura.js", "leitura_comentada.js"):
-            texto = (RAIZ / arquivo).read_text(encoding="utf-8")
-            self.assertIn("if (!desenhado) { desenhado = true;", texto, arquivo)
-            self.assertIn("pandora:estudo-ver", texto, arquivo)
+        texto = (RAIZ / "leitura_comentada.js").read_text(encoding="utf-8")
+        self.assertIn("if (!desenhado) { desenhado = true;", texto)
+        self.assertIn("addEventListener('toggle'", texto)
 
     def test_todo_script_e_estilo_da_pagina_existe_e_tem_versao(self):
         html = (RAIZ / "index.html").read_text(encoding="utf-8")

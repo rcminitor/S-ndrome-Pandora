@@ -210,7 +210,8 @@
     if (modo !== 'perguntas') return;
     if (!desenhado) { desenhado = true; iniciar(); }
   }
-  document.addEventListener('pandora:estudo-ver', (e) => aoAbrir(e.detail));
+  const secao = box.closest('details');                 // passo 3 da tela de estudo
+  secao?.addEventListener('toggle', () => { if (secao.open) aoAbrir('perguntas'); });
   document.addEventListener('pandora:foco', () => {
     if (!pronto) return;
     sabidas = 0;

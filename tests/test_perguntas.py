@@ -35,10 +35,10 @@ class PerguntasAutomaticas(unittest.TestCase):
     def test_esta_ligado_na_aba_estudo(self):
         html = (RAIZ / "index.html").read_text(encoding="utf-8")
         estudo = (RAIZ / "estudo_agentes.js").read_text(encoding="utf-8")
-        self.assertIn('data-estudo-ver="perguntas"', html)
+        self.assertIn('id="secPerguntas"', html)      # passo 3 da tela de estudo
         self.assertIn('id="perguntasConteudo"', html)
         self.assertIn('src="perguntas.js?v=', html)
-        self.assertIn("estudoPerguntas", estudo)
+        self.assertIn("secPerguntas", estudo)
 
 
 if __name__ == "__main__":

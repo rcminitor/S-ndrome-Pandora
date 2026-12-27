@@ -111,20 +111,17 @@ class InterfacePainel(unittest.TestCase):
     def test_estudo_inclui_ajudante_do_tutor_com_pdf_proposta_e_comentarios(self):
         ajudante = (RAIZ / "ajudante_tutor.js").read_text(encoding="utf-8")
         estudo = (RAIZ / "estudo_agentes.js").read_text(encoding="utf-8")
-        self.assertIn('data-estudo-ver="ajudante"', self.html)
         self.assertIn('id="estudoAjudante"', self.html)
         self.assertIn('id="ajudanteConteudo"', self.html)
         self.assertIn('src="ajudante_tutor.js', self.html)
         self.assertIn("window.pandoraAbrirAjudante", estudo)
         self.assertIn("window.PANDORA_ACERVO", ajudante)
-        self.assertIn("/estudo/ajudante", ajudante)
-        self.assertIn("Proposta de estudo", ajudante)
         self.assertIn("Comentários sobre o artigo", ajudante)
         self.assertIn("Leitura do PDF", ajudante)
 
     def test_telas_do_estudo_escondidas_nao_ocupam_espaco(self):
         css = (RAIZ / "painel.css").read_text(encoding="utf-8")
-        for tela in ("estudoPainel", "estudoAjudante", "estudoFerramentas"):
+        for tela in ("estudoAjudante",):
             self.assertIn(f"#{tela}[hidden]", css)
 
     def test_registro_de_leituras_fica_em_metas_com_janela_propria(self):

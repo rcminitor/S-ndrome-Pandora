@@ -195,8 +195,8 @@ class OrigemPainelIA(unittest.TestCase):
 
     def test_consulta_previa_do_navegador(self):
         pedido = {"Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "content-type"}
-        self.assertEqual(self.c.options("/estudo/ajudante", headers={**SITE, **pedido}).status_code, 200)
-        self.assertEqual(self.c.options("/estudo/ajudante", headers={**ESTRANHO, **pedido}).status_code, 400)
+        self.assertEqual(self.c.options("/estudar", headers={**SITE, **pedido}).status_code, 200)
+        self.assertEqual(self.c.options("/estudar", headers={**ESTRANHO, **pedido}).status_code, 400)
 
     def test_dominio_alheio_apontado_para_o_pc_nao_le(self):
         self.assertEqual(self.c.get("/tese/regras", headers={"Host": "site-qualquer.example"}).status_code, 400)

@@ -81,24 +81,9 @@ class TestTutorFerramentas(unittest.TestCase):
             self.assertNotEqual(ids[0], "perplexity", pergunta)
 
     def test_scite_e_biorender_fora_do_tutor(self):
-        for arq in ("ferramentas_guia.js", "painel_ia/tutor_ferramentas.py", "painel_ia/tutor_guia.py",
+        for arq in ("painel_ia/tutor_ferramentas.py", "painel_ia/tutor_guia.py",
                     "painel_ia/static/index.html", "painel_ia/static/verificar.js"):
             self.assertNotRegex((RAIZ / arq).read_text(encoding="utf-8"), r"(?i)\b(scite|biorender)\b", arq)
-
-    def test_guia_do_site_tem_as_mesmas_partes_do_tutor(self):
-        guia = (RAIZ / "ferramentas_guia.js").read_text(encoding="utf-8")
-        for p in tf.PARTES_TESE:
-            self.assertIn(p["rotulo"], guia)
-            self.assertIn(p["funcao"], guia)
-
-    def test_guia_mostra_os_cartoes_na_ordem_das_etapas(self):
-        guia = (RAIZ / "ferramentas_guia.js").read_text(encoding="utf-8")
-        fluxo, resto = guia.split("const FERRAMENTAS = [")
-        ordem = re.findall(r"num: (\d+), id: '(\w+)'", fluxo)
-        passo = {etapa: int(num) for num, etapa in ordem}
-        cartoes = [passo[e] for e in re.findall(r"^      etapa: '(\w+)'", resto, re.M)]
-        self.assertEqual(cartoes, sorted(cartoes))
-        self.assertEqual(set(cartoes), set(passo.values()))
 
     def test_prompt_modo_ferramentas_e_protecao_autoria(self):
         ferr = tf.buscar_ferramentas_relevantes("Mendeley e Overleaf")
@@ -133,22 +118,6 @@ class TestTutorFerramentas(unittest.TestCase):
         ts.registrar_turno(db, s["id"], "ferramentas", "Como usar o Mendeley?", "", "Passo 1...", "qwen3:14b")
         carregada = ts.obter_sessao(db, s["id"])
         self.assertEqual(carregada["turnos"][0]["modo"], "ferramentas")
-
-    def test_interface_painel_e_tutor_ligados_ao_guia_de_ferramentas(self):
-        html = (RAIZ / "index.html").read_text(encoding="utf-8")
-        estudo = (RAIZ / "estudo_agentes.js").read_text(encoding="utf-8")
-        guia = (RAIZ / "ferramentas_guia.js").read_text(encoding="utf-8")
-        tutor_html = (RAIZ / "painel_ia" / "static" / "index.html").read_text(encoding="utf-8")
-
-        self.assertIn('data-estudo-ver="ferramentas"', html)
-        self.assertIn('id="estudoFerramentas"', html)
-        self.assertIn('id="ferramentasConteudo"', html)
-        self.assertIn('src="ferramentas_guia.js', html)
-        self.assertIn("window.pandoraAbrirFerramentas", estudo)
-        self.assertIn("?modo=ferramentas&pergunta=", guia)
-        self.assertIn('<option value="ferramentas">', tutor_html)
-        self.assertIn("aplicarParametrosUrl", tutor_html)
-
 
 if __name__ == "__main__":
     unittest.main()
