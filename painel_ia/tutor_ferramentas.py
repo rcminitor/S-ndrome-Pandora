@@ -85,13 +85,6 @@ ETAPAS_FLUXO: tuple[dict, ...] = (
 # Divisão por parte da tese, pedida pelo Romulo em 27/12/2026 (imagem de referência dele).
 PARTES_TESE: tuple[dict, ...] = (
     {
-        "parte": "Resumo",
-        "ferramentas": ["paperpal"],
-        "rotulo": "Paperpal",
-        "termos": ["resumo", "abstract"],
-        "funcao": "Revisar a linguagem depois que o texto estiver estável. Só correção, sem as funções que escrevem. A página oficial só confirma inglês (serve ao Abstract); para o resumo em português, use a skill revisao-portugues-abnt no Claude.",
-    },
-    {
         "parte": "Introdução",
         "ferramentas": ["perplexity"],
         "rotulo": "Perplexity",
@@ -113,6 +106,13 @@ PARTES_TESE: tuple[dict, ...] = (
         "funcao": "Achar métodos de estudos parecidos e montar tabela. Conferir cada célula no PDF.",
     },
     {
+        "parte": "Referências",
+        "ferramentas": ["zotero"],
+        "rotulo": "Zotero",
+        "termos": ["referencias"],
+        "funcao": "Organizar e formatar as referências.",
+    },
+    {
         "parte": "Resultados e análise",
         "ferramentas": ["claude"],
         "rotulo": "auditoria-de-citacoes (Claude)",
@@ -127,11 +127,11 @@ PARTES_TESE: tuple[dict, ...] = (
         "funcao": "Levantar objeções e perguntas para você responder. A interpretação dos resultados e o texto são seus.",
     },
     {
-        "parte": "Referências",
-        "ferramentas": ["zotero"],
-        "rotulo": "Zotero",
-        "termos": ["referencias"],
-        "funcao": "Organizar e formatar as referências.",
+        "parte": "Resumo",
+        "ferramentas": ["paperpal"],
+        "rotulo": "Paperpal",
+        "termos": ["resumo", "abstract"],
+        "funcao": "Revisar a linguagem depois que o texto estiver estável. Só correção, sem as funções que escrevem. A página oficial só confirma inglês (serve ao Abstract); para o resumo em português, use a skill revisao-portugues-abnt no Claude.",
     },
 )
 
