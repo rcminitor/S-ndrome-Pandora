@@ -182,6 +182,11 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/Artigo 3 US",
+  "nome": "Dosovitskiy 2021 - Vision Transformer",
+  "arquivo": "PDF/Artigo 3 US/Dosovitskiy 2021 - Vision Transformer.pdf"
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
   "nome": "Enabling Real-Time Point-of-Care Ultrasound Segmentation",
   "arquivo": "PDF/Artigo 3 US/Enabling Real-Time Point-of-Care Ultrasound Segmentation.pdf",
   "kb": 2337
@@ -263,6 +268,11 @@ window.DADOS_PDFS = [
   "nome": "Liu 2018 - Multi-level Wavelet-CNN",
   "arquivo": "PDF/Artigo 3 US/Liu 2018 - Multi-level Wavelet-CNN.pdf",
   "kb": 6032
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Liu 2021 - Swin Transformer",
+  "arquivo": "PDF/Artigo 3 US/Liu 2021 - Swin Transformer.pdf"
  },
  {
   "pasta": "PDF/Artigo 3 US",
@@ -449,6 +459,11 @@ window.DADOS_PDFS = [
   "nome": "Zhang e Liu 2023 - SAMed",
   "arquivo": "PDF/Artigo 3 US/Zhang e Liu 2023 - SAMed.pdf",
   "kb": 1580
+ },
+ {
+  "pasta": "PDF/Artigo 3 US",
+  "nome": "Zhou 2018 - UNet++",
+  "arquivo": "PDF/Artigo 3 US/Zhou 2018 - UNet++.pdf"
  },
  {
   "pasta": "PDF/Para conhecimento",
