@@ -1117,7 +1117,7 @@ window.DADOS_TRADUCOES = {
   {
    "pasta": "PDF/Artigo 3 US",
    "nome": "Khaledyan 2023 - WATUNet",
-   "traducao": "1CizYlvKCIEPPuAuRrMIBOQ4zuWp48QLa",
+   "traducao": "1FeDa6KLQdPv1yTh-9ybFq0WoBroRqyez",
    "original": "16Z-6yJaK5BQgnmUxbsM9KhVslnW8G429"
   },
   {
