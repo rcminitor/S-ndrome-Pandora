@@ -1133,6 +1133,12 @@ window.DADOS_TRADUCOES = {
    "original": "1cPwdN9gvpFHYZkI0lP6kk9TC1NRtNuGn"
   },
   {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Gao 2026 - UltraSeg (original, colonoscopia)",
+   "traducao": "1GT775tSVDpgsQ3EIne0LF53D8QNg9MZY",
+   "original": "1Vua-67MmWB5ULXvm2nmo5hd8d-xXHcAh"
+  },
+  {
    "pasta": "PDF/Síndrome CIF",
    "nome": "N100_Hawkins_Thesis_Stress_enrichment_shelter_cats",
    "traducao": "1RjImM_ODxFvQYT87imVhQC_B4tspUe9I"
