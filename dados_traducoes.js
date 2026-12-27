@@ -1097,6 +1097,12 @@ window.DADOS_TRADUCOES = {
    "original": "1lXf0jACcF6sIXr-Eg8eCkwPZAqL6Vc2T"
   },
   {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Xie 2021 - SegFormer",
+   "traducao": "1AUYIqi39BDH-Em8a5nJyD1lgk8Vdjzax",
+   "original": "1w3NjftSHhksgFgnM-z-B4nBiGnBJ8hQu"
+  },
+  {
    "pasta": "PDF/Síndrome CIF",
    "nome": "N100_Hawkins_Thesis_Stress_enrichment_shelter_cats",
    "traducao": "1RjImM_ODxFvQYT87imVhQC_B4tspUe9I"
