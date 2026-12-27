@@ -1051,7 +1051,7 @@ window.DADOS_TRADUCOES = {
   {
    "pasta": "PDF/Artigo 3 US",
    "nome": "Cao 2021 - Swin-Unet",
-   "traducao": "1_CyW38HCeCC9m-503SIIp3970RMCmjV4",
+   "traducao": "1yKzu3iv0wT2dhNFxrcx3hDk8k5XWzetO",
    "original": "1Xjsyr3c8PoyyGTO_kBAF_F34fxFz1RM0"
   },
   {
