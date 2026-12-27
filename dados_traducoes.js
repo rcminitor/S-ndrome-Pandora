@@ -1,7 +1,7 @@
 // Traduções dos artigos em inglês (PDFs no Google Drive do Romulo, pasta privada "Traduções").
 // Só nomes e IDs do Drive: o texto dos artigos NÃO vai para este repositório público.
 window.DADOS_TRADUCOES = {
- "atualizado": "2026-12-22",
+ "atualizado": "2026-12-27",
  "pasta_drive": "1jXB4PXN7M0-LNseSdmEzhNUQ7TXx8ltF",
  "glossario": "1nhdQw_dAPkws194DbKeEZsuEK8-L8Y6X",
  "itens": [
@@ -993,6 +993,30 @@ window.DADOS_TRADUCOES = {
    "pasta": "PDF/Artigo 3 US",
    "nome": "A foundational medical ultrasound segmentation model with",
    "traducao": "1IrZcHAfNPxq4EVzfPTfmNRgLge4VH_wg"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Ronneberger 2015 - U-Net",
+   "traducao": "1-CC0K8HZoFEbVeA9joxtG8T-AYE5Kqwu",
+   "original": "1VEMHPx_nbOhI2Uc9jnZi8eC-dGrX20B8"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Seth 2024 - U-WNO",
+   "traducao": "1PsTDvkamg298P12Jm6nO0WvpsW9J7HN0",
+   "original": "1DDlW0GZmpkv0m-_yNxlaSeTuAm-eBtyI"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Oktay 2018 - Attention U-Net",
+   "traducao": "1daWNrm7YOmY-eFzkCMJ0guj8rESJMPIj",
+   "original": "1aJKt0tbfuMBbn4dfachAgjqK1sDxSiws"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Akkus 2020 - Bexiga e detrusor em US",
+   "traducao": "1eChM9gxcaq5GXGOuNwiL02kRxF6IiXd8",
+   "original": "1Eq3PIE7ekknaqnSdtV_EziKX1fWjC7K0"
   },
   {
    "pasta": "PDF/Síndrome CIF",
