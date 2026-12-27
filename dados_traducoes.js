@@ -1049,6 +1049,30 @@ window.DADOS_TRADUCOES = {
    "original": "1rDIw16pqolKB_DhnKy8OQh33WMwYHhr6"
   },
   {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Cao 2021 - Swin-Unet",
+   "traducao": "1_CyW38HCeCC9m-503SIIp3970RMCmjV4",
+   "original": "1Xjsyr3c8PoyyGTO_kBAF_F34fxFz1RM0"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Lee 2014 - Deeply-Supervised Nets",
+   "traducao": "1WBJIKxD8ht-5Mdd1aAl2PFatxi2wYC5s",
+   "original": "1l6wlhlXoLucKccwZyAeEnS4b4uxeF8HV"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Lin 2017 - Focal Loss",
+   "traducao": "1RqK9sXiYeV_cM_W8I0wEButd_5SAJMGJ",
+   "original": "1_MLC7bNYJs7wISUz_S2NGO0DQ7nfycGT"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Liu 2018 - Multi-level Wavelet-CNN",
+   "traducao": "1SaXfkOWscD22umenROYB0isuR0FvEbkN",
+   "original": "1UwjveRLrQMDSI2C7JK8Cc0DEPccwHDcV"
+  },
+  {
    "pasta": "PDF/Síndrome CIF",
    "nome": "N100_Hawkins_Thesis_Stress_enrichment_shelter_cats",
    "traducao": "1RjImM_ODxFvQYT87imVhQC_B4tspUe9I"
