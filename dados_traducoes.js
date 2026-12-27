@@ -1,7 +1,7 @@
 // Traduções dos artigos em inglês (PDFs no Google Drive do Romulo, pasta privada "Traduções").
 // Só nomes e IDs do Drive: o texto dos artigos NÃO vai para este repositório público.
 window.DADOS_TRADUCOES = {
- "atualizado": "2026-12-22",
+ "atualizado": "2026-12-27",
  "pasta_drive": "1jXB4PXN7M0-LNseSdmEzhNUQ7TXx8ltF",
  "glossario": "1nhdQw_dAPkws194DbKeEZsuEK8-L8Y6X",
  "itens": [
@@ -993,6 +993,165 @@ window.DADOS_TRADUCOES = {
    "pasta": "PDF/Artigo 3 US",
    "nome": "A foundational medical ultrasound segmentation model with",
    "traducao": "1IrZcHAfNPxq4EVzfPTfmNRgLge4VH_wg"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Ronneberger 2015 - U-Net",
+   "traducao": "1-CC0K8HZoFEbVeA9joxtG8T-AYE5Kqwu",
+   "original": "1VEMHPx_nbOhI2Uc9jnZi8eC-dGrX20B8"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Seth 2024 - U-WNO",
+   "traducao": "1PsTDvkamg298P12Jm6nO0WvpsW9J7HN0",
+   "original": "1DDlW0GZmpkv0m-_yNxlaSeTuAm-eBtyI"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Oktay 2018 - Attention U-Net",
+   "traducao": "1daWNrm7YOmY-eFzkCMJ0guj8rESJMPIj",
+   "original": "1aJKt0tbfuMBbn4dfachAgjqK1sDxSiws"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Akkus 2020 - Bexiga e detrusor em US",
+   "traducao": "1eChM9gxcaq5GXGOuNwiL02kRxF6IiXd8",
+   "original": "1Eq3PIE7ekknaqnSdtV_EziKX1fWjC7K0"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Alekseev e Bobe 2019 - GaborNet",
+   "traducao": "11_d6HuDY9JVOAesabtddG3P6wyDC-99Y",
+   "original": "15hgsbmE8N8IjtOOxllpjk5-R9y115wel"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Zhang 2025 - FreqDINO",
+   "traducao": "1uj-SE6vjzu17D_8djPm_SlUdB-Sttx6G",
+   "original": "1CKuy3T-eVJ4HS9mI3aZDX2DV4FRP8t2U"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Milletari 2016 - V-Net (perda Dice)",
+   "traducao": "1jNTZ2pR2fu_EWvEfQjkE7GfOEcNkVqFv",
+   "original": "1G0KdLnWaQZegPIQZaCqvpFe6dFkJfpX8"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Zhang 2018 - ResUNet",
+   "traducao": "16aGqrZAfxeiuhyDCLSIUlxYOFv0OmdtU",
+   "original": "1xEOzArfCZi1A8BEHGG5n1l9Wm4YMg57t"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Chen 2021 - TransUNet",
+   "traducao": "1i3Pc74LiH6NnZ8QcaeNxvrPVSnh0_lIp",
+   "original": "1rDIw16pqolKB_DhnKy8OQh33WMwYHhr6"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Cao 2021 - Swin-Unet",
+   "traducao": "1yKzu3iv0wT2dhNFxrcx3hDk8k5XWzetO",
+   "original": "1Xjsyr3c8PoyyGTO_kBAF_F34fxFz1RM0"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Lee 2014 - Deeply-Supervised Nets",
+   "traducao": "1WBJIKxD8ht-5Mdd1aAl2PFatxi2wYC5s",
+   "original": "1l6wlhlXoLucKccwZyAeEnS4b4uxeF8HV"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Lin 2017 - Focal Loss",
+   "traducao": "1puI_tkRvQsQzK4JL3tN71TWrMq6hJXKj",
+   "original": "1_MLC7bNYJs7wISUz_S2NGO0DQ7nfycGT"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Liu 2018 - Multi-level Wavelet-CNN",
+   "traducao": "1jN9C6l8HoeYGvGKVP82Ppeey2aHG-EVv",
+   "original": "1UwjveRLrQMDSI2C7JK8Cc0DEPccwHDcV"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Chen 2018 - DeepLabV3+",
+   "traducao": "1m0LbbJnd8vlvFomc7R_mrD0fohYnnn9M",
+   "original": "1kVY7fvScUVezMH9nj1vyg7x-mdNy39G7"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Luan 2017 - Gabor Convolutional Networks",
+   "traducao": "1NBf4hnV17qxe1vV5IGBz2ZrArIEyPkGe",
+   "original": "1Y6OuyLN1OBpXKJjoBI897BN_ofRQ2SQB"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Ruan 2024 - VM-UNet",
+   "traducao": "1jfSXlcP88ypOCocknNNF974EK-VHJ0aT",
+   "original": "1-Obd4Dk4cv-SF98d1n4mnoE0Ioo8uOrr"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Zhang e Liu 2023 - SAMed",
+   "traducao": "156fdTn5sRax23QGG-GVA9ErqaQX2lKaV",
+   "original": "1lXf0jACcF6sIXr-Eg8eCkwPZAqL6Vc2T"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Xie 2021 - SegFormer",
+   "traducao": "1iF79LILxrNRbGW9hCcIqyV1GgqSLzpXn",
+   "original": "1w3NjftSHhksgFgnM-z-B4nBiGnBJ8hQu"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Xue 2019 - Signed Distance Maps",
+   "traducao": "1dlUURPOVuYFI9RPdjSx8UQmG1De0p-lv",
+   "original": "1DNLnuEEseM7mk5M7sDuZLRc7ZKgaEZ0x"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Ueng 2014 - Filtro de US por estrutura",
+   "traducao": "15LpE972qKaSy9wHREKKDzTJVzVLMo_4y",
+   "original": "1CpV-M-hLntob2Vn253TbDGbq3x_-kyb1"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Khaledyan 2023 - WATUNet",
+   "traducao": "1FeDa6KLQdPv1yTh-9ybFq0WoBroRqyez",
+   "original": "16Z-6yJaK5BQgnmUxbsM9KhVslnW8G429"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Liu 2024 - VMamba",
+   "traducao": "1mJ5n1phvQ6G6SuWxnw5ztLjsR5pnGCUW",
+   "original": "1_DbE_HlHHngqOvJWLU1b72lrRQEsioz_"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Ma 2024 - MedSAM (versão arXiv)",
+   "traducao": "10wBjGDIH19kAoKhwFoE59JzdQ6ui6RG-",
+   "original": "1cPwdN9gvpFHYZkI0lP6kk9TC1NRtNuGn"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Gao 2026 - UltraSeg (original, colonoscopia)",
+   "traducao": "1GT775tSVDpgsQ3EIne0LF53D8QNg9MZY",
+   "original": "1Vua-67MmWB5ULXvm2nmo5hd8d-xXHcAh"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Meyer 2024 - UltraSam",
+   "traducao": "1gv2DLOirlrl61R6gm-tzu-EMtPT814m8"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Ma 2024 - U-Mamba",
+   "traducao": "1DPR65oFnB-Cxd-lySQCOTAp5q9hFFEet"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Isensee 2021 - nnU-Net (versão arXiv)",
+   "traducao": "1A8TFgj7JMYaPnSa9-zex8XV-VsUEhll_"
   },
   {
    "pasta": "PDF/Síndrome CIF",
