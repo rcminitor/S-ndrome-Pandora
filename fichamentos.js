@@ -29,6 +29,8 @@
     return '<pre style="white-space:pre-wrap">' + esc(md) + '</pre>';
   }
 
+  window.pandoraMdHtml = renderHtml;   // as perguntas automáticas mostram a resposta do mesmo jeito
+
   // Obter lista consolidada (cofre + localStorage)
   function getConsolidatedFichamentos() {
     const ativos = codigosNoAcervo();

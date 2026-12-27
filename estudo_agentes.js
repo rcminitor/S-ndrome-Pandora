@@ -341,15 +341,17 @@
   setInterval(() => { if (!ligado && visivel()) conectar(); }, 10000);
   aoAbrir();
 
-  // Estudo mostra o painel do PC, o guia de leitura, o Ajudante do Tutor, a leitura comentada ou o guia de ferramentas.
+  // Estudo mostra o painel do PC, as perguntas automáticas, o guia de leitura, o Ajudante do Tutor, a leitura comentada ou o guia de ferramentas.
   // O registro de leituras fica em Metas, numa janela própria, para não atrapalhar o estudo.
   function ver(qual) {
-    const modo = ['guia', 'ajudante', 'comentada', 'ferramentas'].includes(qual) ? qual : 'painel';
+    const modo = ['perguntas', 'guia', 'ajudante', 'comentada', 'ferramentas'].includes(qual) ? qual : 'painel';
+    const elPerguntas = document.getElementById('estudoPerguntas');
     const elGuia = document.getElementById('estudoGuia');
     const elAjudante = document.getElementById('estudoAjudante');
     const elComentada = document.getElementById('estudoComentada');
     const elFerramentas = document.getElementById('estudoFerramentas');
     const elPainel = document.getElementById('estudoPainel');
+    if (elPerguntas) elPerguntas.hidden = modo !== 'perguntas';
     if (elGuia) elGuia.hidden = modo !== 'guia';
     if (elAjudante) elAjudante.hidden = modo !== 'ajudante';
     if (elComentada) elComentada.hidden = modo !== 'comentada';

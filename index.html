@@ -560,10 +560,11 @@
     <div class="tab-pane" id="tab-agentes" role="tabpanel">
       <div class="pn-toolbar"><div>
         <h3 class="card-title pn-m0">Estudo com agentes</h3>
-        <p class="pn-muted">Painel de estudo · Guia de leitura · Ajudante do Tutor · Leitura comentada (IA) · Ferramentas de apoio.</p>
+        <p class="pn-muted">Painel de estudo · Perguntas automáticas · Guia de leitura · Ajudante do Tutor · Leitura comentada (IA) · Ferramentas de apoio.</p>
       </div>
       <div class="pn-actions pn-wrap" role="group" aria-label="O que mostrar no Estudo">
         <button class="pn-btn pn-btn-primary" type="button" data-estudo-ver="painel" aria-pressed="true">Painel de estudo</button>
+        <button class="pn-btn" type="button" data-estudo-ver="perguntas" aria-pressed="false">Perguntas automáticas</button>
         <button class="pn-btn" type="button" data-estudo-ver="guia" aria-pressed="false">Guia de leitura <span class="tab-badge" id="leituraCount">0</span></button>
         <button class="pn-btn" type="button" data-estudo-ver="ajudante" aria-pressed="false">Ajudante do Tutor (PDF) <span class="tab-badge" id="ajudanteCount">0</span></button>
         <button class="pn-btn" type="button" data-estudo-ver="comentada" aria-pressed="false">Leitura comentada (IA) <span class="tab-badge" id="comentadaCount">0</span></button>
@@ -596,6 +597,10 @@
       <!-- Guia prático de ferramentas de apoio (como e quando usar) — ferramentas_guia.js -->
       <div id="estudoFerramentas" hidden>
         <div id="ferramentasConteudo"></div>
+      </div>
+      <!-- Perguntas automáticas a partir dos fichamentos, só com botões — perguntas.js -->
+      <div id="estudoPerguntas" hidden>
+        <div id="perguntasConteudo"></div>
       </div>
       <div id="estudoPainel">
       <div id="agIaLocal"></div>
@@ -1031,9 +1036,10 @@
   <script src="painel.js?v=20261226d"></script>
   <script src="estadoarte.js?v=20261213a"></script>
   <script src="leitura.js?v=20261226c" defer></script>
-  <script src="fichamentos.js?v=20261226e" defer></script>
+  <script src="fichamentos.js?v=20261227a" defer></script>
   <script src="dados_releituras.js?v=20261224a"></script>
-  <script src="estudo_agentes.js?v=20261226e" defer></script>
+  <script src="estudo_agentes.js?v=20261227a" defer></script>
+  <script src="perguntas.js?v=20261227a" defer></script>
   <script src="ajudante_tutor.js?v=20261226e" defer></script>
   <script src="ferramentas_guia.js?v=20261226a" defer></script>
   <script src="dados_leitura_comentada.js?v=ab36fb7d06"></script>
