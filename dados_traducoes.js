@@ -1139,6 +1139,11 @@ window.DADOS_TRADUCOES = {
    "original": "1Vua-67MmWB5ULXvm2nmo5hd8d-xXHcAh"
   },
   {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Meyer 2024 - UltraSam",
+   "traducao": "1gv2DLOirlrl61R6gm-tzu-EMtPT814m8"
+  },
+  {
    "pasta": "PDF/Síndrome CIF",
    "nome": "N100_Hawkins_Thesis_Stress_enrichment_shelter_cats",
    "traducao": "1RjImM_ODxFvQYT87imVhQC_B4tspUe9I"
