@@ -1063,7 +1063,7 @@ window.DADOS_TRADUCOES = {
   {
    "pasta": "PDF/Artigo 3 US",
    "nome": "Lin 2017 - Focal Loss",
-   "traducao": "1RqK9sXiYeV_cM_W8I0wEButd_5SAJMGJ",
+   "traducao": "1puI_tkRvQsQzK4JL3tN71TWrMq6hJXKj",
    "original": "1_MLC7bNYJs7wISUz_S2NGO0DQ7nfycGT"
   },
   {
