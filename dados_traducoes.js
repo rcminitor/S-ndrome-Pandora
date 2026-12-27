@@ -1144,6 +1144,11 @@ window.DADOS_TRADUCOES = {
    "traducao": "1gv2DLOirlrl61R6gm-tzu-EMtPT814m8"
   },
   {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Ma 2024 - U-Mamba",
+   "traducao": "1DPR65oFnB-Cxd-lySQCOTAp5q9hFFEet"
+  },
+  {
    "pasta": "PDF/Síndrome CIF",
    "nome": "N100_Hawkins_Thesis_Stress_enrichment_shelter_cats",
    "traducao": "1RjImM_ODxFvQYT87imVhQC_B4tspUe9I"
