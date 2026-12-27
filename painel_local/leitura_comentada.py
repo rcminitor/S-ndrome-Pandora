@@ -9,7 +9,8 @@ página, como usar e onde usar (destino Q/A1/A2/A3 e seção). Este módulo:
 
 É material de preparação: nenhum campo traz texto da qualificação, da tese ou dos artigos.
 O guia de leitura (leitura_guiada.py, dados_leitura.js) não é tocado; daqui só se lê dele o
-grupo, o arquivo e o número de páginas de cada PDF.
+grupo, o arquivo e o número de páginas de cada PDF. Artigo que entrou no acervo depois do guia
+sai sem grupo, com arquivo, autor e ano tirados do inventário (dados_inventario.js).
 """
 from __future__ import annotations
 
@@ -27,6 +28,9 @@ PASTA = Path("Leitura") / "Leitura comentada IA"
 DESTINOS = {"Q", "A1", "A2", "A3"}
 SECOES = ["Introdução", "Revisão de literatura", "Metodologia", "Resultados", "Discussão", "Conclusão"]
 RELEVANCIAS = {"alta", "média", "baixa"}
+# Nomes que a leitura feita na nuvem (N150–N176) usou para as mesmas seções.
+SINONIMOS_SECAO = {"Método": "Metodologia", "Métodos": "Metodologia",
+                   "Fundamentação": "Revisão de literatura", "Trabalhos relacionados": "Revisão de literatura"}
 LISTAS = ("pontos_principais", "como_usar", "onde_usar", "cuidados", "dialoga_com",
           "divergencias_fichamento", "nao_confirmado")
 DESTINO_NOME = {"Q": "Qualificação", "A1": "Artigo 1", "A2": "Artigo 2", "A3": "Artigo 3"}
@@ -80,7 +84,28 @@ def validar(item: dict, guia: dict | None) -> list[str]:
     return erros
 
 
-def ler_comentarios(cofre_dir: Path, guia: dict) -> tuple[list[dict], list[str]]:
+def fora_do_guia(inventario: Path) -> dict[str, dict]:
+    """Fichas do inventário com PDF, por código: reserva para o que o guia ainda não lista."""
+    if not inventario.exists():
+        return {}
+    texto = inventario.read_text(encoding="utf-8")
+    registros = json.loads(texto[texto.index("["): texto.rindex("]") + 1])
+    return {str(r.get("codigo")): {"arquivo": r["arquivo"], "ano": r.get("ano", "")}
+            for r in registros if r.get("arquivo")}
+
+
+def normalizar(item: dict) -> None:
+    """Acerta nomes de seção e relevância seguida de justificativa (que vai para as observações)."""
+    for uso in item.get("onde_usar") or []:
+        if isinstance(uso, dict) and uso.get("secao") in SINONIMOS_SECAO:
+            uso["secao"] = SINONIMOS_SECAO[uso["secao"]]
+    nivel, virgula, motivo = str(item.get("relevancia", "")).partition(", ")
+    if virgula and nivel in RELEVANCIAS:
+        item["relevancia"] = nivel
+        item["observacoes"] = f"{item.get('observacoes', '')} Relevância {nivel}: {motivo}.".strip()
+
+
+def ler_comentarios(cofre_dir: Path, guia: dict, reserva: dict | None = None) -> tuple[list[dict], list[str]]:
     """(itens válidos, avisos). Itens com problema ficam fora do site e entram nos avisos."""
     pasta = Path(cofre_dir) / PASTA
     por_codigo = {str(p.get("codigo")): p for p in guia.get("pdfs", [])}
@@ -91,10 +116,15 @@ def ler_comentarios(cofre_dir: Path, guia: dict) -> tuple[list[dict], list[str]]
         except (OSError, json.JSONDecodeError) as exc:
             avisos.append(f"{arq.name}: JSON ilegível ({exc})")
             continue
-        g = por_codigo.get(str(item.get("codigo", "")))
+        codigo = str(item.get("codigo", ""))
+        g = por_codigo.get(codigo)
+        if g is None and codigo in (reserva or {}):
+            autor = re.sub(r"\s*\(\d{4}\w?\)\s*$", "", str(item.get("referencia_curta", "")))
+            g = {**reserva[codigo], "autor": autor}
         if g is None:
-            avisos.append(f"{arq.name}: código {item.get('codigo')!r} não está no guia de leitura")
+            avisos.append(f"{arq.name}: código {item.get('codigo')!r} não está no guia de leitura nem no inventário")
             continue
+        normalizar(item)
         erros = validar(item, g)
         if erros:
             avisos.append(f"{arq.name}: " + "; ".join(erros))
@@ -121,7 +151,7 @@ def nota_md(item: dict) -> str:
         "---", "tags: [leitura/comentada-ia]", f'codigo: "{item["codigo"]}"', "---", "",
         f"# Leitura comentada pela IA — {item['referencia_curta']}", "",
         f"**{item['titulo']}**", "",
-        f"Grupo {item.get('grupo', '')} · relevância {item['relevancia']} · {item.get('tipo_estudo', '')} · "
+        f"{'Grupo ' + item['grupo'] if item.get('grupo') else 'Fora do guia'} · relevância {item['relevancia']} · {item.get('tipo_estudo', '')} · "
         f"{item.get('paginas_pdf', '')} páginas · {item.get('mapa_paginas', '')}", "",
         "> [!info] Preparação, não texto da tese",
         "> Leitura feita pela IA. Antes de citar, confira no PDF. Os exemplos descrevem o uso; o texto é do Romulo.",
@@ -171,7 +201,8 @@ class LeituraComentada:
         if not self.cofre_dir or not (Path(self.cofre_dir) / PASTA).exists():
             return
         guia = _carregar_js(self.raiz / "dados_leitura.js")
-        itens, self.avisos = ler_comentarios(Path(self.cofre_dir), guia)
+        itens, self.avisos = ler_comentarios(
+            Path(self.cofre_dir), guia, fora_do_guia(self.raiz / "dados_inventario.js"))
         pasta = Path(self.cofre_dir) / PASTA
         for item in itens:
             nome = re.sub(r"[^\w-]", "_", str(item["codigo"])) + ".md"
@@ -181,7 +212,8 @@ class LeituraComentada:
                 alvo.write_text(novo, encoding="utf-8")
         dados = {
             "atualizado": datetime.now().strftime("%Y-%m-%dT%H:%M"),
-            "total_acervo": len(guia.get("pdfs", [])),
+            "total_acervo": len({str(p.get("codigo")) for p in guia.get("pdfs", [])}
+                                | {str(i["codigo"]) for i in itens}),
             "secoes": SECOES,
             "itens": itens,
         }

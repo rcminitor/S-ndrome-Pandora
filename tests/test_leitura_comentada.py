@@ -57,6 +57,28 @@ class TestLeituraComentada(unittest.TestCase):
             self.assertIn("Preparação, não texto da tese", nota)
             self.assertIn("(p. 1 do PDF)", nota)
 
+    def test_artigo_fora_do_guia_sai_sem_grupo_com_dados_do_inventario(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pasta = Path(tmp) / lc.PASTA
+            pasta.mkdir(parents=True)
+            item = _item(codigo="N9", referencia_curta="Silva e Souza (2020)", paginas_pdf=5)
+            (pasta / "N9.json").write_text(json.dumps(item, ensure_ascii=False), encoding="utf-8")
+            inventario = Path(tmp) / "dados_inventario.js"
+            inventario.write_text('window.DADOS_INVENTARIO = [{"codigo": "N9", "arquivo": "PDF/y.pdf", '
+                                  '"ano": "2020", "grupo": "Rede de comparação"}];', encoding="utf-8")
+            itens, avisos = lc.ler_comentarios(Path(tmp), GUIA, lc.fora_do_guia(inventario))
+            self.assertEqual(avisos, [])
+            self.assertEqual((itens[0]["grupo"], itens[0]["arquivo"], itens[0]["autor"], itens[0]["ano"]),
+                             ("", "PDF/y.pdf", "Silva e Souza", "2020"))
+            self.assertIn("Fora do guia", lc.nota_md(itens[0]))
+
+    def test_normaliza_secao_e_relevancia_com_justificativa(self):
+        item = _item(relevancia="alta, como trabalho próximo", onde_usar=[{"destino": "A3", "secao": "Métodos"}])
+        lc.normalizar(item)
+        self.assertEqual(lc.validar(item, GUIA["pdfs"][0]), [])
+        self.assertEqual((item["relevancia"], item["onde_usar"][0]["secao"]), ("alta", "Metodologia"))
+        self.assertIn("como trabalho próximo", item["observacoes"])
+
     def test_releituras_ligadas_ao_acervo_com_paginas_validas(self):
         comentada = {str(i["codigo"]): i for i in lc._carregar_js(RAIZ / "dados_leitura_comentada.js")["itens"]}
         itens = lc._carregar_js(RAIZ / "dados_releituras.js")["itens"]

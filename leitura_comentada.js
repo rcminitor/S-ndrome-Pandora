@@ -97,7 +97,7 @@
           <span class="leitura-codigo">${esc(item.codigo)}</span>
           <span class="lc-ref"><strong>${esc(item.referencia_curta)}</strong> — ${esc(item.titulo)}</span>
           <span class="leitura-meta-pill lc-rel lc-rel-${esc(norm(item.relevancia))}">relevância ${esc(item.relevancia)}</span>
-          <span class="leitura-meta-pill">grupo ${esc(item.grupo)}</span>
+          <span class="leitura-meta-pill">${item.grupo ? `grupo ${esc(item.grupo)}` : 'fora do guia'}</span>
           ${item.lido_por_ia ? `<span class="leitura-meta-pill" title="${esc(item.lido_por_ia.agente || '')}">lido por IA em ${esc(dataBR(item.lido_por_ia.data))}</span>` : ''}
           ${RELEITURAS.has(String(item.codigo)) ? `<span class="leitura-meta-pill">relido por IA em ${esc(dataBR(RELEITURAS.get(String(item.codigo)).data))}</span>` : ''}
         </summary>

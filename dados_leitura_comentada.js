@@ -1,7 +1,7 @@
 // Gerado pelo Painel de Estudo (painel_local/leitura_comentada.py) a partir de Leitura\Leitura comentada IA\ do cofre.
 window.DADOS_LEITURA_COMENTADA = {
- "atualizado": "2026-12-24T07:45",
- "total_acervo": 195,
+ "atualizado": "2026-12-27T15:20",
+ "total_acervo": 222,
  "secoes": [
   "Introdução",
   "Revisão de literatura",
@@ -10515,7 +10515,7 @@ window.DADOS_LEITURA_COMENTADA = {
    "dialoga_com": [
     "M4 (Rubin, 1976) — marginalização de dados ausentes e variáveis latentes, necessária para manter a log-posterior diferenciável exigida pelo NUTS (p. 28).",
     "M5 (Stephens, 2000) — identificabilidade e label switching em modelos de mistura/classes latentes, complementando o desenho bayesiano da LCA no A1.",
-    "M9 e M10 (diagnósticos de convergência MCMC, como R-hat e ESS multi-cadeia, ex. Vehtari et al.) — suprem a ausência de critérios formais de convergência entre cadeias em M7."
+    "M10 (diagnósticos de convergência MCMC, como R-hat e ESS multi-cadeia, ex. Vehtari et al.) — supre a ausência de critérios formais de convergência entre cadeias em M7."
    ],
    "divergencias_fichamento": [
     "Erro de atribuição na Tabela de Resultados (Seção 4 do fichamento): o fichamento afirma que \"Com alvo δ = 0,65 para HMC, ε̄ converge em algumas centenas de iterações, exceto na volatilidade estocástica, que demora mais (pp. 22–23)\". No PDF (p. 23, Seção 4.2 e legenda da Fig. 4), esse resultado é especificamente para NUTS com δ = 0,65, não para HMC. (Corrigido no fichamento em 23/12/2026.)",
@@ -12231,7 +12231,7 @@ window.DADOS_LEITURA_COMENTADA = {
     "Inconsistências numéricas internas importantes: (1) p. 3 cita 102 vídeos sagitais + 102 axiais (204), p. 7 cita 138 vídeos excluídos de 38 pacientes e 101 selecionados de 62 (mas lista 44+14+9=67 e Tabela 1 soma 121 vídeos), e p. 10 cita 103 vídeos excluídos; (2) p. 7 reporta HD '0.62 ± 0.43 e 0.89 ± 0.42 mm' (provável erro de escala cm vs. mm diante de 6,21 e 7,93 mm na Tabela 2, p. 8).",
     "Contradição sobre o sinal/direção do viés volumétrico: Resumo (p. 2) reporta -5,5 mL (-13,7 a 13,5 mL); Seção 3.3 (p. 9) descreve tendência à subestimativa pela TAUS; p. 10 reporta 5 mL (-18, 14 mL) e p. 11 chama de 'average overestimation over MRI-computed volumes of 5 mL'. Citar apenas qualitativamente ou registrando as divergências.",
     "Na p. 5, o texto chama erroneamente a avaliação com 3 técnicos médicos adicionais de 'intraobserver agreement', enquanto a p. 7 e a Tabela 2 (p. 8) a tratam corretamente como 'Inter-observer variability'.",
-    "Na Figura 5, as linhas de −13,7 e 13,6 mL são os percentis 5 e 95 de 10 pacientes, e não limites de concordância de 95%. Dois dos dez pontos ficam fora. Pela fórmula usual, os limites seriam cerca de −18 e 23 mL (conta da IA, com pontos lidos no gráfico)."
+    "Na Figura 5, as linhas de −13,7 e 13,6 mL são os percentis 5 e 95 de 10 pacientes, e não limites de concordância de 95%. Dois dos dez pontos ficam fora. Pela fórmula usual, os limites seriam cerca de −18 e 22 mL (conta da IA, com pontos lidos no gráfico). (Corrigido em 27/12/2026.)"
    ],
    "dialoga_com": [
     "N102",
@@ -15056,7 +15056,7 @@ window.DADOS_LEITURA_COMENTADA = {
     {
      "pagina_impressa": "8783",
      "pagina_pdf": 10,
-     "ponto": "Na comparação SOTA (Tabelas II e III), a BWS-Net utilizou apenas 13,85 GMac (redução de 94–96% ou 16–29× frente aos 219,88–401,52 GMac de U-Net, TransU-Net, ResU-Net, R2-U-Net, Attention-U-Net, SwinU-Net e Dual Self-Distillation-U-Net, superando-os em todas as métricas) e empatou estatisticamente com o nnU-Net (Dice 0,83 vs. 0,82; p = 0,310 t-test / 0,340 Wilcoxon) usando ~11× menos FLOPs (162,12 GMac)."
+     "ponto": "Na comparação SOTA (Tabelas II e III), a BWS-Net utilizou apenas 13,85 GMac (redução de 93,7% a 96,6% pela conta com a Tabela II, ou 16–29× (o artigo escreve 94–96%; corrigido em 27/12/2026), frente aos 219,88–401,52 GMac de U-Net, TransU-Net, ResU-Net, R2-U-Net, Attention-U-Net, SwinU-Net e Dual Self-Distillation-U-Net, superando-os em todas as métricas) e empatou estatisticamente com o nnU-Net (Dice 0,83 vs. 0,82; p = 0,310 t-test / 0,340 Wilcoxon) usando ~11× menos FLOPs (162,12 GMac)."
     },
     {
      "pagina_impressa": "8785",
@@ -18810,6 +18810,2307 @@ window.DADOS_LEITURA_COMENTADA = {
    "ano": "2017"
   },
   {
+   "codigo": "N150",
+   "como_usar": [
+    "Citar como origem da arquitetura em U com atalhos, rede de referência das comparações do Artigo 3.",
+    "Justificar o aumento de dados forte quando há poucas imagens anotadas e discutir se a deformação elástica entra no código.",
+    "Declarar que a rede 'unet' do código do Artigo 3 é uma variante (conferido no fichamento), não a U-Net original."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1: exemplo com entrada 572x572, saída 388x388 e de 64 a 1024 canais.",
+     "Eq. 1 impressa sem o sinal de menos da entropia cruzada.",
+     "Tabelas 1 e 2 conferem com o texto extraído."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Fig. 1",
+     "Eq. 1",
+     "Tabela 1",
+     "Tabela 2",
+     "Fig. 4"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "pp. 1, 3, 5 e 8 como imagem; material suplementar citado não está no PDF.",
+    "paginas_pdf_examinadas": "2, 4, 6 e 7"
+   },
+   "cuidados": [
+    "Nada é de ultrassom, bexiga ou adrenal; o desempenho em ultrassom felino precisa ser demonstrado com dados próprios.",
+    "'Significantly better' (p. 6-7) não vem de teste estatístico.",
+    "A Eq. 1 (p. 4) está sem o sinal de menos; quem escrever a fórmula precisa incluí-lo.",
+    "A p. 7 diz 77,5% no texto e 0,7756 na Tabela 2 (arredonda para 77,6%).",
+    "A versão lida é a do arXiv; conferir texto e página na versão publicada antes de citar com página."
+   ],
+   "dialoga_com": [
+    "N151",
+    "N152",
+    "N154",
+    "N175",
+    "N125"
+   ],
+   "divergencias_fichamento": [],
+   "impressao": "É o artigo de origem da U-Net, a rede de referência das comparações do Artigo 3. A ideia central é um caminho que reduz a imagem para captar contexto e um caminho simétrico que amplia para localizar, ligados por atalhos, treinados com poucas imagens e aumento de dados forte. É curto e claro, mas os dados são só de microscopia, não há teste estatístico nem seção de limitações, e a vantagem na microscopia eletrônica é muito estreita.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–8 do PDF = p. 1–8 do próprio arquivo (versão arXiv 1505.04597v1; não são as p. 234–241 do livro da MICCAI)",
+   "nao_confirmado": [
+    "Veículo, páginas 234–241 e DOI da versão publicada não constam neste PDF.",
+    "Taxa de aprendizado, número de iterações e taxa de dropout não são informados."
+   ],
+   "observacoes": "Texto das 8 páginas lido por inteiro. O fichamento de 26/12/2026 foi comparado e não achei divergência de número nos pontos acima.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Descrever o caminho de contração e expansão com atalhos (p. 2 e 4) e dizer o que o código do Artigo 3 muda.",
+     "paginas_pdf": [
+      2,
+      4
+     ],
+     "para_que": "Apresentar a rede de referência das comparações.",
+     "secao": "Metodologia"
+    },
+    {
+     "destino": "Q",
+     "exemplo": "Apontar a U-Net como base das redes comparadas, lembrando que o teste original foi em microscopia, não em ultrassom (p. 6-7).",
+     "paginas_pdf": [
+      1,
+      6,
+      7
+     ],
+     "para_que": "Situar a origem das redes codificador-decodificador em imagem médica.",
+     "secao": "Revisão de literatura"
+    }
+   ],
+   "paginas_pdf": 8,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "1",
+     "pagina_pdf": 1,
+     "ponto": "Os autores propõem uma rede e uma estratégia de treino com aumento de dados forte para aproveitar melhor as poucas imagens anotadas; a segmentação de uma imagem 512x512 leva menos de 1 segundo em GPU recente."
+    },
+    {
+     "pagina_impressa": "4",
+     "pagina_pdf": 4,
+     "ponto": "Arquitetura: caminho de contração com duas convoluções 3x3 sem preenchimento, ReLU e max pooling 2x2 (os canais dobram a cada nível); caminho de expansão com up-convolution 2x2, concatenação com o mapa recortado do outro lado e duas convoluções 3x3; convolução 1x1 no final; 23 camadas convolucionais."
+    },
+    {
+     "pagina_impressa": "5",
+     "pagina_pdf": 5,
+     "ponto": "A perda usa um mapa de pesos por pixel para compensar o desequilíbrio de classes e forçar a separação de células que se tocam (w0 = 10 e sigma de cerca de 5 pixels); os pesos iniciais são gaussianos com desvio raiz de 2/N."
+    },
+    {
+     "pagina_impressa": "6",
+     "pagina_pdf": 6,
+     "ponto": "No aumento de dados, a deformação elástica aleatória é apontada como peça central para treinar com poucas imagens: deslocamentos numa grade 3x3, desvio de 10 pixels e interpolação bicúbica."
+    },
+    {
+     "pagina_impressa": "6",
+     "pagina_pdf": 6,
+     "ponto": "No desafio de microscopia eletrônica (30 imagens de treino de 512x512), a média de 7 rotações obteve warping error 0,000353 (1º lugar em 06/03/2015), contra 0,000355 do segundo; no Rand error (0,0382) e no pixel error (0,0611) há métodos melhores na própria Tabela 1."
+    },
+    {
+     "pagina_impressa": "7",
+     "pagina_pdf": 7,
+     "ponto": "No desafio de rastreamento de células de 2015, o IoU foi 0,9203 no PhC-U373 (35 imagens parcialmente anotadas; segundo melhor 0,83) e 0,7756 no DIC-HeLa (20 imagens; segundo melhor 0,46)."
+    },
+    {
+     "pagina_impressa": "8",
+     "pagina_pdf": 8,
+     "ponto": "O treino levou 10 horas numa NVidia Titan de 6 GB; a implementação em Caffe e as redes treinadas foram disponibilizadas."
+    }
+   ],
+   "referencia_curta": "Ronneberger, Fischer e Brox (2015)",
+   "relevancia": "alta",
+   "tipo_estudo": "Proposta de arquitetura de rede convolucional e de estratégia de treino para segmentação biomédica, avaliada em desafios públicos de microscopia",
+   "titulo": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Ronneberger 2015 - U-Net.pdf",
+   "autor": "Ronneberger, Fischer e Brox",
+   "ano": "2015"
+  },
+  {
+   "codigo": "N151",
+   "como_usar": [
+    "Justificar a rede de comparação com atenção e explicar a porta nas ligações de atalho.",
+    "Comparar com a U-Net de mesma capacidade para medir o efeito da porta, não dos parâmetros.",
+    "Discutir, como hipótese a testar, se o ganho aparece mais em alvos pequenos (adrenal, parede da bexiga)."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 1 mostra porta nas três ligações de atalho, incluindo a de maior resolução; o texto da p. 5 diz que o primeiro atalho não é usado.",
+     "Negritos de significância das Tabelas 1 e 3 conferidos na imagem; na Tabela 3 o recall treinado do zero está em negrito, mas o texto dá p = 0,09."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Fig. 1",
+     "Fig. 4",
+     "Tabelas 1–4"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "pp. 1, 2, 4, 5, 9 e 10 como imagem.",
+    "paginas_pdf_examinadas": "3, 6, 7 e 8"
+   },
+   "cuidados": [
+    "O teste estatístico não é nomeado.",
+    "A p. 6 diz que o CT-150 tem pâncreas, fígado e baço contornados, mas a Tabela 1 traz pâncreas, baço e rim.",
+    "Tabela 4 compara métodos com divisões diferentes; não é teste controlado.",
+    "Tomografia 3D; a transferência para ultrassom 2D felino não foi testada."
+   ],
+   "dialoga_com": [
+    "N150",
+    "N152",
+    "N154",
+    "N171"
+   ],
+   "divergencias_fichamento": [],
+   "impressao": "Introduz a porta de atenção nas ligações de atalho da U-Net, rede de comparação do Artigo 3. O ganho é consistente no pâncreas, um órgão pequeno e variável, mas modesto; em baço e rim é quase nulo. A estatística é pouco detalhada e os dados são de tomografia 3D, não de ultrassom.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–10 do PDF = p. 1–10 do próprio arquivo (versão arXiv 1804.03999v3)",
+   "nao_confirmado": [
+    "Nome do teste estatístico, taxa de aprendizado e número total de épocas não são informados."
+   ],
+   "observacoes": "Texto das 10 páginas lido (referências incluídas). Comparado com o fichamento de 26/12/2026: números iguais nos pontos acima.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Explicar a porta aditiva (p. 3-5) e dizer que o código usa versão 2D adaptada.",
+     "paginas_pdf": [
+      3,
+      4,
+      5
+     ],
+     "para_que": "Descrever a rede de comparação com porta de atenção.",
+     "secao": "Metodologia"
+    },
+    {
+     "destino": "A3",
+     "exemplo": "Citar o ganho modesto no pâncreas (p. 7) e que veio em tomografia, não em ultrassom.",
+     "paginas_pdf": [
+      7
+     ],
+     "para_que": "Calibrar a expectativa do ganho.",
+     "secao": "Discussão"
+    }
+   ],
+   "paginas_pdf": 10,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "1",
+     "pagina_pdf": 1,
+     "ponto": "A porta de atenção aprende, sem supervisão adicional, a suprimir regiões irrelevantes e realçar as úteis; dispensa um módulo externo de localização em cascata e acrescenta pouco custo à U-Net."
+    },
+    {
+     "pagina_impressa": "5",
+     "pagina_pdf": 5,
+     "ponto": "A porta usa sinal de comando em grade (não um vetor global), ativação sigmoide em vez de softmax, convoluções 1x1x1 e supervisão profunda; o primeiro atalho (maior resolução) não passa pela porta."
+    },
+    {
+     "pagina_impressa": "6",
+     "pagina_pdf": 6,
+     "ponto": "Dados: CT-150 (150 tomografias de pacientes com câncer gástrico) e CT-82 (82 exames com contraste, público), reamostrados para 2,00 mm isotrópicos; treino com Adam e perda Dice, lote de 2 a 4."
+    },
+    {
+     "pagina_impressa": "7",
+     "pagina_pdf": 7,
+     "ponto": "CT-150, 120 treino e 30 teste: Dice do pâncreas 0,814 ± 0,116 na U-Net e 0,840 ± 0,087 na Attention U-Net; recall 0,806 e 0,841; distância de superfície 2,358 e 1,920 mm; parâmetros 5,88 M e 6,40 M; inferência 0,167 s e 0,179 s."
+    },
+    {
+     "pagina_impressa": "7",
+     "pagina_pdf": 7,
+     "ponto": "Com só 30 imagens de treino e 120 de teste, o Dice do pâncreas foi 0,741 na U-Net e 0,767 com atenção."
+    },
+    {
+     "pagina_impressa": "7",
+     "pagina_pdf": 7,
+     "ponto": "Uma U-Net maior sem porta chegou a 0,821 com 6,44 M de parâmetros e 0,825 com 10,40 M (p = 0,007 a favor da porta, segundo os autores)."
+    },
+    {
+     "pagina_impressa": "7",
+     "pagina_pdf": 7,
+     "ponto": "No CT-82 (Tabela 3), o Dice passou de 0,690 para 0,712 sem ajuste fino, de 0,820 para 0,831 com ajuste fino e de 0,815 para 0,821 treinando do zero."
+    },
+    {
+     "pagina_impressa": "8",
+     "pagina_pdf": 8,
+     "ponto": "Em validação cruzada de 5 partes no CT-82, a Attention U-Net chegou a 81,48 ± 6,23 de Dice do pâncreas; a comparação da Tabela 4 com outros métodos usa divisões diferentes de treino e teste."
+    }
+   ],
+   "referencia_curta": "Oktay et al. (2018)",
+   "relevancia": "alta",
+   "tipo_estudo": "Proposta de porta de atenção para a U-Net 3D, avaliada em dois conjuntos de tomografia abdominal (MIDL 2018)",
+   "titulo": "Attention U-Net: Learning Where to Look for the Pancreas",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Oktay 2018 - Attention U-Net.pdf",
+   "autor": "Oktay et al.",
+   "ano": "2018"
+  },
+  {
+   "codigo": "N152",
+   "como_usar": [
+    "Citar como origem da rede residual em U (ResUNet) entre as redes de comparação.",
+    "Explicar a unidade residual pré-ativada e os atalhos.",
+    "Lembrar que comparar a ResUNet com a 'unet' do código (ResNet18) não isola o efeito do resíduo (ver fichamento)."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "Tabela I: 15 convoluções e saída 224x224x1, como no texto.",
+     "Tabela II e Fig. 3 com os mesmos pontos de equilíbrio do texto.",
+     "Fig. 4: exemplos visuais, incluindo falha em estacionamento (retângulo amarelo)."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Figs. 1–4",
+     "Tabelas I e II"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "p. 1 como imagem.",
+    "paginas_pdf_examinadas": "2, 3, 4 e 5"
+   },
+   "cuidados": [
+    "Dados de sensoriamento remoto, não de imagem médica.",
+    "Uma única divisão, sem desvio-padrão nem teste estatístico.",
+    "ResUNet e U-Net diferem em profundidade, parâmetros e redução; o ganho não isola o resíduo.",
+    "O preprint pode diferir da versão publicada."
+   ],
+   "dialoga_com": [
+    "N150",
+    "N151",
+    "N171"
+   ],
+   "divergencias_fichamento": [],
+   "impressao": "É a origem da rede residual em U usada como comparação no Artigo 3. A proposta é simples e bem descrita: unidades residuais pré-ativadas, sem recorte, com cerca de um quarto dos parâmetros da U-Net comparada. A evidência é de sensoriamento remoto, com um só conjunto, sem teste estatístico e sem isolar o efeito do resíduo.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–5 do PDF = p. 1–5 do preprint arXiv 1711.10684v1 (não são as páginas da versão publicada)",
+   "nao_confirmado": [
+    "Como a U-Net de comparação foi treinada e se os valores dos outros métodos foram refeitos ou copiados.",
+    "Dados de publicação (volume, número e páginas) não constam no preprint."
+   ],
+   "observacoes": "Texto das 5 páginas lido por inteiro e comparado com o fichamento de 26/12/2026, sem divergência nos números acima.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Apresentar as unidades residuais e a estrutura de 7 níveis (p. 2-3) e dizer o que o treino do Artigo 3 muda.",
+     "paginas_pdf": [
+      2,
+      3
+     ],
+     "para_que": "Descrever a rede de comparação residual.",
+     "secao": "Metodologia"
+    }
+   ],
+   "paginas_pdf": 5,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "2",
+     "pagina_pdf": 2,
+     "ponto": "A rede usa unidades residuais pré-ativadas (BN, ReLU, convolução 3x3) no codificador, na ponte e no decodificador, e dispensa o recorte da U-Net."
+    },
+    {
+     "pagina_impressa": "3",
+     "pagina_pdf": 3,
+     "ponto": "São 15 camadas convolucionais (contra 23 da U-Net), entrada 224x224x3, filtros 64, 128, 256 e ponte com 512; a redução é feita por passo 2 na primeira convolução da unidade, e a saída usa 1x1 com sigmoide."
+    },
+    {
+     "pagina_impressa": "3",
+     "pagina_pdf": 3,
+     "ponto": "Perda de erro quadrático médio com SGD; 30,000 recortes aleatórios, lote 8, taxa inicial 0,001 reduzida por 0,1 a cada 20 épocas, convergência em 50 épocas, sem aumento de dados."
+    },
+    {
+     "pagina_impressa": "3",
+     "pagina_pdf": 3,
+     "ponto": "Conjunto Massachusetts Roads: 1171 imagens de 1500x1500 pixels (1,2 m por pixel), com 1108 de treino, 14 de validação e 49 de teste."
+    },
+    {
+     "pagina_impressa": "4",
+     "pagina_pdf": 4,
+     "ponto": "Ponto de equilíbrio de precisão e revocação relaxadas (folga de 3 pixels): ResUNet 0,9187, U-Net 0,9053, Saito-CNN 0,9047 e Mnih-CNN 0,8873."
+    },
+    {
+     "pagina_impressa": "4",
+     "pagina_pdf": 4,
+     "ponto": "Os autores afirmam que a ResUNet tem cerca de um quarto dos parâmetros da U-Net (7,8 M contra 30,6 M) e ainda assim melhora o resultado."
+    }
+   ],
+   "referencia_curta": "Zhang, Liu e Wang (2017)",
+   "relevancia": "média",
+   "tipo_estudo": "Proposta de U-Net com unidades residuais (ResUNet) para extrair estradas em imagens aéreas (preprint arXiv de carta IEEE)",
+   "titulo": "Road Extraction by Deep Residual U-Net",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Zhang 2018 - ResUNet.pdf",
+   "autor": "Zhang, Liu e Wang",
+   "ano": "2018"
+  },
+  {
+   "codigo": "N153",
+   "como_usar": [
+    "Descrever a rede de comparação com convolução dilatada, ASPP e decodificador de bordas.",
+    "Discutir, como hipótese, se o ganho de borda ajuda na parede da bexiga.",
+    "Lembrar que o 'deeplab' do código usa ResNet50 e não a variante Xception (ver fichamento)."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "Marcações das Tabelas 3 e 5 (decodificador, multiescala, COCO, JFT) conferidas na imagem.",
+     "Fig. 5: mIoU por largura da faixa de borda, com e sem decodificador; Fig. 6: última linha mostra falhas."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Tabelas 1–7",
+     "Figs. 5 e 6"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "pp. 1–8, 10, 11 e 15–18 como imagem.",
+    "paginas_pdf_examinadas": "9, 12, 13 e 14"
+   },
+   "cuidados": [
+    "Fotos do dia a dia e de ruas, não imagem médica.",
+    "89,0% depende de pré-treino com COCO e JFT-300M.",
+    "Sem teste estatístico nem variação entre execuções.",
+    "Protocolo de treino (perda, otimizador) é remetido ao DeepLabv3."
+   ],
+   "dialoga_com": [
+    "N150",
+    "N155",
+    "N156"
+   ],
+   "divergencias_fichamento": [],
+   "impressao": "Origem da rede de comparação 'deeplab' do Artigo 3. Combina o codificador DeepLabv3 (convolução dilatada e ASPP) com um decodificador simples que melhora as bordas. O ganho geral do decodificador é pequeno e aparece mais perto das bordas; os números de destaque dependem de pré-treino extra e de fotos naturais.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–18 do PDF = p. 1–18 do preprint arXiv 1802.02611v3 (p. 15–18 são referências)",
+   "nao_confirmado": [
+    "Detalhes da perda e do otimizador na segmentação (remetidos à referência do DeepLabv3).",
+    "Paginação da versão publicada na ECCV 2018."
+   ],
+   "observacoes": "Texto das p. 1–14 lido por inteiro; p. 15–18 (referências) não lidas linha a linha. Sem divergência numérica com o fichamento de 26/12/2026 nos pontos acima.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Apresentar ASPP, convolução dilatada e o decodificador (p. 4-6), dizendo que o código usa ResNet50.",
+     "paginas_pdf": [
+      4,
+      5,
+      6
+     ],
+     "para_que": "Descrever a rede 'deeplab' de comparação.",
+     "secao": "Metodologia"
+    },
+    {
+     "destino": "A3",
+     "exemplo": "Citar o experimento de faixa junto às bordas (p. 11 e 13), lembrando que são fotos naturais.",
+     "paginas_pdf": [
+      11,
+      13
+     ],
+     "para_que": "Falar de refinamento de bordas.",
+     "secao": "Discussão"
+    }
+   ],
+   "paginas_pdf": 18,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "6",
+     "pagina_pdf": 6,
+     "ponto": "O decodificador amplia os mapas 4 vezes, concatena com características de baixo nível reduzidas por convolução 1x1, aplica poucas convoluções 3x3 e amplia mais 4 vezes; a redução 16 é o melhor equilíbrio entre velocidade e acerto."
+    },
+    {
+     "pagina_impressa": "9",
+     "pagina_pdf": 9,
+     "ponto": "No PASCAL VOC 2012 (validação), reduzir o detalhe de baixo nível para 48 canais deu 78,21% de mIoU, e duas convoluções 3x3 de 256 filtros deram 78,85%."
+    },
+    {
+     "pagina_impressa": "9",
+     "pagina_pdf": 9,
+     "ponto": "Com ResNet-101, o decodificador elevou o mIoU de 77,21% para 78,85% (redução 16) e de 78,51% para 79,35% (avaliação com redução 8)."
+    },
+    {
+     "pagina_impressa": "12",
+     "pagina_pdf": 12,
+     "ponto": "Com Xception, o decodificador levou de 79,17% a 79,93% (redução 16); a convolução separável manteve resultado parecido (79,79%) com muito menos multiplicações (89,76B para 54,17B)."
+    },
+    {
+     "pagina_impressa": "13",
+     "pagina_pdf": 13,
+     "ponto": "No teste do PASCAL VOC 2012, DeepLabv3+ atingiu 87,8% e 89,0% com pré-treino JFT, contra 85,7% do DeepLabv3."
+    },
+    {
+     "pagina_impressa": "14",
+     "pagina_pdf": 14,
+     "ponto": "No teste do Cityscapes, 82,1% contra 81,3% do DeepLabv3, usando também anotações grosseiras no treino."
+    }
+   ],
+   "referencia_curta": "Chen et al. (2018)",
+   "relevancia": "média",
+   "tipo_estudo": "Proposta de rede codificador-decodificador (DeepLabv3+) avaliada em PASCAL VOC 2012 e Cityscapes (preprint arXiv v3; ECCV 2018)",
+   "titulo": "Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Chen 2018 - DeepLabV3+.pdf",
+   "autor": "Chen et al.",
+   "ano": "2018"
+  },
+  {
+   "codigo": "N154",
+   "como_usar": [
+    "Usar como referência forte e padronizada nas comparações do Artigo 3, declarando versão e configuração.",
+    "Citar o alerta de que referência mal ajustada faz o método novo parecer melhor e que conclusões de um ou dois conjuntos não generalizam (p. 10-12).",
+    "Mencionar que adrenais em tomografia já foram segmentadas com a nnU-Net (Figura 3); em ultrassom felino isso continua sem prova."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "Fig. 3: painéis 'Adrenal Gland L' (rank 2/38) e 'Adrenal Gland R' (rank 1/38) do desafio D11, em tomografia.",
+     "Fig. 6: nenhuma variação melhora em todos os dez conjuntos; a original é a melhor no agregado."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Fig. 3",
+     "Fig. 6"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "demais páginas como imagem (Figs. 1, 2, 4, 5 e do suplemento).",
+    "paginas_pdf_examinadas": "7 e 10"
+   },
+   "cuidados": [
+    "Só imagens 3D; a palavra ultrassom não descreve nenhum dos conjuntos.",
+    "Os valores de adrenal da Figura 3 não são dados em número; não citar valor lido do gráfico.",
+    "Perda descrita como soma (p. 17) e como média (p. 25).",
+    "O espelhamento em todos os eixos não faz sentido físico em ultrassom (sombra acústica); declarar a configuração usada."
+   ],
+   "dialoga_com": [
+    "N150",
+    "N151",
+    "N155",
+    "N156",
+    "N169"
+   ],
+   "divergencias_fichamento": [],
+   "impressao": "É o comparador obrigatório do Artigo 3: mostra que configurar bem uma U-Net simples vale mais que trocar de arquitetura, e ensina a não avaliar um método novo contra uma referência mal ajustada. Inclui glândulas adrenais em tomografia (desafio BCV). Toda a evidência é de imagens 3D; ultrassom não aparece.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–55 do PDF = p. 1–55 do preprint arXiv 1904.08128v2 (p. 1–22 texto e referências; p. 23–55 suplemento). Não são as páginas da Nature Methods.",
+   "nao_confirmado": [
+    "Páginas e número de conjuntos da versão publicada (Nature Methods).",
+    "A correspondência entre os números 1–13 da Tabela F.22 e os órgãos não está no PDF."
+   ],
+   "observacoes": "Texto lido: p. 1–22 e suplemento p. 23–53 (tabelas de configuração de rede do suplemento só percorridas); referências não lidas linha a linha. Acréscimo em relação ao fichamento de 26/12/2026: os resultados de adrenal na Figura 3.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Descrever o treino fixo e a escolha 2D (p. 16-19), declarando versão e que só a configuração 2D é usada.",
+     "paginas_pdf": [
+      16,
+      17,
+      19
+     ],
+     "para_que": "Definir o comparador nnU-Net.",
+     "secao": "Metodologia"
+    },
+    {
+     "destino": "A3",
+     "exemplo": "Citar o risco de viés por referência mal ajustada (p. 11).",
+     "paginas_pdf": [
+      10,
+      11
+     ],
+     "para_que": "Justificar comparação justa.",
+     "secao": "Discussão"
+    },
+    {
+     "destino": "Q",
+     "exemplo": "Lembrar que há segmentação automática de adrenais em tomografia humana (Figura 3, p. 7), não em ultrassom felino neste artigo.",
+     "paginas_pdf": [
+      7
+     ],
+     "para_que": "Situar a segmentação de adrenal.",
+     "secao": "Revisão de literatura"
+    }
+   ],
+   "paginas_pdf": 55,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "5",
+     "pagina_pdf": 5,
+     "ponto": "Aplicada a 10 desafios com 19 conjuntos e 49 tarefas (RM, TC e microscopia eletrônica), sempre treinada do zero; o método foi desenvolvido nos 10 conjuntos do Medical Segmentation Decathlon e os demais serviram de teste independente."
+    },
+    {
+     "pagina_impressa": "6",
+     "pagina_pdf": 6,
+     "ponto": "A nnU-Net obteve novo melhor resultado em 29 de 49 estruturas e ficou próxima do topo nas demais; no KiTS 2019, resíduo, ligações densas, atenção ou dilatação não foram condição necessária para bom desempenho."
+    },
+    {
+     "pagina_impressa": "10",
+     "pagina_pdf": 10,
+     "ponto": "Variações de projeto (perdas, resíduo, mais convoluções, otimizador, batch norm, sem aumento de dados) não melhoraram de forma consistente nos 10 conjuntos; a configuração original ficou em 1º no agregado."
+    },
+    {
+     "pagina_impressa": "7",
+     "pagina_pdf": 7,
+     "ponto": "Na Figura 3, no desafio abdominal BCV (tomografia), a nnU-Net ficou em 2º de 38 na adrenal esquerda e em 1º de 38 na adrenal direita."
+    },
+    {
+     "pagina_impressa": "16",
+     "pagina_pdf": 16,
+     "ponto": "Arquitetura: U-Net simples com normalização por instância, leaky ReLU, supervisão profunda, 32 filtros iniciais (até 512 na 2D e 320 na 3D); 1000 épocas de 250 lotes."
+    },
+    {
+     "pagina_impressa": "17",
+     "pagina_pdf": 17,
+     "ponto": "Treino com SGD Nesterov 0,99, taxa 0,01 em decaimento poly, perda entropia cruzada + Dice e 33,3% das amostras garantidas com primeiro plano; inferência por janela deslizante com peso gaussiano e espelhamento."
+    },
+    {
+     "pagina_impressa": "19",
+     "pagina_pdf": 19,
+     "ponto": "Três configurações (2D, 3D e 3D em cascata) avaliadas em validação cruzada de 5 partes; fica a melhor ou a combinação de duas."
+    },
+    {
+     "pagina_impressa": "53",
+     "pagina_pdf": 53,
+     "ponto": "A configuração padrão usa 11 GB de memória de GPU; cada treino leva alguns dias numa GPU (p. 52)."
+    }
+   ],
+   "referencia_curta": "Isensee et al. (2020, preprint arXiv v2; publicado em 2021)",
+   "relevancia": "alta",
+   "tipo_estudo": "Método auto-configurável de segmentação (nnU-Net) avaliado em competições internacionais com imagens 3D (preprint arXiv 1904.08128v2)",
+   "titulo": "Automated Design of Deep Learning Methods for Biomedical Image Segmentation (nnU-Net)",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Isensee 2021 - nnU-Net (versão arXiv).pdf",
+   "autor": "Isensee et al. (2020, preprint arXiv v2; publicado em 2021)",
+   "ano": "2021"
+  },
+  {
+   "codigo": "N155",
+   "como_usar": [
+    "Descrever a rede de comparação com transformer (B2).",
+    "Discutir a robustez a ruído com cautela: o speckle testado é artificial sobre fotos de rua e com o modelo B5.",
+    "Declarar no método as diferenças entre o código e o artigo (ver fichamento)."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "Tabelas 1a–1d, 2 e 5 conferem com o texto extraído."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Tabelas 1, 2 e 5",
+     "Fig. 4"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "demais páginas como imagem.",
+    "paginas_pdf_examinadas": "7 e 9"
+   },
+   "cuidados": [
+    "Só fotos de cenas; nada médico.",
+    "Frases do texto que não batem com as tabelas: ganho de 1,3 no Cityscapes (a Tabela 2 dá 76,2 − 75,2 = 1,0) e '588%' em ruído gaussiano, que é contra a ICNet e não contra o melhor comparado.",
+    "Sem repetição nem dispersão; diferenças de décimos não sustentam superioridade."
+   ],
+   "dialoga_com": [
+    "N153",
+    "N156",
+    "N157"
+   ],
+   "divergencias_fichamento": [],
+   "impressao": "Origem da rede de comparação 'segformer' do Artigo 3 (versão B2). É leve e eficiente em fotos de cenas, com codificador sem codificação de posição e decodificador simples. Não há nenhum dado médico; o texto tem números que não batem com as próprias tabelas.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–18 do PDF = p. 1–18 do preprint arXiv 2105.15203v3 (p. 15–18 são referências)",
+   "nao_confirmado": [
+    "Se a versão dos anais corrigiu as frases divergentes."
+   ],
+   "observacoes": "Texto das p. 1–14 lido; referências (p. 15–18) não lidas linha a linha. As divergências internas coincidem com as apontadas no fichamento de 27/12/2026.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Apresentar o codificador MiT sem codificação de posição e o decodificador linear (p. 3-5), declarando B2.",
+     "paginas_pdf": [
+      3,
+      4,
+      5
+     ],
+     "para_que": "Descrever a rede 'segformer'.",
+     "secao": "Metodologia"
+    },
+    {
+     "destino": "A3",
+     "exemplo": "Dizer que o teste de speckle (p. 9) é em fotos corrompidas, não em ecografia.",
+     "paginas_pdf": [
+      9
+     ],
+     "para_que": "Evitar transferir a robustez para ultrassom sem prova.",
+     "secao": "Discussão"
+    }
+   ],
+   "paginas_pdf": 18,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "4",
+     "pagina_pdf": 4,
+     "ponto": "O codificador (MiT) é hierárquico, junta blocos sobrepostos, usa atenção com redução de sequência e Mix-FFN com convolução 3x3 no lugar da codificação de posição."
+    },
+    {
+     "pagina_impressa": "5",
+     "pagina_pdf": 5,
+     "ponto": "O decodificador usa só camadas lineares: unifica canais, amplia para 1/4, concatena e prevê a máscara."
+    },
+    {
+     "pagina_impressa": "6",
+     "pagina_pdf": 6,
+     "ponto": "Treino com codificador pré-treinado no ImageNet-1K, AdamW, taxa 0,00006 em decaimento poly, 160 mil iterações no ADE20K e no Cityscapes e 80 mil no COCO-Stuff, em 8 GPUs V100."
+    },
+    {
+     "pagina_impressa": "7",
+     "pagina_pdf": 7,
+     "ponto": "SegFormer-B2: 24,2 M no codificador e 3,3 M no decodificador; mIoU (uma/várias escalas) 46,5/47,5 no ADE20K, 81,0/82,2 no Cityscapes e 44,6 no COCO-Stuff."
+    },
+    {
+     "pagina_impressa": "7",
+     "pagina_pdf": 7,
+     "ponto": "Ao mudar a resolução no teste, a queda é de 0,7 ponto com Mix-FFN contra 3,3 com codificação de posição."
+    },
+    {
+     "pagina_impressa": "9",
+     "pagina_pdf": 9,
+     "ponto": "Em Cityscapes-C (corrupções artificiais), o SegFormer-B5 manteve 57,8 com ruído gaussiano, contra no máximo 17,0 dos comparados; na coluna speckle, 72,8 contra até 43,7."
+    },
+    {
+     "pagina_impressa": "9",
+     "pagina_pdf": 9,
+     "ponto": "Única limitação declarada: não está claro se o menor modelo (3,7 M) funciona em um chip de borda com 100k de memória."
+    }
+   ],
+   "referencia_curta": "Xie et al. (2021)",
+   "relevancia": "média",
+   "tipo_estudo": "Proposta de rede de segmentação com codificador transformer hierárquico e decodificador só de camadas lineares (preprint arXiv v3)",
+   "titulo": "SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Xie 2021 - SegFormer.pdf",
+   "autor": "Xie et al.",
+   "ano": "2021"
+  },
+  {
+   "codigo": "N156",
+   "como_usar": [
+    "Descrever a rede de comparação híbrida e o papel dos atalhos.",
+    "Justificar testar resolução de entrada maior (o ganho de 224 para 512 foi muito maior que o do modelo grande).",
+    "Declarar que o código segue o repositório oficial, não exatamente o texto (ver fichamento)."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "Tabela 1: a linha R50 AttnUNet (aorta 55,92; média 75,57) confere na imagem; a média dos oito órgãos impressos dá 72,10 (conta da IA), diferente de 75,57.",
+     "Fig. 1: três atalhos da CNN (1/2, 1/4, 1/8)."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Fig. 1",
+     "Fig. 2",
+     "Tabelas 1–4"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "pp. 1–3, 5, 7 e 10–13 como imagem.",
+    "paginas_pdf_examinadas": "4, 6, 8 e 9"
+   },
+   "cuidados": [
+    "Synapse sem conjunto de teste separado: 12 casos de validação.",
+    "A p. 6 lista o baço duas vezes entre os oito órgãos.",
+    "A linha R50 AttnUNet não fecha na Tabela 1.",
+    "Só tomografia e ressonância; sem repetição nem dispersão."
+   ],
+   "dialoga_com": [
+    "N151",
+    "N146",
+    "N157",
+    "N155"
+   ],
+   "divergencias_fichamento": [],
+   "impressao": "Origem da rede 'transunet' do Artigo 3. Mostra que transformer sozinho segmenta pior por falta de detalhe e que os atalhos da U-Net recuperam esse detalhe. A evidência é pequena (12 casos de avaliação no Synapse, sem teste separado), há uma linha da Tabela 1 que não fecha e não há ultrassom.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–13 do PDF = p. 1–13 do preprint arXiv 2102.04306v1",
+   "nao_confirmado": [
+    "Função de perda usada no treino (não informada no texto).",
+    "Se a versão publicada em 2024 corrige a linha da Tabela 1."
+   ],
+   "observacoes": "Texto das p. 1–11 lido; referências não lidas linha a linha. A conta da linha R50 AttnUNet foi refeita e confirma a do fichamento de 27/12/2026.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Apresentar codificador híbrido, CUP e atalhos (p. 4-6) e as diferenças do código.",
+     "paginas_pdf": [
+      4,
+      5,
+      6
+     ],
+     "para_que": "Descrever a 'transunet'.",
+     "secao": "Metodologia"
+    },
+    {
+     "destino": "A3",
+     "exemplo": "Citar o ganho com 512 pixels (p. 9) ao discutir parede vesical e adrenal.",
+     "paginas_pdf": [
+      9
+     ],
+     "para_que": "Discutir resolução e estruturas pequenas.",
+     "secao": "Discussão"
+    }
+   ],
+   "paginas_pdf": 13,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "5",
+     "pagina_pdf": 5,
+     "ponto": "O codificador híbrido usa uma CNN para gerar mapas e o transformer sobre blocos 1x1 desses mapas; o decodificador (CUP) sobe em etapas de 2x com convolução 3x3 e ReLU, com atalhos da CNN."
+    },
+    {
+     "pagina_impressa": "6",
+     "pagina_pdf": 6,
+     "ponto": "Synapse: 30 tomografias, 18 casos de treino (2212 cortes) e 12 de validação; ACDC: 70 treino, 10 validação e 20 teste."
+    },
+    {
+     "pagina_impressa": "6",
+     "pagina_pdf": 6,
+     "ponto": "Treino com ResNet-50 e ViT pré-treinados no ImageNet, entrada 224x224, SGD (taxa 0,01, momento 0,9), lote 24, 14 mil iterações no Synapse e 20 mil no ACDC."
+    },
+    {
+     "pagina_impressa": "6",
+     "pagina_pdf": 6,
+     "ponto": "No Synapse (Tabela 1), Dice médio 77,48 na TransUNet, 75,57 na R50 Attention U-Net e 74,68 na R50 U-Net; Hausdorff média 31,69 mm contra 36,87 mm da R50 U-Net."
+    },
+    {
+     "pagina_impressa": "8",
+     "pagina_pdf": 8,
+     "ponto": "Mais atalhos melhoram o resultado, com ganho mais evidente em órgãos pequenos; um transformer leve no atalho de 1/8 acrescenta 1,4 ponto de Dice."
+    },
+    {
+     "pagina_impressa": "9",
+     "pagina_pdf": 9,
+     "ponto": "Aumentar a entrada de 224 para 512 elevou o Dice médio de 77,48 para 84,36; o modelo grande deu 78,52 contra 77,48 do base."
+    },
+    {
+     "pagina_impressa": "10",
+     "pagina_pdf": 10,
+     "ponto": "No ACDC, Dice médio 89,71 (TransUNet) contra 87,55 (R50 U-Net) e 86,75 (R50 Attention U-Net)."
+    }
+   ],
+   "referencia_curta": "Chen et al. (2021)",
+   "relevancia": "média",
+   "tipo_estudo": "Proposta de rede híbrida CNN-transformer com decodificador em U, avaliada em tomografia abdominal (Synapse) e ressonância cardíaca (ACDC) (preprint arXiv v1)",
+   "titulo": "TransUNet: Transformers Make Strong Encoders for Medical Image Segmentation",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Chen 2021 - TransUNet.pdf",
+   "autor": "Chen et al.",
+   "ano": "2021"
+  },
+  {
+   "codigo": "N157",
+   "como_usar": [
+    "Descrever a rede de comparação só com transformer.",
+    "Usar o alerta sobre pré-treino ao discutir conjuntos pequenos.",
+    "Declarar diferenças do código: entrada 256, pesos e receita de treino (ver fichamento)."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "Tabela 1: linhas R50 U-Net e R50 Att-UNet conferem na imagem; a média dos órgãos impressos dá 77,61 e 72,10 (conta da IA), e não 74,68 e 75,57.",
+     "Fig. 3: exemplos de cortes segmentados por método."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Tabelas 1–6",
+     "Fig. 3"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "demais páginas como imagem.",
+    "paginas_pdf_examinadas": "8 a 11"
+   },
+   "cuidados": [
+    "Sem validação separada no Synapse; as ablações usam os mesmos 12 casos de teste.",
+    "Duas linhas da Tabela 1 não fecham.",
+    "O texto trata a Hausdorff, que é distância, como porcentagem (p. 8).",
+    "Sem dispersão nem teste estatístico."
+   ],
+   "dialoga_com": [
+    "N156",
+    "N151",
+    "N150"
+   ],
+   "divergencias_fichamento": [],
+   "impressao": "Origem da rede 'swinunet' do Artigo 3: U-Net feita só com transformer, com pré-treino do ImageNet. O ganho em Dice é pequeno e a maior vantagem é na distância de Hausdorff; não há validação separada no Synapse e duas linhas da Tabela 1 não fecham. Não há ultrassom.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–14 do PDF = p. 1–14 do preprint arXiv 2105.05537v1",
+   "nao_confirmado": [
+    "Taxa de aprendizado, perda e número de épocas não são informados no texto."
+   ],
+   "observacoes": "Texto das p. 1–12 lido; referências não lidas linha a linha. As contas da Tabela 1 foram refeitas e coincidem com o fichamento de 27/12/2026.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Apresentar os blocos Swin e a expansão de recortes (p. 4-7).",
+     "paginas_pdf": [
+      4,
+      5,
+      7
+     ],
+     "para_que": "Descrever a 'swinunet'.",
+     "secao": "Metodologia"
+    },
+    {
+     "destino": "A3",
+     "exemplo": "Citar a discussão dos autores (p. 11).",
+     "paginas_pdf": [
+      11
+     ],
+     "para_que": "Alertar para a dependência de pré-treino.",
+     "secao": "Discussão"
+    }
+   ],
+   "paginas_pdf": 14,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "4",
+     "pagina_pdf": 4,
+     "ponto": "Codificador, gargalo e decodificador são blocos Swin, com recortes de 4x4, camadas de junção e de expansão de recortes e atalhos entre os níveis."
+    },
+    {
+     "pagina_impressa": "8",
+     "pagina_pdf": 8,
+     "ponto": "Synapse: 30 casos, 18 de treino e 12 de teste; pesos pré-treinados no ImageNet, entrada 224x224, lote 24, SGD (momento 0,9)."
+    },
+    {
+     "pagina_impressa": "8",
+     "pagina_pdf": 8,
+     "ponto": "No Synapse, Dice 79,13 e Hausdorff 21,55 mm (Swin-Unet), contra 77,48 e 31,69 da TransUNet e 77,77 e 36,02 da Attention U-Net."
+    },
+    {
+     "pagina_impressa": "9",
+     "pagina_pdf": 9,
+     "ponto": "No ACDC, Dice 90,00 contra 89,71 da TransUNet."
+    },
+    {
+     "pagina_impressa": "10",
+     "pagina_pdf": 10,
+     "ponto": "Expansão de recortes (79,13) superou bilinear (76,15) e convolução transposta (77,63); com 0, 1, 2 e 3 atalhos o Dice foi 72,46, 76,43, 78,93 e 79,13."
+    },
+    {
+     "pagina_impressa": "11",
+     "pagina_pdf": 11,
+     "ponto": "Entrada 384 deu 81,12 contra 79,13 com 224; o modelo base (79,25) quase não superou o pequeno."
+    },
+    {
+     "pagina_impressa": "11",
+     "pagina_pdf": 11,
+     "ponto": "Os autores reconhecem que o resultado depende muito do pré-treino e que o trabalho é só em 2D."
+    }
+   ],
+   "referencia_curta": "Cao et al. (2021)",
+   "relevancia": "média",
+   "tipo_estudo": "Proposta de rede em U só com blocos Swin Transformer, avaliada em tomografia (Synapse) e ressonância cardíaca (ACDC) (preprint arXiv v1)",
+   "titulo": "Swin-Unet: Unet-like Pure Transformer for Medical Image Segmentation",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Cao 2021 - Swin-Unet.pdf",
+   "autor": "Cao et al.",
+   "ano": "2023"
+  },
+  {
+   "codigo": "N158",
+   "como_usar": [
+    "Descrever a rede de comparação com Mamba.",
+    "Declarar as diferenças entre o código do Artigo 3 (U-Net com Mamba no fundo) e a U-Mamba do artigo (dentro do nnU-Net, com blocos residuais).",
+    "Usar as linhas das adrenais como exemplo de que órgão pequeno é difícil, avisando que são humanos em CT e RM."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "O texto da p. 9 dá 0,6504 como melhor Dice na endoscopia e a Tabela 4 dá 0,6540 (provável troca de dígitos).",
+     "SegResNet na CT: Tabela 3 traz 0,7927 e 0,8257; a média da Tabela 5 traz 0,7926 e 0,8258."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Tabelas 1–7 pelo texto extraído"
+    ],
+    "metodo": "leitura do texto completo extraído pelo Google Drive; nenhuma página vista como imagem",
+    "nao_examinado": "Figuras 1–3 e o desenho das tabelas: o PDF passa do limite de 10 MB do conector do Drive.",
+    "paginas_pdf_examinadas": "nenhuma"
+   },
+   "cuidados": [
+    "Sem teste estatístico e com desvios-padrão grandes: não afirmar que é melhor que o nnU-Net.",
+    "A frase 'por larga margem' (p. 3) é sobre as redes com Transformer, não sobre o nnU-Net.",
+    "As adrenais são humanas, em CT e RM."
+   ],
+   "dialoga_com": [
+    "N154",
+    "N159",
+    "N160",
+    "N157"
+   ],
+   "divergencias_fichamento": [
+    "Sem divergência nos números e nas conclusões em relação à ficha de 27/12/2026.",
+    "Acréscimo da ficha, não reconferido por mim: o teste de RM foi anotado com ajuda do MedSAM e do ITK-SNAP (p. 6), o que pode favorecer o MedSAM."
+   ],
+   "impressao": "Origem da rede 'umamba' do Artigo 3. Sobre o nnU-Net o ganho é pequeno (0,7 a 2,8 pontos de Dice ou F1), com desvios grandes e sem teste estatístico. Não avalia imagens de ultrassom. Traz adrenais em CT e RM, e em 2D o Dice delas fica perto de 0,5.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–17 do PDF = numeração impressa 1–17 do preprint arXiv",
+   "nao_confirmado": [
+    "Publicação em periódico ou conferência (a nota da fonte não achou versão no Crossref).",
+    "Número de parâmetros e tempo de inferência não aparecem no texto."
+   ],
+   "observacoes": "Texto das p. 1–17 lido pela extração do Drive (referências não lidas linha a linha). Os números foram conferidos à mão contra esse texto. A página foi deduzida dos cabeçalhos do texto extraído; confira no PDF antes de citar.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Apresentar o bloco híbrido e as duas variantes (p. 4–5).",
+     "paginas_pdf": [
+      4,
+      5,
+      7
+     ],
+     "para_que": "Descrever a 'umamba'.",
+     "secao": "Metodologia"
+    },
+    {
+     "destino": "A3",
+     "exemplo": "Citar o Dice das adrenais em 2D (p. 17), sem comparar direto com ultrassom de gato.",
+     "paginas_pdf": [
+      16,
+      17
+     ],
+     "para_que": "Mostrar a dificuldade das adrenais.",
+     "secao": "Discussão"
+    }
+   ],
+   "paginas_pdf": 17,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "5",
+     "pagina_pdf": 5,
+     "ponto": "Cada bloco tem dois blocos residuais seguidos de um bloco Mamba; a variante U-Mamba_Bot usa o bloco só no gargalo e a U-Mamba_Enc em todo o codificador."
+    },
+    {
+     "pagina_impressa": "6",
+     "pagina_pdf": 6,
+     "ponto": "Quatro conjuntos: CT de abdome (50 treino, 50 teste) e RM (60 e 50), ambos com 13 órgãos, entre eles as duas adrenais; endoscopia (1800 e 1200 quadros, 7 instrumentos) e microscopia (1000 e 101)."
+    },
+    {
+     "pagina_impressa": "7",
+     "pagina_pdf": 7,
+     "ponto": "Tudo dentro do nnU-Net, com SGD e perda Dice mais entropia cruzada, sem aumento no teste."
+    },
+    {
+     "pagina_impressa": "8",
+     "pagina_pdf": 8,
+     "ponto": "Treino do zero por 1000 épocas em uma GPU A100. Dice na CT: nnU-Net 0,8615, Bot 0,8683, Enc 0,8638; na RM 3D: 0,8309, 0,8453 e 0,8501."
+    },
+    {
+     "pagina_impressa": "9",
+     "pagina_pdf": 9,
+     "ponto": "Em 2D, a melhor variante contra o nnU-Net: RM 0,7625 e 0,7450; endoscopia 0,6540 e 0,6264; microscopia (F1) 0,5607 e 0,5383."
+    },
+    {
+     "pagina_impressa": "16",
+     "pagina_pdf": 16,
+     "ponto": "Adrenal direita na CT: nnU-Net 0,8231, Bot 0,8140, Enc 0,7827 (o nnU-Net é o melhor); esquerda: 0,7921, 0,8323 e 0,8206. Na RM 3D, direita 0,6238, 0,6287 e 0,6438; esquerda 0,7021, 0,7225 e 0,7419."
+    },
+    {
+     "pagina_impressa": "17",
+     "pagina_pdf": 17,
+     "ponto": "Em RM 2D, adrenal direita: nnU-Net 0,4960, Bot 0,5513, Enc 0,5371; esquerda: 0,5419, 0,5682 e 0,5642."
+    }
+   ],
+   "referencia_curta": "Ma, Li e Wang (2024)",
+   "relevancia": "média",
+   "tipo_estudo": "Proposta de rede que junta convolução e blocos Mamba dentro do nnU-Net, avaliada em CT, RM, endoscopia e microscopia (preprint arXiv)",
+   "titulo": "U-Mamba: Enhancing Long-range Dependency for Biomedical Image Segmentation",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Ma 2024 - U-Mamba.pdf",
+   "autor": "Ma, Li e Wang",
+   "ano": "2024"
+  },
+  {
+   "codigo": "N159",
+   "como_usar": [
+    "Descrever a rede de comparação só com Mamba.",
+    "Alertar que aumentar a resolução não garantiu ganho.",
+    "Declarar as diferenças do código do Artigo 3 (entrada, pesos e treino)."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "Os números das Tabelas I, II, III, V e VI conferem na imagem.",
+     "Tabela IV: no ISIC17 o dropout 0,0 (89,17) supera o 0,2 adotado (89,03)."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Fig. 2",
+     "Tabelas I–VI",
+     "Fig. 4",
+     "Algoritmo 1"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "p. 1, 2, 4, 8 e 9 como imagem (Fig. 1, 3 e 5).",
+    "paginas_pdf_examinadas": "3, 5 a 7"
+   },
+   "cuidados": [
+    "Divisão 7:3 sem validação na pele; no Synapse, 18 casos de treino e 12 de teste.",
+    "'Primeiro modelo só com SSM' é afirmação dos autores.",
+    "O cabeçalho da revista no PDF é o modelo do LaTeX; não usar como veículo."
+   ],
+   "dialoga_com": [
+    "N160",
+    "N158",
+    "N157"
+   ],
+   "divergencias_fichamento": [
+    "Sem divergência nos números e nas conclusões em relação à ficha de 27/12/2026."
+   ],
+   "impressao": "Origem da rede 'vmunet' do Artigo 3. Ganhos modestos, sem dispersão nem teste estatístico, e as escolhas (dropout, arquitetura) parecem ter sido comparadas no próprio conjunto de teste, pois não há validação. Não há ultrassom.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–9 do PDF = p. 1–9 impressas no preprint arXiv 2402.02491v2",
+   "nao_confirmado": [
+    "Publicação no ACM TOMM, ano e DOI (vêm do Crossref, não do PDF)."
+   ],
+   "observacoes": "Texto das p. 1–9 lido; referências não lidas linha a linha.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Apresentar os blocos VSS e o desenho assimétrico (p. 3–4).",
+     "paginas_pdf": [
+      3,
+      4
+     ],
+     "para_que": "Descrever a 'vmunet'.",
+     "secao": "Metodologia"
+    },
+    {
+     "destino": "A3",
+     "exemplo": "Citar as Tabelas III e VI (p. 6–7).",
+     "paginas_pdf": [
+      6,
+      7
+     ],
+     "para_que": "Discutir pré-treino e resolução.",
+     "secao": "Discussão"
+    }
+   ],
+   "paginas_pdf": 9,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "3",
+     "pagina_pdf": 3,
+     "ponto": "Codificador e decodificador usam blocos VSS do VMamba, recortes de 4x4, atalhos por soma e desenho assimétrico, com 2, 2, 2, 2 blocos no codificador e 2, 2, 2, 1 no decodificador."
+    },
+    {
+     "pagina_impressa": "5",
+     "pagina_pdf": 5,
+     "ponto": "Treino: 256x256 na pele e 224x224 no Synapse, lote 32, AdamW 1e-3, 300 épocas, pesos do VMamba-S pré-treinado no ImageNet."
+    },
+    {
+     "pagina_impressa": "5",
+     "pagina_pdf": 5,
+     "ponto": "No ISIC17, Dice 89,03 contra 88,40 da TransFuse; no ISIC18, 89,71 contra 89,27."
+    },
+    {
+     "pagina_impressa": "6",
+     "pagina_pdf": 6,
+     "ponto": "No Synapse, Dice 81,08 e HD95 19,21 mm, contra 79,13 e 21,55 da Swin-UNet; a MEW-UNet tem HD95 melhor (16,44)."
+    },
+    {
+     "pagina_impressa": "6",
+     "pagina_pdf": 6,
+     "ponto": "Sem pré-treino o Dice cai de 89,03 para 87,38 (ISIC17) e de 89,71 para 88,06 (ISIC18)."
+    },
+    {
+     "pagina_impressa": "6",
+     "pagina_pdf": 6,
+     "ponto": "A versão adotada tem 27,43 milhões de parâmetros e 4,11 GFLOPs."
+    },
+    {
+     "pagina_impressa": "7",
+     "pagina_pdf": 7,
+     "ponto": "Entrada de 512x512 piorou muito: Dice 82,96 contra 89,03 com 256x256 no ISIC17."
+    }
+   ],
+   "referencia_curta": "Ruan, Li e Xiang (2025)",
+   "relevancia": "média",
+   "tipo_estudo": "Proposta de rede em U só com blocos de espaço de estados (Mamba), avaliada em lesão de pele e tomografia de abdome (preprint arXiv v2)",
+   "titulo": "VM-UNet: Vision Mamba UNet for Medical Image Segmentation",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Ruan 2024 - VM-UNet.pdf",
+   "autor": "Ruan, Li e Xiang",
+   "ano": "2025"
+  },
+  {
+   "codigo": "N160",
+   "como_usar": [
+    "Explicar o codificador VSS e a varredura SS2D.",
+    "Citar a origem dos pesos pré-treinados no ImageNet usados pela 'vmunet'."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "VMamba-T no ADE20K: Tabela 2 traz 47,9 e Tabela 8 traz 48,0.",
+     "Os ganhos sobre Swin e ConvNeXt citados no texto (p. 7) conferem com a Tabela 2."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Tabelas 1, 2, 6 e 8",
+     "Fig. 13"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "demais páginas como imagem, inclusive as Figuras 1–12.",
+    "paginas_pdf_examinadas": "6, 7, 21 e 23"
+   },
+   "cuidados": [
+    "Resultados são em imagens naturais; não valem como evidência para ultrassom.",
+    "O artigo muda entre versões do preprint; a VM-UNet (N159) pode ter usado pesos de uma versão anterior (NÃO CONFIRMADO).",
+    "O PDF traz 'Preprint. Under review.' na p. 1."
+   ],
+   "dialoga_com": [
+    "N159",
+    "N158",
+    "N157"
+   ],
+   "divergencias_fichamento": [
+    "Sem divergência nos números e nas conclusões em relação à ficha de 27/12/2026.",
+    "Acréscimo, conferido no texto: a p. 18 diz que com taxa 2e-3 a VMamba-T chega a 80,7%, abaixo dos 82,6% da Tabela 1 com 1e-3; não citar o 80,7%."
+   ],
+   "impressao": "É a base do codificador da 'vmunet'. Explica a varredura em quatro direções (SS2D) e mostra bons números em ImageNet, COCO e ADE20K. Não testa imagem médica nem ultrassom, e os autores declaram não ter feito análise estatística.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–33 do PDF = p. 1–33 impressas no preprint arXiv 2401.10166v4",
+   "nao_confirmado": [
+    "Publicação no NeurIPS 2024, páginas e DOI (vêm do Crossref, não do PDF)."
+   ],
+   "observacoes": "Texto das p. 1–10 e 15–33 lido; p. 11–14 são referências, não lidas linha a linha. Tabelas largas do apêndice foram lidas pelo texto extraído.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Explicar o SS2D (p. 4–5) junto da VM-UNet.",
+     "paginas_pdf": [
+      4,
+      5
+     ],
+     "para_que": "Descrever o codificador da 'vmunet'.",
+     "secao": "Metodologia"
+    },
+    {
+     "destino": "Q",
+     "exemplo": "Uma frase sobre custo linear contra o quadrático da atenção (p. 1–2).",
+     "paginas_pdf": [
+      1,
+      2
+     ],
+     "para_que": "Situar Mamba em visão.",
+     "secao": "Revisão de literatura"
+    }
+   ],
+   "paginas_pdf": 33,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "2",
+     "pagina_pdf": 2,
+     "ponto": "O SS2D percorre os recortes por quatro caminhos, para levar o Mamba (sequência em uma dimensão) a imagens, com custo linear."
+    },
+    {
+     "pagina_impressa": "6",
+     "pagina_pdf": 6,
+     "ponto": "ImageNet-1K, entrada 224: VMamba-T 82,6, S 83,6 e B 83,9 de acerto top-1; a T tem 30M de parâmetros e 4,9G de FLOPs."
+    },
+    {
+     "pagina_impressa": "7",
+     "pagina_pdf": 7,
+     "ponto": "COCO (Mask R-CNN, 1x): AP de caixa 47,3, 48,7 e 49,2; ADE20K: mIoU 47,9, 50,6 e 51,0 (T, S e B)."
+    },
+    {
+     "pagina_impressa": "10",
+     "pagina_pdf": 10,
+     "ponto": "Limitações declaradas: falta estudar pré-treino próprio, o tamanho Large e a busca fina de hiperparâmetros."
+    },
+    {
+     "pagina_impressa": "18",
+     "pagina_pdf": 18,
+     "ponto": "Treino no ImageNet do zero: 300 épocas, lote 1024, AdamW, taxa 1e-3, em oito GPUs A100."
+    },
+    {
+     "pagina_impressa": "25",
+     "pagina_pdf": 25,
+     "ponto": "Sem novo ajuste, o acerto da VMamba-T cai de 82,60 (224) para 74,66 (768)."
+    },
+    {
+     "pagina_impressa": "30",
+     "pagina_pdf": 30,
+     "ponto": "Na lista do NeurIPS, os autores respondem que não há barras de erro nem teste estatístico, pelo custo de treino."
+    }
+   ],
+   "referencia_curta": "Liu et al. (2024)",
+   "relevancia": "média",
+   "tipo_estudo": "Proposta de espinha dorsal de visão baseada em espaço de estados, avaliada em imagens naturais (preprint arXiv v4)",
+   "titulo": "VMamba: Visual State Space Model",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Liu 2024 - VMamba.pdf",
+   "autor": "Liu et al.",
+   "ano": "2024"
+  },
+  {
+   "codigo": "N161",
+   "como_usar": [
+    "Descrever a rede leve de comparação.",
+    "Copiar a boa prática de relatar parâmetros, FLOPs e tempo em CPU.",
+    "Declarar o que o código do Artigo 3 mudou em relação à versão de colonoscopia."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "Os números das Tabelas 3, 4, 6 e 7 conferem na imagem.",
+     "Na Tabela 8 (lida pelo texto), as versões sem o bloco dilatado têm cerca de metade dos parâmetros das versões com ele; o ganho atribuído ao bloco se mistura com o aumento de capacidade (conta da IA)."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Tabelas 3, 4, 6 e 7",
+     "Fig. 4"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "demais páginas como imagem (Figuras 1–3); material suplementar não está no PDF.",
+    "paginas_pdf_examinadas": "10, 12 a 14"
+   },
+   "cuidados": [
+    "Colonoscopia, não ultrassom.",
+    "Divisão por imagem, com risco de quadros do mesmo exame nos dois lados.",
+    "Sem dispersão no corpo do artigo.",
+    "O DOI e o volume na nota da fonte (Sensors v. 27, art. 69, 2026) não aparecem no PDF, e o volume não combina com o ano; conferir antes de citar."
+   ],
+   "dialoga_com": [
+    "N150",
+    "N158",
+    "N159"
+   ],
+   "divergencias_fichamento": [
+    "Sem divergência nos números e nas conclusões em relação à ficha de 27/12/2026.",
+    "Recortes diferentes, os dois certos: no teste externo a ficha compara com a UNet-Medium (0,6797 e 0,7958), que a UltraSeg-130K passa por pouco; esta leitura compara com a UNet-Base (0,7094 e 0,8163), que fica acima."
+   ],
+   "impressao": "Origem da rede 'ultraseg' do Artigo 3 (versão de colonoscopia). Bom desenho de comparação (três sementes, dois conjuntos externos, tempo em um núcleo de CPU). Não há ultrassom; os desvios-padrão ficaram no material suplementar, que não está no PDF.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–19 do PDF = preprint arXiv 2602.04381v3 (sem número de página impresso no texto extraído)",
+   "nao_confirmado": [
+    "Publicação na revista Sensors (dado do Crossref na nota da fonte; o PDF é o preprint).",
+    "Número impresso das páginas."
+   ],
+   "observacoes": "Texto das p. 1–16 lido; p. 17–19 são referências, não lidas linha a linha.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Apresentar o bloco dilatado e a fusão (p. 5–6).",
+     "paginas_pdf": [
+      5,
+      6
+     ],
+     "para_que": "Descrever a 'ultraseg'.",
+     "secao": "Metodologia"
+    },
+    {
+     "destino": "A3",
+     "exemplo": "Tabela de parâmetros, FLOPs e quadros por segundo (p. 8 e 11).",
+     "paginas_pdf": [
+      8,
+      11
+     ],
+     "para_que": "Modelo de relato de custo.",
+     "secao": "Metodologia"
+    }
+   ],
+   "paginas_pdf": 19,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 5,
+     "ponto": "Parte da LB-UNet e junta bloco de convolução dilatada (taxas 1, 2 e 3), fusão com porta por predição e rótulo de borda por Canny."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 7,
+     "ponto": "Três sementes, 256x256, lote 4, Adam 3e-4, 100 épocas, parada antecipada; GPU 5090."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 10,
+     "ponto": "Misto, 256: UltraSeg-130K (0,130M) Dice 0,8038 contra 0,7685 da LB-UNet e 0,8318 da UNet-Medium (7,76M)."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 10,
+     "ponto": "Externos: ETIS-Larib 0,6821 e BKAI-IGH 0,8001, contra 0,7094 e 0,8163 da UNet-Base (31M)."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 11,
+     "ponto": "Um núcleo de CPU (i5-14600K): 51,7 quadros por segundo a 256 e 30,3 a 352, só a rede, sem pré e pós-processamento."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 12,
+     "ponto": "Ao ampliar para 4,38M o Dice vai a 0,8503, com 7,3 quadros por segundo."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 16,
+     "ponto": "Os autores pedem validação prospectiva; a divisão é por imagem, pois os dados não trazem procedimento ou paciente."
+    }
+   ],
+   "referencia_curta": "Gao et al. (2026)",
+   "relevancia": "média",
+   "tipo_estudo": "Proposta de redes muito leves (UltraSeg) para segmentar pólipo em colonoscopia, com validação externa e tempo em CPU (preprint arXiv v3)",
+   "titulo": "Sub-0.3M Parameters for Real-Time Colonoscopic Polyp Segmentation: A Bottom-Up Ultra-Lightweight Architecture for Resource-Limited Clinical Settings",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Gao 2026 - UltraSeg (original, colonoscopia).pdf",
+   "autor": "Gao et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N162",
+   "como_usar": [
+    "Descrever a rede 'medsam' e dizer que o artigo usa caixa como entrada.",
+    "Declarar como o código do Artigo 3 usa o modelo (ajuste por LoRA; com ou sem caixa) para a comparação ser justa.",
+    "Citar a divisão por exame como boa prática contra vazamento."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "As dez barras da Fig. 2a somam exatamente 1.570.263; o ultrassom (94.450) é cerca de 6% (conta da IA)."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Fig. 2",
+     "Fig. 5"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "demais páginas como imagem (Figuras 1, 3 e 4); material suplementar não está no PDF.",
+    "paginas_pdf_examinadas": "5 e 8"
+   },
+   "cuidados": [
+    "Precisa de caixa: não é segmentação automática.",
+    "Não comparar o Dice com o de redes automáticas sem dizer isso.",
+    "O estudo de anotação tem 10 casos e dois especialistas."
+   ],
+   "dialoga_com": [
+    "N164",
+    "N163",
+    "N158"
+   ],
+   "divergencias_fichamento": [
+    "Sem divergência nos números e nas conclusões em relação à ficha de 27/12/2026.",
+    "Acréscimo, conferido no texto: o artigo diz 10 modalidades e lista 9 na p. 12."
+   ],
+   "impressao": "Origem da rede 'medsam' do Artigo 3. Muito grande e com validação externa, mas só funciona com uma caixa desenhada pelo usuário, e o ultrassom é cerca de 6% dos dados. Os números por tarefa estão no material suplementar, que não está no PDF.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–20 do PDF = p. 1–20 do preprint arXiv 2304.12306v3 (não é a paginação da Nature Communications)",
+   "nao_confirmado": [
+    "Paginação e texto final da versão da Nature Communications."
+   ],
+   "observacoes": "Texto das p. 1–15 lido; p. 16–20 são referências, não lidas linha a linha.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Arquitetura e treino (p. 10–12).",
+     "paginas_pdf": [
+      11,
+      12
+     ],
+     "para_que": "Descrever a 'medsam'.",
+     "secao": "Metodologia"
+    },
+    {
+     "destino": "A3",
+     "exemplo": "Citar o estudo de anotação (p. 8), avisando que é tumor de adrenal humana em CT.",
+     "paginas_pdf": [
+      8,
+      13
+     ],
+     "para_que": "Motivar anotação assistida.",
+     "secao": "Introdução"
+    },
+    {
+     "destino": "A3",
+     "exemplo": "Citar a divisão por exame e vídeo (p. 11).",
+     "paginas_pdf": [
+      11
+     ],
+     "para_que": "Justificar divisão por animal.",
+     "secao": "Metodologia"
+    }
+   ],
+   "paginas_pdf": 20,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "1",
+     "pagina_pdf": 1,
+     "ponto": "Treinado com 1.570.263 pares imagem-máscara de 10 modalidades; avaliado em 86 tarefas internas e 60 externas."
+    },
+    {
+     "pagina_impressa": "5",
+     "pagina_pdf": 5,
+     "ponto": "Fig. 2: RM 583.519, CT 560.246, endoscopia 244.569 e ultrassom 94.450 pares."
+    },
+    {
+     "pagina_impressa": "8",
+     "pagina_pdf": 8,
+     "ponto": "Na anotação de tumor de adrenal em CT, o tempo caiu 82,37% e 82,95% para dois especialistas."
+    },
+    {
+     "pagina_impressa": "11",
+     "pagina_pdf": 11,
+     "ponto": "Divisão 80/10/10, por exame ou vídeo quando há continuidade, para evitar vazamento."
+    },
+    {
+     "pagina_impressa": "12",
+     "pagina_pdf": 12,
+     "ponto": "Parte do SAM ViT-base, congela o codificador de caixa; Dice mais entropia cruzada, AdamW 1e-4, lote 160, 150 épocas, 20 GPUs A100, sem aumento de dados."
+    },
+    {
+     "pagina_impressa": "9",
+     "pagina_pdf": 9,
+     "ponto": "Limitações: desequilíbrio de modalidades e dificuldade em estruturas ramificadas, como vasos."
+    }
+   ],
+   "referencia_curta": "Ma et al. (2024)",
+   "relevancia": "alta",
+   "tipo_estudo": "Modelo de base para segmentação médica guiada por caixa (SAM ajustado), com validação interna e externa (arquivo do arXiv v3)",
+   "titulo": "Segment Anything in Medical Images",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Ma 2024 - MedSAM (versão arXiv).pdf",
+   "autor": "Ma et al.",
+   "ano": "2024"
+  },
+  {
+   "codigo": "N163",
+   "como_usar": [
+    "Descrever o ajuste por LoRA usado no Artigo 3.",
+    "Justificar posto baixo e projeções q e v.",
+    "Avisar que a receita de treino pesa muito no resultado."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "Os números das Tabelas 1 a 7 conferem na imagem.",
+     "TransUNet: Tabela 1 traz 77,48 e Tabela 7 traz 77,78 como original."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Tabelas 1–7",
+     "Fig. 6"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "demais páginas como imagem (Figuras 1–5).",
+    "paginas_pdf_examinadas": "9 e 11 a 13"
+   },
+   "cuidados": [
+    "Sem validação separada; posto e parada parecem escolhidos nos 12 casos de teste.",
+    "Só CT; não há ultrassom.",
+    "A própria p. 9 diz que o método é competitivo, mas não o melhor."
+   ],
+   "dialoga_com": [
+    "N162",
+    "N164",
+    "N156",
+    "N157"
+   ],
+   "divergencias_fichamento": [
+    "Sem divergência nos números e nas conclusões em relação à ficha de 27/12/2026.",
+    "Acréscimo, conferido na imagem: o texto fala em decaimento exponencial da taxa, mas a eq. 5 (p. 8) é linear."
+   ],
+   "impressao": "Origem do ajuste por LoRA usado nas redes 'medsam' e 'ultrasam' do Artigo 3. Ideia simples e útil: congelar o codificador e treinar pouco parâmetro, sem precisar de caixa. Testado só em CT, sem validação separada, e não supera o melhor método comparado.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–16 do PDF = p. 1–16 do preprint arXiv 2304.13785v2",
+   "nao_confirmado": [
+    "Publicação em periódico ou conferência."
+   ],
+   "observacoes": "Texto das p. 1–13 lido; p. 14–16 são referências, não lidas linha a linha.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Explicar as camadas adicionadas (p. 5–6) e o posto (p. 9).",
+     "paginas_pdf": [
+      5,
+      6,
+      9
+     ],
+     "para_que": "Descrever o LoRA.",
+     "secao": "Metodologia"
+    },
+    {
+     "destino": "A3",
+     "exemplo": "Citar as Tabelas 4 a 6 (p. 12–13).",
+     "paginas_pdf": [
+      12,
+      13
+     ],
+     "para_que": "Alertar sobre hiperparâmetros.",
+     "secao": "Discussão"
+    }
+   ],
+   "paginas_pdf": 16,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "3",
+     "pagina_pdf": 3,
+     "ponto": "Congela o codificador de imagem do SAM e treina LoRA, codificador de prompt e decodificador; o que muda ocupa 18,81M, 5,25% do modelo (358M)."
+    },
+    {
+     "pagina_impressa": "7",
+     "pagina_pdf": 7,
+     "ponto": "Não precisa de prompt na inferência: usa o vetor padrão, que também é treinado."
+    },
+    {
+     "pagina_impressa": "9",
+     "pagina_pdf": 9,
+     "ponto": "LoRA nas projeções q e v, posto 4, perda 0,2 entropia cruzada mais 0,8 Dice, taxa 0,005, parada em 160 épocas."
+    },
+    {
+     "pagina_impressa": "9",
+     "pagina_pdf": 9,
+     "ponto": "Synapse (18 treino, 12 teste): Dice 81,88 e Hausdorff 20,64; a DAE-Former tem 82,43 e a HiFormer HD 14,70."
+    },
+    {
+     "pagina_impressa": "12",
+     "pagina_pdf": 12,
+     "ponto": "Posto 1, 4 e 16 deram 78,26, 81,88 e 69,03; LoRA em q, k, v e o caiu para 50,93."
+    },
+    {
+     "pagina_impressa": "13",
+     "pagina_pdf": 13,
+     "ponto": "Sem aquecimento e AdamW o Dice foi 56,54; com os dois, 81,88."
+    }
+   ],
+   "referencia_curta": "Zhang e Liu (2023)",
+   "relevancia": "alta",
+   "tipo_estudo": "Ajuste do SAM por LoRA para segmentação automática, avaliado em CT (Synapse) (preprint arXiv v2)",
+   "titulo": "Customized Segment Anything Model for Medical Image Segmentation",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Zhang e Liu 2023 - SAMed.pdf",
+   "autor": "Zhang e Liu",
+   "ano": "2023"
+  },
+  {
+   "codigo": "N164",
+   "como_usar": [
+    "Justificar o codificador pré-treinado em ultrassom como rede de comparação.",
+    "Declarar que o Artigo 3 ajusta por LoRA, e que aqui o ajuste completo foi melhor que LoRA (Tabela 2).",
+    "Avisar que o pré-treino não inclui dado veterinário."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "O texto da p. 5 dá mAP com ponto de 67,5 e 57,5; a Tabela 2 dá 67,1 e 58,2.",
+     "O texto da p. 5 fala em ganho de 3–5% de mAP sobre o SAM; pela Tabela 3 a diferença na segmentação da mama é 54,7 para 60,9 (6,2 pontos).",
+     "MMOTU2D: 1469 imagens no texto (p. 3) e 1489 na Tabela 1.",
+     "As linhas da Tabela 1 no texto extraído somam 186.894 imagens e 279.765 máscaras (conta da IA): os 282 mil se referem a pares imagem-máscara, não a imagens diferentes."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Tabelas 1–5 pelo texto extraído"
+    ],
+    "metodo": "leitura do texto completo extraído pelo Google Drive; nenhuma página vista como imagem",
+    "nao_examinado": "Figuras 1–4 e o desenho das tabelas: o PDF passa do limite de 10 MB do conector do Drive.",
+    "paginas_pdf_examinadas": "nenhuma"
+   },
+   "cuidados": [
+    "Citar como 282.321 pares imagem-máscara (p. 2), não como imagens.",
+    "'Supera em todas as tarefas' não vale para a precisão: no ovário, USFM, DeblMIM e dinov2 têm precisão maior (Tabela 3).",
+    "Sobre o USFM, a vantagem em F1 é mínima (87,5 contra 87,2; 62,0 contra 61,9).",
+    "Sem dispersão nem teste estatístico.",
+    "Com caixa, no ovário o Med-SA empata com o UltraSam (79,5)."
+   ],
+   "dialoga_com": [
+    "N162",
+    "N163",
+    "N173"
+   ],
+   "divergencias_fichamento": [
+    "Sem divergência nos números e nas conclusões em relação à ficha de 27/12/2026.",
+    "Correção desta leitura na comparação: o ponto da p. 5 usava o SAM com LoRA, que não é a melhor adaptação; agora usa o Med-SA.",
+    "Correção desta leitura: o ponto da p. 1 agora separa o que o resumo diz (imagens) do total de pares imagem-máscara.",
+    "A ficha observa que a Tabela 1 não nomeia base de bexiga nem de adrenal; o artigo não diz quais órgãos há em AbdomenUS (60 imagens)."
+   ],
+   "impressao": "Origem do codificador 'ultrasam' do Artigo 3. Mostra que ajustar o SAM por inteiro com muito ultrassom supera ou empata com os SAM médicos em segmentação com clique ou caixa, em três conjuntos públicos. O ganho não vale para todos: no GIST o SAM original é melhor nas tarefas derivadas. Só há ultrassom humano.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–8 do PDF = numeração 1–8 do manuscrito aceito (não é a paginação da revista)",
+   "nao_confirmado": [
+    "Volume, número e páginas na revista (vêm do Crossref, não do PDF).",
+    "Diferença entre a soma de máscaras da Tabela 1 e o total de 282.321: pode ser linha perdida na extração do texto."
+   ],
+   "observacoes": "Texto das p. 1–8 lido pela extração do Drive (referências não lidas linha a linha). Os números foram conferidos à mão contra esse texto. A página foi deduzida das marcas de rodapé do texto extraído; confira no PDF antes de citar.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Dizer dados, arquitetura e treino do codificador (p. 3–4).",
+     "paginas_pdf": [
+      3,
+      4
+     ],
+     "para_que": "Descrever a 'ultrasam'.",
+     "secao": "Metodologia"
+    },
+    {
+     "destino": "A3",
+     "exemplo": "Usar o caso do GIST (p. 6–7): sonda pouco vista no treino derruba o resultado.",
+     "paginas_pdf": [
+      6,
+      7
+     ],
+     "para_que": "Falar de mudança de domínio.",
+     "secao": "Discussão"
+    }
+   ],
+   "paginas_pdf": 8,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "1",
+     "pagina_pdf": 1,
+     "ponto": "US-43d reúne 43 conjuntos públicos de ultrassom, cobrindo 58 estruturas; o resumo fala em mais de 282.000 imagens com máscara, mas o total de 282.321 é de pares imagem-máscara (p. 2). O UltraSam é um modelo no estilo SAM treinado neles."
+    },
+    {
+     "pagina_impressa": "3",
+     "pagina_pdf": 3,
+     "ponto": "Testes em BUS-BRA (mama), MMOTU2D (ovário) e GIST514-DB (tumor gastrointestinal, sonda radial)."
+    },
+    {
+     "pagina_impressa": "4",
+     "pagina_pdf": 4,
+     "ponto": "Parte dos pesos SAM ViT-b, com ajuste completo em quatro GPUs H100 por 30k iterações e imagens de 1024x1024."
+    },
+    {
+     "pagina_impressa": "5",
+     "pagina_pdf": 5,
+     "ponto": "Com um ponto, mAP do UltraSam 67,1, 58,2 e 55,5 nos três testes, contra 64,4, 55,9 e 52,0 do Med-SA, a melhor adaptação comparada; com caixa, 79,1, 79,5 e 73,0, contra 78,0, 79,5 e 70,0."
+    },
+    {
+     "pagina_impressa": "6",
+     "pagina_pdf": 6,
+     "ponto": "Classificação (F1) do UltraSam contra o SAM: 87,5 e 79,1 (mama), 62,0 e 51,2 (ovário); no GIST perde: 73,5 contra 84,8."
+    },
+    {
+     "pagina_impressa": "7",
+     "pagina_pdf": 7,
+     "ponto": "No GIST, misturar imagens naturais (SA-1B) ao treino levou o F1 de 73,5 a 83,0; os autores apontam a sonda radial, rara no US-43d, como causa."
+    }
+   ],
+   "referencia_curta": "Meyer et al. (2025)",
+   "relevancia": "alta",
+   "tipo_estudo": "Modelo de base (SAM ajustado) treinado em ultrassom humano com dados públicos (versão aceita no IJCARS, arquivo do arXiv)",
+   "titulo": "UltraSam: A Foundation Model for Ultrasound using Large Open-Access Segmentation Datasets",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Meyer 2024 - UltraSam.pdf",
+   "autor": "Meyer et al.",
+   "ano": "2025"
+  },
+  {
+   "codigo": "N165",
+   "como_usar": [
+    "Citar como origem do pooling por wavelet na WMA-Net.",
+    "Justificar o número de níveis e a escolha de Haar (com o cuidado abaixo)."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "Tabela 5: a MWCNN com Daubechies-2 tem PSNR um pouco maior que a com Haar em todos os conjuntos, embora o texto diga que Haar é a melhor escolha também em números (Haar é mais rápida).",
+     "Os ganhos citados sobre DnCNN conferem com a Tabela 1."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Fig. 3",
+     "Tabelas 1–6",
+     "Figs. 5–7"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "p. 1–3, 5, 9 e 10 como imagem.",
+    "paginas_pdf_examinadas": "4 e 6 a 8"
+   },
+   "cuidados": [
+    "Restauração com ruído sintético, não segmentação: o ganho não se transfere automaticamente.",
+    "Ao citar 'Haar é melhor', dizer que o melhor é o equilíbrio entre tempo e PSNR.",
+    "A p. 5 dá α = 0,01 no ADAM e, em seguida, taxa que decai de 0,001 a 0,0001."
+   ],
+   "dialoga_com": [
+    "N174",
+    "N173",
+    "N150"
+   ],
+   "divergencias_fichamento": [
+    "Sem divergência nos números e nas conclusões em relação à ficha de 27/12/2026.",
+    "Acréscimo, conferido no texto: a p. 8 chama de Tabela 4 a tabela que é a 5."
+   ],
+   "impressao": "Base direta da ideia de wavelet dentro da rede própria (WMA-Net): trocar o pooling pela transformada discreta (DWT) e voltar pela inversa, sem perder informação. É restauração de imagem, não segmentação, e não há ultrassom.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–10 do PDF = páginas do preprint arXiv 1805.07071v2 (sem número impresso no texto extraído)",
+   "nao_confirmado": [
+    "Publicação no CVPR Workshops 2018 (dado do Crossref, não do PDF)."
+   ],
+   "observacoes": "Texto das p. 1–8 lido; p. 9–10 são referências, não lidas linha a linha.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Explicar as quatro sub-bandas e a invertibilidade (p. 3–4).",
+     "paginas_pdf": [
+      3,
+      4
+     ],
+     "para_que": "Fundamentar a descida por DWT e a subida por IDWT.",
+     "secao": "Metodologia"
+    },
+    {
+     "destino": "Q",
+     "exemplo": "Usar a comparação com convolução dilatada (p. 4–5).",
+     "paginas_pdf": [
+      4,
+      5
+     ],
+     "para_que": "Relacionar wavelet e campo receptivo.",
+     "secao": "Revisão de literatura"
+    }
+   ],
+   "paginas_pdf": 10,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 2,
+     "ponto": "A DWT substitui cada pooling e a inversa faz a subida; como é invertível, a redução de resolução não perde informação."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 4,
+     "ponto": "Rede de 24 camadas, soma no lugar de concatenação nos atalhos, wavelet de Haar por padrão."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 6,
+     "ponto": "Ruído gaussiano, nível 50, Set12: PSNR 27,74 contra 27,18 da DnCNN; no Urban100, 27,42 contra 26,28."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 8,
+     "ponto": "Tabela 5: a U-Net deu 27,42 no Set12 e a MWCNN (Haar) 27,74, com tempo parecido."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 8,
+     "ponto": "Níveis de wavelet 1, 2, 3 e 4 no Set12: 27,14, 27,62, 27,74 e 27,74; os autores escolhem 3."
+    }
+   ],
+   "referencia_curta": "Liu et al. (2018)",
+   "relevancia": "alta",
+   "tipo_estudo": "Proposta de rede em U com transformada wavelet no lugar do pooling, para restauração de imagem (arquivo do arXiv v2)",
+   "titulo": "Multi-level Wavelet-CNN for Image Restoration",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Liu 2018 - Multi-level Wavelet-CNN.pdf",
+   "autor": "Liu et al.",
+   "ano": "2018"
+  },
+  {
+   "codigo": "N166",
+   "como_usar": [
+    "Citar como origem da modulação por Gabor.",
+    "Justificar o número de orientações (3 a 6 foi a faixa melhor, p. 6).",
+    "Deixar claro como a WMA-Net usa Gabor, se difere (filtro fixo que multiplica, e não filtro aprendido por parâmetros como em N167)."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "Tabela I: com núcleo 5x5 não há diferença entre 1 e 4 escalas, ao contrário do que a frase do texto sugere.",
+     "A p. 9 chama o método de 'TaylorNets', que parece sobra de outro texto."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Figs. 5–9",
+     "Tabelas I–VI"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "p. 1–5 e 10 como imagem (Figuras 1–4).",
+    "paginas_pdf_examinadas": "6 a 9"
+   },
+   "cuidados": [
+    "Classificação, não segmentação.",
+    "Sem dispersão nem teste estatístico.",
+    "Não dizer que vence em tudo: no CIFAR-100 a melhor é a WRN-28."
+   ],
+   "dialoga_com": [
+    "N167",
+    "N173"
+   ],
+   "divergencias_fichamento": [
+    "Sem divergência nos números e nas conclusões em relação à ficha de 27/12/2026.",
+    "Acréscimo, conferido na imagem: as legendas da Fig. 8 (p. 9) não batem com a Tabela V (p. 8), com 5,22 contra 6,43 (CIFAR-10) e 25,96 contra 25,16 (CIFAR-100) para a ResNet-110."
+   ],
+   "impressao": "Base de uma das peças da rede própria: modular os filtros aprendidos com filtros de Gabor em várias orientações. Mostra ganho em dígitos e imagens naturais com menos parâmetros. Não testa segmentação nem ultrassom.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–10 do PDF (arquivo do arXiv com o cabeçalho de artigo de revista; número impresso NÃO CONFIRMADO)",
+   "nao_confirmado": [
+    "Volume, número e páginas na IEEE Transactions on Image Processing (dados do Crossref)."
+   ],
+   "observacoes": "Texto das p. 1–9 lido; a p. 10 (referências e biografias) não foi lida linha a linha.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Apresentar a equação do filtro e a modulação (p. 3–4).",
+     "paginas_pdf": [
+      3,
+      4
+     ],
+     "para_que": "Fundamentar a convolução com Gabor.",
+     "secao": "Metodologia"
+    },
+    {
+     "destino": "Q",
+     "exemplo": "Usar a motivação dos filtros parecidos com Gabor (p. 2).",
+     "paginas_pdf": [
+      2
+     ],
+     "para_que": "Explicar orientação e escala.",
+     "secao": "Revisão de literatura"
+    }
+   ],
+   "paginas_pdf": 10,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 4,
+     "ponto": "Cada filtro aprendido é multiplicado, elemento a elemento, por filtros de Gabor de várias orientações; só os aprendidos são guardados e atualizados."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 6,
+     "ponto": "MNIST, núcleo 3x3: 1 escala deu erro 0,51 e 4 escalas 0,49; no 5x5 os dois deram 0,48."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 7,
+     "ponto": "MNIST-rot: erro 1,10 com núcleo 5x5; MNIST: 0,42 com 7x7."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 8,
+     "ponto": "CIFAR-10: erro 3,88 com 17,6M, contra 4,00 da WRN-28 com 36,5M; no CIFAR-100 a WRN-28 é melhor (19,25 contra 20,13)."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 9,
+     "ponto": "ImageNet de 100 classes: erro top-1 11,46 contra 11,94 da ResNet-101, com 35,85M contra 44,54M."
+    }
+   ],
+   "referencia_curta": "Luan et al. (2018)",
+   "relevancia": "média",
+   "tipo_estudo": "Proposta de convolução com filtros aprendidos multiplicados por filtros de Gabor fixos, avaliada em classificação de imagens",
+   "titulo": "Gabor Convolutional Networks",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Luan 2017 - Gabor Convolutional Networks.pdf",
+   "autor": "Luan et al.",
+   "ano": "2018"
+  },
+  {
+   "codigo": "N167",
+   "como_usar": [
+    "Citar como exemplo de Gabor com parâmetros aprendidos, com cautela.",
+    "Na implementação, usar a rotação correta e não a equação (3) como está impressa."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "Equação (3) impressa: y' = −x cosθ + y cosθ; a rotação correta é y' = −x senθ + y cosθ.",
+     "A p. 2 diz que a função de Gabor atende à monotonicidade; uma cossenoide modulada não é monótona.",
+     "A redução 'de até 21 vezes' (p. 8) se refere à primeira camada (576 contra 11.616 parâmetros, Fig. 5), não à rede toda.",
+     "Na Fig. 3 (cães e gatos) o total quase não muda: 430.464 contra 431.072."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Figs. 1–7",
+     "Tabelas 1–3",
+     "equações 1–6"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "p. 1, 9 e 10 como imagem.",
+    "paginas_pdf_examinadas": "2 a 8"
+   },
+   "cuidados": [
+    "Não citar como prova de que Gabor melhora o resultado final: no ImageNet não melhorou.",
+    "Sem repetição, dispersão ou teste estatístico."
+   ],
+   "dialoga_com": [
+    "N166"
+   ],
+   "divergencias_fichamento": [
+    "Sem divergência nos números e nas conclusões em relação à ficha de 27/12/2026."
+   ],
+   "impressao": "Útil como origem do Gabor com parâmetros aprendidos, mas é um trabalho fraco: só classificação, sem dispersão, e tem um erro na fórmula de rotação. Ganha nas primeiras épocas; no ImageNet termina um pouco abaixo da rede comum no teste.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–10 do PDF (sem número impresso no texto extraído)",
+   "nao_confirmado": [
+    "Publicação na conferência EnT 2019 (dado do Crossref, não do PDF)."
+   ],
+   "observacoes": "Texto das p. 1–10 lido.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Uma frase com as duas fontes.",
+     "paginas_pdf": [
+      2,
+      3
+     ],
+     "para_que": "Comparar as duas formas de usar Gabor (N166 fixo que modula; N167 aprendido).",
+     "secao": "Metodologia"
+    }
+   ],
+   "paginas_pdf": 10,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 2,
+     "ponto": "A camada de Gabor é a primeira da rede e seus parâmetros são atualizados por retropropagação."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 3,
+     "ponto": "Inicialização: 5 frequências e 8 orientações, sigma próximo de pi sobre a frequência e fase sorteada entre 0 e pi."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 4,
+     "ponto": "Cães contra gatos (25000 imagens, 30% validação): na época 90, teste 0,792 com Gabor contra 0,726."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 6,
+     "ponto": "AffectNet, época 45: teste 0,640 contra 0,629."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 8,
+     "ponto": "ImageNet, época 90, teste: top-1 56,01 com Gabor contra 56,68 da AlexNet."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 8,
+     "ponto": "Os autores dizem que cada época demora de 1,2 a 2 vezes mais."
+    }
+   ],
+   "referencia_curta": "Alekseev e Bobe (2019)",
+   "relevancia": "média",
+   "tipo_estudo": "Proposta de primeira camada convolucional com filtros de Gabor de parâmetros aprendidos, avaliada em classificação (artigo curto, arquivo do arXiv)",
+   "titulo": "GaborNet: Gabor filters with learnable parameters in deep convolutional neural network",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Alekseev e Bobe 2019 - GaborNet.pdf",
+   "autor": "Alekseev e Bobe",
+   "ano": "2019"
+  },
+  {
+   "codigo": "N168",
+   "como_usar": [
+    "Fundamentar a saída auxiliar de distância da WMA-Net.",
+    "Prever na avaliação métricas de contorno (HD95 e distância de superfície), não só Dice.",
+    "Implementar a ativação conferindo o sinal (dentro do órgão é negativo) e o papel do k."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "Eq. 3 impressa: f(z) = 1/(1+e^(−z/k)), com k = 1500 e 'k maior aproxima melhor'; com essa forma k maior achata a curva (conta da IA). Além disso, f(z) perto de 1 para z positivo, e o órgão é a região negativa.",
+     "Tabela 3: a versão só Dice tem HD95 menor em 5 dos 9 órgãos; a média melhor vem principalmente do nervo óptico esquerdo (11,75 ± 31,93) e da submandibular direita (conta da IA)."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Figs. 2–5",
+     "Tabelas 1–4",
+     "equações 1–5"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "p. 1, 2, 6 e 8 como imagem.",
+    "paginas_pdf_examinadas": "3 a 5 e 7"
+   },
+   "cuidados": [
+    "Dados de CT em 3D, não ultrassom em 2D.",
+    "Testes pequenos (12 e 10 casos) e desvios grandes, sem teste estatístico.",
+    "Arquitetura e hiperparâmetros ajustados no próprio conjunto MICCAI 2015 (p. 3)."
+   ],
+   "dialoga_com": [
+    "N169",
+    "N170",
+    "N171"
+   ],
+   "divergencias_fichamento": [
+    "Sem divergência nos números e nas conclusões em relação à ficha de 27/12/2026."
+   ],
+   "impressao": "Origem da segunda saída da WMA-Net. A saída de distância deixa o contorno mais liso e reduz falsos positivos distantes, mas não aumenta o Dice; o ganho médio de HD95 em vários órgãos vem de poucos casos ruins. A fórmula da função de ativação, como impressa, precisa de cuidado.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–8 do PDF (sem número impresso no texto extraído)",
+   "nao_confirmado": [
+    "Volume e páginas nos anais da AAAI (dados do Crossref)."
+   ],
+   "observacoes": "Texto das p. 1–7 lido; a p. 8 (referências) não foi lida linha a linha.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Equações 2 a 5 (p. 4), dizendo o que o Artigo 3 mudou.",
+     "paginas_pdf": [
+      4
+     ],
+     "para_que": "Descrever a saída de distância e a perda.",
+     "secao": "Metodologia"
+    },
+    {
+     "destino": "A3",
+     "exemplo": "Melhora de contorno sem ganho de Dice (p. 4 e 7).",
+     "paginas_pdf": [
+      4,
+      7
+     ],
+     "para_que": "Dizer o que se pode esperar dessa saída.",
+     "secao": "Discussão"
+    }
+   ],
+   "paginas_pdf": 8,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 2,
+     "ponto": "O mapa de distância com sinal é negativo dentro do órgão e positivo fora; a rede prevê o mapa e a segmentação juntos."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 4,
+     "ponto": "Mapa normalizado para [−1, 1] com tanh; perda Dice mais um peso λ vezes (perda de produto mais L1)."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 5,
+     "ponto": "O peso λ é 10, escolhido por busca em grade."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 5,
+     "ponto": "O hipocampo é dividido ao acaso em 60 exames de treino e 12 de teste, de um total de 72."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 4,
+     "ponto": "Hipocampo: Dice 0,840 só Dice, 0,757 só distância e 0,843 juntos; HD95 1,989, 3,393 e 1,747 mm."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 7,
+     "ponto": "Cabeça e pescoço (38 treino, 10 teste): Dice médio 0,859 só Dice e 0,845 juntos; HD95 3,32 e 1,98 mm."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 7,
+     "ponto": "HD médio 10,95 só Dice e 5,07 juntos; distância média de superfície 0,44 e 0,39 mm."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 6,
+     "ponto": "Os autores reconhecem que os mapas não são bem aprendidos em órgãos pequenos."
+    }
+   ],
+   "referencia_curta": "Xue et al. (2020)",
+   "relevancia": "alta",
+   "tipo_estudo": "Proposta de rede 3D que prevê mapa de distância com sinal junto com a segmentação, em CT (arquivo do arXiv v1)",
+   "titulo": "Shape-Aware Organ Segmentation by Predicting Signed Distance Maps",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Xue 2019 - Signed Distance Maps.pdf",
+   "autor": "Xue et al.",
+   "ano": "2020"
+  },
+  {
+   "codigo": "N169",
+   "como_usar": [
+    "Citar a perda Dice e dizer qual forma o código usa (com quadrados ou não).",
+    "Citar o desequilíbrio entre órgão e fundo (adrenal é muito pequena).",
+    "Citar a avaliação com máscara secreta como exemplo de teste limpo."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "A fórmula e o gradiente da p. 6 estão coerentes entre si; a Tabela 2 confere com o texto."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Fig. 5",
+     "Tabela 2",
+     "fórmula do Dice e gradiente"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "demais páginas como imagem (Figuras 1–4 e 6, Tabela 1).",
+    "paginas_pdf_examinadas": "6 e 8"
+   },
+   "cuidados": [
+    "Não dizer que a V-Net venceu o desafio.",
+    "A fórmula é o coeficiente; para perda, o código costuma usar 1 − D (o artigo fala em maximizar D)."
+   ],
+   "dialoga_com": [
+    "N168",
+    "N170",
+    "N150"
+   ],
+   "divergencias_fichamento": [
+    "Sem divergência nos números e nas conclusões em relação à ficha de 27/12/2026.",
+    "Acréscimo, conferido no texto: o artigo fala em convoluções 5x5x5 (p. 4), e a legenda da Tabela 1 (p. 5) fala em 3x3x3."
+   ],
+   "impressao": "Fonte clássica da perda Dice, que o Artigo 3 usa. A avaliação é boa (30 volumes com máscara secreta, medidos pelos organizadores), mas a rede não foi a melhor do desafio. É ressonância 3D, não ultrassom.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–11 do PDF = p. 1–11 do preprint arXiv 1606.04797v1",
+   "nao_confirmado": [
+    "Publicação no 3DV 2016 e páginas (dados do Crossref)."
+   ],
+   "observacoes": "Texto das p. 1–9 lido; p. 10–11 são agradecimentos e referências.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Apresentar a fórmula (p. 6).",
+     "paginas_pdf": [
+      6
+     ],
+     "para_que": "Fundamentar a perda Dice.",
+     "secao": "Metodologia"
+    },
+    {
+     "destino": "Q",
+     "exemplo": "Comparar Dice e logística (p. 8).",
+     "paginas_pdf": [
+      6,
+      8
+     ],
+     "para_que": "Explicar desequilíbrio de classes.",
+     "secao": "Revisão de literatura"
+    }
+   ],
+   "paginas_pdf": 11,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "4",
+     "pagina_pdf": 4,
+     "ponto": "Estágios com conexões residuais, convoluções 5x5x5, redução por convolução com passo 2 no lugar do pooling e ativação PReLU."
+    },
+    {
+     "pagina_impressa": "6",
+     "pagina_pdf": 6,
+     "ponto": "Perda baseada no Dice com quadrados no denominador; dispensa pesos por classe quando o fundo é muito maior que o órgão."
+    },
+    {
+     "pagina_impressa": "7",
+     "pagina_pdf": 7,
+     "ponto": "Treino com 50 volumes, com deformação aleatória e ajuste de histograma."
+    },
+    {
+     "pagina_impressa": "8",
+     "pagina_pdf": 8,
+     "ponto": "Teste com 30 volumes de máscara secreta: Dice 0,869 ± 0,033, Hausdorff 5,71 mm e nota 82,39."
+    },
+    {
+     "pagina_impressa": "8",
+     "pagina_pdf": 8,
+     "ponto": "Com perda logística ponderada a mesma rede fica em 0,739; o Imorphics tem 0,879 e o ScrAutoProstate 0,874."
+    }
+   ],
+   "referencia_curta": "Milletari, Navab e Ahmadi (2016)",
+   "relevancia": "alta",
+   "tipo_estudo": "Rede 3D totalmente convolucional com perda baseada em Dice, para próstata em ressonância (arquivo do arXiv v1)",
+   "titulo": "V-Net: Fully Convolutional Neural Networks for Volumetric Medical Image Segmentation",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Milletari 2016 - V-Net (perda Dice).pdf",
+   "autor": "Milletari, Navab e Ahmadi",
+   "ano": "2016"
+  },
+  {
    "codigo": "N17",
    "como_usar": [
     "Contextualizar na Qualificação (Q), no bloco de ambiente e relação gato–tutor, que estressores domésticos recorrentes podem originar-se de interações cotidianas mal interpretadas pelo tutor como 'brincadeira' (especialmente sem brinquedos e com contato físico direto).",
@@ -18950,6 +21251,766 @@ window.DADOS_LEITURA_COMENTADA = {
    "arquivo": "PDF/Síndrome CIF/Exploring Viewer Perceptions of Videos Depicting Cat-Dissented  Play  and Their Potential to Contribute to Harmful Interactions.pdf",
    "autor": "Henning et al.",
    "ano": "2026"
+  },
+  {
+   "codigo": "N170",
+   "como_usar": [
+    "Citar a perda focal e a fórmula.",
+    "Explicar o desequilíbrio entre pixels de fundo e de adrenal.",
+    "Informar os γ e α usados no Artigo 3 e como foram escolhidos (validação, não teste)."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "Os ganhos citados no texto (2,9; 3,2; 2,3 e 5,9 pontos) conferem com as Tabelas 1 e 2."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Fig. 4",
+     "Tabelas 1 e 2",
+     "equações 1–5"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "p. 1, 2, 4, 5, 9 e 10 como imagem.",
+    "paginas_pdf_examinadas": "3 e 6 a 8"
+   },
+   "cuidados": [
+    "Detecção em imagens naturais; não é evidência de ganho em segmentação de ultrassom.",
+    "α e γ interagem e precisam ser escolhidos juntos (p. 5)."
+   ],
+   "dialoga_com": [
+    "N169",
+    "N168"
+   ],
+   "divergencias_fichamento": [
+    "Sem divergência nos números e nas conclusões em relação à ficha de 27/12/2026."
+   ],
+   "impressao": "Fonte da perda focal que o Artigo 3 usa. Ideia simples: reduzir o peso dos exemplos fáceis. Foi testada em detecção, não em segmentação nem em ultrassom; os valores γ = 2 e α = 0,25 não devem ser copiados sem testar.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–10 do PDF = numeração impressa do preprint arXiv 1708.02002v2",
+   "nao_confirmado": [
+    "Publicação no ICCV 2017 e páginas (dados do Crossref)."
+   ],
+   "observacoes": "Texto das p. 1–9 lido; referências (fim da p. 9 e p. 10) não lidas linha a linha.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Apresentar a equação 5 (p. 3).",
+     "paginas_pdf": [
+      3
+     ],
+     "para_que": "Fundamentar a perda focal.",
+     "secao": "Metodologia"
+    },
+    {
+     "destino": "Q",
+     "exemplo": "Junto da perda Dice (N169).",
+     "paginas_pdf": [
+      1,
+      3
+     ],
+     "para_que": "Explicar desequilíbrio de classes.",
+     "secao": "Revisão de literatura"
+    }
+   ],
+   "paginas_pdf": 10,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "3",
+     "pagina_pdf": 3,
+     "ponto": "FL(pt) = −αt (1 − pt)^γ log(pt); com γ = 0 volta a ser a entropia cruzada."
+    },
+    {
+     "pagina_impressa": "3",
+     "pagina_pdf": 3,
+     "ponto": "Com γ = 2, um exemplo com pt = 0,9 tem perda 100 vezes menor que na entropia cruzada."
+    },
+    {
+     "pagina_impressa": "6",
+     "pagina_pdf": 6,
+     "ponto": "Sem ajustar a inicialização o treino diverge; iniciar a camada final com probabilidade 0,01 para a classe rara resolve."
+    },
+    {
+     "pagina_impressa": "7",
+     "pagina_pdf": 7,
+     "ponto": "γ = 2 com α = 0,25 ganhou 2,9 pontos de AP sobre a entropia cruzada balanceada."
+    },
+    {
+     "pagina_impressa": "7",
+     "pagina_pdf": 7,
+     "ponto": "Também superou a mineração de exemplos difíceis (36,0 contra 32,8 de AP)."
+    },
+    {
+     "pagina_impressa": "8",
+     "pagina_pdf": 8,
+     "ponto": "RetinaNet: AP 39,1 com ResNet-101 e 40,8 com ResNeXt-101 no COCO test-dev."
+    }
+   ],
+   "referencia_curta": "Lin et al. (2017)",
+   "relevancia": "alta",
+   "tipo_estudo": "Proposta de função de perda para desequilíbrio extremo de classes, avaliada em detecção de objetos no COCO (arquivo do arXiv v2)",
+   "titulo": "Focal Loss for Dense Object Detection",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Lin 2017 - Focal Loss.pdf",
+   "autor": "Lin et al.",
+   "ano": "2017"
+  },
+  {
+   "codigo": "N171",
+   "como_usar": [
+    "Citar como origem da supervisão profunda.",
+    "Justificar as saídas auxiliares da WMA-Net e medir o ganho com ablação própria."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "As Tabelas 1–3 conferem com o texto. A p. 9 traz 53,1131 imagens extras do SVHN, erro de digitação."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Fig. 2",
+     "Tabelas 1–3"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "p. 1–5 e 10 como imagem.",
+    "paginas_pdf_examinadas": "6 a 9"
+   },
+   "cuidados": [
+    "Não afirmar ganho em segmentação a partir deste artigo.",
+    "Os resultados são de 2014; não são o estado da arte atual.",
+    "A comparação do MNIST usa bases de comparação diferentes na Fig. 2 (0,56 e 0,50) e na Tabela 1 (0,53)."
+   ],
+   "dialoga_com": [
+    "N169",
+    "N170"
+   ],
+   "divergencias_fichamento": [
+    "Sem divergência nos números e nas conclusões em relação à ficha de 27/12/2026."
+   ],
+   "impressao": "Fonte original da supervisão profunda, peça da WMA-Net. A ideia vale: dar uma perda também às camadas do meio. Mas o teste foi em classificação de imagens pequenas, não em segmentação, e a teoria se apoia em suposições que o próprio artigo chama de frouxas.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–10 do PDF = numeração impressa do preprint arXiv 1409.5185v2",
+   "nao_confirmado": [
+    "Publicação no AISTATS 2015 e páginas (não está no PDF)."
+   ],
+   "observacoes": "Texto das p. 1–9 lido; referências não lidas linha a linha. As demonstrações das p. 5–6 não foram verificadas matematicamente.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Perda total = perda da saída + perdas auxiliares (p. 3).",
+     "paginas_pdf": [
+      3,
+      4
+     ],
+     "para_que": "Fundamentar a supervisão profunda.",
+     "secao": "Metodologia"
+    },
+    {
+     "destino": "Q",
+     "exemplo": "Motivação da p. 5.",
+     "paginas_pdf": [
+      5
+     ],
+     "para_que": "Explicar gradiente que desaparece e supervisão profunda.",
+     "secao": "Revisão de literatura"
+    }
+   ],
+   "paginas_pdf": 10,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "3",
+     "pagina_pdf": 3,
+     "ponto": "Cada camada escondida ganha um classificador auxiliar, somado à perda da saída."
+    },
+    {
+     "pagina_impressa": "4",
+     "pagina_pdf": 4,
+     "ponto": "As perdas auxiliares são do tipo SVM e podem perder peso ao longo do treino."
+    },
+    {
+     "pagina_impressa": "7",
+     "pagina_pdf": 7,
+     "ponto": "Erro de 0,39% no MNIST contra 0,56% da rede comum com softmax; o ganho é maior com poucos dados (26% com 500 amostras)."
+    },
+    {
+     "pagina_impressa": "8",
+     "pagina_pdf": 8,
+     "ponto": "CIFAR-10: 9,78% sem aumento de dados e 8,22% com aumento; CIFAR-100: 34,57%."
+    },
+    {
+     "pagina_impressa": "9",
+     "pagina_pdf": 9,
+     "ponto": "SVHN: erro de 1,92%, quase igual ao do DropConnect (1,94%)."
+    }
+   ],
+   "referencia_curta": "Lee et al. (2014)",
+   "relevancia": "alta",
+   "tipo_estudo": "Proposta de supervisão profunda em redes convolucionais de classificação, com análise teórica e quatro bases de imagens (arquivo do arXiv v2)",
+   "titulo": "Deeply-Supervised Nets",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Lee 2014 - Deeply-Supervised Nets.pdf",
+   "autor": "Lee et al.",
+   "ano": "2014"
+  },
+  {
+   "codigo": "N172",
+   "como_usar": [
+    "Citar como trabalho que une wavelet e atenção em ultrassom.",
+    "Diferenciar a WMA-Net dele (mapa de distância, Gabor, divisão por animal).",
+    "Justificar a divisão por paciente ou animal."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "Números das tabelas conferem com o texto extraído; a diferença 0,939 x 0,919 na BUSI está na própria imagem das páginas.",
+     "A legenda da Fig. 4 aplica a wavelet nos mapas do codificador; o texto da p. 13 fala em aplicar nas imagens de entrada."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Fig. 4",
+     "Tabelas 1, B-2, B-3, B-4 e B-5"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "demais páginas como imagem (Fig. 1–3 e 5–9, Tabela 2).",
+    "paginas_pdf_examinadas": "14, 19, 30 e 31"
+   },
+   "cuidados": [
+    "Os 3.818 quadros vêm de 142 exames; o artigo diz que a divisão foi ao acaso e não diz que foi por paciente, então pode haver vazamento.",
+    "As tabelas de ativação e CLAHE usam o conjunto de teste (p. 30) e repetem o resultado final; a escolha no teste favorece o modelo (leitura minha do texto, p. 16 e 29–30).",
+    "O texto fala em cinco redes, mas a Tabela 1 traz sete.",
+    "O teste de McNemar foi feito pixel a pixel, e pixels não são independentes.",
+    "Não há ablação que separe o ganho da porta de wavelet do ganho da porta de atenção."
+   ],
+   "dialoga_com": [
+    "N173",
+    "N174",
+    "N150"
+   ],
+   "divergencias_fichamento": [
+    "Sem divergência nos números e nas conclusões em relação à ficha de 27/12/2026.",
+    "Acréscimos, conferidos no texto: o resumo (p. 1) dá 0,93 de Dice na BUSI, um terceiro valor; a Tabela 2 (p. 20) não está em ordem de p, como o procedimento pede."
+   ],
+   "impressao": "É o trabalho mais próximo da WMA-Net: wavelet e atenção nas ligações da U-Net, em ultrassom. Mas tem problemas sérios: divisão dos quadros ao acaso, escolhas feitas com o que parece ser o conjunto de teste e números que se contradizem na base BUSI. Citar a ideia, não usar os números como referência.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–31 do PDF = numeração impressa da versão lida (arXiv)",
+   "nao_confirmado": [
+    "Publicação em Machine Learning: Science and Technology (dados do Crossref; o PDF lido é o do arXiv).",
+    "Se a divisão foi por paciente.",
+    "Se a versão publicada corrige a diferença da BUSI."
+   ],
+   "observacoes": "Texto das p. 1–31 lido; referências não lidas linha a linha. Relevância alta: como trabalho próximo da WMA-Net e exemplo do que evitar.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Portas de wavelet nas ligações da U-Net (p. 11 e 14).",
+     "paginas_pdf": [
+      11,
+      14
+     ],
+     "para_que": "Situar a proposta.",
+     "secao": "Revisão de literatura"
+    },
+    {
+     "destino": "Q",
+     "exemplo": "Quadros do mesmo vídeo divididos ao acaso (p. 7–8 e 16).",
+     "paginas_pdf": [
+      7,
+      8,
+      16
+     ],
+     "para_que": "Argumentar contra divisão por quadro.",
+     "secao": "Metodologia"
+    }
+   ],
+   "paginas_pdf": 31,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "11",
+     "pagina_pdf": 11,
+     "ponto": "As ligações diretas da U-Net são trocadas por uma porta de wavelet e uma porta de atenção."
+    },
+    {
+     "pagina_impressa": "14",
+     "pagina_pdf": 14,
+     "ponto": "Wavelet Daubechies db2: LL vai para a atenção, LH e HL são concatenadas e HH é descartada."
+    },
+    {
+     "pagina_impressa": "16",
+     "pagina_pdf": 16,
+     "ponto": "Treino de 300 épocas com Adam; divisão ao acaso em 80, 10 e 10 por cento."
+    },
+    {
+     "pagina_impressa": "19",
+     "pagina_pdf": 19,
+     "ponto": "No VSI: Dice 0,942 contra 0,931 do segundo colocado e sensibilidade 0,944 contra 0,928."
+    },
+    {
+     "pagina_impressa": "31",
+     "pagina_pdf": 31,
+     "ponto": "Na BUSI, a tabela B-5 dá Dice 0,939, mas as tabelas B-3 e B-4 dão 0,919 para o mesmo modelo."
+    },
+    {
+     "pagina_impressa": "30",
+     "pagina_pdf": 30,
+     "ponto": "Sem aumento de dados, o Dice na BUSI cai de 0,919 para 0,444."
+    }
+   ],
+   "referencia_curta": "Khaledyan et al. (2024)",
+   "relevancia": "alta",
+   "tipo_estudo": "Desenvolvimento de rede de segmentação (U-Net com portas de wavelet e de atenção) para lesões de mama em ultrassom, em duas bases (versão do arXiv)",
+   "titulo": "WATUNet: A Deep Neural Network for Segmentation of Volumetric Sweep Imaging Ultrasound",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Khaledyan 2023 - WATUNet.pdf",
+   "autor": "Khaledyan et al.",
+   "ano": "2024"
+  },
+  {
+   "codigo": "N173",
+   "como_usar": [
+    "Citar como método recente que usa wavelet e borda em ultrassom.",
+    "Mostrar a queda forte fora da base de treino como motivo para teste externo.",
+    "Comparar a saída de borda com o mapa de distância da WMA-Net."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "Os valores das Tabelas 1–3 conferem.",
+     "Os ganhos em porcentagem do texto são relativos, não pontos: o 2,21% da ablação é 1,82 ponto. O ganho sobre a nnU-Net sai 2,03% na minha conta, e o texto diz 2,01%."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Fig. 1–3",
+     "Tabelas 1–3"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "p. 1 como imagem.",
+    "paginas_pdf_examinadas": "2 a 5"
+   },
+   "cuidados": [
+    "Uma única divisão, sem desvio padrão nem teste estatístico.",
+    "O artigo não diz se a divisão foi por paciente.",
+    "O HD está em mm, mas o artigo não diz como converteu pixels.",
+    "A taxa de aprendizado está escrita sem o número inicial (×10⁻⁴).",
+    "SAM, MedSAM e UltraSam foram avaliados sem prompt (p. 4); a comparação com eles não é justa."
+   ],
+   "dialoga_com": [
+    "N172",
+    "N174",
+    "N150"
+   ],
+   "divergencias_fichamento": [
+    "Sem divergência nos números e nas conclusões em relação à ficha de 27/12/2026.",
+    "Acréscimos, conferidos no texto: SAM, MedSAM e UltraSam foram avaliados sem prompt (p. 4), modo para o qual não foram feitos; Med-SA e UltraSam têm o mesmo Dice na TN3K (60,70); o resumo traz uma frase truncada."
+   ],
+   "impressao": "Trabalho recente e muito próximo: usa wavelet para separar borda e estrutura, com saída extra de borda, como a WMA-Net faz com o mapa de distância. Tem ablação e teste em outra base. É curto, com uma só divisão, sem desvio padrão nem teste estatístico.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "arquivo de 5 páginas do arXiv 2512.11335v1, sem número impresso visível nas páginas examinadas",
+   "nao_confirmado": [
+    "Publicação no ISBI 2026, páginas e DOI (dados do Crossref; o PDF é o do arXiv).",
+    "O código não foi aberto."
+   ],
+   "observacoes": "Texto das 5 páginas lido. Relevância alta: como trabalho próximo da WMA-Net.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Wavelet e supervisão de borda (p. 2–3 do PDF).",
+     "paginas_pdf": [
+      2,
+      3
+     ],
+     "para_que": "Situar a WMA-Net.",
+     "secao": "Revisão de literatura"
+    },
+    {
+     "destino": "Q",
+     "exemplo": "Somar um módulo por vez (Tabela 3).",
+     "paginas_pdf": [
+      4
+     ],
+     "para_que": "Modelo de ablação.",
+     "secao": "Metodologia"
+    }
+   ],
+   "paginas_pdf": 5,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 2,
+     "ponto": "Wavelet de Haar em duas escalas sobre os mapas do DINOv3, separando estrutura (LL) e bordas (LH, HL, HH)."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 3,
+     "ponto": "Duas saídas, máscara e borda, com entropia cruzada e peso 0,3 na borda; a borda de referência sai da máscara."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 4,
+     "ponto": "BUSI com 647 imagens (só benignas e malignas), divisão 8:1:1, 300 épocas."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 3,
+     "ponto": "Na BUSI: Dice 86,52% e HD 39,63 contra 84,80% e 46,63 da nnU-Net."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 3,
+     "ponto": "Na TN3K, sem novo treino: Dice 62,09% contra 60,70% do Med-SA; a U-Net fica em 35,38%."
+    },
+    {
+     "pagina_impressa": "NÃO CONFIRMADO",
+     "pagina_pdf": 4,
+     "ponto": "Ablação: o Dice sobe de 82,35% para 84,17%, 85,13% e 86,52% ao somar os três módulos."
+    }
+   ],
+   "referencia_curta": "Zhang et al. (2025)",
+   "relevancia": "alta",
+   "tipo_estudo": "Método de segmentação de ultrassom que adapta o DINOv3 com wavelet de Haar e cabeça de borda, testado em mama e tireoide (preprint arXiv v1)",
+   "titulo": "FreqDINO: Frequency-Guided Adaptation for Generalized Boundary-Aware Ultrasound Image Segmentation",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Zhang 2025 - FreqDINO.pdf",
+   "autor": "Zhang et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N174",
+   "como_usar": [
+    "De preferência, não citar.",
+    "Se citar, só como preprint que tentou operador de wavelet, sem tirar conclusão de desempenho."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "A p. 5 traz a frase Here's a refined version with enhanced grammar, structure, and readability, resto de ferramenta de reescrita.",
+     "As saídas da Fig. 3 aparecem como contornos fracos, e o alvo descrito é a máscara preenchida."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Fig. 1–3",
+     "fórmulas",
+     "nota de rodapé do código"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "p. 1, 2 e 7 como imagem.",
+    "paginas_pdf_examinadas": "3 a 6"
+   },
+   "cuidados": [
+    "Preprint sem revisão por pares conhecida.",
+    "O texto diz resultado forte e alto, mas não há base de comparação.",
+    "Diz máximo, o que sugere o melhor valor entre execuções ou imagens; o artigo não explica.",
+    "O repositório de código é dito fechado até o fim da revisão."
+   ],
+   "dialoga_com": [
+    "N172",
+    "N173"
+   ],
+   "divergencias_fichamento": [
+    "Sem divergência nos números e nas conclusões em relação à ficha de 27/12/2026."
+   ],
+   "impressao": "Não usar como evidência. O Dice máximo é de cerca de 0,65, não há comparação com nenhum outro modelo, o texto não informa a função de perda e sobrou na página 5 uma frase de revisão automática de texto. Serve só para registrar que existe.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–7 do PDF = numeração impressa do preprint arXiv 2411.16890v1",
+   "nao_confirmado": [
+    "Existência de versão publicada.",
+    "Função de perda e forma da divisão."
+   ],
+   "observacoes": "Texto das p. 1–7 lido. O repositório não foi aberto.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Preprint sem comparação com outros modelos.",
+     "paginas_pdf": [
+      5
+     ],
+     "para_que": "No máximo uma menção.",
+     "secao": "Revisão de literatura"
+    }
+   ],
+   "paginas_pdf": 7,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "3",
+     "pagina_pdf": 3,
+     "ponto": "Cerca de 976 imagens do HC18 reduzidas para 128x128, com teste em cerca de 325."
+    },
+    {
+     "pagina_impressa": "4",
+     "pagina_pdf": 4,
+     "ponto": "Wavelet Daubechies db4 no operador, combinada com convoluções e uma U-Net."
+    },
+    {
+     "pagina_impressa": "5",
+     "pagina_pdf": 5,
+     "ponto": "Treino de 500 épocas, lote 8, otimizador Adam."
+    },
+    {
+     "pagina_impressa": "5",
+     "pagina_pdf": 5,
+     "ponto": "Único resultado numérico: Dice máximo de cerca de 0,65."
+    }
+   ],
+   "referencia_curta": "Seth, Mishra e Iyer (2024)",
+   "relevancia": "baixa",
+   "tipo_estudo": "Preprint com um modelo que soma operador de wavelet, convoluções e U-Net, para cabeça fetal em ultrassom 2D (HC18)",
+   "titulo": "U-WNO: U-Net enhanced Wavelet Neural Operator for fetal head segmentation",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Seth 2024 - U-WNO.pdf",
+   "autor": "Seth, Mishra e Iyer",
+   "ano": "2024"
+  },
+  {
+   "codigo": "N175",
+   "como_usar": [
+    "Citar em trabalhos sobre bexiga em ultrassom.",
+    "Copiar o desenho com vários observadores, separação por sujeito e Bland–Altman.",
+    "Mostrar que a parede costuma ser medida depois, e que o Artigo 3 a segmenta como classe."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "A Tabela 1 confere com o texto.",
+     "Na Fig. 5 os limites do método automático ficam perto de ±1,35 mm e os dos observadores perto de ±0,7 a ±0,8 mm (leitura visual)."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Fig. 2–5",
+     "Tabela 1",
+     "equação 2"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "p. 1–3, 5 e 9–11 como imagem.",
+    "paginas_pdf_examinadas": "4 e 6 a 8"
+   },
+   "cuidados": [
+    "Humanos saudáveis; não vale como resultado para gatos.",
+    "O resumo escreve Dice 0,93 ± 0,04 mm; Dice não tem unidade.",
+    "O artigo não diz qual segmentação alimentou a medida de 0,7 mm.",
+    "Não há teste estatístico entre os métodos."
+   ],
+   "dialoga_com": [
+    "N125",
+    "N150"
+   ],
+   "divergencias_fichamento": [
+    "Sem divergência nos números conferidos com o fichamento de 26/12/2026.",
+    "Acréscimo: a Discussão (p. 8) descreve a diferença para os observadores como de cerca de 0,2 mm, igual a 1 pixel."
+   ],
+   "impressao": "Bom exemplo próximo do Artigo 3: bexiga em ultrassom, três observadores e separação por sujeito. Mas são só 11 voluntários humanos saudáveis, a rede não segmenta a parede e o erro da medida fica um pouco acima do erro entre observadores.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–11 do PDF = p. 1–11 impressas (Sensors 2020, 20, 4175)",
+   "nao_confirmado": [
+    "Número do fascículo (n. 15, dado do Crossref)."
+   ],
+   "observacoes": "Texto das p. 1–9 lido; referências (p. 10–11) não lidas linha a linha. Comparado com o fichamento do cofre.",
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "exemplo": "Luz segmentada e parede medida depois (p. 4–5).",
+     "paginas_pdf": [
+      4,
+      5
+     ],
+     "para_que": "Segmentação da bexiga com U-Net.",
+     "secao": "Revisão de literatura"
+    },
+    {
+     "destino": "Q",
+     "exemplo": "Bland–Altman e RMSE entre observadores (p. 7–8).",
+     "paginas_pdf": [
+      7,
+      8
+     ],
+     "para_que": "Concordância entre observadores.",
+     "secao": "Metodologia"
+    }
+   ],
+   "paginas_pdf": 11,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "3",
+     "pagina_pdf": 3,
+     "ponto": "11 voluntários saudáveis (5 mulheres e 6 homens), de 22 a 71 anos."
+    },
+    {
+     "pagina_impressa": "6",
+     "pagina_pdf": 6,
+     "ponto": "80 imagens, 46 com máscara manual de três observadores; validação cruzada de 5 partes separada por sujeito."
+    },
+    {
+     "pagina_impressa": "4",
+     "pagina_pdf": 4,
+     "ponto": "U-Net 2D com duas classes (bexiga e não bexiga), entropia cruzada ponderada e Adam com taxa de 10⁻⁵."
+    },
+    {
+     "pagina_impressa": "6",
+     "pagina_pdf": 6,
+     "ponto": "Dice acima de 0,9; Hausdorff contra o observador 1 de 4,3 mm (programação dinâmica) e 5,3 mm (U-Net)."
+    },
+    {
+     "pagina_impressa": "8",
+     "pagina_pdf": 8,
+     "ponto": "RMSE da espessura de 0,7 ± 0,21 mm, contra 0,55 a 0,69 mm entre observadores."
+    },
+    {
+     "pagina_impressa": "9",
+     "pagina_pdf": 9,
+     "ponto": "Os autores apontam população pequena, só saudáveis, e um só equipamento."
+    }
+   ],
+   "referencia_curta": "Akkus et al. (2020)",
+   "relevancia": "alta",
+   "tipo_estudo": "Estudo piloto de segmentação da bexiga (U-Net e programação dinâmica) e medida da espessura da parede em ultrassom de 11 voluntários",
+   "titulo": "Fully Automated Segmentation of Bladder Sac and Measurement of Detrusor Wall Thickness from Transabdominal Ultrasound Images",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Akkus 2020 - Bexiga e detrusor em US.pdf",
+   "autor": "Akkus et al.",
+   "ano": "2020"
+  },
+  {
+   "codigo": "N176",
+   "como_usar": [
+    "Citar como filtro adaptativo baseado em estrutura.",
+    "Possível comparação clássica de despeckling.",
+    "Relacionar a Hessiana com as bordas de parede da bexiga."
+   ],
+   "conferencia_visual": {
+    "achados": [
+     "As exceções citadas no texto (cameraman com σ 0,1 e 0,2) conferem com a Tabela 2.",
+     "Na Tabela 2, o filtro AWMF com σ de 0,2 a 0,5 fica praticamente igual à imagem ruidosa, ou seja, quase não filtrou."
+    ],
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "elementos": [
+     "Tabelas 1–4",
+     "equações 1–6"
+    ],
+    "metodo": "páginas do PDF renderizadas como imagem e examinadas uma a uma",
+    "nao_examinado": "p. 1, 2 e 4–11 como imagem; a qualidade visual das Figuras 5–11 não foi avaliada.",
+    "paginas_pdf_examinadas": "3 e 12 a 14"
+   },
+   "cuidados": [
+    "Não afirmar ganho medido em ultrassom.",
+    "O método é mostrado com até três passadas e os outros filtros com uma coluna só, o que favorece o método (leitura minha, p. 12).",
+    "A máscara da mediana dentro do método é 9x9 (p. 7) e a da mediana comparada é 7x7 (p. 9).",
+    "O artigo chama a Hessiana de tensor de difusão."
+   ],
+   "dialoga_com": [
+    "N175"
+   ],
+   "divergencias_fichamento": [
+    "Sem divergência nos números e nas conclusões em relação à ficha de 27/12/2026."
+   ],
+   "impressao": "Ideia clara e fácil de reproduzir: classificar o pixel (liso, linha, borda, ponto) e filtrar de um jeito para cada tipo. A prova em ultrassom é só visual, em duas imagens; os números vêm de fotos comuns com ruído artificial.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Code (Anthropic)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md (linha do lote)"
+   },
+   "mapa_paginas": "p. 1–14 do PDF = p. 1–14 do artigo (Article ID 758439)",
+   "nao_confirmado": [
+    "Efeito do filtro sobre segmentação (o artigo não testa)."
+   ],
+   "observacoes": "Texto das p. 1–14 lido; referências não lidas linha a linha. A equação da Gaussiana e as figuras não foram conferidas em detalhe.",
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "exemplo": "Classificar e depois filtrar (p. 1–2 e 7).",
+     "paginas_pdf": [
+      1,
+      7
+     ],
+     "para_que": "Exemplificar filtros que preservam borda.",
+     "secao": "Revisão de literatura"
+    },
+    {
+     "destino": "A3",
+     "exemplo": "Reimplementar e medir o efeito no Dice da segmentação.",
+     "paginas_pdf": [
+      7,
+      9
+     ],
+     "para_que": "Candidato a comparação de despeckling.",
+     "secao": "Metodologia"
+    }
+   ],
+   "paginas_pdf": 14,
+   "pontos_principais": [
+    {
+     "pagina_impressa": "3",
+     "pagina_pdf": 3,
+     "ponto": "Autovalores da matriz Hessiana classificam o pixel; abaixo de β = 0,12 ele é tratado como liso."
+    },
+    {
+     "pagina_impressa": "4",
+     "pagina_pdf": 4,
+     "ponto": "Ponto isolado exige força acima de α = 0,45."
+    },
+    {
+     "pagina_impressa": "7",
+     "pagina_pdf": 7,
+     "ponto": "Linha e borda recebem Gaussiana 1D ao longo da estrutura; região lisa recebe mediana; ponto recebe Gaussiana 2D."
+    },
+    {
+     "pagina_impressa": "9",
+     "pagina_pdf": 9,
+     "ponto": "Os autores indicam 2 passadas como melhor custo para ultrassom comum."
+    },
+    {
+     "pagina_impressa": "10",
+     "pagina_pdf": 10,
+     "ponto": "Em ultrassom (rim e fígado), a comparação é apenas visual."
+    },
+    {
+     "pagina_impressa": "12",
+     "pagina_pdf": 12,
+     "ponto": "Na Lena com σ = 0,3, o PSNR vai de 16,6 (ruidosa) a 27,9, contra 26,9 da Gaussiana."
+    },
+    {
+     "pagina_impressa": "13",
+     "pagina_pdf": 13,
+     "ponto": "Tempo de uma passada de 0,54 a 3,06 s; o cálculo dos autovalores é a parte mais cara."
+    }
+   ],
+   "referencia_curta": "Ueng, Yen e Chen (2014)",
+   "relevancia": "média",
+   "tipo_estudo": "Proposta de filtro de speckle que classifica cada pixel pela Hessiana e escolhe o filtro, com avaliação visual em ultrassom e numérica em imagens comuns com ruído",
+   "titulo": "Ultrasound Image Enhancement Using Structure-Based Filtering",
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Ueng 2014 - Filtro de US por estrutura.pdf",
+   "autor": "Ueng, Yen e Chen",
+   "ano": "2014"
   },
   {
    "codigo": "N20",
