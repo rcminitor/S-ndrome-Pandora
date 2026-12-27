@@ -1073,6 +1073,18 @@ window.DADOS_TRADUCOES = {
    "original": "1UwjveRLrQMDSI2C7JK8Cc0DEPccwHDcV"
   },
   {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Chen 2018 - DeepLabV3+",
+   "traducao": "1NBsR5GA9dzgyeCu51qOSRF9eIK12DeiF",
+   "original": "1kVY7fvScUVezMH9nj1vyg7x-mdNy39G7"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Luan 2017 - Gabor Convolutional Networks",
+   "traducao": "1s8uYxcmmtlCnhwdEYdkRa718FZWsHJ5s",
+   "original": "1Y6OuyLN1OBpXKJjoBI897BN_ofRQ2SQB"
+  },
+  {
    "pasta": "PDF/Síndrome CIF",
    "nome": "N100_Hawkins_Thesis_Stress_enrichment_shelter_cats",
    "traducao": "1RjImM_ODxFvQYT87imVhQC_B4tspUe9I"
