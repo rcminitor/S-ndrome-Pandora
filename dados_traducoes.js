@@ -1069,7 +1069,7 @@ window.DADOS_TRADUCOES = {
   {
    "pasta": "PDF/Artigo 3 US",
    "nome": "Liu 2018 - Multi-level Wavelet-CNN",
-   "traducao": "1SaXfkOWscD22umenROYB0isuR0FvEbkN",
+   "traducao": "1jN9C6l8HoeYGvGKVP82Ppeey2aHG-EVv",
    "original": "1UwjveRLrQMDSI2C7JK8Cc0DEPccwHDcV"
   },
   {
