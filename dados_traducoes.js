@@ -1115,6 +1115,12 @@ window.DADOS_TRADUCOES = {
    "original": "1CpV-M-hLntob2Vn253TbDGbq3x_-kyb1"
   },
   {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Khaledyan 2023 - WATUNet",
+   "traducao": "1CizYlvKCIEPPuAuRrMIBOQ4zuWp48QLa",
+   "original": "16Z-6yJaK5BQgnmUxbsM9KhVslnW8G429"
+  },
+  {
    "pasta": "PDF/Síndrome CIF",
    "nome": "N100_Hawkins_Thesis_Stress_enrichment_shelter_cats",
    "traducao": "1RjImM_ODxFvQYT87imVhQC_B4tspUe9I"
