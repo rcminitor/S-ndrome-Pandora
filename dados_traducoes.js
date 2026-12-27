@@ -1085,6 +1085,18 @@ window.DADOS_TRADUCOES = {
    "original": "1Y6OuyLN1OBpXKJjoBI897BN_ofRQ2SQB"
   },
   {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Ruan 2024 - VM-UNet",
+   "traducao": "1Jt3R2tuG2J4Nm-WL1rNhh4DCud-2IDXj",
+   "original": "1-Obd4Dk4cv-SF98d1n4mnoE0Ioo8uOrr"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Zhang e Liu 2023 - SAMed",
+   "traducao": "1fsFQ-Ib8R5GZSQQLuLGJtFSXpy6TlBiF",
+   "original": "1lXf0jACcF6sIXr-Eg8eCkwPZAqL6Vc2T"
+  },
+  {
    "pasta": "PDF/Síndrome CIF",
    "nome": "N100_Hawkins_Thesis_Stress_enrichment_shelter_cats",
    "traducao": "1RjImM_ODxFvQYT87imVhQC_B4tspUe9I"
