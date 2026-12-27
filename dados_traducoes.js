@@ -1111,7 +1111,7 @@ window.DADOS_TRADUCOES = {
   {
    "pasta": "PDF/Artigo 3 US",
    "nome": "Ueng 2014 - Filtro de US por estrutura",
-   "traducao": "1w7ChsjBUjnPDunEX2PaPvzWg3tjwG5NV",
+   "traducao": "15LpE972qKaSy9wHREKKDzTJVzVLMo_4y",
    "original": "1CpV-M-hLntob2Vn253TbDGbq3x_-kyb1"
   },
   {
