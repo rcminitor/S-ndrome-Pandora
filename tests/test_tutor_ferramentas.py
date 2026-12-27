@@ -20,7 +20,8 @@ class TestTutorFerramentas(unittest.TestCase):
         for f in cat["ferramentas"]:
             self.assertTrue(f["como_usar"], f"Sem passos em {f['id']}")
             self.assertTrue(f["quando_usar"], f"Sem 'quando_usar' em {f['id']}")
-            self.assertTrue((RAIZ / f["infografico"]).exists(), f"Infográfico ausente: {f['infografico']}")
+            if f["infografico"]:  # Paperpal e Claude não têm infográfico no projeto
+                self.assertTrue((RAIZ / f["infografico"]).is_file(), f"Infográfico ausente: {f['infografico']}")
 
     def test_busca_relevante_por_etapa_e_ferramenta(self):
         res_mendeley = tf.buscar_ferramentas_relevantes("Como usar Mendeley com Word e BibTeX no Overleaf?")
@@ -38,6 +39,23 @@ class TestTutorFerramentas(unittest.TestCase):
 
         res_vazio = tf.buscar_ferramentas_relevantes("")
         self.assertEqual(len(res_vazio), 4)
+
+    def test_cada_parte_da_tese_tem_ferramenta_no_catalogo(self):
+        ids = {f["id"] for f in tf.FERRAMENTAS}
+        for p in tf.listar_catalogo()["partes"]:
+            self.assertTrue(set(p["ferramentas"]) <= ids, p["parte"])
+            res = tf.buscar_ferramentas_relevantes(f"Qual ferramenta uso na {p['termos'][0]}?")
+            self.assertTrue(set(p["ferramentas"]) <= {f["id"] for f in res}, p["parte"])
+        ctx = tf.formatar_contexto_ferramentas(tf.buscar_ferramentas_relevantes("Paperpal"))
+        self.assertIn("Ferramenta por parte da tese", ctx)
+        self.assertIn("Custo: Tem plano grátis", ctx)
+        self.assertLessEqual(len(ctx), 4500)
+
+    def test_guia_do_site_tem_as_mesmas_partes_do_tutor(self):
+        guia = (RAIZ / "ferramentas_guia.js").read_text(encoding="utf-8")
+        for p in tf.PARTES_TESE:
+            self.assertIn(p["rotulo"], guia)
+            self.assertIn(p["funcao"], guia)
 
     def test_prompt_modo_ferramentas_e_protecao_autoria(self):
         ferr = tf.buscar_ferramentas_relevantes("Mendeley e Overleaf")

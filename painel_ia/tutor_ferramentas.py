@@ -22,7 +22,7 @@ ETAPAS_FLUXO: tuple[dict, ...] = (
         "ordem": 1,
         "titulo": "1. Busca científica",
         "resumo": "Encontrar artigos de qualidade nas bases biomédicas e de engenharia.",
-        "ferramentas_chave": ["pubmed", "scopus", "web_of_science", "sciencedirect", "ieee_xplore", "google_academico"],
+        "ferramentas_chave": ["pubmed", "scopus", "web_of_science", "sciencedirect", "ieee_xplore", "google_academico", "perplexity"],
     },
     {
         "id": "triagem",
@@ -43,14 +43,14 @@ ETAPAS_FLUXO: tuple[dict, ...] = (
         "ordem": 4,
         "titulo": "4. Escrita acadêmica e normas",
         "resumo": "Redigir qualificação, tese (ABNT/UFC) e manuscritos (Elsevier) com citações automáticas.",
-        "ferramentas_chave": ["overleaf"],
+        "ferramentas_chave": ["overleaf", "paperpal"],
     },
     {
         "id": "ia_apoio",
         "ordem": 5,
         "titulo": "5. IA para apoio à pesquisa",
         "resumo": "Estudar PDFs, estruturar ideias e conferir evidências — sem escrever texto da tese.",
-        "ferramentas_chave": ["notebooklm", "chatgpt"],
+        "ferramentas_chave": ["notebooklm", "chatgpt", "claude"],
     },
     {
         "id": "dados_codigo",
@@ -79,6 +79,59 @@ ETAPAS_FLUXO: tuple[dict, ...] = (
         "titulo": "9. Publicação e divulgação",
         "resumo": "Conferir periódicos A1, manter ORCID ativo e divulgar artigos publicados.",
         "ferramentas_chave": ["journals_orcid", "divulgacao_cientifica"],
+    },
+)
+
+# Divisão por parte da tese, pedida pelo Romulo em 27/12/2026 (imagem de referência dele).
+PARTES_TESE: tuple[dict, ...] = (
+    {
+        "parte": "Resumo",
+        "ferramentas": ["paperpal"],
+        "rotulo": "Paperpal",
+        "termos": ["resumo", "abstract"],
+        "funcao": "Revisar a linguagem depois que o texto estiver estável. Só correção, sem as funções que escrevem. A página oficial só confirma inglês (serve ao Abstract); para o resumo em português, use a skill revisao-portugues-abnt no Claude.",
+    },
+    {
+        "parte": "Introdução",
+        "ferramentas": ["perplexity"],
+        "rotulo": "Perplexity",
+        "termos": ["introducao"],
+        "funcao": "Contextualizar o tema com fontes atuais. Nada entra sem abrir o PDF.",
+    },
+    {
+        "parte": "Fundamentação teórica",
+        "ferramentas": ["litmaps", "notebooklm"],
+        "rotulo": "Litmaps + NotebookLM",
+        "termos": ["fundamentacao", "referencial"],
+        "funcao": "Mapear a literatura pela rede de citações (Litmaps) e estudar os PDFs escolhidos (NotebookLM).",
+    },
+    {
+        "parte": "Metodologia",
+        "ferramentas": ["elicit"],
+        "rotulo": "Elicit",
+        "termos": ["metodologia"],
+        "funcao": "Achar métodos de estudos parecidos e montar tabela. Conferir cada célula no PDF.",
+    },
+    {
+        "parte": "Resultados e análise",
+        "ferramentas": ["scite"],
+        "rotulo": "scite (pago)",
+        "termos": ["resultados"],
+        "funcao": "Ver se outros estudos apoiam ou contestam o artigo citado. Ele não confere a sua frase: para isso, use a skill auditoria-de-citacoes no Claude.",
+    },
+    {
+        "parte": "Discussão",
+        "ferramentas": ["claude"],
+        "rotulo": "Claude",
+        "termos": ["discussao"],
+        "funcao": "Levantar objeções e perguntas para você responder. A interpretação dos resultados e o texto são seus.",
+    },
+    {
+        "parte": "Referências",
+        "ferramentas": ["zotero"],
+        "rotulo": "Zotero",
+        "termos": ["referencias"],
+        "funcao": "Organizar e formatar as referências.",
     },
 )
 
@@ -119,6 +172,7 @@ FERRAMENTAS: tuple[dict, ...] = (
     },
     {
         "id": "zotero",
+        "plano_gratis": "Você já tem.",
         "nome": "Zotero",
         "etapa": "referencias",
         "etapa_nome": "Organização e referências",
@@ -181,6 +235,7 @@ FERRAMENTAS: tuple[dict, ...] = (
     },
     {
         "id": "scite",
+        "plano_gratis": "NÃO tem plano grátis (consulta em 27/12/2026): só teste de 7 dias, que vira assinatura cobrada se não for cancelado. Basic: US$ 20 por mês ou US$ 144 por ano.",
         "nome": "Scite.ai",
         "etapa": "triagem",
         "etapa_nome": "Triagem e exploração",
@@ -211,6 +266,7 @@ FERRAMENTAS: tuple[dict, ...] = (
     },
     {
         "id": "elicit",
+        "plano_gratis": "Tem plano grátis (consulta em 27/12/2026): busca, resumos e conversa com artigos sem limite e importação do Zotero; agente de pesquisa e relatórios com uso limitado por mês; não inclui revisão sistemática.",
         "nome": "Elicit",
         "etapa": "triagem",
         "etapa_nome": "Triagem e exploração",
@@ -298,6 +354,7 @@ FERRAMENTAS: tuple[dict, ...] = (
     },
     {
         "id": "litmaps",
+        "plano_gratis": "Tem plano grátis (consulta em 27/12/2026): busca básica com até 20 artigos de entrada e até 100 artigos por mapa, com 1 ou 2 mapas (a página de preços mostra os dois números). O pago é US$ 10 por mês.",
         "nome": "Litmaps",
         "etapa": "triagem",
         "etapa_nome": "Triagem e exploração",
@@ -487,6 +544,26 @@ FERRAMENTAS: tuple[dict, ...] = (
         "infografico": "Imagens/Ferramentas-e-Metodo/Ferramentas.jpeg",
     },
     {
+        "id": "perplexity",
+        "plano_gratis": "Você já tem.",
+        "nome": "Perplexity",
+        "etapa": "busca",
+        "etapa_nome": "Busca científica",
+        "momentos": ["leitura_ia"],
+        "resumo": "Buscador com IA que responde citando as páginas de onde tirou a resposta.",
+        "quando_usar": "Para contextualizar o tema da Introdução e descobrir fontes atuais ou artigos difíceis de achar.",
+        "quando_nao_usar": "Não é busca sistemática (PRISMA). Não cite a resposta dele nem referência que você não abriu.",
+        "como_usar": [
+            "Faça uma pergunta curta e peça fontes revisadas por pares.",
+            "Abra cada fonte e confira no PDF original antes de guardar no Zotero.",
+            "Anote o uso no Registro de uso de IA do cofre.",
+        ],
+        "no_projeto_pandora": "Já registrado no cofre em 14/12/2026, para procurar artigos.",
+        "cuidados_integridade": "Não envie dado de tutor, gato ou prontuário (LGPD). Declare o uso (Portaria CAPES 494/2026, art. 14).",
+        "palavras_chave": ["perplexity", "fontes atuais", "contextualizar"],
+        "infografico": "Imagens/Ferramentas-e-Metodo/FerramentasIA.jpeg",
+    },
+    {
         "id": "google_academico",
         "nome": "Google Acadêmico",
         "etapa": "busca",
@@ -512,6 +589,27 @@ FERRAMENTAS: tuple[dict, ...] = (
         ),
         "palavras_chave": ["google academico", "google scholar", "scholar", "busca", "citado por", "pdf"],
         "infografico": "Imagens/Ferramentas-e-Metodo/Ferramentas.jpeg",
+    },
+    {
+        "id": "paperpal",
+        "plano_gratis": "Tem plano grátis (consulta em 27/12/2026): 200 sugestões de correção de linguagem por mês e uso limitado das outras funções; funções de IA até 5 vezes por dia.",
+        "nome": "Paperpal",
+        "etapa": "escrita",
+        "etapa_nome": "Escrita acadêmica",
+        "momentos": ["escrita_abnt"],
+        "resumo": "Revisor de linguagem para texto acadêmico. A página oficial confirma inglês (EUA e Reino Unido); português NÃO CONFIRMADO.",
+        "quando_usar": "No fim, com o texto estável: revisar o Abstract e os manuscritos em inglês que você escreveu.",
+        "quando_nao_usar": "Não use as funções que escrevem, reescrevem ou parafraseiam: o texto é seu.",
+        "como_usar": [
+            "Crie a conta grátis no site oficial do Paperpal.",
+            "Cole só o trecho que você escreveu e olhe apenas as sugestões de linguagem.",
+            "Aceite ou recuse uma por uma e confira se o sentido não mudou.",
+            "Anote o uso no Registro de uso de IA do cofre.",
+        ],
+        "no_projeto_pandora": "Parte Resumo (Abstract). Também serve aos Artigos 1, 2 e 3 em inglês.",
+        "cuidados_integridade": "Não envie dado de tutor, gato ou prontuário (LGPD). Antes de colar texto ainda não publicado, leia a política de privacidade do serviço.",
+        "palavras_chave": ["paperpal", "abstract", "linguagem", "ingles", "revisar o resumo"],
+        "infografico": "",
     },
     {
         "id": "overleaf",
@@ -546,6 +644,7 @@ FERRAMENTAS: tuple[dict, ...] = (
     },
     {
         "id": "notebooklm",
+        "plano_gratis": "Você já tem.",
         "nome": "NotebookLM",
         "etapa": "ia_apoio",
         "etapa_nome": "IA para apoio à pesquisa",
@@ -600,6 +699,27 @@ FERRAMENTAS: tuple[dict, ...] = (
         ),
         "palavras_chave": ["chatgpt", "ia", "perplexity", "claude", "apoio", "conceito", "duvida", "prompt"],
         "infografico": "Imagens/Ferramentas-e-Metodo/Ferramentas.jpeg",
+    },
+    {
+        "id": "claude",
+        "plano_gratis": "Tem plano grátis (consulta em 27/12/2026), com limite de uso a cada 5 horas e por semana. Você já usa o Claude.",
+        "nome": "Claude",
+        "etapa": "ia_apoio",
+        "etapa_nome": "IA para apoio à pesquisa",
+        "momentos": ["leitura_ia", "escrita_abnt"],
+        "resumo": "Assistente de IA para discutir ideias, levantar objeções e conferir texto contra as fontes.",
+        "quando_usar": "Na Discussão: pedir objeções e perguntas de banca, e conferir citações com a skill auditoria-de-citacoes.",
+        "quando_nao_usar": "Não peça para interpretar os resultados por você nem para escrever a discussão: regra do seu cofre (Portaria CAPES 494/2026).",
+        "como_usar": [
+            "Escreva primeiro a sua interpretação.",
+            "Peça objeções, explicações concorrentes e o que falta na comparação com a literatura.",
+            "Para conferir citações, use a skill auditoria-de-citacoes no seu texto.",
+            "Anote o uso no Registro de uso de IA do cofre.",
+        ],
+        "no_projeto_pandora": "Parte Discussão. Você já usa o Claude e o Claude Code no projeto.",
+        "cuidados_integridade": "Não envie dado de tutor, gato ou prontuário (LGPD). Declare o uso (Portaria CAPES 494/2026, art. 14).",
+        "palavras_chave": ["claude", "objecoes", "arguicao"],
+        "infografico": "",
     },
     {
         "id": "python_stack",
@@ -931,6 +1051,7 @@ def listar_catalogo() -> dict:
     return {
         "etapas": list(ETAPAS_FLUXO),
         "momentos": list(MOMENTOS_TESE),
+        "partes": list(PARTES_TESE),
         "ferramentas": list(FERRAMENTAS),
     }
 
@@ -945,9 +1066,17 @@ def buscar_ferramentas_relevantes(consulta: str, max_itens: int = 4) -> list[dic
         return [mapa[fid] for fid in padrao[:max_itens] if fid in mapa]
 
     tokens_q = set(re.findall(r"[a-z0-9]+", q))
+    # Pergunta sobre a ferramenta de uma parte da tese ("qual ferramenta na metodologia?")
+    pede_ferramenta = bool(tokens_q & {"ferramenta", "ferramentas", "ia", "parte", "secao", "capitulo"})
+    da_parte = {
+        fid
+        for p in PARTES_TESE
+        if pede_ferramenta and tokens_q & set(p["termos"])
+        for fid in p["ferramentas"]
+    }
     pontuadas: list[tuple[int, int, dict]] = []
     for idx, f in enumerate(FERRAMENTAS):
-        score = 0
+        score = 30 if f["id"] in da_parte else 0
         nome_n = _norm(f["nome"])
         if f["id"].replace("_", " ") in q or nome_n in q:
             score += 20
@@ -973,17 +1102,30 @@ def buscar_ferramentas_relevantes(consulta: str, max_itens: int = 4) -> list[dic
     return [item[2] for item in pontuadas[: max(1, int(max_itens))]]
 
 
+def _linhas_parte(f: dict) -> str:
+    """Linhas de custo e de parte da tese de uma ficha (vazio quando não há)."""
+    linhas = ""
+    if f.get("plano_gratis"):
+        linhas += f"- Custo: {f['plano_gratis']}\n"
+    for p in PARTES_TESE:
+        if f["id"] in p["ferramentas"]:
+            linhas += f"- Parte da tese: {p['parte']}. {p['funcao']}\n"
+    return linhas
+
+
 def formatar_contexto_ferramentas(ferramentas: list[dict], max_chars: int = 4500) -> str:
     """Formata fichas de ferramentas para o prompt do Tutor respeitando o teto de caracteres."""
     if not ferramentas:
         return ""
-    blocos: list[str] = []
-    total = 0
+    mapa_partes = "Ferramenta por parte da tese: " + "; ".join(f"{p['parte']}: {p['rotulo']}" for p in PARTES_TESE) + "."
+    blocos: list[str] = [mapa_partes]
+    total = len(mapa_partes)
     for f in ferramentas:
         passos = "; ".join(f"{i + 1}) {p}" for i, p in enumerate(f.get("como_usar", ())))
         bloco = (
             f"### {f['nome']} ({f['etapa_nome']})\n"
             f"- O que faz: {f['resumo']}\n"
+            f"{_linhas_parte(f)}"
             f"- Quando usar na tese: {f['quando_usar']}\n"
             f"- Quando NÃO usar: {f['quando_nao_usar']}\n"
             f"- Como usar (passos): {passos}\n"
@@ -991,7 +1133,7 @@ def formatar_contexto_ferramentas(ferramentas: list[dict], max_chars: int = 4500
             f"- Integridade/LGPD: {f['cuidados_integridade']}"
         )
         custo = len(bloco) + (2 if blocos else 0)
-        if total + custo > max_chars and blocos:
+        if total + custo > max_chars and len(blocos) > 1:
             break
         blocos.append(bloco)
         total += custo
