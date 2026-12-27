@@ -1,6 +1,6 @@
 // Gerado pelo Painel de Estudo (painel_local/progresso.py). Só números.
 window.DADOS_PROGRESSO = {
- "atualizado": "2026-09-27T23:29",
+ "atualizado": "2026-12-27T17:19",
  "palavras_por_pagina": 300,
  "escrita_atual": {
   "tese_palavras": 0,
@@ -24,12 +24,60 @@ window.DADOS_PROGRESSO = {
   },
   {
    "semana": "2026-09-21",
-   "artigosLidos": 2,
-   "paginasLidas": 12,
-   "fichamentos": 53,
+   "artigosLidos": 1,
+   "paginasLidas": 10,
+   "fichamentos": 38,
    "pagTese": 0.0,
    "pagArtigo": 0.0,
    "leiturasIA": 1,
+   "revisoes": 0,
+   "conversas": 0,
+   "acerto": null
+  },
+  {
+   "semana": "2026-09-28",
+   "artigosLidos": 0,
+   "paginasLidas": 0,
+   "fichamentos": 42,
+   "pagTese": 0.0,
+   "pagArtigo": 0.0,
+   "leiturasIA": 0,
+   "revisoes": 0,
+   "conversas": 0,
+   "acerto": null
+  },
+  {
+   "semana": "2026-12-07",
+   "artigosLidos": 0,
+   "paginasLidas": 0,
+   "fichamentos": 42,
+   "pagTese": 0.0,
+   "pagArtigo": 0.0,
+   "leiturasIA": 0,
+   "revisoes": 0,
+   "conversas": 0,
+   "acerto": null
+  },
+  {
+   "semana": "2026-12-14",
+   "artigosLidos": 2,
+   "paginasLidas": 14,
+   "fichamentos": 58,
+   "pagTese": 0.0,
+   "pagArtigo": 0.0,
+   "leiturasIA": 3,
+   "revisoes": 0,
+   "conversas": 0,
+   "acerto": null
+  },
+  {
+   "semana": "2026-12-21",
+   "artigosLidos": 0,
+   "paginasLidas": 0,
+   "fichamentos": 37,
+   "pagTese": 0.0,
+   "pagArtigo": 0.0,
+   "leiturasIA": 0,
    "revisoes": 0,
    "conversas": 0,
    "acerto": null
