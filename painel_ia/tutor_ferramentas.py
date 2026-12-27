@@ -29,7 +29,7 @@ ETAPAS_FLUXO: tuple[dict, ...] = (
         "ordem": 2,
         "titulo": "2. Triagem, exploração e avaliação",
         "resumo": "Selecionar estudos com rigor PRISMA, explorar redes de citação e avaliar evidências.",
-        "ferramentas_chave": ["rayyan", "scite", "researchrabbit", "connected_papers", "litmaps", "elicit", "consensus"],
+        "ferramentas_chave": ["rayyan", "researchrabbit", "connected_papers", "litmaps", "elicit", "consensus"],
     },
     {
         "id": "referencias",
@@ -114,10 +114,10 @@ PARTES_TESE: tuple[dict, ...] = (
     },
     {
         "parte": "Resultados e análise",
-        "ferramentas": ["scite"],
-        "rotulo": "scite (pago)",
+        "ferramentas": ["claude"],
+        "rotulo": "auditoria-de-citacoes (Claude)",
         "termos": ["resultados"],
-        "funcao": "Ver se outros estudos apoiam ou contestam o artigo citado. Ele não confere a sua frase: para isso, use a skill auditoria-de-citacoes no Claude.",
+        "funcao": "Conferir se a fonte citada sustenta cada frase sua, com a skill auditoria-de-citacoes no Claude. Depois, abra o PDF na página citada.",
     },
     {
         "parte": "Discussão",
@@ -172,7 +172,7 @@ FERRAMENTAS: tuple[dict, ...] = (
     },
     {
         "id": "zotero",
-        "plano_gratis": "Você já tem.",
+        "plano_gratis": "Você já tem. Sincronização de arquivos grátis até 300 MB (consulta em 27/12/2026).",
         "nome": "Zotero",
         "etapa": "referencias",
         "etapa_nome": "Organização e referências",
@@ -230,37 +230,6 @@ FERRAMENTAS: tuple[dict, ...] = (
         ),
         "palavras_chave": [
             "rayyan", "triagem", "prisma", "revisao sistematica", "inclusao", "exclusao", "duplicatas", "revisores", "titulo e resumo",
-        ],
-        "infografico": "Imagens/Ferramentas-e-Metodo/Ferramentas de Apoio.jpeg",
-    },
-    {
-        "id": "scite",
-        "plano_gratis": "NÃO tem plano grátis (consulta em 27/12/2026): só teste de 7 dias, que vira assinatura cobrada se não for cancelado. Basic: US$ 20 por mês ou US$ 144 por ano.",
-        "nome": "Scite.ai",
-        "etapa": "triagem",
-        "etapa_nome": "Triagem e exploração",
-        "momentos": ["revisao_sistematica", "leitura_ia", "escrita_abnt"],
-        "resumo": "Mostra como um artigo foi citado por outros estudos: apoio (supporting), contraste (contrasting) ou menção (mentioning).",
-        "quando_usar": (
-            "Antes de usar um artigo como pilar na discussão ou na qualificação, para checar se achados posteriores confirmaram ou contestaram aquele resultado."
-        ),
-        "quando_nao_usar": (
-            "Não use o resumo automático da citação do Scite como se fosse leitura do artigo citante; abra o artigo original para citar."
-        ),
-        "como_usar": [
-            "Pesquise o DOI ou título de um artigo-chave do seu acervo (ex.: Buffington, Westropp, estudos de ultrassom ou VFC).",
-            "Observe a contagem de citações de apoio, contraste e menção.",
-            "Leia especialmente as citações de contraste para antecipar objeções da banca de qualificação.",
-            "Se encontrar um estudo recente importante que contesta ou amplia o achado, baixe o PDF e traga para o cofre.",
-        ],
-        "no_projeto_pandora": (
-            "Excelente aliado do modo Arguição de Banca do Tutor: ajuda a descobrir críticas reais da literatura antes de escrever a discussão dos Artigos 1, 2 e 3."
-        ),
-        "cuidados_integridade": (
-            "Citações encontradas no Scite são ponto de partida: toda afirmação na tese precisa ser conferida no PDF do estudo original (sem apud desnecessário)."
-        ),
-        "palavras_chave": [
-            "scite", "scite.ai", "citacoes", "apoio", "contraste", "mencao", "forca da evidencia", "discussao", "banca",
         ],
         "infografico": "Imagens/Ferramentas-e-Metodo/Ferramentas de Apoio.jpeg",
     },
@@ -354,7 +323,7 @@ FERRAMENTAS: tuple[dict, ...] = (
     },
     {
         "id": "litmaps",
-        "plano_gratis": "Tem plano grátis (consulta em 27/12/2026): busca básica com até 20 artigos de entrada e até 100 artigos por mapa, com 1 ou 2 mapas (a página de preços mostra os dois números). O pago é US$ 10 por mês.",
+        "plano_gratis": "Tem plano grátis (consulta em 27/12/2026): busca básica com até 20 artigos de entrada e até 100 artigos por mapa, com 1 ou 2 mapas (a página de preços mostra os dois números).",
         "nome": "Litmaps",
         "etapa": "triagem",
         "etapa_nome": "Triagem e exploração",
@@ -545,7 +514,7 @@ FERRAMENTAS: tuple[dict, ...] = (
     },
     {
         "id": "perplexity",
-        "plano_gratis": "Você já tem.",
+        "plano_gratis": "Você já tem. Plano grátis: busca básica praticamente sem limite e poucas buscas Pro, 3 por dia (consulta em 27/12/2026).",
         "nome": "Perplexity",
         "etapa": "busca",
         "etapa_nome": "Busca científica",
@@ -644,7 +613,7 @@ FERRAMENTAS: tuple[dict, ...] = (
     },
     {
         "id": "notebooklm",
-        "plano_gratis": "Você já tem.",
+        "plano_gratis": "Você já tem. Plano grátis: 100 cadernos com 50 fontes cada; o Google agora chama de Gemini Notebook (consulta em 27/12/2026).",
         "nome": "NotebookLM",
         "etapa": "ia_apoio",
         "etapa_nome": "IA para apoio à pesquisa",
@@ -702,7 +671,7 @@ FERRAMENTAS: tuple[dict, ...] = (
     },
     {
         "id": "claude",
-        "plano_gratis": "Tem plano grátis (consulta em 27/12/2026), com limite de uso a cada 5 horas e por semana. Você já usa o Claude.",
+        "plano_gratis": "Tem plano grátis (consulta em 27/12/2026), com limite de uso a cada 5 horas e por semana; as skills funcionam nele com a execução de código ligada. Você já usa o Claude.",
         "nome": "Claude",
         "etapa": "ia_apoio",
         "etapa_nome": "IA para apoio à pesquisa",
@@ -716,7 +685,7 @@ FERRAMENTAS: tuple[dict, ...] = (
             "Para conferir citações, use a skill auditoria-de-citacoes no seu texto.",
             "Anote o uso no Registro de uso de IA do cofre.",
         ],
-        "no_projeto_pandora": "Parte Discussão. Você já usa o Claude e o Claude Code no projeto.",
+        "no_projeto_pandora": "Partes Resultados e Discussão. Você já usa o Claude e o Claude Code no projeto.",
         "cuidados_integridade": "Não envie dado de tutor, gato ou prontuário (LGPD). Declare o uso (Portaria CAPES 494/2026, art. 14).",
         "palavras_chave": ["claude", "objecoes", "arguicao"],
         "infografico": "",
@@ -809,13 +778,15 @@ FERRAMENTAS: tuple[dict, ...] = (
     },
     {
         "id": "biorender",
+        "plano_gratis": "Grátis só para estudo e apresentações, com marca d'água; não permite publicar em revista (consulta em 27/12/2026).",
         "nome": "BioRender",
         "etapa": "figuras",
         "etapa_nome": "Figuras, diagramas e visuais",
         "momentos": ["figuras_slides", "escrita_abnt"],
         "resumo": "Criação de figuras científicas profissionais na área biomédica e veterinária.",
         "quando_usar": (
-            "Para ilustrar a fisiopatologia da Síndrome de Pandora (eixo HHA, estresse crônico, bexiga, adrenais) na Qualificação e o Graphical Abstract exigido pelas revistas Elsevier."
+            "Para rascunhar figuras de estudo e slides sobre a fisiopatologia da Síndrome de Pandora (eixo HHA, estresse, bexiga, adrenais). "
+            "Para figura de artigo, use o diagrams.net: o BioRender grátis não permite publicar em revista."
         ),
         "quando_nao_usar": (
             "Não use para gráficos estatísticos gerados a partir de dados reais (esses devem sair do Python/matplotlib/seaborn para fidelidade numérica)."
@@ -823,10 +794,10 @@ FERRAMENTAS: tuple[dict, ...] = (
         "como_usar": [
             "Desenhe primeiro o rascunho da mensagem principal da figura (o que o leitor precisa entender em 10 segundos).",
             "Use ícones padronizados de anatomia/biologia e paleta sóbria com boa legibilidade em impressão.",
-            "Exporte em alta resolução (300 DPI / TIFF ou PNG) e verifique a licença de publicação exigida pela revista.",
+            "No plano grátis a figura sai em baixa resolução e com marca d'água: use só para estudo e slides.",
         ],
         "no_projeto_pandora": (
-            "Ideal para o Graphical Abstract dos Artigos 1, 2 e 3 (Elsevier) e para a seção de fundamentação biológica da Qualificação."
+            "Serve para slides e estudo. O Graphical Abstract dos Artigos 1, 2 e 3 deve ser feito no diagrams.net."
         ),
         "cuidados_integridade": (
             "Toda ilustração científica deve citar a fonte ou indicar 'Elaborado pelo autor com BioRender' conforme a licença do plano."
@@ -872,7 +843,7 @@ FERRAMENTAS: tuple[dict, ...] = (
             "Para documentar fluxos rápidos dentro do cofre Obsidian, READMEs do GitHub e roteiros de estudo sem sair do editor de texto."
         ),
         "quando_nao_usar": (
-            "Para figuras finais muito complexas de revistas Elsevier, o diagrams.net ou BioRender dão controle visual mais fino."
+            "Para figuras finais muito complexas de revistas Elsevier, o diagrams.net dá controle visual mais fino."
         ),
         "como_usar": [
             "Abra um bloco ```mermaid na nota do Obsidian ou no README do GitHub.",

@@ -813,9 +813,9 @@
         <div id="atalhosFerramentas" class="chips-row" style="display:none; margin-bottom:10px;">
           <span class="sub">Perguntas prontas:</span>
           <button type="button" class="chip-btn" onclick="perguntarFerramenta('Como usar o Mendeley com o cofre Obsidian, Word e Overleaf?')">Mendeley + Overleaf</button>
-          <button type="button" class="chip-btn" onclick="perguntarFerramenta('Qual ferramenta usar em cada etapa da Revisão Sistemática PRISMA 2020 (PubMed, Scopus, Rayyan, Scite)?')">Revisão PRISMA + Rayyan</button>
+          <button type="button" class="chip-btn" onclick="perguntarFerramenta('Qual ferramenta usar em cada etapa da Revisão Sistemática PRISMA 2020 (PubMed, Scopus, Rayyan)?')">Revisão PRISMA + Rayyan</button>
           <button type="button" class="chip-btn" onclick="perguntarFerramenta('Quais ferramentas usar agora no Artigo 3 (ultrassom da bexiga e adrenais): código, figuras e referências?')">Artigo 3 (ultrassom)</button>
-          <button type="button" class="chip-btn" onclick="perguntarFerramenta('Quando usar NotebookLM, Elicit, Scite e ResearchRabbit sem infringir a Portaria CAPES 494/2026?')">IA de apoio e regras CAPES</button>
+          <button type="button" class="chip-btn" onclick="perguntarFerramenta('Quando usar NotebookLM, Elicit, Litmaps e ResearchRabbit sem infringir a Portaria CAPES 494/2026?')">IA de apoio e regras CAPES</button>
         </div>
 
         <div id="atalhosPlano" class="chips-row" style="display:none; margin-bottom:10px;">
@@ -1175,7 +1175,7 @@
         ta.placeholder = 'Cole o trecho ou decisão metodológica que você quer testar diante de uma banca...';
         btn.textContent = 'Simular perguntas da banca';
       } else if (modo === 'ferramentas') {
-        if (exp) exp.innerHTML = '<strong>Para que serve "Dúvidas de ferramentas":</strong> pergunte como e quando usar Mendeley, Overleaf, Rayyan, Scite, NotebookLM ou ferramentas do Artigo 3.';
+        if (exp) exp.innerHTML = '<strong>Para que serve "Dúvidas de ferramentas":</strong> pergunte como e quando usar Mendeley, Overleaf, Rayyan, NotebookLM ou ferramentas do Artigo 3.';
         if (titResp) titResp.textContent = 'Orientação sobre ferramentas (pergunta individual)';
         ta.placeholder = 'Digite sua dúvida sobre alguma ferramenta (ou clique em uma pergunta pronta acima)...';
         btn.textContent = 'Perguntar sobre ferramenta';

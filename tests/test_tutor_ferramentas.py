@@ -51,6 +51,11 @@ class TestTutorFerramentas(unittest.TestCase):
         self.assertIn("Custo: Tem plano grátis", ctx)
         self.assertLessEqual(len(ctx), 4500)
 
+    def test_nada_pago_o_scite_saiu_do_tutor(self):
+        for arq in ("ferramentas_guia.js", "painel_ia/tutor_ferramentas.py", "painel_ia/tutor_guia.py",
+                    "painel_ia/static/index.html", "painel_ia/static/verificar.js"):
+            self.assertNotRegex((RAIZ / arq).read_text(encoding="utf-8"), r"(?i)\bscite\b", arq)
+
     def test_guia_do_site_tem_as_mesmas_partes_do_tutor(self):
         guia = (RAIZ / "ferramentas_guia.js").read_text(encoding="utf-8")
         for p in tf.PARTES_TESE:

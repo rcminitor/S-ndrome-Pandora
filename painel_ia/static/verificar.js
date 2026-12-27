@@ -10,7 +10,6 @@
       const links = [
         f.pdf ? `<a href="/pdf?caminho=${encodeURIComponent(f.pdf)}" target="_blank" rel="noopener">Abrir o PDF</a>` : '',
         f.doi ? `<a href="https://doi.org/${h(f.doi)}" target="_blank" rel="noopener">DOI</a>` : '',
-        f.doi ? `<a href="https://scite.ai/reports/${h(f.doi)}" target="_blank" rel="noopener">scite</a>` : '',
         f.doi ? `<a href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(f.doi)}" target="_blank" rel="noopener">PubMed</a>` : '',
       ].join('');
       return `<li><div>${h(f.referencia)}</div>
