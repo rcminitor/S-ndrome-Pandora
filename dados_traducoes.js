@@ -1127,6 +1127,12 @@ window.DADOS_TRADUCOES = {
    "original": "1_DbE_HlHHngqOvJWLU1b72lrRQEsioz_"
   },
   {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Ma 2024 - MedSAM (versão arXiv)",
+   "traducao": "10wBjGDIH19kAoKhwFoE59JzdQ6ui6RG-",
+   "original": "1cPwdN9gvpFHYZkI0lP6kk9TC1NRtNuGn"
+  },
+  {
    "pasta": "PDF/Síndrome CIF",
    "nome": "N100_Hawkins_Thesis_Stress_enrichment_shelter_cats",
    "traducao": "1RjImM_ODxFvQYT87imVhQC_B4tspUe9I"
