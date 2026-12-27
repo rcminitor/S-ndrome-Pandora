@@ -1081,7 +1081,7 @@ window.DADOS_TRADUCOES = {
   {
    "pasta": "PDF/Artigo 3 US",
    "nome": "Luan 2017 - Gabor Convolutional Networks",
-   "traducao": "1s8uYxcmmtlCnhwdEYdkRa718FZWsHJ5s",
+   "traducao": "1NBf4hnV17qxe1vV5IGBz2ZrArIEyPkGe",
    "original": "1Y6OuyLN1OBpXKJjoBI897BN_ofRQ2SQB"
   },
   {
