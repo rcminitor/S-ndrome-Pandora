@@ -64,7 +64,7 @@ ETAPAS_FLUXO: tuple[dict, ...] = (
         "ordem": 7,
         "titulo": "7. Figuras, diagramas e visuais",
         "resumo": "Criar ilustrações fisiológicas, arquiteturas de IA, fluxogramas PRISMA e slides.",
-        "ferramentas_chave": ["biorender", "diagrams_net", "mermaid", "canva", "figma"],
+        "ferramentas_chave": ["diagrams_net", "mermaid", "canva", "figma"],
     },
     {
         "id": "controle",
@@ -775,35 +775,6 @@ FERRAMENTAS: tuple[dict, ...] = (
         ),
         "palavras_chave": ["github", "git", "copilot", "codigo", "versionamento", "reprodutibilidade", "repositorio", "commit"],
         "infografico": "Imagens/Ferramentas-e-Metodo/Ferramentas de Apoio.jpeg",
-    },
-    {
-        "id": "biorender",
-        "plano_gratis": "Grátis só para estudo e apresentações, com marca d'água; não permite publicar em revista (consulta em 27/12/2026).",
-        "nome": "BioRender",
-        "etapa": "figuras",
-        "etapa_nome": "Figuras, diagramas e visuais",
-        "momentos": ["figuras_slides", "escrita_abnt"],
-        "resumo": "Criação de figuras científicas profissionais na área biomédica e veterinária.",
-        "quando_usar": (
-            "Para rascunhar figuras de estudo e slides sobre a fisiopatologia da Síndrome de Pandora (eixo HHA, estresse, bexiga, adrenais). "
-            "Para figura de artigo, use o diagrams.net: o BioRender grátis não permite publicar em revista."
-        ),
-        "quando_nao_usar": (
-            "Não use para gráficos estatísticos gerados a partir de dados reais (esses devem sair do Python/matplotlib/seaborn para fidelidade numérica)."
-        ),
-        "como_usar": [
-            "Desenhe primeiro o rascunho da mensagem principal da figura (o que o leitor precisa entender em 10 segundos).",
-            "Use ícones padronizados de anatomia/biologia e paleta sóbria com boa legibilidade em impressão.",
-            "No plano grátis a figura sai em baixa resolução e com marca d'água: use só para estudo e slides.",
-        ],
-        "no_projeto_pandora": (
-            "Serve para slides e estudo. O Graphical Abstract dos Artigos 1, 2 e 3 deve ser feito no diagrams.net."
-        ),
-        "cuidados_integridade": (
-            "Toda ilustração científica deve citar a fonte ou indicar 'Elaborado pelo autor com BioRender' conforme a licença do plano."
-        ),
-        "palavras_chave": ["biorender", "figura", "figuras", "ilustracao", "graphical abstract", "fisiopatologia", "anatomia", "bexiga", "adrenais"],
-        "infografico": "Imagens/Ferramentas-e-Metodo/Ferramentas.jpeg",
     },
     {
         "id": "diagrams_net",

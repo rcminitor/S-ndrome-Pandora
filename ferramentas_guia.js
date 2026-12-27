@@ -35,7 +35,7 @@
     { num: 4, id: 'escrita', titulo: 'Escrever (ABNT/Elsevier)', sub: 'Overleaf + abntex2 / Word' },
     { num: 5, id: 'ia_apoio', titulo: 'Estudar com IA', sub: 'NotebookLM, Elicit, Tutor GPU' },
     { num: 6, id: 'dados_codigo', titulo: 'Analisar dados e IA', sub: 'Python, PyTorch, GitHub' },
-    { num: 7, id: 'figuras', titulo: 'Figuras e diagramas', sub: 'BioRender, draw.io, Canva' },
+    { num: 7, id: 'figuras', titulo: 'Figuras e diagramas', sub: 'draw.io, Mermaid, Canva' },
     { num: 8, id: 'publicacao', titulo: 'Revisar e publicar', sub: 'Tutor, ORCID, Journals A1' },
   ];
 
@@ -303,13 +303,12 @@
     },
     {
       id: 'figuras_visuais',
-      nome: 'BioRender, diagrams.net (draw.io), Mermaid, Canva e Figma',
-      gratis: 'BioRender: grátis só para estudo e apresentações, com marca d\'água; não permite publicar em revista (consulta em 27/12/2026).',
+      nome: 'diagrams.net (draw.io), Mermaid, Canva e Figma',
       etapa: 'figuras',
       etapaNome: 'Figuras, diagramas e visuais',
       momentos: ['figuras_slides', 'escrita_abnt'],
-      resumo: 'Ferramentas visuais para ilustrações biomédicas (BioRender), arquiteturas/PRISMA (draw.io e Mermaid), slides (Canva) e protótipos de tela (Figma).',
-      quandoUsar: 'BioRender grátis para rascunho de fisiopatologia (estudo e slides); draw.io para fluxograma PRISMA, arquitetura CNN/IoT e figuras de artigo; Mermaid no Obsidian; Canva para slides da Qualificação; Figma para telas do sistema.',
+      resumo: 'Ferramentas visuais para arquiteturas/PRISMA (draw.io e Mermaid), slides (Canva) e protótipos de tela (Figma).',
+      quandoUsar: 'draw.io para fluxograma PRISMA, arquitetura CNN/IoT e figuras de artigo; Mermaid no Obsidian; Canva para slides da Qualificação; Figma para telas do sistema.',
       quandoNaoUsar: 'Gráficos com números experimentais devem ser gerados direto em Python (matplotlib/seaborn), não desenhados à mão.',
       passos: [
         'Escolha a ferramenta certa pelo tipo de figura (biológica, arquitetura, dado estatístico ou slide).',
@@ -317,9 +316,9 @@
         'Em slides para orientador/banca, cite artigos por autor, ano e título (nunca por código #51, N40).',
       ],
       noPandora: 'Prepara as figuras dos manuscritos Elsevier e a apresentação da Qualificação (31/05/2027).',
-      integridade: 'Indique autoria/fonte nas legendas e confira licença de publicação (ex.: BioRender) antes de submeter.',
+      integridade: 'Indique autoria/fonte nas legendas e confira licença de publicação antes de submeter.',
       infografico: 'Imagens/Ferramentas-e-Metodo/Ferramentas.jpeg',
-      perguntaTutor: 'Qual ferramenta visual (BioRender, draw.io, Mermaid, Canva ou Figma) devo usar para cada figura da qualificação e do Artigo 3?',
+      perguntaTutor: 'Qual ferramenta visual (draw.io, Mermaid, Canva ou Figma) devo usar para cada figura da qualificação e do Artigo 3?',
     },
     {
       id: 'controle_publicacao',
@@ -394,7 +393,7 @@
         </div>
 
         <div class="aj-selector-bar pn-mt-12">
-          <input type="text" class="search-input aj-search" id="fgBusca" value="${esc(busca)}" placeholder="Buscar ferramenta ou tarefa (ex.: Mendeley, Rayyan, Overleaf, PRISMA, Artigo 3, BioRender)..." aria-label="Buscar ferramenta de apoio">
+          <input type="text" class="search-input aj-search" id="fgBusca" value="${esc(busca)}" placeholder="Buscar ferramenta ou tarefa (ex.: Mendeley, Rayyan, Overleaf, PRISMA, Artigo 3)..." aria-label="Buscar ferramenta de apoio">
           <div class="pill-filters aj-filtros" role="group" aria-label="Filtrar por momento da tese">
             ${MOMENTOS.map((m) => `<button type="button" class="filter-pill ${momentoAtivo === m.id ? 'active' : ''}" data-fg-momento="${m.id}">${esc(m.rotulo)}</button>`).join('')}
           </div>
