@@ -1087,7 +1087,7 @@ window.DADOS_TRADUCOES = {
   {
    "pasta": "PDF/Artigo 3 US",
    "nome": "Ruan 2024 - VM-UNet",
-   "traducao": "1Jt3R2tuG2J4Nm-WL1rNhh4DCud-2IDXj",
+   "traducao": "1jfSXlcP88ypOCocknNNF974EK-VHJ0aT",
    "original": "1-Obd4Dk4cv-SF98d1n4mnoE0Ioo8uOrr"
   },
   {
