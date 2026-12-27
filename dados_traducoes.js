@@ -1149,6 +1149,11 @@ window.DADOS_TRADUCOES = {
    "traducao": "1DPR65oFnB-Cxd-lySQCOTAp5q9hFFEet"
   },
   {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Isensee 2021 - nnU-Net (versão arXiv)",
+   "traducao": "1A8TFgj7JMYaPnSa9-zex8XV-VsUEhll_"
+  },
+  {
    "pasta": "PDF/Síndrome CIF",
    "nome": "N100_Hawkins_Thesis_Stress_enrichment_shelter_cats",
    "traducao": "1RjImM_ODxFvQYT87imVhQC_B4tspUe9I"
