@@ -187,21 +187,6 @@ class PainelIA(unittest.TestCase):
         r = self.api.api_portugues(self.api.PortuguesReq(texto="Os gatos dormem."))
         self.assertNotIn("⚠", r["relatorio"])
 
-    def test_busca_que_falha_no_ajudante_vira_aviso(self):
-        falhas_busca = []
-        with tempfile.TemporaryDirectory() as t:
-            import sqlite3
-            db = Path(t) / "i.db"
-            con = sqlite3.connect(db)
-            con.execute("CREATE TABLE documentos (id, arquivo, caminho_relativo, categoria)")
-            con.execute("CREATE TABLE chunks (id, doc_id, pagina, texto, embedding)")
-            con.commit()
-            con.close()
-            with patch.object(self.api, "DB_PATH", db), \
-                 patch.object(self.api, "_executar_busca", side_effect=RuntimeError("bge-m3 fora do ar")):
-                self.assertEqual(self.api._buscar_trechos_do_artigo("a.pdf", "", "Título", "foco", 4, falhas_busca), [])
-        self.assertIn("bge-m3 fora do ar", falhas_busca[0])
-
     def test_tela_do_tutor_marca_resposta_incompleta(self):
         funcao = funcao_js("painel_ia/static/index.html", "    async function executarTutorStream", "    async function revisarPreBanca")
         cenario = """

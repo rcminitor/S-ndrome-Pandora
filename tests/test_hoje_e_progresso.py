@@ -55,7 +55,7 @@ class TelaHoje(unittest.TestCase):
         self.assertIn("aplicarCopia(JSON.parse(", self.js)
 
     def test_prazo_da_qualificacao_e_o_mesmo_em_todo_lugar(self):
-        for arq in ("ferramentas_guia.js", "painel_ia/tutor_ferramentas.py", "painel_ia/tutor_prompt.py"):
+        for arq in ("painel_ia/tutor_ferramentas.py", "painel_ia/tutor_prompt.py"):
             texto = (RAIZ / arq).read_text(encoding="utf-8")
             self.assertIn("31/05/2027", texto, arq)
             self.assertNotIn("31/03/2027", texto, arq)

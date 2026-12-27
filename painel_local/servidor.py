@@ -195,23 +195,6 @@ def ping():
     return jsonify({"ok": True, "painel": "Pandora"})
 
 
-@app.get("/api/leitura/trechos")
-def leitura_trechos():
-    """Devolve os começos de parágrafos da nota de guia direto do cofre local.
-
-    Esses trechos nunca entram no site público (dados_leitura.js) por direitos
-    autorais; são servidos apenas localmente enquanto o Painel de Estudo está ligado.
-    """
-    try:
-        trechos = ler_trechos_paragrafos(BASE)
-    except ErroLeituraGuiada as exc:
-        return jsonify({"ok": False, "erro": str(exc)}), 404
-    chave = (request.args.get("chave") or request.args.get("codigo") or "").strip()
-    if chave:
-        return jsonify({"ok": True, "chave": chave, "paragrafos": trechos.get(chave, [])})
-    return jsonify({"ok": True, "trechos": trechos})
-
-
 _IA_LOCAL_PROC = None
 
 

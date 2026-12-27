@@ -4,7 +4,7 @@ Leitura\\Leitura comentada IA\\<codigo>.json do cofre, a impressão, os pontos p
 página, como usar e onde usar (destino Q/A1/A2/A3 e seção). Este módulo:
 
 - confere cada JSON (campos obrigatórios, destinos e seções válidos, páginas dentro do PDF);
-- escreve dados_leitura_comentada.js, que o botão "Leitura comentada (IA)" da aba Estudo lê;
+- escreve dados_leitura_comentada.js, que o passo 1 da aba Estudo lê;
 - escreve ao lado de cada JSON uma nota .md legível no Obsidian.
 
 É material de preparação: nenhum campo traz texto da qualificação, da tese ou dos artigos.

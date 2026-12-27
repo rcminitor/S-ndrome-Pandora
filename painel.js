@@ -297,10 +297,7 @@
     if (ALIAS_PAINEL[id]) { modoPainel(ALIAS_PAINEL[id]); id = 'tab-painel'; }
     else if (id === 'tab-painel' && !inicial) modoPainel('visao');
     if (id === 'tab-fichamentos') { id = 'tab-inventory'; modoAcervo('fichamentos'); }
-    else if (id === 'tab-leitura') {          // a aba Leitura virou o "Guia de leitura" dentro do Estudo
-      id = 'tab-agentes';
-      if (window.pandoraEstudoVer) window.pandoraEstudoVer('guia'); else window.pandoraEstudoInicial = 'guia';
-    }
+    else if (id === 'tab-leitura') id = 'tab-agentes';          // endereço antigo da leitura
     else if (id === 'tab-inventory' && !inicial) modoAcervo('fontes');
     const pane = document.getElementById(id);
     if (!pane) return;

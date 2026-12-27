@@ -7,8 +7,7 @@ Regra de direitos autorais:
 - ``dados_leitura.js`` (publicado no GitHub Pages) NUNCA contém os trechos de
   parágrafos dos artigos — apenas página do PDF, página impressa (se houver),
   temas e a marca ``resultado_numerico``.
-- Os trechos iniciais dos parágrafos são servidos exclusivamente sob demanda
-  pela rota local do Painel de Estudo (``/api/leitura/trechos``), lendo direto
+- Os trechos iniciais dos parágrafos só aparecem no Painel de Estudo, lidos direto
   do cofre no computador do pesquisador.
 """
 from __future__ import annotations

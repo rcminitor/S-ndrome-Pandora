@@ -108,10 +108,8 @@ class LeituraGuiadaTeste(unittest.TestCase):
         self.assertNotIn('data-tab="tab-leitura"', html)
         self.assertNotIn('id="tab-leitura"', html)
         self.assertIn('src="dados_leitura.js?v=', html)
-        self.assertIn('src="leitura.js', html)
         estudo = html[html.index('id="tab-agentes"'):html.index('id="tab-estadoarte"')]
-        self.assertIn('id="leituraConteudo"', estudo)
-        self.assertIn('data-estudo-ver="guia"', estudo)
+        self.assertIn('id="ajudanteLista"', estudo)          # a fila "O que ler" usa o guia
 
         # Não recriar abas removidas
         self.assertNotIn('data-tab="tab-guia"', html)

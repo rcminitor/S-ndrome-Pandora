@@ -21,6 +21,8 @@
         titulo: i.titulo || g.titulo || nomePdf(i.arquivo), autor: g.autor || '', ano: i.ano || g.ano || '',
         grupo: g.grupo || '', ordem: g.ordem || 999, motivo: g.motivo || '', citado_por: Number(g.citado_por) || 0,
         destinos: g.destinos || (/^Artigo 3\b/.test(i.fase || '') ? ['A3'] : []),
+        paginas: Number(g.paginas_pdf) || 0,
+        trechos: [...new Set((g.paragrafos || []).map((p) => Number(p.pdf)).filter(Boolean))].sort((x, y) => x - y),
       };
     });
   }
@@ -30,9 +32,9 @@
   function etapa(artigo, marca) {
     const estado = (marca && marca.estado) || 'nao_lido';
     const soTrechos = artigo.grupo === 'B' || artigo.grupo === 'C';
-    if (estado === 'inteiro' || artigo.grupo === 'D' || (estado === 'parte' && soTrechos)) return null;
+    if (estado === 'inteiro' || (estado === 'parte' && (soTrechos || artigo.grupo === 'D'))) return null;
     if (estado === 'parte') return 0;
-    return { A: 1, B: 2, '': 3, C: 4 }[artigo.grupo] ?? 3;
+    return { A: 1, B: 2, '': 3, C: 4, D: 5 }[artigo.grupo] ?? 3;
   }
 
   function ordenar(artigos, marcaDe, destino) {
@@ -40,7 +42,7 @@
       .filter((a) => !destino || destino === 'todos' || a.destinos.includes(destino))
       .map((a) => ({ a, e: etapa(a, marcaDe(a)) }))
       .filter((x) => x.e !== null)
-      .sort((x, y) => x.e - y.e || x.a.ordem - y.a.ordem || y.a.citado_por - x.a.citado_por
+      .sort((x, y) => x.e - y.e || x.a.ordem - y.a.ordem || (x.a.relev || 4) - (y.a.relev || 4) || y.a.citado_por - x.a.citado_por
         || x.a.codigo.localeCompare(y.a.codigo, 'pt-BR', { numeric: true }))
       .map((x) => x.a);
   }
@@ -48,17 +50,26 @@
   function porQue(artigo, marca) {
     const e = etapa(artigo, marca);
     if (e === 0) return `Você já começou este${marca.paginas_lidas ? ` (p. ${marca.paginas_lidas})` : ''}: termine antes de abrir outro.`;
-    if (e === 1) return `Grupo A do seu guia, posição ${artigo.ordem}: ler inteiro.`;
+    if (e === 1) return 'Grupo A do seu guia: ler inteiro.';
     if (e === 2) return `Grupo B do seu guia: ler os trechos marcados.${artigo.citado_por ? ` Citado por ${artigo.citado_por} artigo(s) do acervo.` : ''}`;
-    if (e === 3) return 'Está no acervo, mas ainda sem grupo no guia de leitura.';
+    if (e === 3) return 'O guia ainda não deu grupo a este: a posição segue a relevância que a IA deu.';
     if (e === 4) return 'Grupo C do seu guia: só consulta.';
-    return artigo.grupo === 'D' ? 'Grupo D do seu guia: fora do foco.' : 'Você já marcou esta leitura.';
+    if (e === 5) return 'Grupo D do seu guia: fora do foco, por isso fica no fim.';
+    return 'Você já marcou esta leitura.';
+  }
+  // O que fazer com o artigo, em uma linha.
+  function acao(artigo) {
+    const t = artigo.trechos || [];
+    if (artigo.grupo === 'A') return `Ler inteiro${artigo.paginas ? ` (${artigo.paginas} páginas)` : ''}`;
+    if (artigo.grupo === 'B') return t.length ? `Ler só os trechos: p. ${t.slice(0, 12).join(', ')}${t.length > 12 ? '…' : ''}` : 'Ler só os trechos';
+    if (artigo.grupo === 'C') return 'Só consultar quando for escrever sobre o tema';
+    if (artigo.grupo === 'D') return 'Fora do foco: por último';
+    return (artigo.destinos || []).includes('A3') ? 'Artigo 3: comece pelo método' : 'Ainda sem grupo no guia';
   }
   // --- fim das regras ---------------------------------------------------------------------------
 
   const barra = document.getElementById('estudoFoco');
-  const pane = document.getElementById('tab-agentes');
-  if (!barra || !pane) return;
+  if (!barra) return;
 
   const CHAVE = 'pandora_estudo_foco_v1';
   const ROTULO = { nao_lido: 'Não li', parte: 'Li uma parte', inteiro: 'Li inteiro' };
@@ -70,55 +81,73 @@
   const achar = (codigo) => ARTIGOS.find((a) => a.codigo === String(codigo)) || null;
   const marcaDe = (a) => (window.pandoraLeitura ? window.pandoraLeitura.marcaDe(a) : { estado: 'nao_lido', paginas_lidas: '' });
 
-  let atual = null;
-  let tela = 'ajudante';
-  try { atual = achar(localStorage.getItem(CHAVE)); } catch (e) { /* sem armazenamento */ }
+  // Leitura comentada = a IA já leu o artigo (é preparação; não conta como leitura dele).
+  const IA = new Map(((window.DADOS_LEITURA_COMENTADA && window.DADOS_LEITURA_COMENTADA.itens) || [])
+    .map((i) => [String(i.codigo), i]));
+  ARTIGOS.forEach((a) => { a.relev = { alta: 1, 'média': 2, baixa: 3 }[(IA.get(a.codigo) || {}).relevancia] || 4; });
+  const sugestao = () => ordenar(ARTIGOS, marcaDe)[0] || null;
+
+  let escolhida = null;       // a que ele escolheu; sem escolha, vale a primeira da fila
+  try { escolhida = achar(localStorage.getItem(CHAVE)); } catch (e) { /* sem armazenamento */ }
+  let atual = escolhida || sugestao();
 
   function guardar() {
     try {
-      if (atual) localStorage.setItem(CHAVE, atual.codigo); else localStorage.removeItem(CHAVE);
+      if (escolhida) localStorage.setItem(CHAVE, escolhida.codigo); else localStorage.removeItem(CHAVE);
     } catch (e) { window.pandoraNaoGravou?.(); }
   }
 
+  const avisarFoco = () => document.dispatchEvent(new CustomEvent('pandora:foco', { detail: atual }));
+
   function mudar(novo) {
-    atual = novo;
+    escolhida = novo;
+    atual = novo || sugestao();
     guardar();
     desenhar();
-    document.dispatchEvent(new CustomEvent('pandora:foco', { detail: atual }));
+    avisarFoco();
+  }
+
+  // As marcações do cofre chegam depois: sem escolha dele, a sugestão acompanha.
+  function atualizar() {
+    const nova = escolhida || sugestao();
+    const mudou = nova !== atual;
+    atual = nova;
+    desenhar();
+    if (mudou) avisarFoco();
   }
 
   const nome = (a) => `#${a.codigo} — ${a.titulo}${a.autor || a.ano ? ` (${[a.autor, a.ano].filter(Boolean).join(', ')})` : ''}`;
 
   function desenhar() {
-    pane.classList.toggle('em-foco', Boolean(atual));
-    barra.hidden = !atual && tela === 'ajudante';       // a tela de escolha já mostra a sugestão
     if (!atual) {
-      const [s] = ordenar(ARTIGOS, marcaDe);
-      barra.innerHTML = `
-        <div class="ef-texto"><span class="ef-rotulo">Nenhuma leitura escolhida</span>
-          ${s ? `<strong>Sugestão: ${esc(nome(s))}</strong><small>${esc(porQue(s, marcaDe(s)))}</small>` : '<strong>Nada pendente no guia.</strong>'}</div>
-        <div class="pn-actions pn-wrap">
-          ${s ? `<button type="button" class="pn-btn pn-btn-primary pn-btn-sm" data-foco-estudar="${esc(s.codigo)}">Estudar este</button>` : ''}
-          <button type="button" class="pn-btn pn-btn-sm" data-foco="trocar">Escolher outro</button>
-        </div>`;
+      barra.innerHTML = '<div class="ef-texto"><strong>Você já leu a fila toda.</strong></div>';
       return;
     }
     const m = marcaDe(atual);
     const ligado = Boolean(window.pandoraLeitura && window.pandoraLeitura.ligado());
     const concluida = etapa(atual, m) === null && m.estado !== 'nao_lido';
     const proxima = concluida ? ordenar(ARTIGOS, marcaDe).find((a) => a.codigo !== atual.codigo) : null;
+    const fila = ordenar(ARTIGOS, marcaDe);
+    const n = fila.indexOf(atual) + 1;
+    const lugar = n ? `${n}º de ${fila.length}` : 'já lido';
     barra.innerHTML = `
-      <div class="ef-texto"><span class="ef-rotulo">Leitura ativa: todas as telas abaixo mostram só este artigo</span>
+      <div class="ef-texto">
+        <span class="ef-rotulo">${escolhida ? 'Você está estudando' : 'Leia agora'} · ${lugar}</span>
+        <strong class="ef-acao">${esc(acao(atual))}</strong>
         <strong>${esc(nome(atual))}</strong>
-        ${proxima ? `<small>Leitura concluída. Próxima sugerida: ${esc(nome(proxima))}</small>` : ''}</div>
+        <small>${esc(porQue(atual, m))}</small>
+        ${IA.has(atual.codigo) ? '' : '<small>A IA ainda não leu este artigo.</small>'}
+        ${proxima ? `<small>Leitura concluída. Próxima: ${esc(nome(proxima))}</small>` : ''}
+      </div>
       <div class="pn-actions pn-wrap">
+        ${proxima
+          ? `<button type="button" class="pn-btn pn-btn-primary pn-btn-sm" data-foco-estudar="${esc(proxima.codigo)}">Estudar a próxima</button>`
+          : '<button type="button" class="pn-btn pn-btn-primary pn-btn-sm" data-foco="pdf">Abrir o PDF</button>'}
         <select class="pn-select-field ef-marca" data-foco-marca aria-label="O que você leu deste artigo" ${ligado ? '' : 'disabled title="Ligue o Painel de Estudo no PC para marcar: a marcação fica no cofre."'}>
           ${Object.entries(ROTULO).map(([v, r]) => `<option value="${v}" ${m.estado === v ? 'selected' : ''}>${r}</option>`).join('')}
         </select>
         ${m.estado === 'parte' ? `<input class="pn-input ef-paginas" data-foco-paginas value="${esc(m.paginas_lidas || '')}" placeholder="Páginas lidas (ex.: 1-4)" aria-label="Páginas lidas" ${ligado ? '' : 'disabled'}>` : ''}
-        ${proxima ? `<button type="button" class="pn-btn pn-btn-primary pn-btn-sm" data-foco-estudar="${esc(proxima.codigo)}">Estudar a próxima</button>` : ''}
-        <button type="button" class="pn-btn pn-btn-sm" data-foco="trocar">Trocar leitura</button>
-        <button type="button" class="pn-btn pn-btn-sm" data-foco="limpar">Ver todo o acervo</button>
+        <button type="button" class="pn-btn pn-btn-sm" data-foco="trocar">Escolher outro</button>
       </div>`;
   }
 
@@ -127,7 +156,9 @@
     artigos: () => ARTIGOS,
     achar,
     ordem: (destino) => ordenar(ARTIGOS, marcaDe, destino),
-    porQue: (a) => porQue(a, marcaDe(a)),
+    acao,
+    concluida: (a) => etapa(a, marcaDe(a)) === null && marcaDe(a).estado !== 'nao_lido',
+    iaLeu: (a) => IA.has(a.codigo),
     marca: marcaDe,
     escolher(codigo) {
       const a = achar(codigo);
@@ -137,24 +168,29 @@
     limpar: () => mudar(null),
   };
 
+  const rolar = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
   document.addEventListener('click', (e) => {
     const estudar = e.target.closest('[data-foco-estudar]');
     if (estudar) {
-      if (window.pandoraFoco.escolher(estudar.dataset.focoEstudar)) window.pandoraEstudoVer?.('ajudante');
+      if (window.pandoraFoco.escolher(estudar.dataset.focoEstudar)) {
+        window.pandoraEstudoVer?.('ajudante');
+        rolar('estudoFoco');
+      }
       return;
     }
     const b = e.target.closest('[data-foco]');
     if (!b) return;
-    if (b.dataset.foco === 'limpar') window.pandoraFoco.limpar();
-    else {
-      window.pandoraEstudoVer?.('ajudante');
-      document.dispatchEvent(new CustomEvent('pandora:foco-trocar'));
-    }
+    window.pandoraEstudoVer?.('ajudante');
+    if (b.dataset.foco === 'pdf') document.dispatchEvent(new CustomEvent('pandora:abrir-pdf'));
+    else rolar('estudoLista');
   });
 
   barra.addEventListener('change', async (e) => {
     if (!atual) return;
     const artigo = atual, m = marcaDe(artigo);
+    escolhida = artigo;       // marcar não pode trocar de artigo sozinho
+    guardar();
     if (e.target.matches('[data-foco-marca]')) {
       const estado = e.target.value;
       const ok = await window.pandoraLeitura.marcar(artigo, estado, estado === 'parte' ? m.paginas_lidas : '');
@@ -165,8 +201,7 @@
     }
   });
 
-  document.addEventListener('pandora:estudo-ver', (e) => { tela = e.detail; desenhar(); });
-  document.addEventListener('pandora:marcas', desenhar);            // leitura.js: marcações lidas ou gravadas
-  document.addEventListener('DOMContentLoaded', desenhar);          // depois de todos os scripts da página
+  document.addEventListener('pandora:marcas', atualizar);           // marcas.js: marcações lidas ou gravadas
+  document.addEventListener('DOMContentLoaded', atualizar);         // depois de todos os scripts da página
   desenhar();
 })();
