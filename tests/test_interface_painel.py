@@ -122,6 +122,11 @@ class InterfacePainel(unittest.TestCase):
         self.assertIn("Comentários sobre o artigo", ajudante)
         self.assertIn("Leitura do PDF", ajudante)
 
+    def test_telas_do_estudo_escondidas_nao_ocupam_espaco(self):
+        css = (RAIZ / "painel.css").read_text(encoding="utf-8")
+        for tela in ("estudoPainel", "estudoAjudante", "estudoFerramentas"):
+            self.assertIn(f"#{tela}[hidden]", css)
+
     def test_registro_de_leituras_fica_em_metas_com_janela_propria(self):
         estudo = (RAIZ / "estudo_agentes.js").read_text(encoding="utf-8")
         # Não pode mais ocupar a aba Estudo.

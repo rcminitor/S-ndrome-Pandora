@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Testes do catálogo de ferramentas de apoio, modo 'ferramentas' do Tutor e integração na interface."""
+import re
 import sys
 import tempfile
 import unittest
@@ -61,6 +62,15 @@ class TestTutorFerramentas(unittest.TestCase):
         for p in tf.PARTES_TESE:
             self.assertIn(p["rotulo"], guia)
             self.assertIn(p["funcao"], guia)
+
+    def test_guia_mostra_os_cartoes_na_ordem_das_etapas(self):
+        guia = (RAIZ / "ferramentas_guia.js").read_text(encoding="utf-8")
+        fluxo, resto = guia.split("const FERRAMENTAS = [")
+        ordem = re.findall(r"num: (\d+), id: '(\w+)'", fluxo)
+        passo = {etapa: int(num) for num, etapa in ordem}
+        cartoes = [passo[e] for e in re.findall(r"^      etapa: '(\w+)'", resto, re.M)]
+        self.assertEqual(cartoes, sorted(cartoes))
+        self.assertEqual(set(cartoes), set(passo.values()))
 
     def test_prompt_modo_ferramentas_e_protecao_autoria(self):
         ferr = tf.buscar_ferramentas_relevantes("Mendeley e Overleaf")

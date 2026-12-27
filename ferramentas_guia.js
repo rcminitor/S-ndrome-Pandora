@@ -30,10 +30,10 @@
 
   const FLUXO = [
     { num: 1, id: 'busca', titulo: 'Buscar artigos', sub: 'PubMed, Scopus, WoS, IEEE' },
-    { num: 2, id: 'triagem', titulo: 'Triar e explorar', sub: 'Rayyan, ResearchRabbit, Litmaps' },
-    { num: 3, id: 'referencias', titulo: 'Organizar e ler', sub: 'Mendeley, Zotero, Cofre' },
+    { num: 2, id: 'triagem', titulo: 'Triar e explorar', sub: 'Rayyan, ResearchRabbit, Elicit' },
+    { num: 3, id: 'referencias', titulo: 'Organizar e ler', sub: 'Zotero, Mendeley, Cofre' },
     { num: 4, id: 'escrita', titulo: 'Escrever (ABNT/Elsevier)', sub: 'Overleaf + abntex2 / Word' },
-    { num: 5, id: 'ia_apoio', titulo: 'Estudar com IA', sub: 'NotebookLM, Elicit, Tutor GPU' },
+    { num: 5, id: 'ia_apoio', titulo: 'Estudar com IA', sub: 'NotebookLM, Claude, Tutor GPU' },
     { num: 6, id: 'dados_codigo', titulo: 'Analisar dados e IA', sub: 'Python, PyTorch, GitHub' },
     { num: 7, id: 'figuras', titulo: 'Figuras e diagramas', sub: 'draw.io, Mermaid, Canva' },
     { num: 8, id: 'publicacao', titulo: 'Revisar e publicar', sub: 'Tutor, ORCID, Journals A1' },
@@ -41,13 +41,13 @@
 
   // Divisão por parte da tese (pedida em 27/12/2026). Mesmo texto de PARTES_TESE em tutor_ferramentas.py.
   const PARTES = [
-    { parte: 'Resumo', rotulo: 'Paperpal', funcao: 'Revisar a linguagem depois que o texto estiver estável. Só correção, sem as funções que escrevem. A página oficial só confirma inglês (serve ao Abstract); para o resumo em português, use a skill revisao-portugues-abnt no Claude.' },
     { parte: 'Introdução', rotulo: 'Perplexity', funcao: 'Contextualizar o tema com fontes atuais. Nada entra sem abrir o PDF.' },
     { parte: 'Fundamentação teórica', rotulo: 'Litmaps + NotebookLM', funcao: 'Mapear a literatura pela rede de citações (Litmaps) e estudar os PDFs escolhidos (NotebookLM).' },
     { parte: 'Metodologia', rotulo: 'Elicit', funcao: 'Achar métodos de estudos parecidos e montar tabela. Conferir cada célula no PDF.' },
+    { parte: 'Referências', rotulo: 'Zotero', funcao: 'Organizar e formatar as referências.' },
     { parte: 'Resultados e análise', rotulo: 'auditoria-de-citacoes (Claude)', funcao: 'Conferir se a fonte citada sustenta cada frase sua, com a skill auditoria-de-citacoes no Claude. Depois, abra o PDF na página citada.' },
     { parte: 'Discussão', rotulo: 'Claude', funcao: 'Levantar objeções e perguntas para você responder. A interpretação dos resultados e o texto são seus.' },
-    { parte: 'Referências', rotulo: 'Zotero', funcao: 'Organizar e formatar as referências.' },
+    { parte: 'Resumo', rotulo: 'Paperpal', funcao: 'Revisar a linguagem depois que o texto estiver estável. Só correção, sem as funções que escrevem. A página oficial só confirma inglês (serve ao Abstract); para o resumo em português, use a skill revisao-portugues-abnt no Claude.' },
   ];
 
   const MOMENTOS = [
@@ -64,44 +64,43 @@
 
   const FERRAMENTAS = [
     {
-      id: 'mendeley',
-      nome: 'Mendeley',
-      etapa: 'referencias',
-      etapaNome: 'Organização e referências',
-      momentos: ['revisao_sistematica', 'referencias_pdfs', 'escrita_abnt'],
-      resumo: 'Gerenciador gratuito de referências e PDFs com Web Importer, leitura/anotação, Mendeley Cite (Word) e exportação BibTeX/RIS.',
-      quandoUsar: 'Desde a captura de artigos até a escrita da qualificação e dos artigos, para citar automaticamente no Word (ABNT/Elsevier) ou exportar .bib para o Overleaf.',
-      quandoNaoUsar: 'Não substitui o cofre Obsidian como base oficial dos seus 195 fichamentos; use-o como biblioteca de captura, citação e exportação .bib.',
+      id: 'bases_busca',
+      nome: 'PubMed, Scopus, Web of Science, ScienceDirect, IEEE Xplore e Google Acadêmico',
+      etapa: 'busca',
+      etapaNome: 'Busca científica',
+      momentos: ['revisao_sistematica'],
+      resumo: 'Conjunto de bases biomédicas, multidisciplinares e de engenharia para buscas reprodutíveis e obtenção de textos completos.',
+      quandoUsar: 'PubMed/Scopus/WoS/SciELO na Revisão Sistemática PRISMA; IEEE Xplore para métodos de IA/sinais/IoT; ScienceDirect para artigos das suas revistas Elsevier (CBM, CMPB, BSPC); Google Acadêmico para ponto de partida e "Citado por".',
+      quandoNaoUsar: 'Não use Google Acadêmico sozinho como base de revisão sistemática nem copie citações automáticas dele sem conferir.',
       passos: [
-        'Instale Mendeley Reference Manager, Web Importer (navegador) e Mendeley Cite (Word).',
-        'Crie Collections por eixo da tese (01_Fisiopatologia, 02_Estresse_e_Eixo_HPA, 06_Machine_Learning, 10_IoT_e_Sensores, 11_Artigos_Fundamentais).',
-        'Importe artigos pelo Web Importer ou arrastando PDFs / .ris / .bib e rode Tools > Check for Duplicates.',
-        'No Word, cite por Referências > Mendeley Cite e gere a bibliografia com Insert Bibliography; no Overleaf, exporte em BibTeX (.bib).',
+        'Acesse Scopus, Web of Science, ScienceDirect e IEEE Xplore via Portal de Periódicos CAPES (CAFe/UFC).',
+        'Adapte a string booleana para a sintaxe de cada base e salve data, string e total bruto retornado.',
+        'Exporte RIS/BibTeX/NBIB para Leitura/Buscas/ no cofre e importe no Rayyan.',
       ],
-      noPandora: 'Dialoga com export_limpo.bib e txt/referencias_us_segmentacao_2026.bib do cofre.',
-      integridade: 'Confira autores, ano, DOI e páginas no PDF original antes de fechar a bibliografia (CAPES 494/2026, art. 30, IV).',
-      infografico: 'Imagens/Ferramentas-e-Metodo/Mendeley.jpeg',
-      perguntaTutor: 'Como configurar e usar o Mendeley passo a passo junto com meu cofre Obsidian, Word e Overleaf?',
+      noPandora: 'Frente 3 ativa: PubMed já foi iniciado; Scopus, Web of Science e SciELO aguardam execução.',
+      integridade: 'Preservar arquivos brutos de busca e nunca subir PDFs com direitos autorais para o GitHub.',
+      infografico: 'Imagens/Ferramentas-e-Metodo/Ferramentas.jpeg',
+      perguntaTutor: 'Qual base científica usar para cada frente da minha tese (clínica, ultrassom, VFC e IoT) e como exportar para o PRISMA?',
     },
     {
-      id: 'zotero',
-      gratis: 'Você já tem. Sincronização de arquivos grátis até 300 MB (consulta em 27/12/2026).',
-      nome: 'Zotero (+ Zotero Notes)',
-      etapa: 'referencias',
-      etapaNome: 'Organização e referências',
-      momentos: ['revisao_sistematica', 'referencias_pdfs', 'escrita_abnt'],
-      resumo: 'Gerenciador aberto de referências, PDFs e notas vinculadas, com integração forte a Overleaf (BibTeX), Word e LibreOffice.',
-      quandoUsar: 'Se preferir um gerenciador aberto focado em fluxo LaTeX/Overleaf e notas vinculadas às referências.',
-      quandoNaoUsar: 'Evite duplicar biblioteca usando Mendeley e Zotero ao mesmo tempo: escolha um principal.',
+      id: 'perplexity',
+      nome: 'Perplexity',
+      etapa: 'busca',
+      etapaNome: 'Busca científica',
+      momentos: ['leitura_ia'],
+      resumo: 'Buscador com IA que responde citando as páginas de onde tirou a resposta.',
+      quandoUsar: 'Para contextualizar o tema da Introdução e descobrir fontes atuais ou artigos difíceis de achar.',
+      quandoNaoUsar: 'Não é busca sistemática (PRISMA). Não cite a resposta dele nem referência que você não abriu.',
+      gratis: 'Você já tem. Plano grátis: busca básica praticamente sem limite e poucas buscas Pro, 3 por dia (consulta em 27/12/2026).',
       passos: [
-        'Instale o Zotero Desktop e o Zotero Connector no navegador.',
-        'Separe coleções por entrega (Qualificação, Artigo 1, Artigo 2, Artigo 3, PRISMA).',
-        'Exporte a coleção em BibTeX para o Overleaf e valide os metadados no PDF original.',
+        'Faça uma pergunta curta e peça fontes revisadas por pares.',
+        'Abra cada fonte e confira no PDF original antes de guardar no Zotero.',
+        'Anote o uso no Registro de uso de IA do cofre.',
       ],
-      noPandora: 'Integra bem com os arquivos .bib do cofre e templates Elsevier no Overleaf.',
-      integridade: 'Valide sempre DOI, volume e páginas no PDF original antes de citar.',
-      infografico: 'Imagens/Ferramentas-e-Metodo/Ferramentas de Apoio.jpeg',
-      perguntaTutor: 'Quando vale usar Zotero em vez de Mendeley na minha tese e como integrar com Overleaf?',
+      noPandora: 'Já registrado no cofre em 14/12/2026, para procurar artigos.',
+      integridade: 'Não envie dado de tutor, gato ou prontuário (LGPD). Declare o uso (Portaria CAPES 494/2026, art. 14).',
+      infografico: 'Imagens/Ferramentas-e-Metodo/FerramentasIA.jpeg',
+      perguntaTutor: 'Como usar o Perplexity na Introdução e conferir cada fonte antes de citar?',
     },
     {
       id: 'rayyan',
@@ -121,26 +120,6 @@
       integridade: 'Guarde a string, a data de cada busca e o relatório do Rayyan para auditabilidade PRISMA 2020.',
       infografico: 'Imagens/Ferramentas-e-Metodo/Ferramentas de Apoio.jpeg',
       perguntaTutor: 'Como conduzir a triagem da minha Revisão Sistemática PRISMA 2020 usando o Rayyan passo a passo?',
-    },
-    {
-      id: 'elicit',
-      gratis: 'Tem plano grátis (consulta em 27/12/2026): busca, resumos e conversa com artigos sem limite e importação do Zotero; agente de pesquisa e relatórios com uso limitado por mês; não inclui revisão sistemática.',
-      nome: 'Elicit',
-      etapa: 'triagem',
-      etapaNome: 'Extração estruturada com IA',
-      momentos: ['revisao_sistematica', 'leitura_ia'],
-      resumo: 'Extrai dados estruturados de artigos (método, amostra, métricas, resultados, limitações) em tabelas comparativas.',
-      quandoUsar: 'Para acelerar uma primeira matriz comparativa de estudos (ex.: modelos de segmentação US do Artigo 3 ou estudos de VFC do Artigo 2).',
-      quandoNaoUsar: 'Nunca copie números, p-valores ou amostras extraídos pela IA sem conferir no PDF original.',
-      passos: [
-        'Envie os PDFs já triados ou faça uma busca focada por pergunta de pesquisa.',
-        'Configure colunas objetivas (espécie, N, método, métrica, limitação).',
-        'Exporte a tabela como rascunho e confira célula por célula no PDF original.',
-      ],
-      noPandora: 'Complementa as matrizes do cofre (como a Matriz — Acervo US Artigo 3).',
-      integridade: 'Declare o uso em Notas/Registro de uso de IA.md e confira cada dado no PDF (CAPES 494/2026, arts. 14 e 31).',
-      infografico: 'Imagens/Ferramentas-e-Metodo/Ferramentas de Apoio.jpeg',
-      perguntaTutor: 'Como usar o Elicit para montar tabelas comparativas de artigos sem correr risco de dado errado?',
     },
     {
       id: 'researchrabbit',
@@ -163,23 +142,83 @@
       perguntaTutor: 'Quando usar ResearchRabbit, Connected Papers e Litmaps para ampliar o acervo da minha tese?',
     },
     {
-      id: 'bases_busca',
-      nome: 'PubMed, Scopus, Web of Science, ScienceDirect, IEEE Xplore e Google Acadêmico',
-      etapa: 'busca',
-      etapaNome: 'Busca científica',
-      momentos: ['revisao_sistematica'],
-      resumo: 'Conjunto de bases biomédicas, multidisciplinares e de engenharia para buscas reprodutíveis e obtenção de textos completos.',
-      quandoUsar: 'PubMed/Scopus/WoS/SciELO na Revisão Sistemática PRISMA; IEEE Xplore para métodos de IA/sinais/IoT; ScienceDirect para artigos das suas revistas Elsevier (CBM, CMPB, BSPC); Google Acadêmico para ponto de partida e "Citado por".',
-      quandoNaoUsar: 'Não use Google Acadêmico sozinho como base de revisão sistemática nem copie citações automáticas dele sem conferir.',
+      id: 'elicit',
+      gratis: 'Tem plano grátis (consulta em 27/12/2026): busca, resumos e conversa com artigos sem limite e importação do Zotero; agente de pesquisa e relatórios com uso limitado por mês; não inclui revisão sistemática.',
+      nome: 'Elicit',
+      etapa: 'triagem',
+      etapaNome: 'Extração estruturada com IA',
+      momentos: ['revisao_sistematica', 'leitura_ia'],
+      resumo: 'Extrai dados estruturados de artigos (método, amostra, métricas, resultados, limitações) em tabelas comparativas.',
+      quandoUsar: 'Para acelerar uma primeira matriz comparativa de estudos (ex.: modelos de segmentação US do Artigo 3 ou estudos de VFC do Artigo 2).',
+      quandoNaoUsar: 'Nunca copie números, p-valores ou amostras extraídos pela IA sem conferir no PDF original.',
       passos: [
-        'Acesse Scopus, Web of Science, ScienceDirect e IEEE Xplore via Portal de Periódicos CAPES (CAFe/UFC).',
-        'Adapte a string booleana para a sintaxe de cada base e salve data, string e total bruto retornado.',
-        'Exporte RIS/BibTeX/NBIB para Leitura/Buscas/ no cofre e importe no Rayyan.',
+        'Envie os PDFs já triados ou faça uma busca focada por pergunta de pesquisa.',
+        'Configure colunas objetivas (espécie, N, método, métrica, limitação).',
+        'Exporte a tabela como rascunho e confira célula por célula no PDF original.',
       ],
-      noPandora: 'Frente 3 ativa: PubMed já foi iniciado; Scopus, Web of Science e SciELO aguardam execução.',
-      integridade: 'Preservar arquivos brutos de busca e nunca subir PDFs com direitos autorais para o GitHub.',
+      noPandora: 'Complementa as matrizes do cofre (como a Matriz — Acervo US Artigo 3).',
+      integridade: 'Declare o uso em Notas/Registro de uso de IA.md e confira cada dado no PDF (CAPES 494/2026, arts. 14 e 31).',
+      infografico: 'Imagens/Ferramentas-e-Metodo/Ferramentas de Apoio.jpeg',
+      perguntaTutor: 'Como usar o Elicit para montar tabelas comparativas de artigos sem correr risco de dado errado?',
+    },
+    {
+      id: 'zotero',
+      gratis: 'Você já tem. Sincronização de arquivos grátis até 300 MB (consulta em 27/12/2026).',
+      nome: 'Zotero (+ Zotero Notes)',
+      etapa: 'referencias',
+      etapaNome: 'Organização e referências',
+      momentos: ['revisao_sistematica', 'referencias_pdfs', 'escrita_abnt'],
+      resumo: 'Gerenciador aberto de referências, PDFs e notas vinculadas, com integração forte a Overleaf (BibTeX), Word e LibreOffice.',
+      quandoUsar: 'Se preferir um gerenciador aberto focado em fluxo LaTeX/Overleaf e notas vinculadas às referências.',
+      quandoNaoUsar: 'Evite duplicar biblioteca usando Mendeley e Zotero ao mesmo tempo: escolha um principal.',
+      passos: [
+        'Instale o Zotero Desktop e o Zotero Connector no navegador.',
+        'Separe coleções por entrega (Qualificação, Artigo 1, Artigo 2, Artigo 3, PRISMA).',
+        'Exporte a coleção em BibTeX para o Overleaf e valide os metadados no PDF original.',
+      ],
+      noPandora: 'Integra bem com os arquivos .bib do cofre e templates Elsevier no Overleaf.',
+      integridade: 'Valide sempre DOI, volume e páginas no PDF original antes de citar.',
+      infografico: 'Imagens/Ferramentas-e-Metodo/Ferramentas de Apoio.jpeg',
+      perguntaTutor: 'Quando vale usar Zotero em vez de Mendeley na minha tese e como integrar com Overleaf?',
+    },
+    {
+      id: 'mendeley',
+      nome: 'Mendeley',
+      etapa: 'referencias',
+      etapaNome: 'Organização e referências',
+      momentos: ['revisao_sistematica', 'referencias_pdfs', 'escrita_abnt'],
+      resumo: 'Gerenciador gratuito de referências e PDFs com Web Importer, leitura/anotação, Mendeley Cite (Word) e exportação BibTeX/RIS.',
+      quandoUsar: 'Desde a captura de artigos até a escrita da qualificação e dos artigos, para citar automaticamente no Word (ABNT/Elsevier) ou exportar .bib para o Overleaf.',
+      quandoNaoUsar: 'Não substitui o cofre Obsidian como base oficial dos seus 195 fichamentos; use-o como biblioteca de captura, citação e exportação .bib.',
+      passos: [
+        'Instale Mendeley Reference Manager, Web Importer (navegador) e Mendeley Cite (Word).',
+        'Crie Collections por eixo da tese (01_Fisiopatologia, 02_Estresse_e_Eixo_HPA, 06_Machine_Learning, 10_IoT_e_Sensores, 11_Artigos_Fundamentais).',
+        'Importe artigos pelo Web Importer ou arrastando PDFs / .ris / .bib e rode Tools > Check for Duplicates.',
+        'No Word, cite por Referências > Mendeley Cite e gere a bibliografia com Insert Bibliography; no Overleaf, exporte em BibTeX (.bib).',
+      ],
+      noPandora: 'Dialoga com export_limpo.bib e txt/referencias_us_segmentacao_2026.bib do cofre.',
+      integridade: 'Confira autores, ano, DOI e páginas no PDF original antes de fechar a bibliografia (CAPES 494/2026, art. 30, IV).',
+      infografico: 'Imagens/Ferramentas-e-Metodo/Mendeley.jpeg',
+      perguntaTutor: 'Como configurar e usar o Mendeley passo a passo junto com meu cofre Obsidian, Word e Overleaf?',
+    },
+    {
+      id: 'overleaf',
+      nome: 'Overleaf (LaTeX + abntex2)',
+      etapa: 'escrita',
+      etapaNome: 'Escrita acadêmica',
+      momentos: ['escrita_abnt'],
+      resumo: 'Editor LaTeX online para formatar a qualificação/tese (abntex2 / BU-UFC) e manuscritos Elsevier (elsarticle) com bibliografia .bib automática.',
+      quandoUsar: 'Na escrita e formatação dos documentos da Qualificação (31/05/2027) e dos manuscritos dos Artigos 1, 2 e 3.',
+      quandoNaoUsar: 'Se o orientador pedir comentários em Word (.docx), use Word + Mendeley Cite nessa revisão.',
+      passos: [
+        'Abra o template abntex2 (UFC) para a tese/qualificação ou elsarticle para os artigos Elsevier.',
+        'Suba o .bib exportado do Mendeley/Zotero ou do cofre (export_limpo.bib / referencias_us_segmentacao_2026.bib).',
+        'Escreva seu texto, revise parágrafos no Tutor Socrático e cite usando \\cite{} / \\citeonline{}.',
+      ],
+      noPandora: 'Conecta direto com os arquivos .bib do cofre e com a revisão em camadas do Tutor Socrático.',
+      integridade: 'Autoria exclusiva do pesquisador; confira que todas as chaves citadas existem e foram lidas no PDF.',
       infografico: 'Imagens/Ferramentas-e-Metodo/Ferramentas.jpeg',
-      perguntaTutor: 'Qual base científica usar para cada frente da minha tese (clínica, ultrassom, VFC e IoT) e como exportar para o PRISMA?',
+      perguntaTutor: 'Como organizar meu projeto no Overleaf com abntex2 e conectar o arquivo .bib do Mendeley ou do cofre?',
     },
     {
       id: 'paperpal',
@@ -203,43 +242,24 @@
       perguntaTutor: 'Como usar o Paperpal só para revisar a linguagem do meu Abstract sem perder a autoria?',
     },
     {
-      id: 'overleaf',
-      nome: 'Overleaf (LaTeX + abntex2)',
-      etapa: 'escrita',
-      etapaNome: 'Escrita acadêmica',
-      momentos: ['escrita_abnt'],
-      resumo: 'Editor LaTeX online para formatar a qualificação/tese (abntex2 / BU-UFC) e manuscritos Elsevier (elsarticle) com bibliografia .bib automática.',
-      quandoUsar: 'Na escrita e formatação dos documentos da Qualificação (31/05/2027) e dos manuscritos dos Artigos 1, 2 e 3.',
-      quandoNaoUsar: 'Se o orientador pedir comentários em Word (.docx), use Word + Mendeley Cite nessa revisão.',
-      passos: [
-        'Abra o template abntex2 (UFC) para a tese/qualificação ou elsarticle para os artigos Elsevier.',
-        'Suba o .bib exportado do Mendeley/Zotero ou do cofre (export_limpo.bib / referencias_us_segmentacao_2026.bib).',
-        'Escreva seu texto, revise parágrafos no Tutor Socrático e cite usando \\cite{} / \\citeonline{}.',
-      ],
-      noPandora: 'Conecta direto com os arquivos .bib do cofre e com a revisão em camadas do Tutor Socrático.',
-      integridade: 'Autoria exclusiva do pesquisador; confira que todas as chaves citadas existem e foram lidas no PDF.',
-      infografico: 'Imagens/Ferramentas-e-Metodo/Ferramentas.jpeg',
-      perguntaTutor: 'Como organizar meu projeto no Overleaf com abntex2 e conectar o arquivo .bib do Mendeley ou do cofre?',
-    },
-    {
-      id: 'perplexity',
-      nome: 'Perplexity',
-      etapa: 'busca',
-      etapaNome: 'Busca científica',
+      id: 'ia_estudo',
+      gratis: 'NotebookLM: você já tem. Plano grátis: 100 cadernos com 50 fontes cada; o Google agora chama de Gemini Notebook (consulta em 27/12/2026).',
+      nome: 'NotebookLM, Consensus e ChatGPT (com regras de integridade)',
+      etapa: 'ia_apoio',
+      etapaNome: 'IA para apoio à pesquisa',
       momentos: ['leitura_ia'],
-      resumo: 'Buscador com IA que responde citando as páginas de onde tirou a resposta.',
-      quandoUsar: 'Para contextualizar o tema da Introdução e descobrir fontes atuais ou artigos difíceis de achar.',
-      quandoNaoUsar: 'Não é busca sistemática (PRISMA). Não cite a resposta dele nem referência que você não abriu.',
-      gratis: 'Você já tem. Plano grátis: busca básica praticamente sem limite e poucas buscas Pro, 3 por dia (consulta em 27/12/2026).',
+      resumo: 'Apoio para estudar PDFs, comparar estudos, checar consenso científico e tirar dúvidas conceituais ou de código — sem escrever a tese.',
+      quandoUsar: 'NotebookLM para comparar blocos de PDFs e criar guias de estudo; Consensus para testar perguntas rápidas; ChatGPT para conceitos/debug; Painel IA Local (GPU) para revisar seus parágrafos com privacidade.',
+      quandoNaoUsar: 'Nunca para redigir seções da qualificação/tese/artigos e nunca com dados identificáveis de tutores ou prontuários.',
       passos: [
-        'Faça uma pergunta curta e peça fontes revisadas por pares.',
-        'Abra cada fonte e confira no PDF original antes de guardar no Zotero.',
-        'Anote o uso no Registro de uso de IA do cofre.',
+        'Para estudar um grupo de PDFs, suba-os no NotebookLM e peça perguntas de revisão ou comparações de método.',
+        'Para revisar texto que você escreveu, use o Tutor Socrático local (porta 8000).',
+        'Anote toda ferramenta de IA usada e a finalidade em Notas/Registro de uso de IA.md.',
       ],
-      noPandora: 'Já registrado no cofre em 14/12/2026, para procurar artigos.',
-      integridade: 'Não envie dado de tutor, gato ou prontuário (LGPD). Declare o uso (Portaria CAPES 494/2026, art. 14).',
-      infografico: 'Imagens/Ferramentas-e-Metodo/FerramentasIA.jpeg',
-      perguntaTutor: 'Como usar o Perplexity na Introdução e conferir cada fonte antes de citar?',
+      noPandora: 'NotebookLM já tem ponte no Painel Local (notebook_bridge.py), o Tutor GPU registra usos automaticamente e a Aba 4 (Conferir Fichamento) gera Dossiê de erros para corrigir com IA externa e validar de volta no PDF.',
+      integridade: 'Portaria CAPES 494/2026 (arts. 14, 30 e 31) + LGPD: sem autoria de IA, sem dados sensíveis na nuvem e declaração obrigatória.',
+      infografico: 'Imagens/Ferramentas-e-Metodo/Ferramentas.jpeg',
+      perguntaTutor: 'Quando usar NotebookLM, Consensus, ChatGPT ou o Tutor Local sem infringir a Portaria CAPES 494/2026?',
     },
     {
       id: 'claude',
@@ -261,26 +281,6 @@
       integridade: 'Não envie dado de tutor, gato ou prontuário (LGPD). Declare o uso (Portaria CAPES 494/2026, art. 14).',
       infografico: '',
       perguntaTutor: 'Como usar o Claude na Discussão sem deixar de ser o autor da interpretação e do texto?',
-    },
-    {
-      id: 'ia_estudo',
-      gratis: 'NotebookLM: você já tem. Plano grátis: 100 cadernos com 50 fontes cada; o Google agora chama de Gemini Notebook (consulta em 27/12/2026).',
-      nome: 'NotebookLM, Consensus e ChatGPT (com regras de integridade)',
-      etapa: 'ia_apoio',
-      etapaNome: 'IA para apoio à pesquisa',
-      momentos: ['leitura_ia'],
-      resumo: 'Apoio para estudar PDFs, comparar estudos, checar consenso científico e tirar dúvidas conceituais ou de código — sem escrever a tese.',
-      quandoUsar: 'NotebookLM para comparar blocos de PDFs e criar guias de estudo; Consensus para testar perguntas rápidas; ChatGPT para conceitos/debug; Painel IA Local (GPU) para revisar seus parágrafos com privacidade.',
-      quandoNaoUsar: 'Nunca para redigir seções da qualificação/tese/artigos e nunca com dados identificáveis de tutores ou prontuários.',
-      passos: [
-        'Para estudar um grupo de PDFs, suba-os no NotebookLM e peça perguntas de revisão ou comparações de método.',
-        'Para revisar texto que você escreveu, use o Tutor Socrático local (porta 8000).',
-        'Anote toda ferramenta de IA usada e a finalidade em Notas/Registro de uso de IA.md.',
-      ],
-      noPandora: 'NotebookLM já tem ponte no Painel Local (notebook_bridge.py), o Tutor GPU registra usos automaticamente e a Aba 4 (Conferir Fichamento) gera Dossiê de erros para corrigir com IA externa e validar de volta no PDF.',
-      integridade: 'Portaria CAPES 494/2026 (arts. 14, 30 e 31) + LGPD: sem autoria de IA, sem dados sensíveis na nuvem e declaração obrigatória.',
-      infografico: 'Imagens/Ferramentas-e-Metodo/Ferramentas.jpeg',
-      perguntaTutor: 'Quando usar NotebookLM, Consensus, ChatGPT ou o Tutor Local sem infringir a Portaria CAPES 494/2026?',
     },
     {
       id: 'python_colab_github',
@@ -341,6 +341,7 @@
     },
   ];
 
+  // Os cartões ficam na ordem de uso: as etapas do FLUXO e, dentro de cada uma, o que se usa antes.
   let momentoAtivo = 'todos';
   let etapaAtiva = '';
   let busca = '';
@@ -380,8 +381,8 @@
         </div>
 
         <details class="fg-details" open>
-          <summary><strong>Ferramenta em cada parte da tese</strong></summary>
-          <ul class="fg-passos">${PARTES.map((p) => `<li><strong>${esc(p.parte)} (${esc(p.rotulo)}):</strong> ${esc(p.funcao)}</li>`).join('')}</ul>
+          <summary><strong>Ferramenta em cada parte da tese, na ordem de uso</strong></summary>
+          <ol class="fg-passos">${PARTES.map((p) => `<li><strong>${esc(p.parte)} (${esc(p.rotulo)}):</strong> ${esc(p.funcao)}</li>`).join('')}</ol>
         </details>
 
         <div class="fg-fluxo" role="group" aria-label="Fluxo recomendado em 8 etapas">
@@ -405,7 +406,7 @@
           <article class="content-card fg-card">
             <div class="pn-card-head">
               <div>
-                <span class="aj-pill aj-pill-accent">${esc(f.etapaNome)}</span>
+                <span class="aj-pill aj-pill-accent">Etapa ${FLUXO.find((et) => et.id === f.etapa).num} · ${esc(f.etapaNome)}</span>
                 <h4 class="card-title pn-m0 pn-mt-8">${esc(f.nome)}</h4>
               </div>
               ${f.infografico ? `<a class="pn-btn pn-btn-sm" href="${esc(f.infografico)}" target="_blank" rel="noopener" title="Abrir infográfico original">Ver infográfico ↗</a>` : ''}

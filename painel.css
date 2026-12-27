@@ -1907,6 +1907,11 @@
   scroll-margin-top: 155px;   /* a barra de abas fica fixa no topo */
 }
 
+/* o display:flex acima anula o atributo hidden: sem isto, as três telas do Estudo aparecem empilhadas */
+#estudoPainel[hidden],
+#estudoAjudante[hidden],
+#estudoFerramentas[hidden] { display: none; }
+
 .leitura-card:focus {
   outline: 2px solid var(--blue-primary);
   outline-offset: 2px;
