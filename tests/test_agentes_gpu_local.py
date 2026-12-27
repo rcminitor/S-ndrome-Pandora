@@ -127,13 +127,72 @@ def test_estimativa_de_tamanho_deixa_folga_com_o_que_a_placa_mediu():
 def test_equipe_local_roda_os_tres_passos_na_vez_da_placa():
     import estudo_crew as E
     cartoes = '{"cards": [{"pergunta": "P?", "resposta": "R", "fonte": "[50]"}]}'
-    with simulado(Ollama("explicação [50]", cartoes, "Sem problemas")) as s, patch.dict(E.CFG, LOCAL):
+    with simulado(Ollama("explicação [50]", cartoes, '{"pendencias": []}')) as s, patch.dict(E.CFG, LOCAL):
         res = E.rodar("eixo HHA", "[50] cartão")
-    assert res["explicacao"] == "explicação [50]" and res["revisao"] == "Sem problemas"
+    assert res["explicacao"] == "explicação [50]" and res["revisao"] == "Sem problemas."
     assert res["cards"] == [{"pergunta": "P?", "resposta": "R", "fonte": "[50]"}]
     assert len(s.reservas) == 3 and {m for _, m in s.reservas} == {"qwen3:14b"}
     assert {p["options"]["num_ctx"] for p in s.pedidos} == {ia.NUM_CTX_LOCAL}
     assert all("NÃO CONFIRMADO" in p["messages"][0]["content"] for p in s.pedidos)      # a regra da tese vai em todos
+
+
+TRECHO_51 = (
+    "[51] sinais do trato urinário inferior (LUTS). FIC e FUS. "
+    'No grupo Banfield, "cystitis" estava entre os diagnósticos mais comuns '
+    'e era o distúrbio urinário mais comum.'
+)
+
+
+@pytest.mark.parametrize("rascunho", [
+    "cistite idiopática felina (FIC)",
+    "FUS (urólise felina)",
+    "distúrbios do trato urinário inferior (LUTS)",
+])
+def test_tutor_corrige_siglas_antes_de_entregar_ao_examinador(rascunho):
+    import estudo_crew as E
+    correto = "FIC e FUS. A fonte descreve sinais do trato urinário inferior (LUTS)."
+    cartoes = '{"cards": [{"pergunta": "Qual era o grupo?", "resposta": "Banfield", "fonte": "[51]"}]}'
+    with simulado(Ollama(rascunho, correto, cartoes, '{"pendencias": []}')) as s, patch.dict(E.CFG, LOCAL):
+        resultado = E.rodar("Síndrome de Pandora", TRECHO_51)
+    assert resultado["explicacao"] == correto
+    assert len(s.pedidos) == 4
+    pedido_examinador = s.pedidos[2]["messages"][-1]["content"]
+    assert correto in pedido_examinador and rascunho not in pedido_examinador
+
+
+@pytest.mark.parametrize(("item", "texto", "esperado"), [
+    ("explicacao", "A FIC é o diagnóstico mais comum em clínicas veterinárias.", "Generalização sem apoio"),
+    ("resposta", "O diagnóstico mais comum em clínicas é a FIC.", "Generalização sem apoio"),
+    ("pergunta", "Por que a FIC é um diagnóstico comum?", "Generalização sem apoio"),
+    ("resposta", "distúrbios do trato urinário inferior (LUTS)", "troca «sinais» por «distúrbios»"),
+    ("pergunta", "Qual a relação com urólise felina (FUS)?", "NÃO CONFIRMADO"),
+    ("explicacao", "sinais do trato urinário inferior (LUTS). FIC e FUS.", None),
+    ("explicacao", "No grupo Banfield, cystitis estava entre os diagnósticos mais comuns.", None),
+    ("resposta", "A FIC não é o diagnóstico mais comum em clínicas.", None),
+])
+def test_parecer_confere_o_texto_contra_o_trecho(item, texto, esperado):
+    import estudo_crew as E
+    card = {"pergunta": "Qual foi o achado?", "resposta": "Ver fonte.", "fonte": "[51]"}
+    resultado = {"explicacao": "", "cards": [card], "revisao": "Sem problemas."}
+    if item == "explicacao":
+        resultado[item] = texto
+    else:
+        card[item] = texto
+    E.conferir_expansoes(TRECHO_51, resultado)
+    if esperado is None:
+        assert resultado["revisao"] == "Sem problemas."
+    else:
+        assert esperado in resultado["revisao"]
+        assert "Sem problemas" not in resultado["revisao"]
+
+
+@pytest.mark.parametrize("inventado", ["FIC significa cistite idiopática felina", "FUS significa urólise felina"])
+def test_parecer_nao_publica_definicao_inventada_pelo_revisor(inventado):
+    import estudo_crew as E
+    parecer = E.Parecer(pendencias=[E.Pendencia(trecho=inventado, motivo="expansão sem apoio")])
+    publicado = E.formatar_parecer(parecer, "O artigo menciona FIC e FUS.", [])
+    assert inventado not in publicado
+    assert "Requer conferência" in publicado
 
 
 def test_modelo_local_nunca_vai_pelo_crewai():
