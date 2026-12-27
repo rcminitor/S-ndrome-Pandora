@@ -183,7 +183,8 @@ window.DADOS_PDFS = [
  {
   "pasta": "PDF/Artigo 3 US",
   "nome": "Dosovitskiy 2021 - Vision Transformer",
-  "arquivo": "PDF/Artigo 3 US/Dosovitskiy 2021 - Vision Transformer.pdf"
+  "arquivo": "PDF/Artigo 3 US/Dosovitskiy 2021 - Vision Transformer.pdf",
+  "kb": 3656
  },
  {
   "pasta": "PDF/Artigo 3 US",
@@ -272,7 +273,8 @@ window.DADOS_PDFS = [
  {
   "pasta": "PDF/Artigo 3 US",
   "nome": "Liu 2021 - Swin Transformer",
-  "arquivo": "PDF/Artigo 3 US/Liu 2021 - Swin Transformer.pdf"
+  "arquivo": "PDF/Artigo 3 US/Liu 2021 - Swin Transformer.pdf",
+  "kb": 1328
  },
  {
   "pasta": "PDF/Artigo 3 US",
@@ -463,7 +465,8 @@ window.DADOS_PDFS = [
  {
   "pasta": "PDF/Artigo 3 US",
   "nome": "Zhou 2018 - UNet++",
-  "arquivo": "PDF/Artigo 3 US/Zhou 2018 - UNet++.pdf"
+  "arquivo": "PDF/Artigo 3 US/Zhou 2018 - UNet++.pdf",
+  "kb": 1640
  },
  {
   "pasta": "PDF/Para conhecimento",
