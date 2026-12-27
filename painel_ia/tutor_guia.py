@@ -37,8 +37,7 @@ PARAGRAFO = {
 FALTA_VOCE = (
     {"nome": "Sentido de cada citação", "como": "Abra o PDF pelos botões acima. O código confere se a obra, a página e a "
      "citação direta existem. Se o autor disse mesmo aquilo, só a sua leitura mostra."},
-    {"nome": "scite e PubMed", "como": "Pelos botões acima, veja se outros estudos contestam a fonte e se o artigo foi "
-     "corrigido ou retirado."},
+    {"nome": "PubMed", "como": "Pelo botão acima, veja se o artigo foi corrigido ou retirado."},
     {"nome": "Auditoria de citações, no Claude", "pedido": "Use a skill auditoria-de-citacoes no texto abaixo, que eu escrevi. "
      "Confira cada afirmação na fonte e na página do PDF do cofre. Aponte o que está sem apoio. Não reescreva."},
     {"nome": "Português e ABNT, no Claude", "pedido": "Use a skill revisao-portugues-abnt no texto abaixo, que eu escrevi. "

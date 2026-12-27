@@ -30,13 +30,24 @@
 
   const FLUXO = [
     { num: 1, id: 'busca', titulo: 'Buscar artigos', sub: 'PubMed, Scopus, WoS, IEEE' },
-    { num: 2, id: 'triagem', titulo: 'Triar e explorar', sub: 'Rayyan, Scite, ResearchRabbit' },
+    { num: 2, id: 'triagem', titulo: 'Triar e explorar', sub: 'Rayyan, ResearchRabbit, Litmaps' },
     { num: 3, id: 'referencias', titulo: 'Organizar e ler', sub: 'Mendeley, Zotero, Cofre' },
     { num: 4, id: 'escrita', titulo: 'Escrever (ABNT/Elsevier)', sub: 'Overleaf + abntex2 / Word' },
     { num: 5, id: 'ia_apoio', titulo: 'Estudar com IA', sub: 'NotebookLM, Elicit, Tutor GPU' },
     { num: 6, id: 'dados_codigo', titulo: 'Analisar dados e IA', sub: 'Python, PyTorch, GitHub' },
-    { num: 7, id: 'figuras', titulo: 'Figuras e diagramas', sub: 'BioRender, draw.io, Canva' },
+    { num: 7, id: 'figuras', titulo: 'Figuras e diagramas', sub: 'draw.io, Mermaid, Canva' },
     { num: 8, id: 'publicacao', titulo: 'Revisar e publicar', sub: 'Tutor, ORCID, Journals A1' },
+  ];
+
+  // Divisão por parte da tese (pedida em 27/12/2026). Mesmo texto de PARTES_TESE em tutor_ferramentas.py.
+  const PARTES = [
+    { parte: 'Resumo', rotulo: 'Paperpal', funcao: 'Revisar a linguagem depois que o texto estiver estável. Só correção, sem as funções que escrevem. A página oficial só confirma inglês (serve ao Abstract); para o resumo em português, use a skill revisao-portugues-abnt no Claude.' },
+    { parte: 'Introdução', rotulo: 'Perplexity', funcao: 'Contextualizar o tema com fontes atuais. Nada entra sem abrir o PDF.' },
+    { parte: 'Fundamentação teórica', rotulo: 'Litmaps + NotebookLM', funcao: 'Mapear a literatura pela rede de citações (Litmaps) e estudar os PDFs escolhidos (NotebookLM).' },
+    { parte: 'Metodologia', rotulo: 'Elicit', funcao: 'Achar métodos de estudos parecidos e montar tabela. Conferir cada célula no PDF.' },
+    { parte: 'Resultados e análise', rotulo: 'auditoria-de-citacoes (Claude)', funcao: 'Conferir se a fonte citada sustenta cada frase sua, com a skill auditoria-de-citacoes no Claude. Depois, abra o PDF na página citada.' },
+    { parte: 'Discussão', rotulo: 'Claude', funcao: 'Levantar objeções e perguntas para você responder. A interpretação dos resultados e o texto são seus.' },
+    { parte: 'Referências', rotulo: 'Zotero', funcao: 'Organizar e formatar as referências.' },
   ];
 
   const MOMENTOS = [
@@ -74,6 +85,7 @@
     },
     {
       id: 'zotero',
+      gratis: 'Você já tem. Sincronização de arquivos grátis até 300 MB (consulta em 27/12/2026).',
       nome: 'Zotero (+ Zotero Notes)',
       etapa: 'referencias',
       etapaNome: 'Organização e referências',
@@ -111,26 +123,8 @@
       perguntaTutor: 'Como conduzir a triagem da minha Revisão Sistemática PRISMA 2020 usando o Rayyan passo a passo?',
     },
     {
-      id: 'scite',
-      nome: 'Scite.ai',
-      etapa: 'triagem',
-      etapaNome: 'Avaliação de citações',
-      momentos: ['revisao_sistematica', 'leitura_ia', 'escrita_abnt'],
-      resumo: 'Mostra o contexto em que um artigo foi citado: apoio (supporting), contraste (contrasting) ou menção (mentioning).',
-      quandoUsar: 'Antes de fechar a discussão ou se preparar para a banca, para checar se estudos recentes confirmaram ou contestaram suas referências centrais.',
-      quandoNaoUsar: 'Não cite um estudo apenas pelo snippet do Scite: abra o PDF original antes de usar.',
-      passos: [
-        'Busque o DOI ou título de artigos centrais do acervo (ex.: Buffington, estudos de US ou VFC).',
-        'Priorize ler as citações de contraste para antecipar objeções da banca.',
-        'Baixe os PDFs relevantes encontrados e incorpore ao cofre.',
-      ],
-      noPandora: 'Alimenta diretamente o modo Arguição de Banca do Tutor com objeções reais da literatura.',
-      integridade: 'Trate como descoberta: toda afirmação na tese deve ser conferida no artigo original.',
-      infografico: 'Imagens/Ferramentas-e-Metodo/Ferramentas de Apoio.jpeg',
-      perguntaTutor: 'Como usar o Scite.ai para fortalecer a discussão e antecipar perguntas da banca de qualificação?',
-    },
-    {
       id: 'elicit',
+      gratis: 'Tem plano grátis (consulta em 27/12/2026): busca, resumos e conversa com artigos sem limite e importação do Zotero; agente de pesquisa e relatórios com uso limitado por mês; não inclui revisão sistemática.',
       nome: 'Elicit',
       etapa: 'triagem',
       etapaNome: 'Extração estruturada com IA',
@@ -150,6 +144,7 @@
     },
     {
       id: 'researchrabbit',
+      gratis: 'Litmaps: tem plano grátis (consulta em 27/12/2026): busca básica com até 20 artigos de entrada e até 100 artigos por mapa, com 1 ou 2 mapas (a página de preços mostra os dois números).',
       nome: 'ResearchRabbit / Connected Papers / Litmaps',
       etapa: 'triagem',
       etapaNome: 'Descoberta e redes de artigos',
@@ -187,6 +182,27 @@
       perguntaTutor: 'Qual base científica usar para cada frente da minha tese (clínica, ultrassom, VFC e IoT) e como exportar para o PRISMA?',
     },
     {
+      id: 'paperpal',
+      nome: 'Paperpal',
+      etapa: 'escrita',
+      etapaNome: 'Escrita acadêmica',
+      momentos: ['escrita_abnt'],
+      resumo: 'Revisor de linguagem para texto acadêmico. A página oficial confirma inglês (EUA e Reino Unido); português NÃO CONFIRMADO.',
+      quandoUsar: 'No fim, com o texto estável: revisar o Abstract e os manuscritos em inglês que você escreveu.',
+      quandoNaoUsar: 'Não use as funções que escrevem, reescrevem ou parafraseiam: o texto é seu.',
+      gratis: 'Tem plano grátis (consulta em 27/12/2026): 200 sugestões de correção de linguagem por mês e uso limitado das outras funções; funções de IA até 5 vezes por dia.',
+      passos: [
+        'Crie a conta grátis no site oficial do Paperpal.',
+        'Cole só o trecho que você escreveu e olhe apenas as sugestões de linguagem.',
+        'Aceite ou recuse uma por uma e confira se o sentido não mudou.',
+        'Anote o uso no Registro de uso de IA do cofre.',
+      ],
+      noPandora: 'Parte Resumo (Abstract). Também serve aos Artigos 1, 2 e 3 em inglês.',
+      integridade: 'Não envie dado de tutor, gato ou prontuário (LGPD). Antes de colar texto ainda não publicado, leia a política de privacidade do serviço.',
+      infografico: '',
+      perguntaTutor: 'Como usar o Paperpal só para revisar a linguagem do meu Abstract sem perder a autoria?',
+    },
+    {
       id: 'overleaf',
       nome: 'Overleaf (LaTeX + abntex2)',
       etapa: 'escrita',
@@ -206,7 +222,49 @@
       perguntaTutor: 'Como organizar meu projeto no Overleaf com abntex2 e conectar o arquivo .bib do Mendeley ou do cofre?',
     },
     {
+      id: 'perplexity',
+      nome: 'Perplexity',
+      etapa: 'busca',
+      etapaNome: 'Busca científica',
+      momentos: ['leitura_ia'],
+      resumo: 'Buscador com IA que responde citando as páginas de onde tirou a resposta.',
+      quandoUsar: 'Para contextualizar o tema da Introdução e descobrir fontes atuais ou artigos difíceis de achar.',
+      quandoNaoUsar: 'Não é busca sistemática (PRISMA). Não cite a resposta dele nem referência que você não abriu.',
+      gratis: 'Você já tem. Plano grátis: busca básica praticamente sem limite e poucas buscas Pro, 3 por dia (consulta em 27/12/2026).',
+      passos: [
+        'Faça uma pergunta curta e peça fontes revisadas por pares.',
+        'Abra cada fonte e confira no PDF original antes de guardar no Zotero.',
+        'Anote o uso no Registro de uso de IA do cofre.',
+      ],
+      noPandora: 'Já registrado no cofre em 14/12/2026, para procurar artigos.',
+      integridade: 'Não envie dado de tutor, gato ou prontuário (LGPD). Declare o uso (Portaria CAPES 494/2026, art. 14).',
+      infografico: 'Imagens/Ferramentas-e-Metodo/FerramentasIA.jpeg',
+      perguntaTutor: 'Como usar o Perplexity na Introdução e conferir cada fonte antes de citar?',
+    },
+    {
+      id: 'claude',
+      nome: 'Claude',
+      etapa: 'ia_apoio',
+      etapaNome: 'IA para apoio à pesquisa',
+      momentos: ['leitura_ia', 'escrita_abnt'],
+      resumo: 'Assistente de IA para discutir ideias, levantar objeções e conferir texto contra as fontes.',
+      quandoUsar: 'Na Discussão: pedir objeções e perguntas de banca, e conferir citações com a skill auditoria-de-citacoes.',
+      quandoNaoUsar: 'Não peça para interpretar os resultados por você nem para escrever a discussão: regra do seu cofre (Portaria CAPES 494/2026).',
+      gratis: 'Tem plano grátis (consulta em 27/12/2026), com limite de uso a cada 5 horas e por semana; as skills funcionam nele com a execução de código ligada. Você já usa o Claude.',
+      passos: [
+        'Escreva primeiro a sua interpretação.',
+        'Peça objeções, explicações concorrentes e o que falta na comparação com a literatura.',
+        'Para conferir citações, use a skill auditoria-de-citacoes no seu texto.',
+        'Anote o uso no Registro de uso de IA do cofre.',
+      ],
+      noPandora: 'Partes Resultados e Discussão. Você já usa o Claude e o Claude Code no projeto.',
+      integridade: 'Não envie dado de tutor, gato ou prontuário (LGPD). Declare o uso (Portaria CAPES 494/2026, art. 14).',
+      infografico: '',
+      perguntaTutor: 'Como usar o Claude na Discussão sem deixar de ser o autor da interpretação e do texto?',
+    },
+    {
       id: 'ia_estudo',
+      gratis: 'NotebookLM: você já tem. Plano grátis: 100 cadernos com 50 fontes cada; o Google agora chama de Gemini Notebook (consulta em 27/12/2026).',
       nome: 'NotebookLM, Consensus e ChatGPT (com regras de integridade)',
       etapa: 'ia_apoio',
       etapaNome: 'IA para apoio à pesquisa',
@@ -245,12 +303,12 @@
     },
     {
       id: 'figuras_visuais',
-      nome: 'BioRender, diagrams.net (draw.io), Mermaid, Canva e Figma',
+      nome: 'diagrams.net (draw.io), Mermaid, Canva e Figma',
       etapa: 'figuras',
       etapaNome: 'Figuras, diagramas e visuais',
       momentos: ['figuras_slides', 'escrita_abnt'],
-      resumo: 'Ferramentas visuais para ilustrações biomédicas (BioRender), arquiteturas/PRISMA (draw.io e Mermaid), slides (Canva) e protótipos de tela (Figma).',
-      quandoUsar: 'BioRender para fisiopatologia e Graphical Abstract (Elsevier); draw.io para fluxograma PRISMA e arquitetura CNN/IoT; Mermaid no Obsidian; Canva para slides da Qualificação; Figma para telas do sistema.',
+      resumo: 'Ferramentas visuais para arquiteturas/PRISMA (draw.io e Mermaid), slides (Canva) e protótipos de tela (Figma).',
+      quandoUsar: 'draw.io para fluxograma PRISMA, arquitetura CNN/IoT e figuras de artigo; Mermaid no Obsidian; Canva para slides da Qualificação; Figma para telas do sistema.',
       quandoNaoUsar: 'Gráficos com números experimentais devem ser gerados direto em Python (matplotlib/seaborn), não desenhados à mão.',
       passos: [
         'Escolha a ferramenta certa pelo tipo de figura (biológica, arquitetura, dado estatístico ou slide).',
@@ -258,9 +316,9 @@
         'Em slides para orientador/banca, cite artigos por autor, ano e título (nunca por código #51, N40).',
       ],
       noPandora: 'Prepara as figuras dos manuscritos Elsevier e a apresentação da Qualificação (31/05/2027).',
-      integridade: 'Indique autoria/fonte nas legendas e confira licença de publicação (ex.: BioRender) antes de submeter.',
+      integridade: 'Indique autoria/fonte nas legendas e confira licença de publicação antes de submeter.',
       infografico: 'Imagens/Ferramentas-e-Metodo/Ferramentas.jpeg',
-      perguntaTutor: 'Qual ferramenta visual (BioRender, draw.io, Mermaid, Canva ou Figma) devo usar para cada figura da qualificação e do Artigo 3?',
+      perguntaTutor: 'Qual ferramenta visual (draw.io, Mermaid, Canva ou Figma) devo usar para cada figura da qualificação e do Artigo 3?',
     },
     {
       id: 'controle_publicacao',
@@ -293,7 +351,7 @@
       if (momentoAtivo !== 'todos' && !f.momentos.includes(momentoAtivo)) return false;
       if (etapaAtiva && f.etapa !== etapaAtiva) return false;
       if (q) {
-        const alvo = norm(`${f.nome} ${f.etapaNome} ${f.resumo} ${f.quandoUsar} ${f.noPandora} ${f.passos.join(' ')}`);
+        const alvo = norm(`${f.nome} ${f.etapaNome} ${f.resumo} ${f.quandoUsar} ${f.gratis || ''} ${f.noPandora} ${f.passos.join(' ')}`);
         if (!alvo.includes(q)) return false;
       }
       return true;
@@ -321,6 +379,11 @@
           </div>
         </div>
 
+        <details class="fg-details" open>
+          <summary><strong>Ferramenta em cada parte da tese</strong></summary>
+          <ul class="fg-passos">${PARTES.map((p) => `<li><strong>${esc(p.parte)} (${esc(p.rotulo)}):</strong> ${esc(p.funcao)}</li>`).join('')}</ul>
+        </details>
+
         <div class="fg-fluxo" role="group" aria-label="Fluxo recomendado em 8 etapas">
           ${FLUXO.map((et) => `
             <button type="button" class="fg-etapa-btn ${etapaAtiva === et.id ? 'active' : ''}" data-fg-etapa="${et.id}">
@@ -330,7 +393,7 @@
         </div>
 
         <div class="aj-selector-bar pn-mt-12">
-          <input type="text" class="search-input aj-search" id="fgBusca" value="${esc(busca)}" placeholder="Buscar ferramenta ou tarefa (ex.: Mendeley, Rayyan, Overleaf, PRISMA, Artigo 3, BioRender)..." aria-label="Buscar ferramenta de apoio">
+          <input type="text" class="search-input aj-search" id="fgBusca" value="${esc(busca)}" placeholder="Buscar ferramenta ou tarefa (ex.: Mendeley, Rayyan, Overleaf, PRISMA, Artigo 3)..." aria-label="Buscar ferramenta de apoio">
           <div class="pill-filters aj-filtros" role="group" aria-label="Filtrar por momento da tese">
             ${MOMENTOS.map((m) => `<button type="button" class="filter-pill ${momentoAtivo === m.id ? 'active' : ''}" data-fg-momento="${m.id}">${esc(m.rotulo)}</button>`).join('')}
           </div>
@@ -345,11 +408,12 @@
                 <span class="aj-pill aj-pill-accent">${esc(f.etapaNome)}</span>
                 <h4 class="card-title pn-m0 pn-mt-8">${esc(f.nome)}</h4>
               </div>
-              <a class="pn-btn pn-btn-sm" href="${esc(f.infografico)}" target="_blank" rel="noopener" title="Abrir infográfico original">Ver infográfico ↗</a>
+              ${f.infografico ? `<a class="pn-btn pn-btn-sm" href="${esc(f.infografico)}" target="_blank" rel="noopener" title="Abrir infográfico original">Ver infográfico ↗</a>` : ''}
             </div>
             <p class="pn-muted">${esc(f.resumo)}</p>
             <p class="aj-info-line"><strong>Quando usar na sua tese:</strong> ${esc(f.quandoUsar)}</p>
             <p class="aj-info-line"><strong>Quando NÃO usar:</strong> ${esc(f.quandoNaoUsar)}</p>
+            ${f.gratis ? `<p class="aj-info-line"><strong>Custo:</strong> ${esc(f.gratis)}</p>` : ''}
             <details class="fg-details" open>
               <summary><strong>Como usar na prática (passo a passo)</strong></summary>
               <ol class="fg-passos">${f.passos.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>
