@@ -123,6 +123,42 @@ assert.equal(filtrarOrdenar([adrenal, n31, buf], '', new Set(['n2'])).length, 0)
         self.assertIn('id="buscaLimpar"', html)
         self.assertIn('class="cod-tag"', html)
 
+    def test_selo_e_filtro_ia_reconhecem_leitura_de_agentes(self):
+        html = (RAIZ / "painel_local/index.html").read_text(encoding="utf-8")
+        bloco_filtro = html[html.index("function normBusca("):html.index("function renderItemLista(")]
+        bloco_selo = html[html.index("function seloIA("):html.index("const dataBR =")]
+        codigo_js = (
+            "const assert = require('node:assert/strict');\n"
+            "const GUIA = { A: 'ler inteiro', B: 'ler trechos', C: 'consulta', D: 'fora do foco' };\n"
+            "const situacaoFichamento = () => 'fichamento concluído';\n"
+            "let estado = {};\n"
+            "const listaDaAba = () => [];\n"
+            + bloco_filtro
+            + "\n"
+            + bloco_selo
+            + r"""
+const lidoAgentes = {
+  id: 'ler:Vehtari_2021_Rhat_Bayesian_Analysis.pdf',
+  nome: 'Vehtari_2021_Rhat_Bayesian_Analysis',
+  leitura: false,
+  leitura_ia_agentes: { agente: 'Claude Code', data: '2026-12-19' },
+  fonte: { codigo: 'M10', titulo: 'R-hat', status: 'fichamento concluido' },
+};
+const naoLido = {
+  id: 'ler:novo.pdf',
+  nome: 'novo',
+  leitura: false,
+  leitura_ia_agentes: null,
+  fonte: { codigo: 'X1', titulo: 'Novo', status: 'arquivo obtido' },
+};
+assert.ok(seloIA(lidoAgentes).includes('lido por IA (agentes)'));
+assert.ok(seloIA(naoLido).includes('IA: não leu'));
+assert.equal(filtrarOrdenar([lidoAgentes, naoLido], '', new Set(['ia'])).length, 1);
+assert.equal(filtrarOrdenar([lidoAgentes, naoLido], '', new Set(['ia']))[0].id, lidoAgentes.id);
+"""
+        )
+        subprocess.run(["node", "-e", codigo_js], check=True, capture_output=True, text=True)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -359,6 +359,7 @@ def listar_pdfs(raiz: Path, rotulo: str) -> list[dict]:
     fichas = g["fichas"]
     temas_map = g["temas"]
     destinos_map = g["destinos"]
+    ia_comentadas = _carregar_leitura_ia_comentada()
     for pdf in sorted(raiz.rglob("*.pdf"), key=lambda p: str(p).lower()):
         rel = pdf.relative_to(raiz)
         if rotulo == "acervo" and rel.parts[0] in FORA_DO_ACERVO:
@@ -379,6 +380,7 @@ def listar_pdfs(raiz: Path, rotulo: str) -> list[dict]:
             "pasta": rel.parent.as_posix() if str(rel.parent) != "." else "",
             "kb": round(pdf.stat().st_size / 1024),
             "leitura": pdf.with_name(pdf.stem + ".leitura.md").exists() or bool(REG.versoes(pdf.stem)),
+            "leitura_ia_agentes": ia_comentadas.get(str(fonte["codigo"])) if fonte and fonte.get("codigo") else None,
             "traducao": pdf.with_name(pdf.stem + ".traducao.md").exists(),
             "traducao_pdf": trads.get(pdf.stem),
             "citado": " - citados" in str(rel.parent),
@@ -389,6 +391,34 @@ def listar_pdfs(raiz: Path, rotulo: str) -> list[dict]:
             "guia_meta": guia_meta,
         })
     return itens
+
+
+_IA_COMENTADA = {"mtime": None, "por_codigo": {}}
+
+
+def _carregar_leitura_ia_comentada() -> dict[str, dict]:
+    """Lê dados_leitura_comentada.js (leituras integrais feitas por agentes) por código do acervo.
+    Relido quando o arquivo muda."""
+    arq = RAIZ / "dados_leitura_comentada.js"
+    try:
+        mtime = arq.stat().st_mtime
+        if mtime != _IA_COMENTADA["mtime"]:
+            import json
+            bruto = arq.read_text(encoding="utf-8-sig")
+            dados = json.loads(bruto[bruto.index("{"): bruto.rindex("}") + 1])
+            por_codigo = {}
+            for item in dados.get("itens", []):
+                cod = str(item.get("codigo") or "").strip()
+                if cod and item.get("leitura_completa") is True:
+                    meta = item.get("lido_por_ia") if isinstance(item.get("lido_por_ia"), dict) else {}
+                    por_codigo[cod] = {
+                        "agente": str(meta.get("agente") or ""),
+                        "data": str(meta.get("data") or ""),
+                    }
+            _IA_COMENTADA.update(mtime=mtime, por_codigo=por_codigo)
+    except (OSError, ValueError, KeyError):
+        _IA_COMENTADA.update(mtime=None, por_codigo={})
+    return _IA_COMENTADA["por_codigo"]
 
 
 _GUIA = {"mtime": None, "grupos": {}, "fichas": {}, "temas": {}, "destinos": {}}

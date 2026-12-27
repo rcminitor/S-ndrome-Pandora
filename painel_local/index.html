@@ -446,7 +446,7 @@ function passaFiltros(i, ativos = filtroLista) {
     if (!okGuia) return false;
   }
   if (ativos.has('trad') && !i.traducao_pdf) return false;
-  if (ativos.has('ia') && !(i.leitura || (i.reg && i.reg.ia_ultima && i.reg.ia_ultima.status === 'ok'))) return false;
+  if (ativos.has('ia') && !(i.leitura || i.leitura_ia_agentes || (i.reg && i.reg.ia_ultima && i.reg.ia_ultima.status === 'ok'))) return false;
   if (ativos.has('fich') && situacaoFichamento(i.fonte) !== 'fichamento concluído') return false;
   return true;
 }
@@ -532,17 +532,20 @@ function seloIA(i) {
   const ult = i.reg && i.reg.ia_ultima;
   if (ult && ult.status === 'lendo') return '<span class="selo">IA: lendo…</span>';
   if (i.leitura || (ult && ult.status === 'ok')) return '<span class="selo ok">lido por IA</span>';
+  if (i.leitura_ia_agentes) return '<span class="selo ok" title="Leitura comentada integral registrada pelos agentes">lido por IA (agentes)</span>';
   return '<span class="selo">IA: não leu</span>';
 }
 
 const dataBR = (iso) => iso ? new Date(iso).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
 
-function blocoStatus(reg, fonte) {
+function blocoStatus(reg, fonte, iaAgentes) {
   const cofre = fonte
     ? `<span class="st-cofre">📚 <b>No cofre:</b> #${esc(fonte.codigo)} · status <b>${esc(fonte.status)}</b> · ${esc(fonte.nucleo)} · ${esc(fonte.fase)}</span>`
     : '<span class="st-cofre">📚 <b>No cofre:</b> fora do inventário (sem nota em Fontes) — o registro fica só no painel</span>';
   const ult = reg && reg.ia_ultima;
-  let ia = '<span class="st-ia">🤖 <b>IA:</b> ainda não leu</span>';
+  let ia = iaAgentes
+    ? `<span class="st-ia">🤖 <b>IA:</b> leitura comentada integral (${esc(iaAgentes.agente || 'agentes')}${iaAgentes.data ? ` · ${esc(iaAgentes.data)}` : ''})</span>`
+    : '<span class="st-ia">🤖 <b>IA:</b> ainda não leu</span>';
   if (ult) {
     const n = (k, r) => ult[k] != null ? `${ult[k]} ${r}` : null;
     const partes = [n('relevantes', 'trechos relevantes'), n('traduzidos', 'traduzidos'), n('citadas', 'citações seguidas'), n('baixadas', 'artigos baixados')].filter(Boolean).join(' · ');
@@ -567,7 +570,7 @@ async function abrir(id) {
   const mover = '<button class="btn ok" id="bEuLi" type="button">✎ Marcar minha leitura</button>';
   $('#detalhe').innerHTML = `
     <h2>${esc(atual.nome)}</h2>
-    ${blocoStatus(atual.reg, atual.fonte)}
+    ${blocoStatus(atual.reg, atual.fonte, atual.leitura_ia_agentes)}
     <p>${seloFichamento(atual.fonte)}${atual.guia ? ` <span class="selo" title="O guia só orienta; quem marca o que leu é você">guia de leitura: ${esc(GUIA[atual.guia] || atual.guia)}</span>` : ''}</p>
     <section class="card guia-artigo" id="guiaArtigo" hidden aria-label="Guia de leitura deste artigo"></section>
     <div class="acoes">
