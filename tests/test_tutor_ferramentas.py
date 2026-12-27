@@ -52,6 +52,34 @@ class TestTutorFerramentas(unittest.TestCase):
         self.assertIn("Custo: Tem plano grátis", ctx)
         self.assertLessEqual(len(ctx), 4500)
 
+    def test_o_que_usar_em_cada_parte_destaca_a_ferramenta_dela(self):
+        primeira = {
+            "no resumo": "paperpal", "no abstract": "paperpal", "na introdução": "perplexity",
+            "na metodologia": "elicit", "nas referências": "zotero", "na referência": "zotero",
+            "nos resultados": "claude", "no resultado": "claude", "na discussão": "claude",
+        }
+        for parte, fid in primeira.items():
+            for pergunta in (f"o que usar {parte}?", f"o que eu uso {parte}?", f"qual devo usar {parte}?"):
+                self.assertEqual(tf.buscar_ferramentas_relevantes(pergunta)[0]["id"], fid, pergunta)
+        for pergunta in ("o que usar na fundamentação teórica?", "o que usar no referencial?"):
+            ids = {f["id"] for f in tf.buscar_ferramentas_relevantes(pergunta)[:2]}
+            self.assertEqual(ids, {"litmaps", "notebooklm"}, pergunta)
+
+    def test_parte_da_pergunta_vale_mais_que_o_capitulo_aberto(self):
+        for capitulo in ("1-introducao.md", "Metodologia.md", "Fundamentação teórica.md", ""):
+            consulta = tf.consulta_do_tutor(capitulo, "o que usar no resumo?")
+            self.assertEqual(tf.buscar_ferramentas_relevantes(consulta)[0]["id"], "paperpal", capitulo)
+            consulta = tf.consulta_do_tutor(capitulo, "no resumo uso o quê?")
+            self.assertEqual(tf.buscar_ferramentas_relevantes(consulta)[0]["id"], "paperpal", capitulo)
+        sem_parte = tf.consulta_do_tutor("Metodologia.md", "o que usar aqui?")
+        self.assertEqual(tf.buscar_ferramentas_relevantes(sem_parte)[0]["id"], "elicit")
+
+    def test_outras_perguntas_nao_viram_pergunta_sobre_a_parte(self):
+        for pergunta in ("Como usar o Mendeley na introdução?", "o que usar para o resumo de um artigo?"):
+            ids = [f["id"] for f in tf.buscar_ferramentas_relevantes(pergunta)]
+            self.assertNotIn("paperpal", ids[:1], pergunta)
+            self.assertNotEqual(ids[0], "perplexity", pergunta)
+
     def test_scite_e_biorender_fora_do_tutor(self):
         for arq in ("ferramentas_guia.js", "painel_ia/tutor_ferramentas.py", "painel_ia/tutor_guia.py",
                     "painel_ia/static/index.html", "painel_ia/static/verificar.js"):

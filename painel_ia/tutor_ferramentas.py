@@ -109,14 +109,14 @@ PARTES_TESE: tuple[dict, ...] = (
         "parte": "Referências",
         "ferramentas": ["zotero"],
         "rotulo": "Zotero",
-        "termos": ["referencias"],
+        "termos": ["referencias", "referencia"],
         "funcao": "Organizar e formatar as referências.",
     },
     {
         "parte": "Resultados e análise",
         "ferramentas": ["claude"],
         "rotulo": "auditoria-de-citacoes (Claude)",
-        "termos": ["resultados"],
+        "termos": ["resultados", "resultado"],
         "funcao": "Conferir se a fonte citada sustenta cada frase sua, com a skill auditoria-de-citacoes no Claude. Depois, abra o PDF na página citada.",
     },
     {
@@ -998,6 +998,20 @@ def listar_catalogo() -> dict:
     }
 
 
+_PERGUNTA_O_QUE_USAR = re.compile(
+    r"\b(?:(?:que|qual|quais)\s+(?:\w+\s+){0,2}?(?:usar|uso|usa|utilizar|utilizo|utiliza)|(?:usar|uso|utilizo)\s+o\s+que)\b")
+_RESUMO_DE_FONTE = re.compile(r"\bresumos? d(?:e|o|a|os|as)(?: um| uma)? (?:artigo|texto|pdf|fonte|livro|leitura)s?\b")
+
+
+def consulta_do_tutor(capitulo: str, pergunta: str, resposta: str = "") -> str:
+    """A parte da tese citada na pergunta vale mais que o capítulo aberto no painel."""
+    texto = f"{pergunta} {resposta}".strip()
+    termos = {t for p in PARTES_TESE for t in p["termos"]}
+    if set(re.findall(r"[a-z0-9]+", _norm(texto))) & termos:
+        return texto
+    return f"{capitulo} {texto}".strip()
+
+
 def buscar_ferramentas_relevantes(consulta: str, max_itens: int = 4) -> list[dict]:
     """Seleciona as ferramentas mais relevantes para a dúvida ou etapa informada (0 GPU)."""
     q = _norm(consulta)
@@ -1008,12 +1022,18 @@ def buscar_ferramentas_relevantes(consulta: str, max_itens: int = 4) -> list[dic
         return [mapa[fid] for fid in padrao[:max_itens] if fid in mapa]
 
     tokens_q = set(re.findall(r"[a-z0-9]+", q))
-    # Pergunta sobre a ferramenta de uma parte da tese ("qual ferramenta na metodologia?")
-    pede_ferramenta = bool(tokens_q & {"ferramenta", "ferramentas", "ia", "parte", "secao", "capitulo"})
+    # Pergunta sobre a ferramenta de uma parte da tese
+    # ("qual ferramenta na metodologia?", "o que usar no resumo?")
+    pede_ferramenta = bool(
+        tokens_q & {"ferramenta", "ferramentas", "ia", "parte", "secao", "capitulo"}
+        or _PERGUNTA_O_QUE_USAR.search(q)
+    )
+    # "resumo de um artigo" é leitura de fonte, não é o Resumo da tese
+    tokens_parte = set(re.findall(r"[a-z0-9]+", _RESUMO_DE_FONTE.sub(" ", q)))
     da_parte = {
         fid
         for p in PARTES_TESE
-        if pede_ferramenta and tokens_q & set(p["termos"])
+        if pede_ferramenta and tokens_parte & set(p["termos"])
         for fid in p["ferramentas"]
     }
     pontuadas: list[tuple[int, int, dict]] = []
