@@ -846,6 +846,12 @@ window.DADOS_TRADUCOES = {
   },
   {
    "pasta": "PDF/Síndrome CIF",
+   "nome": "N92_Cameron_2004_Environmental_behavioural_FIC",
+   "traducao": "1ClzdggYKzxs5Ew_GxtUE2xvEZv20QxYR",
+   "original": "1rXDB8Cm8IGrE_6PR0lAxe3wLcJs1Io8T"
+  },
+  {
+   "pasta": "PDF/Síndrome CIF",
    "nome": "N93_Chen_2026_Multi_nutrient_supplement_FIC",
    "traducao": "1S7SjWbs8bgdiKQitsAm_gl--pvvcVP4x"
   },

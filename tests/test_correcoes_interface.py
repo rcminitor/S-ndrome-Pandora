@@ -217,6 +217,18 @@ class DataLocal(unittest.TestCase):
 
 
 class AjudanteDoTutor(unittest.TestCase):
+    def test_catalogo_acha_a_traducao_no_registro(self):
+        node("""
+        const window = {DADOS_INVENTARIO: [{codigo: '1', arquivo: 'PDF/x/a.pdf'}, {codigo: '2', arquivo: 'PDF/x/b.pdf'}],
+          DADOS_TRADUCOES: {itens: [{pasta: 'PDF/x', nome: 'a', traducao: 'A'.repeat(20)}]}};
+        """ + trecho("painel.js", "  const ID_DRIVE", "  window.traducaoDoPdf = traducaoDrive;")
+             + "\nwindow.traducaoDoPdf = traducaoDrive;\n"
+             + trecho("ajudante_tutor.js", "  function nomeBasePdf", "  let catalogo = [];") + """
+        const [a, b] = montarCatalogo().lista;
+        assert.equal(a.traducao_url, 'https://drive.google.com/file/d/' + 'A'.repeat(20) + '/view');
+        assert.equal(b.traducao_url, '');
+        """)
+
     def test_codigo_vence_numero_igual_no_nome_do_arquivo(self):
         node("""
         const catalogo = [{codigo: '19', arquivo: 'PDF/x/09_Idiopathic.pdf'}, {codigo: '9', arquivo: 'PDF/x/outro.pdf'}];

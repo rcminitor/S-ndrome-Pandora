@@ -89,15 +89,6 @@
     const temasMap = Object.fromEntries((Array.isArray(leitura.temas) ? leitura.temas : []).map((t) => [t.id, t.nome]));
     const destinosMap = Object.fromEntries((Array.isArray(leitura.destinos) ? leitura.destinos : []).map((d) => [d.id, d.nome]));
 
-    const trads = Array.isArray(window.DADOS_TRADUCOES) ? window.DADOS_TRADUCOES : [];
-    const tradPorNome = {};
-    trads.forEach((tr) => {
-      if (tr && tr.nome && tr.drive_id) {
-        tradPorNome[String(tr.nome).replace(/\.pdf$/i, '').toLowerCase()] =
-          `https://drive.google.com/file/d/${tr.drive_id}/view`;
-      }
-    });
-
     const fichados = new Set(((window.DADOS_FICHAMENTOS || {}).fichamentos || []).map((f) => String(f.codigo)));
 
     const guiaPorCod = {};
@@ -113,6 +104,7 @@
         const cod = String(item.codigo || '').trim();
         const base = nomeBasePdf(item.arquivo);
         const guia = guiaPorCod[cod] || guiaPorPdf[base] || null;
+        const idTrad = window.traducaoDoPdf ? window.traducaoDoPdf(item.arquivo) : '';   // painel.js
         return {
           codigo: cod,
           titulo: item.titulo || (guia && guia.titulo) || base,
@@ -129,7 +121,7 @@
           referencia: item.referencia || '',
           arquivo: item.arquivo,
           tem_fichamento: fichados.has(cod),
-          traducao_url: tradPorNome[base] || '',
+          traducao_url: idTrad ? `https://drive.google.com/file/d/${idTrad}/view` : '',
           guia,
           temasMap,
           destinosMap,
