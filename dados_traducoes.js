@@ -1093,7 +1093,7 @@ window.DADOS_TRADUCOES = {
   {
    "pasta": "PDF/Artigo 3 US",
    "nome": "Zhang e Liu 2023 - SAMed",
-   "traducao": "1fsFQ-Ib8R5GZSQQLuLGJtFSXpy6TlBiF",
+   "traducao": "156fdTn5sRax23QGG-GVA9ErqaQX2lKaV",
    "original": "1lXf0jACcF6sIXr-Eg8eCkwPZAqL6Vc2T"
   },
   {
