@@ -1103,6 +1103,18 @@ window.DADOS_TRADUCOES = {
    "original": "1w3NjftSHhksgFgnM-z-B4nBiGnBJ8hQu"
   },
   {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Xue 2019 - Signed Distance Maps",
+   "traducao": "1XnrzHbh7d6jUT-sOCsjkXnm5PEIGWSRl",
+   "original": "1DNLnuEEseM7mk5M7sDuZLRc7ZKgaEZ0x"
+  },
+  {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Ueng 2014 - Filtro de US por estrutura",
+   "traducao": "1w7ChsjBUjnPDunEX2PaPvzWg3tjwG5NV",
+   "original": "1CpV-M-hLntob2Vn253TbDGbq3x_-kyb1"
+  },
+  {
    "pasta": "PDF/Síndrome CIF",
    "nome": "N100_Hawkins_Thesis_Stress_enrichment_shelter_cats",
    "traducao": "1RjImM_ODxFvQYT87imVhQC_B4tspUe9I"
