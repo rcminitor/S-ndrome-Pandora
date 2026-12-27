@@ -6,7 +6,7 @@ import json
 from datetime import datetime
 
 from acervo_ativo import codigos_ativos
-from leitura_comentada import _carregar_js, ler_comentarios
+from leitura_comentada import _carregar_js, fora_do_guia, ler_comentarios
 
 
 def _data_arquivo(caminho: Path) -> str:
@@ -21,7 +21,8 @@ def integrar(saida, cofre, site):
     guia = Path(site) / "dados_leitura.js"
     if not guia.exists():
         return []
-    itens, avisos = ler_comentarios(cofre.raiz, _carregar_js(guia))
+    reserva = fora_do_guia(Path(site) / "dados_inventario.js")
+    itens, avisos = ler_comentarios(cofre.raiz, _carregar_js(guia), reserva=reserva)
     ativos = codigos_ativos(site, cofre.raiz)
     fontes = {str(f["codigo"]): f for f in cofre.todas()}
     repetidos = Counter(str(i["codigo"]) for i in itens)
