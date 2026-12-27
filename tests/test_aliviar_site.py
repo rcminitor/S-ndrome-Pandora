@@ -33,7 +33,9 @@ class SitePublicado(unittest.TestCase):
         cls.site = Path(cls._tmp.name)
         cls.original = (RAIZ / "index.html").read_text(encoding="utf-8")
         for ref in locais(cls.original):
-            shutil.copy(RAIZ / ref.partition("?")[0], cls.site)
+            nome = ref.partition("?")[0]
+            (cls.site / nome).parent.mkdir(parents=True, exist_ok=True)   # há script em subpasta (vendor/)
+            shutil.copy(RAIZ / nome, cls.site / nome)
         shutil.copy(RAIZ / "index.html", cls.site)
         assert aliviar_site.main([str(cls.site)]) == 0
         cls.html = (cls.site / "index.html").read_text(encoding="utf-8")
