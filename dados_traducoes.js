@@ -1099,7 +1099,7 @@ window.DADOS_TRADUCOES = {
   {
    "pasta": "PDF/Artigo 3 US",
    "nome": "Xie 2021 - SegFormer",
-   "traducao": "1AUYIqi39BDH-Em8a5nJyD1lgk8Vdjzax",
+   "traducao": "1iF79LILxrNRbGW9hCcIqyV1GgqSLzpXn",
    "original": "1w3NjftSHhksgFgnM-z-B4nBiGnBJ8hQu"
   },
   {
