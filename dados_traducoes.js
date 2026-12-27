@@ -1075,7 +1075,7 @@ window.DADOS_TRADUCOES = {
   {
    "pasta": "PDF/Artigo 3 US",
    "nome": "Chen 2018 - DeepLabV3+",
-   "traducao": "1NBsR5GA9dzgyeCu51qOSRF9eIK12DeiF",
+   "traducao": "1m0LbbJnd8vlvFomc7R_mrD0fohYnnn9M",
    "original": "1kVY7fvScUVezMH9nj1vyg7x-mdNy39G7"
   },
   {
