@@ -62,6 +62,8 @@
       .trim();
   }
 
+  // Arquivados a pedido do Romulo (27/12/2026): blocoRevisao e blocoAtalhos não são
+  // mais exibidos. Para reexibir, atribua os dois a #agRegistro em registro().
   function blocoRevisao() {
     const R = window.DADOS_REVISAO;
     if (!R || !R.total) return '';
@@ -121,12 +123,10 @@
   }
 
   function registro() {
-    const alvo = document.getElementById('agRegistro');
     const alvoTabela = document.getElementById('registroLeiturasConteudo');
     const badge = document.getElementById('registroLeiturasCount');
     const resumo = document.getElementById('registroLeiturasResumo');
     const L = window.DADOS_LEITURAS || [];
-    if (alvo) alvo.innerHTML = blocoRevisao() + blocoAtalhos();
     if (badge) badge.textContent = String(L.length);
     if (!L.length) {
       if (resumo) resumo.textContent = 'Nenhuma leitura registrada ainda.';
