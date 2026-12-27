@@ -1121,6 +1121,12 @@ window.DADOS_TRADUCOES = {
    "original": "16Z-6yJaK5BQgnmUxbsM9KhVslnW8G429"
   },
   {
+   "pasta": "PDF/Artigo 3 US",
+   "nome": "Liu 2024 - VMamba",
+   "traducao": "1mJ5n1phvQ6G6SuWxnw5ztLjsR5pnGCUW",
+   "original": "1_DbE_HlHHngqOvJWLU1b72lrRQEsioz_"
+  },
+  {
    "pasta": "PDF/Síndrome CIF",
    "nome": "N100_Hawkins_Thesis_Stress_enrichment_shelter_cats",
    "traducao": "1RjImM_ODxFvQYT87imVhQC_B4tspUe9I"
