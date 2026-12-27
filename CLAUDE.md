@@ -64,6 +64,7 @@ Nunca misture: commits do painel ficam em `C:\Users\rcmin\Projetos\S-ndrome-Pand
 | `index.html` | Estrutura de abas e modais |
 | `painel.js` | KPIs, gráficos, metas e cronograma (`METAS_PADRAO`, `CRONOGRAMA_PADRAO`), aba PDFs, Pomodoro, Gantt |
 | `app.js` | Aba Acervo (inventário, drawer, filtros) |
+| `perguntas.js` | Perguntas automáticas do Estudo: copiadas dos fichamentos, só o que cita página e sem interpretação; nada é gerado por IA; o "Sei / Não sei" fica só no navegador |
 | `painel.css` | Estilo global |
 | `dados_inventario.js` | Registros do acervo, exportados do cofre (195 em 26/12/2026) |
 | `dados_pdfs.js` | Lista de PDFs disponíveis (exportados do cofre) |
