@@ -218,6 +218,12 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/A_classificar",
+  "nome": "fvets-12-1655498",
+  "arquivo": "PDF/A_classificar/fvets-12-1655498.pdf",
+  "kb": 839
+ },
+ {
+  "pasta": "PDF/A_classificar",
   "nome": "gerber2005",
   "arquivo": "PDF/A_classificar/gerber2005.pdf",
   "kb": 95
@@ -407,6 +413,18 @@ window.DADOS_PDFS = [
   "nome": "tonybuffington2004",
   "arquivo": "PDF/A_classificar/tonybuffington2004.pdf",
   "kb": 108
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "Vet Radiology Ultrasound - 2022 - Chang - Intra‐ and interobserver assessments of intestinal wall thickness and",
+  "arquivo": "PDF/A_classificar/Vet Radiology Ultrasound - 2022 - Chang - Intra‐ and interobserver assessments of intestinal wall thickness and.pdf",
+  "kb": 1430
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "Vet Radiology Ultrasound - 2023 - Basran - Combining ultrasound radiomics complete blood count and serum biochemical",
+  "arquivo": "PDF/A_classificar/Vet Radiology Ultrasound - 2023 - Basran - Combining ultrasound radiomics complete blood count and serum biochemical.pdf",
+  "kb": 2476
  },
  {
   "pasta": "PDF/A_classificar",
