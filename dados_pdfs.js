@@ -1,6 +1,426 @@
 // Gerado pelo exportador transacional do acervo
 window.DADOS_PDFS = [
  {
+  "pasta": "PDF/A_classificar",
+  "nome": "1-s2.0-016815919390062T-main",
+  "arquivo": "PDF/A_classificar/1-s2.0-016815919390062T-main.pdf",
+  "kb": 1032
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "1-s2.0-S0168159117300102-main",
+  "arquivo": "PDF/A_classificar/1-s2.0-S0168159117300102-main.pdf",
+  "kb": 1476
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "1-s2.0-S0168159196011343-main",
+  "arquivo": "PDF/A_classificar/1-s2.0-S0168159196011343-main.pdf",
+  "kb": 1397
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "1-s2.0-S0168159199000301-main",
+  "arquivo": "PDF/A_classificar/1-s2.0-S0168159199000301-main.pdf",
+  "kb": 156
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "1-s2.0-S0195561604001184-main",
+  "arquivo": "PDF/A_classificar/1-s2.0-S0195561604001184-main.pdf",
+  "kb": 447
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "1-s2.0-S0195561607000101-main",
+  "arquivo": "PDF/A_classificar/1-s2.0-S0195561607000101-main.pdf",
+  "kb": 345
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "1-s2.0-S0195561618301359-main",
+  "arquivo": "PDF/A_classificar/1-s2.0-S0195561618301359-main.pdf",
+  "kb": 2401
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "1-s2.0-S0195561696502007-main",
+  "arquivo": "PDF/A_classificar/1-s2.0-S0195561696502007-main.pdf",
+  "kb": 1687
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "1-s2.0-S0195561696502123-main",
+  "arquivo": "PDF/A_classificar/1-s2.0-S0195561696502123-main.pdf",
+  "kb": 3718
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "1-s2.0-S1090023313004437-main",
+  "arquivo": "PDF/A_classificar/1-s2.0-S1090023313004437-main.pdf",
+  "kb": 709
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "10.1016_j.jfms.2007.06.003",
+  "arquivo": "PDF/A_classificar/10.1016_j.jfms.2007.06.003.pdf",
+  "kb": 174
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "10.1016_j.jfms.2007.06.007",
+  "arquivo": "PDF/A_classificar/10.1016_j.jfms.2007.06.007.pdf",
+  "kb": 162
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "10.1016_j.jfms.2008.09.003",
+  "arquivo": "PDF/A_classificar/10.1016_j.jfms.2008.09.003.pdf",
+  "kb": 113
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "10.1016_j.jfms.2009.10.008",
+  "arquivo": "PDF/A_classificar/10.1016_j.jfms.2009.10.008.pdf",
+  "kb": 105
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "10.1016_j.jfms.2010.10.006",
+  "arquivo": "PDF/A_classificar/10.1016_j.jfms.2010.10.006.pdf",
+  "kb": 141
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "10.1016_j.jfms.2010.12.012",
+  "arquivo": "PDF/A_classificar/10.1016_j.jfms.2010.12.012.pdf",
+  "kb": 152
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "10.1016_S1098-612X(02)00129-8",
+  "arquivo": "PDF/A_classificar/10.1016_S1098-612X(02)00129-8.pdf",
+  "kb": 295
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "10.1177_1098612X15587955",
+  "arquivo": "PDF/A_classificar/10.1177_1098612X15587955.pdf",
+  "kb": 407
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "10.1177_1098612X16631234",
+  "arquivo": "PDF/A_classificar/10.1177_1098612X16631234.pdf",
+  "kb": 6386
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "10.1177_1098612X251348011",
+  "arquivo": "PDF/A_classificar/10.1177_1098612X251348011.pdf",
+  "kb": 980
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "10.1177_1098612X251414320",
+  "arquivo": "PDF/A_classificar/10.1177_1098612X251414320.pdf",
+  "kb": 1300
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "13567_2021_Article_902",
+  "arquivo": "PDF/A_classificar/13567_2021_Article_902.pdf",
+  "kb": 1729
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "1746-6148-9-143",
+  "arquivo": "PDF/A_classificar/1746-6148-9-143.pdf",
+  "kb": 507
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "2304.02643v1",
+  "arquivo": "PDF/A_classificar/2304.02643v1.pdf",
+  "kb": 15278
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "41-2-24-guitian-preprint",
+  "arquivo": "PDF/A_classificar/41-2-24-guitian-preprint.pdf",
+  "kb": 633
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "41598_2019_Article_46330",
+  "arquivo": "PDF/A_classificar/41598_2019_Article_46330.pdf",
+  "kb": 1774
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "A-Deep-Learning-Approach-for-Detecting-and-Classifying-Cat-Activity-to-Monitor-and-Improve",
+  "arquivo": "PDF/A_classificar/A-Deep-Learning-Approach-for-Detecting-and-Classifying-Cat-Activity-to-Monitor-and-Improve.pdf",
+  "kb": 3031
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "ajvr-ajvr.72.6.843",
+  "arquivo": "PDF/A_classificar/ajvr-ajvr.72.6.843.pdf",
+  "kb": 405
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "animals-16-01319",
+  "arquivo": "PDF/A_classificar/animals-16-01319.pdf",
+  "kb": 2006
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "bernstein1996",
+  "arquivo": "PDF/A_classificar/bernstein1996.pdf",
+  "kb": 160
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "buffington1996",
+  "arquivo": "PDF/A_classificar/buffington1996.pdf",
+  "kb": 846
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "buffington2001",
+  "arquivo": "PDF/A_classificar/buffington2001.pdf",
+  "kb": 55
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "clasper1990",
+  "arquivo": "PDF/A_classificar/clasper1990.pdf",
+  "kb": 2106
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "dorsch-et-al-2016-evaluation-of-meloxicam-for-the-treatment-of-obstructive-feline-idiopathic-cystitis",
+  "arquivo": "PDF/A_classificar/dorsch-et-al-2016-evaluation-of-meloxicam-for-the-treatment-of-obstructive-feline-idiopathic-cystitis.pdf",
+  "kb": 542
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "ellis-et-al-2013-aafp-and-isfm-feline-environmental-needs-guidelines",
+  "arquivo": "PDF/A_classificar/ellis-et-al-2013-aafp-and-isfm-feline-environmental-needs-guidelines.pdf",
+  "kb": 850
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "fvets-11-1495109",
+  "arquivo": "PDF/A_classificar/fvets-11-1495109.pdf",
+  "kb": 4501
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "gerber2005",
+  "arquivo": "PDF/A_classificar/gerber2005.pdf",
+  "kb": 95
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "gunn-moore-cameron-2004-a-pilot-study-using-synthetic-feline-facial-pheromone-for-the-management-of-feline-idiopathic",
+  "arquivo": "PDF/A_classificar/gunn-moore-cameron-2004-a-pilot-study-using-synthetic-feline-facial-pheromone-for-the-management-of-feline-idiopathic.pdf",
+  "kb": 116
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "holden2014",
+  "arquivo": "PDF/A_classificar/holden2014.pdf",
+  "kb": 953
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "javma-javma.1991.199.02.211",
+  "arquivo": "PDF/A_classificar/javma-javma.1991.199.02.211.pdf",
+  "kb": 3176
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "javma-javma.1997.210.01.46",
+  "arquivo": "PDF/A_classificar/javma-javma.1997.210.01.46.pdf",
+  "kb": 3500
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "javma-javma.1998.213.09.1282",
+  "arquivo": "PDF/A_classificar/javma-javma.1998.213.09.1282.pdf",
+  "kb": 7521
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "javma-javma.1999.214.03.361",
+  "arquivo": "PDF/A_classificar/javma-javma.1999.214.03.361.pdf",
+  "kb": 2717
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "javma-javma.1999.214.09.1336",
+  "arquivo": "PDF/A_classificar/javma-javma.1999.214.09.1336.pdf",
+  "kb": 3257
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "javma-javma.2001.218.1429",
+  "arquivo": "PDF/A_classificar/javma-javma.2001.218.1429.pdf",
+  "kb": 324
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "javma-javma.2003.222.749",
+  "arquivo": "PDF/A_classificar/javma-javma.2003.222.749.pdf",
+  "kb": 160
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "javma-javma.22.03.0093",
+  "arquivo": "PDF/A_classificar/javma-javma.22.03.0093.pdf",
+  "kb": 902
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "javma-javma.228.5.722",
+  "arquivo": "PDF/A_classificar/javma-javma.228.5.722.pdf",
+  "kb": 97
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "javma-javma.247.5.508",
+  "arquivo": "PDF/A_classificar/javma-javma.247.5.508.pdf",
+  "kb": 112
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "jones1997",
+  "arquivo": "PDF/A_classificar/jones1997.pdf",
+  "kb": 1152
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "JVIM-32-274",
+  "arquivo": "PDF/A_classificar/JVIM-32-274.pdf",
+  "kb": 319
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "lemberger2011",
+  "arquivo": "PDF/A_classificar/lemberger2011.pdf",
+  "kb": 640
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "manuscript",
+  "arquivo": "PDF/A_classificar/manuscript.pdf",
+  "kb": 3012
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "morrisj,+Poole+-+FIC",
+  "arquivo": "PDF/A_classificar/morrisj,+Poole+-+FIC.pdf",
+  "kb": 495
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "nihms-746424",
+  "arquivo": "PDF/A_classificar/nihms-746424.pdf",
+  "kb": 271
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "nihms678536",
+  "arquivo": "PDF/A_classificar/nihms678536.pdf",
+  "kb": 76
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "nihms707928",
+  "arquivo": "PDF/A_classificar/nihms707928.pdf",
+  "kb": 194
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "Patronek1999Riskfactorsforrelinquishmentofcatstoananimalshelter",
+  "arquivo": "PDF/A_classificar/Patronek1999Riskfactorsforrelinquishmentofcatstoananimalshelter.pdf",
+  "kb": 396
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "reche1998",
+  "arquivo": "PDF/A_classificar/reche1998.pdf",
+  "kb": 713
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "remer2014",
+  "arquivo": "PDF/A_classificar/remer2014.pdf",
+  "kb": 612
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "ribeiro2017",
+  "arquivo": "PDF/A_classificar/ribeiro2017.pdf",
+  "kb": 391
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "robbins-et-al-2018-quantified-water-intake-in-laboratory-cats-from-still-free-falling-and-circulating-water-bowls-and",
+  "arquivo": "PDF/A_classificar/robbins-et-al-2018-quantified-water-intake-in-laboratory-cats-from-still-free-falling-and-circulating-water-bowls-and.pdf",
+  "kb": 207
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "salman2000",
+  "arquivo": "PDF/A_classificar/salman2000.pdf",
+  "kb": 64
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "Seawright2008Acaseofrecurrentfelineidiopathiccystitis-thecontrolofclinicalsignswithbehaviortherapy",
+  "arquivo": "PDF/A_classificar/Seawright2008Acaseofrecurrentfelineidiopathiccystitis-thecontrolofclinicalsignswithbehaviortherapy.pdf",
+  "kb": 350
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "sensors-24-02623",
+  "arquivo": "PDF/A_classificar/sensors-24-02623.pdf",
+  "kb": 2401
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "skaf434",
+  "arquivo": "PDF/A_classificar/skaf434.pdf",
+  "kb": 1266
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "sparkes2018",
+  "arquivo": "PDF/A_classificar/sparkes2018.pdf",
+  "kb": 1680
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "tonybuffington2004",
+  "arquivo": "PDF/A_classificar/tonybuffington2004.pdf",
+  "kb": 108
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "Vetworld-13-1182",
+  "arquivo": "PDF/A_classificar/Vetworld-13-1182.pdf",
+  "kb": 413
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "VMI2011-263768",
+  "arquivo": "PDF/A_classificar/VMI2011-263768.pdf",
+  "kb": 501
+ },
+ {
   "pasta": "PDF/Artigo 3 US",
   "nome": "1-s2.0-S0169260726003068-main",
   "arquivo": "PDF/Artigo 3 US/1-s2.0-S0169260726003068-main.pdf",
@@ -545,6 +965,30 @@ window.DADOS_PDFS = [
   "nome": "10.2478_fv-2025-0002",
   "arquivo": "PDF/Relevantes/10.2478_fv-2025-0002.pdf",
   "kb": 470
+ },
+ {
+  "pasta": "PDF/Relevantes",
+  "nome": "2004_overli_behavioral-and-neuroendocrine-correlates-of-displa",
+  "arquivo": "PDF/Relevantes/2004_overli_behavioral-and-neuroendocrine-correlates-of-displa.pdf",
+  "kb": 206
+ },
+ {
+  "pasta": "PDF/Relevantes",
+  "nome": "2006_gourkow_the-effect-of-housing-and-handling-practices-on-th",
+  "arquivo": "PDF/Relevantes/2006_gourkow_the-effect-of-housing-and-handling-practices-on-th.pdf",
+  "kb": 278
+ },
+ {
+  "pasta": "PDF/Relevantes",
+  "nome": "2007_kry_the-effect-of-hiding-enrichment-on-stress-levels-a",
+  "arquivo": "PDF/Relevantes/2007_kry_the-effect-of-hiding-enrichment-on-stress-levels-a.pdf",
+  "kb": 122
+ },
+ {
+  "pasta": "PDF/Relevantes",
+  "nome": "2011_koolhaas_stress-revisited-a-critical-evaluation-of-the-stre",
+  "arquivo": "PDF/Relevantes/2011_koolhaas_stress-revisited-a-critical-evaluation-of-the-stre.pdf",
+  "kb": 1325
  },
  {
   "pasta": "PDF/Relevantes",
