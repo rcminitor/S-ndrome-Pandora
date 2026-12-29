@@ -256,19 +256,19 @@ window.DADOS_PDFS = [
   "pasta": "PDF/A_classificar",
   "nome": "javma-javma.1998.213.09.1282",
   "arquivo": "PDF/A_classificar/javma-javma.1998.213.09.1282.pdf",
-  "kb": 7521
+  "kb": 7676
  },
  {
   "pasta": "PDF/A_classificar",
   "nome": "javma-javma.1999.214.03.361",
   "arquivo": "PDF/A_classificar/javma-javma.1999.214.03.361.pdf",
-  "kb": 2717
+  "kb": 2860
  },
  {
   "pasta": "PDF/A_classificar",
   "nome": "javma-javma.1999.214.09.1336",
   "arquivo": "PDF/A_classificar/javma-javma.1999.214.09.1336.pdf",
-  "kb": 3257
+  "kb": 3460
  },
  {
   "pasta": "PDF/A_classificar",
@@ -352,7 +352,7 @@ window.DADOS_PDFS = [
   "pasta": "PDF/A_classificar",
   "nome": "Patronek1999Riskfactorsforrelinquishmentofcatstoananimalshelter",
   "arquivo": "PDF/A_classificar/Patronek1999Riskfactorsforrelinquishmentofcatstoananimalshelter.pdf",
-  "kb": 396
+  "kb": 649
  },
  {
   "pasta": "PDF/A_classificar",
