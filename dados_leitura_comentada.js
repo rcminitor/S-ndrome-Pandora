@@ -1,7 +1,7 @@
 // Gerado pelo Painel de Estudo (painel_local/leitura_comentada.py) a partir de Leitura\Leitura comentada IA\ do cofre.
 window.DADOS_LEITURA_COMENTADA = {
- "atualizado": "2026-12-27T17:27",
- "total_acervo": 222,
+ "atualizado": "2026-12-29T10:24",
+ "total_acervo": 302,
  "secoes": [
   "Introdução",
   "Revisão de literatura",
@@ -22013,6 +22013,2294 @@ window.DADOS_LEITURA_COMENTADA = {
    "ano": "2014"
   },
   {
+   "codigo": "N177",
+   "referencia_curta": "Dosovitskiy et al. (2021)",
+   "titulo": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+   "tipo_estudo": "Artigo de conferência (ICLR 2021) que propõe uma arquitetura e a testa em benchmarks de classificação de imagens",
+   "impressao": "Propõe o Vision Transformer (ViT), que aplica um Transformer padrão a sequências de patches de imagem. Com pré-treinamento em grandes bases, atinge resultados próximos ou superiores aos das CNNs, com menor custo de treino. Não trata de medicina veterinária, ultrassom nem gatos.",
+   "relevancia": "baixa",
+   "pontos_principais": [
+    {
+     "ponto": "Propõe aplicar um Transformer padrão diretamente a patches de imagem, com poucas modificações em relação ao modelo de linguagem.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    },
+    {
+     "ponto": "Em bases médias, como ImageNet sem regularização forte, os modelos ficam poucos pontos percentuais abaixo das ResNets de tamanho comparável.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    },
+    {
+     "ponto": "Sem o viés indutivo das CNNs, o ViT generaliza pior com dados insuficientes; com pré-treinamento em 14M a 300M imagens, o quadro muda.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "ponto": "Com pré-treinamento em grande base, o melhor modelo atinge 88.55% no ImageNet e 94.55% no CIFAR-100.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "Segundo os autores, o ViT usa cerca de 2 a 4 vezes menos compute que as CNNs para o mesmo desempenho médio em cinco bases.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "Autossupervisão com mascaramento de patches dá ganho de 2% sobre o treino do zero, mas fica 4% abaixo do pré-treinamento supervisionado.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    }
+   ],
+   "como_usar": [
+    "Citar como referência para a adaptação de Transformers a imagens, apenas se o texto do Artigo 3 mencionar arquiteturas de atenção em visão computacional.",
+    "Não usar como fonte de dados de ultrassom, gatos ou segmentação: o artigo não trata desses temas."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Introduzir Transformers em visão computacional, se a revisão do Artigo 3 precisar desse contexto.",
+     "exemplo": "Citar para a ideia de tratar patches de imagem como tokens (p. 1 e 3).",
+     "paginas_pdf": [
+      1,
+      3
+     ]
+    }
+   ],
+   "cuidados": [
+    "Os resultados são em ImageNet, CIFAR, VTAB e Oxford Pets e Flowers, sem imagens médicas.",
+    "O pré-treinamento em JFT-300M (303M de imagens, p. 4) é de escala industrial e não é reproduzível com a base da tese."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Aplicação a ultrassom, a imagens veterinárias ou a segmentação não consta no texto."
+   ],
+   "observacoes": "Artigo de visão computacional geral, de baixa ligação direta com a tese. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–22 do PDF = p. 1–22 do artigo",
+   "paginas_pdf": 22,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Dosovitskiy 2021 - Vision Transformer.pdf",
+   "autor": "Dosovitskiy et al.",
+   "ano": "2021"
+  },
+  {
+   "codigo": "N178",
+   "referencia_curta": "Liu et al. (2021)",
+   "titulo": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+   "tipo_estudo": "Artigo de conferência (Microsoft Research Asia), proposta de arquitetura com experimentos de classificação, detecção e segmentação semântica",
+   "impressao": "Propõe o Swin Transformer, um backbone hierárquico para visão que calcula autoatenção dentro de janelas locais, deslocadas entre camadas consecutivas, com custo linear em relação ao tamanho da imagem. Testado em classificação (ImageNet-1K), detecção (COCO) e segmentação semântica (ADE20K), supera ViT e DeiT em segmentação densa com latência semelhante. O estudo não usa imagens médicas.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Atenção calculada só dentro de janelas não sobrepostas dá custo linear em relação ao número de patches; a atenção global do ViT tem custo quadrático.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Deslocar as janelas entre camadas consecutivas cria conexões entre janelas vizinhas, o que aumenta a capacidade de modelagem.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Hierarquia de mapas de características (patch merging) permite usar o backbone com FPN ou U-Net em tarefas de predição densa.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "ponto": "Em ImageNet-1K sem pré-treino extra, Swin-T atinge 81.3% contra 79.8% do DeiT-S, com entrada de 224.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "Na segmentação do ADE20K, a janela deslocada rende +2.8 mIoU sobre o particionamento sem deslocamento, na mesma ablação.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "A implementação cíclica da janela deslocada é 13%, 18% e 18% mais rápida em Swin-T, Swin-S e Swin-B.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    }
+   ],
+   "como_usar": [
+    "Citar como exemplo de backbone com atenção em janelas para segmentação densa, se a metodologia do Artigo 3 usar Transformers.",
+    "Para justificar a escolha de janelas com custo linear, citar a comparação com a atenção global do ViT (p. 4)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar a escolha de um backbone com atenção em janelas para segmentação densa, se o Artigo 3 adotar Transformers.",
+     "exemplo": "Citar para a diferença de custo entre atenção global e atenção em janelas (p. 2 e 4).",
+     "paginas_pdf": [
+      2,
+      4
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Situar Transformers hierárquicos como alternativa às CNNs em segmentação, se a revisão do Artigo 3 precisar desse contexto.",
+     "exemplo": "Citar para a comparação com CNNs e com DeiT no ADE20K (p. 8).",
+     "paginas_pdf": [
+      8
+     ]
+    }
+   ],
+   "cuidados": [
+    "Os resultados são em ImageNet-1K, COCO e ADE20K, com imagens naturais, e não com ultrassom.",
+    "O texto recebido não traz a lista de referências (marcado como [referências omitidas]); as fontes citadas só podem ser identificadas pelo número do texto."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Desempenho em ultrassom ou em outras imagens médicas não consta no texto."
+   ],
+   "observacoes": "Relevância média para o Artigo 3 pela parte de segmentação; o estudo é de visão geral e não de medicina veterinária. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–11 do PDF = p. 1–11 do artigo",
+   "paginas_pdf": 14,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Liu 2021 - Swin Transformer.pdf",
+   "autor": "Liu et al.",
+   "ano": "2021"
+  },
+  {
+   "codigo": "N179",
+   "referencia_curta": "Zhou et al. (2018)",
+   "titulo": "UNet++: A Nested U-Net Architecture for Medical Image Segmentation",
+   "tipo_estudo": "Artigo de método (arXiv, 2018) que propõe uma arquitetura de segmentação de imagens médicas e a avalia em quatro bases",
+   "impressao": "Propõe o UNet++, uma arquitetura encoder-decoder com conexões de salto aninhadas e densas, e supervisão profunda. Em quatro bases de imagens médicas (CT, microscopia e colonoscopia), a versão com supervisão profunda supera a U-Net em média 3.9 pontos de IoU, segundo os autores. O estudo não usa ultrassom.",
+   "relevancia": "alta",
+   "pontos_principais": [
+    {
+     "ponto": "Os autores argumentam que o otimizador tem uma tarefa de aprendizado mais fácil quando os mapas de características do decoder e do encoder são semanticamente semelhantes.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    },
+    {
+     "ponto": "Nas conexões de salto de UNet++, cada caminho tem um bloco convolucional denso cujo número de camadas depende do nível da pirâmide; o caminho X0,0 a X1,3 tem três camadas.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Supervisão profunda cria dois modos: precisão, com média das saídas de todos os ramos, e rápido, com um único ramo escolhido.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "A perda combina entropia cruzada binária e coeficiente Dice em cada um dos quatro níveis semânticos.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Com supervisão profunda, UNet++ ganha 3.9 pontos de IoU em média sobre U-Net e 3.4 sobre wide U-Net, segundo o resumo.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    },
+    {
+     "ponto": "Na poda do modelo, UNet++ L3 reduz o tempo de inferência em 32.2% e perde apenas 0.6 pontos de IoU.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    }
+   ],
+   "como_usar": [
+    "Citar como referência de arquitetura de segmentação médica com conexões de salto densas, se a metodologia do Artigo 3 comparar com U-Net.",
+    "Usar a comparação com a U-Net de mesma escala de parâmetros (wide U-Net) como exemplo de controle para o número de parâmetros (p. 5 e 6)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar a escolha da U-Net como baseline de segmentação e a comparação com uma variante mais profunda, se o Artigo 3 usar essa linha de trabalho.",
+     "exemplo": "Citar para a escolha da U-Net como baseline comum em segmentação médica (p. 5).",
+     "paginas_pdf": [
+      5
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir por que supervisão profunda ajuda em lesões de escalas diferentes, se os resultados do Artigo 3 mostrarem esse problema.",
+     "exemplo": "Citar para a explicação dos autores sobre lesões em múltiplas escalas (p. 6).",
+     "paginas_pdf": [
+      6
+     ]
+    }
+   ],
+   "cuidados": [
+    "As bases são de CT, microscopia e colonoscopia; não há ultrassom nem imagens de animais.",
+    "A melhora média de IoU depende de bases e de métrica específicas; os autores não reportam significância estatística no texto recebido.",
+    "O texto recebido não traz a lista de referências (marcado como [referências omitidas])."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Desempenho em ultrassom de bexiga ou de adrenais não consta no texto.",
+    "Resultados do Mask R-CNN com UNet++ como backbone estão só no material suplementar, que não foi recebido."
+   ],
+   "observacoes": "Relevância alta apenas pela metodologia de segmentação; o estudo não trata de ultrassom. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–8 do PDF = p. 1–8 do artigo",
+   "paginas_pdf": 8,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/Artigo 3 US/Zhou 2018 - UNet++.pdf",
+   "autor": "Zhou et al.",
+   "ano": "2018"
+  },
+  {
+   "codigo": "N180",
+   "referencia_curta": "Øverli et al. (2004)",
+   "titulo": "Behavioral and neuroendocrine correlates of displaced aggression in trout",
+   "tipo_estudo": "estudo experimental em laboratório (modelo animal não mamífero — truta arco-íris, postprint aceito)",
+   "relevancia": "baixa",
+   "paginas_pdf": 21,
+   "mapa_paginas": "p. 1 folha de rosto NORA/NERC; pp. 2–21 postprint (versão publicada: Hormones and Behavior, v. 45, n. 5, p. 324–329)",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Antigravity (Gemini 2.5 Pro)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "impressao": "Experimento sólido em neuroendocrinologia comparada mostrando que derrota social moderada em trutas eleva em média 77% a agressão redirecionada a subordinados e modula diferencialmente a serotonina telencefálica (Dld-Dlv). Para a tese sobre gatos, tem uso apenas comparativo/secundário, pois foi feito em peixes e não em felinos.",
+   "pontos_principais": [
+    {
+     "ponto": "Trutas submetidas a derrota social de curto prazo aumentaram em média 77% a agressão contra um subordinado (t(14) = 3,45, p = 0,004), ao contrário do grupo sem derrota.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "8 (manuscrito)"
+    },
+    {
+     "ponto": "Houve correlação negativa forte (r² = 0,69, p = 0,01) entre o número de ataques recebidos e o aumento de agressão: derrota moderada agitou e aumentou agressão; derrota intensa suprimiu.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "8 (manuscrito)"
+    },
+    {
+     "ponto": "A razão 5-HIAA/5-HT variou entre grupos em Vc-Vs (F(3,24) = 9,16, p < 0,001) e Dld-Dlv (F(3,26) = 7,05, p = 0,001), sendo maior em Dld-Dlv quando o peixe derrotado pôde interagir com o subordinado do que quando isolado.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "8 (manuscrito)"
+    },
+    {
+     "ponto": "O cortisol plasmático variou entre grupos (F(3,27) = 4,59, p = 0,01), elevado nos grupos derrotados vs. controle, mas a diferença entre presença e ausência de subordinado não atingiu significância (p = 0,08).",
+     "pagina_pdf": 10,
+     "pagina_impressa": "9 (manuscrito)"
+    }
+   ],
+   "como_usar": [
+    "Usar apenas como referência secundária de biologia comparada se a tese mencionar agressão redirecionada como estratégia de coping frente ao estresse social.",
+    "Sempre explicitar que se trata de experimento em peixes (truta arco-íris), nunca extrapolar diretamente para gatos domésticos."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Nota breve comparativa sobre bases evolutivas da agressão redirecionada como mecanismo de enfrentamento ao estresse social (caso citada via Amat et al., 2016).",
+     "exemplo": "Citar que estratégias comportamentais de modulação do estresse social aparecem em diferentes vertebrados, ressaltando o modelo em peixes (p. 3 e 9–12 do PDF).",
+     "paginas_pdf": [
+      3,
+      9,
+      12
+     ]
+    }
+   ],
+   "cuidados": [
+    "Modelo em peixes (truta arco-íris); não há dados em felinos ou mamíferos.",
+    "PDF do cofre é postprint (21 p.) e não a versão diagramada final da revista (p. 324–329); conferir paginação impressa antes de citar páginas.",
+    "Tamanho amostral exato por grupo não é declarado no texto (apenas graus de liberdade)."
+   ],
+   "dialoga_com": [
+    "1",
+    "N183"
+   ],
+   "divergencias_fichamento": [
+    "Sem divergências: fichamento e leitura comentada criados na mesma leitura integral em 27/12/2026."
+   ],
+   "nao_confirmado": [
+    "Paginação exata na versão publicada pela editora (Hormones and Behavior, v. 45, n. 5, p. 324–329).",
+    "Número exato de peixes por grupo experimental (não declarado explicitamente no texto do postprint)."
+   ],
+   "observacoes": "Todas as 21 páginas do PDF postprint (incluindo referências e figuras) foram lidas integralmente em 27/12/2026.",
+   "grupo": "",
+   "arquivo": "PDF/Relevantes/2004_overli_behavioral-and-neuroendocrine-correlates-of-displa.pdf",
+   "autor": "Øverli et al.",
+   "ano": "2004"
+  },
+  {
+   "codigo": "N181",
+   "referencia_curta": "Gourkow & Fraser (2006)",
+   "titulo": "The effect of housing and handling practices on the welfare, behaviour and selection of domestic cats (Felis sylvestris catus) by adopters in an animal shelter",
+   "tipo_estudo": "estudo experimental controlado em abrigo (4 tratamentos, n = 165 gatos adultos) + questionário de adotantes (n = 71)",
+   "relevancia": "alta",
+   "paginas_pdf": 7,
+   "mapa_paginas": "p. impressa = p. do PDF + 370 (PDF p. 1 = p. 371; PDF p. 7 = p. 377)",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Antigravity (Gemini 2.5 Pro)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "impressao": "Estudo empírico muito claro e relevante em 165 gatos domésticos adultos mostrando que manejo consistente/positivo combinado com enriquecimento ambiental (ou alojamento comunitário bem desenhado) derruba o Cat-Stress-Score, reduz a mediana de espera de 12,5 para 4,5–5,5 dias e eleva a adoção de 45% para 69–76%. O achado de que gatos posteriormente eutanasiados por doença tinham escores de estresse mais altos nos primeiros 7 dias conecta-se diretamente ao papel do estresse no adoecimento felino.",
+   "pontos_principais": [
+    {
+     "ponto": "Adoção em 21 dias foi de 45% (14/31) em Basic Single vs. 76% (Enriched Single), 74% (Basic Communal) e 69% (Enriched Communal) (χ² = 10,9, df = 3, P < 0,02), com tempo mediano de espera caindo de 12,5 para 4,5–5,5 dias (P < 0,02).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "373"
+    },
+    {
+     "ponto": "O Cat-Stress-Score nos dias 1–10 apresentou efeito significativo de tratamento (F(3,113) = 5,67, P < 0,001) e dias (F(1,349) = 38,5, P < 0,001), sendo Basic Single significativamente mais estressado que os 3 tratamentos alternativos (P < 0,05).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "373"
+    },
+    {
+     "ponto": "Gatos eutanasiados por doença apresentaram Cat-Stress-Score significativamente maior nos primeiros 7 dias do que os demais desfechos (F(3,104) = 3,77, P < 0,05).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "375"
+    },
+    {
+     "ponto": "No questionário (n = 71), traços comportamentais/emocionais como amigável (100%), brincalhão (86%), feliz (73%) e relaxado (71%) foram os critérios mais citados pelos adotantes.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "375"
+    }
+   ],
+   "como_usar": [
+    "Fundamentar no Núcleo 2 que ambiente empobrecido + manejo inconsistente elevam o estresse comportamental em gatos e se associam a piores desfechos de saúde.",
+    "Reforçar a importância do controle ambiental (esconderijo/espaço pessoal) e da previsibilidade do manejo humano, em diálogo com o protocolo MEMO e com Kry & Casey (2007, N182)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Demonstrar evidência experimental em felinos de que manejo consistente e enriquecimento reduzem o Cat-Stress-Score e desfechos adversos de saúde.",
+     "exemplo": "Citar a queda do Cat-Stress-Score (P < 0,001) e a associação entre maiores escores de estresse e eutanásia por doença (P < 0,05) (pp. 373–375).",
+     "paginas_pdf": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Introdução",
+     "para_que": "Contextualizar fatores ambientais e de manejo humano na etiologia do estresse felino.",
+     "exemplo": "Usar como evidência de que o controle do ambiente (esconderijo/poleiro) e manejo previsível reduzem respostas de medo/estresse em gatos (pp. 375–376).",
+     "paginas_pdf": [
+      5,
+      6
+     ]
+    }
+   ],
+   "cuidados": [
+    "O delineamento combina manejo consistente e enriquecimento nos 3 grupos alternativos, não separando o efeito isolado de cada fator (p. 375).",
+    "Os avaliadores do Cat-Stress-Score eram os mesmos responsáveis pelo manejo diário nos grupos alternativos (p. 375).",
+    "Sem medidas fisiológicas (cortisol/VFC), Síndrome de Pandora, sensores ou IA."
+   ],
+   "dialoga_com": [
+    "1",
+    "N182",
+    "N183"
+   ],
+   "divergencias_fichamento": [
+    "Sem divergências: fichamento e leitura comentada criados na mesma leitura integral em 27/12/2026."
+   ],
+   "nao_confirmado": [
+    "Prenomes por extenso dos autores (no PDF constam apenas N. Gourkow e D. Fraser) e número do fascículo do v. 15.",
+    "Valores numéricos exatos de cada ponto diário das Figuras 1 e 2 (não tabulados no texto)."
+   ],
+   "observacoes": "Todas as 7 páginas do PDF publicado (pp. 371–377 impressas, incluindo referências e tabelas) foram lidas integralmente em 27/12/2026.",
+   "grupo": "",
+   "arquivo": "PDF/Relevantes/2006_gourkow_the-effect-of-housing-and-handling-practices-on-th.pdf",
+   "autor": "Gourkow & Fraser",
+   "ano": "2006"
+  },
+  {
+   "codigo": "N182",
+   "referencia_curta": "Kry & Casey (2007)",
+   "titulo": "The effect of hiding enrichment on stress levels and behaviour of domestic cats (Felis sylvestris catus) in a shelter setting and the implications for adoption potential",
+   "tipo_estudo": "estudo experimental controlado em abrigo (n = 43 gatos domésticos: 22 enriquecido, 21 controle)",
+   "relevancia": "alta",
+   "paginas_pdf": 9,
+   "mapa_paginas": "p. impressa = p. do PDF + 374 (PDF p. 1 = p. 375; PDF p. 9 = p. 383)",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Antigravity (Gemini 2.5 Pro)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "impressao": "Estudo clássico que isola o papel do esconderijo (caixa BC SPCA Hide & Perch) em gatos confinados: reduz significativamente o Cat-Stress-Score do dia 2 ao dia 14, quase dobra o sono repousante (20% vs. 11%), reduz hipervigilância e tentativas de se esconder atrás da cama e aumenta a aproximação a humanos, sem prejudicar a adoção.",
+   "pontos_principais": [
+    {
+     "ponto": "A variação mediana do Cat-Stress-Score em relação ao dia 1 foi significativamente maior no grupo com esconderijo em todos os dias avaliados: dia 2 (-0,75 vs. +0,25, P = 0,0003), dia 5 (-1,75 vs. -0,75, P = 0,0005) e dia 14 (-2,25 vs. -0,375, P = 0,0059).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "378"
+    },
+    {
+     "ponto": "No dia 14, o grupo controle voltou a apresentar mediana de estresse acima do limiar aceitável (< 3), sugerindo risco de cronificação, enquanto o grupo enriquecido permaneceu abaixo de 3 desde o dia 3.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "380"
+    },
+    {
+     "ponto": "Gatos enriquecidos dormiram repousantemente mais vezes (20% vs. 11%) e ficaram menos em repouso alerta (65% vs. 70%) e sentados (9% vs. 14%) (χ² = 8,152, P = 0,043); no controle, 36% das observações fora da cama foram tentativas de se esconder atrás dela.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "378"
+    },
+    {
+     "ponto": "No teste de aproximação com porta fechada, gatos enriquecidos aproximaram-se mais (18% vs. 10%) e recuaram menos (1% vs. 8%) (χ² = 9,686, P = 0,008), sem prejuízo na taxa ou no tempo até adoção (P = 0,977).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "378"
+    }
+   ],
+   "como_usar": [
+    "Sustentar no Núcleo 2 que a possibilidade de esconder-se é um mecanismo essencial de enfrentamento (coping) do estresse agudo em felinos e ajuda a prevenir a cronificação.",
+    "Exemplificar marcadores comportamentais mensuráveis de estresse felino (sono repousante vs. repouso alerta/hipervigilância, tentativa de esconder-se)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Fundamentar o enriquecimento com esconderijos na prevenção do estresse agudo e crônico em gatos confinados.",
+     "exemplo": "Citar a queda sustentada do Cat-Stress-Score até o dia 14 (P = 0,0059) e o aumento do sono repousante (20% vs. 11%, P = 0,043) (pp. 378–380).",
+     "paginas_pdf": [
+      4,
+      6
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Relacionar privação de estratégias de coping (esconderijo) à persistência da hipervigilância e do estresse em gatos domiciliados/confinados.",
+     "exemplo": "Discutir o contraste entre sono repousante e repouso alerta como sinal comportamental de estresse ambiental (pp. 378, 380–381).",
+     "paginas_pdf": [
+      4,
+      6,
+      7
+     ]
+    }
+   ],
+   "cuidados": [
+    "Havia diferença inicial de estresse no dia 1, por isso a análise usou variação relativa ao dia 1 (p. 378).",
+    "A caixa Hide & Perch também tem topo de 22 cm que serve de poleiro baixo, não isolando 100% esconderijo de elevação (p. 380).",
+    "Acompanhamento restrito a 14 dias; sem cortisol, VFC, sensores ou IA."
+   ],
+   "dialoga_com": [
+    "1",
+    "N181",
+    "N183"
+   ],
+   "divergencias_fichamento": [
+    "Sem divergências: fichamento e leitura comentada criados na mesma leitura integral em 27/12/2026."
+   ],
+   "nao_confirmado": [
+    "Prenomes por extenso dos autores (no PDF constam K. Kry e R. Casey) e número do fascículo do v. 16.",
+    "Número absoluto de gatos adotados por grupo e n exato avaliado no dia 14."
+   ],
+   "observacoes": "Todas as 9 páginas do PDF publicado (pp. 375–383 impressas, incluindo referências e figuras) foram lidas integralmente em 27/12/2026.",
+   "grupo": "",
+   "arquivo": "PDF/Relevantes/2007_kry_the-effect-of-hiding-enrichment-on-stress-levels-a.pdf",
+   "autor": "Kry & Casey",
+   "ano": "2007"
+  },
+  {
+   "codigo": "N183",
+   "referencia_curta": "Koolhaas et al. (2011)",
+   "titulo": "Stress revisited: A critical evaluation of the stress concept",
+   "tipo_estudo": "revisão crítica / artigo conceitual (workshop de Göttingen 2009)",
+   "relevancia": "alta",
+   "paginas_pdf": 12,
+   "mapa_paginas": "p. 1 folha de rosto (University of Groningen); para o artigo, p. impressa = p. do PDF + 1289 (PDF p. 2 = p. 1291; PDF p. 12 = p. 1301)",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Antigravity (Gemini 2.5 Pro)",
+    "data": "2026-12-27",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "impressao": "Artigo conceitual excelente e diretamente alinhado ao coração da tese: demonstra que a magnitude isolada da ativação do eixo HHA ou SAM não define estresse (estímulos apetitivos geram picos semelhantes) e propõe restringir o termo a condições imprevisíveis e incontroláveis que excedem a capacidade adaptativa, identificadas fisiologicamente por ausência de resposta antecipatória, recuperação lenta (retorno parassimpático atrasado) e elevação de adrenalina.",
+   "pontos_principais": [
+    {
+     "ponto": "A ativação do eixo HHA e do sistema SAM dá suporte metabólico e cardiovascular ao comportamento: estímulos apetitivos (sexo, vitória social) produzem respostas de corticosterona de magnitude comparável à derrota social (Fig. 1).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1292"
+    },
+    {
+     "ponto": "Os autores propõem restringir 'estresse' a demandas ambientais que excedem a capacidade adaptativa natural do organismo, especialmente situações com imprevisibilidade e incontrolabilidade.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "1291"
+    },
+    {
+     "ponto": "Fisiologicamente, a imprevisibilidade caracteriza-se pela ausência de resposta antecipatória, e a perda de controle pela recuperação atrasada do eixo HHA e da frequência cardíaca/pressão arterial (retorno lento do tônus parassimpático) somada à elevação específica de adrenalina.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "1294"
+    },
+    {
+     "ponto": "Distingue faixa regulatória (moldada por genética, estilo de coping e ambiente perinatal — hipótese match–mismatch) de capacidade adaptativa; patologia emerge do desajuste contínuo entre demandas e capacidade adaptativa.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "1297"
+    }
+   ],
+   "como_usar": [
+    "Fundamentar no Núcleo 1 (Qualificação e Artigo 2) que a dinâmica de recuperação autonômica/parassimpática (e não apenas o pico de ativação) é a assinatura fisiológica da perda de controle — elo direto com a análise de VFC e recorrência.",
+    "Conectar a hipótese match–mismatch perinatal/adulto e a imprevisibilidade ambiental ao modelo fisiopatológico da Síndrome de Pandora (Buffington; Stella et al., #53)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Definir rigorosamente estresse, eixo HHA, sistema SAM, alostase, faixa regulatória e capacidade adaptativa.",
+     "exemplo": "Citar a definição restrita baseada em imprevisibilidade e incontrolabilidade e a distinção entre suporte fisiológico do comportamento e estresse patogênico (pp. 1291–1296).",
+     "paginas_pdf": [
+      2,
+      3,
+      4,
+      7
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Introdução",
+     "para_que": "Justificar o foco na dinâmica temporal e recuperação parassimpática da VFC como marcador de estresse incontrolável.",
+     "exemplo": "Citar que a inclinação descendente da resposta simpática reflete o retorno do tônus parassimpático (p. 1294) e que o foco deve estar na velocidade de recuperação (p. 1300).",
+     "paginas_pdf": [
+      5,
+      11
+     ]
+    }
+   ],
+   "cuidados": [
+    "Revisão conceitual baseada em literatura pré-clínica (principalmente roedores) e humana; não contém dados experimentais em felinos nem cita Síndrome de Pandora.",
+    "Na paginação do PDF, descontar a folha de rosto (p. 1 do PDF): p. impressa = p. do PDF + 1289."
+   ],
+   "dialoga_com": [
+    "1",
+    "51",
+    "53",
+    "N181",
+    "N182"
+   ],
+   "divergencias_fichamento": [
+    "Sem divergências: fichamento e leitura comentada criados na mesma leitura integral em 27/12/2026."
+   ],
+   "nao_confirmado": [
+    "Nenhum dado pendente no PDF publicado (versão de registro completa conferida, pp. 1291–1301)."
+   ],
+   "observacoes": "Todas as 12 páginas do PDF publicado (folha de rosto + pp. 1291–1301 impressas, incluindo referências e figuras) foram lidas integralmente em 27/12/2026.",
+   "grupo": "",
+   "arquivo": "PDF/Relevantes/2011_koolhaas_stress-revisited-a-critical-evaluation-of-the-stre.pdf",
+   "autor": "Koolhaas et al.",
+   "ano": "2011"
+  },
+  {
+   "codigo": "N184",
+   "referencia_curta": "Hostutler et al. (2005)",
+   "titulo": "Recent concepts in feline lower urinary tract disease",
+   "tipo_estudo": "Revisão narrativa de literatura clínica (artigo de revisão, sem método sistemático descrito)",
+   "impressao": "Revisão clínica sobre doença do trato urinário inferior felino, que apresenta a cistite idiopática/intersticial (FIC) como causa mais comum e como diagnóstico de exclusão. Traz os mecanismos propostos (urotélio, nervos sensoriais, sistema nervoso central e eixo HPA), critérios de diagnóstico, papel do ultrassom e tratamento. Tem ligação direta com a tese, por tratar da mesma doença.",
+   "relevancia": "alta",
+   "pontos_principais": [
+    {
+     "ponto": "FIC é diagnóstico de exclusão: após urinálise, cultura, radiografia, ultrassom e contraste falharem em achar causa, o diagnóstico se faz; glomerulações na uroendoscopia confirmam o termo intersticial.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "148"
+    },
+    {
+     "ponto": "Não há sinal clínico específico de FIC; o tutor costuma relatar periúria, e a idade típica é de 2 a 6 anos, com cistite idiopática rara acima de 10 anos.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "149"
+    },
+    {
+     "ponto": "Sinais iniciais de FIC costumam resolver em até 7 dias com ou sem tratamento; sinais que persistem sugerem urolitíase ou infecção bacteriana.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "149"
+    },
+    {
+     "ponto": "Patogenia proposta: falha do GAG e do urotélio, nervos sensoriais C, substância P e mastócitos; a bexiga de gatos com FIC mostra edema, hemorragia e permeabilidade aumentada.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "151"
+    },
+    {
+     "ponto": "Os autores sugerem que FIC envolve superativação do sistema nervoso simpático com ativação subótima do eixo HPA (citação de estudos com locus coeruleus e catecolaminas).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "152"
+    },
+    {
+     "ponto": "Ultrassom é útil para avaliar a bexiga e pode detectar cálculos pequenos e massas, mas não avalia bem a uretra e é menos sensível que a uretrocistografia para lesões pequenas.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "153"
+    },
+    {
+     "ponto": "Tratamento inicial é ambiental e alimentar (caixa de areia, dieta enlatada, água, enriquecimento); o objetivo é reduzir gravidade e recidiva, não curar.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "155"
+    },
+    {
+     "ponto": "Amitriptilina é a droga com maior uso citado em FIC crônica, mas com evidência fraca (estudo não cego e sem placebo); GAG oral e glicocorticoides não têm comprovação em gatos.",
+     "pagina_pdf": 12,
+     "pagina_impressa": "158"
+    }
+   ],
+   "como_usar": [
+    "Citar para o conceito de FIC como diagnóstico de exclusão, com glomerulações na uroendoscopia como critério de confirmação.",
+    "Citar na discussão de A1 para mostrar que não há sinal clínico nem exame específico de FIC, o que justifica um modelo sem padrão-ouro.",
+    "Citar em A3 para a limitação do ultrassom de bexiga na detecção de lesões pequenas e para o achado sobre adrenais com TC (citação)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Revisão de literatura",
+     "para_que": "Descrever o diagnóstico de FIC como exclusão e a ausência de sinal clínico específico.",
+     "exemplo": "Citar para o diagnóstico de FIC por exclusão e para a ausência de sinal clínico específico.",
+     "paginas_pdf": [
+      2,
+      3,
+      7,
+      8
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir a sensibilidade limitada do ultrassom de bexiga para lesões pequenas na FIC.",
+     "exemplo": "Citar para a comparação entre ultrassom e uretrocistografia na detecção de lesões pequenas da bexiga.",
+     "paginas_pdf": [
+      4,
+      7
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Apresentar os achados relatados em adrenais de gatos com FIC, como citação de outros estudos.",
+     "exemplo": "Citar para a redução do volume adrenal por TC e a maior área medular histológica em gatos com FIC (citação).",
+     "paginas_pdf": [
+      6
+     ]
+    }
+   ],
+   "cuidados": [
+    "Revisão narrativa de 2005: não traz método de busca nem tamanho de amostra; os números são de estudos citados, não achados deste artigo.",
+    "Os números de recidiva (39%), de dieta (11% e 39%) e de amitriptilina (60%) são citação de outros estudos, com as limitações apontadas pelos próprios autores.",
+    "Glomerulações não aparecem em todos os gatos com FIC, segundo o texto; não usar como critério obrigatório.",
+    "O texto menciona o Feliway, mas diz que efeitos em FIC não foram relatados; não usar como resultado para FIC.",
+    "Idade e outros dados demográficos são resumos de estudos antigos citados; conferir antes de usar como dado atual."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Símbolo '\\5%' no PDF (provavelmente 'menos de 5%' ou 'até 5%'); conferir na versão do editor antes de citar.",
+    "Amostra, delineamento e desfechos do estudo de amitriptilina não estão no texto.",
+    "Não há valor numérico de sensibilidade ou acurácia do ultrassom de bexiga para FIC no texto.",
+    "Lista de referências omitida no PDF; autores e anos dos estudos citados por número não aparecem no texto."
+   ],
+   "observacoes": "O texto não declara objetivo formal; apresenta conceitos recentes da doença. A cópia do PDF está sem a lista de referências, por isso a numeração citada no texto não pode ser conferida aqui. Para citar, usar a versão do editor (Vet Clin Small Anim 35 (2005) 147–170). Os dados sobre adrenais aparecem só como citação de estudo de TC (ref. 28), sem método descrito. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–22 do PDF = p. 147–168 do artigo (p. 1 = capa com título; referências omitidas)",
+   "paginas_pdf": 24,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/1-s2.0-S0195561604001184-main.pdf",
+   "autor": "Hostutler et al.",
+   "ano": "2005"
+  },
+  {
+   "codigo": "N185",
+   "referencia_curta": "Forrester e Roudebush (2007)",
+   "titulo": "Evidence-based management of feline lower urinary tract disease",
+   "tipo_estudo": "Revisão de evidências para tratamento (revisão com graus de evidência I a IV por recomendação, sem método sistemático de busca descrito)",
+   "impressao": "Revisão que classifica a força das evidências para os tratamentos de FLUTD em gatos, com foco em FIC, urólitos de estruvita, plugs uretrais e urólitos de oxalato de cálcio. Para FIC, a maioria das recomendações tem evidência grau III ou IV, e poucos tratamentos foram testados em ensaios clínicos com gatos doentes. Tem relevância média para a tese: útil para discutir a qualidade da evidência, mas grande parte do texto trata de urólitos, fora do foco. O primeiro autor é de empresa de nutrição veterinária.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "FIC é a causa mais comum de sinais do trato urinário inferior em gatos com menos de 10 anos (55%–64%), com outras causas como urolitíase (15%–21%) e plugs uretrais (10%–21%) (citação de estudos anteriores).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "533"
+    },
+    {
+     "ponto": "Sinais de FIC são recaídas que costumam resolver espontaneamente em 4 a 7 dias, com ou sem tratamento; o objetivo do manejo é reduzir a gravidade e aumentar o intervalo entre episódios.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "535"
+    },
+    {
+     "ponto": "Padrão de cuidado recomendado para FIC: enriquecimento ambiental, redução de estresse, dieta úmida (acima de 60% de umidade) e estímulo à ingestão de água; é a base do tratamento.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "536"
+    },
+    {
+     "ponto": "Hipótese dos autores: desequilíbrio neuroendócrino, com saída simpática excitatória pouco controlada pelo cortisol, que aumentaria a permeabilidade da bexiga (hipótese com citação de ref. 21).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "536"
+    },
+    {
+     "ponto": "Dieta úmida foi associada a menor recidiva em estudo de 1 ano, não randomizado, com 46 gatos; a urina ficou mais diluída, com densidade menor.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "537"
+    },
+    {
+     "ponto": "Amitriptilina não foi melhor que placebo em 7 dias de tratamento; o benefício em tratamento longo vem de estudo não controlado. Os autores recomendam uso longo só em casos graves e recorrentes.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "540"
+    },
+    {
+     "ponto": "Analgésicos e AINEs não foram testados em ensaios clínicos com gatos com FIC; prednisolona não foi melhor que placebo em ensaio com 12 gatos.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "540"
+    },
+    {
+     "ponto": "Feromônio facial sintético (Feliway): estudo de 12 gatos sem diferença significativa em 2 meses, com tendência a menos episódios; os autores pedem estudo maior.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "541"
+    }
+   ],
+   "como_usar": [
+    "Citar para a escala de graus de evidência (grau I a IV) ao classificar as recomendações de tratamento de FIC.",
+    "Citar para a ideia de que o diagnóstico de FIC é feito por exclusão, após exames de rotina sem causa encontrada.",
+    "Citar na discussão de A2 a hipótese dos autores de desequilíbrio simpático-cortisol em FIC, sinalizando que é hipótese e não achado."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Classificar a força das evidências sobre tratamentos de FIC usando a escala de graus.",
+     "exemplo": "Citar para a escala de graus de evidência (Tabela 1) ao classificar as recomendações sobre FIC.",
+     "paginas_pdf": [
+      3
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Introdução",
+     "para_que": "Dar a proporção de FIC entre as causas de sinais do trato urinário inferior e a falta de padrão-ouro.",
+     "exemplo": "Citar para a proporção de FIC (55%–64%) entre as causas de sinais em gatos com menos de 10 anos (citação).",
+     "paginas_pdf": [
+      1
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Discussão",
+     "para_que": "Apresentar a hipótese de excesso de atividade simpática em FIC como motivo para estudar o sistema autonômico.",
+     "exemplo": "Citar para a hipótese de desequilíbrio simpático-cortisol em FIC, indicando que é hipótese dos autores.",
+     "paginas_pdf": [
+      4
+     ]
+    }
+   ],
+   "cuidados": [
+    "O primeiro autor tem afiliação à Hill's Pet Nutrition (p. 533), e vários produtos avaliados e recomendados são da Hill's, Royal Canin, Purina e Iams (Tabela 2). Citar com essa ressalva, sem tratar como fonte neutra.",
+    "A escala de graus de evidência vem de outro artigo (Roudebush et al., 2004); não é padrão universal.",
+    "A maioria das recomendações para FIC tem grau III ou IV, e algumas se baseiam em um único estudo pequeno.",
+    "A dose de amitriptilina deste texto (5–10 mg uma vez ao dia) é diferente da dada por Hostutler et al. (2.5–12.5 mg, dose inicial de 5 mg); conferir a dose antes de citar.",
+    "Os números de FIC (55%–64%) são citação de estudos anteriores, não achado deste artigo.",
+    "Os dados de RSS e APR são de gatos saudáveis; o texto diz que não há estudo desses valores em gatos com doença.",
+    "Nos estudos de propantheline e cloranfenicol, o texto não traz tamanho de amostra nem critérios."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "O sinal ± está perdido na extração do PDF nos valores de densidade urinária (1.050 ± 1.007) e de escore de saúde (4.4 ± 0.7); conferir na versão do editor.",
+    "Amostra e critérios dos estudos de propantheline (small study) e de cloranfenicol não aparecem no texto.",
+    "A fonte da dose de amitriptilina 5–10 mg não é identificada no texto.",
+    "Os valores de nutrientes da Tabela 2 vêm do texto; não foram conferidos com as embalagens."
+   ],
+   "observacoes": "A cópia do PDF traz a capa do periódico e a lista de referências foi omitida; a numeração citada não pode ser conferida aqui. O primeiro autor se identifica como Scientific Affairs da Hill's Pet Nutrition (p. 533). Para citar, usar a versão do editor (Vet Clin Small Anim 37 (2007) 533–558). Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–22 do PDF = p. 533–554 do artigo (p. 1 = capa com título; referências omitidas)",
+   "paginas_pdf": 26,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/1-s2.0-S0195561607000101-main.pdf",
+   "autor": "Forrester e Roudebush",
+   "ano": "2007"
+  },
+  {
+   "codigo": "N186",
+   "referencia_curta": "Westropp et al. (2019)",
+   "titulo": "Chronic lower urinary tract signs in cats",
+   "tipo_estudo": "Revisão de literatura de atualização clínica (sem método de busca descrito no texto recebido)",
+   "impressao": "Revisão clínica de Westropp, Delgado e Buffington sobre sinais urinários baixos crônicos (cLUTS) em gatos e sobre o FIC. Afirma que não existe teste sensível e específico para FIC, que o diagnóstico é por exclusão e que o manejo ambiental (MEMO) é a base do tratamento. Tem ligação direta com o problema do diagnóstico sem padrão-ouro dos Artigos 1 e 3.",
+   "relevancia": "alta",
+   "pontos_principais": [
+    {
+     "ponto": "Não existe teste sensível, específico e disponível na clínica para diagnosticar FIC; o diagnóstico se apoia em sinais, anamnese com fatores de risco, exclusão de outras causas e resposta ao tratamento.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "191"
+    },
+    {
+     "ponto": "Sinais urinários baixos agudos recorrem em 40% a 60% dos gatos, o que os autores chamam de cLUTS.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "188"
+    },
+    {
+     "ponto": "Cerca de dois terços dos gatos adultos (1 a 10 anos) com cLUTS não têm causa urológica definida e recebem o rótulo FIC.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "188"
+    },
+    {
+     "ponto": "Os autores tratam o FIC como anxiopatia (ativação crônica do sistema central de resposta a ameaça). É a perspectiva dos autores, não um dado experimental apresentado no texto.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "188"
+    },
+    {
+     "ponto": "Ultrassonografia abdominal é um exame avançado citado para casos recorrentes, para garantir que não há outra doença; o texto diz que a cistoscopia é rara em gatos com suspeita de FIC.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "192"
+    },
+    {
+     "ponto": "Cerca de 20% dos gatos com LUTS têm cálculo vesical, segundo o texto; por isso a radiografia abdominal é recomendada quando não há melhora ou os sinais retornam.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "191"
+    },
+    {
+     "ponto": "Os sinais de LUTS resolvem em 85% dos gatos em 2 a 7 dias, com ou sem tratamento.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "192"
+    },
+    {
+     "ponto": "Não há resposta inflamatória significativa na bexiga de gatos com FIC (citação de outro estudo).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "188"
+    }
+   ],
+   "como_usar": [
+    "Citar para o contexto de FIC sem teste padrão-ouro e diagnóstico por exclusão, em Q e A1.",
+    "Usar a comorbidade cardiovascular como citação de contexto no A2, sem atribuir achado de ECG a este artigo.",
+    "Usar a ultrassonografia como exame de exclusão no A3, lembrando que o texto a cita para casos recorrentes."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Introdução",
+     "para_que": "Mostrar que o FIC não tem teste padrão-ouro e que o diagnóstico é por exclusão, o que sustenta o problema do Artigo 1.",
+     "exemplo": "Citar para a ausência de teste sensível e específico e o diagnóstico por exclusão (Westropp et al., 2019, p. 191).",
+     "paginas_pdf": [
+      5
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Revisão de literatura",
+     "para_que": "Contexto de comorbidades cardiovasculares em gatos com FIC.",
+     "exemplo": "Citar para comorbidades variadas, incluindo cardiovasculares, em gatos com FIC (p. 190).",
+     "paginas_pdf": [
+      4
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Posição da ultrassonografia abdominal no diagnóstico de cLUTS.",
+     "exemplo": "Citar para o uso da ultrassonografia em casos recorrentes, para excluir outras doenças (p. 192).",
+     "paginas_pdf": [
+      6
+     ]
+    }
+   ],
+   "cuidados": [
+    "Revisão: o texto não descreve método de busca nem critérios de inclusão.",
+    "Números de Lund et al., Defauw et al. e do estudo sul-coreano são de outros estudos citados pelo artigo, não dos autores.",
+    "Recomendações de manejo (MEMO) são baseadas, segundo os autores, na opinião e experiência clínica deles, além de pesquisa própria (p. 194).",
+    "A visão do FIC como anxiopatia é perspectiva dos autores e deve ser citada como hipótese deles.",
+    "Os valores de P de Lund et al. aparecem na extração como 'P 5 .004' etc.; o sinal provavelmente é de igual. Conferir no PDF antes de citar."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Algoritmo diagnóstico citado no texto ('see algorithm') não está no texto recebido.",
+    "Conteúdo da Figura 1 (questionário ambiental) não está no texto recebido.",
+    "Valores exatos de P nos estudos citados: a extração mostra '5' no lugar do sinal de igual.",
+    "Referências completas omitidas no texto recebido; os estudos de Defauw et al. e o sul-coreano não têm ano nem título aqui."
+   ],
+   "observacoes": "Texto sem a lista de referências (marcado como omitido). Números sobrescritos de citação foram retirados nas citações copiadas. Os dados de 'resultados' são de estudos citados, não de dados próprios dos autores. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–18 do PDF = p. 187–204 do artigo (p. 187 pela capa; p. 204 inferido, sem rodapé no texto)",
+   "paginas_pdf": 23,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/1-s2.0-S0195561618301359-main.pdf",
+   "autor": "Westropp et al.",
+   "ano": "2019"
+  },
+  {
+   "codigo": "N187",
+   "referencia_curta": "Osborne et al. (1996)",
+   "titulo": "Feline lower urinary tract disorders: definition of terms and concepts",
+   "tipo_estudo": "Artigo de revisão e definição de termos (1996), com dados de estudo prospectivo dos próprios autores (143 gatos) citado no texto; sem método de busca descrito",
+   "impressao": "Osborne, Kruger e Lulich propõem abandonar o termo FUS (feline urologic syndrome) por ser impreciso e substituí-lo por termos descritivos de local, causa e mecanismo. Sugerem o termo doença idiopática do trato urinário inferior felino quando a causa não é identificada, e discutem a hipótese de que a cistite intersticial felina seja análoga à humana, sem prova. Tem relevância média para a nomenclatura da tese; não cita ultrassonografia.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "FUS é um termo de valor limitado, pois sinais urinários baixos podem vir de causas muito diferentes; os autores propõem termos descritivos de local, causa, alteração morfológica e mecanismo.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "169"
+    },
+    {
+     "ponto": "Se a causa não é identificada após avaliação adequada, os autores sugerem chamar a doença de idiopática do trato urinário inferior felino, a mesma lógica usada em cães e humanos.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "171"
+    },
+    {
+     "ponto": "Alguns gatos têm achados semelhantes à cistite intersticial humana (menor concentração de glicosaminoglicanos urinários e alterações macro e microscópicas similares); os autores tratam a analogia como hipótese.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "171"
+    },
+    {
+     "ponto": "Entre 143 gatos com hematúria e disúria avaliados prospectivamente, 77 (53.8%) tiveram diagnóstico idiopático; tampões uretrais em 32 (22.4%) e urólitos em 30 (21.0%).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "176"
+    },
+    {
+     "ponto": "Na radiografia desses 143 gatos, a alteração mais comum foi mucosa irregular (44.8%); divertículos vesicouracais em 23.1%, refluxo vesicoureteral em 22.4% e urólitos em 21.7%; 9.8% não tinham alterações.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "177"
+    },
+    {
+     "ponto": "Os autores recomendam rotineiramente urinálise completa e radiografia abdominal simples; a radiografia contrastada pode ser necessária para localizar o problema. O texto não cita ultrassonografia.",
+     "pagina_pdf": 10,
+     "pagina_impressa": "178"
+    },
+    {
+     "ponto": "Hipótese de formação de tampões uretrais de matriz-cristalina (fruit jello): requer dois distúrbios concomitantes e não relacionados; é hipótese dos autores.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "175"
+    }
+   ],
+   "como_usar": [
+    "Citar para a crítica ao termo FUS e a proposta de termos descritivos, em Q (introdução ou nomenclatura).",
+    "Citar para o termo idiopático quando não se identifica causa, em A1 (nomenclatura do diagnóstico sem padrão-ouro).",
+    "Não citar este artigo para ultrassonografia no A3: o texto não o menciona. Usar só para radiografia e exames contrastados."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Introdução",
+     "para_que": "Justificar o uso de FIC no lugar de FUS e FLUTD, por serem termos vagos e pouco úteis para a causa.",
+     "exemplo": "Citar para a crítica ao termo FUS como termo de valor limitado (Osborne et al., 1996, p. 169).",
+     "paginas_pdf": [
+      1,
+      2
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Revisão de literatura",
+     "para_que": "Nomenclatura para casos com causa não identificada, em contraste com a definição por exclusão.",
+     "exemplo": "Citar para a proposta de idiopático quando a causa não é identificada (Osborne et al., 1996, p. 171).",
+     "paginas_pdf": [
+      3
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Discussão",
+     "para_que": "Contexto de ECG em gatos com obstrução e potássio elevado; não se refere a FIC nem a gatos saudáveis.",
+     "exemplo": "Citar para a indicação de eletrocardiograma em gatos com disfunção renal por obstrução, pelo efeito do potássio no coração (p. 178).",
+     "paginas_pdf": [
+      10
+     ]
+    }
+   ],
+   "cuidados": [
+    "Artigo de 1996: os dados e a nomenclatura estão desatualizados em relação a revisões posteriores (como N186, de 2019).",
+    "Tabelas 5 e 6 são de 143 gatos com hematúria e disúria, não de uma coorte só de FIC; idiopático aqui não equivale a FIC.",
+    "O texto tem uma inconsistência: 143 gatos avaliados (p. 174) e diagnóstico específico em '66 de 153' (p. 175). Não usar esse número sem conferir no PDF.",
+    "A analogia com a cistite intersticial humana é hipótese dos autores, que pedem mais estudos.",
+    "A hipótese do fruit jello é dos autores e não foi testada no texto recebido.",
+    "Incidência de 0.5% a 1.0% por ano vem de estudos antigos citados; os próprios autores dizem que não há estudos recentes."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Ultrassonografia não aparece no texto recebido; não há dado de ultrassom de bexiga.",
+    "A diferença entre 143 e 153 gatos não se resolve só com o texto recebido.",
+    "Os percentuais da Tabela 2 e da Tabela 3 estão quebrados na extração; não foram usados.",
+    "Figura 1 aparece só com a legenda; o conteúdo da figura não foi confirmado além da legenda.",
+    "A lista de referências está omitida; os estudos citados não podem ser conferidos aqui."
+   ],
+   "observacoes": "Texto de 1996. Lista de referências omitida. A extração traz 'Osborne eta!' como erro de OCR de 'et al.'. Os dados de incidência e morbidade citados (13.511 de 184.983 admissões; 7.3%) são de um banco de dados compilado em 23 faculdades, relatados pelos autores. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–10 do PDF = p. 169–178 do artigo",
+   "paginas_pdf": 11,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/1-s2.0-S0195561696502007-main.pdf",
+   "autor": "Osborne et al.",
+   "ano": "1996"
+  },
+  {
+   "codigo": "N188",
+   "referencia_curta": "Buffington et al. (1996)",
+   "titulo": "Interstitial cystitis in cats",
+   "tipo_estudo": "Artigo de revisão de 1996 que combina a literatura sobre cistite intersticial humana com dados originais dos autores (grupos pequenos, em parte não publicados)",
+   "impressao": "Buffington, Chew e DiBartola propõem que o distúrbio idiopático do trato urinário inferior felino (iLUTD) seja semelhante à cistite intersticial (IC) humana. Argumentam que os gatos atendem aos critérios de pesquisa da IC humana, com lesões cistoscópicas parecidas, e apresentam dados preliminares sobre mastócitos, substância P, GAG urinário e permeabilidade. A relevância é alta para a Qualificação e para os critérios diagnósticos do Artigo 1, mas os dados são pequenos e em parte não publicados.",
+   "relevancia": "alta",
+   "pontos_principais": [
+    {
+     "ponto": "Clasper (1990) sugeriu que alguns casos de iLUTD felino podem ser semelhantes à cistite intersticial humana; os autores examinam essa hipótese.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "317"
+    },
+    {
+     "ponto": "Os critérios de pesquisa da IC humana (NIDDK) exigem glomerulações ou úlcera de Hunner na cistoscopia, com dor vesical ou urgência miccional; há 18 critérios de exclusão. Na prática clínica, vários deles não são exigidos.",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "Os autores dizem que gatos com iLUTD atendem aos critérios de inclusão e exclusão aplicáveis a animais; os critérios 1 a 3 não podem ser testados em gatos acordados, e o critério 5 (noctúria) é difícil de aplicar.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "318"
+    },
+    {
+     "ponto": "O diagnóstico de iLUTD se baseia, segundo os autores, nos mesmos critérios da IC humana: sintomas irritativos crônicos, urina estéril e citologicamente negativa, achados cistoscópicos característicos e falta de causa objetiva.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "320"
+    },
+    {
+     "ponto": "Os autores afirmam que as lesões cistoscópicas em gatos com iLUTD são indistinguíveis das da IC humana e não aparecem na bexiga de gatos normais.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "320"
+    },
+    {
+     "ponto": "Na medicina veterinária, a radiografia é mais usada que na humana, pela pouca disponibilidade da cistoscopia; ela identifica defeitos anatômicos, neoplasias e urólitos radiopacos.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "320"
+    },
+    {
+     "ponto": "Histologia: epitélio e musculatura relativamente normais, com edema e vasodilatação submucosos, sem infiltrado inflamatório significativo; as fibras de substância P aparecem aumentadas na submucosa de gatos com iLUTD.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "321"
+    },
+    {
+     "ponto": "Os autores relatam menor excreção urinária de GAG e maior permeabilidade da bexiga em gatos com iLUTD. São dados preliminares, com o número de gatos não informado no texto.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "322"
+    }
+   ],
+   "como_usar": [
+    "Citar para a hipótese de que iLUTD felino seja análogo à cistite intersticial humana, em Q, com a ressalva de que é hipótese dos autores.",
+    "Citar os critérios de pesquisa da IC humana e a dificuldade de aplicá-los a gatos, em A1, como base para o diagnóstico clínico sem padrão-ouro.",
+    "Usar a passagem sobre radiografia em A3 só para contextualizar a limitação da cistoscopia; o artigo não cita ultrassonografia."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Introdução",
+     "para_que": "Apresentar a hipótese de semelhança entre o iLUTD felino e a cistite intersticial humana, de onde vem o nome da síndrome.",
+     "exemplo": "Citar para a hipótese de semelhança com a cistite intersticial humana, como hipótese dos autores (Buffington et al., 1996, p. 317).",
+     "paginas_pdf": [
+      1
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Revisão de literatura",
+     "para_que": "Critérios clínicos e cistoscópicos usados para diagnosticar IC e iLUTD, e a dificuldade de aplicá-los a gatos.",
+     "exemplo": "Citar para os critérios de pesquisa da IC humana e a dificuldade de aplicá-los em gatos (p. 318 a 319).",
+     "paginas_pdf": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Limitação da cistoscopia em gatos e uso da radiografia para anatomia, neoplasia e cálculos.",
+     "exemplo": "Citar para a radiografia usada em gatos pela pouca disponibilidade da cistoscopia (p. 320).",
+     "paginas_pdf": [
+      4
+     ]
+    }
+   ],
+   "cuidados": [
+    "Artigo de 1996; a classificação e os dados são anteriores a N186 (2019).",
+    "Vários dados são de observações não publicadas dos autores: cistometria, mastócitos e parte do trabalho de GAG e permeabilidade. Não podem ser conferidos aqui.",
+    "Amostras pequenas: 19, 5 e 7 gatos na cistometria; 6 normais e 8 com LUTD na substância P; 8 tampões uretrais.",
+    "O achado de pH urinário (6.2 e 7.6 ou 7.9) vem de um único gato; não generalizar.",
+    "Hematúria em 46% das amostras de gatos normais por cistocentese (citação de Kruger et al.) mostra que o sangue na urina pode vir da coleta.",
+    "A amitriptilina é relatada pela experiência dos autores, sem ensaio controlado; a segurança de longo prazo não está bem estabelecida.",
+    "A recomendação de dieta úmida e de ambiente tem justificativa experimental que os autores dizem estar ausente."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Dados não publicados (cistometria, mastócitos e outros) não podem ser conferidos pelo texto.",
+    "Número de gatos nos dados de GAG urinário e de permeabilidade não aparece no texto recebido.",
+    "Lista de referências omitida; o estudo de Clasper (1990), a citação de Whitmore e o evento de 1971 (terremoto) não podem ser conferidos aqui.",
+    "Figuras 1 e 2 aparecem só com legendas."
+   ],
+   "observacoes": "Texto de 1996 com lista de referências omitida. Os autores são do Ohio State University. A menção a 'Buffington T, unpublished observations' aparece como citação de dados não publicados. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–9 do PDF = p. 317–325 do artigo",
+   "paginas_pdf": 10,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/1-s2.0-S0195561696502123-main.pdf",
+   "autor": "Buffington et al.",
+   "ano": "1996"
+  },
+  {
+   "codigo": "N189",
+   "referencia_curta": "Treutlein et al. (2013)",
+   "titulo": "Follow-up protein profiles in urine samples during the course of obstructive feline idiopathic cystitis",
+   "tipo_estudo": "Estudo observacional com grupos de comparação (FIC obstrutivo e controles saudáveis) e seguimento longitudinal de 7 gatos; proteínas urinárias por Western blot",
+   "impressao": "Treutlein e colaboradores (LMU Munique) mediram proteína total, fibronectina e tiorredoxina na urina de gatos com FIC obstrutivo no dia da apresentação e em até 6 meses. Encontraram proteína total, fibronectina e tiorredoxina mais altas no dia 0 do que em controles saudáveis, sem queda significativa da fibronectina e da tiorredoxina no seguimento. A relevância é média para o Artigo 1, como exemplo de biomarcadores urinários ainda de pesquisa, com amostras pequenas e inconsistências internas.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Proteína total urinária, fibronectina e tiorredoxina estão mais altas no dia 0 de gatos com FIC obstrutivo do que em controles saudáveis.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "625"
+    },
+    {
+     "ponto": "A proteína total cai no seguimento (o texto diz 3 meses; a tabela indica mês 1 para d0 vs m1; ver cuidados), mas a fibronectina e a tiorredoxina não mudam de forma significativa.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "627"
+    },
+    {
+     "ponto": "Os autores atribuem parte da proteína urinária do dia 0 à hematúria intensa (mais de 100 hemácias por campo), ou seja, pós-renal.",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "Nenhum estudo anterior, segundo os autores, havia documentado a variação dessas proteínas urinárias ao longo do curso do FIC.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "626"
+    },
+    {
+     "ponto": "O protocolo incluiu urinálise, cultura, radiografia abdominal e ultrassonografia em todos os gatos com FIC; o texto não relata achados de ultrassom.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "626"
+    },
+    {
+     "ponto": "A fibronectina urinária continua alta no seguimento, o que os autores interpretam como fibrose, reparo ou renovação da matriz suburotelial em curso, ou como novo episódio em alguns gatos.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "628"
+    },
+    {
+     "ponto": "Os autores reconhecem que a alteração de cistoscopia não reflete sempre a gravidade clínica, e que seguimento com endoscopia e biópsia seria necessário para relacionar as proteínas com a arquitetura da bexiga.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "629"
+    }
+   ],
+   "como_usar": [
+    "Citar em A1 como exemplo de biomarcadores urinários estudados em FIC, ainda de pesquisa e sem validação diagnóstica.",
+    "Citar em A3 só para dizer que o ultrassom fez parte do protocolo de gatos com FIC obstrutivo, sem achados relatados.",
+    "Em Q, usar a ressalva de que hematúria e proteinúria no dia do diagnóstico confundem a interpretação de biomarcadores."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Revisão de literatura",
+     "para_que": "Biomarcadores urinários em FIC como hipótese de pesquisa, sem uso diagnóstico.",
+     "exemplo": "Citar para fibronectina e tiorredoxina urinárias como hipóteses de pesquisa, sem uso diagnóstico (Treutlein et al., 2013, p. 625).",
+     "paginas_pdf": [
+      1,
+      2
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Ultrassom como parte do protocolo de gatos com FIC obstrutivo, sem achados relatados neste artigo.",
+     "exemplo": "Citar para o uso de ultrassonografia no protocolo de gatos com FIC obstrutivo (p. 626), sem citar achados.",
+     "paginas_pdf": [
+      2
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Discussão",
+     "para_que": "Ressalva sobre hematúria como fonte de proteína urinária no momento do diagnóstico.",
+     "exemplo": "Citar para a hematúria como possível origem de parte da proteína urinária no dia 0 (Treutlein et al., 2013, p. 628).",
+     "paginas_pdf": [
+      4
+     ]
+    }
+   ],
+   "cuidados": [
+    "Amostras inconsistentes entre texto e figuras: texto 27 gatos com FIC e 49 amostras, 18 controles; Figura 2 indica 44 FIC e 10 controles; Figura 3 indica 40 FIC e 16 controles; ITT com 35 amostras.",
+    "Proteína total no 3º mês: texto P<0.05, resumo e legenda P<0.01, e a Tabela 2 aponta 'd0 vs m1 < 0.01'. Conferir no PDF.",
+    "Unidades de proteína: mg/mL na Tabela 1 e mg/dL na Tabela 2.",
+    "Tiorredoxina no dia 0 (Tabela 1): '877535 ± 7691' tem desvio padrão muito menor que a média, improvável; conferir no PDF.",
+    "Estudo só com FIC obstrutivo, com amostra pequena (7 gatos no seguimento); não generalizar para FIC não obstrutivo.",
+    "Anticorpos anti-humanos usados em gatos sem validação relatada no texto.",
+    "Os textos extraídos têm ligaduras 'ﬁ' e 'ﬂ'; as citações foram escritas com 'fi' e 'fl'."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Número de gatos e amostras por análise (ver cuidados); não há como fechar a contagem com o texto recebido.",
+    "Valor de P da queda da proteína total no seguimento (3 meses ou 1 mês).",
+    "Achados de ultrassonografia nos gatos com FIC: o texto diz que foi feita, mas não relata resultados.",
+    "Dados de Lemberger et al. (2011), Defauw et al. (2011) e Treutlein et al. (2012) não podem ser conferidos porque as referências estão omitidas.",
+    "Número exato de gatos controle na análise de fibronectina e tiorredoxina."
+   ],
+   "observacoes": "Texto com lista de referências omitida. Artigo publicado em The Veterinary Journal 198 (2013) 625-630, com dados de Munique (LMU). Os resultados são intensidades de sinal de Western blot por densitometria, sem valores absolutos em unidades padrão. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–6 do PDF = p. 625–630 do artigo",
+   "paginas_pdf": 6,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/1-s2.0-S1090023313004437-main.pdf",
+   "autor": "Treutlein et al.",
+   "ano": "2013"
+  },
+  {
+   "codigo": "N190",
+   "referencia_curta": "Eggertsdóttir et al. (2007)",
+   "titulo": "Bacteriuria in cats with feline lower urinary tract disease (134 cases, Norway)",
+   "tipo_estudo": "Estudo epidemiológico descritivo de 134 gatos com sinais de FLUTD em hospital-escola na Noruega (o texto chama o desenho de retrospectivo); cultura de urina e exames de imagem",
+   "impressao": "Eggertsdóttir, Lund, Krontveit e Sørum mostram que 33% dos 134 gatos com FLUTD atendidos na Escola de Veterinária de Oslo (97% de primeira consulta) tinham bacteriúria acima de 10^3 cfu/ml, valor muito acima das prevalências de menos de 2% de estudos anteriores. Concluem que a bacteriúria pode estar subdiagnosticada. Tem relevância média: serve para a Qualificação e para a exclusão de causa infecciosa antes do rótulo FIC, com ressalvas de desenho e de corte.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Estudo de 134 gatos com sinais de FLUTD em Oslo, entre janeiro de 2003 e fevereiro de 2005; 97% eram casos de primeira consulta.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "458"
+    },
+    {
+     "ponto": "Bacteriúria acima de 10^3 cfu/ml em 44 gatos (33%); acima de 10^4 cfu/ml em 33 (25%).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "458"
+    },
+    {
+     "ponto": "Os autores afirmam que a bacteriúria pode estar subdiagnosticada, porque estudos anteriores citados encontraram menos de 2% de casos com bacteriúria.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "462"
+    },
+    {
+     "ponto": "Em gatos obstruídos, 12% tinham bacteriúria acima de 10^4 cfu/ml, com ou sem cristais e urólitos (apenas bacteriúria em 2%); em não obstruídos, 28% (com ou sem cristais e urólitos) e 17% só com bacteriúria.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "461"
+    },
+    {
+     "ponto": "Os três métodos de coleta (jato médio, cistocentese e sonda) não diferiram: 26%, 23% e 14% de bacteriúria acima de 10^4 cfu/ml.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "460"
+    },
+    {
+     "ponto": "Os gatos fizeram ultrassom da bexiga em 114 casos (85%), radiografia em 8 (6%) e não fizeram imagem em 12 (9%).",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "Para gatos com FLUTD, os autores sugerem que mais de 10^3 cfu/ml já indica bacteriúria, diferente do corte de 10^5 usado em humanos.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "463"
+    },
+    {
+     "ponto": "E. coli foi o agente mais comum entre as culturas acima de 10^4 cfu/ml (14 de 33 casos, 42.5%).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "460"
+    }
+   ],
+   "como_usar": [
+    "Citar em Q, na Discussão, para dizer que a infecção pode ser subestimada quando o FLUTD é atendido em clínica de primeira consulta.",
+    "Citar em A1 para justificar a cultura de urina antes de rotular FIC, com a ressalva de que o corte de 10^3 é proposta dos autores.",
+    "Citar em A3 só para dizer que o ultrassom da bexiga é rotina em FLUTD nesse serviço, sem achados relatados."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Discussão",
+     "para_que": "Mostrar que bacteriúria pode ser subdiagnosticada em FLUTD de primeira consulta, em contraste com estudos de centros de referência.",
+     "exemplo": "Citar para a prevalência de bacteriúria em gatos com FLUTD atendidos em clínica de primeira consulta (Eggertsdóttir et al., 2007, p. 458).",
+     "paginas_pdf": [
+      1,
+      5
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Cultura de urina como parte da exclusão de causa infecciosa antes do rótulo FIC.",
+     "exemplo": "Citar para a cultura de urina na exclusão de infecção antes de FIC, com o corte de 10^3 como proposta dos autores (p. 463).",
+     "paginas_pdf": [
+      1,
+      6
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Ultrassom da bexiga como exame de rotina na avaliação de FLUTD, sem achados relatados.",
+     "exemplo": "Citar para o uso de ultrassom da bexiga em 85% dos gatos com FLUTD nesse serviço (p. 459).",
+     "paginas_pdf": [
+      2
+     ]
+    }
+   ],
+   "cuidados": [
+    "O texto chama o estudo de retrospectivo (p. 459) e de descritivo epidemiológico (p. 459); não chamar de prospectivo sem conferir.",
+    "O corte de 10^3 cfu/ml é proposta dos autores; o corte de 10^5 vem de Wooley e Blue (1976) para gatos e de humanos (p. 463).",
+    "A dose de medetomidina na sedação aparece como 30 mg/kg SC (p. 460); o valor parece alto e pode estar errado. Conferir no PDF antes de citar.",
+    "Culturas de 16 amostras colhidas em outro dia ou sem data não tiveram crescimento acima de 10^3; não tirar conclusão sobre método a partir disso.",
+    "Os gatos eram 80% machos, em parte porque 49 eram obstruídos e só 2 eram fêmeas (p. 462); a amostra não representa bem fêmeas.",
+    "Diferenças entre métodos de coleta não são significativas; os intervalos de confiança se sobrepõem.",
+    "Os expoentes (cfu/ml) aparecem na extração sem superíndice (103, 104); foram escritos aqui como 10^3 e 10^4."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Achados do ultrassom dos 114 gatos não aparecem no texto recebido.",
+    "Dose de medetomidina (30 mg/kg SC) suspeita; não confirmada.",
+    "Referências omitidas: Wooley e Blue (1976), Lekcharoensuk et al. (2001), Kraijer et al. (2003), Gerber et al. (2005), van Duijkeren et al. (2004) não podem ser conferidas aqui.",
+    "Dados de estudo anterior não publicado (18% de bacteriúria) não podem ser conferidos."
+   ],
+   "observacoes": "Artigo de Journal of Feline Medicine and Surgery 9 (2007) 458-465, Norwegian School of Veterinary Science, Oslo. Texto com referências omitidas. Dados de 'ultrassom' e 'radiografia' aparecem como método de imagem, não como resultado. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–7 do PDF = p. 458–464 do artigo",
+   "paginas_pdf": 8,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/10.1016_j.jfms.2007.06.003.pdf",
+   "autor": "Eggertsdóttir et al.",
+   "ano": "2007"
+  },
+  {
+   "codigo": "N191",
+   "referencia_curta": "Gerber et al. (2008)",
+   "titulo": "Guarded long-term prognosis in male cats with urethral obstruction",
+   "tipo_estudo": "Coorte clínica de gatos machos com obstrução uretral, com seguimento por prontuário e telefone, em hospital universitário (Zurique); o texto não usa a palavra retrospectivo para o desenho",
+   "impressao": "Gerber, Eichenberger e Reusch acompanharam 45 gatos machos com obstrução uretral atendidos em Zurique entre 2000 e 2002 (39 com seguimento). Encontraram recorrência de obstrução em 36% e recorrência de sinais em 51%, sem diferença clara pela causa (idiopática, urólitos ou plugs). O prognóstico a longo prazo foi considerado reservado. A relevância é média para a Qualificação, como dado de prognóstico da obstrução idiopática; não trata de diagnóstico nem de ultrassom de bexiga.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Estudo de 45 gatos machos com obstrução uretral atendidos em Zurique entre dezembro de 2000 e novembro de 2002; 39 tiveram seguimento por telefone ou prontuário.",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "Recorrência de obstrução em 14 de 39 gatos (36%); recorrência de sinais do trato urinário inferior em 20 de 39 (51%), com frequência semelhante em todas as causas.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "16"
+    },
+    {
+     "ponto": "Na obstrução idiopática, 8 de 22 (36%) reobstruíram após 3 a 728 dias (mediana 17); em urólitos, 3 de 10 (30%); em plugs, 3 de 7 (43%).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "16"
+    },
+    {
+     "ponto": "Obstrução idiopática foi definida quando nenhuma causa específica era identificada; 24 de 45 gatos (53%) tinham esse diagnóstico.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "17"
+    },
+    {
+     "ponto": "Dado antigo citado: em Bovee et al. (1979), 16% dos gatos morreram por obstrução e 35% tiveram recorrência.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "16"
+    },
+    {
+     "ponto": "Desfecho: 11 de 43 gatos (26%) morreram ou foram eutanasiados por causa da doença, sendo a obstrução recorrente o motivo mais comum.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "21"
+    },
+    {
+     "ponto": "Gatos acima de 4 anos tiveram recorrência significativamente menor nos primeiros 6 meses após a alta.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "21"
+    },
+    {
+     "ponto": "Não houve diferença de recorrência entre gatos só de dentro de casa e com acesso externo, nem entre dieta seca e úmida; os autores ressalvam o baixo poder estatístico.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "22"
+    }
+   ],
+   "como_usar": [
+    "Citar em Q, na Discussão, para o prognóstico reservado da obstrução idiopática em gatos machos, com a ressalva de que a amostra é pequena e as causas da recorrência não foram identificadas.",
+    "Citar em A1 só para a definição operacional de obstrução idiopática (sem causa identificável), e não como diagnóstico de FIC.",
+    "Citar em A3, na Revisão, para o uso combinado de radiografia e ultrassom na detecção de urólitos vesicais e uretrais."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Discussão",
+     "para_que": "Mostrar que a obstrução idiopática tem recorrência alta e prognóstico reservado em gatos machos, o que reforça a importância do manejo ambiental.",
+     "exemplo": "Citar para a recorrência de obstrução de 36% em 39 gatos machos acompanhados (Gerber et al., 2008, p. 16).",
+     "paginas_pdf": [
+      1,
+      6
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Definição de obstrução idiopática como ausência de causa específica identificada.",
+     "exemplo": "Citar para a definição de obstrução idiopática quando nenhuma causa específica é identificada (Gerber et al., 2008, p. 17).",
+     "paginas_pdf": [
+      2
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Papel do ultrassom junto com a radiografia na detecção de urólitos em gatos.",
+     "exemplo": "Citar para radiografia e ultrassom juntos na detecção de urólitos vesicais e uretrais (Gerber et al., 2008, p. 19).",
+     "paginas_pdf": [
+      4
+     ]
+    }
+   ],
+   "cuidados": [
+    "Contradição sobre peso: os Resultados dizem que gatos com recorrência eram significativamente mais pesados (p. 21); a Discussão diz que eram significativamente mais leves (p. 22). Conferir no PDF antes de usar.",
+    "Contradição sobre eutanásia: resumo diz 8 de 39 (21%); Discussão diz 23%; Resultados diz 11 de 43 (26%) mortes ou eutanásias. Conferir antes de citar um número.",
+    "Amostra só de machos; não generalizar para fêmeas nem para FIC de fêmeas.",
+    "Estudo de hospital universitário, com seguimento por telefone na maioria dos casos; as causas das recorrências não foram confirmadas.",
+    "Obstrução idiopática aqui é diagnóstico de exclusão de causa específica, não diagnóstico de FIC; não equivale ao FIC do Artigo 3.",
+    "Tratamentos foram muito variados e não podem ser avaliados quanto ao efeito (p. 22).",
+    "Os autores dizem que o poder estatístico é baixo para dieta e ambiente; não tirar conclusão de ausência de efeito."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Achados do ultrassom nos gatos com obstrução idiopática não são relatados; só há dados de ultrassom nos grupos de urólitos (6 de 13) e plugs (7 de 8).",
+    "Número de eutanásias por obstrução (8, 9 ou 11): as partes do texto não batem; conferir.",
+    "Referências omitidas: Bovee et al. (1979), Lekcharoensuk et al. (2002), Lee e Drobatz (2003), Markwell et al. (1999), Gunn-Moore e Shenoy (2004), Westropp et al. (2005) não podem ser conferidas aqui.",
+    "Tabela 4 mostra números em parênteses que o texto define como reobstrução; a leitura exata depende da imagem da tabela."
+   ],
+   "observacoes": "Artigo de Journal of Feline Medicine and Surgery 10 (2008) 16-23, Universidade de Zurique. Texto com referências omitidas. Data de aceite: 22 de junho de 2007. Dados de 'Bovee et al. 1979' e de 'Lekcharoensuk et al. 2002' aparecem como citação do artigo. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–8 do PDF = p. 16–23 do artigo",
+   "paginas_pdf": 8,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/10.1016_j.jfms.2007.06.007.pdf",
+   "autor": "Gerber et al.",
+   "ano": "2008"
+  },
+  {
+   "codigo": "N192",
+   "referencia_curta": "Wallius e Tidholm (2009)",
+   "titulo": "Use of pentosan polysulphate in cats with idiopathic, non-obstructive lower urinary tract disease",
+   "tipo_estudo": "Ensaio clínico randomizado, duplo-cego e placebo-controlado em gatos com sinais de doença urinária baixa idiopática (iFLUTD), sem obstrução",
+   "impressao": "Ensaio pequeno, com 18 gatos, que comparou pentosan polissulfato (PPS) subcutâneo com placebo. Não houve diferença clínica entre os grupos, e a maioria dos gatos melhorou sem tratamento. Os autores não recomendam PPS para iFLUTD, mas admitem que o subgrupo com sinais contínuos ou recorrentes não foi bem avaliado.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Ensaio duplo-cego e randomizado: 18 gatos com sinais de iFLUTD, nove com PPS (3 mg/kg, subcutâneo, dias 1, 2, 5 e 10) e nove com placebo (solução salina isotônica).",
+     "pagina_pdf": 1
+    },
+    {
+     "ponto": "Os autores definem iFLUTD como hematúria, polaquiúria, estrangúria, periúria e dor ao urinar sem causa conhecida; se houver petéquias submucosas na cistoscopia ou vesicotomia, sugerem o termo feline interstitial cystitis (FIC).",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "Critérios de inclusão: sinais clínicos, urocultura negativa, ausência de concreções na ultrassonografia e ausência de obstrução uretral. Exclusões: cálculos, tampões uretrais, urocultura positiva e cristalúria moderada a grave.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "410"
+    },
+    {
+     "ponto": "Não houve diferença estatisticamente significativa entre os grupos nos sinais clínicos, durante o tratamento ou na reavaliação.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "409"
+    },
+    {
+     "ponto": "Recorrência de sinais: 5 de 18 gatos (27%) nos resultados; o resumo e a discussão dizem 6 (33%). A maioria teve um único episódio.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "411"
+    },
+    {
+     "ponto": "Os autores concluem que PPS não pode ser recomendado para iFLUTD; o possível benefício em um subgrupo com sinais contínuos ou recorrentes não foi avaliado.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "411"
+    },
+    {
+     "ponto": "Os grupos diferiram antes do estudo: nove gatos (100%) do grupo PPS tinham tido eventos estressantes antes dos sinais, contra dois (22%) do placebo (P = 0.0023).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "411"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que a iFLUTD não obstrutiva é frequentemente autolimitada, o que dificulta avaliar tratamentos sem grupo placebo.",
+    "Citar para mostrar que o ensaio controlado com PPS em gatos não encontrou benefício, com a ressalva dos autores sobre o subgrupo recorrente.",
+    "Citar como exemplo de protocolo com critérios de inclusão e exclusão definidos para iFLUTD, caso o Artigo 1 precise descrever como a amostra foi formada."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar a definição de iFLUTD e FIC usada por esse grupo e o curso frequentemente autolimitado da doença.",
+     "exemplo": "Citar para a definição de FIC por petéquias submucosas na cistoscopia e para o curso autolimitado.",
+     "paginas_pdf": [
+      1,
+      2
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Comparar critérios de inclusão e exclusão de iFLUTD e a coleta de anamnese por questionário.",
+     "exemplo": "Citar como exemplo de critérios de inclusão para iFLUTD e de questionário de anamnese (estressores, alimentação, ambiente).",
+     "paginas_pdf": [
+      2
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Comparar o protocolo ultrassonográfico da bexiga (espessura da parede, comprimento e largura).",
+     "exemplo": "Citar como exemplo de exame ultrassonográfico que mede a parede e as dimensões da bexiga em gatos com sinais urinários.",
+     "paginas_pdf": [
+      2
+     ]
+    }
+   ],
+   "cuidados": [
+    "O grupo PPS teve mais eventos estressantes antes do estudo (P = 0.0023); essa diferença basal limita a comparação entre os grupos.",
+    "Amostra muito pequena: nove gatos por grupo. Os próprios autores dizem que o efeito do PPS num subgrupo recorrente não pôde ser avaliado.",
+    "Os dados sobre glicosamina em gatos com FIC (ref. 12), PPS em humanos (ref. 10), excreção oral de PPS (ref. 11) e prednisolona (ref. 14) são citações, não achados deste estudo.",
+    "A diferença de recorrência em relação ao estudo de glicosamina é atribuída pelos autores aos critérios de inclusão; é hipótese deles.",
+    "Os achados sobre AINEs são deste estudo, mas a análise é descritiva e o texto não traz valor de P para esse ponto."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Recorrência: 6 de 18 (33%) no resumo e na discussão (p. 409 e 411), contra 5 de 18 (27%) nos resultados (p. 411). Conferir no PDF original antes de citar o número.",
+    "Número de gatos: o resumo diz 18 no experimento; os resultados dizem que 19 entraram e 1 foi excluído por crescimento bacteriano (p. 411).",
+    "Valor de P para AINEs: o texto não informa."
+   ],
+   "observacoes": "Ano 2009 (J Feline Med Surg 11, p. 409–412; aceito em 19/09/2008). A página 4 do PDF não traz número impresso; 412 é inferido pela sequência. Os valores de P usam ponto decimal, como impresso. No PDF o sinal de igualdade de P aparece como ¼. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–4 do PDF = p. 409–412 do artigo (p. 412 inferida)",
+   "paginas_pdf": 4,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/10.1016_j.jfms.2008.09.003.pdf",
+   "autor": "Wallius e Tidholm",
+   "ano": "2009"
+  },
+  {
+   "codigo": "N193",
+   "referencia_curta": "Segev et al. (2011)",
+   "titulo": "Urethral obstruction in cats: predisposing factors, characteristics and prognosis",
+   "tipo_estudo": "Estudo caso-controle retrospectivo com 82 gatos com obstrução uretral (UO) e 82 controles pareados por sexo e época",
+   "impressao": "Estudo de um hospital universitário de Israel (2006 a 2008) que comparou gatos com obstrução uretral e controles pareados. A obstrução foi associada a gatos mais jovens, mais pesados e alimentados só com ração seca, com mortalidade de 8.5%. Para a tese, o artigo serve mais como diagnóstico diferencial e como apoio à discussão de bradicardia e hipercalemia do que como base para FIC.",
+   "relevancia": "baixa",
+   "pontos_principais": [
+    {
+     "ponto": "Gatos com UO eram mais jovens (51.7 ± 37.7 vs 75.7 ± 61.3 meses, P < 0.001) e mais pesados (5.6 ± 1.4 vs 5.1 ± 1.5 kg, P = 0.031) que os controles.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "103"
+    },
+    {
+     "ponto": "Ração seca exclusiva foi mais frequente nos gatos com UO (83% vs 54%, P < 0.001, OR 4.20). Gatos que viviam dentro e fora de casa foram menos frequentes entre os casos (37% vs 54%, P = 0.03).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "103"
+    },
+    {
+     "ponto": "Mortalidade de 8.5% (6 de 71 gatos com desfecho). Cálcio ionizado mais alto e hipocalcemia menos frequente nos sobreviventes.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "104"
+    },
+    {
+     "ponto": "Recidiva: 22% em 6 meses e 24% em 2 anos. Gatos com recidiva tinham pH urinário mais baixo na apresentação (6.6 ± 0.5 vs 7.2 ± 1.5, P = 0.05).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "105"
+    },
+    {
+     "ponto": "Causa da obstrução não foi identificada em nenhum gato. Os autores tratam a obstrução como idiopática, ressalvando que nem todos tiveram investigação completa.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "104"
+    },
+    {
+     "ponto": "Bradicardia e hipercalemia aparecem na discussão: a bradicardia é atribuída à hipercalemia (48% dos gatos), mas a correlação entre FC e potássio não foi significativa.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "106"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que a obstrução uretral é um diagnóstico diferencial que precisa ser excluído antes de classificar um gato como FIC.",
+    "Citar para discutir bradicardia e hipercalemia como fatores que podem confundir a frequência cardíaca, se o Artigo 2 tratar disso.",
+    "Citar para mostrar que a amostra de FLUTD com obstrução tem perfil diferente (mais jovem e com dieta seca) dos gatos com doença não obstrutiva."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Justificar os critérios de exclusão de obstrução uretral no diagnóstico de FIC.",
+     "exemplo": "Citar para os sinais clínicos e a bexiga firme e distendida usados para definir obstrução, como critério a excluir antes de classificar FIC.",
+     "paginas_pdf": [
+      2
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Discussão",
+     "para_que": "Discutir bradicardia e hipercalemia como possível fator de confusão na frequência cardíaca.",
+     "exemplo": "Citar para a atribuição da bradicardia à hipercalemia e para a ressalva de que a relação causal não foi demonstrada.",
+     "paginas_pdf": [
+      6
+     ]
+    }
+   ],
+   "cuidados": [
+    "Estudo retrospectivo: os dados vêm de prontuários e a investigação diagnóstica não foi completa para todos os gatos, então a 'obstrução idiopática' pode estar superestimada (p. 107 inferida).",
+    "Os gatos com UO são todos machos. Os controles são machos ou pareados por sexo, o que limita a extrapolação para fêmeas.",
+    "A baixa mortalidade (6 de 71) reduz o poder de comparar sobreviventes e não sobreviventes; os próprios autores dizem que não dá para excluir fatores de risco para mortalidade.",
+    "A amostra é de um só hospital universitário; a recidiva pode variar com clima, dieta e ambiente, segundo os autores (p. 107 inferida).",
+    "Os resultados são de obstrução, condição diferente da FIC; não transferir achados de mortalidade ou recidiva para a FIC sem ressalva."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Hipercalemia: 48% dos gatos na seção de resultados (p. 104, 37 gatos) e 56% na discussão (p. 107 inferida). O texto não confirma qual é o valor certo.",
+    "Indoor/outdoor e recidiva: OR informado como '23' com IC95 de 0.44 a 1.22. O valor não é compatível com o IC; pode ser erro de impressão (p. 105). Conferir no PDF original antes de citar.",
+    "Os números da tabela 1 (outdoor, P = 0.053, OR 6.72 com IC 0.75–55.56) são uma comparação post hoc; o texto não confirma a interpretação de tendência.",
+    "Não localizado no texto do PDF (conferir): Estudo caso-controle retrospectivo: 82 gatos com UO comparados a 82 controles pareados por sexo e época, atendidos no Hebrew University Veterinary Teaching Hospital entre 2006 e 2008.",
+    "Número(s) 107 no campo 'conclusao' não localizado(s) no texto do PDF."
+   ],
+   "observacoes": "Ano 2011 (J Feline Med Surg 13, p. 101–108; aceito em 19/10/2010). Fonte: Israel, HUVTH, 2006–2008. A página 7 do PDF (p. 107–108) não traz número impresso no texto; p. 107 é inferida. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–7 do PDF = p. 101–108 do artigo (p. 107 inferida; p. 108 não impressa)",
+   "paginas_pdf": 8,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/10.1016_j.jfms.2010.10.006.pdf",
+   "autor": "Segev et al.",
+   "ano": "2011"
+  },
+  {
+   "codigo": "N194",
+   "referencia_curta": "Sævik et al. (2011)",
+   "titulo": "Causes of lower urinary tract disease in Norwegian cats",
+   "tipo_estudo": "Estudo prospectivo, descritivo e analítico de gatos com FLUTD de atendimento primário (primeira opinião) em Oslo, Noruega",
+   "impressao": "Estudo de 119 gatos com doença urinária baixa atendidos na Escola de Veterinária de Oslo entre 2003 e 2007, com urina obtida só por cistocentese. A FIC foi o diagnóstico mais frequente (55.5%), e a bacteriúria significativa apareceu em 15.1% dos casos, o que o autor usa para questionar a ideia de que a cistite bacteriana é rara em gatos. Para a tese, é um dos artigos mais úteis sobre o critério de exclusão que define a FIC.",
+   "relevancia": "alta",
+   "pontos_principais": [
+    {
+     "ponto": "Estudo prospectivo com 119 gatos com FLUTD, todos de primeira opinião (sem encaminhamento), com urina obtida só por cistocentese, entre janeiro de 2003 e dezembro de 2007.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "410"
+    },
+    {
+     "ponto": "Diagnósticos: FIC 55.5%, tampão uretral 21.0%, cistite bacteriana 11.8% e urolitíase 11.8%. Obstrução em 28.6% dos gatos (34).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "412"
+    },
+    {
+     "ponto": "Critério de FIC: sem bacteriúria significativa, sem urólitos na ultrassonografia ou radiografia e sem tampão uretral. Bacteriúria significativa: mais de 10^3 UFC/ml (cut-off).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "411"
+    },
+    {
+     "ponto": "Bacteriúria significativa em 15.1% do total dos gatos, incluindo 28.6% dos gatos com urolitíase.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "412"
+    },
+    {
+     "ponto": "Cristalúria: 80.0% nos tampões, 64.3% nas urolitíases, 57.1% na cistite bacteriana e 42.4% na FIC.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "412"
+    },
+    {
+     "ponto": "Discussão: a FIC pode estar subestimada, porque tampões e obstrução por FIC são difíceis de separar sem análise do tampão.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "414"
+    },
+    {
+     "ponto": "Discussão: os autores dizem que a frequência de cistite bacteriana em gatos com sinais urinários pode ser maior do que se supunha, e que o dogma de menos de 2% precisa ser revisto.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "414"
+    }
+   ],
+   "como_usar": [
+    "Citar para dar a prevalência de FIC em gatos de atendimento primário (55.5%), com a ressalva de que os critérios de diagnóstico mudam entre estudos.",
+    "Citar para o critério de diagnóstico de FIC por exclusão (sem bacteriúria significativa, sem urólitos, sem tampão), que é o ponto central da classificação.",
+    "Citar para mostrar que a bacteriúria é frequente o bastante para exigir cultura de urina antes de fechar o diagnóstico de FIC."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Dar o contexto epidemiológico da FIC em gatos de atendimento primário.",
+     "exemplo": "Citar para a prevalência de FIC (55.5%) e de obstrução (28.6%) em gatos de atendimento primário na Noruega.",
+     "paginas_pdf": [
+      1,
+      3
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Mostrar que a FIC é um diagnóstico por exclusão e comparar com os critérios de classificação do Artigo 1.",
+     "exemplo": "Citar para os critérios de FIC por exclusão (sem bacteriúria significativa, sem urólitos, sem tampão uretral), que o Artigo 1 deve comparar com os seus.",
+     "paginas_pdf": [
+      2
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Discutir o risco de classificar FIC de forma errada, por confusão com tampão uretral ou cistite bacteriana.",
+     "exemplo": "Citar para a possível subestimação da FIC por confusão com tampão e para a prevalência de bacteriúria de 15.1%.",
+     "paginas_pdf": [
+      5
+     ]
+    }
+   ],
+   "cuidados": [
+    "Os autores dizem que, sem análise do tampão, alguns gatos classificados como tampão podem ser FIC (p. 414). Isso muda a prevalência de FIC.",
+    "Os grupos são pequenos (urolitíase e cistite bacteriana com 14 gatos cada; tampão com 25), e os intervalos de confiança são amplos.",
+    "Só casos com cistocentese foram incluídos; os autores dizem que essa escolha pode alterar a frequência de cistite bacteriana (p. 416 inferida).",
+    "A população é de Oslo e arredores, de tutores que procuraram o NSVS, e o hospital universitário pode atrair casos mais complicados (p. 416 inferida).",
+    "Os números de cistite bacteriana e de outros estudos são citações (Kraijer et al., Gerber et al., Eggertsdóttir et al.), não achados deste estudo.",
+    "O estudo não traz análise química dos urólitos, o que os autores admitem (p. 415)."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Tamanho da amostra: o texto diz 119 gatos, mas as Tabelas 3 e 4 trazem n = 117 e n = 115. O texto não explica a diferença (p. 414–415).",
+    "Table 1: 'Bacterial cystitis (plug, crystalluria) 1.7 (0.5–5.9)' sem o símbolo de porcentagem (p. 412). Conferir no PDF original.",
+    "Tabela 1, linha 'Bacterial cystitis (plug) 0.8%' e cistite bacteriana com cristais: o texto não traz números fechados para conferir a soma.",
+    "Número(s) 416 no campo 'conclusao' não localizado(s) no texto do PDF."
+   ],
+   "observacoes": "Ano 2011 (J Feline Med Surg 13, p. 410–417; aceito em 24/12/2010). Os dados vêm de um banco prospectivo de 2003 a 2007 na Escola de Veterinária de Oslo. A p. 416 do artigo é inferida: o PDF 7 não traz número impresso. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–7 do PDF = p. 410–416 do artigo (p. 416 inferida)",
+   "paginas_pdf": 8,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/10.1016_j.jfms.2010.12.012.pdf",
+   "autor": "Sævik et al.",
+   "ano": "2011"
+  },
+  {
+   "codigo": "N195",
+   "referencia_curta": "Gunn-Moore (2003)",
+   "titulo": "Feline lower urinary tract disease",
+   "tipo_estudo": "Revisão narrativa e descrição da abordagem clínica da autora sobre FLUTD e FIC (artigo de congresso, Estocolmo, 2002)",
+   "impressao": "Revisão curta de uma especialista britânica sobre as causas de FLUTD, com a FIC como causa mais comum e a maioria dos casos sem causa identificada. A autora descreve mecanismos da FIC (inflamação neurogênica, camada de GAG, estresse) e diz que os tratamentos atuais são paliativos e pouco testados em estudos controlados. Serve como referência conceitual e de contexto, não como dado primário.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "FLUTD é um conjunto de condições, e a maioria dos casos é idiopática. Para a autora, a cistite idiopática é a causa mais comum de FLUTD, mais do que cálculos e cristais, segundo evidências recentes.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "133"
+    },
+    {
+     "ponto": "Figura de causas (sem fonte no texto): em FLUTD não obstrutivo, cistite idiopática 65%, urólitos 15%, infecção bacteriana menos de 2%; em FLUTD obstrutivo, tampão uretral 59%, cistite idiopática obstrutiva 29%, urólitos 10%.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "133"
+    },
+    {
+     "ponto": "Mecanismo proposto para FIC: alteração na interação entre a inervação da bexiga, a camada de GAG e compostos da urina, com inflamação neurogênica por fibras C e mastócitos. A autora diz que não está claro se isso é primário ou secundário.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "134"
+    },
+    {
+     "ponto": "Infecção bacteriana é causa muito rara de FLUTD; quando ocorre, costuma ser iatrogênica ou secundária a urólitos, defeito anatômico ou neoplasia.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "135"
+    },
+    {
+     "ponto": "Estresse é um fator de desencadeamento de recidiva na FIC; a autora dá medidas como área segura para a caixa de areia, redução de conflitos entre gatos e mudanças graduais na dieta.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "137"
+    },
+    {
+     "ponto": "Os tratamentos de FLUTD foram pouco testados em estudos duplo-cegos controlados. Como a doença costuma ser autolimitada, muitos tratamentos podem parecer eficazes sem efeito real.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "137"
+    }
+   ],
+   "como_usar": [
+    "Citar para a afirmação de que a FIC é a causa mais comum de FLUTD, com a ressalva de que a classificação depende de critérios e de a figura não ter fonte no texto.",
+    "Citar para a advertência de que a evolução autolimitada pode fazer tratamentos parecerem eficazes, o que vale para qualquer avaliação de resposta.",
+    "Citar como exemplo de visão de especialista que reconhece a falta de estudos controlados para tratamento da FIC."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Apresentar o conceito de FLUTD como conjunto de condições e a FIC como diagnóstico mais comum.",
+     "exemplo": "Citar para a ideia de que FLUTD é um conjunto de condições e de que a FIC é a causa mais comum, com a figura de causas como referência de opinião.",
+     "paginas_pdf": [
+      1,
+      2
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Discutir por que avaliar uma resposta ao tratamento pode enganar quando a doença é autolimitada.",
+     "exemplo": "Citar para a advertência de que a evolução autolimitada faz muitos tratamentos parecerem eficazes.",
+     "paginas_pdf": [
+      5
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Discussão",
+     "para_que": "Relacionar estresse como fator de recidiva da FIC a medidas fisiológicas de estresse.",
+     "exemplo": "Citar para o estresse como gatilho de recidiva na FIC, se o Artigo 2 discutir variação da frequência cardíaca em gatos com FIC.",
+     "paginas_pdf": [
+      5
+     ]
+    }
+   ],
+   "cuidados": [
+    "Não é estudo primário: a própria autora diz que as recomendações vêm, em grande parte, de observação clínica e opinião (p. 137).",
+    "Os percentuais da figura de causas não têm fonte no texto; não usar como prevalência sem conferir a origem.",
+    "Doses e fármacos listados (GAG, anti-espasmódicos, tricíclicos, piroxicam) são a conduta pessoal da autora, com alerta de licença para gatos. Não reproduzir como orientação na tese.",
+    "A incidência anual de 1% é citada sem fonte no texto (p. 133).",
+    "Artigo de 2003, de um congresso de 2002; pode estar desatualizado frente às revisões posteriores sobre FIC."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Fonte e método dos percentuais das figuras (p. 133).",
+    "Fonte da incidência anual de cerca de 1% em gatos britânicos (p. 133).",
+    "Maior predisposição de gatos persas a FLUTD (p. 133): a afirmação não traz citação.",
+    "Os estudos de corticosteroides e antibióticos citados como 'criticamente avaliados' não têm autores no texto (p. 137)."
+   ],
+   "observacoes": "Artigo de congresso (ESFM Feline Congress, Estocolmo, setembro de 2002), publicado em J Feline Med Surg 5 (2003), p. 133–138; doi 10.1016/S1098-612X(02)00129-8. Figuras 1 e 2 são adaptações de outros autores (citações: Buffington et al., 1996, p. 134; Osborne et al., 1992, p. 136). Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–6 do PDF = p. 133–138 do artigo",
+   "paginas_pdf": 6,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/10.1016_S1098-612X(02)00129-8.pdf",
+   "autor": "Gunn-Moore",
+   "ano": "2003"
+  },
+  {
+   "codigo": "N196",
+   "referencia_curta": "Lund et al. (2016)",
+   "titulo": "Risk factors for idiopathic cystitis in Norwegian cats: a matched case-control study",
+   "tipo_estudo": "Estudo caso-controle pareado com entrevista telefônica por questionário padronizado; 70 gatos com FIC e 95 controles sem sinais de FLUTD (Oslo, Noruega)",
+   "impressao": "Estudo que compara gatos com FIC com controles pareados por idade, sexo e castração, por meio de entrevista telefônica com 40 perguntas. Os gatos com FIC tiveram mais sobrepeso (21% obesos contra 4%) e temperamento mais nervoso (44% contra 25%); na análise multivariável, só obesidade e nervosismo permaneceram significativos. O artigo apoia a hipótese de estresse ambiental na FIC, com limitações de viés de lembrança.",
+   "relevancia": "alta",
+   "pontos_principais": [
+    {
+     "ponto": "Caso-controle pareado: 70 gatos com FIC (de 104 do estudo de FLUTD do NVH em 2003–2007; 34 tutores não foram localizados) e 95 controles sem sinais de FLUTD, pareados por idade, sexo e castração.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "484"
+    },
+    {
+     "ponto": "Questionário padronizado de 40 perguntas fechadas, dividido em seis blocos (características do gato, ambiente, outros animais, alimentação, caixa de areia e comportamento natural), testado antes com seis tutores de gatos saudáveis.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "484"
+    },
+    {
+     "ponto": "Obesidade e temperamento nervoso foram os dois fatores que permaneceram significativos na análise multivariável (condição corporal P = 0.004 e nervosismo P = 0.011 no teste da razão de verossimilhança).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "486"
+    },
+    {
+     "ponto": "Mudança frequente de dieta apareceu como fator protetor na análise multivariável (OR 2.41 para 'não' mudar a dieta, P = 0.025).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "486"
+    },
+    {
+     "ponto": "Na análise univariável, acesso exclusivo ao interior (53% vs 35%), refeição controlada (36% vs 19%) e sensação de segurança e conforto na caixa de areia e na comida diferiram, mas não ficaram na análise multivariável.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "486"
+    },
+    {
+     "ponto": "Os autores dizem que as variáveis se relacionam entre si (obesidade, inatividade, castração, alimentação restrita e acesso à rua), o que pode explicar o resultado final.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "489"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que sobrepeso e temperamento nervoso estão associados à FIC em gatos de atendimento primário, o que pode entrar como variável de controle na classificação do Artigo 1.",
+    "Citar para a hipótese de estresse ambiental como fator de risco, junto com a ressalva de que a associação univariável com acesso à rua não se manteve.",
+    "Citar como modelo de questionário de anamnese (40 perguntas fechadas, pré-teste com seis tutores) para descrever o instrumento de coleta do Artigo 1."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Descrever o instrumento de anamnese por questionário e seu pré-teste, para comparar com a coleta de prontuários e anamnese do Artigo 1.",
+     "exemplo": "Citar como exemplo de questionário padronizado com pré-teste em seis tutores, com definição de termos apresentada na entrevista.",
+     "paginas_pdf": [
+      2
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Discutir como variáveis de anamnese como obesidade e nervosismo podem ser fatores confundidores ou associados à FIC.",
+     "exemplo": "Citar para a associação de obesidade e nervosismo com FIC e para a ressalva de que essas variáveis se relacionam entre si.",
+     "paginas_pdf": [
+      4,
+      7
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Apresentar fatores de risco e a hipótese de estresse na FIC em gatos de atendimento primário.",
+     "exemplo": "Citar para os fatores de risco de FIC encontrados no caso-controle norueguês e para a hipótese de estresse ambiental.",
+     "paginas_pdf": [
+      1,
+      8
+     ]
+    }
+   ],
+   "cuidados": [
+    "Os dados de comportamento, rotina e ambiente foram lembrados pelos tutores na entrevista feita em 2009 sobre as circunstâncias do diagnóstico, o que gera viés de lembrança (p. 490).",
+    "Muitas variáveis dependem da definição do tutor (por exemplo, local 'seguro e confortável'), o que os autores admitem ser difícil de padronizar (p. 490).",
+    "Variáveis que se correlacionam entre si (obesidade, castração, dieta, acesso à rua) impedem separar o efeito de cada uma (p. 489).",
+    "A amostra é pequena (70 casos e 95 controles); o poder é de 69% para OR 3.0 quando a exposição tem 10% de prevalência nos controles (p. 490).",
+    "Achados de acesso à rua, caixa de areia e segurança no comer foram significativos só na análise univariável; não usar como fatores confirmados.",
+    "Os controles foram gatos do mesmo hospital universitário, e não de uma população geral (p. 484)."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Tabela 3 (acesso à rua): o cabeçalho diz 'Controls (n = 90)', mas 62 + 33 = 95 controles. Conferir no PDF original (p. 486).",
+    "Percentual de machos castrados nos casos: 67% nos resultados (47 de 70) e 63% na discussão (p. 489). Conferir antes de citar.",
+    "Número de controles: o texto diz 95, e a Tabela 3 traz n = 90 (p. 486).",
+    "A página 483 não aparece impressa no PDF: é inferida pelo cabeçalho (483–491)."
+   ],
+   "observacoes": "Artigo de 2016 (J Feline Med Surg 18(6), p. 483–491; aceito em 27/04/2015). Os casos vêm de um estudo de FLUTD do NVH de 2003–2007 (refs. 25–26), que pode ser o mesmo do Sævik et al. (2011), já no acervo como N194; o texto não dá o nome do estudo anterior. Na introdução, o artigo cita a 'Pandora syndrome' (Buffington, ref. 24) como citação, não como achado do estudo. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–8 do PDF = p. 483–490 do artigo (p. 483 inferida; p. 491 não está no texto)",
+   "paginas_pdf": 9,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/10.1177_1098612X15587955.pdf",
+   "autor": "Lund et al.",
+   "ano": "2016"
+  },
+  {
+   "codigo": "N197",
+   "referencia_curta": "Sparkes et al. (2016)",
+   "titulo": "ISFM consensus guidelines on the diagnosis and management of feline chronic kidney disease",
+   "tipo_estudo": "Diretriz de consenso (ISFM) sobre diagnóstico e manejo da doença renal crônica felina, com graduação de evidência por painel de especialistas",
+   "impressao": "Diretriz de um painel independente de clínicos e pesquisadores sobre DRC em gatos, com definição, estadiamento IRIS, monitoramento e manejo. O foco é a DRC e não a FIC, por isso a relevância para a tese é baixa. Serve, principalmente, para justificar a exclusão de gatos com doença renal no Artigo 1 e para citar comorbidades que confundem o diagnóstico.",
+   "relevancia": "baixa",
+   "pontos_principais": [
+    {
+     "ponto": "DRC é comum em gatos idosos; estimativa de prevalência de cerca de 4% em atendimento primário no Reino Unido (estudo citado) e de ⩾30–40% em gatos acima de 10 anos.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "219"
+    },
+    {
+     "ponto": "Definição da DRC felina: redução sustentada (por pelo menos 3 meses) da taxa de filtração glomerular ou lesão renal sustentada; na prática, creatinina sérica acima de 140 µmol/l (1.6 mg/dl) com USG inadequadamente baixo (menor que 1.035), sustentados por semanas ou meses.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "221"
+    },
+    {
+     "ponto": "Estadiamento IRIS pela creatinina em jejum: estágio 1 abaixo de 140 µmol/l; estágio 2 de 140 a 250; estágio 3 de 251 a 440; estágio 4 acima de 440 µmol/l.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "221"
+    },
+    {
+     "ponto": "Hipertensão sistêmica é comum na DRC; o painel recomenda medir a pressão em todos os gatos com DRC suspeita ou comprovada, e o coração está entre os órgãos-alvo.",
+     "pagina_pdf": 10,
+     "pagina_impressa": "228"
+    },
+    {
+     "ponto": "Proteinúria (UPCR) é fator de pior prognóstico. Para o painel, UPCR acima de 0.4 indica proteinúria evidente e UPCR abaixo de 0.2, ausência.",
+     "pagina_pdf": 13,
+     "pagina_impressa": "231"
+    },
+    {
+     "ponto": "Bacteriúria: infecção urinária ocorre em 15–30% dos gatos com DRC; mais de 70% são subclínicas, e E. coli é 60–75% dos isolados.",
+     "pagina_pdf": 14,
+     "pagina_impressa": "232"
+    },
+    {
+     "ponto": "Dieta renal é recomendada pelo painel para gatos com DRC estágios 2 a 4, com evidência de aumento de sobrevida (qualidade GOOD).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "225"
+    }
+   ],
+   "como_usar": [
+    "Citar para a definição de DRC usada como critério de exclusão (creatinina acima de 140 µmol/l e USG abaixo de 1.035, sustentados) no Artigo 1.",
+    "Citar para mostrar que hipertensão e proteinúria são comorbidades frequentes na DRC, a considerar no diagnóstico diferencial de FLUTD.",
+    "Citar para a graduação de evidência usada pelo painel (GOOD, POOR, NONE), se a tese precisar comparar a qualidade das recomendações."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Justificar a exclusão de gatos com DRC, usando a definição da diretriz.",
+     "exemplo": "Citar para a definição de DRC felina (creatinina acima de 140 µmol/l e USG abaixo de 1.035, sustentados) usada como critério de exclusão.",
+     "paginas_pdf": [
+      2,
+      3
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Discussão",
+     "para_que": "Discutir a hipertensão associada à DRC como possível fator de confusão em medidas cardiovasculares.",
+     "exemplo": "Citar para a prevalência de hipertensão em DRC (19–40% em atendimento primário) e para o coração como órgão-alvo.",
+     "paginas_pdf": [
+      10
+     ]
+    }
+   ],
+   "cuidados": [
+    "É diretriz de painel de especialistas, com graduação de evidência limitada: o próprio texto diz que muitas intervenções ainda não foram adequadamente avaliadas (p. 220).",
+    "O texto trata de DRC, não de FIC ou FLUTD. Não transferir recomendações de manejo renal para a FIC sem ressalva.",
+    "Os números de sobrevida (Boyd, Syme, Elliott, Plantinga, Ross) são citações dos estudos originais, e não resultados do painel.",
+    "Doses e fármacos (telmisartan, benazepril, amlodipina, eritropoetina, antibióticos) são recomendações clínicas; não reproduzir como orientação na tese.",
+    "O consenso teve apoio educacional da Boehringer Ingelheim, e vários autores declaram vínculos com empresas (p. 234). Isso deve ser mencionado se o texto for citado."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "O texto recebido termina na p. 234; as páginas 235–239 (referências) não estão no arquivo, então as referências numeradas não foram conferidas.",
+    "A tabela 6 traz telmisartan de 1–3 mg/kg, e a tabela 8, 1 mg/kg (p. 231–232). São doses diferentes para usos distintos, mas o texto não explica a diferença de forma explícita.",
+    "A prevalência de 4% (UK) é citação de estudo de atendimento primário; não confirmar a fonte original sem o PDF das referências."
+   ],
+   "observacoes": "Diretriz ISFM publicada em J Feline Med Surg 18 (2016), p. 219–239 (doi 10.1177/1098612X16631234). Financiamento: apoio educacional da Boehringer Ingelheim ao ISFM. Recomendações com graduação de evidência GOOD, POOR ou NONE. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–16 do PDF = p. 219–234 do artigo; p. 235–239 não estão no texto recebido",
+   "paginas_pdf": 21,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/10.1177_1098612X16631234.pdf",
+   "autor": "Sparkes et al.",
+   "ano": "2016"
+  },
+  {
+   "codigo": "N198",
+   "referencia_curta": "George et al. (2025)",
+   "titulo": "Quantification of defecation frequency in cats with and without chronic kidney disease",
+   "tipo_estudo": "Estudo observacional prospectivo com dois grupos (gatos saudáveis e gatos com DRC, IRIS 2 a 4), 9 + 9 gatos que concluíram, e monitoramento de 30 dias por caixa de areia com sensor e IA",
+   "impressao": "Gatos com DRC defecaram com menos frequência e urinaram mais que gatos saudáveis, medido por monitor de caixa de areia com IA ao longo de 30 dias. A amostra é pequena, o grupo com DRC é bem mais velho e o fabricante do monitor forneceu os aparelhos. A ligação com FIC, ECG ou ultrassom é fraca, por isso a relevância é baixa.",
+   "relevancia": "baixa",
+   "pontos_principais": [
+    {
+     "ponto": "Gatos com DRC defecaram menos por dia que gatos saudáveis (0.86 ± 0.22 contra 1.07 ± 0.13 defecações por dia de estudo; P = 0.02)",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    },
+    {
+     "ponto": "Gatos com DRC tiveram mais dias sem defecar nos períodos de 14, 21 e 30 dias (P = 0.001, 0.0004 e 0.0003); em 30 dias, mediana de 10 dias (faixa 5 a 13) contra 2 (faixa 0 a 7) nos saudáveis",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    },
+    {
+     "ponto": "Gatos com DRC urinaram mais por dia (3.86 ± 1.04 contra 2.47 ± 0.54 urinações por dia de estudo; P = 0.002)",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Triagem de 31 gatos; 27 foram incluídos e 9 saudáveis e 9 com DRC concluíram os 30 dias de coleta",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Dados coletados pelo monitor Petivity (IA, sensor na caixa de areia), após otimização de 7 a 14 dias; os tutores conferiam eventos e informavam eliminações fora da caixa",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "ponto": "Peso corporal não mudou no período (P = 0.57 no grupo DRC e P = 0.54 nos saudáveis); os autores usam isso como indicador indireto de ingestão calórica, que consideram improvável como causa principal (discussão p. 6)",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    }
+   ],
+   "como_usar": [
+    "Citar só como exemplo de monitoramento objetivo de eliminação por sensor, sem tratar o achado como dado de FIC.",
+    "Se a tese usar sinais urinários relatados pelo tutor, citar este artigo para o viés de resposta de questionário que ele aponta (p. 2)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Comparar relato do tutor com registro objetivo de eliminação feito por sensor",
+     "exemplo": "Citar para: monitoramento objetivo por sensor complementa o relato do tutor e reduz viés de resposta (p. 2)",
+     "paginas_pdf": [
+      2,
+      7
+     ]
+    }
+   ],
+   "cuidados": [
+    "Amostra pequena: 9 gatos por grupo, e os próprios autores dizem que o estudo é pequeno (p. 7); não usar para estimar prevalência.",
+    "Conflito de interesse: a autora correspondente, Jessica Quimby, é membro de conselho consultivo da Nestlé Purina, que forneceu os monitores (p. 7).",
+    "Grupo com DRC mais velho e com medicamentos variados (mirtazapina transdérmica em 8 gatos, gabapentina pré-consulta em 6 e outros); o estudo não conseguiu avaliar medicamento isolado (p. 5 e 6).",
+    "Dieta não foi caracterizada com precisão (rotação de dietas; tabela suplementar citada nas p. 5 e 6).",
+    "Um gato saudável tinha creatinina 1.6 mg/dl, então DRC inicial não foi descartada (p. 7).",
+    "Desfecho é contagem de eventos, não diagnóstico de constipação; o artigo não trata de cistite nem de ultrassom."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Acurácia do monitor Petivity (sensibilidade e especificidade) não aparece no texto recebido; as refs. 9 e 10 sobre o sistema foram omitidas.",
+    "Autores e ano do estudo anterior citado como ref. 1 (p. 2 e 6) não constam no texto recebido.",
+    "Tabela suplementar de dieta (citada nas p. 5 e 6) não está no texto recebido.",
+    "Tamanhos de efeito e intervalos de confiança não foram reportados; só P-valores e medianas.",
+    "Registro prévio do protocolo não consta no texto recebido.",
+    "Não localizado no texto do PDF (conferir): Idade: DRC mediana 11.75 (faixa 3.8 a 20) anos; saudáveis 3 (faixa 1 a 8); P = 0.0002",
+    "Não localizado no texto do PDF (conferir): Creatinina sérica: DRC mediana 3.7 (faixa 1.8 a 5.4) mg/dl; saudáveis 1.4 (faixa 0.9 a 1.6) mg/dl; P < 0.0001",
+    "Não localizado no texto do PDF (conferir): Grupo com DRC era mais velho (mediana 11.75 anos contra 3 nos saudáveis; P = 0.0002, p. 3), e os autores não conseguiram formar grupo saudável pareado por idade"
+   ],
+   "observacoes": "Texto recebido termina na p. 7 com [referências omitidas]; a capa traz 1 a 8, mas não há p. 8 no texto. Artigo aceito em 18 de maio de 2025 (JFMS, DOI 10.1177/1098612X251348011). Resultados parciais foram apresentados no ACVIM Forum 2024 (p. 7). Se citar, usar George et al. (2025) e conferir a paginação no PDF. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–7 do PDF = p. 1–7 do artigo (texto recebido; referências omitidas)",
+   "paginas_pdf": 8,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/10.1177_1098612X251348011.pdf",
+   "autor": "George et al.",
+   "ano": "2025"
+  },
+  {
+   "codigo": "N199",
+   "referencia_curta": "Migny et al. (2026)",
+   "titulo": "Characterising individual feeding and elimination behaviours in healthy cats using a connected smart feeder and litter box",
+   "tipo_estudo": "Estudo preliminar observacional prospectivo, em casa, com 9 gatos saudáveis que completaram o protocolo, monitorados por alimentador e caixa de areia conectados por 63 a 289 dias",
+   "impressao": "Estudo preliminar mostra que é possível modelar, para cada gato saudável, padrões circadianos de alimentação e eliminação com dados de alimentador e caixa de areia conectados. Os autores propõem a linha de base individual para detectar desvios em gatos doentes, mas não testaram nenhuma doença. Tem tema próximo ao monitoramento domiciliar; a ligação com FIC é fraca, por isso a relevância é baixa.",
+   "relevancia": "baixa",
+   "pontos_principais": [
+    {
+     "ponto": "Todos os gatos tiveram perfil circadiano individual de eliminação; alimentação bimodal em 8 de 9 gatos e eliminação bimodal em 9 de 9",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Padrões individuais repetiram-se em janelas de 5 dias e a variação ao longo do período foi baixa, segundo os autores",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "A transformada de Fourier reconstruiu um sinal semelhante ao perfil diário médio de cada gato, o que os autores tomam como modelo do comportamento médio",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Seis dos nove tutores programaram a alimentação; a correlação entre ração ofertada e consumida foi significativa só nos gatos 2 e 7, descritos como gulosos",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "Coleta por 63 a 289 dias, bem acima dos 60 dias planejados, por causa da rotina dos estudantes e de falhas dos aparelhos; alimentação e eliminação retiveram 84.9% e 82.2% dos registros",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Eliminação foi analisada pelo número de visitas, não pelo peso das fezes, porque o aparelho tem confiabilidade reduzida para medir o peso do excremento",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    }
+   ],
+   "como_usar": [
+    "Citar como exemplo de monitoramento domiciliar conectado para comportamento de eliminação, sem tratar como dado de doença.",
+    "Usar como contraponto: o próprio estudo é preliminar, com gatos saudáveis, amostra pequena e ambiente não controlado (p. 6)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Ideia de linha de base individual do próprio gato para comparar desvios futuros",
+     "exemplo": "Citar para: linha de base individual de eliminação por dispositivo conectado como referência do próprio animal (p. 8)",
+     "paginas_pdf": [
+      8
+     ]
+    }
+   ],
+   "cuidados": [
+    "Estudo com 9 gatos saudáveis e nenhum gato doente; o artigo diz que não estabelece sensibilidade nem especificidade para detectar doença (p. 6 e 9).",
+    "Gatos de estudantes de veterinária, de 1 a 5 anos, em ambiente não controlado; generalização limitada (p. 4 e 6).",
+    "Inconsistência interna: a Tabela 1 lista 10 gatos, enquanto o texto fala em 9 que completaram; um gato foi excluído por não se adaptar ao Catspad (p. 4 e 5).",
+    "Dispositivos doados pela Ceva e pela Novandsat, fabricante do Caremitou (p. 9); os autores declaram ausência de conflito de interesse.",
+    "Aprovação ética não foi exigida pela revista, segundo a declaração do artigo (p. 9).",
+    "Dados foram filtrados manualmente, com exclusão de períodos de viagem, de intervenção do tutor ou de distúrbio ambiental (p. 3)."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Valores absolutos de visitas ou de gramas por período não aparecem no texto recebido, só nas figuras.",
+    "Acurácia do Catspad e do Caremitou não foi validada no texto recebido.",
+    "Motivo exato da exclusão de um gato não está claro (a Tabela 1 traz 10 gatos).",
+    "Os gatos 2 e 7 aparecem com dados de alimentação; o gato 10 aparece na Tabela 2 com 0 dias de alimentação, sem explicação no texto recebido.",
+    "Frequências selecionadas na transformada de Fourier e parâmetros do modelo não são reportados no texto recebido.",
+    "Não há teste formal de significância para o padrão circadiano; a conclusão é visual.",
+    "Não localizado no texto do PDF (conferir): Registros retidos na eliminação: 82.2% do total; média 84.1 ± 6.3%, mediana 83.7%",
+    "Não localizado no texto do PDF (conferir): Gatos comiam mais quando o tutor estava em casa (4 a 8 h e 16 a 20 h) e usavam a caixa mais quando o tutor estava inativo ou ausente (4 a 8 h e 8 a 12 h)"
+   ],
+   "observacoes": "Texto recebido termina na p. 9 com [referências omitidas]. Título: Characterising individual feeding and elimination behaviours in healthy cats using a connected smart feeder and litter box: a preliminary study. Aceito em 21 de dezembro de 2025 (JFMS, DOI 10.1177/1098612X251414320). Para citar: Migny et al. (2026). Vários trechos dependem de figuras que não estão no texto recebido. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–9 do PDF = p. 1–9 do artigo (texto recebido; referências omitidas)",
+   "paginas_pdf": 9,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/10.1177_1098612X251414320.pdf",
+   "autor": "Migny et al.",
+   "ano": "2026"
+  },
+  {
    "codigo": "N20",
    "como_usar": [
     "Usar apenas como evidência contextual brasileira (hospital veterinário público do Nordeste) sobre viabilidade de adequações Cat Friendly de baixo custo, percepção de estresse felino no transporte/consulta e lacunas de orientação aos tutores.",
@@ -22165,6 +24453,975 @@ window.DADOS_LEITURA_COMENTADA = {
    "ano": "2026"
   },
   {
+   "codigo": "N200",
+   "referencia_curta": "Ezanno et al. (2021)",
+   "titulo": "Research perspectives on animal health in the era of artificial intelligence",
+   "tipo_estudo": "Revisão de literatura de perspectiva (2009 a 2019), complementada por entrevistas com pesquisadores franceses, sobre inteligência artificial na saúde animal",
+   "impressao": "Artigo de perspectiva que mostra onde a inteligência artificial é usada na saúde animal (diagnóstico, detecção de casos, epidemiologia, modelagem) e quais barreiras existem, como dados fechados, falta de competências e questões éticas. Foca em gado e fauna silvestre, sem gatos, ECG ou ultrassom. Serve só como contexto para a introdução de A3 e para a discussão de A1; a relevância é média.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "A IA é apontada para diagnóstico e detecção de casos, previsões mais confiáveis e intervenções mais bem direcionadas na saúde animal",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    },
+    {
+     "ponto": "A revisão cobre artigos de 2009 a 2019 com foco em gado e fauna silvestre, e entrevistas com pesquisadores franceses da interface IA e saúde animal",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    },
+    {
+     "ponto": "Os autores afirmam que alertas e predições dependem da qualidade e da representatividade dos dados, e que vieses de hardware, software e humanos afetam a acurácia",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "Resultados de um sistema não devem ser transpostos a outro sistema sem risco, porque os alertas refletem a área, o período e as práticas de origem dos dados",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "Os autores pedem que o desempenho preditivo dos métodos de IA seja medido e comparado a métodos estatísticos alternativos sempre que possível",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "Aprendizado de máquina é mais empírico e focado em desempenho preditivo; a estatística trata da quantificação de incertezas e erros, e os dois campos se complementam",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "Dados de saúde animal são em grande parte privados, com propriedade pouco clara e acesso difícil, o que limita pesquisa e compartilhamento",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    }
+   ],
+   "como_usar": [
+    "Citar como contexto geral de IA em saúde animal na introdução de A3, sem usar como prova de desempenho em gatos.",
+    "Citar na discussão de A1 ou A3 a exigência de comparar o desempenho de métodos de IA com métodos estatísticos (p. 7)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Introdução",
+     "para_que": "Situar a aplicação de aprendizado profundo em imagens de saúde animal como área em crescimento, com barreiras de dados",
+     "exemplo": "Citar para: IA em saúde animal ainda depende de dados de qualidade e de comparação com métodos estatísticos (p. 7)",
+     "paginas_pdf": [
+      1,
+      7
+     ]
+    }
+   ],
+   "cuidados": [
+    "Revisão de literatura de 2009 a 2019 focada em gado e fauna silvestre (p. 1 e 3); não trata de animais de companhia nem de clínica.",
+    "Não há dado original, nem resultado de método testado; o texto é visão dos autores sobre o campo.",
+    "A Figura 4 é ilustração adaptada de outro estudo sobre paratuberculose bovina, não resultado deste artigo (p. 9).",
+    "Os autores declaram ausência de conflitos de interesse (p. 12); nenhum comitê de ética foi exigido por ser revisão.",
+    "Os próprios autores tratam de questões éticas e de substituição de expertise humana; não as tomar como consenso (p. 10)."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Número de artigos incluídos na revisão não aparece no texto recebido; a lista está no arquivo suplementar 1, que não foi recebido.",
+    "Termos e bases de busca não estão no texto recebido.",
+    "Número de pesquisadores entrevistados e método das entrevistas não constam no texto recebido.",
+    "Nenhum dado de gatos ou de caixas de ultrassom aparece no texto recebido.",
+    "As referências citadas no corpo do texto (ex.: refs. 19, 66, 69, 94) não foram recebidas, pois a lista foi omitida."
+   ],
+   "observacoes": "Publicado em Vet Res (2021) 52:40; DOI 10.1186/s13567-021-00902-4; aceito em 20 de janeiro de 2021; acesso aberto CC BY 4.0. Texto recebido vai até a p. 13 do PDF (página 13 de 15), com [referências omitidas]. Para citar: Ezanno et al. (2021). Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–13 do PDF = p. 1–13 de 15 do artigo (texto recebido; referências omitidas)",
+   "paginas_pdf": 15,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/13567_2021_Article_902.pdf",
+   "autor": "Ezanno et al.",
+   "ano": "2021"
+  },
+  {
+   "codigo": "N201",
+   "referencia_curta": "Kirillov et al. (2023)",
+   "titulo": "Segment Anything (arXiv 2304.02643v1)",
+   "tipo_estudo": "Artigo de método com novo conjunto de dados (preprint arXiv, visão computacional)",
+   "impressao": "Apresenta o Segment Anything, que reúne uma tarefa de segmentação por prompts, o modelo SAM e o conjunto SA-1B, com mais de 1 bilhão de máscaras. O modelo é avaliado em tarefas zero-shot em imagens naturais e tem desempenho competitivo em vários benchmarks. Não trata de ultrassom, gatos nem medicina, então a ligação com a tese é indireta.",
+   "relevancia": "baixa",
+   "pontos_principais": [
+    {
+     "ponto": "Propõe a tarefa de segmentação promptable, o modelo SAM e o conjunto SA-1B, com mais de 1 bilhão de máscaras em 11 milhões de imagens licenciadas.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    },
+    {
+     "ponto": "Arquitetura em três partes: encoder de imagem (ViT pré-treinado com MAE), codificador de prompts e decodificador leve de máscaras. Com o embedding da imagem já calculado, o prompt roda em ∼50ms em navegador, em CPU.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Motor de dados em três etapas: manual assistido, semiautomática e totalmente automática. Na última, o modelo gera máscaras sem anotador, para as 11M de imagens (1.1B de máscaras).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "Qualidade das máscaras automáticas medida contra correções manuais de anotadores profissionais em 500 imagens.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "Avaliação zero-shot em 23 conjuntos de dados com um ponto como prompt: o SAM supera o RITM (citado pelo artigo) em 16 deles.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "ponto": "Análise de viés: não houve diferença significativa entre grupos de gênero, idade e tom de pele ao segmentar pessoas, mas houve indício de viés ao segmentar roupas com um ponto.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "Limitações apontadas pelos autores: pode perder estruturas finas e criar pequenos componentes desconectados, e a sua velocidade não é em tempo real com o encoder pesado.",
+     "pagina_pdf": 12,
+     "pagina_impressa": "12"
+    }
+   ],
+   "como_usar": [
+    "Citar para introduzir a segmentação por prompts e o desempenho zero-shot de modelos de fundação em segmentação, deixando claro que os testes são em imagens naturais.",
+    "Citar para lembrar que a avaliação deve usar mais de uma métrica (IoU, mIoU e nota humana), como o artigo fez.",
+    "Citar, na discussão, as limitações e o viés por grupo, como exemplo de cuidado a tomar ao aplicar um modelo pré-treinado em outro domínio."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Situar a segmentação com prompts e modelos de fundação como alternativa geral às redes treinadas para uma tarefa específica.",
+     "exemplo": "Citar para introduzir segmentação promptable e zero-shot, sem dizer que o SAM foi testado em ultrassom.",
+     "paginas_pdf": [
+      1,
+      4,
+      5
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar a escolha das métricas de avaliação de segmentação (IoU, mIoU e nota humana).",
+     "exemplo": "Citar para descrever a mIoU e a avaliação com notas humanas de 1 a 10 como métricas complementares.",
+     "paginas_pdf": [
+      8,
+      9,
+      19
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir limitações da segmentação zero-shot e a necessidade de testar viés por grupo.",
+     "exemplo": "Citar para mostrar que o próprio artigo aponta falhas em estruturas finas e em regiões sub-representadas.",
+     "paginas_pdf": [
+      7,
+      12,
+      19
+     ]
+    }
+   ],
+   "cuidados": [
+    "Os testes são em imagens naturais, pinturas, vídeos e outros domínios; não há ultrassom, gatos nem imagens médicas. Os resultados não se transferem diretamente para o A3.",
+    "Os valores de IoU, AP e AR são de benchmarks públicos, não de desempenho clínico.",
+    "Os resultados de RITM, ViTDet, FocalClick e SimpleClick são de outros estudos citados pelo artigo (citação), não achados próprios.",
+    "As máscaras do SA-1B são automáticas; as máscaras manuais não serão liberadas (p. 25).",
+    "A geografia do conjunto foi inferida pela legenda das imagens e não é publicada (p. 18)."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Desempenho do SAM em ultrassom ou em imagens médicas: não há dados no texto lido.",
+    "Qualquer resultado com gatos ou animais de estimação: não consta do texto lido.",
+    "Versão final publicada em revista: o texto lido é o preprint arXiv:2304.02643v1."
+   ],
+   "observacoes": "Texto lido inteiro (30 páginas, incluindo apêndice). Sem a lista de referências. Não há ligação direta com a tese; o interesse é metodológico para o A3. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–30 do PDF = p. 1–30 do artigo (a numeração impressa coincide com a do PDF)",
+   "paginas_pdf": 30,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/2304.02643v1.pdf",
+   "autor": "Kirillov et al.",
+   "ano": "2023"
+  },
+  {
+   "codigo": "N202",
+   "referencia_curta": "Guitián et al. (2023)",
+   "titulo": "Applications of machine learning in animal and veterinary public health surveillance (preprint)",
+   "tipo_estudo": "Artigo de revisão e perspectiva (versão preprint) sobre aprendizado de máquina na vigilância de saúde animal e de saúde pública veterinária, com exemplos de aplicação e recomendações práticas",
+   "impressao": "O artigo explica a diferença entre aprendizado de máquina, que foca em predição, e estatística inferencial, que foca em explicar relações, e mostra exemplos de vigilância em suínos, aves, bovinos, morcegos e fontes de texto. Traz recomendações práticas, como equilibrar transparência e desempenho e combinar especialista do domínio com especialista em ML. Não há gatos nem ultrassom; a ligação com A3 é de contexto e a relevância é média.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Aprendizado de máquina automatiza a descoberta de padrões e a construção de modelos em escala, e pode fazer classificação e predição a partir dos dados sem instruções completas",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    },
+    {
+     "ponto": "Estatística inferencial foca em inferir relações com intervalos de confiança; aprendizado supervisionado foca em classificar ou prever dados novos, com desempenho julgado pelo erro de estimativa",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Em imagens de abate de suínos, redes neurais convolucionais reconheceram e quantificaram lesões, com resultados que os autores descrevem como promissores",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Árvores de classificação aumentaram a sensibilidade do esquema de classificação do programa de tuberculose bovina do Reino Unido, segundo o texto",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Em um exemplo com amostras de aves selvagens, a PCR com Ct acima do corte tradicional de 35 mostrou que o vírus da influenza aviária podia ser isolado em 16% das amostras classificadas negativas pelo método tradicional",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "Os autores separam tarefas de predição (acurácia, risco) de tarefas de explicação e alertam que o modelo de ML precisa de dados que capturem os determinantes da doença",
+     "pagina_pdf": 13,
+     "pagina_impressa": "13"
+    },
+    {
+     "ponto": "Recomendações práticas: combinar métodos em um metamodelo, avaliar transparência, decidir se o objetivo é explicar ou prever e equilibrar especialista do domínio com especialista em ML",
+     "pagina_pdf": 13,
+     "pagina_impressa": "13"
+    }
+   ],
+   "como_usar": [
+    "Citar como contexto de aprendizado de máquina na vigilância veterinária para a introdução de A3, sem tratar os exemplos como dado de gato.",
+    "Citar na discussão de A1 ou A3 a distinção entre inferência e predição, e a necessidade de transparência (p. 4 e 13)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Introdução",
+     "para_que": "Situar a aprendizagem profunda em imagens veterinárias e a exigência de avaliar desempenho com dados locais",
+     "exemplo": "Citar para: redes convolucionais já foram usadas para quantificar lesões em imagens de abate, com resultados promissores (p. 5)",
+     "paginas_pdf": [
+      5
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Discutir por que modelos de inferência e modelos de predição respondem perguntas diferentes",
+     "exemplo": "Citar para: modelos estatísticos servem para inferir relações e ML para prever; a escolha depende do objetivo (p. 4 e 13)",
+     "paginas_pdf": [
+      4,
+      13
+     ]
+    }
+   ],
+   "cuidados": [
+    "Exemplos são em suínos, aves, bovinos, morcegos e vírus; nenhum é de gatos, FIC, ECG ou ultrassom (texto recebido).",
+    "Versão preprint, pelo nome do arquivo; a versão publicada pode ter diferenças. Conferir antes de citar.",
+    "Muitos exemplos são estudos de caso ilustrativos; os próprios autores dizem que muitos ainda são limitados a estudos de caso (p. 14).",
+    "Acurácias citadas (68%, mais de 80%, cerca de 80%) vêm de dados específicos de cada estudo e não se transferem para outra população (p. 10 e 11).",
+    "Os autores afirmam que ML não substitui a estatística tradicional (p. 14 e 15); não usar o texto como defesa de ML contra estatística.",
+    "Vários exemplos dependem de referências omitidas no texto recebido (p. 4 a 12)."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Ano de publicação, volume completo e DOI não constam no texto recebido; o cabeçalho traz apenas Rev Sci Tech, 41 (2).",
+    "Versão final aceita não foi recebida; só o preprint.",
+    "Tabela I (métodos) e Tabela II (exemplos de aplicação) não aparecem no texto recebido.",
+    "Figura 1 (visualizações) aparece só como legenda no texto; a imagem não foi recebida.",
+    "Lista de referências numeradas [1] a [56] está omitida.",
+    "Detalhes técnicos de Walsh et al., Patyk et al., Becker et al. e Wardeh et al. são só o que o texto resume."
+   ],
+   "observacoes": "Autores: J. Guitian, M. Arnold, Y. Chang e E. L. Snary (Royal Veterinary College e Animal and Plant Health Agency, Reino Unido). Arquivo 41_2_24_Guitian_preprint. Texto recebido cobre as p. 1 a 15 de 29 do PDF; tabelas e referências ficaram de fora. Para citar, confirmar ano e DOI da versão publicada antes de usar a referência formal. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–15 do PDF = p. 1–15 de 29 do preprint (texto recebido; tabelas e referências omitidas)",
+   "paginas_pdf": 29,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/41-2-24-guitian-preprint.pdf",
+   "autor": "Guitián et al.",
+   "ano": "2023"
+  },
+  {
+   "codigo": "N203",
+   "referencia_curta": "Finka et al. (2019)",
+   "titulo": "Geometric morphometrics for the study of facial expressions in non-human animals",
+   "tipo_estudo": "Estudo de método com imagens faciais de 29 gatos fêmeas saudáveis submetidas a ovariohisterectomia, em quatro momentos perioperatórios, com morfometria geométrica validada contra a escala de dor MCPS de Botucatu",
+   "impressao": "O estudo mostra que morfometria geométrica de 48 pontos faciais detecta mudanças de forma associadas à dor pós-operatória em gatos, e que um componente (PC3) se relaciona negativamente com a escala de dor de Botucatu. O modelo é cirúrgico, com gatos jovens e analgesia, e não estuda FIC. A ligação com a tese é indireta, pela ideia de linha de base individual feita pelo tutor; a relevância é baixa.",
+   "relevancia": "baixa",
+   "pontos_principais": [
+    {
+     "ponto": "Quantificação de mudanças da face com morfometria geométrica (48 pontos, 96 coordenadas), com o objetivo de reduzir a subjetividade das escalas de expressão facial baseadas em sistemas humanos",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "Só o componente PC3 diferiu entre todos os momentos de dor previstos, com escores menores no T2 (1 hora após a cirurgia, antes de analgesia extra)",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "PC3 caiu com o aumento do escore de dor da escala MCPS de Botucatu, sem interação significativa com o momento, o que indica relação consistente entre os momentos",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    },
+    {
+     "ponto": "As mudanças em PC3 envolveram orelhas, focinho, nariz, bochechas e olhos, e os autores as associam a três unidades de ação do catFACS (Ears downward, Upper lip raiser e Nose wrinkler)",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "ponto": "Em nível populacional as diferenças são sutis; a variação morfológica entre gatos sem raça definida pode mascarar o efeito, e os autores sugerem olhar a variação dentro de cada indivíduo",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "ponto": "Assimetrias (lateralização) apareceram em PC6 e PC7, mas os autores dizem que elas podem não ser indicadores confiáveis de dor",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    },
+    {
+     "ponto": "Os autores sugerem que, com dados de linha de base do próprio gato, o tutor treinado pode ser o melhor monitor de dor",
+     "pagina_pdf": 10,
+     "pagina_impressa": "10"
+    }
+   ],
+   "como_usar": [
+    "Citar como exemplo de método objetivo de avaliação de dor em gatos, sem tratar o achado como dado de FIC.",
+    "Se a tese discutir a observação do tutor na anamnese, citar a ideia de linha de base individual e de tutor treinado (p. 10), com a ressalva de que não foi testada com tutores."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Discutir a observação do tutor como fonte de dados clínicos, com linha de base individual",
+     "exemplo": "Citar para: a linha de base individual do próprio gato pode tornar a detecção de dor mais simples, segundo os autores (p. 10)",
+     "paginas_pdf": [
+      10
+     ]
+    }
+   ],
+   "cuidados": [
+    "Modelo cirúrgico: ovariohisterectomia em gatos jovens (14,1 ± 5,2 meses; 2,8 ± 0,5 kg), todos fêmeas e saudáveis (p. 3); não é modelo de FIC nem de dor crônica.",
+    "Anestesia e analgesia (fentanil, propofol, isoflurano, morfina, cetoprofeno e dipirona) alteram o quadro de dor; o T2 foi antes da analgesia extra, mas após anestesia e opioide intraoperatório (p. 4).",
+    "Anotação manual dos pontos por um pesquisador, com segundo anotador em cerca de 10% das imagens e concordância de ICC (p. 4 e 5).",
+    "Amostra pequena para a análise de 25 gatos com imagens nos quatro momentos (p. 5 e 6).",
+    "Os próprios autores apontam que as diferenças em nível populacional são sutis (p. 9 e 10).",
+    "Os dados vieram de um estudo anterior de validação de escala (protocolo 20/2008 da UNESP) e não foram coletados para a face (p. 3)."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Conflito de interesses e financiamento não aparecem no texto recebido.",
+    "Proporção de variância explicada por PC3 não consta no texto recebido (só em dados suplementares).",
+    "Protocolo e resultados da escala MCPS de Botucatu (ref. 43) não foram recebidos.",
+    "Valores de ICC por coordenada e análises de subgrupos estão nos dados suplementares, não no texto recebido.",
+    "Não há dados de gatos com dor crônica ou de tutores no texto recebido."
+   ],
+   "observacoes": "Publicado em Sci Rep 9:9883 (2019); DOI 10.1038/s41598-019-46330-5; recebido em 22 de março de 2019 e aceito em 25 de junho de 2019. Autores: Finka LR, Luna SP, Brondani JT, Tzimiropoulos Y, McDonagh J, Farnworth MJ, Ruta M e Mills DS. Texto recebido vai até a p. 10, com referências omitidas. Para citar: Finka et al. (2019). Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–10 do PDF = p. 1–10 do artigo (texto recebido; referências omitidas)",
+   "paginas_pdf": 12,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/41598_2019_Article_46330.pdf",
+   "autor": "Finka et al.",
+   "ano": "2019"
+  },
+  {
+   "codigo": "N204",
+   "referencia_curta": "Hussain et al. (2024)",
+   "titulo": "A deep learning approach for detecting and classifying cat activity",
+   "tipo_estudo": "Estudo experimental com sensores vestíveis e aprendizado profundo (LSTM, ANN e CNN 1D) para classificar dez atividades de gatos",
+   "impressao": "Os autores usaram três sensores (acelerômetro, giroscópio e magnetômetro) presos ao pescoço de dez gatos por um mês e treinaram uma LSTM para reconhecer dez atividades. O texto relata acurácia de 95,94% no resumo e valores diferentes no texto principal. O artigo tem pouca ligação direta com ECG, bexiga ou adrenais.",
+   "relevancia": "baixa",
+   "pontos_principais": [
+    {
+     "ponto": "Dez gatos, coleta de 1 765 825 amostras triaxiais de três sensores em novembro de 2021, com sensor no pescoço e vídeo para rotulagem.",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "Comparação de ANN, CNN 1D e LSTM; a LSTM teve o melhor desempenho, com acurácia de 95,94% informada no resumo.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1996"
+    },
+    {
+     "ponto": "Janelas de cinco amostras com sobreposição de duas, 312 atributos e classes desbalanceadas tratadas com pesos de classe (fórmula 1).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "2001"
+    },
+    {
+     "ponto": "Arquitetura com quatro camadas ocultas (128, 128, 96 e 96 nós), ReLU, Adam e softmax, com parada antecipada após cinco épocas.",
+     "pagina_pdf": 9
+    },
+    {
+     "ponto": "Confusão entre pares de atividades parecidas, como correr e pular, e entre andar e correr.",
+     "pagina_pdf": 10,
+     "pagina_impressa": "2005"
+    },
+    {
+     "ponto": "Limitações apontadas: poucos gatos (dez), sensor apenas no pescoço e atividades de urinar/defecar e comer/beber não separadas.",
+     "pagina_pdf": 12,
+     "pagina_impressa": "2007"
+    }
+   ],
+   "como_usar": [
+    "Usar como exemplo de aprendizado profundo aplicado a gatos, se a banca perguntar sobre trabalhos prévios com IA em medicina veterinária felina.",
+    "Citar para mostrar que a literatura sobre monitoramento de gatos com sensores e IA é recente e pequena, sem tratar de saúde do trato urinário."
+   ],
+   "onde_usar": [],
+   "cuidados": [
+    "A acurácia de 95,94% do resumo não bate com o texto principal (p. 10 cita 98,3% e 96,6% como acurácia e validação). Não usar nenhum desses números sem checar a fonte.",
+    "Não há uma tabela numérica extraída do texto: as Tabelas IV, V e VI aparecem só como título, então os valores de precisão, recall, F1 e AUC ficam sem confirmação.",
+    "O estudo não envolve doença nem diagnóstico; usá-lo só como referência de método, não de resultado clínico."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Valores das Tabelas IV, V e VI (precisão, recall, F1 e AUC de cada modelo), porque no texto extraído aparecem só os títulos.",
+    "Qual dos dois valores de acurácia (95,94% ou 98,3%/96,6%) é o resultado final do modelo."
+   ],
+   "observacoes": "Os números de página impressa seguem o cabeçalho: PDF p. 1 = 1996, até PDF p. 12 = 2007. Referências omitidas no texto recebido. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–12 do PDF = p. 1996–2007 do artigo (IEEE Sensors Journal, v. 24, n. 2)",
+   "paginas_pdf": 13,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/A-Deep-Learning-Approach-for-Detecting-and-Classifying-Cat-Activity-to-Monitor-and-Improve.pdf",
+   "autor": "Hussain et al.",
+   "ano": "2024"
+  },
+  {
+   "codigo": "N205",
+   "referencia_curta": "Panchaphanpong et al. (2011)",
+   "titulo": "Effects of oral N-acetyl-d-glucosamine on glycosaminoglycans in cats with idiopathic cystitis",
+   "tipo_estudo": "Ensaio clínico randomizado, duplo-cego e controlado por placebo, com grupo controle de gatos saudáveis, em gatos com cistite idiopática (IC)",
+   "impressao": "Os autores trataram gatos com IC por 28 dias com 250 mg de N-acetil-D-glucosamina (NAG) ou placebo e mediram glicosaminoglicanos (GAG) no plasma e na urina. Gatos com IC tinham menos GAG urinário por creatinina que gatos saudáveis, e a NAG elevou o GAG plasmático após 21 dias, sem efeitos adversos clínicos ou laboratoriais. O artigo traz dados clínicos e de ultrassom da bexiga em gatos com IC, úteis para a tese.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Dezenove gatos com IC (12 no grupo NAG e 7 no placebo) e dez gatos clinicamente normais como comparação; a alocação foi aleatória e duplo-cega.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "845"
+    },
+    {
+     "ponto": "A razão GAG/creatinina urinária no dia 0 foi menor em gatos com IC do que em gatos normais (3,11 ± 0,62 e 14,23 ± 3,47 × 10^-3, respectivamente).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "843"
+    },
+    {
+     "ponto": "O GAG plasmático da NAG subiu em relação ao dia 0 nos dias 21 e 28, e no dia 21 ficou acima do placebo (39,96 ± 5,34 e 24,20 ± 3,35 µg/mL).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "846"
+    },
+    {
+     "ponto": "A ultrassonografia do trato urinário inferior mostrou superfície mucosa irregular da parede vesical em todos os gatos com IC no início do estudo.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "846"
+    },
+    {
+     "ponto": "Os sinais clínicos iniciais foram estrangúria, hematúria, periúria, dor ao urinar e polaquiúria; os tutores dos gatos tratados com NAG relataram menos dor ao urinar no dia 28.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "846"
+    },
+    {
+     "ponto": "Os gatos com IC eram em sua maioria machos castrados (11 de 19), em dieta seca (10 de 19) e conviviam com outros gatos (17 de 19).",
+     "pagina_pdf": 5
+    },
+    {
+     "ponto": "A discussão aponta dieta seca e baixa ingestão de água como fatores de risco para IC, citando outros estudos.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "848"
+    }
+   ],
+   "como_usar": [
+    "Citar para descrever os sinais clínicos da IC felina (disúria, estrangúria, hematúria, polaquiúria, periúria) e a dificuldade de diagnóstico que os autores descrevem.",
+    "Citar como exemplo de achado ultrassonográfico da parede vesical em gatos com IC, para comparar com o que o A3 vai segmentar.",
+    "Citar, na anamnese do A1, o perfil dos gatos com IC deste estudo (machos castrados, dieta seca, convivência com outros gatos) como fatores a considerar no prontuário, com a ressalva do tamanho da amostra."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar fatores de risco da anamnese e do prontuário reportados em gatos com IC, sem tratá-los como causa comprovada.",
+     "exemplo": "Citar como Panchaphanpong et al. (2011) para descrever o perfil dos gatos com IC (sexo, dieta, convivência), com a ressalva de que a amostra é pequena (19 gatos).",
+     "paginas_pdf": [
+      3,
+      6
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Referência para o achado ultrassonográfico da parede vesical em gatos com IC, a ser comparado com a segmentação.",
+     "exemplo": "Citar a ultrassonografia com superfície mucosa irregular em todos os gatos com IC, como achado descrito por Panchaphanpong et al. (2011).",
+     "paginas_pdf": [
+      4
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Introdução",
+     "para_que": "Definir os sinais clínicos da IC felina e a proporção de cistite não obstrutiva no trato urinário inferior, como afirmação de contexto dos autores.",
+     "exemplo": "Citar os sinais clínicos e a proporção de cistite não obstrutiva, como apresentados em Panchaphanpong et al. (2011).",
+     "paginas_pdf": [
+      1
+     ]
+    }
+   ],
+   "cuidados": [
+    "A Tabela 3 diz '18 cats' com IC, mas o texto fala em 19. A nota de rodapé explica que faltou plasma de um gato no dia 0; usar o número do texto com essa ressalva.",
+    "O texto extraído mostra '6' no lugar de '±' nas Tabelas 2, 3 e 4 (erro de extração). Os valores foram reconstruídos com '±'; conferir no PDF antes de citar.",
+    "A razão GAG/creatinina e o GAG plasmático são desfechos bioquímicos de um ensaio pequeno (12 e 7 gatos por grupo). Não usar como diagnóstico.",
+    "Os achados de referências de outros estudos (por exemplo, Talent e Gracy sobre NAG na osteoartrite) são citações, não resultados deste artigo."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Valores de monócitos (74 ± 23 e 10 ± 10 células/µL no dia 56) e de ALT (167,2 ± 13,6 e 90,5 ± 3,3 U/L no dia 0): estão no texto, mas conferir na tabela original, porque a extração não traz a tabela de hemograma.",
+    "Seção de limitações formal: o texto recebido não traz uma seção de limitações escrita pelos autores.",
+    "Achados de ultrassom além da superfície irregular (espessura da parede, massas etc.) não aparecem no texto recebido.",
+    "Ano de publicação e lista completa de referências: omitidos no texto recebido."
+   ],
+   "observacoes": "A figura de ultrassom não aparece no texto recebido, só a descrição. Os números de página impressa seguem o cabeçalho: PDF p. 1 = 843 até PDF p. 7 = 849. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–7 do PDF = p. 843–849 do artigo (AJVR, v. 72, n. 6, junho de 2011)",
+   "paginas_pdf": 8,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/ajvr-ajvr.72.6.843.pdf",
+   "autor": "Panchaphanpong et al.",
+   "ano": "2011"
+  },
+  {
+   "codigo": "N206",
+   "referencia_curta": "Langenfeld-McCoy et al. (2026)",
+   "titulo": "Enhancing detection of feline chronic kidney disease through smart litter box monitoring",
+   "tipo_estudo": "Estudo retrospectivo de coorte com caixa de areia inteligente (sensores de célula de carga) e aprendizado de máquina (CatBoost) para detectar DRC felina, com comparação entre gatos com DRC e gatos sem condições conhecidas",
+   "impressao": "Os autores usaram dados de uma caixa de areia com sensores de carga, de gatos com DRC diagnosticada por veterinário e de gatos sem condições conhecidas, e treinaram um modelo CatBoost sobre 24 atributos de comportamento de eliminação. Gatos com DRC urinavam com mais frequência, passavam mais tempo eliminando e cobriam menos a urina. O modelo teve precisão de 100% nos gatos com DRC do conjunto de treino, mas com sensibilidade de 53,8% nesse grupo, e precisão de 66,7% no conjunto de validação.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Estudo retrospectivo de janeiro de 2023 a setembro de 2025, com dados do Nestlé Purina PetCare Center e de casas (in-home); o grupo de DRC foi definido por diagnóstico veterinário (NPPC e clínico) ou por relato do tutor (casas).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Treino: 13 gatos com DRC (IRIS estágio 1 n=2, estágio 2 n=4, estágio 3 n=5, estágio 4 n=2) e 72 gatos sem condições conhecidas; validação: 7 com DRC e 44 sem condições conhecidas.",
+     "pagina_pdf": 7
+    },
+    {
+     "ponto": "Mais urinações por semana em gatos com DRC: 4,6 versus 2,3 nos sem condições conhecidas (p < 0,001); o peso total urinado em 7 dias também foi maior (1007,4 g versus 469,8 g; p = 0,015).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "Cobertura pós-eliminação mais curta em gatos com DRC (14,0 s versus 22,9 s; p = 0,001), com menor intensidade de cobertura (p = 0,036).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "Duração da eliminação urinária maior em gatos com DRC (25,2 s versus 17,8 s; p = 0,015).",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "O modelo usou limiar de probabilidade de 0,7 e regra de 8 dias em 14 para classificar DRC; a precisão no grupo DRC foi de 100% no treino com LOOCV e 66,7% na validação.",
+     "pagina_pdf": 9
+    },
+    {
+     "ponto": "Limitações apontadas pelos autores: amostra pequena, pouca variação de idade dos gatos com DRC, categoria de DRC genérica (sem estágio) e impossibilidade de validar o estado de saúde dos gatos de casas.",
+     "pagina_pdf": 12,
+     "pagina_impressa": "12"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que a DRC é subdiagnosticada e que os sinais clínicos são inespecíficos, o que justifica a busca de sinais complementares (p. 2 do artigo).",
+    "Citar, na metodologia do A3, a separação por gato (LOOCV em nível de animal) para evitar vazamento de dados entre imagens do mesmo animal (p. 4 do artigo).",
+    "Usar como referência de que a precisão e a sensibilidade devem ser reportadas juntas: os autores otimizaram a precisão e perderam sensibilidade (p. 12 do artigo)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar a separação entre treino e teste por animal, para não vazar dados de imagens do mesmo gato.",
+     "exemplo": "Citar a separação por animal (LOOCV em nível de gato) como cuidado de Langenfeld-McCoy et al. (2026) para evitar vazamento de dados entre semanas do mesmo gato.",
+     "paginas_pdf": [
+      4
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Discutir que a anamnese e os sinais clínicos registrados são incompletos ou inespecíficos, com um quarto dos gatos sem sinais registrados no diagnóstico.",
+     "exemplo": "Citar como Langenfeld-McCoy et al. (2026), que apontam sinais inespecíficos e falta de registro em parte dos casos, ao discutir o prontuário como fonte de dados.",
+     "paginas_pdf": [
+      2
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Introdução",
+     "para_que": "Dar o contexto de prevalência da DRC em gatos e da dificuldade de detecção precoce.",
+     "exemplo": "Citar a prevalência de DRC em gatos mais velhos e a dificuldade de detecção precoce, como descrito por Langenfeld-McCoy et al. (2026).",
+     "paginas_pdf": [
+      2
+     ]
+    }
+   ],
+   "cuidados": [
+    "Inconsistência interna: o texto (p. 8) diz '4,6 events per week' e '2,3' e a Tabela 2 diz 'Mean Daily Urination Events in a Week'. Conferir a unidade antes de citar o número.",
+    "Inconsistência na F1 ponderada: o resumo e a discussão dizem 92,7% (LOOCV), mas a Tabela 3 mostra 92,0%. Usar o valor da tabela com nota ou conferir.",
+    "Conflito de interesse: a maioria dos autores é de funcionários da Nestlé Purina Research, fabricante da caixa de areia inteligente. Os dados são proprietários e não estão disponíveis publicamente (p. 14).",
+    "O grupo de DRC das casas depende do relato do tutor, sem confirmação de estágio. Os autores admitem que os gatos sem condições conhecidas podem ter DRC inicial não diagnosticada (p. 12–13).",
+    "Pelo texto, os resultados são esperados para gatos exclusivamente de casa que usem a caixa de areia de forma consistente (p. 12). Não extrapolar para gatos com acesso externo."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Tabela S1 (idade e sexo por grupo) e Tabela S2 (medicamentos) são material suplementar e não estão no texto recebido.",
+    "Valores de precisão e sensibilidade por estágio IRIS (1 a 4): aparecem só nas figuras 3 a 5, que não estão no texto recebido.",
+    "Tamanho de efeito e intervalo de confiança dos achados: não aparecem no texto recebido.",
+    "Não localizado no texto do PDF (conferir): F1 ponderada, LOOCV e validação: 92,0% (tabela) e 89,9%; texto cita 92,7%"
+   ],
+   "observacoes": "A página 1 não tem numeração impressa (é a capa e o resumo); o resumo está no PDF p. 1. Usar 'p. 1 de 15' para as páginas do periódico, ou seja, PDF p. n = p. n de 15. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–14 do PDF = p. 1–14 de 15 do artigo (Animals 2026, 16, 1319; doi 10.3390/ani16091319)",
+   "paginas_pdf": 15,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/animals-16-01319.pdf",
+   "autor": "Langenfeld-McCoy et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N207",
+   "referencia_curta": "Buffington et al. (1996)",
+   "titulo": "Decreased urine glycosaminoglycan excretion in cats with interstitial cystitis (J Urol)",
+   "tipo_estudo": "Estudo comparativo transversal com gatos normais e gatos com cistite idiopática (IC), medindo GAG e proteína urinários em amostras por cistocentese e em urina de 24 horas",
+   "impressao": "Os autores compararam a excreção urinária de glicosaminoglicanos (GAG) e de proteína em gatos normais e em gatos com IC, com a hipótese de que a IC felina seria um modelo natural da IC humana. A razão GAG/creatinina foi cerca de 55% menor nas amostras por cistocentese e 63% menor na urina de 24 horas, com a IC confirmada por cistoscopia em fêmeas. O artigo é antigo (1996) e os próprios autores dizem que a redução de GAG não é específica da doença.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Os autores propõem a cistite idiopática felina como análogo natural da IC da mulher, com cistoscopia mostrando glomerulações nas fêmeas com IC.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1801"
+    },
+    {
+     "ponto": "O diagnóstico de IC combinou histórico de urinação frequente e dolorosa ou fora da caixa de areia, hematúria, exclusão de outras causas e glomerulações na cistoscopia; machos não foram submetidos à cistoscopia.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1801"
+    },
+    {
+     "ponto": "Na urina por cistocentese, a razão GAG/creatinina foi significativamente menor em gatos com IC (dados da Tabela 2, com p < 0,0001 para GAG).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "1802"
+    },
+    {
+     "ponto": "Na discussão, a razão GAG/creatinina foi 55% menor na cistocentese e 63% menor na urina de 24 horas em gatos com IC; a excreção diária total de GAG foi 67% menor.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "1802"
+    },
+    {
+     "ponto": "A proteína urinária também foi menor em gatos com IC: concentração 41% menor no texto da discussão.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1803"
+    },
+    {
+     "ponto": "Os autores admitem que a redução de GAG não é específica da IC: também ocorre em formadores recorrentes de cálculos e em lesão medular (citações de outros estudos).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1803"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que a IC felina foi proposta como modelo natural da IC humana, com diagnóstico por cistoscopia em fêmeas, como ponto de partida para discutir o padrão de referência no A1.",
+    "Citar para mostrar que a redução de GAG urinário é um achado inespecífico, o que limita seu uso isolado como biomarcador no A1.",
+    "Citar, na Q, o histórico do GAG urinário na IC felina como contexto do estudo de GAG de Panchaphanpong et al. (2011), se a banca perguntar sobre a origem dessa linha de pesquisa."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Mostrar o critério diagnóstico de IC usado no estudo, com cistoscopia apenas em fêmeas, para discutir a ausência de padrão-ouro no modelo de classe latente.",
+     "exemplo": "Citar que Buffington et al. (1996) usaram cistoscopia só nas fêmeas, o que levanta a questão do padrão de referência nos machos.",
+     "paginas_pdf": [
+      1
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Discutir que a redução de GAG urinário não é específica da IC, o que enfraquece seu uso como sinal isolado no diagnóstico.",
+     "exemplo": "Citar a ressalva de Buffington et al. (1996) de que a redução de GAG urinário também ocorre em outras condições, ao discutir biomarcadores no A1.",
+     "paginas_pdf": [
+      3
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Dar o contexto de que a IC felina é análoga à IC humana, com base em GAG urinário e cistoscopia.",
+     "exemplo": "Citar Buffington et al. (1996) para apresentar a IC felina como modelo natural da IC humana, com a ressalva de que o estudo é de 1996.",
+     "paginas_pdf": [
+      1,
+      2
+     ]
+    }
+   ],
+   "cuidados": [
+    "O estudo é de 1996: os métodos (cistocentese, cistoscopia só nas fêmeas, DMB) são antigos e não equivalem aos atuais.",
+    "Os números das Tabelas 1, 2 e 3 estão corrompidos na extração (OCR). Os valores citados aqui vêm do texto da discussão ou de leituras legíveis; conferir no PDF antes de usar qualquer número de tabela.",
+    "Os autores dizem que a redução de GAG 'is not specific to this disease', com exemplos em outras condições. Não atribuir a redução de GAG à IC sem essa ressalva.",
+    "A comparação com mulheres (Parsons e Hurst, 26% menor) é citação de outro estudo, não resultado deste artigo."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Porcentagem de redução da excreção proteica em 24 horas (o texto extraído está ilegível).",
+    "Tamanhos de amostra por subgrupo nas Tabelas 1 e 3 (ilegíveis); o texto diz 27 gatos normais e 24 com IC na cistocentese e 16 normais e 19 com IC na urina de 24 horas.",
+    "Valores de GAG e proteína por grupo na Tabela 3 (24 horas), ilegíveis na extração.",
+    "Valores de p exatos das comparações de proteína urinária, porque a leitura da Tabela 2 não é segura."
+   ],
+   "observacoes": "O texto recebido não tem seção de limitações escrita pelos autores. Números de página impressa: PDF p. 1 = 1801, PDF p. 2 = 1802, PDF p. 3 = 1803, PDF p. 4 = 1804 (só o cabeçalho e as referências). Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–4 do PDF = p. 1801–1804 do artigo (J Urol, v. 166, maio de 1996)",
+   "paginas_pdf": 4,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/buffington1996.pdf",
+   "autor": "Buffington et al.",
+   "ano": "1996"
+  },
+  {
+   "codigo": "N208",
+   "referencia_curta": "Clasper (1990)",
+   "titulo": "A case of interstitial cystitis and Hunner's ulcer in a domestic shorthaired cat",
+   "tipo_estudo": "Relato de caso clínico único (um gato com suspeita de cistite intersticial e úlcera de Hunner), com biópsia e tratamento com pentosana polissulfato",
+   "impressao": "O autor descreve um gato castrado de 8 anos com disúria e hematúria que não respondeu a antibióticos e acidificantes urinários, e cujo diagnóstico de cistite intersticial foi feito por biópsia da bexiga. O tratamento com pentosana polissulfato oral reduziu a frequência urinária e a noctúria, mas o caso não teve seguimento. É um relato de um único animal, sem valor de prevalência ou de eficácia.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Gato DSH castrado de 8 anos com disúria e hematúria, sem resposta a antibióticos e a acidificantes; já tinha recebido o diagnóstico de FUS e mudança de dieta (de ração seca para carne moída com arroz).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "158"
+    },
+    {
+     "ponto": "Urina com leucócitos e eritrócitos incontáveis, proteína de 2,5–4,0 g/l, cristais de estruvita em excesso e cultura sem crescimento bacteriano.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "159"
+    },
+    {
+     "ponto": "A histopatologia mostrou descamação epitelial focal, edema submucoso e vasculite com trombos de fibrina, sugestiva de doença autoimune semelhante à úlcera de Hunner humana.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "159"
+    },
+    {
+     "ponto": "Os autores afirmam que o diagnóstico só pode ser feito por biópsia da bexiga, o que limita a identificação do problema.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "159"
+    },
+    {
+     "ponto": "Tratamento sequencial: prednisolona, propantelina, lavagem com alume 2% e, depois, pentosana polissulfato oral (4 mg/kg a cada 12 horas); a noctúria caiu de mais de seis para três vezes por noite.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "159"
+    },
+    {
+     "ponto": "O autor propõe que gatos castrados de meia-idade devem ser a maioria dos casos, mas afirma que só mais casos documentados podem confirmar isso.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "159"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que, em 1990, a cistite intersticial felina só era confirmada por biópsia da bexiga, o que reforça a dificuldade de padrão-ouro no A1.",
+    "Citar como relato de caso que levantou a hipótese de maior frequência em gatos castrados de meia-idade, sem tratá-la como resultado.",
+    "Não usar como evidência de eficácia do tratamento: é um caso único, sem seguimento."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar que, historicamente, a cistite intersticial felina só era confirmada por biópsia, o que motiva a busca de um diagnóstico sem padrão-ouro.",
+     "exemplo": "Citar Clasper (1990) para registrar que o diagnóstico de cistite intersticial felina dependia de biópsia da bexiga, sem valor de prevalência.",
+     "paginas_pdf": [
+      2,
+      3
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Introdução",
+     "para_que": "Dar o histórico do reconhecimento da cistite intersticial como diagnóstico diferencial da cistite felina.",
+     "exemplo": "Citar Clasper (1990) como relato inicial de cistite intersticial com úlcera de Hunner em gato, com a ressalva de que é um caso único.",
+     "paginas_pdf": [
+      2
+     ]
+    }
+   ],
+   "cuidados": [
+    "É um relato de um único gato, de 1990, sem grupo controle, sem seguimento completo (o autor se mudou) e sem número de casos. Não generalizar.",
+    "O texto não diz o resultado de cultura antes da biópsia nem o motivo exato do diagnóstico de FUS.",
+    "Os nomes das referências aparecem só como números no texto (refs 1, 3, 7, 9), e a extração tem erros de OCR em algumas palavras. Conferir no PDF antes de citar.",
+    "A hipótese de gatos castrados de meia-idade é do autor, sem dados de apoio (p. 159)."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Se a pentosana polissulfato oral teve a mesma dose e resposta no caso (o texto diz que a primeira tentativa não foi seguida pelo dono).",
+    "Sensibilidade do diagnóstico por biópsia, porque o texto não traz dados.",
+    "Numeração de página: a extração mostra '1515' no topo da página 2, mas o rodapé traz 158-60; conferir no PDF.",
+    "Autoria das referências citadas (só pelo número no texto)."
+   ],
+   "observacoes": "Artigo de 1990 em New Zealand Veterinary Journal (vol. 38, n. 4, p. 158–160). A extração mostra o cabeçalho da página 2 com OCR incorreto ('1515'), mas o rodapé diz 158–60. Usar 158–160 do periódico. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–4 do PDF: p. 1 é a página de cabeçalho do editor; p. 2 = p. 158; p. 3 = p. 159; p. 4 = p. 160 do artigo (NZ Vet J, 1990, 38:4)",
+   "paginas_pdf": 4,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/clasper1990.pdf",
+   "autor": "Clasper",
+   "ano": "1990"
+  },
+  {
+   "codigo": "N209",
+   "referencia_curta": "Dorsch et al. (2016)",
+   "titulo": "Evaluation of meloxicam for the treatment of obstructive feline idiopathic cystitis",
+   "tipo_estudo": "Ensaio clínico prospectivo, randomizado, duplo-cego e controlado por placebo, com meloxicam oral (5 dias) em gatos machos com cistite idiopática felina obstrutiva",
+   "impressao": "Os autores randomizaram 37 gatos machos com cistite idiopática felina (FIC) obstrutiva para meloxicam (n = 18) ou placebo (n = 19), por 5 dias após a retirada da sonda. O meloxicam não reduziu a obstrução uretral recorrente (22,2% versus 26,3% na primeira semana; P = 1,000) nem acelerou a recuperação clínica. O artigo descreve bem o diagnóstico por exclusão da FIC, mas trata de tratamento e não tem valor para o diagnóstico do A1.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Os sinais de doença do trato urinário inferior (disúria, hematúria, polaquiúria, urinação inadequada) são parecidos, qualquer que seja a causa, e a FIC é a causa em 55–69% dos casos (dado citado de outros estudos).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "925"
+    },
+    {
+     "ponto": "O diagnóstico de FIC foi feito por exclusão: urolitíase, infecção e neoplasia afastadas com urinálise, cultura, radiografia, ultrassom, testes de FIV e FeLV, e tiroxina total em gatos com mais de 8 anos.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "926"
+    },
+    {
+     "ponto": "Dose de meloxicam: 0,1 mg/kg no dia 1 e 0,05 mg/kg de dia 2 a dia 5; cateter uretral retirado após 36–48 horas.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "927"
+    },
+    {
+     "ponto": "O grupo meloxicam tinha mais episódios prévios de FLUTD (cinco gatos com três ou mais episódios, contra nenhum no placebo; P = 0,046 para o segundo episódio), o que os autores apontam como possível fator de confusão.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "928"
+    },
+    {
+     "ponto": "Após 5 dias em casa, nenhum gato tinha comportamento geral ou apetite normais, e 5 do meloxicam e 7 do placebo ainda sentiam dor ao urinar (questionário dos tutores).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "930"
+    },
+    {
+     "ponto": "Limitação apontada: a dor não foi medida com escala padronizada.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "931"
+    }
+   ],
+   "como_usar": [
+    "Citar, na Q, que a FIC é diagnóstico por exclusão e que é a causa mais comum de FLUTD (55–69%), citando os autores do estudo como fonte do dado.",
+    "Citar, no A1, a ressalva de que os sinais do trato urinário inferior são iguais em todas as causas, o que dificulta o uso isolado da anamnese.",
+    "Citar, no A1, o diagnóstico por exclusão descrito (urinálise, cultura, radiografia e ultrassom) como referência de como a FIC era definida na prática clínica em 2006–2008."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Mostrar que os sinais clínicos da FLUTD são iguais em todas as causas, o que limita a anamnese isolada para diagnosticar FIC.",
+     "exemplo": "Citar Dorsch et al. (2016) para dizer que disúria, hematúria e polaquiúria aparecem em qualquer causa de doença do trato urinário inferior.",
+     "paginas_pdf": [
+      1
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Descrever o diagnóstico por exclusão da FIC usado na prática, como referência para o padrão de classificação do modelo.",
+     "exemplo": "Citar Dorsch et al. (2016) para o diagnóstico por exclusão de urolitíase, infecção e neoplasia, com urinálise, cultura, radiografia e ultrassom.",
+     "paginas_pdf": [
+      2
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Introdução",
+     "para_que": "Dar o dado de que a FIC é a causa de 55–69% dos casos de FLUTD, com a ressalva de que o dado vem de outros estudos citados pelos autores.",
+     "exemplo": "Citar a proporção de FLUTD causada por FIC, como apresentada em Dorsch et al. (2016), com a referência original a verificar.",
+     "paginas_pdf": [
+      1
+     ]
+    }
+   ],
+   "cuidados": [
+    "O estudo trata de tratamento com meloxicam, não de diagnóstico. Não usar os resultados de eficácia como argumento para o A1 ou o A3.",
+    "Todos os gatos eram machos e de um único centro (LMU Munique), de 2006 a 2008. Não generalizar para fêmeas nem para outros serviços.",
+    "O estudo foi financiado pela Boehringer Ingelheim, e o texto diz que o medicamento foi fornecido pelo fabricante. Os autores declaram não ter conflito de interesse; registrar isso ao citar.",
+    "Os números da Tabela 2 e da Tabela 4 estão com a formatação quebrada na extração. Os percentuais citados aqui são do texto; conferir as tabelas no PDF antes de citar valores por dia.",
+    "O texto diz 'Thirty-seven male cats' e 'initially 13 non-obstructive' (p. 926); usar sempre o total de 37 gatos obstrutivos."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Recorrência em 3 meses: o texto diz 33,3% (meloxicam) e 31,5% (placebo), mas a tabela de recorrência não está legível; conferir no PDF.",
+    "Valores de P das tabelas de dor e de comportamento após a alta (Tabela 6), ilegíveis na extração.",
+    "Nome do fabricante do meloxicam usado: o texto não informa.",
+    "Se o cálculo de poder do estudo foi feito: não aparece no texto recebido.",
+    "Não localizado no texto do PDF (conferir): Obstrução uretral recorrente na primeira semana, meloxicam versus placebo: 4/18 (22,2%) versus 5/19 (26,3%); P = 1,000",
+    "Não localizado no texto do PDF (conferir): Obstrução uretral recorrente na primeira semana: 4/18 (22,2%) com meloxicam versus 5/19 (26,3%) com placebo; a maioria ocorreu entre os dias 2 e 3, logo após a retirada da sonda."
+   ],
+   "observacoes": "O texto recebido traz o resumo na capa (PDF p. 1). Números de página impressa seguem o cabeçalho: PDF p. 1 = 925 até PDF p. 9 = 933. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–9 do PDF = p. 925–933 do artigo (J Feline Med Surg, v. 18, n. 11, 2016)",
+   "paginas_pdf": 9,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/dorsch-et-al-2016-evaluation-of-meloxicam-for-the-treatment-of-obstructive-feline-idiopathic-cystitis.pdf",
+   "autor": "Dorsch et al.",
+   "ano": "2016"
+  },
+  {
    "codigo": "N21",
    "como_usar": [
     "Estabelecer o paralelo translacional entre a cistite intersticial/síndrome da dor vesical humana (IC/BPS) e a cistite idiopática felina (FIC)/Síndrome de Pandora quanto ao desafio persistente do diagnóstico por exclusão.",
@@ -22313,6 +25570,1008 @@ window.DADOS_LEITURA_COMENTADA = {
    "ano": "2026"
   },
   {
+   "codigo": "N210",
+   "referencia_curta": "Hu et al. (2024)",
+   "titulo": "A novel approach for contactless heart rate monitoring from pet facial videos",
+   "tipo_estudo": "Estudo piloto de método: medição de frequência cardíaca sem contato (iPPG a partir de vídeo facial) em cães e gatos acordados, com ECG como referência",
+   "impressao": "Os autores testam se a FC de cães e gatos pode ser estimada por vídeo do rosto (iPPG) com o método POS e análise por CWT. Comparam com ECG em 6 cães e 5 gatos, sob luz natural e artificial e em três distâncias. Os erros absolutos médios ficam entre 2,33 e 3,33 BPM.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Estudo piloto com 6 cães e 5 gatos, já habituados ao ECG, gravados em 30, 60 e 90 cm sob luz natural e artificial.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Erro absoluto médio de FC: cães 2,94 BPM e gatos 3,33 BPM com luz natural; cães 2,94 BPM e gatos 2,33 BPM com luz artificial.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    },
+    {
+     "ponto": "Os autores usam o canal vermelho (R), por ter maior relação sinal-ruído na análise de FC.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "11"
+    },
+    {
+     "ponto": "Método POS (plane-orthogonal-to-skin) com janela de 32 quadros a 30 fps (1,6 s), segundo o texto.",
+     "pagina_pdf": 9
+    },
+    {
+     "ponto": "Nos cães (luz natural) R² 0,99 e viés de Bland-Altman de 1,28 BPM, com limites de concordância de −5,2 a 7,7 BPM.",
+     "pagina_pdf": 14,
+     "pagina_impressa": "14"
+    },
+    {
+     "ponto": "Nos gatos (luz natural) R² igual a 1 e viés de 0,40 BPM, com limites de −7,0 a 7,8 BPM.",
+     "pagina_pdf": 15,
+     "pagina_impressa": "15"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que, em pets, o ECG é o padrão de referência para FC e que a medição sem contato ainda está em fase piloto.",
+    "Citar como exemplo de método de FC sem contato, para comparar com a abordagem de ECG do A2, sem tratar como equivalente."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A2",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar que a FC de cães e gatos é medida por ECG e que métodos sem contato foram testados em amostra pequena.",
+     "exemplo": "Citar para mostrar que o ECG é o padrão de FC em pets e que o iPPG é uma alternativa piloto.",
+     "paginas_pdf": [
+      2,
+      3
+     ]
+    }
+   ],
+   "cuidados": [
+    "Estudo piloto com amostra muito pequena (6 cães e 5 gatos). Não generalizar para gatos com FIC.",
+    "Os animais estavam acordados. Os autores dizem que a precisão sob anestesia não foi confirmada.",
+    "Os animais já tinham participado de experimentos com ECG (p. 3), o que pode limitar a generalização.",
+    "Há conflito interno sobre a referência: a Metodologia fala em ECG, mas a Discussão diz 'contact pressure sensor' (p. 15). Conferir no PDF antes de citar a referência.",
+    "O texto não traz análise de variabilidade da frequência cardíaca (HRV). Só FC média.",
+    "O estudo não trata de gatos com doença do trato urinário inferior nem de FIC."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Qual foi exatamente a referência de FC usada na comparação: ECG (p. 10) ou sensor de pressão (p. 15).",
+    "Dados de HRV, ECG de intervalo RR ou qualquer medida de variabilidade não aparecem no texto recebido.",
+    "Não localizado no texto do PDF (conferir): Erro relativo médio citado: 1,89% (cães, luz natural), 2,40% (gatos, luz natural), 1,93% (cães, luz artificial) e 1,65% (gatos, luz artificial)."
+   ],
+   "observacoes": "Os valores por animal estão nas Tabelas 2 a 5 (p. 9, p. 11, p. 14 e p. 15). Não li as figuras como imagem. As referências do artigo foram omitidas no texto recebido, por isso as fontes abaixo vêm só do corpo do texto. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–17 do PDF = p. 1–17 do artigo (numeração de cabeçalho)",
+   "paginas_pdf": 18,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/fvets-11-1495109.pdf",
+   "autor": "Hu et al.",
+   "ano": "2024"
+  },
+  {
+   "codigo": "N211",
+   "referencia_curta": "Gerber et al. (2005)",
+   "titulo": "Evaluation of clinical signs and causes of lower urinary tract disease in European cats",
+   "tipo_estudo": "Estudo prospectivo de série de casos em clínica de referência: sinais clínicos e causas de doença do trato urinário inferior felino (DTUIF) em 77 gatos",
+   "impressao": "Os autores acompanharam 77 gatos com DTUIF atendidos em Zurique entre 2000 e 2002. A causa mais frequente foi a forma idiopática (57%), e 58% dos gatos tinham obstrução uretral. Os autores relatam que a taxa de obstrução foi maior que em estudos dos EUA, sem causa conhecida.",
+   "relevancia": "alta",
+   "pontos_principais": [
+    {
+     "ponto": "Anamnese com o tutor (dieta, manejo e alterações observadas) fazia parte da investigação, junto com exame clínico, urinálise, cultura, hematologia, bioquímica, radiografia, ultrassonografia e uretroscopia. Nem todos os exames foram feitos em todos os gatos.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "571"
+    },
+    {
+     "ponto": "Dos 77 gatos, 44 (57%) tiveram diagnóstico idiopático, 17 (22%) urólitos, 8 (10%) tampões uretrais, 6 (8%) infecção urinária e 2 (3%) ficaram sem diagnóstico definitivo.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "572"
+    },
+    {
+     "ponto": "Diagnóstico idiopático: feito quando nenhuma causa específica era identificada, após exclusão das outras causas.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "572"
+    },
+    {
+     "ponto": "Ultrassonografia do trato urinário foi feita em 42 dos 44 gatos idiopáticos.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "573"
+    },
+    {
+     "ponto": "Os autores dizem que os achados ultrassonográficos são inespecíficos e não foram caracterizados para o LUTD idiopático.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "575"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que o LUTD idiopático é diagnóstico de exclusão e que a anamnese com o tutor entrou na investigação sem padrão-ouro.",
+    "Citar no A3 para mostrar que a ultrassonografia do trato urinário tem achados inespecíficos no LUTD idiopático, o que motiva a classificação com anamnese.",
+    "Citar no A1 como comparação de frequências de causas e de obstrução com outros estudos, sempre com a ressalva de amostra de clínica de referência."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Mostrar que o diagnóstico de LUTD idiopático depende de exclusão de outras causas e que a ausência de padrão-ouro é uma limitação conhecida.",
+     "exemplo": "Citar para mostrar que o diagnóstico idiopático é feito por exclusão, com a lacuna de exames que os autores reconhecem.",
+     "paginas_pdf": [
+      2,
+      6
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Mostrar que a ultrassonografia do trato urinário é inespecífica no LUTD idiopático e não avalia a uretra distal.",
+     "exemplo": "Citar para justificar a necessidade de classificação com anamnese além da imagem.",
+     "paginas_pdf": [
+      5
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Introdução",
+     "para_que": "Situar o LUTD idiopático como forma frequente e pouco estudada na Europa.",
+     "exemplo": "Citar para situar o LUTD idiopático e a escassez de estudos europeus recentes.",
+     "paginas_pdf": [
+      1
+     ]
+    }
+   ],
+   "cuidados": [
+    "Estudo de clínica de referência. Os autores reconhecem que a amostra pode não representar gatos com DTUIF em geral (p. 575-576).",
+    "Diagnóstico idiopático é por exclusão. Tampões uretrais podem ter sido empurrados para a bexiga e perdidos (p. 575).",
+    "Ultrassonografia não avalia a uretra distal (p. 575).",
+    "Microhematúria pode ter sido causada pela coleta traumática de urina (p. 576).",
+    "Cálcio iônico não foi medido (p. 576).",
+    "Muitos gatos chegaram em emergência, com exames incompletos (p. 576).",
+    "Dados de 2000 a 2002 em Zurique. Não usar como prevalência atual nem extrapolar para o Brasil."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Detalhes da anamnese (escalas de dieta e de manejo) aparecem só em porcentagens; o questionário usado não está no texto recebido.",
+    "Número exato de gatos com ultrassonografia no grupo de urólitos não foi conferido nesta leitura (o texto traz 15 de 17 na p. 573).",
+    "Não localizado no texto do PDF (conferir): Cálcio total baixo em gatos obstruídos vs não obstruídos: 82% vs 46%",
+    "Não localizado no texto do PDF (conferir): Obstrução uretral em 45 de 77 gatos (58%); entre os idiopáticos, 24 (55%).",
+    "Não localizado no texto do PDF (conferir): Cálcio total sérico abaixo da faixa de referência em 82% dos gatos obstruídos e em 46% dos não obstruídos."
+   ],
+   "observacoes": "Cabeçalhos impressos: PDF p. 1 a 6 = p. 571 a 576 (confirmado pelo cabeçalho). A p. 7 do PDF (conclusões) não traz cabeçalho no texto recebido; o número 577 é inferido pela sequência. Os decimais do PDF aparecem com ponto médio (ex.: 1·010), mantidos como impressos. As Tabelas 1 e 2 estão no texto em formato desalinhado; os percentuais de sinais clínicos (Tabela 2) foram conferidos só no corpo do texto. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–7 do PDF = p. 571–577 do artigo",
+   "paginas_pdf": 7,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/gerber2005.pdf",
+   "autor": "Gerber et al.",
+   "ano": "2005"
+  },
+  {
+   "codigo": "N212",
+   "referencia_curta": "Gunn-Moore e Cameron (2004)",
+   "titulo": "A pilot study using synthetic feline facial pheromone for the management of feline idiopathic cystitis",
+   "tipo_estudo": "Ensaio piloto randomizado, duplo-cego, placebo-controlado, crossover, em gatos com cistite idiopática felina (FIC) recorrente, com intervenção ambiental (feromônio facial sintético)",
+   "impressao": "Os autores testaram um feromônio facial sintético (Feliway) no ambiente de gatos com FIC recorrente, em comparação com placebo. Dos 12 gatos recrutados, 9 completaram o estudo e 7 entraram na análise. Houve tendência a menos dias com sinais, sem diferença estatística, e o estudo é descrito pelos próprios autores como piloto.",
+   "relevancia": "alta",
+   "pontos_principais": [
+    {
+     "ponto": "Critério de diagnóstico de FIC: histórico de episódios de FLUTD, com exames que descartaram as outras causas (exame físico, urinálise e cultura, radiografia, contraste e/ou ultrassonografia).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "134"
+    },
+    {
+     "ponto": "Dos 12 gatos recrutados, 9 completaram o estudo; 3 saíram (1 por insuficiência renal aguda e eutanásia, 2 por mudanças pessoais dos tutores). Dois tutores perderam os diários, então 7 gatos entraram na análise.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "135"
+    },
+    {
+     "ponto": "Dias com sinais de cistite: FFP 30 (4.3±6.7 por gato) vs placebo 69 (9.9±19.1). Sem diferença estatística.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "135"
+    },
+    {
+     "ponto": "Pontuação clínica geral: FFP 1667 (238±476) vs placebo 2009 (287±425), também sem diferença estatística.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "135"
+    },
+    {
+     "ponto": "Cinco de 9 tutores (56%) acharam a saúde do gato melhor com FFP; 4 (44%) não notaram diferença; nenhum preferiu o placebo.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "135"
+    },
+    {
+     "ponto": "Poder da análise ≈0,5 com n=7, para diferença de pelo menos 1 DP.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "135"
+    },
+    {
+     "ponto": "Citação de outro estudo (Hague e Buffington, 2003): gatos com FIC mostram mais atividade de deslocamento quando estressados, como comer, beber, se lamber e urinar.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "136"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar o critério de diagnóstico de FIC por exclusão, com exames que descartam outras causas de FLUTD.",
+    "Citar para situar o FIC como semelhante à cistite intersticial humana e ligado ao estresse, sem tratar essa ligação como provada.",
+    "Citar, se o A1 usar a fração idiopática, a faixa de 55 a 69% de LUTD idiopático que os autores citam de outros estudos."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar o critério de diagnóstico de FIC usado na prática: histórico de sinais de FLUTD com exclusão de outras causas.",
+     "exemplo": "Citar para definir o FIC como diagnóstico de exclusão, com os exames citados pelos autores.",
+     "paginas_pdf": [
+      2
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Introdução",
+     "para_que": "Situar o FIC como a maioria dos casos de FLUTD e a hipótese de estresse e de semelhança com cistite intersticial humana.",
+     "exemplo": "Citar para introduzir o FIC e a hipótese de estresse, com a ressalva de que é hipótese.",
+     "paginas_pdf": [
+      1
+     ]
+    }
+   ],
+   "cuidados": [
+    "Ensaio piloto com 7 gatos na análise. O próprio texto diz que o estudo é preliminar e que o poder é ≈0,5.",
+    "Nenhuma diferença foi estatisticamente significativa. O texto fala em 'tendência' (p. 135). Não apresentar como efeito comprovado.",
+    "Desfechos são escalas visuais analógicas preenchidas pelos tutores, sem avaliação objetiva.",
+    "Dois diários foram perdidos, o que reduz os dados disponíveis.",
+    "Não é um estudo diagnóstico. Para o A1, serve como referência do critério clínico e do contexto de estresse, não como desempenho de classificação.",
+    "Declaração de financiamento: a bolsa de um dos autores é financiada pela Nestlé Purina. O feromônio é produto da Ceva Animal Health. O texto não diz que a pesquisa foi financiada pela indústria; conferir a declaração de conflito no PDF antes de citar.",
+    "Os autores falam em 'stress' como fator, o que é hipótese deles. Não tratar como causa comprovada."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Se o critério exato de exames para FIC era aplicado a todos os gatos (o texto usa 'and/or' para contraste e ultrassonografia).",
+    "Se os tutores sabiam qual era o tratamento durante o estudo: o texto diz duplo-cego, mas não descreve o processo de cegamento com os tutores."
+   ],
+   "observacoes": "Cabeçalhos impressos visíveis: PDF p. 1 = 133 (cabeçalho do periódico), p. 2 = 134, p. 3 = 135, p. 4 = 136. A p. 5 do PDF (fim da discussão) não traz número no texto recebido; 137 é inferido pela sequência. Os valores estão como impressos, com ponto decimal e sinal '±'. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–5 do PDF = p. 133–137 do artigo (137 inferido)",
+   "paginas_pdf": 6,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/gunn-moore-cameron-2004-a-pilot-study-using-synthetic-feline-facial-pheromone-for-the-management-of-feline-idiopathic.pdf",
+   "autor": "Gunn-Moore e Cameron",
+   "ano": "2004"
+  },
+  {
+   "codigo": "N213",
+   "referencia_curta": "Holden et al. (2014)",
+   "titulo": "Evaluation of facial expression in acute pain in cats",
+   "tipo_estudo": "Estudo de desenvolvimento de ferramenta: análise de distâncias faciais em fotos 2D de gatos com e sem dor aguda, com teste de observadores e revisão por especialistas",
+   "impressao": "Os autores propõem uma escala facial para dor aguda em gatos, baseada em distâncias entre pontos anatômicos de fotos 2D. Os observadores tiveram dificuldade em identificar a dor só pela imagem. A combinação de distâncias de boca e orelha classificou corretamente 98% dos casos, mas os próprios autores pedem mais testes antes de uso clínico.",
+   "relevancia": "baixa",
+   "pontos_principais": [
+    {
+     "ponto": "Objetivo: diferenciar gatos sem dor de gatos com dor aguda a partir de fotos frontais 2D, usando 78 pontos anatômicos e 80 distâncias.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "615"
+    },
+    {
+     "ponto": "Dos 68 observadores, apenas 13% conseguiram classificar mais de 80% dos gatos com dor.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "615"
+    },
+    {
+     "ponto": "Análise das distâncias: seis fatores significativos; a combinação de distâncias padronizadas de boca e orelha classificou corretamente 98% (no resumo).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "615"
+    },
+    {
+     "ponto": "No corpo do texto, boca padronizada classificou 81% e orelha padronizada 95%.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "618"
+    },
+    {
+     "ponto": "Grupos: 59 imagens de gatos sem dor (controles) e 28 gatos com dor, com NRS de 1 ou mais; NRS médio 3 (faixa 1 a 9).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "617"
+    },
+    {
+     "ponto": "Acerto dos observadores por imagem: de 18% a 94%; correlação de Pearson com NRS de 0,214, descrita como fraca.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "617"
+    },
+    {
+     "ponto": "Os olhos foram retirados da escala por causa do efeito de opioides e sedativos sobre a forma dos olhos.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "618"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que reconhecer dor em gatos é difícil e pode ser um motivo de tratamento inadequado, com a ressalva de que a escala não é validada.",
+    "Citar, se a Q precisar de contexto sobre avaliação de dor em gatos, que os autores dizem que mais testes são necessários antes de uso clínico."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar que avaliação de dor em gatos ainda é difícil e que as escalas faciais estão em fase inicial.",
+     "exemplo": "Citar para mostrar a dificuldade de reconhecer dor em gatos e o estágio inicial das escalas faciais.",
+     "paginas_pdf": [
+      1,
+      5
+     ]
+    }
+   ],
+   "cuidados": [
+    "Não é estudo de FIC nem de trato urinário. Use só como contexto de dor em gatos, não como base para o diagnóstico de FIC no A1 ou A3.",
+    "O próprio texto diz que a escala é uma primeira investigação e que precisa de teste de validade, confiabilidade e responsividade (p. 615, 620).",
+    "Os gatos com dor foram recrutados em clínicas e hospitais, com causas variadas e analgesia em 11 de 28 (p. 617). Isso pode confundir a comparação.",
+    "As fotos foram tiradas por várias pessoas, sem padronização de qualidade (p. 619).",
+    "O grupo sem dor não é o mesmo gato antes e depois da dor. Os autores reconhecem essa limitação (p. 619).",
+    "Conflito de interesses: a agradecimento cita apoio financeiro da Zoetis (p. 620), mas a declaração de conflito diz que nenhum autor tem relação que possa enviesar o conteúdo. Vale notar ao citar."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Número de imagens sem dor: o texto dá 59 (p. 616), 51 para o grupo dos especialistas (p. 618) e 87 no total. Conferir no PDF.",
+    "Se a acurácia de 98% veio de validação cruzada ou dos mesmos dados usados para escolher as distâncias. O texto não deixa claro.",
+    "Número de pares usados para o Pearson de 0,214 (16 imagens ou 68 observadores)."
+   ],
+   "observacoes": "Cabeçalhos impressos: PDF p. 1 = 615, p. 2 = 616, p. 3 = 617, p. 4 = 618, p. 5 = 619, p. 6 = 620. Os valores de acerto estão como impressos, com ponto médio (ex.: 39·7) em tabela. A Tabela 1 foi lida em formato de texto desalinhado, com o acerto por imagem na p. 617. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–6 do PDF = p. 615–620 do artigo",
+   "paginas_pdf": 7,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/holden2014.pdf",
+   "autor": "Holden et al.",
+   "ano": "2014"
+  },
+  {
+   "codigo": "N214",
+   "referencia_curta": "Kruger et al. (1991)",
+   "titulo": "Clinical evaluation of cats with lower urinary tract disease",
+   "tipo_estudo": "Estudo prospectivo com comparação a controles clinicamente normais: causas de doença do trato urinário inferior felino (LUTD) em 141 gatos, com sorologia para BHV-4 (herpesvírus bovino 4)",
+   "impressao": "Os autores avaliaram 141 gatos com hematúria, disúria ou obstrução uretral, com exames da época, e compararam com 26 controles. Foi possível dar um diagnóstico específico em 45% dos casos, e em 55% não se identificou causa. A sorologia para BHV-4 foi positiva em 31% dos gatos com LUTD e 23% dos controles, sem diferença significativa.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Diagnóstico específico em 64 de 141 gatos (45%); causa não identificada em 77 de 141 (55%).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "213"
+    },
+    {
+     "ponto": "Os gatos foram reclassificados retrospectivamente em seis grupos: idiopático não obstrutivo (62), tampão uretral (30), idiopático obstrutivo (15), urolitíase (30), urolitíase com ITU (2) e ITU (2).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "212"
+    },
+    {
+     "ponto": "Causas específicas: tampão uretral 21% (30/141), urólitos 21% (30/141), ITU isolada e urólito com ITU, cada uma abaixo de 2%.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "211"
+    },
+    {
+     "ponto": "Anticorpos BHV-4 por IFA: 31% (44/141) dos gatos com LUTD e 23% (6/26) dos controles, sem diferença significativa.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "214"
+    },
+    {
+     "ponto": "Anticorpos BHV-4 neutralizantes não foram detectados em nenhuma amostra, nem de gatos com LUTD nem de controles.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "214"
+    },
+    {
+     "ponto": "Positividade para BHV-4 foi maior em machos que em fêmeas (36%, 40/110, contra 18%, 10/57; P<0,02). Os autores não encontraram a causa dessa diferença.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "214"
+    },
+    {
+     "ponto": "Citação de estudos anteriores (ref. 2, 9-11): não conseguiram confirmar papel etiológico do BHV-4 em LUTD natural.",
+     "pagina_pdf": 1
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que, nos anos 1980, mais da metade dos gatos com LUTD não tinha causa identificada mesmo com exames completos para a época.",
+    "Citar como exemplo histórico de hipótese viral sem associação comprovada, para mostrar por que a exclusão de causas não é suficiente sem medidas diretas."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Mostrar que, em uma série de 141 gatos, mais da metade dos casos de LUTD ficou sem causa específica, o que reforça o diagnóstico por exclusão.",
+     "exemplo": "Citar para mostrar a proporção de casos sem causa específica em uma série clássica.",
+     "paginas_pdf": [
+      4
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Situar o LUTD como condição heterogênea e as hipóteses virais como não confirmadas.",
+     "exemplo": "Citar para mostrar que a etiologia do LUTD idiopático era incerta e que a hipótese viral não foi confirmada.",
+     "paginas_pdf": [
+      1,
+      4
+     ]
+    }
+   ],
+   "cuidados": [
+    "Estudo de 1982 a 1985, com exames da época. Os valores de diagnóstico não são comparáveis com os métodos atuais, como a ultrassonografia.",
+    "Os grupos foram reclassificados retrospectivamente depois da coleta (p. 212). Isso pode enviesar a distribuição das causas.",
+    "A idade dos gatos com LUTD (média 56,6 meses) é bem maior que a dos controles (média 28,3 meses) (p. 212). A comparação de sorologia pode ser afetada por isso.",
+    "Os controles eram gatos de vacinação ou castração, não gatos saudáveis de população geral (p. 212).",
+    "A hipótese viral não foi confirmada: não houve isolamento viral, e o próprio estudo não encontrou associação de BHV-4 com diagnóstico ou sinais. Não usar como causa.",
+    "Sorologia com amostra única, não pareada. Os autores dizem que isso pode explicar a falta de associação (p. 215).",
+    "Não é estudo de FIC. A amostra inclui gatos com obstrução e urólitos, que hoje são classificados à parte."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Se o estudo usou ultrassonografia: a seção de métodos não cita ultrassom no texto recebido. Conferir no PDF antes de afirmar.",
+    "Se os controles foram pareados por idade ou sexo: o texto informa idade média, mas não diz que houve pareamento."
+   ],
+   "observacoes": "Cabeçalhos impressos: PDF p. 1 = 211, p. 2 = 212, p. 3 = 213, p. 4 = 214, p. 5 = 215 (confirmado pelo cabeçalho do periódico JAVMA, vol. 199, n. 2, 1991). Os valores aparecem com OCR ruim em partes do texto (ex.: 'oj' por 'of'); as citações foram copiadas de trechos limpos. Tabelas 1 a 3 estão em texto desalinhado; os valores de resumo foram conferidos no corpo do texto. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–5 do PDF = p. 211–215 do artigo",
+   "paginas_pdf": 6,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/javma-javma.1991.199.02.211.pdf",
+   "autor": "Kruger et al.",
+   "ano": "1991"
+  },
+  {
+   "codigo": "N215",
+   "referencia_curta": "Buffington et al. (1997)",
+   "titulo": "Clinical evaluation of cats with nonobstructive urinary tract diseases",
+   "tipo_estudo": "Série de casos prospectiva em hospital universitário: causas de sinais de doença não obstrutiva da bexiga e da uretra em 109 gatos, com anamnese estruturada, dieta e exames de imagem",
+   "impressao": "Os autores avaliaram 109 gatos com estrangúria, hematúria, polaquiúria ou urinação fora da caixa, sem obstrução uretral. Cistite idiopática foi o diagnóstico em 70 gatos (64% dos casos não obstrutivos). Entre eles, 59% comiam ração seca exclusivamente, contra 19% na população geral de gatos.",
+   "relevancia": "alta",
+   "pontos_principais": [
+    {
+     "ponto": "Desenho: série de casos prospectiva com 109 gatos atendidos no serviço de urologia do Ohio State University entre 1993 e 1995, com sinais não obstrutivos de trato urinário inferior.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "46"
+    },
+    {
+     "ponto": "Anamnese por entrevista estruturada, feita por um dos autores: idade do início, episódios no último ano, vocalização ao urinar (como sinal de dor), hematúria, estrangúria, mudança de frequência, urinação fora da caixa e dieta (marca e tipo de alimento).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "47"
+    },
+    {
+     "ponto": "Diagnóstico final: cálculos em 16, defeito anatômico em 12, infecção em 1, neoplasia em 2, 10 presumidos comportamentais e 70 cistite idiopática (64% dos casos não obstrutivos).",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "Sinais relatados pelos tutores nos 70 gatos: urinação fora da caixa em 65 (93%), estrangúria em 49 (70%), polaquiúria em 55 (79%) e hematúria em 43 (61%).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "48"
+    },
+    {
+     "ponto": "Hematúria microscópica em 46% (32 de 70), piúria em 3% e cristalúria em 25%. O único cristal observado foi estruvita.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "48"
+    },
+    {
+     "ponto": "Em 14 dos 70 gatos, a urinálise foi normal e não havia hematúria, estrangúria nem polaquiúria; o diagnóstico só foi possível por radiografia ou cistoscopia, que evitaram classificá-los como comportamentais.",
+     "pagina_pdf": 3
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que a dieta de ração seca exclusiva foi mais comum em gatos com cistite idiopática que na população geral, com a ressalva de associação, não causa.",
+    "Citar para mostrar que, em alguns gatos, a radiografia de contraste ou a cistoscopia foram necessárias para separar cistite idiopática de distúrbio comportamental.",
+    "Citar para mostrar que a cistite idiopática foi o diagnóstico mais comum entre os sinais não obstrutivos nesse serviço."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Mostrar a associação entre dieta seca exclusiva e cistite idiopática, e que a anamnese estruturada coletou dieta e sinais.",
+     "exemplo": "Citar para justificar a inclusão de dieta seca na anamnese, como associação e não causa.",
+     "paginas_pdf": [
+      1,
+      3
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Mostrar que a radiografia de contraste e a cistoscopia separavam cistite idiopática de distúrbio comportamental em alguns gatos, o que reforça o exame de imagem como padrão de comparação.",
+     "exemplo": "Citar para justificar que a imagem da bexiga foi o critério para classificar o LUTD idiopático nesta série.",
+     "paginas_pdf": [
+      1,
+      4
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar que a cistite idiopática é o diagnóstico mais comum entre os sinais não obstrutivos e que o diagnóstico depende de exame de imagem.",
+     "exemplo": "Citar para situar a cistite idiopática como causa mais comum de sinais não obstrutivos em um serviço de urologia.",
+     "paginas_pdf": [
+      3
+     ]
+    }
+   ],
+   "cuidados": [
+    "Cistite idiopática, nesta série, exigia alteração radiográfica ou cistoscópica além do histórico. Isso torna a classificação dependente do exame de imagem (p. 47). Vale para o A1 e o A3.",
+    "A associação com dieta seca é observacional. Os autores dizem que o papel da dieta precisa de mais estudo (p. 48).",
+    "A coleta de dieta foi por entrevista feita por um só autor, sem padronização de marca ou tipo (p. 47). Há risco de viés de memória e de classificação.",
+    "Só um serviço de urologia em hospital universitário, com casos encaminhados. Os autores dizem que não se deve extrapolar as porcentagens (p. 49).",
+    "Cistoscopia foi feita só em fêmeas, porque é rara em machos (p. 49). Os dados de machos dependem de radiografia.",
+    "Os 10 gatos classificados como comportamentais foram presumidos, sem outro teste (p. 47).",
+    "Os dados são de 1993 a 1995, antes das mudanças nas dietas que os autores citam (p. 48-49). Não usar como prevalência atual."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "A página 50 não aparece no texto recebido. A referência indica 46 a 50, mas o texto só tem 46 a 49.",
+    "Por que a hematúria microscópica foi menor que em Kruger et al. (1991): os autores dizem que as causas são desconhecidas e sugerem diferenças de amostra ou de critério de seleção (p. 49).",
+    "Número exato de machos com cistoscopia flexível: o texto diz que a técnica foi usada em alguns machos, sem contagem.",
+    "Não localizado no texto do PDF (conferir): Piúria em cistite idiopática: 3%",
+    "Não localizado no texto do PDF (conferir): Cistite idiopática foi associada a dieta de ração seca exclusiva: 41 de 70 (59%) contra 19% da população geral (P<0,0001).",
+    "Número(s) 0,0001 no campo 'analise' não localizado(s) no texto do PDF."
+   ],
+   "observacoes": "Cabeçalhos impressos: PDF p. 1 = 46, p. 2 = 47, p. 3 = 48 (confirmados). PDF p. 4 = 49 (inferido: não há cabeçalho no texto, mas a sequência continua). Parte do texto tem OCR ruim (ex.: 'pollakiurfa', 'igus'). As citações foram copiadas só de trechos limpos. Tabelas 1 a 3 estão em texto desalinhado; os percentuais foram conferidos no corpo do texto. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–4 do PDF = p. 46–49 do artigo (p. 49 inferido)",
+   "paginas_pdf": 5,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/javma-javma.1997.210.01.46.pdf",
+   "autor": "Buffington et al.",
+   "ano": "1997"
+  },
+  {
+   "codigo": "N216",
+   "referencia_curta": "Chew et al. (1998)",
+   "titulo": "Amitriptyline treatment for severe recurrent idiopathic cystitis in cats",
+   "tipo_estudo": "Estudo prospectivo de intervenção sem grupo placebo, com 15 gatos com cistite idiopática recorrente grave (série de casos com avaliações aos 6 e 12 meses)",
+   "impressao": "Estudo antigo (JAVMA, 1998) que testou amitriptilina oral em gatos com cistite idiopática recorrente que tinham falhado em outros tratamentos. Em 9 de 15 gatos os sinais desapareceram após 12 meses, mas as lesões cistoscópicas persistiram e não houve grupo controle. Os próprios autores não recomendam o uso no primeiro episódio.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Estudo prospectivo sem grupo placebo com 15 gatos com cistite idiopática recorrente grave que tinham falhado em outros tratamentos; amitriptilina 10 mg por via oral a cada 24 horas, à noite, por 12 meses ou até recidiva.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1282"
+    },
+    {
+     "ponto": "Resposta: 11 de 15 gatos sem sinais de doença do trato urinário inferior (LUT) aos 6 meses e 9 de 15 sem sinais aos 12 meses.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1282"
+    },
+    {
+     "ponto": "Falhas: 4 gatos não responderam, com falha aos 1, 1, 4 e 5 meses; 2 respondedores falharam após 7 meses de tratamento.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "1283"
+    },
+    {
+     "ponto": "Cistoscopia: alterações cistoscópicas persistiram em todos os gatos nas avaliações de 6 e 12 meses, mesmo com melhora clínica.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1282"
+    },
+    {
+     "ponto": "Efeitos adversos observados durante o tratamento: sonolência, ganho de peso, redução do cuidado com a pelagem e cálculos císticos transitórios em alguns gatos (4 gatos nos primeiros 6 meses).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1282"
+    },
+    {
+     "ponto": "Gatos de pelo longo: 1 de 9 respondedores aos 12 meses era de pelo longo, contra 4 de 6 não respondedores; a diferença de pelagem foi significativa, mas a gravidade inicial não diferiu.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "1283"
+    },
+    {
+     "ponto": "Hipótese dos autores (não testada no estudo): a amitriptilina pode agir sobre mastócitos da bexiga e ter efeito analgésico, o que explicaria parte do benefício.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1284"
+    }
+   ],
+   "como_usar": [
+    "Citar para descrever o tratamento da cistite idiopática recorrente felina com amitriptilina, ressaltando que o estudo não tem grupo placebo.",
+    "Citar para mostrar que sinais clínicos e lesões cistoscópicas podem não coincidir."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar que o tratamento da cistite idiopática felina recorrente tem poucos estudos controlados.",
+     "exemplo": "Citar para: amitriptilina testada em 15 gatos, sem placebo, com resultado em 9 de 15.",
+     "paginas_pdf": [
+      1,
+      4
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Comparar a persistência de lesões cistoscópicas sem sinais clínicos com possíveis achados de imagem da bexiga.",
+     "exemplo": "Citar para: lesões cistoscópicas persistiram em todos os gatos, mesmo sem sinais clínicos em muitos deles.",
+     "paginas_pdf": [
+      1,
+      3
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Mostrar um exemplo de desfecho baseado em sinais relatados pelo dono, urinálise e cistoscopia, combinados em escore de gravidade, sem padrão-ouro.",
+     "exemplo": "Citar para: desfecho construído com questionário do dono, urinálise e cistoscopia, com escores de gravidade.",
+     "paginas_pdf": [
+      1,
+      2
+     ]
+    }
+   ],
+   "cuidados": [
+    "Estudo de 1998, com 15 gatos e sem placebo; não tratar o resultado como evidência de eficácia.",
+    "Os próprios autores não recomendam a amitriptilina para o primeiro episódio e pedem um estudo controlado por placebo (p. 4 do PDF).",
+    "As comparações com humanos (cerca de 50% e 67% de resposta) são citações de outros estudos, não dados deste estudo.",
+    "A 'ausência de sinais' é relatada pelo dono; não houve confirmação objetiva dos sinais.",
+    "O texto recebido veio de OCR de duas colunas com palavras grudadas; conferir números e citações no PDF original antes de usar."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Ordem dos grupos nos valores de idade (5,6 ± 3,3 vs 3,3 ± 1,4 anos): o texto não deixa claro se o primeiro valor é dos respondedores ou dos não respondedores.",
+    "Critérios de inclusão e de exclusão: o texto diz que foram usados critérios padrão, sem detalhar.",
+    "Concentrações sanguíneas de amitriptilina e de nortriptilina não foram medidas (dito pelos autores)."
+   ],
+   "observacoes": "Texto OCR com erros de coluna; valores transcritos com ponto decimal, como no original recebido. Referências omitidas no texto recebido. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–3 do PDF = p. 1282–1284 do artigo; p. 4 do PDF não tem número impresso no texto recebido (discussão final e referências).",
+   "paginas_pdf": 5,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/javma-javma.1998.213.09.1282.pdf",
+   "autor": "Chew et al.",
+   "ano": "1998"
+  },
+  {
+   "codigo": "N217",
+   "referencia_curta": "Markwell et al. (1999)",
+   "titulo": "Clinical evaluation of commercially available urinary acidification diets in idiopathic cystitis in cats",
+   "tipo_estudo": "Ensaio prospectivo não randomizado, com 54 gatos com cistite idiopática, comparando a forma em lata e a forma seca de uma dieta acidificante comercial por até 12 meses",
+   "impressao": "Estudo de 1999 (JAVMA) que comparou a dieta acidificante em lata com a versão seca em gatos com cistite idiopática. Em 12 meses, a recorrência de sinais foi menor no grupo da lata (11% contra 39%), com a ressalva de que a alocação não foi randomizada e o resultado significativo depende de um gato. Os autores dizem que não havia estudos controlados de dieta para essa doença.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Recorrência de sinais de DTUI em 12 meses: 2 de 18 gatos na lata contra 11 de 28 na seca (o texto dá 11% contra 39%).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "363"
+    },
+    {
+     "ponto": "Estatística: qui-quadrado com correção de Yates, P < 0.05; após excluir um gato com infecção urinária bacteriana, o valor passou a P = 0.11.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "362"
+    },
+    {
+     "ponto": "Urina: densidade urinária significativamente menor no grupo da lata; pH sem diferença entre os grupos e sem mudança em relação ao início.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "363"
+    },
+    {
+     "ponto": "Peso corporal: sem mudança significativa em nenhum dos grupos durante o estudo.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "363"
+    },
+    {
+     "ponto": "Hipótese dos autores: o benefício pode ter vindo da densidade urinária ou do volume urinário, que não foi medido; o mecanismo não foi determinado.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "364"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que a dieta acidificante testada em gatos com cistite idiopática foi comparada com outra forma da mesma dieta, sem grupo sem tratamento.",
+    "Citar para justificar que o desfecho de recorrência de sinais, sem diagnóstico objetivo, é usado na literatura sobre cistite idiopática."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar que os estudos controlados de dieta para cistite idiopática felina são escassos.",
+     "exemplo": "Citar para: os autores afirmam que estudos controlados de dieta em cistite idiopática não tinham sido feitos.",
+     "paginas_pdf": [
+      1
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Discutir como a recorrência de sinais foi usada como desfecho em um ensaio sem diagnóstico confirmatório, e como a história clínica sustentou o diagnóstico de exclusão.",
+     "exemplo": "Citar para: critérios de diagnóstico baseados em histórico, urinálise e radiografia ou cistoscopia, com ausência de outra causa.",
+     "paginas_pdf": [
+      1,
+      2
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Citar a relação entre dieta, densidade urinária e recorrência como pano de fundo para desfechos de imagem da bexiga.",
+     "exemplo": "Citar para: a recorrência de sinais variou com a dieta, mas os autores não mediram imagem da bexiga.",
+     "paginas_pdf": [
+      3,
+      4
+     ]
+    }
+   ],
+   "cuidados": [
+    "Não randomizado: donos e gatos escolheram a dieta, o que pode ter influenciado o resultado (p. 362).",
+    "O resultado significativo depende de um gato com infecção urinária bacteriana; sem ele, P = 0.11 (p. 362).",
+    "Financiado pelo Waltham Centre for Pet Nutrition; as dietas são da linha Waltham Veterinary, fabricadas por Waltham USA Inc (p. 361 e 364). Declarar esse vínculo ao citar.",
+    "A recorrência foi relatada pelos donos; a maior parte dos gatos com recorrência não foi reavaliada (p. 361 e 363).",
+    "Estudo de 1999 com dieta comercial específica; não extrapolar para outras dietas acidificantes sem cautela.",
+    "O texto recebido veio de OCR de duas colunas com palavras grudadas; conferir números e tabela no PDF original antes de usar."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Mapeamento das colunas da Tabela 1 às visitas: o OCR mostra 5 valores por linha e apenas os números de visita 2, 3, 4 e 5.",
+    "Percentual de recorrência da lata: o OCR traz '1i%'; foi lido como 11%, que bate com 2 de 18, mas conferir no PDF.",
+    "Teste de significância da densidade urinária entre grupos em cada visita: o texto diz que houve diferença, mas a leitura por visita depende da tabela, que não ficou legível.",
+    "Não localizado no texto do PDF (conferir): Gatos que completaram 12 meses sem sinais: 89% na lata contra 61% na seca",
+    "Não localizado no texto do PDF (conferir): Ensaio prospectivo não randomizado com 54 gatos com cistite idiopática; 24 receberam a dieta em lata e 30 a dieta seca, com reavaliações em 2 e 16 semanas e em 6 e 12 meses.",
+    "Não localizado no texto do PDF (conferir): Adesão: 89% dos gatos da lata completaram os 12 meses sem sinais, contra 61% dos gatos da dieta seca."
+   ],
+   "observacoes": "Texto OCR com erros de coluna; valores transcritos como no original, com ponto decimal. Referências omitidas no texto recebido. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–4 do PDF = p. 361–364 do artigo; p. 5 do PDF (referências omitidas) sem número impresso.",
+   "paginas_pdf": 5,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/javma-javma.1999.214.03.361.pdf",
+   "autor": "Markwell et al.",
+   "ano": "1999"
+  },
+  {
+   "codigo": "N218",
+   "referencia_curta": "Lund et al. (1999)",
+   "titulo": "Health status and population characteristics of dogs and cats examined at private veterinary practices in the US",
+   "tipo_estudo": "Estudo transversal descritivo com dados eletrônicos de prontuários de 52 clínicas veterinárias privadas dos EUA, em 1995 (sem grupo controle e sem testes de hipótese)",
+   "impressao": "Estudo de 1999 (JAVMA) com 31.484 cães e 15.226 gatos examinados em clínicas privadas dos EUA, que estima a frequência dos diagnósticos mais comuns. Cistite e síndrome urológica felina aparecem com 1,5% cada, mas os próprios autores reconhecem que não há definição de caso e que a subnotificação é provável. Serve como dado de contexto, não como prevalência de FIC.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Estudo transversal com 31.484 cães e 15.226 gatos examinados em 52 clínicas privadas, em 4 períodos de um mês não consecutivos de 1995; dados de prontuários coletados por sistema de gestão de clínica.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1336"
+    },
+    {
+     "ponto": "Financiamento: a pesquisa recebeu verba do Hill's Pet Nutrition, e um dos autores tinha vínculo com a empresa.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1336"
+    },
+    {
+     "ponto": "Cistite e síndrome urológica felina aparecem com prevalência de 1.5% cada (IC 1.3-1.7) entre os gatos com pelo menos um código de diagnóstico.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "1339"
+    },
+    {
+     "ponto": "Perfil dos gatos: mediana de idade de 4.3 anos; 65.3% de gatos sem raça definida de pelo curto; 40% de machos castrados e 37.5% de fêmeas castradas (entre os 15.205 com sexo informado).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1338"
+    },
+    {
+     "ponto": "Dieta: para 54% dos gatos a dieta principal era seca popular; 11.4% recebiam lata popular.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1338"
+    },
+    {
+     "ponto": "Gatos considerados saudáveis: cerca de 10% no texto e 9.5% na tabela de prevalência.",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "Subnotificação: apenas 36% dos registros únicos tinham pelo menos um código de diagnóstico; os autores dizem que esse número superestima a subnotificação.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "1339"
+    },
+    {
+     "ponto": "Doenças que exigiam exames diagnósticos extensos ou caros foram subnotificadas; as que podiam ser detectadas só pelo exame físico foram as mais bem registradas.",
+     "pagina_pdf": 5
+    }
+   ],
+   "como_usar": [
+    "Citar para dar a frequência de cistite e síndrome urológica felina em clínicas gerais dos EUA em 1995, como contexto e com a ressalva de subnotificação.",
+    "Citar para apoiar que diagnósticos que exigem exame caro tendem a ser subnotificados em dados de prontuário."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Introdução",
+     "para_que": "Dar a magnitude da cistite e da síndrome urológica felina na clínica geral.",
+     "exemplo": "Citar para: cistite e síndrome urológica felina somam cerca de 1,5% dos gatos com diagnóstico codificado (com a ressalva de subnotificação).",
+     "paginas_pdf": [
+      4
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Discutir a subnotificação de diagnósticos que exigem exame caro, o que pesa num modelo sem padrão-ouro.",
+     "exemplo": "Citar para: diagnósticos que exigiam exames caros foram subnotificados em dados de prontuário.",
+     "paginas_pdf": [
+      5
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Dar contexto de frequência de problemas urinários em gatos atendidos, sem usar esse número como prevalência de FIC.",
+     "exemplo": "Citar para: os dados vêm de clínicas autosselecionadas e não representam a população de gatos dos EUA.",
+     "paginas_pdf": [
+      4
+     ]
+    }
+   ],
+   "cuidados": [
+    "Os números são de gatos atendidos com código de diagnóstico, não prevalência populacional; não usar como prevalência de FIC.",
+    "Não há definição de caso para cistite nem para síndrome urológica; o código era escolhido livremente pelo veterinário (p. 5).",
+    "Clínicas autosselecionadas, que representam cerca de 3.5% das clínicas que usam esse sistema de gestão; os autores dizem que não dá para avaliar a representatividade (p. 4).",
+    "Financiado pelo Hill's Pet Nutrition, com autor vinculado à empresa (p. 1). Declarar ao citar.",
+    "Dados de 1995, com sistema de gestão específico; a comparação com outras fontes é difícil segundo os autores (p. 4).",
+    "O texto recebido veio de OCR de duas colunas com palavras grudadas e tabelas embaralhadas; conferir os valores de prevalência no PDF original antes de usar."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Se o código 'cystitis' inclui gatos com cistite idiopática: o texto não define casos, então não dá para saber.",
+    "Diferença entre 'cerca de 10%' de gatos saudáveis (texto, p. 3) e 9.5% (tabela, p. 4): os valores não batem exatamente e o texto diz 'about'.",
+    "Percentual de lata popular: o OCR traz '1l.4%'; lido como 11.4%, conferir no PDF.",
+    "Página impressa da p. 5 do PDF: não aparece no texto recebido."
+   ],
+   "observacoes": "Texto OCR com erros de coluna; tabelas 1 e 2 lidas por coluna. Valores de prevalência com intervalos de confiança como no original (ponto decimal). Referências omitidas no texto recebido. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–4 do PDF = p. 1336–1339 do artigo; p. 5 do PDF = p. 1340–1341 (sem número impresso visível); referências omitidas.",
+   "paginas_pdf": 6,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/javma-javma.1999.214.09.1336.pdf",
+   "autor": "Lund et al.",
+   "ano": "1999"
+  },
+  {
+   "codigo": "N219",
+   "referencia_curta": "Lekcharoensuk et al. (2001)",
+   "titulo": "Epidemiologic study of risk factors for lower urinary tract diseases in cats",
+   "tipo_estudo": "Estudo caso-controle retrospectivo com registros de hospitais-escola veterinários da América do Norte (Purdue Veterinary Medical Database, 1980 a 1997), comparando gatos com e sem doença do trato urinário inferior",
+   "impressao": "Estudo de 2001 (JAVMA) com 22.908 gatos com doença do trato urinário inferior (DTUI) e 263.168 sem, que estima morbidade proporcional e fatores de risco por tipo de causa. Machos castrados, gatos de 4 a 7 anos, gatos com peso alto e alguns grupos de raça aparecem com maior risco, e 63% dos casos foram classificados como idiopáticos (diagnóstico de exclusão). Como o desenho é retrospectivo e de hospitais-escola, as associações não provam causa.",
+   "relevancia": "alta",
+   "pontos_principais": [
+    {
+     "ponto": "Caso-controle retrospectivo com 22.908 gatos com DTUI e 263.168 sem DTUI, em registros de 1980 a 1997; 204 códigos de diagnóstico foram reagrupados em 12 causas.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1429"
+    },
+    {
+     "ponto": "Morbidade proporcional média de 8 por 100 gatos (2 a 13 por 100, conforme o hospital); os autores dizem que o número não reflete a incidência na população geral.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1429"
+    },
+    {
+     "ponto": "Idiopática é diagnóstico de exclusão: entram os casos sem causa identificada, incluindo FUS, e os autores dizem que não dá para saber a extensão da investigação de cada paciente.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "1430"
+    },
+    {
+     "ponto": "Machos castrados tiveram OR de 2.83 (IC 2.73-2.95); fêmeas inteiras tiveram OR de 0.39 (IC 0.36-0.41); fêmeas castradas tiveram OR de 1.38 (IC 1.33-1.45).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1431"
+    },
+    {
+     "ponto": "Idade: 4 a menos de 7 anos é a referência; gatos de 0 a 1 ano tiveram OR de 0.09 e de 10 a 15 anos, OR de 0.47; os autores dizem que 4 a 7 anos teve o maior risco.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1431"
+    },
+    {
+     "ponto": "Raça e peso: Himalaio OR 1.30 (IC 1.18-1.44); Manx OR 1.33 (IC 1.13-1.56); Persa OR 1.08 (IC 0.99-1.16, cruza 1); Siamês OR 0.90 (IC 0.85-0.96); peso de 6.8 kg ou mais OR 1.37 (IC 1.28-1.46).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1431"
+    },
+    {
+     "ponto": "Por causa, a idiopática foi 63% dos casos (14.467 de 22.908); infecção 12%; obstrução uretral 18% no texto; urólitos ou tampões 10%; incontinência 4%.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "1433"
+    }
+   ],
+   "como_usar": [
+    "Citar para apresentar o perfil de risco de DTUI felina (sexo, castração, idade, peso e raça) como ponto de partida para covariáveis de prontuário.",
+    "Citar para mostrar que a categoria idiopática é diagnóstico de exclusão e depende da extensão da investigação."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar que a doença idiopática do trato urinário inferior é diagnóstico de exclusão, o que sustenta o problema sem padrão-ouro.",
+     "exemplo": "Citar para: idiopática era diagnóstico de exclusão e a extensão da investigação não podia ser determinada.",
+     "paginas_pdf": [
+      2
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Justificar covariáveis de prontuário (sexo, castração, idade, peso, raça) já usadas em estudos de risco.",
+     "exemplo": "Citar para: machos castrados e gatos de 4 a 7 anos tiveram maior risco de DTUI nos registros.",
+     "paginas_pdf": [
+      3,
+      5
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir que o perfil de risco pode orientar a seleção de gatos para ultrassom da bexiga, sem confundir risco com causa.",
+     "exemplo": "Citar para: associações de risco em estudos retrospectivos não provam causa.",
+     "paginas_pdf": [
+      7
+     ]
+    }
+   ],
+   "cuidados": [
+    "Desenho retrospectivo com hospitais-escola; os casos não são representativos da população geral, e os autores dizem que a PMR não reflete incidência (p. 1 e 6).",
+    "Caso-controle: associação não prova causa e exige estudos prospectivos ou de intervenção (p. 7).",
+    "Idiopática é a soma de casos sem causa identificada, com FUS incluída; não comparar direto com FUS de estudos antigos (p. 1 e 2).",
+    "No texto, Persa é apontado como de maior risco, mas o IC de Persa na tabela 1 cruza 1 (0.99-1.16); tratar como associação fraca.",
+    "Os próprios autores classificam como fracas as associações com OR entre 1.1 e 1.9 ou entre 0.5 e 0.9 (p. 2).",
+    "Financiado em parte pelo Hill's Science and Technology Center (p. 1). Declarar ao citar.",
+    "O texto recebido veio de OCR de duas colunas e tabelas com colunas misturadas; conferir valores e IC no PDF original antes de usar."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Obstrução uretral: o texto diz 18% (4.045 de 22.908), mas a tabela 3 traz 4.405 (19%); não dá para saber qual está certo sem o PDF.",
+    "Ordem de referência das categorias de idade nos ORs da tabela 4 (há linhas sem o rótulo de idade no OCR).",
+    "Número de casos por raça em algumas causas (por exemplo, congênitas em Persas com 11 casos): os autores pedem mais estudos por conta do tamanho pequeno.",
+    "Página impressa da p. 7 do PDF: o número 1435 é inferido pela sequência; não aparece no texto recebido."
+   ],
+   "observacoes": "Texto OCR com colunas misturadas; tabelas 1 a 5 lidas com perda de alinhamento. Valores transcritos com ponto decimal, como no original. Referências omitidas no texto recebido. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–6 do PDF = p. 1429–1434 do artigo; p. 7 do PDF = p. 1435 (inferido; sem número impresso no texto recebido); referências omitidas.",
+   "paginas_pdf": 7,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/javma-javma.2001.218.1429.pdf",
+   "autor": "Lekcharoensuk et al.",
+   "ano": "2001"
+  },
+  {
    "codigo": "N22",
    "como_usar": [
     "Usar apenas como referência contextual de apoio (paralelo humano–felino) para ilustrar como a cistite intersticial / síndrome da bexiga dolorosa (CI/SBD) em humanos compartilha a mesma estrutura diagnóstica por exclusão, ausência de biomarcador específico e associação com estresse e comorbidades sistêmicas observadas na FIC/Síndrome de Pandora.",
@@ -22432,6 +26691,1002 @@ window.DADOS_LEITURA_COMENTADA = {
    "arquivo": "PDF/Síndrome CIF/Paper-Cistiteintersticial-Proclim-2016.pdf",
    "autor": "Facio et al.",
    "ano": "2016"
+  },
+  {
+   "codigo": "N220",
+   "referencia_curta": "Kruger et al. (2003)",
+   "titulo": "Randomized controlled trial of short-term amitriptyline for acute idiopathic lower urinary tract disease in cats",
+   "tipo_estudo": "Ensaio clínico randomizado com placebo e cegamento de dono e clínicos, com 31 gatos com doença idiopática aguda e não obstrutiva do trato urinário inferior (14 amitriptilina e 15 placebo analisados)",
+   "impressao": "Estudo de 2003 (JAVMA) com amitriptilina de 7 dias contra placebo em gatos com sinais agudos de DTUI idiopática. Não houve benefício na resolução de polaquiúria e hematúria, e a amitriptilina esteve associada a recorrência mais precoce após a suspensão. O estudo parou cedo e tinha poder estatístico baixo (13 a 26%).",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Ensaio randomizado com placebo: 31 gatos com DTUI idiopática aguda e não obstrutiva (menos de 14 dias de sinais); amitriptilina 5 mg/dia por 7 dias (16 gatos) contra placebo (15); 2 gatos da amitriptilina foram excluídos por infecção urinária adquirida.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "749"
+    },
+    {
+     "ponto": "Sem diferença na recuperação de polaquiúria e hematúria até o dia 8: polaquiúria em 12 de 14 (amitriptilina) contra 11 de 15 (placebo); hematúria em 8 de 14 contra 12 de 15.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "751"
+    },
+    {
+     "ponto": "Recorrência precoce: nos primeiros 7 dias após o tratamento, 5 de 14 gatos da amitriptilina tiveram recorrência, contra 1 de 15 do placebo; tempo médio até a primeira recorrência de 24 dias contra 98 dias.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "753"
+    },
+    {
+     "ponto": "Depois de excluir as recorrências até 7 ou 21 dias após o tratamento, o risco de recorrência ficou semelhante entre os grupos.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "753"
+    },
+    {
+     "ponto": "Idade e número de episódios prévios: mais idade associou-se a recuperação mais rápida de hematúria e a menor risco de recorrência; mais episódios prévios associaram-se a maior risco (HR 2.0 em 7 dias; HR 2.5 em 21 dias).",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "Eventos adversos: todos os 16 gatos da amitriptilina tiveram algum evento, contra 11 de 15 do placebo; sedação (4), infecção urinária bacteriana (3) e aumento de ALT e bilirrubina (1 cada) foram exclusivos do grupo da amitriptilina.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "751"
+    },
+    {
+     "ponto": "Poder estatístico estimado de 26%, 13% e 14% (polaquiúria, hematúria e ambos); para 80% seriam necessários mais de 150 gatos; a parada foi antecipada por causa do risco de recorrência.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "754"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que o único ensaio com placebo sobre amitriptilina em DTUI idiopática aguda não encontrou benefício em 7 dias.",
+    "Citar para mostrar que a suspensão de amitriptilina pode ser seguida de recorrência precoce, o que exige monitoramento."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar que o tratamento da DTUI felina com amitriptilina tem evidência controlada limitada e que a forma aguda é diferente da recorrente.",
+     "exemplo": "Citar para: o ensaio com placebo de 7 dias não mostrou benefício e registrou recorrência precoce.",
+     "paginas_pdf": [
+      1,
+      5
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Justificar o uso de placebo e de cegamento de dono e clínicos quando o desfecho depende de sinais relatados pelo dono.",
+     "exemplo": "Citar para: o estudo cegou dono e clínicos e usou placebo, porque o desfecho era relatado pelo dono.",
+     "paginas_pdf": [
+      2
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir que procedimentos com distensão vesical podem ter efeito terapêutico transitório, o que pesa em desfechos de bexiga.",
+     "exemplo": "Citar para: distensão vesical na cistografia pode ter efeito terapêutico transitório.",
+     "paginas_pdf": [
+      6
+     ]
+    }
+   ],
+   "cuidados": [
+    "Tabela 3 diz HR 0.3 (IC 0.07-0.99; P = 0.048) para amitriptilina em todas as recorrências, mas o texto diz que a amitriptilina aumentou o risco; a direção do HR não está clara no texto recebido. Conferir no PDF antes de citar esse resultado.",
+    "O estudo é de sinais agudos (menos de 14 dias); não extrapolar para a DTUI crônica e recorrente, como os próprios autores dizem (p. 6 e 9).",
+    "Poder baixo (13 a 26%) e parada precoce por análise interina: a ausência de efeito não exclui um efeito pequeno (p. 6).",
+    "Dois gatos da amitriptilina foram excluídos por infecção urinária adquirida, o que pode alterar a comparação (p. 3).",
+    "Os autores ligam o achado a possível síndrome de retirada, mas dizem que não é provável; é hipótese (p. 8).",
+    "Financiado pela Michigan Veterinary Medical Association Animal Health Foundation e pelo fundo de animais de companhia da MSU (p. 1).",
+    "O texto recebido veio de OCR de duas colunas e tabelas embaralhadas; conferir valores de RR e HR no PDF original."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Direção do HR da amitriptilina na tabela 3 (HR 0.3) contra o texto ('mais provável de ter recorrência'): não dá para saber qual é a referência do modelo.",
+    "Unidade da idade no RR da tabela 1 (RR 5.0 para hematúria): o OCR não mostra se é por mês ou por outra unidade.",
+    "Ref. 13 citada como 'estudo sem controle' com 9 de 15 gatos e 12 meses de amitriptilina: é provavelmente Chew et al. (1998), N216, mas o texto recebido não traz a referência completa; confirmar.",
+    "Ref. 6 citada com 48 gatos e recorrência de 39% (dieta seca) e 11% (lata): é provavelmente Markwell et al. (1999), N217; confirmar.",
+    "Página impressa da p. 9 do PDF (referências): inferida como 757, sem número no texto recebido."
+   ],
+   "observacoes": "Texto OCR com colunas misturadas; tabelas 1 a 3 com alinhamento perdido. Valores transcritos com ponto decimal, como no original. Referências omitidas no texto recebido. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–8 do PDF = p. 749–756 do artigo; p. 9 do PDF = p. 757 (inferido; sem número no texto recebido); referências omitidas.",
+   "paginas_pdf": 10,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/javma-javma.2003.222.749.pdf",
+   "autor": "Kruger et al.",
+   "ano": "2003"
+  },
+  {
+   "codigo": "N221",
+   "referencia_curta": "Appleby e Basran (2022)",
+   "titulo": "Artificial intelligence in veterinary medicine (Currents in One Health)",
+   "tipo_estudo": "Artigo de revisão conceitual e opinião (Currents in One Health), sem dados originais, sem métodos de busca descritos e sem resultados quantitativos",
+   "impressao": "Texto de 2022 (JAVMA) que explica conceitos de inteligência artificial para veterinários, com foco em imagem diagnóstica: tipos de aprendizado, detecção, segmentação e classificação, rotulagem e verdade de referência, viés e curadoria de dados. Não traz números nem testes, mas dá o vocabulário e os riscos para justificar a metodologia do A3 e o problema de rótulos do A1.",
+   "relevancia": "alta",
+   "pontos_principais": [
+    {
+     "ponto": "Inteligência artificial é o ramo da ciência da computação voltado a sistemas que executam tarefas normalmente humanas; os sistemas atuais são de tarefa específica (estreita), não gerais.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "820"
+    },
+    {
+     "ponto": "Aprendizado supervisionado exige que o desfecho (diagnóstico ou classificação) seja conhecido antes do treinamento; é o mais comum em medicina. O não supervisionado agrupa dados sem rótulo, e o semissupervisionado combina os dois para casos com desfecho faltando.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "821"
+    },
+    {
+     "ponto": "Em imagem, as tarefas são detecção (achar a anormalidade), segmentação (delimitar a estrutura) e classificação (atribuir categoria, por exemplo positivo ou negativo para metástase).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "822"
+    },
+    {
+     "ponto": "Processamento de linguagem natural pode extrair informação de prontuários, que têm muito texto livre; os autores destacam isso como parte importante do dado clínico.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "822"
+    },
+    {
+     "ponto": "Rótulos precisam de verdade de referência (ground truth), que é difícil de definir quando há muitos fatores de confusão; diferenças entre observadores criam ruído de rotulagem, com risco de sobre ou subajuste do modelo.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "823"
+    },
+    {
+     "ponto": "Viés pode vir de conjuntos com distribuição de raça ou região enviesada e do método de definição da verdade de referência; em radiologia, posicionamento e qualidade da imagem afetam o desempenho.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "823"
+    },
+    {
+     "ponto": "Dado sem curadoria pode ser rico em volume e pobre em informação (DRIP); os autores dizem que o desafio maior muitas vezes é criar e limpar bons dados, não escolher o problema.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "823"
+    },
+    {
+     "ponto": "Não há marco regulatório de IA para medicina veterinária, diferente do FDA para produtos médicos humanos; propriedade e confidencialidade dos dados são questões em aberto.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "823"
+    }
+   ],
+   "como_usar": [
+    "Citar para definir detecção, segmentação e classificação em imagem, e para explicar que o treinamento supervisionado exige rótulos.",
+    "Citar para justificar que a verdade de referência e a rotulagem por observadores precisam ser documentadas antes do treinamento."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Definir segmentação e classificação e lembrar que o treinamento exige dados rotulados.",
+     "exemplo": "Citar para: segmentação delimita a estrutura e classificação atribui categoria; ambas exigem dados rotulados.",
+     "paginas_pdf": [
+      3,
+      4
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Discutir viés de posicionamento e de qualidade de imagem como limite do desempenho do algoritmo.",
+     "exemplo": "Citar para: posicionamento e qualidade da imagem podem afetar o desempenho e o viés do algoritmo.",
+     "paginas_pdf": [
+      5
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Discutir a falta de verdade de referência e o uso de texto livre de prontuário como dado do modelo.",
+     "exemplo": "Citar para: rótulos precisam de verdade de referência, e o texto de prontuário exige extração de informação.",
+     "paginas_pdf": [
+      4,
+      5
+     ]
+    }
+   ],
+   "cuidados": [
+    "É um artigo de opinião e revisão conceitual, sem dados, métodos ou resultados; não usar como evidência de desempenho de IA.",
+    "Os exemplos são de imagem diagnóstica (radiografia, tórax de cães); o texto não trata de ultrassom nem de modelos de classe latente (p. 822).",
+    "Os autores afirmam que a maioria das aplicações revisadas por pares em imagem veterinária são de prova de conceito (p. 822); é afirmação deles, sem a lista de estudos no texto recebido.",
+    "Os trechos sobre regulação e governança são recomendações dos autores (p. 823 e 824).",
+    "Sem financiamento externo e sem conflito de interesse declarados (p. 824)."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Nenhuma aplicação de IA em ultrassom ou em modelos de classe latente é descrita no texto recebido; a ligação com A1 e A3 é inferência do acervo, não do artigo.",
+    "Lista dos estudos de prova de conceito em tórax de cães (refs. 10 a 14): não aparece no texto recebido."
+   ],
+   "observacoes": "Texto sem tabelas ou números. Referências omitidas no texto recebido. Leitura feita pelo texto OCR; sem problemas de colunas relevantes. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–6 do PDF = p. 819–824 do artigo; referências omitidas.",
+   "paginas_pdf": 6,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/javma-javma.22.03.0093.pdf",
+   "autor": "Appleby e Basran",
+   "ano": "2022"
+  },
+  {
+   "codigo": "N222",
+   "referencia_curta": "Buffington et al. (2006)",
+   "titulo": "Risk factors associated with clinical signs of lower urinary tract disease in indoor-housed cats",
+   "tipo_estudo": "Estudo caso-controle com questionário respondido pelos tutores (JAVMA, Scientific Report)",
+   "impressao": "Estudo caso-controle com 238 gatos saudáveis, 157 com sinais de LUTS e 70 com outras doenças, todos mantidos dentro de casa. Entre os fatores ambientais e demográficos, só idade e tempo de posse se associaram a LUTS. Segundo os tutores, medo, nervosismo, agressão e sinais digestivos apareceram mais nos gatos com LUTS, e os autores sugerem predisposição interna ao gato.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Desenho caso-controle: 238 gatos saudáveis (138 do OSU-VTH e 100 de clínicas locais), 157 com LUTS (92 do OSU-VTH e 65 de clínicas locais) e 70 com outras doenças do OSU-VTH; dados do questionário dos tutores.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "722"
+    },
+    {
+     "ponto": "Entre as variáveis demográficas e ambientais, só idade e meses de posse se associaram a LUTS.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "722"
+    },
+    {
+     "ponto": "Sinais relatados pelos tutores: medo, nervosismo, agressão e sinais digestivos foram mais frequentes nos gatos com LUTS do que nos saudáveis (valores na Tabela 2).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "723"
+    },
+    {
+     "ponto": "Diagnóstico de LUTS feito principalmente por sinais clínicos; em alguns casos, radiografia e/ou cultura de urina, com exclusão de urolitíase e infecção bacteriana.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "722"
+    },
+    {
+     "ponto": "Citação de outros estudos: fatores de risco de LUTS em gatos internos com risco de 2 a 10 vezes maior do que em gatos que passam mais da metade do tempo fora (referência 3 do artigo, Willeberg, citada pelos autores).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "722"
+    },
+    {
+     "ponto": "Os autores concluem que fatores do próprio gato, e não o ambiente, parecem explicar as diferenças entre os grupos.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "724"
+    },
+    {
+     "ponto": "Questionário de 28 perguntas escolhidas de um piloto de 73; frequência dos sinais medida em escala de 0 (nunca) a 5 (diariamente).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "723"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que, em gatos internos, os sinais de LUTS se ligaram mais a fatores do gato (medo, nervosismo, agressão e sinais digestivos relatados) do que a fatores de ambiente.",
+    "Usar como referência para a escala de frequência de 0 a 5 de sinais clínicos no questionário de anamnese.",
+    "Tratar como estudo de 2006 com dados de tutores; não usar como prova de diagnóstico."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar que fatores de ambiente pouco explicam LUTS em gatos internos e que sinais de comportamento e digestivos aparecem nos tutores.",
+     "exemplo": "Citar Buffington et al. (2006) ao discutir a anamnese de gatos com LUTS.",
+     "paginas_pdf": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Justificar o uso de escala de frequência de sinais clínicos (0 a 5) em questionário de tutores.",
+     "exemplo": "Citar para a escala de frequência 0 a 5 usada no questionário.",
+     "paginas_pdf": [
+      2
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar que o efeito de fatores ambientais sobre LUTS em gatos internos é fraco em estudos caso-controle.",
+     "exemplo": "Citar Buffington et al. (2006) junto de outros estudos caso-controle sobre LUTS.",
+     "paginas_pdf": [
+      1,
+      3
+     ]
+    }
+   ],
+   "cuidados": [
+    "Os dados vêm do que os tutores relataram, não de avaliação clínica padronizada.",
+    "O diagnóstico de LUTS foi feito principalmente por sinais clínicos (p. 722).",
+    "O texto (p. 724) diz que só a idade diferiu entre os grupos, mas a Tabela 1 (p. 723) traz P = 0.02 para meses de posse (saudáveis vs LUTS). Conferir antes de citar.",
+    "Todos os controles com outras doenças vieram do serviço comunitário do OSU-VTH (p. 724).",
+    "Estudo de 2006, em Ohio (EUA), com gatos internos; não generalizar sem ressalvas.",
+    "Na extração do PDF, símbolos como o ± e o ≤ se perderam; os dados foram copiados como DP (desvio-padrão) e P."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Quantos dos 157 gatos com LUTS tinham cistite idiopática não consta no texto recebido.",
+    "Os critérios de exclusão por exames (além da lista citada) não estão detalhados no texto recebido."
+   ],
+   "observacoes": "Tabela 2 trouxe valores de tutores numa escala de 0 a 5; os valores de 'Cat's response to telephone' e 'response to knock' são escores de -3 a +3 e não entram nos pontos principais. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–3 do PDF = p. 722–724 do artigo",
+   "paginas_pdf": 4,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/javma-javma.228.5.722.pdf",
+   "autor": "Buffington et al.",
+   "ano": "2006"
+  },
+  {
+   "codigo": "N223",
+   "referencia_curta": "Kruger et al. (2015)",
+   "titulo": "Comparison of foods with differing nutritional profiles for management of idiopathic cystitis in cats",
+   "tipo_estudo": "Ensaio clínico randomizado, controlado e mascarado (JAVMA, Scientific Report)",
+   "impressao": "Ensaio com 31 gatos com cistite idiopática aguda não obstrutiva, dos quais 25 foram analisados, comparando uma dieta preventiva (baixa em magnésio, acidificante urinária, com ômega-3 e antioxidantes) com uma dieta controle por até 1 ano. A dieta preventiva reduziu a taxa de episódios recorrentes de sinais múltiplos e de hematúria, disúria e estrangúria, mas não a proporção de gatos com recorrência.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Ensaio randomizado, controlado e mascarado, com 31 gatos inscritos e 25 analisados (11 na dieta preventiva e 14 na controle).",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "Desfecho primário definido como episódio com 2 ou mais sinais de trato urinário inferior no mesmo dia; a proporção de gatos com recorrência não diferiu entre os grupos (4/11 vs 9/14).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "508"
+    },
+    {
+     "ponto": "Taxa de incidência do desfecho primário menor na dieta preventiva (0.7 vs 5.4 episódios por 1.000 gato-dias), com risco relativo de 7.89.",
+     "pagina_pdf": 7
+    },
+    {
+     "ponto": "Hematúria, disúria e estrangúria tiveram taxas de incidência menores na dieta preventiva; polaquiúria e periúria não mostraram diferença significativa.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "512"
+    },
+    {
+     "ponto": "Estimativa dos autores, com base em outros estudos citados (refs. 3, 10 a 12, 15 e 16 do artigo): entre 40% e 65% dos gatos com cistite idiopática têm pelo menos 1 recorrência em 1 a 2 anos.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "508"
+    },
+    {
+     "ponto": "Uso de analgésicos opioides menor na dieta preventiva (4/11 vs 12/14, P = 0.02).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "513"
+    },
+    {
+     "ponto": "Dois gatos da dieta preventiva tiveram urocistólitos detectados por ultrassom ao final do estudo; dois machos da dieta controle tiveram obstrução uretral.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "513"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que a dieta com perfil nutricional diferente reduziu a taxa de recorrência de sinais em gatos com cistite idiopática, em ensaio controlado.",
+    "Usar como exemplo de como medir recorrência por taxa de incidência (episódios por gato-dia), e não só por proporção de gatos.",
+    "Citar a definição de episódio pelo intervalo de 2 dias sem sinais, se o A1 precisar definir recorrência a partir da anamnese.",
+    "Não usar como prova de causa: o artigo diz que os componentes responsáveis pelo efeito não foram determinados."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Mostrar como a recorrência foi definida pelos sinais relatados pelos tutores (2 ou mais sinais no mesmo dia, com intervalo de 2 dias para novo episódio).",
+     "exemplo": "Citar Kruger et al. (2015) para a definição de episódio por sinais relatados pelo tutor.",
+     "paginas_pdf": [
+      3,
+      7
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Revisão de literatura",
+     "para_que": "Apresentar a estimativa de recorrência de cistite idiopática em 1 a 2 anos e a variação dos sinais entre gatos.",
+     "exemplo": "Citar a estimativa de 40% a 65% de recorrência, com a ressalva de que é citação de outros estudos.",
+     "paginas_pdf": [
+      1
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar que a dieta foi testada em ensaio controlado com desfecho de taxa de incidência e que a proporção de gatos com recorrência não mudou de forma significativa.",
+     "exemplo": "Citar Kruger et al. (2015) ao comparar desfechos de proporção e de taxa de incidência.",
+     "paginas_pdf": [
+      5,
+      6,
+      7
+     ]
+    }
+   ],
+   "cuidados": [
+    "O estudo foi financiado pela Hill's Pet Nutrition, e dois autores são da empresa (p. 508); a dieta preventiva é produto comercial.",
+    "A proporção de gatos com recorrência não diferiu entre os grupos (4/11 vs 9/14); o efeito vem da taxa de incidência, com amostra pequena (p. 514).",
+    "Só 13 de 25 gatos com recorrência voltaram à reavaliação; os autores ressaltam que o diagnóstico de FIC é por exclusão (p. 514).",
+    "A formulação úmida ou seca foi escolha do tutor, não randomizada; não dá para avaliar o efeito da formulação (p. 515).",
+    "Os valores da Tabela 2 são média ± erro-padrão (SE), e não desvio-padrão.",
+    "A dieta preventiva deixou a urina mais ácida (pH 6.3 vs 6.8); os autores não atribuem o benefício à acidificação (p. 515)."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Não consta no texto recebido a comparação de exames entre os 13 gatos reavaliados e os demais.",
+    "Não consta no texto recebido o nome dos autores das referências 11, 12, 13 e 22 (citados pelo número)."
+   ],
+   "observacoes": "Ano de publicação 2015, JAVMA, vol. 247, n. 5, pp. 508–517. O resumo (p. 508) traz 31 gatos inscritos e 25 analisados (4 e 2 excluídos). Na análise de segurança (p. 513), o texto usa 15 gatos da dieta preventiva e 16 da controle. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–9 do PDF = p. 508–516 do artigo",
+   "paginas_pdf": 10,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/javma-javma.247.5.508.pdf",
+   "autor": "Kruger et al.",
+   "ano": "2015"
+  },
+  {
+   "codigo": "N224",
+   "referencia_curta": "Jones et al. (1997)",
+   "titulo": "Elucidating the risk factors of feline lower urinary tract disease",
+   "tipo_estudo": "Estudo caso-controle com questionário ao tutor, com dois grupos controle (New Zealand Veterinary Journal)",
+   "impressao": "Estudo caso-controle feito em 13 clínicas da Nova Zelândia entre 1991 e 1993, com 193 gatos com sinais de trato urinário inferior (LUTD) e dois grupos controle de 189 gatos. Os fatores associados incluíram pouca atividade, uso de caixa de areia com restrição de saída, dormir dentro de casa, mudança de casa nos últimos 3 meses e dieta com muita ração seca; dias chuvosos no mês anterior também se associaram aos casos em Auckland.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Estudo caso-controle com questionário de nove páginas respondido pelos tutores; 193 casos, 189 controles pareados por idade e sexo e 189 controles aleatórios, de 13 clínicas.",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "O diagnóstico de LUTD foi feito por sinais clínicos sozinhos na maioria dos casos (hematúria, polaquiúria, disúria ou obstrução uretral).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "101"
+    },
+    {
+     "ponto": "Na análise univariada com controles aleatórios, associaram-se a LUTD: pouca atividade (OR 2.00), caixa de areia com restrição de saída (OR 2.34), dormir dentro (OR 2.04), mudança de casa nos últimos 3 meses (OR 3.94) e alta intensidade de ração seca (OR 2.03).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "102"
+    },
+    {
+     "ponto": "Fatores protetores na análise univariada: consulta veterinária de rotina nos últimos 12 meses (OR 0.54) e outras fontes de alimento, como roedores e aves (OR 0.47).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "102"
+    },
+    {
+     "ponto": "No pareado, o uso de caixa de areia teve OR 11.25 quando o gato dormia dentro (IC 95% 1.89 a 66.69), e dormir dentro com caixa de areia teve OR 16.03.",
+     "pagina_pdf": 6
+    },
+    {
+     "ponto": "Dias chuvosos no mês anterior: RR 1.1 por dia chuvoso (p < 0.001) nos casos de Auckland, com modelo de Poisson.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "103"
+    },
+    {
+     "ponto": "Ração seca em si não se associou a LUTD; a alta intensidade de ração seca (exclusiva ou diária) sim.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "103"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que fatores de anamnese, como pouca atividade, dormir dentro, caixa de areia e mudança de casa, foram associados a LUTD em estudo caso-controle com questionário.",
+    "Usar a ressalva dos autores sobre a estimativa do consumo de água pelo tutor, que é um dado de anamnese sujeito a viés.",
+    "Citar como exemplo de análise com dois grupos controle e regressão logística condicional e não condicional.",
+    "Não generalizar: é de 1991–1993, em clínicas da Nova Zelândia, e o LUTD foi definido por sinais clínicos."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar que fatores de anamnese (atividade, dormir dentro, caixa de areia, mudança de casa e ração seca) foram associados a LUTD em estudo caso-controle, com a ressalva de que é citação de outro estudo.",
+     "exemplo": "Citar Jones et al. (1997) ao listar fatores de anamnese associados a LUTD.",
+     "paginas_pdf": [
+      2,
+      4,
+      7
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Justificar o desenho com dois grupos controle (aleatório e pareado) e o modelo logístico com interações.",
+     "exemplo": "Citar o desenho de controles aleatórios e pareados para o modelo logístico.",
+     "paginas_pdf": [
+      3,
+      6
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Discussão",
+     "para_que": "Mostrar as limitações de estudos caso-controle com questionário e as interações entre caixa de areia e comportamento do gato.",
+     "exemplo": "Citar Jones et al. (1997) ao discutir limites de estudos caso-controle com questionário.",
+     "paginas_pdf": [
+      8
+     ]
+    }
+   ],
+   "cuidados": [
+    "Os dados são do tutor (questionário) e podem ter viés; o próprio estudo cita isso sobre a ingestão de água (p. 103).",
+    "O diagnóstico de LUTD foi feito por sinais clínicos na maioria dos casos (p. 101).",
+    "A associação com caixa de areia depende de outros fatores (sair de casa, dormir dentro); não ler como efeito isolado (p. 104–105).",
+    "Estudo financiado pela Friskies Nestlé (NZ) Ltd (agradecimentos, p. 106).",
+    "Os autores dizem que só podem propor explicações biológicas (p. 106).",
+    "Os autores testaram a hipótese de confusão entre caixa de areia e compra de ração seca por conveniência e não a confirmaram (p. 105–106)."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "O número da página impressa 106 é provável, mas o OCR da página 8 está ruim; conferir no PDF.",
+    "Os valores da Tabela VI (caixa de areia no estudo de extensão) estão ilegíveis na extração; só usei os valores do texto (3.41 e 3.26).",
+    "Não consta no texto recebido a lista completa de causas que os tutores atribuíram a LUTD além da Tabela I (que também está ilegível em parte).",
+    "Não localizado no texto do PDF (conferir): Modelo final com controles aleatórios (regressão logística não condicional).: Mais de um gato OR 1.82 (IC 1.16 a 2.88); pouca atividade OR 1.98 (IC 1.08 a 3.64); dormir dentro OR 1.90; mudança de casa OR 4.74 (IC 1.90 a 11.86); consulta de rotina OR 0.45 (IC 0.24 a 0.85); baixa ingestão de água OR 1.80; alta intensidade de ração seca OR 1.90.",
+    "Não localizado no texto do PDF (conferir): Modelo final com controles aleatórios: mais de um gato (OR 1.82), pouca atividade (OR 1.98), dormir dentro (OR 1.90), mudança de casa (OR 4.74), consulta de rotina (OR 0.45), baixa ingestão de água (OR 1.80) e alta intensidade de ração seca (OR 1.90); há interação entre caixa de areia e sair de casa."
+   ],
+   "observacoes": "Os valores de OR da Tabela VIII (modelo final) foram conferidos com o texto (caixa de areia: OR 1.61 e 7.78; sair de casa: OR 0.38; interação: 1.86). A capa (p. 1 do PDF) não tem número de página. Muitos valores das tabelas ficaram com erro de OCR; usei o texto sempre que possível. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 2–8 do PDF = p. 100–106 do artigo (p. 1 é a capa; p. 106 provável, conferir)",
+   "paginas_pdf": 8,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/jones1997.pdf",
+   "autor": "Jones et al.",
+   "ano": "1997"
+  },
+  {
+   "codigo": "N225",
+   "referencia_curta": "Parys et al. (2018)",
+   "titulo": "Serum cytokine profiling in cats with acute idiopathic cystitis",
+   "tipo_estudo": "Estudo piloto retrospectivo com dosagem de citocinas séricas (Journal of Veterinary Internal Medicine, Brief Communication)",
+   "impressao": "Estudo piloto retrospectivo com 12 gatos com cistite idiopática felina aguda não obstrutiva e 13 gatos saudáveis, com dosagem de 19 citocinas e quimiocinas no soro. Quatro delas (IL-12 p40, CXCL12, IL-18 e Flt3L) estavam mais altas nos gatos com FIC, o que os autores sugerem como candidatas a biomarcadores não invasivos.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Os autores afirmam que ainda não há biomarcadores confiáveis para estabelecer o diagnóstico de FIC; o diagnóstico se baseia em sinais clínicos e exclusão de outras doenças.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "274"
+    },
+    {
+     "ponto": "Estudo retrospectivo com soro congelado: 12 gatos com FIC aguda (4 fêmeas e 8 machos) e 13 controles saudáveis (5 fêmeas e 8 machos).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "275"
+    },
+    {
+     "ponto": "Diagnóstico de FIC com exame físico, urinálise, cultura de urina, radiografia e ultrassom abdominal, com exclusão de outras doenças e tratamentos.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "275"
+    },
+    {
+     "ponto": "Quatro citocinas maiores no soro dos gatos com FIC (medianas em pg/mL): IL-12 p40 (1,069 vs 121.8), CXCL12 (2,349 vs 0), IL-18 (379.8 vs 0) e Flt3L (365.6 vs 177).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "276"
+    },
+    {
+     "ponto": "Os autores citam estudos humanos com IC/PBS (refs. 18 e 19 do artigo): IL-1b, IL-6, CXCL8 e TNF-a aumentados no soro ou plasma; essa informação é citação de outros estudos.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "276"
+    },
+    {
+     "ponto": "Densidade urinária menor nos gatos com FIC (1.048 vs 1.060; P = 0.0081); pH urinário sem diferença significativa.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "275"
+    },
+    {
+     "ponto": "Os autores apontam o próprio estudo como primeiro a medir citocinas séricas em FIC aguda; a conclusão é de biomarcadores candidatos, não validados.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "276"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que não há biomarcador sérico validado para FIC e que o diagnóstico depende de sinais clínicos e exclusão.",
+    "Citar como estudo piloto de citocinas séricas em FIC aguda, com a ressalva de que os achados precisam de validação.",
+    "Não usar como base de diagnóstico: a amostra é pequena, retrospectiva e sem controles com outras doenças do trato urinário."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar que não há marcador biológico consistente para FIC, o que justifica um modelo sem padrão-ouro.",
+     "exemplo": "Citar Parys et al. (2018) ao dizer que o diagnóstico de FIC depende de sinais clínicos e exclusão.",
+     "paginas_pdf": [
+      1
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Introdução",
+     "para_que": "Mostrar que biomarcadores séricos em FIC são um campo recente e pouco estudado.",
+     "exemplo": "Citar Parys et al. (2018) como estudo piloto recente de citocinas séricas em FIC aguda.",
+     "paginas_pdf": [
+      1,
+      3
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Mostrar as limitações de um estudo piloto com amostra pequena e sem controles de outras doenças urinárias, para comparação com a anamnese.",
+     "exemplo": "Citar a ressalva dos autores sobre amostra pequena e ausência de controles com outras doenças do trato urinário.",
+     "paginas_pdf": [
+      4,
+      5
+     ]
+    }
+   ],
+   "cuidados": [
+    "Estudo piloto e retrospectivo, com 12 e 13 gatos; a potência estatística é baixa (p. 277).",
+    "Os controles saudáveis vieram de clientes, doadores de sangue ou colônia de pesquisa (p. 275).",
+    "O resumo fala em concentrações médias, mas os resultados e a Tabela 1 usam mediana com teste de Mann-Whitney (p. 274 e 276).",
+    "Há conflito de valor: o texto (p. 276) traz 1,221.8 para o controle de IL-12 p40, e a Tabela 1 traz 121.8 (conferir no PDF).",
+    "Parte dos gatos com FIC tinha CK aumentada (10/12) e AST ou ALT levemente alteradas; os autores não descartam doença secundária (p. 278).",
+    "Não há controles com urolitíase ou infecção urinária, nem gatos com FIC crônica (p. 277).",
+    "O soro foi congelado a -80°C antes da análise; a urina não foi dosada em paralelo (p. 275, 278)."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Não consta no texto se houve pareamento por idade ou sexo; as idades médias foram 4 anos e 11 meses (FIC) e 5 anos e 2 meses (controles).",
+    "Não consta no texto quantos analitos foram excluídos por dados insuficientes além dos quatro citados (GM-CSF, IL-1b, IL-2 e PDGF-BB)."
+   ],
+   "observacoes": "Número da página 5 do PDF não aparece impresso; a numeração 278 é provável pela sequência, conferir. Os valores de IL-12 p40 do controle (121.8 na Tabela 1 e 1,221.8 no texto) estão em conflito; conferir antes de citar o número. Há financiamento do Michigan State University Center for Feline Health and Well-being; os autores declaram não ter conflito de interesse (p. 278). Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–5 do PDF = p. 274–278 do artigo (p. 278 provável, sem número impresso)",
+   "paginas_pdf": 6,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/JVIM-32-274.pdf",
+   "autor": "Parys et al.",
+   "ano": "2018"
+  },
+  {
+   "codigo": "N226",
+   "referencia_curta": "Lemberger et al. (2011)",
+   "titulo": "Decrease of Trefoil factor 2 in cats with feline idiopathic cystitis",
+   "tipo_estudo": "Estudo de proteômica urinária e tecido vesical, caso-controle pequeno (BJU International, Investigative Urology)",
+   "impressao": "Estudo com urina de 18 gatos com cistite idiopática felina (FIC) e 18 controles saudáveis, mais biópsias de bexiga de 2 FIC e 4 controles, em Munique (2008 e 2009). Os autores encontraram menos TFF2 (fator trefoil 2) na urina e na parede da bexiga dos gatos com FIC, e sugerem que a proteína seja candidata a biomarcador diagnóstico e alvo terapêutico, mas sem validação.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Amostra: urina de 18 gatos com FIC e 18 controles; biópsias de bexiga de 2 FIC e 4 controles, entre janeiro de 2008 e março de 2009 na clínica LMU de Munique.",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "Critérios de FIC: hematúria, disúria, polaquiúria ou periúria; excluídos cristalúria marcada, bacteriúria, urolitíase, neoplasia ou cultura positiva. Dez gatos tinham obstrução uretral e oito não tinham.",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "Proteína urinária maior nos gatos com FIC: mediana 1.57 mg/mL (0.64 a 4.82) vs 0.43 mg/mL (0.19 a 1.17) nos controles; P < 0.001.",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "Na eletroforese 2D, 11 spots diferentes: 10 eram albumina (presentes só no gel de FIC) e o spot 11, identificado como TFF2, era intenso no controle e quase ausente na FIC.",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "TFF2 na urina por Western blot, mediana 4050 pixels (1377 a 26840) na FIC vs 12099 (835 a 48655) nos controles; P = 0.03.",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "Na bexiga, quase não havia TFF2 detectável na parede dos gatos com FIC (imuno-histoquímica); a histologia mostrou perda da estrutura da parede, com lesão do epitélio, sangramento e fibrose.",
+     "pagina_pdf": 4
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que proteínas urinárias em FIC foram estudadas em pequena amostra, com TFF2 como candidata a biomarcador e a alvo de estudo.",
+    "Citar a ressalva dos autores de que ainda não se sabe se a falta de TFF2 é causa ou consequência da FIC.",
+    "Não usar como base de diagnóstico: não há ponto de corte, sensibilidade nem especificidade no texto."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar que biomarcadores urinários em FIC foram estudados em amostra pequena, sem validação, e que o diagnóstico ainda é por exclusão.",
+     "exemplo": "Citar Lemberger et al. (2010) ao dizer que o diagnóstico de FIC ainda é por exclusão e que biomarcadores urinários são candidatos.",
+     "paginas_pdf": [
+      1,
+      4
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Introdução",
+     "para_que": "Mostrar que a busca por biomarcadores em FIC começou com proteínas urinárias, antes dos estudos de soro.",
+     "exemplo": "Citar Lemberger et al. (2010) como um dos primeiros estudos de proteínas urinárias em FIC.",
+     "paginas_pdf": [
+      1,
+      2
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Mostrar a limitação de estudos com controles sem outras doenças urinárias, para comparar com a anamnese.",
+     "exemplo": "Citar a ressalva dos autores sobre a falta de controles com infecção urinária, urolitíase e neoplasia.",
+     "paginas_pdf": [
+      7
+     ]
+    }
+   ],
+   "cuidados": [
+    "Os gatos com FIC tinham idade mediana de 5.5 anos (1 a 15) e os controles, 10 anos (1 a 18); a diferença de idade pode confundir o resultado (p. 672).",
+    "A maioria dos gatos com FIC tinha obstrução uretral (10 de 18); os autores não descartam que o achado seja de FIC obstrutiva (p. 675).",
+    "As biópsias de controles vieram de gatos mortos por outras doenças (lipidose hepática, panleucopenia, tumor cerebral e insuficiência cardíaca), o que não é um grupo saudável (p. 672).",
+    "A amostra de biópsias é pequena (2 FIC e 4 controles), e isso limita a significância (p. 676).",
+    "Os autores não dizem se a falta de TFF2 é causa ou consequência da FIC (p. 675–676).",
+    "Não houve teste com urina humana (p. 676).",
+    "O texto não mostra ponto de corte, sensibilidade nem especificidade para TFF2 urinário (p. 673–676)."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Sensibilidade, especificidade e ponto de corte da TFF2 urinária não constam no texto recebido.",
+    "Não consta no texto recebido se a comparação de géis 2D foi feita às cegas; o texto diz que foi manual (p. 672).",
+    "Não localizado no texto do PDF (conferir): Citação de outros estudos: em IC humana, três biomarcadores urinários (APF, HB-EGF e EGF) foram descritos por Keay et al. (1996); o TFF1 humano foi descrito como inibidor do crescimento de oxalato de cálcio por Chutipongtanate et al. (2005). Essas informações são citações.",
+    "Número(s) 671 no campo 'amostra' não localizado(s) no texto do PDF.",
+    "Número(s) 673, 674 no campo 'analise' não localizado(s) no texto do PDF."
+   ],
+   "observacoes": "O estudo é de proteômica (eletroforese 2D, espectrometria de massas e Western blot), e o achado principal é de comparação de grupos com P = 0.03 no Western blot. A conclusão sobre biomarcador diagnóstico é sugestão dos autores, não validada. Conflito de interesse declarado como nenhum; financiamento DFG SFB 571 A5 (p. 676). Os gatos eram majoritariamente castrados e de pelo curto europeu (p. 672). Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–7 do PDF = p. 670–676 do artigo",
+   "paginas_pdf": 8,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/lemberger2011.pdf",
+   "autor": "Lemberger et al.",
+   "ano": "2011"
+  },
+  {
+   "codigo": "N227",
+   "referencia_curta": "Dawson et al. (2019)",
+   "titulo": "Humans can identify cats' affective states from subtle facial expressions (versão do autor)",
+   "tipo_estudo": "Estudo de percepção humana com pesquisa online e vídeos de gatos (Animal Welfare, versão pré-print)",
+   "impressao": "Pesquisa online com 6.329 participantes que assistiram a 20 vídeos curtos de rostos de gatos em estados afetivos positivos ou negativos. O acerto médio foi baixo (11.85 de 20, 59%), mas acima do acaso, e o acerto foi maior entre mulheres, pessoas mais jovens e quem tinha experiência profissional com gatos, especialmente veterinários e técnicos.",
+   "relevancia": "baixa",
+   "pontos_principais": [
+    {
+     "ponto": "Objetivo: testar se pessoas identificam a valência (positiva ou negativa) de estados afetivos de gatos só pelo rosto, sem sinais óbvios como orelhas totalmente recuadas ou boca aberta.",
+     "pagina_pdf": 1
+    },
+    {
+     "ponto": "Amostra: 6.329 respostas válidas, de 11.040 participantes; 40 vídeos de 40 gatos diferentes (20 positivos e 20 negativos), com clipes de até 4 s, obtidos no YouTube e de veterinários e autores.",
+     "pagina_pdf": 5
+    },
+    {
+     "ponto": "Acerto médio de 11.85 de 20 (59%), acima do acaso (P < 0.001); 13% dos participantes (n = 797) tiveram 15 ou mais acertos, e 0.33% (n = 21) ficou abaixo do acaso.",
+     "pagina_pdf": 5
+    },
+    {
+     "ponto": "Os vídeos variaram de 17% a 89% de acerto; nove dos 40 tiveram mais de 80% de acerto.",
+     "pagina_pdf": 5
+    },
+    {
+     "ponto": "Mulheres, participantes mais jovens e quem tinha experiência profissional com gatos acertaram mais; convivência pessoal com gatos não teve efeito.",
+     "pagina_pdf": 6
+    },
+    {
+     "ponto": "Gatos em estados positivos foram mais bem identificados, sobretudo quando ativos; o apego ao gato (LAPS) aumentou o acerto em estados positivos e reduziu nos negativos.",
+     "pagina_pdf": 7
+    },
+    {
+     "ponto": "A versão do questionário (1 ou 2) afetou o acerto, efeito que os autores não esperavam e que se ligou à forma como os vídeos foram escolhidos.",
+     "pagina_pdf": 7
+    }
+   ],
+   "como_usar": [
+    "Citar apenas como exemplo de estudo de percepção humana sobre expressões faciais de gatos, se a qualificação precisar desse contexto.",
+    "Não usar para dor ou diagnóstico de FIC: os estados afetivos foram definidos por comportamento e contexto, não por doença urinária.",
+    "Usar a ressalva dos autores sobre a amostra online, com maioria de mulheres e canadenses, se o tema aparecer no texto."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Introdução",
+     "para_que": "Mostrar, se necessário, que a leitura de expressões faciais de gatos foi pouco estudada; ligação fraca com a tese.",
+     "exemplo": "Citar Dawson et al. (2019) como exemplo de estudo sobre leitura humana de estados afetivos de gatos, se a banca pedir contexto.",
+     "paginas_pdf": [
+      2
+     ]
+    }
+   ],
+   "cuidados": [
+    "Pouca ligação com A1, A2 ou A3; não usar como base de método ou de resultado da tese.",
+    "Os vídeos foram escolhidos do YouTube e de veterinários; a definição de estado afetivo se apoia em comportamento e no relato do tutor, e não em um padrão objetivo (p. 3).",
+    "A amostra é de voluntários online (Facebook, blogs e lista de e-mails), com 74% de mulheres e 36% de canadenses (p. 3, 5).",
+    "Há inconsistência no texto: a discussão diz que a maioria dos participantes ficou abaixo do acaso (p. 10), mas a média é 11.85 de 20 e só 0.33% ficou abaixo de 5 de 20; conferir antes de citar.",
+    "O efeito da versão do questionário veio de diferenças na seleção de vídeos entre os autores (p. 7, 12); o achado tem limite.",
+    "O estudo foi financiado pela Nestlé Purina (agradecimentos, p. 13); os autores declaram não ter conflito de interesse."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Os odds ratios de sexo, idade e experiência profissional estão na Tabela 1, que não consta no texto recebido.",
+    "Não consta no texto recebido o número de participantes acima do acaso por tipo de experiência profissional, além dos valores citados."
+   ],
+   "observacoes": "Versão pré-print do artigo publicado em Animal Welfare, 28(4), novembro de 2019, pp. 519–531. Na numeração do PDF, as páginas 8 e 9 estão em branco. Cita trabalhos de Holden et al. (2014) sobre dor em gatos pela face; é citação dos autores. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–13 do PDF = p. 1–13 de 16 do pré-print (paginação final: Animal Welfare 28(4), 519–531; não conferida no PDF)",
+   "paginas_pdf": 16,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/manuscript.pdf",
+   "autor": "Dawson et al.",
+   "ano": "2019"
+  },
+  {
+   "codigo": "N228",
+   "referencia_curta": "Hauser et al. (2015)",
+   "titulo": "Urothelium of cats with feline interstitial cystitis (versão do autor)",
+   "tipo_estudo": "Estudo comparativo de imuno-histoquímica em biópsias de urotélio de gatos com cistite intersticial felina e de gatos controles saudáveis, com pontuação semiquantitativa e análise de agrupamento",
+   "impressao": "Compara a expressão de proteínas de adesão, barreira, diferenciação e de sulfato de condroitina no urotélio de 8 gatos com FIC e 7 controles. Encontra alterações em quase todas as proteínas analisadas nos gatos com FIC e conclui que o padrão se parece com o da cistite intersticial humana, o que apoia o uso do FIC como modelo. Tem pouca ligação direta com os Artigos 1, 2 e 3 da tese.",
+   "relevancia": "baixa",
+   "pontos_principais": [
+    {
+     "ponto": "Objetivo: verificar se o urotélio de gatos com FIC apresenta alterações de expressão de proteínas e de sulfato de condroitina e se o padrão é semelhante ao da IC humana",
+     "pagina_pdf": 1
+    },
+    {
+     "ponto": "Amostras: biópsias fixadas em formalina de 8 gatos com FIC (doados por clientes e diagnosticados no hospital veterinário da Ohio State University) e de 7 gatos saudáveis de fornecedores comerciais",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "Método: imuno-histoquímica para biglicano, sulfato de condroitina 6, decorina, E-caderina, queratina-20, uroplaquina e ZO-1, com escore de +2 a −2 adaptado de sistema usado antes em tecido humano e avaliação por três leitores",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "Resultado principal: 89% das bexigas com FIC tinham expressão ou padrão de sulfato de condroitina anormal, contra 27% dos tecidos normais com alguma alteração leve",
+     "pagina_pdf": 1
+    },
+    {
+     "ponto": "A análise de agrupamento separou os gatos com FIC e os controles em dois grupos sem sobreposição",
+     "pagina_pdf": 5
+    },
+    {
+     "ponto": "Conclusão dos autores: as mudanças são semelhantes às da IC humana, o que apoia o FIC como modelo, mas o modelo felino tem limites práticos por os gatos serem animais de estimação",
+     "pagina_pdf": 7
+    }
+   ],
+   "como_usar": [
+    "Citar para dizer que o FIC é usado como modelo da IC humana, com a ressalva de que os próprios autores tratam isso como apoio e não como prova",
+    "Citar para mostrar que biópsias pequenas podem não representar a bexiga inteira, se a tese discutir variabilidade de amostragem"
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Introdução",
+     "para_que": "Apresentar o FIC como modelo natural da IC humana",
+     "exemplo": "Citar o artigo de Hauser et al. (2015) para o FIC como modelo da IC humana, com a ressalva dos autores",
+     "paginas_pdf": [
+      2,
+      7
+     ]
+    }
+   ],
+   "cuidados": [
+    "Amostra pequena: 8 gatos com FIC e 7 controles (p. 1 e 2)",
+    "Os percentuais do resumo (27% dos tecidos normais com alguma alteração) não batem com os do texto (86% dos controles com padrão normal de biglicano e sulfato de condroitina, p. 4; 66% com escore +2, p. 5). Citar sempre o número com o marcador e a página certos",
+    "O escore é semiquantitativo e foi adaptado de um sistema usado antes em tecido humano (p. 4)",
+    "Os efeitos sobre inflamação estéril (biglicano e decorina) e sobre diferenciação são afirmações de outros estudos citados pelo artigo (refs. 16 a 20), não achados deste trabalho (p. 6)",
+    "Uroplaquina não teve diferença estatisticamente significativa entre FIC e controles (p. 5)",
+    "Não há dado de idade, sexo ou raça dos gatos no texto recebido"
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Teste estatístico usado nas comparações (o texto só traz p = 0.03 e diferenças 'highly statistically significant', sem o nome do teste)",
+    "Número de página impressa da revista por página do PDF (o texto só traz a faixa 571–577)",
+    "Desenho do estudo quanto a prospectivo ou retrospectivo",
+    "Referências citadas (o PDF recebido tem as referências omitidas)"
+   ],
+   "observacoes": "Artigo publicado em J Urol 2015; 194(2): 571–577, doi 10.1016/j.juro.2015.01.090 (versão de autor no PubMed Central). Não trata de prontuário, anamnese, ECG nem ultrassom: serve só como contexto sobre o FIC como modelo da IC humana. Não citar como evidência de diagnóstico. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–7 do PDF = p. 571–577 da revista (faixa do artigo; sem número por página no texto); p. 8 do PDF = referências omitidas",
+   "paginas_pdf": 15,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/nihms-746424.pdf",
+   "autor": "Hauser et al.",
+   "ano": "2015"
+  },
+  {
+   "codigo": "N229",
+   "referencia_curta": "Hague et al. (2013)",
+   "titulo": "Effects of interstitial cystitis on the acoustic startle reflex in cats (versão do autor)",
+   "tipo_estudo": "Estudo experimental com gatos: medição do reflexo de sobressalto acústico (ASR) em gatos com cistite intersticial felina e controles saudáveis, em três fases (castração, adaptação ao biotério e enriquecimento ambiental)",
+   "impressao": "Mede o reflexo de sobressalto acústico em gatos com IC e controles saudáveis. Encontra ASR mais alto nos gatos com IC, que cai após a adaptação ao biotério em fêmeas e após enriquecimento ambiental, e a castração diminui o ASR em gatos saudáveis. Tem ligação indireta com a tese: pode servir de contexto sobre castração e ambiente como fatores ligados ao FIC.",
+   "relevancia": "baixa",
+   "pontos_principais": [
+    {
+     "ponto": "Objetivo: comparar o ASR de gatos saudáveis com o de gatos com IC e testar o efeito da castração, da adaptação ao biotério e do enriquecimento ambiental",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "Amostra: os gatos com IC eram castrados, adultos, com IC grave e recorrente, doados por tutores que pediram eutanásia; o diagnóstico seguiu critérios publicados e exame de cistoscopia",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "Castração em gatos saudáveis reduziu o ASR, de 2.77 ± 0.49 mV para 2.55 ± 0.43 mV (P = 0.01)",
+     "pagina_pdf": 5
+    },
+    {
+     "ponto": "Nos gatos com IC, a adaptação ao biotério reduziu o ASR de 2.88 ± 0.46 mV para 2.66 ± 0.51 mV (P = 0.007), com queda apenas nas fêmeas",
+     "pagina_pdf": 5
+    },
+    {
+     "ponto": "Nos gatos com IC, o enriquecimento ambiental reduziu o ASR de 2.73 ± 0.45 mV para 2.44 ± 0.36 mV (P = 0.02); nos saudáveis não houve efeito significativo (P = 0.24)",
+     "pagina_pdf": 5
+    },
+    {
+     "ponto": "Os gatos com IC tiveram ASR maior que os saudáveis antes (P = 0.02) e depois (P = 0.03) do enriquecimento; os autores sugerem hipersensibilidade central",
+     "pagina_pdf": 5
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que o FIC tem sinais de hipersensibilidade do sistema nervoso central, com a ressalva de que é amostra pequena",
+    "Citar para dizer que a castração foi testada como explicação do risco de FIC e, no estudo, não aumentou o ASR em gatos saudáveis"
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Apontar a castração e o ambiente como covariáveis possíveis na anamnese, com cautela",
+     "exemplo": "Citar para a castração como fator de risco sugerido, com o resultado do estudo sobre o ASR",
+     "paginas_pdf": [
+      5
+     ]
+    }
+   ],
+   "cuidados": [
+    "Amostra pequena: 28 gatos saudáveis e 20 com IC no total; em algumas fases, 11 saudáveis e 16 com IC (p. 1 e 3). Os autores admitem que resultados não significativos podem ser falta de poder estatístico (p. 6)",
+    "Os gatos com IC eram os mais graves, doados por tutores que pediram eutanásia; o resultado pode não valer para casos leves (p. 6)",
+    "A castração foi comparada no mesmo gato antes e depois, em gatos saudáveis; não é estudo de risco de FIC",
+    "Os autores sugerem hipersensibilidade central como explicação (p. 6). Não apresentar como prova de mecanismo",
+    "O número de animais muda entre o resumo e as fases descritas no texto (p. 1 e 3)",
+    "Dados de idade aparecem no texto (p. 4), mas a ausência de correlação com o ASR não foi mostrada (dados não apresentados)"
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Se os gatos com IC foram comparados com controles pareados por idade e sexo (o texto diz apenas que os controles tinham idade semelhante)",
+    "Número de página impressa da revista por página do PDF (o texto só traz a faixa 144–147)",
+    "Efeito do sexo no enriquecimento nos saudáveis e nos IC (o texto diz 'data not shown')",
+    "Referências citadas (o PDF recebido tem as referências omitidas)"
+   ],
+   "observacoes": "Artigo publicado em Am J Vet Res 2013; 74(1): 144–147, doi 10.2460/ajvr.74.1.144 (versão de autor no PubMed Central). Ligação fraca com A1, A2 e A3: não usa prontuário, ECG nem ultrassom. Pode servir de contexto sobre castração e ambiente, sem valor diagnóstico. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–6 do PDF = p. 144–147 da revista (faixa do artigo; sem número por página no texto); p. 7 do PDF = agradecimentos e referências omitidas",
+   "paginas_pdf": 8,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/nihms678536.pdf",
+   "autor": "Hague et al.",
+   "ano": "2013"
   },
   {
    "codigo": "N23",
@@ -22623,6 +27878,1991 @@ window.DADOS_LEITURA_COMENTADA = {
    "ano": "2020"
   },
   {
+   "codigo": "N230",
+   "referencia_curta": "Cooper et al. (2010)",
+   "titulo": "A protocol for managing urethral obstruction in male cats without urethral catheterization (versão do autor)",
+   "tipo_estudo": "Ensaio clínico (design declarado como clinical trial) com série de 15 gatos machos com obstrução uretral (OU), tratados sem cateterização uretral, sem grupo controle",
+   "impressao": "Testa um protocolo de tratamento da obstrução uretral em gatos machos sem sondagem uretral, com sedação, analgesia, descompressão por cistocentese e ambiente de baixo estresse. Teve sucesso em 11 de 15 gatos, com 3 casos de uroabdome e 1 de hemoabdome. O estudo sugere que parte da obstrução é funcional, e 8 dos 15 gatos tinham sinais compatíveis com cistite idiopática felina. A ligação com a tese é indireta, pelo vínculo entre estresse, FIC e OU.",
+   "relevancia": "baixa",
+   "pontos_principais": [
+    {
+     "ponto": "Objetivo: testar a eficácia de um protocolo de manejo da OU em gatos machos sem cateterização uretral, para os casos em que o tutor recusou o tratamento convencional",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "Protocolo: acepromazina, buprenorfina e, após 24 h, medetomidina; cistocentese descompressiva; soro subcutâneo; ambiente escuro e silencioso, sem cães; custo de 350 dólares contra 1.200 a 1.800 dólares do tratamento padrão",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "Desfecho: sucesso em 11 de 15 gatos (urinaram espontaneamente em até 72 h e tiveram alta); falha em 4 casos por uroabdome (3) ou hemoabdome (1)",
+     "pagina_pdf": 1
+    },
+    {
+     "ponto": "Histórico: 8 dos 15 gatos já tinham tido sinais compatíveis com cistite idiopática felina, mas nenhum tinha tido episódio anterior de OU",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "Os gatos com falha tinham creatinina sérica mais alta no exame inicial, e as necropsias de 3 casos mostraram cistite inflamatória grave sem ruptura da bexiga",
+     "pagina_pdf": 6
+    },
+    {
+     "ponto": "Conclusão dos autores: o protocolo pode ser alternativa à eutanásia por custo, mas não pode ser recomendado como substituto do tratamento convencional sem comparação direta",
+     "pagina_pdf": 10
+    }
+   ],
+   "como_usar": [
+    "Citar para dizer que, em gatos com cistite idiopática felina, a obstrução uretral pode ter componente funcional (espasmo e edema), com a ressalva de que é série pequena",
+    "Citar para mostrar que o estresse e o ambiente foram usados como parte do tratamento, sem prova de que o componente ambiental sozinho tenha efeito"
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Discussão",
+     "para_que": "Mostrar o vínculo entre estresse, dor e FIC na obstrução uretral, como contexto da discussão sobre o FIC",
+     "exemplo": "Citar o estudo de Cooper et al. (2010) para a hipótese de componente funcional da OU em gatos com cistite idiopática",
+     "paginas_pdf": [
+      7,
+      10
+     ]
+    }
+   ],
+   "cuidados": [
+    "Série pequena: 15 gatos, sem grupo de comparação. Os autores dizem que não é possível estimar a eficácia com precisão (p. 9)",
+    "As taxas de recidiva usadas como comparação (35% e 36%) vêm de outros estudos citados (refs. 12 e 26), não deste estudo (p. 9)",
+    "Os gatos com sinais mais graves foram excluídos (temperatura, frequência cardíaca, potássio, pH), então o resultado não vale para casos graves (p. 2 e 8)",
+    "Cerca de 4 em 15 casos tiveram complicação, e os autores não conseguem separar se foi a cistocentese repetida ou a doença da bexiga (p. 8)",
+    "Os autores não conseguem dizer qual parte do protocolo teve efeito (sedação, analgesia, cistocentese ou ambiente) (p. 9 e 10)",
+    "Os tutores que aceitaram o protocolo estavam considerando eutanásia por motivo financeiro (p. 2)"
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Valores de creatinina, ureia e outros exames por grupo (estão na Tabela 1, que não veio no texto recebido)",
+    "Número de página impressa da revista por página do PDF (o texto só traz a faixa 1261–1266)",
+    "Teste estatístico exato usado em cada comparação (o texto cita teste t, Mann-Whitney e D'Agostino-Pearson, sem indicar por comparação)",
+    "Referências citadas (o PDF recebido tem as referências omitidas)",
+    "Não localizado no texto do PDF (conferir): Recidiva: nenhuma em 3 dias após a alta; 2 de 11 em 3 semanas; nenhuma em 1 ano nos 7 gatos localizados (com comparação a taxas de recidiva citadas de 35% e 36% no tratamento convencional)"
+   ],
+   "observacoes": "Artigo publicado em J Am Vet Med Assoc 2010; 237(11): 1261–1266, doi 10.2460/javma.237.11.1261 (versão de autor no PubMed Central). Apresentado em forma de resumo em 2008. Ligação fraca com A1, A2 e A3: não usa prontuário, ECG nem ultrassom; o vínculo com a tese é só o FIC e o estresse. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–9 do PDF = p. 1261–1266 da revista (faixa do artigo; sem número por página no texto); p. 10 do PDF = conclusão, abreviações e referências omitidas",
+   "paginas_pdf": 13,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/nihms707928.pdf",
+   "autor": "Cooper et al.",
+   "ano": "2010"
+  },
+  {
+   "codigo": "N231",
+   "referencia_curta": "Reche e Buffington (1998)",
+   "titulo": "Increased tyrosine hydroxylase immunoreactivity in the locus coeruleus of cats with interstitial cystitis",
+   "tipo_estudo": "Estudo comparativo post mortem de imuno-histoquímica para tirosina hidroxilase no tronco encefálico de 6 gatos com cistite intersticial (IC) e 6 gatos saudáveis",
+   "impressao": "Compara a imunorreatividade à tirosina hidroxilase (THIR) no locus coeruleus de gatos com IC e de gatos saudáveis, com os gatos com IC sem sinais clínicos por pelo menos 2 semanas antes da eutanásia. Encontra mais marcação no locus coeruleus total e em 2 dos 3 núcleos analisados nos gatos com IC. Os autores sugerem mais atividade simpática central na IC, o que tem ligação indireta com o Artigo 2 (variabilidade da frequência cardíaca), sem medir VFC.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Objetivo: comparar a THIR no locus coeruleus, no núcleo parabraquial e no núcleo de Kölliker-Fuse de gatos com IC e de gatos saudáveis, estudando os gatos com IC em períodos sem crise",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1045"
+    },
+    {
+     "ponto": "Amostra: 6 gatos saudáveis (3 machos e 3 fêmeas) e 6 com IC (3 machos e 3 fêmeas); os gatos com IC foram observados diariamente e não tinham sinais urinários ou clínicos por pelo menos 2 semanas antes da eutanásia",
+     "pagina_pdf": 2,
+     "pagina_impressa": "1046"
+    },
+    {
+     "ponto": "Diagnóstico de IC: histórico, exclusão de outras causas por urinálise e urocultura e glomerulações na cistoscopia, feita só nas fêmeas por limite anatômico nos machos",
+     "pagina_pdf": 2,
+     "pagina_impressa": "1046"
+    },
+    {
+     "ponto": "Resultado geral: a THIR no locus coeruleus foi maior nos gatos com IC (5.3 ± 0.8% contra 3.0 ± 0.5%; p < 0.0002)",
+     "pagina_pdf": 2,
+     "pagina_impressa": "1046"
+    },
+    {
+     "ponto": "Conclusão dos autores: mais THIR no locus coeruleus de gatos com IC, sem sinais de doença ativa, é mais uma evidência de atividade simpática aumentada na IC",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1045"
+    }
+   ],
+   "como_usar": [
+    "Citar para dizer que há evidência em gatos (post mortem, amostra pequena) de maior atividade do locus coeruleus na IC, sem sinais de crise",
+    "Citar para a hipótese de sistema simpático aumentado na IC felina, ao discutir a VFC do Artigo 2, sem afirmar que a VFC foi medida"
+   ],
+   "onde_usar": [
+    {
+     "destino": "A2",
+     "secao": "Discussão",
+     "para_que": "Apresentar a hipótese de atividade simpática aumentada na FIC como possível explicação de achados autonômicos, sem medir VFC neste estudo",
+     "exemplo": "Citar Reche e Buffington (1998) para a hipótese de maior atividade simpática central na FIC, com a ressalva de que não há medida de VFC",
+     "paginas_pdf": [
+      1,
+      3
+     ]
+    }
+   ],
+   "cuidados": [
+    "Amostra pequena: 6 gatos por grupo; os autores dizem que a falta de poder impede concluir sobre o núcleo de Kölliker-Fuse (p. 3)",
+    "Análise post mortem de tecido: a THIR não mede atividade nervosa em vida; os autores reconhecem limites na quantificação por imuno-histoquímica (p. 3)",
+    "O estudo não mediu VFC, frequência cardíaca nem catecolaminas; a ligação com o Artigo 2 é só hipótese",
+    "O texto recebido é OCR com erros: alguns valores (sobretudo do núcleo parabraquial, p. 2 e 3) e o símbolo de desvio padrão estão ilegíveis ou trocados; conferir no PDF antes de citar número",
+    "Diagnóstico de IC em machos sem cistoscopia, o que muda a base do diagnóstico entre os grupos (p. 2)",
+    "Os autores dizem que não se sabe se as alterações da THIR são adaptativas ou causa da doença (p. 3)"
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Idade e peso dos gatos",
+    "Valor exato da THIR no núcleo parabraquial e no Kölliker-Fuse, por causa do OCR",
+    "Se o teste t foi pareado ou não pareado (o texto diz unpaired t test, p. 2)",
+    "Referências citadas (o PDF recebido tem as referências omitidas)",
+    "Não localizado no texto do PDF (conferir): THIR no núcleo parabraquial (PB), leitura do OCR: 4.3 ± 1.1% contra 3.0 ± 0.7% (p = 0.03)",
+    "Não localizado no texto do PDF (conferir): Por núcleo: maior no complexo do locus coeruleus (8.7 ± 1.8% contra 5.7 ± 1.5%; p = 0.01) e no parabraquial (4.3 ± 1.1% contra 3.0 ± 0.7%; p = 0.03); sem diferença no Kölliker-Fuse (3.1 ± 1.5% contra 2.0 ± 0.5%; p = 0.12)"
+   ],
+   "observacoes": "Artigo publicado em J Urol 1998; 169: 1045–1048 (Reche AJr, Buffington CAT). O texto recebido é OCR de baixa qualidade; os números acima foram lidos com cuidado, mas devem ser conferidos no PDF original. Ligação com A2 é indireta: o estudo trata de atividade simpática central, não de VFC. Não há ligação com A1 nem A3. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–3 do PDF = p. 1045–1048 da revista (cabeçalhos: PDF p. 1 = 1045, PDF p. 2 = 1046, PDF p. 3 = 1047; o fim do artigo está na p. 3 do PDF)",
+   "paginas_pdf": 4,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/reche1998.pdf",
+   "autor": "Reche e Buffington",
+   "ano": "1998"
+  },
+  {
+   "codigo": "N232",
+   "referencia_curta": "Remer et al. (2014)",
+   "titulo": "Feline lower urinary tract disease in a German cat population",
+   "tipo_estudo": "Estudo retrospectivo de prontuários de 302 gatos com doença do trato urinário inferior felino (FLUTD), atendidos em hospital universitário alemão entre 2000 e 2007, com comparação de diagnósticos por idade, sexo, ambiente e achados de urinálise",
+   "impressao": "Analisa 302 gatos com FLUTD de um hospital universitário alemão e encontra cistite idiopática felina (FIC) como causa mais comum (55.0%), seguida de infecção urinária (UTI, 18.9%), tampão uretral (10.3%) e urolitíase (7.0%). FIC e tampão são mais comuns em gatos com menos de 10 anos, e UTI e neoplasia em gatos mais velhos. O artigo trata o FIC como diagnóstico de exclusão, o que tem ligação direta com a definição de classe latente do Artigo 1 sobre prontuários.",
+   "relevancia": "alta",
+   "pontos_principais": [
+    {
+     "ponto": "Objetivo: estudar dados epidemiológicos, sinais clínicos, urinálise e causas de FLUTD numa população de gatos de um hospital alemão, e verificar se idade, sexo, histórico e urinálise se associam a uma causa",
+     "pagina_pdf": 1
+    },
+    {
+     "ponto": "Fonte e seleção: busca no banco de dados de prontuários, de 982 gatos para 302 incluídos após exclusões (257 sem critérios de FLUTD, 54 sem urinálise, 59 sondados sem cultura prévia, 95 com antibiótico, 6 com uretrostomia perineal, 64 sem imagem e 52 sem coleta por cistocentese ou sonda)",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "Critérios de inclusão: exame físico documentado, urinálise completa, cultura urinária e imagem na apresentação; urina por cistocentese ou sonda; no caso de várias consultas, só a primeira entra",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "Definições (Tabela 1): FIC é diagnóstico de exclusão; UTI é crescimento bacteriano significativo, ≥ 10^3 UFC/ml, em amostra por cistocentese ou sonda; tampão uretral é achado no cateterismo e/ou cristais de estruvita com obstrução",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "Frequências gerais: FIC 55.0%, UTI 18.9%, tampão uretral 10.3%, urolitíase 7.0% e neoplasia da parede da bexiga 3.6%",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "Idade: FIC e tampão uretral foram mais comuns em gatos com menos de 10 anos (65.2% contra 35.8% para FIC); UTI e neoplasia cresceram com a idade (12.9% em gatos com menos de 10 anos contra 41.8% em gatos com 10 anos ou mais, para UTI)",
+     "pagina_pdf": 6
+    }
+   ],
+   "como_usar": [
+    "Citar para dar a frequência de FIC e UTI em gatos com FLUTD de um hospital universitário, com a ressalva de que a população mistura atendimento primário e encaminhados",
+    "Citar para a definição de FIC como diagnóstico de exclusão, que depende de excluir UTI, urolitíase, tampão e neoplasia com exames"
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Mostrar como se define o diagnóstico de FIC por exclusão em prontuário, para comparar com o critério do modelo de classe latente",
+     "exemplo": "Citar Dorsch et al. (2014) para FIC como diagnóstico de exclusão e para os critérios de UTI da Tabela 1",
+     "paginas_pdf": [
+      2,
+      3
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Discutir como a população (primeiro atendimento contra encaminhados) muda a frequência de UTI e de FIC",
+     "exemplo": "Citar para a diferença de frequência de UTI entre estudos dos Estados Unidos (encaminhados) e de hospitais de primeiro atendimento",
+     "paginas_pdf": [
+      5,
+      7
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Introdução",
+     "para_que": "Dar o peso do FIC entre as causas de FLUTD, como contexto para a qualificação",
+     "exemplo": "Citar para FIC como causa mais comum de FLUTD (55.0% na série)",
+     "paginas_pdf": [
+      1,
+      3
+     ]
+    }
+   ],
+   "cuidados": [
+    "Estudo retrospectivo: as informações de vida em casa e de histórico não estavam completas para todos os gatos, e não havia questionário padronizado (p. 8)",
+    "Não foi feita uretrografia retrógrada, então estenoses e urólitos radiolúcidos podem ter sido perdidos (p. 8)",
+    "A população mistura atendimento primário e encaminhados, o que muda as frequências em relação a estudos só com encaminhados (p. 5 e 7)",
+    "Os autores citam FIC como diagnóstico de exclusão, mas também dizem que não está claro se o FIC é a doença de base nos gatos com tampão mineralizado e cristalúria grave (p. 8)",
+    "Erro na versão alemã do resumo: 62,5% para FIC em gatos com menos de 10 anos; o resumo em inglês, a Tabela 4 e o texto dão 65.2%. Usar 65.2%",
+    "A origem da amostra de urina foi diferente entre grupos: amostras por sonda foram mais comuns nos gatos com tampão do que nos com UTI (p < 0.001, p. 5), o que pode enviesar a comparação entre diagnósticos"
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Se a cistocentese ou a sonda foi usada igualmente nos demais grupos (o texto só compara tampão com UTI, p. 5)",
+    "Número de página impressa da revista por página do PDF (a numeração do cabeçalho é do PDF, de 1 a 8)",
+    "Pesos e idades por grupo com desvio padrão (estão na Tabela 2, lida em formato de texto com cortes)",
+    "Referências citadas (o PDF recebido tem as referências omitidas)",
+    "Número(s) 680 no campo 'amostra' não localizado(s) no texto do PDF."
+   ],
+   "observacoes": "Artigo publicado em Tierärztl Prax Kleintiere 2014; 42 (K): 231–239 (Dorsch R, Remer C, Sauter-Louis C, Hartmann K), com texto em inglês e alemão. Ligação alta com o Artigo 1 (prontuário, diagnóstico por exclusão, sem padrão-ouro) e com a qualificação. Não envolve ECG nem ultrassom. A faixa 231–239 vem da citação na página de rosto; a numeração de 1 a 8 no cabeçalho é do PDF. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–8 do PDF = p. 231–239 da revista (faixa do artigo; o cabeçalho de cada página traz 1 a 8, que é numeração do PDF); referências omitidas no fim da p. 8",
+   "paginas_pdf": 9,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/remer2014.pdf",
+   "autor": "Remer et al.",
+   "ano": "2014"
+  },
+  {
+   "codigo": "N233",
+   "referencia_curta": "Smit et al. (2024)",
+   "titulo": "How lazy are pet cats really? Machine learning and accelerometry",
+   "tipo_estudo": "Estudo observacional de coorte curta em casa: 28 gatos de estimação na Nova Zelândia, com acelerômetro de coleira e modelo de aprendizado de máquina (random forest) para classificar comportamentos, em verão e inverno, com análise por equações de estimação generalizadas (GEE)",
+   "impressao": "Mede por acelerômetro e aprendizado de máquina o comportamento de 28 gatos de estimação em casa, no verão e no inverno, e relaciona com acesso ao exterior, zona rural ou urbana, número de gatos, presença de crianças, idade e estação. Encontra mais atividade em gatos com acesso ao exterior no verão, mais alimentação em zona rural no inverno e diferenças por idade. Não trata de FIC nem de ECG; a ligação com a tese é indireta, como referência sobre ambiente doméstico.",
+   "relevancia": "baixa",
+   "pontos_principais": [
+    {
+     "ponto": "Objetivo: verificar como fatores do ambiente doméstico (acesso ao exterior, zona rural ou urbana, presença de crianças) e a estação influenciam o comportamento diário de gatos de estimação",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    },
+    {
+     "ponto": "Amostra: de 61 donos e 89 gatos, 60 gatos foram elegíveis (1 a 10 anos, sem doença urinária ou renal, diabetes ou hipertireoidismo); 28 gatos completaram as duas coletas",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Coleta: acelerômetro ActiGraph wGT3X-BT em coleira de liberação rápida, 30 Hz, com 6 dias de habituação e 7 dias de coleta, no verão (dezembro de 2022 a fevereiro de 2023) e no inverno (junho a agosto de 2023)",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Classificação: modelo random forest validado em outro estudo (ref. 17), com acurácia global de 73%, para oito comportamentos (ativo, deitado, sentado, em pé, higiene, uso da caixa, comendo e arranhando)",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "ponto": "Análise: GEE com distribuição de Poisson e seleção por retirada passo a passo (p maior que 0.10 retirado; p menor que 0.05 mantido no modelo final)",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Principal resultado: gatos com acesso ao exterior ficaram menos ativos no inverno que no verão (p = 0.003); nos gatos só dentro de casa não houve diferença entre estações",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que o comportamento de gatos de estimação em casa muda com ambiente e estação, com a ressalva de amostra pequena e de um único local",
+    "Citar como exemplo de método de medição do comportamento por acelerômetro, para o caso de a tese usar sensores em gatos"
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Apontar acesso ao exterior, zona rural ou urbana, número de gatos e crianças como variáveis que podem entrar na anamnese e confundir o diagnóstico",
+     "exemplo": "Citar Smit et al. (2024) para variáveis do ambiente doméstico que mudam o comportamento de gatos de estimação, com a ressalva de amostra pequena",
+     "paginas_pdf": [
+      3,
+      8
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Metodologia",
+     "para_que": "Mostrar que atividade e comportamento variam com estação e ambiente em gatos de casa, o que pode ser controlado no registro de ECG",
+     "exemplo": "Citar para a variação de atividade por estação e acesso ao exterior; a ligação direta com a VFC precisa de outra fonte",
+     "paginas_pdf": [
+      4,
+      7
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Introdução",
+     "para_que": "Mostrar a lacuna sobre o efeito do ambiente doméstico no comportamento de gatos",
+     "exemplo": "Citar para o pouco que se sabe sobre o efeito do ambiente doméstico no comportamento de gatos de estimação",
+     "paginas_pdf": [
+      1,
+      2
+     ]
+    }
+   ],
+   "cuidados": [
+    "Amostra pequena (28 gatos, de um só local, Manawatū-Whanganui), com muitas comparações e subgrupos pequenos, por exemplo 7 gatos rurais (p. 1 e 5)",
+    "Os autores dizem que o estudo 'clearly shows' que o ambiente tem grande impacto no comportamento (p. 1), mas o desenho, com 28 gatos, não estabelece causa",
+    "Inconsistência entre resumo e Tabela 3: o resumo dá 20 gatos em casas com criança e 8 sem, mas a Tabela 3 mostra 20 sem criança e 8 com criança no verão (p. 1 e 6). Conferir antes de citar o número",
+    "Inconsistência de faixa etária: a Tabela 2 dá júnior de 7 meses a 2 anos, prime de 3 a 6 e maduro de 7 a 10, mas a nota da Tabela 3 dá júnior de 1 a 2 anos, prime de 3 a menos de 7 e maduro de 7 a menos de 11 (p. 5 e 6)",
+    "O modelo classificador vem de outro estudo (ref. 17), com acurácia de 73%; erros de classificação não entram nas comparações",
+    "Os dados de atividade são de um só período por estação e de uma semana; o inverno de 2023 pode não representar outros anos",
+    "Não foram coletados dados de caça nem de presença do dono em casa; os autores dizem que essas explicações não podem ser testadas (p. 12 e 13)"
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Se a validação do modelo foi refeita com os gatos deste estudo (o texto cita só o modelo anterior)",
+    "Idade média e faixa dos 28 gatos analisados (só há contagem por faixa na Tabela 3)",
+    "Número de página impressa do PDF (o artigo do MDPI traz cabeçalho 'n of 16' e as referências ficam nas páginas 15 e 16, omitidas no texto recebido)",
+    "Referências citadas (o PDF recebido tem as referências omitidas)"
+   ],
+   "observacoes": "Artigo publicado em Sensors 2024, 24, 2623 (Smit M, Corner-Thomas RA, Draganova I, Andrews CJ, Thomas DG), doi 10.3390/s24082623, licença CC BY. Não trata de FIC, ECG nem ultrassom. Serve como referência de método (acelerômetro e aprendizado de máquina em gatos de casa) e de variáveis do ambiente doméstico, sem ligação direta com os Artigos 1, 2 ou 3. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–14 do PDF = p. 1–14 do artigo (cabeçalho 'n of 16'); referências nas p. 15–16 omitidas no texto recebido",
+   "paginas_pdf": 16,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/sensors-24-02623.pdf",
+   "autor": "Smit et al.",
+   "ano": "2024"
+  },
+  {
+   "codigo": "N234",
+   "referencia_curta": "Kosmal et al. (2026)",
+   "titulo": "Water consumption, hydration and health in domestic cats: a scoping review",
+   "tipo_estudo": "Revisão de escopo (scoping review) seguindo PRISMA-Scr, com 32 publicações de 1975 a 2025 sobre ingestão de água e hidratação em gatos domésticos",
+   "impressao": "Revisão de escopo que reúne 32 estudos sobre quanto água gatos domésticos bebem e como isso se relaciona com marcadores de hidratação. Os autores concluem que a ingestão hídrica dos gatos é baixa em relação ao requisito de 50 a 60 mL/kg/dia, que dietas úmidas aumentam a ingestão total e que gatos com dieta seca têm urina mais concentrada. Não há estudo com gatos com cistite ou doença urinária.",
+   "relevancia": "baixa",
+   "pontos_principais": [
+    {
+     "ponto": "Revisão de 32 publicações (1975 a 2025) sobre ingestão de água e hidratação em gatos; a maioria dos estudos foi feita em laboratório (26/32) com 2 a 55 gatos.",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "Gatos saudáveis consumiram de 22.8 a 51.2 mL/kg/dia de água total (5 estudos) e de 70.0 a 293.0 mL/dia (8 estudos).",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "Dieta seca associou-se a menor ingestão total de água e maior USG; em gatos que bebiam 42.0 a 52.1 mL/kg/dia de água total, a USG ficou abaixo de 1.035 apenas com dieta úmida ou dieta seca com água nutricionalmente enriquecida.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "A USG foi o biomarcador mais usado (16/32 estudos), com valores de 1.021 a 1.069; em todos os 16 estudos algum grupo teve USG acima de 1.035.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Dieta com mais proteína e mais sal aumentou a ingestão de água; gordura não aumentou.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Os autores apontam que a exigência de 50 a 60 mL/kg/dia vem de uma estimativa feita para cães, não de dados empíricos para gatos.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "ponto": "Não foram encontrados relatos de ingestão hídrica em gatos com doença renal ou urinária, embora esses estudos estivessem no escopo.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "11"
+    },
+    {
+     "ponto": "Os autores afirmam que o requisito mínimo de água para gatos em risco de doença urinária ou renal segue desconhecido, e que a ligação direta entre água e função renal em gatos não está clara.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que a hidratação de gatos é pouco estudada e que a maioria dos dados vem de gatos saudáveis em laboratório.",
+    "Citar para justificar que a dieta (seca ou úmida) deve ser registrada na anamnese, porque altera a ingestão de água e a concentração urinária."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Contexto sobre hidratação e risco urinário em gatos, sem ligação direta com FIC",
+     "exemplo": "Citar para dizer que a relação entre ingestão de água e doença urinária felina ainda não está estabelecida",
+     "paginas_pdf": [
+      1,
+      11
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Dieta e ingestão de água como variável de anamnese que pode confundir a classificação",
+     "exemplo": "Citar para lembrar que o tipo de dieta (seca ou úmida) altera a USG e deve constar nos prontuários",
+     "paginas_pdf": [
+      3,
+      11
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Dieta e volume de água como variáveis de controle no exame de bexiga",
+     "exemplo": "Citar para justificar o registro do tipo de dieta e da água oferecida em cada gato avaliado",
+     "paginas_pdf": [
+      3,
+      4
+     ]
+    }
+   ],
+   "cuidados": [
+    "É revisão de escopo: não avalia qualidade dos estudos nem faz meta-análise; as faixas citadas reúnem estudos heterogêneos (p. 3 e 11).",
+    "Os dados são de gatos saudáveis; nenhum estudo incluído é sobre cistite idiopática felina.",
+    "O requisito de 50 a 60 mL/kg/dia citado é uma estimativa do NRC a partir de cães (p. 2), não um valor validado para gatos.",
+    "Conflito de interesse declarado: financiado pela Cat Years (Peturio Holdings); um autor recebeu honorários e pesquisa de fabricantes de alimento (p. 14).",
+    "Os números dos estudos vêm como publicados, com unidades diferentes (mL/kg/dia e mL/dia); não somar ou comparar sem converter.",
+    "Achados de outros estudos citados (Lund et al., 1999; Piyarungsri et al., 2020; Blanchard et al., 2022; Rishniw e Bicalho, 2015) são citação, não resultado deste artigo."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Quantidade mínima de água que protege gatos de doença urinária ou renal: os autores dizem que é desconhecida (p. 1).",
+    "Relação direta entre ingestão de água e função renal em gatos: os autores dizem que não está clara (p. 2).",
+    "Ingestão hídrica em gatos com cistite ou doença urinária: não há dados incluídos (p. 11).",
+    "Ingestão de água de gatos com FIC: não avaliada neste artigo."
+   ],
+   "observacoes": "Tabelas 1 a 3 nas páginas 5 a 11. Lista de referências omitida no PDF lido (última página 14). Os números de frequência de cistite (2%) e de FLUTD em dieta seca (2.64 vezes) são de outros estudos citados. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–14 do PDF = p. 1–14 do artigo (texto até a conclusão; referências omitidas)",
+   "paginas_pdf": 18,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/skaf434.pdf",
+   "autor": "Kosmal et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N235",
+   "referencia_curta": "Sparkes (2018)",
+   "titulo": "Understanding feline idiopathic cystitis",
+   "tipo_estudo": "Resumo de revisão de especialista (Evidence in Practice, Veterinary Record), com base em artigo do In Practice de 2018",
+   "impressao": "Resumo clínico de um especialista sobre a cistite idiopática felina (FIC): diagnóstico por exclusão, causa desconhecida, possível papel do estresse e de alterações locais e neuro-hormonais da bexiga. O autor afirma que quase nenhum tratamento teve eficácia comprovada em ensaios controlados e que as únicas intervenções controladas com efeito foram dietéticas. Relevância alta para o diagnóstico de FIC sem padrão-ouro.",
+   "relevancia": "alta",
+   "pontos_principais": [
+    {
+     "ponto": "FIC é diagnosticada apenas depois de excluir outras causas reconhecidas de FLUTD (bacteriana, urolitíase, estenose uretral, tampões uretrais, trauma, neoplasia).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "486"
+    },
+    {
+     "ponto": "Investigação sugerida em gatos com sinais recorrentes de FLUTD: urinálise com sedimento e cultura, imagem (radiografia, uretrografia e cistografia com contraste, ultrassonografia quando apropriado) e, às vezes, biópsia da bexiga; sem causa específica, FIC é o diagnóstico presumido.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "487"
+    },
+    {
+     "ponto": "FLUTD representa cerca de três a cinco por cento dos casos felinos na clínica geral; FIC é o diagnóstico mais comum entre os casos de FLUTD, com 55 a 65 por cento dos casos.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "486"
+    },
+    {
+     "ponto": "Sem predisposição de raça; idade média típica de cinco a seis anos; alguns estudos mostram mais machos afetados e FIC como causa comum de obstrução uretral em machos.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "486"
+    },
+    {
+     "ponto": "Fatores de risco com pouca consistência: estresse, obesidade, conflito com outros gatos, pouco acesso ao exterior; dieta seca sugerida como fator de risco, sem relação causal comprovada.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "486"
+    },
+    {
+     "ponto": "Alterações locais da bexiga em alguns gatos com FIC, como menor concentração urinária de glicosaminoglicanos (GAGs); não se sabe se é exclusivo da FIC.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "486"
+    },
+    {
+     "ponto": "Alterações neuro-hormonais em alguns gatos com FIC: sugerem resposta ao estresse com aumento simpático e supressão adrenocortical; hipótese ainda não comprovada.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "486"
+    },
+    {
+     "ponto": "Nenhum medicamento (prednisolona, cloranfenicol, propantelina, GAGs) mostrou eficácia em ensaios clínicos randomizados e controlados.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "487"
+    },
+    {
+     "ponto": "As únicas intervenções controladas com efeito significativo foram dietéticas: em estudo não randomizado de 12 meses, dieta úmida reduziu recorrências e a USG foi menor (1.039 v 1.051).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "487"
+    },
+    {
+     "ponto": "Conduta atual: reduzir estresse no ambiente, aumentar a ingestão de água, dieta de alta qualidade, analgesia durante episódios agudos e amitriptilina em casos graves refratários (base em estudo único não controlado).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "487"
+    }
+   ],
+   "como_usar": [
+    "Citar para afirmar que FIC é diagnosticada por exclusão, sem teste específico.",
+    "Citar para mostrar que a ultrassonografia faz parte da investigação de FLUTD, sem ser diagnóstica de FIC por si só.",
+    "Citar para mostrar que o tratamento tem pouca evidência controlada, o que reforça a necessidade de um método diagnóstico melhor."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Introdução",
+     "para_que": "Base para dizer que FIC não tem padrão-ouro e é diagnóstico por exclusão",
+     "exemplo": "Citar para afirmar que a FIC é diagnosticada apenas após excluir as outras causas de FLUTD",
+     "paginas_pdf": [
+      1,
+      2
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Introdução",
+     "para_que": "Papel da ultrassonografia na investigação de FLUTD, antes do diagnóstico presumido de FIC",
+     "exemplo": "Citar para situar a ultrassonografia de bexiga como um dos exames de exclusão da FIC",
+     "paginas_pdf": [
+      2
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Panorama da etiologia desconhecida da FIC e da pouca evidência terapêutica",
+     "exemplo": "Citar para dizer que a patogênese da FIC segue incerta e que não há tratamento com eficácia comprovada",
+     "paginas_pdf": [
+      1,
+      2
+     ]
+    }
+   ],
+   "cuidados": [
+    "É resumo de especialista (opinião com base em artigos), não revisão sistemática; o próprio autor diz que os dados podem ser falhos (p. 487).",
+    "Muitos estudos citados têm poucos gatos com FIC (p. 486); citar a amostra junto ao achado.",
+    "Os valores de USG (1.039 v 1.051) vêm de estudo não randomizado citado, não de achado deste artigo; citar como citação.",
+    "A amitriptilina tem base em um estudo não controlado; os dois ensaios controlados curtos não mostraram eficácia (p. 487).",
+    "O feromônio facial sintético tem base em um estudo pequeno (p. 487).",
+    "Não há dados de ultrassonografia nos trechos lidos; o texto só cita a ultrassonografia como exame de investigação.",
+    "Declaração de conflito de interesses não aparece no PDF lido; confirmar no original."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Se a FIC é uma doença única ou uma síndrome com várias causas (p. 486).",
+    "Causa da FIC e a relação causal entre dieta seca e FIC (p. 486).",
+    "Se uma dieta terapêutica tem benefício além de uma boa dieta comercial de alta qualidade (p. 487).",
+    "Eficácia comprovada de qualquer medicamento em ensaio randomizado (p. 487).",
+    "Valor de ultrassonografia para diagnóstico de FIC (não discutido no texto lido)."
+   ],
+   "observacoes": "Texto é resumo de artigo publicado no In Practice (2018); PDF com duas páginas. Números de referência do artigo original não aparecem no PDF. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–2 do PDF = p. 486–487 do artigo (Veterinary Record, 28 de abril de 2018)",
+   "paginas_pdf": 2,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/sparkes2018.pdf",
+   "autor": "Sparkes",
+   "ano": "2018"
+  },
+  {
+   "codigo": "N236",
+   "referencia_curta": "Buffington (2004)",
+   "titulo": "Comorbidity of interstitial cystitis with other unexplained clinical conditions",
+   "tipo_estudo": "Artigo de revisão narrativa (The Journal of Urology), com dados de humanos com IC e do próprio autor em gatos com FIC",
+   "impressao": "Revisão que propõe que a cistite intersticial (IC) não é uma entidade única: há dois subtipos pela cistoscopia e muitas condições inexplicadas (dor pélvica, intestino irritável, fibromialgia, fadiga crônica) se sobrepõem a ela. O autor descreve, em humanos com IC e em gatos com FIC, um padrão de maior atividade simpática com resposta adrenocortical diminuída, e sugere que a FIC é um modelo natural do tipo I de IC. Relevância alta para A1 (subtipos e comorbidades) e para a hipótese neuroendócrina da FIC.",
+   "relevancia": "alta",
+   "pontos_principais": [
+    {
+     "ponto": "IC é uma síndrome de dor pélvica crônica de causa desconhecida e sem tratamento geralmente aceito; sintomas incluem dor vesical e aumento de frequência e urgência urinária.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1242"
+    },
+    {
+     "ponto": "Dois subtipos pela cistoscopia: tipo I (só glomerulações) e tipo II (úlceras de Hunner, com ou sem glomerulações); o tipo II ocorre em 15% a 20% dos pacientes na maioria dos estudos, e até 50% em alguns.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1242"
+    },
+    {
+     "ponto": "Os subtipos respondem de forma diferente: pentosan e antidepressivos tricíclicos parecem mais eficazes no tipo I; estimulação nervosa elétrica transcutânea e cistectomia supratrigonal aliviam mais o tipo II.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1242"
+    },
+    {
+     "ponto": "Em quatro estudos, pacientes com IC tiveram mais sintomas em outros sistemas (genitourinário, musculoskeletal, neurológico, gastrointestinal, cardiopulmonar, alérgico, endócrino e outros) do que controles; o autor relaciona isso a predomínio simpático do sistema nervoso autonômico.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "1243"
+    },
+    {
+     "ponto": "No subtipo de comparação de Erickson et al., 5 dos 9 sintomas significativamente mais frequentes em IC como um todo foram mais frequentes no tipo I; nenhum no tipo II.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "1243"
+    },
+    {
+     "ponto": "Hipótese central: em alguns pacientes com IC e outras condições inexplicadas, o sistema simpático atua sem a ativação correspondente do eixo HPA (hipotálamo-hipófise-adrenal).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1244"
+    },
+    {
+     "ponto": "Em gatos com FIC, o autor e seu grupo encontraram resposta de cortisol ao ACTH diminuída sob estresse e glândulas adrenais menores que as de gatos saudáveis, com menor tamanho das zonas fasciculata e reticularis (achados citados do próprio autor).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "1245"
+    },
+    {
+     "ponto": "Interpretação do autor: insuficiência adrenal primária leve ou menor reserva adrenal em gatos com FIC; hipótese de causa genética ou de desenvolvimento, que o autor considera a explicação mais parcimoniosa.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "1245"
+    },
+    {
+     "ponto": "Em mulheres com IC durante crise (n = 9 com cortisol livre), o cortisol livre e o DHEAS séricos foram menores do que na remissão (tabela 3).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "1246"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que IC/FIC pode reunir subtipos diferentes e que as comorbidades inexplicadas se sobrepõem, o que justifica testar classes latentes.",
+    "Citar para apresentar a FIC como modelo natural do tipo I de IC, com hipótese neuroendócrina, como base da discussão sobre a patogênese.",
+    "Citar para contextualizar que o predomínio simpático foi proposto em IC e FIC; a medida de equilíbrio autonômico precisa ser justificada por dados próprios."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Introdução",
+     "para_que": "Base para tratar subtipos e comorbidades como possíveis classes latentes na FIC",
+     "exemplo": "Citar para mostrar que IC pode não ser entidade única e que há subtipos I e II com respostas diferentes",
+     "paginas_pdf": [
+      1,
+      2
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Hipótese neuroendócrina e da reserva adrenal na patogênese da FIC",
+     "exemplo": "Citar para apresentar a hipótese de menor reserva adrenal e maior atividade simpática em gatos com FIC",
+     "paginas_pdf": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Discussão",
+     "para_que": "Predomínio simpático como hipótese em IC e FIC, relevante para medidas do sistema autonômico",
+     "exemplo": "Citar para dizer que o predomínio simpático foi proposto em FIC, sem prova direta, e que o ECG pode testar essa hipótese",
+     "paginas_pdf": [
+      2,
+      3
+     ]
+    }
+   ],
+   "cuidados": [
+    "Revisão narrativa, não sistemática; o autor cita seus próprios achados em gatos (refs. 48 e 49), sem tamanho de amostra no trecho lido.",
+    "Os dados em gatos vêm de estudos citados e do próprio autor; não há dados de ECG ou ultrassom neste artigo.",
+    "Os dados de comorbidade em humanos vêm de questionários e estudos com poder estatístico não calculado; o autor alerta para erro tipo II (p. 1243).",
+    "As tabelas 1 e 2 foram extraídas com colunas desalinhadas; conferir os valores no PDF original antes de citar percentuais.",
+    "Na tabela 3 o símbolo de desvio padrão não aparece no texto extraído; confirmar se os valores são média e DP.",
+    "Tamanho de amostra pequeno em IC (3 pacientes em remissão, na tabela 3).",
+    "Artigo de 2004: a literatura sobre FIC e IC avançou depois; checar estudos mais recentes antes de citar como estado atual."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Se a FIC é de fato um modelo natural do tipo I de IC (afirmação do autor, sem teste independente no texto).",
+    "Causa da queda de cortisol em IC: não identificada (p. 1245).",
+    "Se as alterações neuroendócrinas aparecem no basal ou só em testes provocativos: o autor sugere que só aparecem em testes provocativos (p. 1246).",
+    "Eventos de insuficiência adrenal tipo Addison em pacientes com IC: não relatados (p. 1247).",
+    "Benefício de reposição de glicocorticoide ou de exame adrenal antes de cirurgia: hipótese do autor, não validada (p. 1247).",
+    "Catecolaminas plasmáticas em IC humana: não relatadas (p. 1244)."
+   ],
+   "observacoes": "Buffington CAT. The Journal of Urology, vol. 172, p. 1242–1248, outubro de 2004. Número de página do PDF 6 (p. 1247) inferido pela sequência; não aparece impresso no trecho lido. Lista de referências omitida. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–6 do PDF = p. 1242–1247 do artigo (p. 1242 a 1246 impressas; p. 1247 inferida)",
+   "paginas_pdf": 7,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/tonybuffington2004.pdf",
+   "autor": "Buffington",
+   "ano": "2004"
+  },
+  {
+   "codigo": "N237",
+   "referencia_curta": "Nururrozi et al. (2020)",
+   "titulo": "Evaluation of lower urinary tract disease in the Yogyakarta cat population, Indonesia",
+   "tipo_estudo": "Estudo retrospectivo de série de casos em clínica veterinária universitária (n = 185 gatos com FLUTD), Yogyakarta, Indonésia",
+   "impressao": "Estudo retrospectivo com 185 gatos com FLUTD atendidos em uma clínica universitária de Yogyakarta entre 2017 e 2019. A cistite idiopática felina (FIC) foi o diagnóstico mais comum (56.1%), seguida de infecção urinária (25.3%) e urolitíase (13.0%); a FIC ocorreu em gatos jovens (média de 2.0 anos) e a maioria dos casos foi de machos. Tem relevância média para A1 e A3 como exemplo de como a FIC é diagnosticada por exclusão em outra população.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Estudo retrospectivo em 185 gatos com FLUTD do Veterinary Clinic da Universitas Gadjah Mada (Yogyakarta), de janeiro de 2017 a julho de 2019; só entraram gatos com exame clínico e laboratorial completos.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "1183"
+    },
+    {
+     "ponto": "Distribuição dos diagnósticos: FIC 56.1% (103), infecção urinária 25.3% (47), urolitíase 13.0% (24), obstrução uretral 4.9% (9) e neoplasia 0.4% (1).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1184"
+    },
+    {
+     "ponto": "FIC é diagnosticada por eliminação das outras causas específicas, com exame físico, urinálise, ultrassonografia e cultura bacteriana; a ultrassonografia detecta cálculos e sinais de inflamação.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "1183"
+    },
+    {
+     "ponto": "Idade média dos gatos com FIC de 2.0 anos (faixa de 0.6 a 7); gatos com infecção urinária e neoplasia tinham média de idade maior (9.1 e 9.8 anos), com diferença significativa.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1184"
+    },
+    {
+     "ponto": "Sexo: 82.1% dos casos de FLUTD eram machos; entre os casos de FIC, 77.5% eram machos e 22.5% fêmeas.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1184"
+    },
+    {
+     "ponto": "Persas foram 53.8% dos casos de FIC (55 de 103), frente a 44.9% do total (83 de 185).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1184"
+    },
+    {
+     "ponto": "Sinais clínicos na FIC: hematúria macroscópica em 41.3% (43 de 103), estrangúria em 18.8% (19) e polaciúria em 11.3% (12).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1184"
+    },
+    {
+     "ponto": "Os autores sugerem urocultura de rotina em gatos mais velhos com sinais de FLUTD, porque a infecção urinária foi mais frequente nessa faixa etária.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "1185"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que a FIC é diagnosticada por exclusão, com ultrassonografia e urinálise, em outra população.",
+    "Citar para mostrar que a proporção de FIC entre casos de FLUTD varia com a população atendida (clínica de referência ou não).",
+    "Citar para mostrar que a FIC foi mais frequente em gatos jovens e em machos nesse estudo, o que é útil para comparar com a amostra da tese."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Comparação da proporção de FIC e da distribuição por idade e sexo em outra população",
+     "exemplo": "Citar para comparar a proporção de FIC entre casos de FLUTD com a amostra de prontuários da tese",
+     "paginas_pdf": [
+      3,
+      4
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Papel da ultrassonografia na exclusão de outras causas de FLUTD antes do diagnóstico de FIC",
+     "exemplo": "Citar para justificar a ultrassonografia como exame de exclusão de cálculos e de massas no protocolo",
+     "paginas_pdf": [
+      2
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Epidemiologia da FLUTD e da FIC em populações fora da Europa e dos EUA",
+     "exemplo": "Citar para mostrar que a FIC é o diagnóstico mais comum de FLUTD também na Indonésia",
+     "paginas_pdf": [
+      1,
+      3
+     ]
+    }
+   ],
+   "cuidados": [
+    "Há incoerência interna: o texto diz que a hematúria foi maior na FIC com 57%, mas a tabela 2 mostra 41.3% (43 de 103); conferir no PDF antes de citar.",
+    "Na tabela 3, a raça doméstica em infecção urinária aparece como '3 (58.3)' e o texto diz que 58.3% é o maior percentual de infecção urinária; esses valores não batem com os totais (47 casos); não citar sem conferir.",
+    "Na discussão, a maioria dos gatos é descrita como errante (p. 1185), mas em outro trecho do mesmo texto como 'indoor and outdoor' (p. 1185); a condição de moradia não está clara.",
+    "Estudo retrospectivo de clínica de referência e de casos de primeira consulta; não é prevalência populacional.",
+    "A maioria das amostras de urina foi coletada por cateterização (resumo), o que pode elevar a infecção urinária, como os autores reconhecem (p. 1185).",
+    "A FIC é diagnóstico de exclusão, sem achado específico da bexiga; o estudo não tem controle e não confirma a FIC por biópsia.",
+    "Não há número de protocolo de comitê de ética; há apenas consentimento do dono e carta de designação (p. 1183). Verificar antes de citar como aprovado em comitê.",
+    "Muitos grupos têm menos de 10 gatos (neoplasia n = 1); a análise estatística foi feita só em grupos com pelo menos 10 gatos (p. 1183).",
+    "O estudo não declara conflito de interesses (p. 1185)."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Causas de FIC nesta população: não investigadas.",
+    "Sensibilidade e especificidade da ultrassonografia para FIC: não avaliadas (p. 1183).",
+    "Status de castração da maioria dos gatos errantes: desconhecido (p. 1185).",
+    "Se os percentuais se mantêm fora desta clínica: não avaliado.",
+    "Quantidade de gatos com FIC que tinham hematúria: o texto e a tabela não batem (p. 1184).",
+    "Não localizado no texto do PDF (conferir): Na discussão, os autores citam prevalência de FIC de 55.5% na Noruega (2003 a 2008) e de 50% a 63% em outros estudos; isso são citações."
+   ],
+   "observacoes": "Journal Veterinary World, vol. 13, n. 6, p. 1182–1186, junho de 2020 (acesso aberto). Não há seção formal de limitações; as limitações abaixo são as apontadas ou implícitas no texto. Lista de referências omitida no PDF lido (última página 4). Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–4 do PDF = p. 1182–1185 do artigo (p. 1186 não incluída no PDF lido)",
+   "paginas_pdf": 5,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Vetworld-13-1182.pdf",
+   "autor": "Nururrozi et al.",
+   "ano": "2020"
+  },
+  {
+   "codigo": "N238",
+   "referencia_curta": "Weese et al. (2011)",
+   "titulo": "Antimicrobial use guidelines for treatment of urinary tract disease in dogs and cats",
+   "tipo_estudo": "Diretriz de consenso (guidelines) de grupo de trabalho da International Society for Companion Animal Infectious Diseases (ISCAID), baseada em dados limitados e opinião de especialistas",
+   "impressao": "Diretriz internacional de 2011 sobre diagnóstico e tratamento de infecção urinária (ITU) em cães e gatos, feita por grupo de trabalho da ISCAID. Os autores dizem que há poucos dados objetivos e que as recomendações combinam evidência limitada com opinião de especialistas. Tem ligação indireta com a tese: define como excluir infecção bacteriana antes de diagnosticar cistite idiopática felina (FIC) e define infecção recorrente.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Diretriz feita com dados objetivos limitados; recomendações baseadas em dados disponíveis, quando existem, e em opinião de especialistas.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    },
+    {
+     "ponto": "Infecção urinária simples: infecção bacteriana esporádica em animal saudável, com anatomia e função normais; complicada: há anormalidade anatômica ou funcional ou comorbidade; recorrente: 3 ou mais episódios em 12 meses.",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "Infecção clinicamente significativa: disúria, polaciúria e/ou urgência com bactérias na urina; esses sinais não são específicos e podem ter causa não infecciosa.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "ponto": "Sedimento urinário sozinho não basta para diagnosticar ITU; hematúria e proteinúria são inespecíficas; a cultura quantitativa é obrigatória e a cistocentese é a amostra preferida; amostra de jato livre não deve ser usada.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "ponto": "Limiares de contagem: na cistocentese, qualquer crescimento pode ser significativo, e uma ITU típica tem 10^3 UFC/mL ou mais (sobrescrito perdido na extração); por cateter, 10^4 em machos e 10^5 em fêmeas; contaminação por pele pode ser descartada.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Tratamento inicial de ITU simples: amoxicilina ou trimetoprim-sulfonamida; duração típica de 7 a 14 dias, com 7 dias considerados razoáveis.",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "Sem sinais clínicos, não se indica urinálise ou urocultura após o tratamento; bacteriúria subclínica geralmente não deve ser tratada.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Recorrência e relapso: recorrência em menos de 6 meses após o fim do tratamento, com outro micro-organismo (reinfecção) ou o mesmo (relapso).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Suplementos como cranberry têm evidência insuficiente em animais; não há estudos de eficácia de antimicrobianos em cães e gatos.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    }
+   ],
+   "como_usar": [
+    "Citar para justificar que a FIC só é diagnosticada depois de excluir ITU por cultura quantitativa e amostra de cistocentese.",
+    "Citar para definir ITU simples, complicada e recorrente (3 ou mais episódios em 12 meses) ao descrever os critérios de exclusão.",
+    "Citar para mostrar que sedimento e sintomas sozinhos não bastam para afastar ou confirmar infecção."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Critério de exclusão de infecção urinária para classificar gatos com sinais de FLUTD como FIC",
+     "exemplo": "Citar para justificar que a infecção foi excluída por cultura quantitativa de amostra de cistocentese",
+     "paginas_pdf": [
+      2,
+      3
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Definições de ITU simples, complicada e recorrente, usadas no diagnóstico diferencial da FLUTD",
+     "exemplo": "Citar para definir ITU recorrente como 3 ou mais episódios em 12 meses",
+     "paginas_pdf": [
+      2,
+      4
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Limiar de contagem muda com a forma de coleta; ressalva para amostras de cateter",
+     "exemplo": "Citar para lembrar que a contagem de corte é diferente para amostras de cateter (machos e fêmeas)",
+     "paginas_pdf": [
+      3
+     ]
+    }
+   ],
+   "cuidados": [
+    "Não é estudo sobre FIC: a diretriz trata de ITU bacteriana e dá critérios para descartá-la, não para diagnosticar FIC.",
+    "As recomendações são de opinião de especialistas em grande parte; os próprios autores dizem que não há estudos de eficácia em cães e gatos (p. 9).",
+    "Os limiares de contagem vêm com expoentes em sobrescrito que a extração perdeu (10^3, 10^4, 10^5); conferir no PDF antes de citar os números.",
+    "A diretriz é de 2011 e foi feita para cães e gatos juntos; não separa a espécie em vários pontos.",
+    "Financiamento: encontro de elaboração com apoio educacional sem condições da Bayer Corporation USA (agradecimentos, p. 9).",
+    "Doses de antimicrobianos são para uso clínico; não são relevantes para a tese e não devem entrar no texto."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Eficácia dos antimicrobianos em ITU de cães e gatos: não há estudos publicados (p. 9).",
+    "Duração ideal do tratamento de ITU complicada: não definida (p. 4 e p. 6).",
+    "Limiar de contagem específico para gatos em amostra de cistocentese: o texto não separa espécie (p. 3).",
+    "Benefício de suplementos como cranberry em animais: insuficiente (p. 7).",
+    "Relação entre ITU e FIC: não tratada no texto."
+   ],
+   "observacoes": "Weese JS et al., Veterinary Medicine International, 2011, art. 263768, 9 p. (acesso aberto). PDF sem número de página impresso na página 1; número 1 inferido pela sequência. Lista de referências omitida no PDF lido. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–9 do PDF = p. 1–9 do artigo (p. 1 sem número impresso no trecho lido)",
+   "paginas_pdf": 9,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/VMI2011-263768.pdf",
+   "autor": "Weese et al.",
+   "ano": "2011"
+  },
+  {
+   "codigo": "N239",
+   "referencia_curta": "Carlstead et al. (1993)",
+   "titulo": "Behavioral and physiological correlates of stress in laboratory cats",
+   "tipo_estudo": "Estudo experimental controlado em gatos de laboratório (16 gatos, 8 por grupo), com medidas de cortisol urinário, testes hormonais e observação comportamental em vídeo",
+   "impressao": "Experimento em gatos domésticos de laboratório: 21 dias de cuidado imprevisível (horários irregulares, falta de contato humano e manipulações diárias) elevaram o cortisol urinário e a resposta adrenal ao ACTH, reduziram a resposta de LH ao LHRH e diminuíram a exploração. Os gatos passaram mais tempo escondidos atrás da caixa de areia, comportamento negativamente correlacionado com o cortisol. Relevância média: não é sobre FIC, mas trata de estresse crônico e comportamento de esconderijo em gatos, que se liga à hipótese de estresse na FIC.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Objetivo: medir efeitos do cuidado imprevisível sobre eixo hipófise-adrenal, eixo hipófise-gonadal e comportamento de gatos domésticos de laboratório; 8 gatos no grupo estressado (STR) e 8 no controle (CON), após 10 dias de linha de base e 21 dias de tratamento.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "143"
+    },
+    {
+     "ponto": "Cuidado alterado para o grupo STR: alimentação e limpeza em horários diferentes a cada dia, privação de comida de 6 a 18 h, ausência de conversa e carinho e manipulação diária imprevisível (transporte, contenção, cobertura da gaiola, mudança de gaiola, batidas).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "147"
+    },
+    {
+     "ponto": "Cortisol urinário do grupo STR ficou semelhante ao controle até o dia 7 e depois ficou acima do controle na maioria dos dias seguintes (P < 0.05).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "148"
+    },
+    {
+     "ponto": "Após o tratamento, a resposta de cortisol sérico ao ACTH aumentou no grupo STR (P < 0.05) e não mudou no CON.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "149"
+    },
+    {
+     "ponto": "Resposta de LH ao LHRH reduzida no grupo STR após o tratamento (P < 0.05 aos 30 e 60 min); sem efeito sobre a testosterona nos machos.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "149"
+    },
+    {
+     "ponto": "Exploração e brincadeira diminuíram no grupo STR (T = 4; P < 0.05) e aumentaram no CON (T = 3; P < 0.05).",
+     "pagina_pdf": 7,
+     "pagina_impressa": "149"
+    },
+    {
+     "ponto": "Grupo STR passou mais tempo alerta e mais tempo em repouso atrás da caixa de areia do que o CON.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "151"
+    },
+    {
+     "ponto": "Permanência atrás da caixa de areia correlacionou negativamente com o cortisol urinário nos dois grupos (r = -0.68 no CON; -0.67 no STR; P < 0.05).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "151"
+    },
+    {
+     "ponto": "Os autores atribuem o efeito sobretudo à imprevisibilidade do cuidado, mais que a uma manipulação isolada.",
+     "pagina_pdf": 10,
+     "pagina_impressa": "152"
+    },
+    {
+     "ponto": "Os autores propõem que gaiolas tenham esconderijos, porque o comportamento de se esconder pode ser estratégia de adaptação; afirmam que mais experimentos são necessários para confirmar.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "153"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que cuidado imprevisível é um estressor crônico em gatos, com aumento de cortisol urinário e de resposta adrenal, como base para a hipótese de estresse na FIC.",
+    "Citar para mostrar que a previsibilidade e a rotina de cuidado devem entrar na anamnese do tutor como variável ambiental.",
+    "Citar como ressalva de que contenção e manipulação durante exames podem elevar cortisol, por isso o protocolo deve padronizar o manejo."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Ligação entre estresse crônico, eixo hipófise-adrenal e comportamento em gatos, como apoio à hipótese de estresse na FIC",
+     "exemplo": "Citar para mostrar que o cuidado imprevisível elevou o cortisol urinário e a resposta adrenal em gatos de laboratório",
+     "paginas_pdf": [
+      1,
+      6,
+      7
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Variáveis ambientais e de rotina como possíveis confundidores de anamnese",
+     "exemplo": "Citar para justificar que a previsibilidade do cuidado é registrada na anamnese, com a ressalva de que é um estudo em gatos de laboratório",
+     "paginas_pdf": [
+      10,
+      12
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Manejo e contenção durante exame de imagem como estressor que pode interferir no protocolo",
+     "exemplo": "Citar para justificar a padronização do manejo e do tempo de adaptação dos gatos antes do exame de bexiga",
+     "paginas_pdf": [
+      10,
+      12
+     ]
+    }
+   ],
+   "cuidados": [
+    "Não é sobre FIC nem sobre gatos com doença urinária; os gatos eram de laboratório, com 8 por grupo, em gaiolas individuais; não é o mesmo que gato doméstico em casa.",
+    "O estressor é complexo (rotina imprevisível e manipulações diárias), e os autores dizem que os efeitos não podem ser separados (p. 152).",
+    "Cortisol urinário é agregado de 24 h e não separa o efeito de estressores agudos dos crônicos (p. 152).",
+    "A relação entre esconder-se e cortisol é correlação em grupo pequeno (N = 8); o texto não diz que o esconderijo causa a queda de cortisol (p. 153).",
+    "Não há correção para múltiplas comparações descrita no texto; vários testes com P < 0.05.",
+    "Alguns dados são citados como não publicados (p. 146 e 153); não usar como achado confirmado.",
+    "Texto de 1993; o ensaio de cortisol e as referências de método são da época.",
+    "Achado de 'hiding' (esconder-se) tem nome em inglês no texto ('hiding'); traduzir com cuidado ao citar."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Que o esconderijo reduz o cortisol de forma causal (os autores dizem que precisa de mais experimentos, p. 153).",
+    "Efeito do cuidado imprevisível sobre a reprodução de gatos: não medido diretamente, só a resposta de LH (p. 153 e 154).",
+    "Efeito semelhante em gatos domésticos com doença urinária ou FIC: não avaliado.",
+    "Valores exatos das médias de cortisol: estão na figura, não no texto lido (p. 147 a 149).",
+    "Papel da previsibilidade em gatos que vivem em casa: não avaliado."
+   ],
+   "observacoes": "Carlstead K, Brown JL, Strawn W. Applied Animal Behaviour Science, 38 (1993) 143–158. Nas citações, a palavra 'uncontrollable' aparece com quebra de linha no PDF (uncontroll-able), copiada aqui sem a quebra. Lista de referências omitida no PDF lido. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–12 do PDF = p. 143–154 do artigo (texto até a discussão; referências omitidas)",
+   "paginas_pdf": 16,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/1-s2.0-016815919390062T-main.pdf",
+   "autor": "Carlstead et al.",
+   "ano": "1993"
+  },
+  {
+   "codigo": "N240",
+   "referencia_curta": "Caeiro et al. (2017)",
+   "titulo": "Development and application of CatFACS: are human cat adopters influenced by cat facial expressions?",
+   "tipo_estudo": "Estudo observacional com desenvolvimento de sistema de codificação (CatFACS) e análise de regressão em abrigos de animais",
+   "impressao": "O artigo cria o CatFACS, um sistema anatômico para codificar expressões faciais e comportamentos de gatos, e o aplica em 106 gatos de três abrigos do Reino Unido. A única variável comportamental associada a menor permanência até a adoção foi a frequência de esfregar-se em humanos (rub), enquanto expressões faciais e vocalizações não tiveram efeito. Tem pouca ligação com a tese, que trata de cistite idiopática felina, ultrassom, ECG e modelagem de prontuários.",
+   "relevancia": "baixa",
+   "pontos_principais": [
+    {
+     "ponto": "O CatFACS foi desenvolvido a partir do FACS humano, com 15 Action Units, 7 Action Descriptors e 7 Ear Action Descriptors, e concordância final de 84% entre codificadores.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "72"
+    },
+    {
+     "ponto": "Entre os comportamentos analisados, só a frequência de rub (esfregar-se na porta da baia) se correlacionou com a permanência no abrigo: quanto mais rubs, menor o tempo até a adoção.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "74"
+    },
+    {
+     "ponto": "Expressões faciais (CatFACS) e vocalizações não se associaram à velocidade de adoção, em contraste com o achado descrito para cães.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "76"
+    },
+    {
+     "ponto": "Machos foram adotados mais rápido que fêmeas, mesmo sendo menos numerosos no abrigo.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "74"
+    },
+    {
+     "ponto": "Cada gato foi filmado por 120 s com um pesquisador diante da baia; os futuros adotantes não estavam presentes nas sessões de gravação.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "70"
+    }
+   ],
+   "como_usar": [
+    "Pouca ligação com A1, A2 e A3. Citar só se a Qualificação precisar de um exemplo de codificação anatômica de comportamento felino (FACS) ou de comportamento de gatos em abrigos."
+   ],
+   "onde_usar": [],
+   "cuidados": [
+    "O resumo fala em seis Action Descriptors, mas os resultados (p. 72) falam em sete. Conferir antes de citar o número.",
+    "A correlação de rub com a permanência é fraca (r = −0.24) e o modelo explica pouco (R2 = 0.085); a interação rub x sentar foi achado exploratório.",
+    "Estudo com gatos em abrigos e vídeos de contexto variado, sem relação com cistite idiopática ou com a população da tese.",
+    "A permanência até a adoção é o desfecho de um sistema de abrigo, não um desfecho clínico."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Não há no texto recebido o valor do coeficiente beta do rub (o símbolo do sinal não foi extraído com clareza no PDF). Conferir no PDF original (p. 74).",
+    "Não localizado no texto do PDF (conferir): Estudo 1 analisou 7 horas de vídeos de 126 gatos de 13 países (material de vídeo, parte no YouTube). Estudo 2 filmou 106 gatos de três abrigos do Reino Unido, com 87 incluídos na análise final."
+   ],
+   "observacoes": "Não há uso direto para A1, A2 ou A3. onde_usar ficou vazio de propósito. As referências do artigo foram omitidas no texto recebido. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–12 do PDF = p. 66–77 do artigo",
+   "paginas_pdf": 13,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/1-s2.0-S0168159117300102-main.pdf",
+   "autor": "Caeiro et al.",
+   "ano": "2017"
+  },
+  {
+   "codigo": "N241",
+   "referencia_curta": "Heidenberger (1997)",
+   "titulo": "Housing conditions and behavioural problems of indoor cats as assessed by their owners",
+   "tipo_estudo": "Estudo transversal por questionário respondido por tutores (levantamento de moradia e problemas comportamentais em gatos domésticos, Alemanha)",
+   "impressao": "Questionário respondido por 550 tutores sobre 1177 gatos mostrou que 54.7% dos animais tinham algum problema comportamental segundo o tutor, sendo ansiedade (16.7%), arranhar móveis (15.2%) e problemas alimentares (10.9%) os mais citados; urinar fora do lugar apareceu em 8.2%. Fatores como grupos de dois ou três gatos, castração em fêmeas, pouco tempo de interação com o tutor e acesso externo irregular se associaram a mais problemas. O artigo não trata de cistite idiopática felina, mas traz dados de moradia e de anamnese relatada pelo tutor que podem apoiar a discussão do Artigo 1.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Dos 1177 gatos, 644 (54.7%) tinham problemas que o tutor queria mudar. Os mais citados foram ansiedade (16.7%), arranhar móveis (15.2%), problemas alimentares (10.9%), agressão (10.5%) e urinar ou marcar fora do lugar (8.2%).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "345"
+    },
+    {
+     "ponto": "Os dados vieram de tutores que responderam a um questionário anunciado numa revista para donos de animais, e não de exame clínico ou de veterinário.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "348"
+    },
+    {
+     "ponto": "Tutores que interagiam com o gato por várias horas, distribuídas ao longo do dia, relataram menos problemas (chi2 = 19.16, P = 0.01). Tutores experientes, com pelo menos quatro gatos antes, também relataram menos dificuldades (chi2 = 30.04, P = 0.01).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "353"
+    },
+    {
+     "ponto": "Dos 644 gatos com problemas, 568 (88.2%) foram tratados pelo próprio tutor. Ansiedade teve menos tentativas de tratamento que agressão e sujar a casa.",
+     "pagina_pdf": 10,
+     "pagina_impressa": "354"
+    },
+    {
+     "ponto": "Os autores concluem que os tutores muitas vezes não conseguem resolver os problemas sozinhos e que veterinários e especialistas deveriam orientar a moradia e o manejo.",
+     "pagina_pdf": 17,
+     "pagina_impressa": "361"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que, em estudo com tutores, moradia (grupos de gatos, acesso externo, tempo de interação) aparece associada a problemas comportamentais. Não é evidência sobre cistite.",
+    "Citar para discutir a limitação de anamnese relatada pelo tutor: o que é problema para um tutor pode ser comportamento normal, e a resposta depende da percepção dele."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Limitação dos dados de anamnese e de questionário respondido pelo tutor, por ser relato subjetivo.",
+     "exemplo": "Citar para mostrar que o relato do tutor é subjetivo e que o mesmo sinal pode ser visto como problema ou como normal.",
+     "paginas_pdf": [
+      17,
+      18
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Fatores de moradia e manejo que se associam a problemas comportamentais em gatos domésticos.",
+     "exemplo": "Citar para apoiar que grupos de dois ou três gatos e acesso externo irregular aparecem como fatores em estudo com tutores.",
+     "paginas_pdf": [
+      9,
+      10
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Viés de seleção em amostras recrutadas por convite público, como anúncio em revista.",
+     "exemplo": "Citar ao discutir o risco de viés de seleção quando o recrutamento é feito por anúncio em revista para tutores.",
+     "paginas_pdf": [
+      4
+     ]
+    }
+   ],
+   "cuidados": [
+    "O artigo não cita cistite, FIC nem urina em termos clínicos. O item urinar fora do lugar é um problema relatado pelo tutor (8.2%), não um diagnóstico.",
+    "Os dados vêm de 1177 gatos de 550 tutores que responderam por conta própria. Não há exame veterinário nem padrão-ouro. Usar só como exemplo de questionário com tutores.",
+    "A amostra tem mais raças puras que a população: o grupo-controle tinha 85% de gatos de raça doméstica contra 65% na amostra (p. 348).",
+    "Os resultados são de 1997 e usam testes chi2 separados para cada fator, sem modelo multivariado no texto recebido.",
+    "Os valores de chi2 e P foram copiados como impressos. A tabela de fatores de ansiedade (Tabela 6) tem valores difíceis de alinhar no texto recebido; não usar sem conferir no PDF."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Não é possível confirmar pelo texto recebido a ordem dos valores da Tabela 6 (ansiedade) porque o alinhamento das colunas se perdeu na extração. Conferir no PDF original (p. 358).",
+    "Não localizado no texto do PDF (conferir): Grupos de dois ou três gatos com mais problemas: chi2 = 31.75, P = 0.00",
+    "Não localizado no texto do PDF (conferir): Gatos castrados e, sobretudo, fêmeas castradas tiveram mais problemas que os inteiros (chi2 = 9.63, P = 0.02). Grupos de dois ou três gatos também tiveram mais problemas (chi2 = 31.75, P = 0.00)."
+   ],
+   "observacoes": "A página 8 do PDF (tabela de descanso) e a página 11 do PDF (tabela de estímulos) não têm número impresso. Os números 352 e 355 foram inferidos pela sequência. Conferir no PDF. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–20 do PDF = p. 345–364 do artigo (páginas 352 e 355 inferidas, sem número impresso)",
+   "paginas_pdf": 20,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/1-s2.0-S0168159196011343-main.pdf",
+   "autor": "Heidenberger",
+   "ano": "1997"
+  },
+  {
+   "codigo": "N242",
+   "referencia_curta": "Barry e Crowell-Davis (1999)",
+   "titulo": "Gender differences in the social behavior of the neutered indoor-only domestic cat",
+   "tipo_estudo": "Estudo observacional em 60 domicílios com dois gatos castrados e restritos a ambientes internos (observação focal, 10 h por casa)",
+   "impressao": "Em 60 casas com dois gatos castrados, sem acesso externo, o sexo dos gatos não mudou de forma significativa o comportamento afiliativo nem o agressivo. Pares de machos passaram mais tempo a menos de 1 m um do outro, e a agressão diminuiu com o tempo de convivência (r = −0.4372, p < 0.001). O achado é sobre convivência entre gatos e não trata de cistite idiopática felina nem de urina, por isso tem pouca ligação direta com a tese.",
+   "relevancia": "baixa",
+   "pontos_principais": [
+    {
+     "ponto": "Foram observadas 60 casas (20 de dois machos, 20 de duas fêmeas e 20 de macho e fêmea), por 10 h cada, totalizando 600 h de observação. Os gatos tinham de 6 meses a 8 anos, e todos eram castrados e sempre restritos a ambientes internos.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "197"
+    },
+    {
+     "ponto": "Não houve diferença significativa de sexo para comportamento afiliativo nem agressivo. Fêmeas nunca foram vistas fazendo allorub (esfregar-se) em outras fêmeas.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "201"
+    },
+    {
+     "ponto": "Pares de machos passaram mais tempo a 0–1 m um do outro (19.0%, contra 8.8% nas fêmeas e 8.6% nos pares macho-fêmea).",
+     "pagina_pdf": 10,
+     "pagina_impressa": "202"
+    },
+    {
+     "ponto": "Foram registrados 68 episódios de agressão em 600 h, sem diferença por sexo nem tipo de casa. O comportamento de rolar de costas (roll) nunca foi observado.",
+     "pagina_pdf": 10
+    },
+    {
+     "ponto": "Quanto mais tempo os gatos viviam juntos, menos agressão havia na casa (r = −0.4372, p < 0.001). Os autores sugerem que isso reflete a formação de relações sociais.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "203"
+    },
+    {
+     "ponto": "Dos 68 episódios de agressão, 13 ocorreram perto de um recurso (comida, caixa de areia ou local de descanso). A diferença em relação a longe dos recursos não foi significativa.",
+     "pagina_pdf": 12,
+     "pagina_impressa": "204"
+    }
+   ],
+   "como_usar": [
+    "Pouca ligação com A1, A2 e A3. Citar só se a Qualificação precisar de exemplo de convivência entre dois gatos em casa, ou de agressão que diminui com o tempo de convivência."
+   ],
+   "onde_usar": [],
+   "cuidados": [
+    "O estudo tem só casas com dois gatos, todos castrados e restritos a ambientes internos. Os resultados não valem para casas com mais gatos ou para gatos com acesso externo.",
+    "O texto diz que a amostra foi recrutada por anúncio em jornal e boca a boca (p. 197), mas na discussão diz que foi uma amostra aleatória (p. 207). Essa contradição deve ser conferida antes de citar.",
+    "Não há dado de saúde urinária, de cistite ou de estresse medido por exame. O comportamento foi observado com os tutores ausentes, por observação focal de 15 min.",
+    "Algumas correlações da Tabela 10 estão truncadas na extração. Não usar sem conferir no PDF.",
+    "Estudo de 1999 com 60 casas, com desvios-padrão grandes e variação individual forte, segundo os próprios autores."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Valores da Tabela 10 (correlações dentro de cada casa) não estão legíveis no texto recebido; conferir no PDF (p. 204).",
+    "Não há no texto recebido o valor de r da correlação negativa entre tempo de convivência e aproximações amistosas (p. 209).",
+    "Não localizado no texto do PDF (conferir): Total de episódios de agressão: 68 em 600 h; sem diferença por sexo (t = 0.54, gl = 118)"
+   ],
+   "observacoes": "onde_usar ficou vazio de propósito: o artigo não trata de FIC, cistite, urina nem de anamnese clínica. A citação de 'unpublished data' (Sung e Crowell-Davis; Wolfe e Crowell-Davis) não pode ser usada como fonte confirmada. As referências do artigo foram omitidas no texto recebido. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–17 do PDF = p. 193–209 do artigo (referências, p. 210–211, omitidas)",
+   "paginas_pdf": 19,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/1-s2.0-S0168159199000301-main.pdf",
+   "autor": "Barry e Crowell-Davis",
+   "ano": "1999"
+  },
+  {
+   "codigo": "N243",
+   "referencia_curta": "Bernstein e Strack (1996)",
+   "titulo": "A game of cat and house: spatial patterns and behavior of 14 domestic cats in the home",
+   "tipo_estudo": "Estudo observacional descritivo e preliminar, com um grupo de 14 gatos vivendo em uma única casa",
+   "impressao": "Estudo de 1996 sobre como 14 gatos sem parentesco usaram uma casa de 124,5 m²: territórios sobrepostos, locais preferidos com tempo compartilhado, dominância pouco definida e posições da cauda. Não trata de doença nem de estresse, então a ligação com a tese é indireta.",
+   "relevancia": "baixa",
+   "pontos_principais": [
+    {
+     "ponto": "Os gatos tinham territórios sobrepostos, mas individuais dentro da casa; machos adultos usaram em média mais cômodos que fêmeas adultas no início do estudo (5 contra 3).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "25"
+    },
+    {
+     "ponto": "Quase todos os indivíduos tinham locais preferidos; a maioria dividia esses locais no tempo (tempo compartilhado), e não no mesmo momento. No fim, todos compartilhavam ao menos um local.",
+     "pagina_pdf": 10,
+     "pagina_impressa": "32"
+    },
+    {
+     "ponto": "Densidade de 0.1 gato por m² na casa, cerca de 50 vezes a maior densidade observada em gatos ao ar livre, segundo os autores.",
+     "pagina_pdf": 13,
+     "pagina_impressa": "35"
+    },
+    {
+     "ponto": "Dominância: Julius era claramente dominante no início; depois da morte dele, Harry e Lily foram descritos como 'co-dominantes'. Os autores não encontraram hierarquia clara.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "33"
+    },
+    {
+     "ponto": "Posições da cauda 1 a 3 foram as mais usadas, em situações não agressivas; posições 4 e 5, ligadas a conflito, foram raras.",
+     "pagina_pdf": 12,
+     "pagina_impressa": "34"
+    },
+    {
+     "ponto": "Experimento de caixas: os gatos dominantes (Lily e Harry) ocuparam primeiro as caixas novas, e os demais só usaram depois que eles saíram.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "33"
+    }
+   ],
+   "como_usar": [
+    "Citar como exemplo de estudo sobre uso do espaço de gatos dentro de casa, tema que o próprio texto diz ter sido pouco estudado.",
+    "Não usar para afirmar relação com cistite ou FIC: o texto não menciona doença urinária nem mede estresse."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar que o comportamento espacial de gatos dentro de casa foi pouco estudado.",
+     "exemplo": "Citar para: uso do espaço em casa não estudado formalmente (p. 26).",
+     "paginas_pdf": [
+      4
+     ]
+    }
+   ],
+   "cuidados": [
+    "Estudo de 1996 com 14 gatos de uma única casa; não extrapolar para populações de gatos com FIC.",
+    "Um dos autores é a pessoa que morava com os gatos e fez as observações (p. 28), o que pode ter influenciado o registro.",
+    "A densidade de 113.000 gatos por km² vem de uma situação extrema e não é prevalência nem dado de população.",
+    "Não há menção a cistite, doença urinária ou estresse fisiológico no texto."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Estimativa de 60 milhões de gatos domésticos nos EUA (p. 25): o texto não cita fonte.",
+    "Doença da gata Melissa: o texto diz que ela era 'chronically ill', sem detalhar a doença."
+   ],
+   "observacoes": "Os números de densidade estão no texto como 0.1 e 113,000 (vírgula como separador de milhar, como impresso). Referências foram omitidas no PDF. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 3–16 do PDF = p. 25–38 do artigo (p. 1–2 são capa e aviso da editora)",
+   "paginas_pdf": 17,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/bernstein1996.pdf",
+   "autor": "Bernstein e Strack",
+   "ano": "1996"
+  },
+  {
+   "codigo": "N244",
+   "referencia_curta": "Buffington e Pacak (2001)",
+   "titulo": "Increased plasma norepinephrine concentration in cats with interstitial cystitis",
+   "tipo_estudo": "Estudo experimental com dois grupos (gatos saudáveis e gatos com cistite intersticial felina), com dosagem de catecolaminas plasmáticas e teste de estímulo com hormônio liberador de corticotrofina (CRF)",
+   "impressao": "Artigo de 2001 que compara 8 gatos saudáveis e 8 gatos com cistite intersticial felina (FIC). Os gatos com FIC tiveram noradrenalina e DHPG plasmáticos maiores, o que indica atividade simpática aumentada; o eixo hipotálamo-hipófise-adrenal não mudou. Tem ligação direta com o tema da tese (FIC, estresse e sistema nervoso).",
+   "relevancia": "alta",
+   "pontos_principais": [
+    {
+     "ponto": "Gatos com FIC tiveram noradrenalina plasmática maior que os saudáveis (1,222 6 864 versus 547 6 169 pg./ml., p 5 0.03).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2052"
+    },
+    {
+     "ponto": "O metabólito DHPG (dihydroxyphenylglycol) também subiu nos gatos com FIC (1,346 6 424 versus 989 6 282, p 5 0.03). Os autores o usam como marcador de renovação de vesículas neuronais.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2052"
+    },
+    {
+     "ponto": "Epinefrina ficou com tendência de aumento (225 6 121 versus 138 6 61); o texto diz que a diferença ficou 'at but not less than' o nível de significância (p 5 0.05).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2052"
+    },
+    {
+     "ponto": "Dopamina, DOPA e DOPAC não mudaram entre os grupos.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2052"
+    },
+    {
+     "ponto": "ACTH e cortisol, basais e após CRF, não diferiram entre os grupos; todos os valores ficaram dentro da faixa normal do laboratório.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2052"
+    },
+    {
+     "ponto": "Os autores ligam a atividade simpática e o locus coeruleus ao aumento de vigilância e a sinais de estresse, mas não sabem se isso é causa ou consequência da doença da bexiga.",
+     "pagina_pdf": 3
+    }
+   ],
+   "como_usar": [
+    "Citar para: observação clínica de estresse e FIC, apresentada pelos autores como hipótese (p. 2051).",
+    "Citar para: aumento de noradrenalina e DHPG em gatos com FIC, com a ressalva de amostra pequena (p. 2052).",
+    "Não citar como prova de que o estresse causa FIC: os autores dizem que causa ou consequência não foi determinada (p. 2053)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Introdução",
+     "para_que": "Ligar a FIC ao estresse e ao sistema nervoso simpático, com base em estudos em gatos.",
+     "exemplo": "Citar para: estresse associado a sinais urinários da FIC, hipótese dos autores (p. 2051).",
+     "paginas_pdf": [
+      1
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar a evidência de atividade simpática aumentada em gatos com FIC.",
+     "exemplo": "Citar para: noradrenalina e DHPG plasmáticos maiores em gatos com FIC (p. 2052).",
+     "paginas_pdf": [
+      2
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Discussão",
+     "para_que": "Relacionar atividade simpática aumentada em gatos com FIC a um desfecho do sistema nervoso autônomo, como a VFC, que este artigo não mede.",
+     "exemplo": "Citar para: atividade simpática aumentada em gatos com FIC (p. 2053); não citar como medida de VFC.",
+     "paginas_pdf": [
+      2,
+      3
+     ]
+    }
+   ],
+   "cuidados": [
+    "Amostra pequena: 8 gatos por grupo. Os autores dizem que, com amostra pequena, o risco de erro tipo II era alto (p. 2052).",
+    "Os gatos ficaram em gaiolas de metabolismo em uma colônia universitária, não em casa; não generalizar para gatos domiciliados.",
+    "O diagnóstico de FIC incluiu cistoscopia em todos os gatos com FIC, mas o texto diz que os controles saudáveis tiveram cistoscopia só nas fêmeas (p. 2051–2052).",
+    "Os dados de sistema nervoso são de plasma, não de bexiga; a conexão com a bexiga é hipótese dos autores (p. 2053).",
+    "Medida em um único momento (4 horas depois da recuperação); não mede estresse diário."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Se os controles saudáveis machos tiveram cistoscopia (o texto só fala das fêmeas).",
+    "Valores de referência de ACTH e cortisol do laboratório (citados como ref. 20, sem detalhe no texto).",
+    "Os valores da figura de ACTH e cortisol não foram transcritos no texto; só o resumo aparece.",
+    "Origem da noradrenalina plasmática (adrenal ou neurônios): os autores dizem que pode ter vindo da medula adrenal, sem confirmar.",
+    "Autoria dos relatos anteriores do grupo sobre o locus coeruleus (refs. 13 e 28): não confirmada no texto recebido.",
+    "Número(s) 2053 no campo 'conclusao' não localizado(s) no texto do PDF."
+   ],
+   "observacoes": "No texto extraído, o símbolo de ± aparece como '6' e o de = como '5' (p 5 0.03 = p = 0.03). Conferir no PDF antes de copiar números. Os valores estão como impressos, com vírgula como separador de milhar e ponto em decimais de p. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–3 do PDF = p. 2051–2053 do artigo (a página 2053 não aparece impressa no trecho recebido; inferida pela sequência); referências omitidas",
+   "paginas_pdf": 4,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/buffington2001.pdf",
+   "autor": "Buffington e Pacak",
+   "ano": "2001"
+  },
+  {
+   "codigo": "N245",
+   "referencia_curta": "Ellis et al. (2013)",
+   "titulo": "AAFP and ISFM feline environmental needs guidelines",
+   "tipo_estudo": "Diretriz (guideline) de consenso de especialistas sobre necessidades ambientais de gatos, da AAFP e ISFM, sem dados de estudo próprio no texto recebido",
+   "impressao": "Diretriz de 2013 que define as necessidades ambientais do gato em cinco pilares: local seguro, recursos separados, brincadeira e comportamento predatório, interação humana previsível e respeito ao olfato. Liga o ambiente à saúde, ao estresse e a doenças do trato urinário. É útil como referência clínica para a parte de ambiente e estresse da FIC, sem tratar da FIC de forma específica.",
+   "relevancia": "alta",
+   "pontos_principais": [
+    {
+     "ponto": "As necessidades ambientais são 'essential (not optional)' para o bem-estar do gato, e ligam-se à saúde física, ao bem-estar emocional e ao comportamento.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "219"
+    },
+    {
+     "ponto": "Gatos muitas vezes não mostram sinais claros de estresse; os autores citam estudos em que gatos 'estoicos' tinham catecolaminas elevadas.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "219"
+    },
+    {
+     "ponto": "Os autores associam algumas doenças e comportamentos indesejados a situações ambientais estressantes, com citação das refs. 1 a 3.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "219"
+    },
+    {
+     "ponto": "Pilar 1 (local seguro): deve haver pelo menos tantos locais seguros, de tamanho para um gato, quanto gatos na casa; com mais de uma entrada e em áreas separadas.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "222"
+    },
+    {
+     "ponto": "Pilar 2 (recursos separados): cada gato deve ter sua própria estação de alimentação; em casas com vários gatos, o mínimo é de dois locais de descanso, dois de alimentação e dois de higiene.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "223"
+    },
+    {
+     "ponto": "Pilar 5 (olfato): os autores citam doença do trato urinário entre os problemas de estresse que podem aparecer quando o gato não consegue expressar sinais sensoriais.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "227"
+    },
+    {
+     "ponto": "A avaliação das necessidades ambientais deve fazer parte de toda consulta preventiva, e pode ser seguida de encaminhamento a um consultor de comportamento se não houver melhora.",
+     "pagina_pdf": 10,
+     "pagina_impressa": "228"
+    }
+   ],
+   "como_usar": [
+    "Citar para: necessidades ambientais do gato como parte da saúde e do bem-estar, com base em diretriz de medicina felina (p. 219).",
+    "Citar para: doença do trato urinário entre os problemas ligados a estresse ambiental, como ponto de partida; o guia não trata da FIC de forma específica (p. 227).",
+    "Usar a lista de perguntas ambientais como sugestão para a anamnese do Artigo 1, sem atribuir aos autores uma relação causal com a FIC."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Introdução",
+     "para_que": "Mostrar que diretrizes de medicina felina tratam o ambiente do gato como fator de saúde e de estresse.",
+     "exemplo": "Citar para: necessidades ambientais 'essential (not optional)' (p. 219).",
+     "paginas_pdf": [
+      1
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Discussão",
+     "para_que": "Relacionar fatores do ambiente da casa, como recursos compartilhados e locais seguros, a sinais de estresse e de doença urinária.",
+     "exemplo": "Citar para: estresse ambiental ligado a doença do trato urinário (p. 227).",
+     "paginas_pdf": [
+      9
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Justificar a inclusão de perguntas sobre ambiente na anamnese do modelo de classe latente.",
+     "exemplo": "Citar para: avaliação das necessidades ambientais como parte da consulta preventiva (p. 228).",
+     "paginas_pdf": [
+      10
+     ]
+    }
+   ],
+   "cuidados": [
+    "O guia não cita a FIC nem estudos de FIC no texto recebido; não atribuir aos autores afirmação sobre FIC.",
+    "As recomendações são para todos os gatos, não são resultado de um estudo com desfecho medido.",
+    "A relação com doença urinária aparece em uma lista de problemas possíveis, sem força de associação indicada no texto.",
+    "O texto recebido não informa o grau de evidência das recomendações; não afirmar que são fortes."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Grau de evidência das recomendações (o texto recebido não traz essa informação).",
+    "Conteúdo das refs. 1 a 3 e 5, citadas para as associações de estresse e doença (referências omitidas).",
+    "Se a diretriz trata especificamente de FIC (o texto recebido não menciona FIC)."
+   ],
+   "observacoes": "Documento de 2013 (Journal of Feline Medicine and Surgery, 15, 219–230), com endosso da AAHA; é um guia clínico, não um artigo de pesquisa. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–11 do PDF = p. 219–229 do artigo; referências omitidas",
+   "paginas_pdf": 12,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/ellis-et-al-2013-aafp-and-isfm-feline-environmental-needs-guidelines.pdf",
+   "autor": "Ellis et al.",
+   "ano": "2013"
+  },
+  {
+   "codigo": "N246",
+   "referencia_curta": "Patronek et al. (1996)",
+   "titulo": "Risk factors for relinquishment of cats to an animal shelter",
+   "tipo_estudo": "Estudo caso-controle retrospectivo com entrevistas telefônicas: 218 domicílios que entregaram gatos a abrigo e 459 domicílios-controle sorteados por discagem aleatória",
+   "impressao": "Estudo de 1996 (EUA) sobre fatores de risco para a entrega de gatos domésticos a um abrigo. Os fatores modificáveis com maior peso foram expectativas sobre o papel do gato na família, acesso ao exterior, gato não castrado, falta de leitura sobre comportamento felino e eliminação inadequada diária ou semanal, que teve o maior risco entre os problemas de comportamento. Não cita FIC, mas a eliminação inadequada liga o artigo ao tema da tese.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Fatores modificáveis com maior fração atribuível populacional (PAR): expectativa sobre o papel do gato na família (67,0%), acesso ao exterior (38,4%), gato não castrado (29,4%), nunca ter lido sobre comportamento felino (26,6%) e eliminação inadequada diária ou semanal (23,5%).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "586"
+    },
+    {
+     "ponto": "Eliminação inadequada diária ou semanal foi o problema de comportamento associado ao maior risco de entrega; OR univariado de 28.27 (9.88-80.88) para diária e 4.07 (2.14-7.76) para semanal.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "585"
+    },
+    {
+     "ponto": "Os autores dizem que a eliminação inadequada pode ter causas comportamentais e médicas e que o tutor deve procurar o veterinário com rapidez.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "587"
+    },
+    {
+     "ponto": "Gatos com menos de seis meses tiveram o maior risco de entrega, em comparação com gatos acima de cinco anos (OR 14.17; 7.41-27.10 para menos de 6 meses).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "583"
+    },
+    {
+     "ponto": "Gatos com acesso ao exterior tiveram maior risco (OR ajustado 2.89; 1.71-4.88), mas os autores não conseguiram saber se isso se deve a menor apego ou a menos socialização.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "587"
+    }
+   ],
+   "como_usar": [
+    "Citar para: eliminação inadequada diária ou semanal associada ao maior risco de entrega de gatos, em estudo caso-controle retrospectivo (p. 585–587).",
+    "Citar para: os autores dizerem que a eliminação inadequada pode ter causas comportamentais e médicas e pedirem avaliação veterinária (p. 587).",
+    "Não citar como prova de causa: o desenho é caso-controle retrospectivo e os próprios autores dizem que não se pode concluir sobre causa (p. 587)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Justificar perguntas de anamnese sobre eliminação fora da caixa, com frequência e duração, como variável de risco.",
+     "exemplo": "Citar para: eliminação inadequada diária ou semanal como fator de risco (p. 587).",
+     "paginas_pdf": [
+      4,
+      6
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar a eliminação inadequada como problema associado a risco em um estudo de gatos domésticos.",
+     "exemplo": "Citar para: eliminação inadequada associada a entrega de gatos a abrigo (p. 585–587).",
+     "paginas_pdf": [
+      4,
+      6
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Discussão",
+     "para_que": "Discutir que a eliminação inadequada pode ter causa médica e comportamental e que o tutor deve procurar o veterinário.",
+     "exemplo": "Citar para: causas comportamentais e médicas da eliminação inadequada (p. 587).",
+     "paginas_pdf": [
+      6
+     ]
+    }
+   ],
+   "cuidados": [
+    "Desenho caso-controle retrospectivo: mostra associação, não causa (p. 587).",
+    "A população é de gatos de domicílios que entregaram ao abrigo e de domicílios com gatos (controles). Ninhadas, gatos ferais e errantes foram excluídos, e os autores dizem que os resultados não se estendem a eles (p. 586).",
+    "Os controles foram sorteados por telefone entre domicílios com gatos e cães; as entrevistas foram feitas de 0 a 110 dias depois da entrega (mediana de 8 dias) (p. 583).",
+    "Os números são dos EUA, de 1994–1995, e não tratam de FIC; não usar para dar prevalência.",
+    "O termo 'inappropriate elimination' não é definido no texto recebido; não supor que inclui sinais urinários."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Definição de 'eliminação inadequada' usada no questionário (texto não detalha).",
+    "Valores de tabelas com OCR ruim (Tabela 6, linhas 'expectation of work' e 'care expectations'); conferir no PDF antes de usar.",
+    "Se o questionário perguntava sobre sinais urinários específicos (o texto não diz).",
+    "Conteúdo das refs. 16 a 18 (declawing e problemas de comportamento), citadas na p. 586.",
+    "Não localizado no texto do PDF (conferir): Nunca ter visitado veterinário, OR não ajustado: 4.13 (2.71-6.31)",
+    "Não localizado no texto do PDF (conferir): Gatos que nunca visitaram um veterinário tiveram maior risco (OR 4.13; 2.71-6.31), mas a frequência de visitas não teve tendência clara depois do ajuste."
+   ],
+   "observacoes": "Sinal de decimal: o texto usa vírgula em alguns trechos e ponto em outros (ex.: 67.0% e 2.3 years); mantido como impresso. Reimpressão do JAVMA, vol. 209, n. 3, 1996. Referências omitidas no PDF. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–6 do PDF = p. 582–587 do artigo; p. 7 do PDF traz as referências (p. 588 inferida, não impressa no trecho); referências omitidas",
+   "paginas_pdf": 7,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Patronek1999Riskfactorsforrelinquishmentofcatstoananimalshelter.pdf",
+   "autor": "Patronek et al.",
+   "ano": "1996"
+  },
+  {
+   "codigo": "N247",
+   "referencia_curta": "Ribeiro et al. (2017)",
+   "titulo": "Yamamoto New Scalp Acupuncture for postoperative pain management in cats undergoing ovariohysterectomy",
+   "tipo_estudo": "Estudo clínico prospectivo, randomizado e cego, com 2 grupos de 10 gatos (acupuntura de couro cabeludo versus controle) em ovariohisterectomia",
+   "impressao": "Estudo de 2017 (Brasil) com 20 gatos submetidos a ovariohisterectomia: o grupo que recebeu acupuntura de couro cabeludo (YNSA) teve escore de dor menor nas primeiras 4 horas e nenhum resgate de analgesia, contra 4 de 10 no controle, mas essa última diferença não foi significativa (p = 0.08). Não trata de FIC; tem relevância baixa para a tese, útil só se a tese discutir dor felina.",
+   "relevancia": "baixa",
+   "pontos_principais": [
+    {
+     "ponto": "Desenho prospectivo, randomizado e cego, com 10 gatos por grupo: YNSA (pontos básicos D bilaterais, com agulha seca, de 20 minutos antes da indução até o fim da cirurgia) e controle sem acupuntura.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    },
+    {
+     "ponto": "Escore UNESP-Botucatu MCPS foi menor no grupo YNSA em 1, 2 e 4 horas após a extubação (p = 0.02, 0.006 e 0.04).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Escala IVAS não mostrou diferença entre os grupos (p > 0.05).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Resgate com tramadol: 4 de 10 gatos do controle e nenhum do grupo YNSA; a diferença não foi significativa (p = 0.08).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Tempo de recuperação anestésica menor no grupo YNSA (19 ± 7 contra 32 ± 16 minutos).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Os autores dizem que a queda do escore pode ter vindo de menor alteração psicomotora causada pela cetamina, o que é um fator de confusão para a escala MCPS.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "6"
+    }
+   ],
+   "como_usar": [
+    "Citar para: acupuntura de couro cabeludo reduziu escore de dor em gatos após ovariohisterectomia, em estudo pequeno e sem grupo simulado (p. 4).",
+    "Citar para: a escala UNESP-Botucatu MCPS é validada para dor em gatos (p. 6), se a tese precisar de uma escala de dor felina.",
+    "Não citar a conclusão sobre redução do resgate como resultado significativo: a diferença foi p = 0.08 (p. 4)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Apresentar uma escala de dor felina validada, se a revisão precisar tratar de dor em gatos.",
+     "exemplo": "Citar para: UNESP-Botucatu MCPS validada para avaliar dor em gatos (p. 6).",
+     "paginas_pdf": [
+      6
+     ]
+    }
+   ],
+   "cuidados": [
+    "Estudo de 20 gatos em um único hospital universitário, com pós-operatório de ovariohisterectomia, procedimento que não é a FIC.",
+    "Não há grupo simulado (sham) nem grupo sem analgesia pré-emptiva (por razões éticas, segundo os autores) (p. 7).",
+    "A cetamina usada na sedação pode alterar a escala MCPS (p. 6).",
+    "A avaliadora era estudante de veterinária treinada (p. 4).",
+    "A conclusão do resumo diz que a YNSA reduziu o uso de resgate, mas o teste não confirmou isso (p = 0.08)."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Valor de p do tempo de recuperação: o texto diz p = 0.03 (p. 4) e a Tabela 1 diz 0.039 (p. 5); conferir no PDF.",
+    "Sexo dos gatos: não informado no texto recebido.",
+    "Se o estudo recebeu financiamento: o texto recebido não traz essa informação."
+   ],
+   "observacoes": "Texto em inglês com símbolos ± e ≥ tratados como 'p ¼ 0.03' no OCR; valores transcritos com ponto decimal, como impressos. Paginação da prova do artigo (xxx, 1–9); as páginas do PDF têm o mesmo número. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–7 do PDF = p. 1–7 da prova (Veterinary Anaesthesia and Analgesia 2017, xxx, 1–9); p. 8 do PDF traz só a nota de referências omitidas",
+   "paginas_pdf": 9,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/ribeiro2017.pdf",
+   "autor": "Ribeiro et al.",
+   "ano": "2017"
+  },
+  {
+   "codigo": "N248",
+   "referencia_curta": "Robbins et al. (2019)",
+   "titulo": "Quantified water intake in laboratory cats from still, free-falling and circulating water bowls",
+   "tipo_estudo": "Estudo experimental crossover 3×3, aleatorizado, com gatos de colônia de laboratório mantidos em gaiolas individuais, comparando três tipos de bebedouro",
+   "impressao": "Estudo de 2019 com 14 gatos saudáveis que comparou bebedouro parado, circulante e de queda livre. Não houve diferença na ingestão de água nem no volume urinário, na densidade urinária ou na supersaturação relativa; só a osmolalidade urinária foi maior com o bebedouro circulante. Os autores dizem que a recomendação de água corrente para doenças urinárias pode não ser tão benéfica quanto se pensava; o estudo é diretamente ligado à FIC pelo tema, mas não incluiu gatos com FIC.",
+   "relevancia": "alta",
+   "pontos_principais": [
+    {
+     "ponto": "Ingestão diária de água (ml/kg/dia) não diferiu entre os bebedouros: parado 27,483 ± 5,847; circulante 26,327 ± 7,342; queda livre 26,137 ± 6,487 (P = 0.942).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "685"
+    },
+    {
+     "ponto": "A osmolalidade urinária foi maior com o bebedouro circulante (2584.7 ± 735.6 mOsm/kg) do que com o parado (2175.7 ± 480.7) e o de queda livre (2108.6 ± 508.3); P = 0.009 para as duas comparações.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "687"
+    },
+    {
+     "ponto": "Volume urinário, densidade urinária (USG) e supersaturação relativa (RSS) para estruvita e oxalato de cálcio não diferiram entre os bebedouros (P = 0.513, 0.595, 0.6 e 0.3).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "687"
+    },
+    {
+     "ponto": "Três gatos (21%) tiveram preferência individual por um bebedouro: gato 4 (circulante > parado, P = 0.039), gato 10 (queda livre > circulante, P = 0.005) e gato 11 (parado > circulante, P = 0.037).",
+     "pagina_pdf": 5,
+     "pagina_impressa": "686"
+    },
+    {
+     "ponto": "Os autores dizem que a recomendação de água corrente pode não ser tão benéfica quanto se pensava, e que a dieta seca (6% de umidade) pode explicar a falta de efeito.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "688"
+    },
+    {
+     "ponto": "Os autores citam que a FIC é a causa mais comum de FLUTD (55–69%) e que o aumento de ingestão de água pode ajudar pacientes com FIC, com a ressalva de que a etiologia não é conhecida.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "688"
+    }
+   ],
+   "como_usar": [
+    "Citar para: ingestão de água como estratégia de manejo da FIC, com a citação de Ref. 2 (p. 683).",
+    "Citar para: tipo de bebedouro não mudou a ingestão de água em gatos saudáveis de laboratório (p. 685), sem extrapolar para gatos com FIC.",
+    "Citar para: os autores dizerem que a recomendação de água corrente pode não ser tão benéfica quanto se pensava (p. 688), com a ressalva de que o estudo não incluiu gatos com FIC."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Introdução",
+     "para_que": "Mostrar que a ingestão de água é uma estratégia de manejo da FIC, com base em estudos citados pelos autores.",
+     "exemplo": "Citar para: ingestão de água como estratégia de manejo da FIC (citação de Ref. 2, p. 683).",
+     "paginas_pdf": [
+      2
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Discussão",
+     "para_que": "Discutir que bebedouros com água corrente não aumentaram a ingestão de água em gatos saudáveis nesse estudo.",
+     "exemplo": "Citar para: ingestão igual entre bebedouros e recomendação possivelmente menos benéfica (p. 688).",
+     "paginas_pdf": [
+      4,
+      7
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Incluir na anamnese o tipo de bebedouro e a ingestão de água, sabendo que o efeito do bebedouro não foi confirmado.",
+     "exemplo": "Citar para: tipo de bebedouro não mudou a ingestão de água em gatos saudáveis (p. 685).",
+     "paginas_pdf": [
+      4
+     ]
+    }
+   ],
+   "cuidados": [
+    "Os gatos eram saudáveis e não tinham FIC; os autores dizem que gatos com propensão à FIC podem responder de outro modo (p. 688).",
+    "Os gatos viviam em gaiolas de colônia de laboratório, não em casa; a preferência pode mudar em ambiente doméstico (p. 688).",
+    "Todos os gatos comiam ração seca (6% de umidade); o resultado pode depender da dieta (p. 688).",
+    "O estudo foi financiado pela Radio Systems Corporation, que também doou os bebedouros ao final do estudo (conflito declarado, p. 689).",
+    "A osmolalidade urinária foi medida depois de armazenamento a –80 °C por tempos diferentes; os autores dizem que isso pode ter influenciado o resultado (p. 687).",
+    "Dados faltantes de 2,9% da ingestão (17 de 588) (p. 689)."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Número de amostras de osmolalidade urinária: o texto diz n = 13 e a Tabela 5 diz n = 11.",
+    "Se os bebedouros testados eram do mesmo fabricante que doou os bebedouros: o texto diz só que a empresa doou os bebedouros.",
+    "Valor de P da interação entre tempo e ordem de tratamento: o texto traz 'P = 0.1.65' (provável erro de impressão).",
+    "Conteúdo das refs. 2 e 37 a 43 (FIC, FLUTD e USG), citadas na p. 688."
+   ],
+   "observacoes": "Os valores de ingestão e urina estão no texto com ponto decimal (27.483; 2584.7) e vírgula de milhar ausente, como impressos. Tabela 1 com n = 14; Tabela 6 com RSS por dia (dias 1, 7 e 14). Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–8 do PDF = p. 682–689 do artigo; referências omitidas",
+   "paginas_pdf": 9,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/robbins-et-al-2018-quantified-water-intake-in-laboratory-cats-from-still-free-falling-and-circulating-water-bowls-and.pdf",
+   "autor": "Robbins et al.",
+   "ano": "2019"
+  },
+  {
+   "codigo": "N249",
+   "referencia_curta": "Salman et al. (2000)",
+   "titulo": "Behavioral reasons for relinquishment of dogs and cats to 12 shelters",
+   "tipo_estudo": "Estudo observacional com questionário aplicado a pessoas que entregaram cães e gatos em 12 abrigos dos EUA, com comparação entre categorias de motivo de entrega",
+   "impressao": "Analisa motivos comportamentais de entrega de cães e gatos a abrigos nos EUA (1995–1996). Motivos comportamentais aparecem em 40% dos cães e 28% dos gatos entregues, e 'soils house' é o motivo comportamental mais citado para gatos. O texto não trata de cistite, de doença urinária nem de FIC.",
+   "relevancia": "baixa",
+   "pontos_principais": [
+    {
+     "ponto": "Objetivo: comparar motivos comportamentais, não comportamentais e mistos de entrega de cães e gatos com características do domicílio, do tutor e do animal.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "94"
+    },
+    {
+     "ponto": "Ao menos um motivo comportamental foi registrado para 40% dos cães e 28% dos gatos entregues.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "95"
+    },
+    {
+     "ponto": "Entre gatos, 'soils house' foi o motivo comportamental mais citado (43.2%) e também o mais citado no grupo misto (37.7%).",
+     "pagina_pdf": 6,
+     "pagina_impressa": "96"
+    },
+    {
+     "ponto": "Em gatos, a presença de outro animal no domicílio se associou à entrega por motivo comportamental: 71% comportamental, 51% misto e 45% não comportamental.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "97"
+    },
+    {
+     "ponto": "Entre cães, 50% dos adquiridos de abrigo foram entregues por motivo comportamental, contra 25% no grupo misto e 19% no não comportamental.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "99"
+    },
+    {
+     "ponto": "Cães entregues por motivo comportamental tinham menos de 3 meses de posse; gatos ficaram de 1 a 2 anos com o tutor antes da entrega.",
+     "pagina_pdf": 14,
+     "pagina_impressa": "104"
+    },
+    {
+     "ponto": "Os autores limitam as inferências às populações de abrigos, sem comparação com a população de cães e gatos.",
+     "pagina_pdf": 14,
+     "pagina_impressa": "104"
+    }
+   ],
+   "como_usar": [
+    "Usar como contexto de bem-estar e de motivos de entrega de gatos, sem tratá-lo como base do diagnóstico de FIC.",
+    "Se citado, citar só como estudo de abrigos dos EUA, com a ressalva de que não é amostra da população felina."
+   ],
+   "onde_usar": [],
+   "cuidados": [
+    "Relevância baixa: trata de entrega de animais a abrigos, não de cistite felina nem de diagnóstico.",
+    "Os motivos são categorias de questionário respondido pelo tutor, não diagnósticos clínicos.",
+    "Dados de 1995–1996 e de amostra de abrigos.",
+    "O texto extraído tem palavras coladas (p. 5 e p. 9); conferir os valores no PDF ou na tabela antes de citar."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Qualquer ligação com cistite idiopática felina, síndrome de Pandora ou sinais urinários: o texto não aborda esses temas.",
+    "Se 'soils house' corresponde a algum sinal urinário: não consta no texto."
+   ],
+   "observacoes": "Texto com palavras coladas em p. 5 e p. 9. Referências omitidas no texto recebido. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–15 do PDF = p. 93–105 do artigo (p. 1–2 sem paginação; p. 3 = p. 93)",
+   "paginas_pdf": 16,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/salman2000.pdf",
+   "autor": "Salman et al.",
+   "ano": "2000"
+  },
+  {
    "codigo": "N25",
    "como_usar": [
     "Mapa de leitura: usar a lista de referências para chegar às fontes primárias (19, 51, 54, N45, S2, S4, 53, 40, 43) e citar essas, não o informativo.",
@@ -22762,6 +30002,723 @@ window.DADOS_LEITURA_COMENTADA = {
    "arquivo": "PDF/Síndrome CIF/Sindrome-de-Pandora-Muito-alem-da-cistite.pdf",
    "autor": "Del Barrio et al.",
    "ano": "2020"
+  },
+  {
+   "codigo": "N250",
+   "referencia_curta": "Seawright et al. (2008)",
+   "titulo": "A case of recurrent feline idiopathic cystitis: the control of clinical signs with behavior therapy",
+   "tipo_estudo": "Relato de caso (case report) em revista de comportamento veterinário, com um gato",
+   "impressao": "Relata um gato macho castrado de 5 anos com cistite idiopática felina (FIC) recorrente, diagnosticada por exclusão de outras causas. Os surtos se ligaram a eventos estressantes (confinamento com outros gatos e cão no jardim) e ficaram sem recidiva por cerca de 6 meses por vez com terapia comportamental. Para o Artigo 1 traz a regra de diagnóstico por exclusão e o papel do estresse na anamnese; para o Artigo 3 traz a citação sobre adrenais pequenas.",
+   "relevancia": "alta",
+   "pontos_principais": [
+    {
+     "ponto": "Caso de gato macho castrado de 5 anos, com disúria e hematúria recorrentes por 3 meses, postura de micção e eliminação em locais inadequados.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "32"
+    },
+    {
+     "ponto": "Diagnóstico de FIC após exclusão de outras causas: hematúria leve, densidade 1.047, cristais de estruvita escassos, cultura sem crescimento, uretrografia e pneumocistografia sem uretrólitos ou anomalia uretral, com espessamento leve da parede vesical.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "33"
+    },
+    {
+     "ponto": "Exame comportamental: o gato era 1 de 6 gatos do domicílio, que formavam 4 grupos sociais; ele não via nenhum deles como parte do seu grupo e evitava sair ao jardim após a mudança de casa.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "33"
+    },
+    {
+     "ponto": "Estressores identificados: outros gatos do domicílio, gatos vizinhos no jardim, pessoas e cheiros estranhos e, como estressor agudo, o confinamento de todos os gatos num cômodo 2 dias antes de uma recidiva.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "33"
+    },
+    {
+     "ponto": "Tratamento em três partes: medicamentos (meloxicam, prazosina, dantroleno e GAG), mais aumento da ingestão de água e dieta úmida, e terapia comportamental com área central separada e bloqueio da visão do jardim.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "34"
+    },
+    {
+     "ponto": "Seguimento: sem recidiva por 6 meses; recidiva 2 dias após o confinamento de todos os gatos por erro do tutor; nova recidiva 48 horas após um cão perseguir o gato no jardim.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "34"
+    },
+    {
+     "ponto": "Discussão: FIC é a causa médica mais comum de micção anormal em gatos; a Tabela 2 mostra 55%-69% (citação de Kruger et al., 1991; Buffington et al., 1997; Gerber et al., 2005).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "35"
+    },
+    {
+     "ponto": "Estresse como fator desencadeante (flare factor): no estudo caso-controle citado, o fator mais influente foi viver com outro gato em conflito (Cameron et al., 2004). Os autores dizem que conflito entre gatos apareceu em mais de 70% dos casos de um centro de referência, em dado não publicado.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "36"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que FIC é diagnóstico de exclusão e que a investigação precisa descartar outras causas, como apoio ao Artigo 1 (p. 2 e 4).",
+    "Citar para mostrar que estresse recente, como confinamento, mudança de casa e conflito entre gatos, pode anteceder surtos, como item da anamnese do Artigo 1 (p. 3 e 5).",
+    "Citar a afirmação de adrenais pequenas como citação de Westropp et al. ao planejar a leitura do Artigo 3 (p. 4)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Revisão de literatura",
+     "para_que": "Apoiar que FIC é diagnosticada por exclusão de outras causas de sinais do trato urinário inferior",
+     "exemplo": "Citar Seawright et al. (2008), p. 2 e 4, e Kalkstein et al. (1999) como fonte da regra de exclusão",
+     "paginas_pdf": [
+      2,
+      4
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Confrontar o achado de adrenais pequenas em gatos com FIC com as medidas de adrenais do ultrassom",
+     "exemplo": "Citar Seawright et al. (2008), p. 4, como resumo de estudos citados (Westropp et al., 2003, 2006)",
+     "paginas_pdf": [
+      4
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Discutir que a anamnese deve registrar estressores recentes, porque eles podem preceder os surtos",
+     "exemplo": "Citar Seawright et al. (2008), p. 3 e 5, e Cameron et al. (2004) como citação do estudo caso-controle",
+     "paginas_pdf": [
+      3,
+      5
+     ]
+    }
+   ],
+   "cuidados": [
+    "Relato de um único gato: não generalizar; usar como ilustração, não como prevalência.",
+    "Tempo de seguimento inconsistente: 7 meses no resumo (p. 32) e 15 meses no texto (p. 34).",
+    "A frequência de 55%-69% (Tabela 2) é citação de outros estudos, não dado deste caso.",
+    "Mais de 70% de conflito entre gatos vem de dado não publicado (Casey); não citar como dado publicado (p. 36).",
+    "O tratamento combinou medicamentos, mudança de água e dieta e terapia comportamental; o efeito da terapia comportamental não foi separado.",
+    "Espessamento da parede vesical aparece como achado de contraste neste caso; não é achado de ultrassom.",
+    "Conferir no PDF: o texto extraído tem palavras cortadas (por exemplo, speciﬁc, ﬂare)."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Frequência de FIC em populações de gatos de outros países: o texto só cita a Tabela 2.",
+    "Efeito isolado da terapia comportamental: o caso combinou medicamentos, dieta e manejo.",
+    "Achado de adrenais pequenas em gatos com FIC como dado próprio dos autores: o texto cita outros estudos (Westropp et al., 2003, 2006).",
+    "Método de medida das adrenais: não consta no texto."
+   ],
+   "observacoes": "Relato de caso de Seawright et al. (2008) no Journal of Veterinary Behavior. Tabela 1 traz 'Blood 111' sem unidade clara; não usar sem conferir no PDF. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–6 do PDF = p. 32–37 do artigo (PDF 1 = p. 32; soma 31)",
+   "paginas_pdf": 7,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Seawright2008Acaseofrecurrentfelineidiopathiccystitis-thecontrolofclinicalsignswithbehaviortherapy.pdf",
+   "autor": "Seawright et al.",
+   "ano": "2008"
+  },
+  {
+   "codigo": "N251",
+   "referencia_curta": "Grant (2010)",
+   "titulo": "Effect of water source on intake and urine concentration in healthy cats",
+   "tipo_estudo": "Ensaio clínico crossover randomizado (2 × 2), pequeno, em gatos domésticos saudáveis, medido em casa pelos tutores",
+   "impressao": "Em 12 gatos saudáveis, a água oferecida em fonte aumentou o consumo diário (31.6 contra 22.9 ml/kg/dia), mas não diluiu a urina (osmolaridade 2537.7 contra 2468.9 mOsm/l, sem diferença significativa). Nenhum gato chegou à densidade urinária abaixo de 1.020, meta citada pelo autor para prevenir urolitíase. O autor não recomenda trocar o bebedouro pela fonte para aumentar a ingestão e diluir a urina.",
+   "relevancia": "baixa",
+   "pontos_principais": [
+    {
+     "ponto": "Objetivo e hipótese: gatos beberiam mais água e diluiriam mais a urina com fonte do que com bebedouro. O texto cita recomendações de aumento de ingestão para urolitíase e cistite idiopática.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "431"
+    },
+    {
+     "ponto": "Delineamento: 13 gatos internos, saudáveis, sem outros animais; crossover 2 × 2 com 7 dias de adaptação à fonte e 14 dias entre medidas. Um gato saiu por barbear excessivo, vômito e agressão à fonte; 12 foram analisados.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "432"
+    },
+    {
+     "ponto": "Consumo de água maior com fonte (31.6 ± 13.5 contra 22.9 ± 10.2 ml/kg/dia, P = 0.0381), mas a osmolaridade urinária não diferiu (2537.7 ± 440.8 contra 2468.9 ± 367.3 mOsm/l, P = 0.6579).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "432"
+    },
+    {
+     "ponto": "Sem diferença de consumo ou osmolaridade após excluir o gato 2, cuja dieta não se manteve igual entre os tratamentos.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "432"
+    },
+    {
+     "ponto": "Água que sumiu dos controles: 108.0 ± 56.0 ml/dia na fonte contra 25.3 ± 19.7 ml/dia no bebedouro. O autor atribui parte disso a respingos e evaporação, e não a consumo.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "432"
+    },
+    {
+     "ponto": "A densidade urinária abaixo de 1.020 (meta citada pelo autor para prevenir urolitíase) não foi atingida por nenhum gato em nenhum tratamento.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "433"
+    },
+    {
+     "ponto": "Percepção dos tutores: 10 de 12 acharam que o gato gostou da fonte, e 5 de 12 viram o gato brincar com ela.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "432"
+    },
+    {
+     "ponto": "Limitações apontadas pelo autor: população pequena e poder baixo para detectar diferenças pequenas.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "433"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que a fonte não diluiu a urina de gatos saudáveis, se o manejo de hidratação entrar no Artigo 1 ou no Artigo 3.",
+    "Citar para o trecho em que o autor diz que a evidência de diluição urinária é mínima, ao tratar de manejo de cistite (p. 1).",
+    "Usar como contexto de manejo, não como evidência sobre FIC."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Discussão",
+     "para_que": "Citar como contexto de manejo de água em gatos, sem ligação direta com o diagnóstico de FIC",
+     "exemplo": "Citar Grant (2010), p. 1 e 3, como estudo de manejo em gatos saudáveis",
+     "paginas_pdf": [
+      1,
+      3
+     ]
+    }
+   ],
+   "cuidados": [
+    "Gatos saudáveis, internos e sem doença urinária: não se aplica diretamente a gatos com FIC.",
+    "Amostra de 12 gatos e 14 dias por tratamento: poder baixo, reconhecido pelo autor (p. 3).",
+    "Os tutores mediram o consumo em casa, com correção por tapetes absorventes e controles de evaporação.",
+    "A fonte testada foi doada pelo fabricante (Veterinary Ventures), que não influenciou os resultados segundo o texto (p. 4). Registrar isso ao citar.",
+    "O texto extraído perdeu símbolos (±, P e ×) e tem palavras coladas; conferir os valores no PDF antes de citar."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Efeito da fonte em gatos com FIC ou urolitíase: o estudo não incluiu esses gatos.",
+    "Efeito de fonte oferecida junto do bebedouro habitual: o autor diz que é desconhecido (p. 3).",
+    "Relação entre aumento de hidratação e recidiva de FIC: o texto cita um único estudo (citação), sem dados próprios."
+   ],
+   "observacoes": "Fonte de água testada: Drinkwell, citada no texto. Texto com símbolos perdidos na extração (± e P). Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–4 do PDF = p. 431–434 do artigo (PDF 1 = p. 431; soma 430)",
+   "paginas_pdf": 4,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/10.1016_j.jfms.2009.10.008.pdf",
+   "autor": "Grant",
+   "ano": "2010"
+  },
+  {
+   "codigo": "N252",
+   "referencia_curta": "Brondani et al. (2013)",
+   "titulo": "Validation of the English version of the UNESP-Botucatu multidimensional composite pain scale for assessing postoperative pain in cats",
+   "tipo_estudo": "Estudo de validação psicométrica de instrumento (tradução, retrotradução e validação em duas fases), com gatos submetidos a ovariohisterectomia",
+   "impressao": "Valida a versão em inglês de uma escala composta de dor pós-operatória para gatos (UNESP-Botucatu, MCPS), em duas fases: análise de vídeos e aplicação clínica em hospital dos EUA. Os autores concluem que a escala é válida, confiável e responsiva quando usada por anestesistas e técnicos de anestesia, e propõem ponto de corte > 7 para analgesia de resgate. O tema é dor aguda, não FIC; liga-se à tese pela afirmação de que não há padrão-ouro para dor aguda em gatos.",
+   "relevancia": "baixa",
+   "pontos_principais": [
+    {
+     "ponto": "Objetivo: validar a versão em inglês da escala UNESP-Botucatu (MCPS) para dor pós-operatória aguda em gatos submetidos a ovariohisterectomia.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    },
+    {
+     "ponto": "Tradução por dois tradutores, síntese por um terceiro e retrotradução por um quarto, cego à escala original; três especialistas revisaram o conteúdo. Todos os itens passaram de 0.5, exceto pressão arterial, que os pesquisadores mantiveram apesar do desacordo entre os especialistas.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "ponto": "Estrutura: 10 itens com escore de 0 a 30; análise fatorial com 3 fatores (expressão da dor, alteração psicomotora e variáveis fisiológicas), que explicam 30.7%, 30.4% e 12.0% da variância.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "ponto": "Fase 1 (vídeos): 30 gatos mestiços, 5 observadores cegos e um observador de referência, o próprio desenvolvedor da escala, comparado por kappa ponderado. Concordância de muito boa a moderada; atividade, atitude e conforto tiveram a menor concordância.",
+     "pagina_pdf": 12,
+     "pagina_impressa": "12"
+    },
+    {
+     "ponto": "Fase 2 (clínica, Colorado, EUA): 28 gatos fêmeas, sendo 16 com hidromorfona e 12 com fentanil; 3 observadores com o IVAS aplicado em paralelo.",
+     "pagina_pdf": 13,
+     "pagina_impressa": "13"
+    },
+    {
+     "ponto": "Consistência interna: alfa de Cronbach de 0.84 no total; 0.86 e 0.87 nas subescalas de expressão da dor e psicomotora; 0.28 na fisiológica, considerada inaceitável.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Discussão: os autores afirmam não haver padrão-ouro validado para dor aguda em gatos, porque as escalas usuais na espécie (SDS, IVAS, NRS) não foram testadas quanto à validade e confiabilidade.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "9"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que, em dor aguda felina, os autores afirmam não haver padrão-ouro validado (p. 9), como exemplo de problema parecido com a falta de padrão-ouro do Artigo 1, em outro desfecho.",
+    "Citar como exemplo de método de validação (tradução, retrotradução, kappa ponderado, CCI, alfa de Cronbach, ROC), sem tratar como estudo sobre FIC (p. 11–13).",
+    "Não usar os valores de dor como referência para FIC."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar que, para dor aguda em gatos, os autores afirmam não haver padrão-ouro validado; o trecho trata de dor pós-operatória, não de FIC",
+     "exemplo": "Citar Brondani et al. (2013), p. 9, como exemplo, em outro desfecho felino, da falta de padrão-ouro",
+     "paginas_pdf": [
+      9
+     ]
+    }
+   ],
+   "cuidados": [
+    "Trata de dor pós-operatória em ovariohisterectomia, não de FIC nem de ultrassom.",
+    "O 'padrão-ouro' do estudo é um observador, o próprio desenvolvedor da escala, e não um instrumento; não confundir com o padrão-ouro da FIC.",
+    "A subescala fisiológica tem consistência interna ruim (0.28); os autores recomendam usá-la só junto com as outras (p. 9).",
+    "O técnico de terapia intensiva subestimou a dor na fase 2; a validação foi restrita a anestesistas e técnicos de anestesia (p. 10).",
+    "Observadores não foram treinados no uso da escala, apenas receberam instruções (p. 12).",
+    "O texto extraído perdeu símbolos (≥, ±, ×) e tem palavras coladas; conferir os valores no PDF antes de citar."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Validade da escala em gatos com doença urinária ou FIC: o estudo não incluiu esses gatos.",
+    "Relação entre a escala e o diagnóstico de FIC: não consta no texto.",
+    "Desempenho da escala com observadores fora de anestesia, como o técnico de terapia intensiva: o texto diz que ficou abaixo, sem medida de validade para esse grupo.",
+    "Não localizado no texto do PDF (conferir): Ponto de corte para analgesia de resgate: > 7 (escala 0 a 30), com sensibilidade de 96.5% e especificidade de 99.5%; AUC de 0.996. Os autores associam a regra a 26.6% do escore máximo."
+   ],
+   "observacoes": "Numeração do próprio BMC ('Page n of 15'); o texto recebido tem 14 páginas. Financiado pela FAPESP; sem conflitos de interesse declarados (p. 14). Agradecimentos a especialistas que revisaram o conteúdo. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–14 do PDF = p. 1–14 do artigo (numeração 'Page n of 15' do BMC)",
+   "paginas_pdf": 15,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/1746-6148-9-143.pdf",
+   "autor": "Brondani et al.",
+   "ano": "2013"
+  },
+  {
+   "codigo": "N253",
+   "referencia_curta": "Poole (2021)",
+   "titulo": "Don't pee on that!' Comparing environmental modification and medical management in cats with FIC (Knowledge Summary)",
+   "tipo_estudo": "Resumo de conhecimento (revisão crítica de 16 estudos sobre tratamento de FIC: 14 ensaios randomizados e 2 relatos de caso)",
+   "impressao": "Revisão que pergunta se a modificação ambiental é superior ao tratamento médico para prevenir recidiva de FIC. A evidência é fraca: nenhum medicamento nem modificação ambiental mostrou eficácia clara frente a placebo. A amitriptilina de curto prazo pode aumentar a ocorrência de FIC, e nenhum estudo comparou tratamento médico isolado com ambiental. Para a tese, serve de base para dizer que a prevenção de recidiva é pouco testada.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Pergunta PICO: em gatos com FIC, a modificação ambiental é superior ao tratamento médico para prevenir recidiva?",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "ponto": "Conclusão da revisão: evidência fraca de que medicamento ou modificação ambiental previne recidiva em relação a placebo; amitriptilina de curto prazo pode contribuir para aumentar a ocorrência de FIC.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "ponto": "Chew et al. (1998), citação: amitriptilina por 12 meses, em 15 gatos; 9/15 sem sinais nos últimos 6 meses e alterações cistoscópicas persistindo em todos os gatos.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Kruger et al. (2003), citação: ensaio randomizado; amitriptilina de 7 dias não trouxe benefício sobre placebo e a recidiva foi mais rápida no grupo tratado.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "Buffington et al. (2006), citação: estudo observacional prospectivo em 46 gatos, com modificação ambiental multimodal e sem grupo controle concorrente; 70–75% sem sinais em 10 meses.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "Seawright et al. (2008), citação: um gato, 15 meses; episódios só ocorreram em situações estressantes, como obras. Os autores da revisão dizem que não serve como opção de tratamento para uma população.",
+     "pagina_pdf": 16,
+     "pagina_impressa": "16"
+    },
+    {
+     "ponto": "Lacuna apontada pelos autores da revisão: nenhum estudo comparou tratamento médico isolado com tratamento ambiental.",
+     "pagina_pdf": 15,
+     "pagina_impressa": "15"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que a evidência de prevenção de recidiva de FIC, por medicamento ou por ambiente, é fraca, na discussão da qualificação (p. 2 e 15).",
+    "Citar para mostrar que faltam estudos comparando tratamento médico e ambiental, como justificativa de lacuna (p. 15).",
+    "Não usar esta revisão como prova de eficácia de amitriptilina ou de manejo ambiental; ir aos originais conferidos no PDF."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Discussão",
+     "para_que": "Mostrar que a prevenção de recidiva de FIC é pouco testada e que a evidência disponível é fraca",
+     "exemplo": "Citar Poole (2021), p. 2 e 15, para a lacuna de evidência sobre prevenção de recidiva",
+     "paginas_pdf": [
+      2,
+      15
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar que fatores ambientais e de estresse aparecem na história de gatos com FIC, como item da anamnese",
+     "exemplo": "Citar Poole (2021), p. 8, 9 e 16, com os originais Buffington et al. (2006) e Seawright et al. (2008) como citação",
+     "paginas_pdf": [
+      8,
+      9,
+      16
+     ]
+    }
+   ],
+   "cuidados": [
+    "É um resumo de conhecimento: a avaliação de qualidade é do autor da revisão; conferir cada estudo original antes de citar (regra do cofre: nada sem conferência no PDF).",
+    "Os achados de Chew, Kruger, Buffington e Seawright são citações de estudos originais, não resultados desta revisão.",
+    "Divergência: o resumo cita MEMO com 75% (p. 3) e com 70–75% (p. 8); conferir no original.",
+    "Seawright et al. (2008): o resumo diz 15 meses, o que confere com o texto do próprio caso (ver N250, que tem 7 meses no resumo e 15 meses no texto).",
+    "Buffington et al. (2006) e Seawright et al. (2008) não têm grupo controle.",
+    "Autora trabalha para RCVS Knowledge e para Vets Now (p. 18); declarar se citar a revisão.",
+    "Busca feita em junho de 2020; publicado em março de 2021 (p. 1): a literatura posterior não está coberta."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Escore formal de risco de viés dos estudos: o texto só descreve a qualidade de forma qualitativa.",
+    "Valores de p de Kruger et al. (2003): o resumo diz 'no p-value available'.",
+    "Eficácia da amitriptilina além de 12 meses: não consta.",
+    "Não localizado no texto do PDF (conferir): Busca em CAB Abstracts e PubMed até 03/06/2020; 16 artigos relevantes após remover duplicatas (CAB: 189 resultados; PubMed: 315)."
+   ],
+   "observacoes": "Resumo de conhecimento do Veterinary Evidence, vol. 6, nº 1, 2021, DOI 10.18849/VE.V6I1.337. Próxima revisão marcada para 03/06/2022. Texto recebido termina na p. 18 de 20 (referências omitidas). Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–18 do PDF = p. 1–18 do resumo (rodapé 'page n of 20'; o texto recebido termina na p. 18 de 20)",
+   "paginas_pdf": 20,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/morrisj,+Poole+-+FIC.pdf",
+   "autor": "Poole",
+   "ano": "2021"
+  },
+  {
+   "codigo": "N254",
+   "referencia_curta": "Lee et al. (2025)",
+   "titulo": "Evaluation of total urethral thickness using ultrasonography in cats",
+   "tipo_estudo": "Estudo retrospectivo multicêntrico de referência diagnóstica por ultrassom (faixa de referência e curva ROC), em gatos",
+   "impressao": "Estabelece uma faixa de referência por ultrassom para a espessura uretral total em gatos clinicamente normais (2.20 ± 0.26 mm) e mostra que gatos com sinais do trato urinário inferior têm uretra mais espessa (2.75 ± 0.51 mm). Propõe um ponto de corte de 2.49 mm para triagem, com a ressalva de que o achado é inespecífico. Tem ligação média com a tese por ser ultrassom de trato urinário felino, mas trata da uretra, não da bexiga nem das adrenais.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Não havia faixa de referência de espessura uretral total por ultrassom em gatos; os autores fazem essa lacuna o objetivo do estudo.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "ponto": "Protocolo: corte sagital mediano, com medição logo craniana à sínfise pélvica, antes da sombra acústica do osso pélvico; espessura medida entre as bordas hiperecoicas ventral e dorsal da parede colapsada. O método foi adaptado de um estudo canino.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "2"
+    },
+    {
+     "ponto": "Os gatos com LUTS tiveram espessura maior que os normais (p < 0.001), com efeito muito grande (Cohen d 1.68).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Desempenho diagnóstico: AUC 0.859, corrigida por bootstrap para 0.858; corte de 2.49 mm com sensibilidade 75.9% e especificidade 88.2%. Corte de 2.62 mm com especificidade 96.2% e sensibilidade 67.8%.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "4"
+    },
+    {
+     "ponto": "Confiabilidade alta: ICC intraobservador 0.988 e interobservador 0.962, ambos com p < 0.001.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que, em gatos, o ultrassom de trato urinário inferior já tem faixa de referência para a uretra, mas não para a bexiga.",
+    "Citar, na metodologia, como exemplo de relato completo do protocolo de ultrassom em gatos: equipamento, transdutor, posição, plano e definição da medida.",
+    "Citar, no A1, como contraste: aqui o grupo de comparação foi definido por sinais clínicos e não por biópsia (p. 7)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar que a referência de ultrassom em gatos para a uretra ainda não estava estabelecida antes de 2025.",
+     "exemplo": "Citar para a lacuna de faixas de referência por ultrassom no trato urinário felino, com a frase de que nenhum estudo anterior estabeleceu essas faixas.",
+     "paginas_pdf": [
+      2
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Descrever o protocolo de aquisição e de medição de ultrassom em gatos, com o mesmo nível de detalhe.",
+     "exemplo": "Citar para justificar a descrição do equipamento, da posição do animal, do plano sagital e da forma de medir, e para a confiabilidade intra e interobservador.",
+     "paginas_pdf": [
+      2,
+      3,
+      5
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Contrastar a validação de um teste de imagem contra um grupo clínico com o problema sem padrão-ouro da tese.",
+     "exemplo": "Citar para mostrar que o grupo de referência foi definido por sinais clínicos e exames de urina, sem biópsia, o que limita a conclusão sobre a causa.",
+     "paginas_pdf": [
+      4,
+      7
+     ]
+    }
+   ],
+   "cuidados": [
+    "O estudo é de uretra, não de bexiga nem de adrenais. Não usar os valores como referência para a bexiga do A3.",
+    "O grupo com LUTS foi definido por hematúria ou polaquiúria, e o grupo normal por ausência de sinais e urinálise normal em até uma semana; não há biópsia nem histopatologia (p. 2 e 7).",
+    "O próprio estudo diz que a espessura é um indicador inespecífico (inflamação, edema, fibrose ou neoplasia) (p. 7).",
+    "Ponto de corte: 2.49 mm foi escolhido por sensibilidade. O corte de 2.62 mm tem mais especificidade. Os dois têm o mesmo índice de Youden, 0.641 (p. 4 e 5).",
+    "Medição em machos é na uretra pré-prostática; a comparação com cães exige cautela (p. 6).",
+    "Amostra com predomínio de Korean Shorthair (131 de 240 normais); pouca representação de raças (p. 6).",
+    "Gatos inteiros somam só 26; o poder estatístico para castração é baixo (p. 6 e 7).",
+    "Os ICC foram calculados sobre os mesmos vídeos, o que pode inflar a concordância (p. 7).",
+    "Estudo multicêntrico sem modelo de efeitos mistos para os centros (p. 7).",
+    "Só validação interna por bootstrap; não há validação externa (p. 4)."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Desempenho para cistite idiopática felina (FIC) como diagnóstico: o estudo usa LUTS como grupo de comparação, e o texto lido não separa FIC.",
+    "Efeito de castração por idade: a idade na castração não estava disponível (p. 6).",
+    "Valores de referência para bexiga ou glândulas adrenais: fora do escopo do estudo.",
+    "Validação em outra população ou em outro aparelho: não há no texto lido.",
+    "Redução da espessura após tratamento: só três gatos, relatados de forma descritiva (p. 6).",
+    "Não localizado no texto do PDF (conferir): Estudo retrospectivo com 302 gatos de dois hospitais da Coreia do Sul (abril de 2021 a maio de 2025): 240 clinicamente normais e 62 com sinais do trato urinário inferior (LUTS).",
+    "Não localizado no texto do PDF (conferir): Não se associaram à espessura: sexo (p = 0.299), castração (p = 0.593), peso (p = 0.299) e volume vesical (p = 0.727). Na regressão múltipla, LUTS foi o preditor mais forte (B = 0.557 mm)."
+   ],
+   "observacoes": "Texto lido inteiro (8 páginas). Lista de referências omitida no texto recebido; as referências citadas por número (15, 18, 26, 27) não têm nome completo no texto lido. Artigo com 302 gatos de dois centros. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–8 do PDF = p. 1–8 do artigo (paginação impressa igual à do PDF)",
+   "paginas_pdf": 8,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/fvets-12-1655498.pdf",
+   "autor": "Lee et al.",
+   "ano": "2025"
+  },
+  {
+   "codigo": "N255",
+   "referencia_curta": "Chang et al. (2023)",
+   "titulo": "Intra- and interobserver assessments of intestinal wall thickness and segmentations from transverse sections of feline abdominal ultrasound images",
+   "tipo_estudo": "Estudo retrospectivo de concordância interobservador e intraobservador (medidas de espessura da parede intestinal e segmentações manuais) em ultrassom abdominal de gatos",
+   "impressao": "Cinco observadores mediram quatro camadas da parede intestinal e segmentaram o intestino delgado em 20 gatos, quatro vezes cada um. As segmentações tiveram concordância muito maior que as medidas de espessura (coeficiente de Dice médio de 0,957). Os autores afirmam que o trabalho é base de referência (ground truth) para segmentação automática por aprendizado de máquina.",
+   "relevancia": "média",
+   "pontos_principais": [
+    {
+     "ponto": "Estudo de concordância em 20 gatos, com cinco observadores, quatro medições e quatro segmentações por observador; os dados vêm de um estudo anterior publicado (OSF).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "132"
+    },
+    {
+     "ponto": "Coeficiente de Dice intraobservador médio de 0,957 (0,933–0,972); a concordância das segmentações foi maior que a das medidas de espessura.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "131"
+    },
+    {
+     "ponto": "Métrica de consistência para área: ICC intraobservador 0,941 (0,820–0,950), citado na discussão.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "137"
+    },
+    {
+     "ponto": "Grupos do estudo: 5 gatos com SCEL, 5 com DII, 5 com outras condições não-DII e não-SCEL e 5 clinicamente normais (sem biópsia).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "133"
+    },
+    {
+     "ponto": "Os autores definem o Dice como medida de sobreposição entre segmentações (0 a 1) e usam ICC(1,1) para intraobservador e ICC(2,1) para interobservador.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "134"
+    },
+    {
+     "ponto": "Medidas de espessura são repetitivas e concordantes de forma ruim a excelente; a variação média é de 0,10 a 0,60 mm, comparável à espessura real das camadas.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "138"
+    },
+    {
+     "ponto": "Espessura total média do intestino delgado no conjunto: 2,67 (2,01–3,48) mm, comparada com dados de outros autores.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "137"
+    }
+   ],
+   "como_usar": [
+    "Citar para justificar que medidas manuais de espessura da parede intestinal têm repetibilidade pior que segmentações de área, o que sustenta a escolha de segmentação para o modelo.",
+    "Usar como referência de concordância humana (Dice e ICC) ao comparar a segmentação automática com a manual.",
+    "Citar como exemplo de protocolo de ground truth: observadores, repetições em ordem aleatória e pausas para reduzir viés de recência."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Protocolo de ground truth e concordância entre observadores antes da segmentação por aprendizado profundo.",
+     "exemplo": "Citar para descrever como estimar a variabilidade humana na segmentação, com Dice e ICC.",
+     "paginas_pdf": [
+      2,
+      4
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Comparar a concordância de segmentação com a de medidas de espessura e justificar a classificação por área ou forma.",
+     "exemplo": "Citar para sustentar que a área segmentada é mais consistente que a espessura medida manualmente.",
+     "paginas_pdf": [
+      7,
+      8
+     ]
+    }
+   ],
+   "cuidados": [
+    "Estudo de intestino delgado de gatos, não de bexiga nem de adrenais: a relevância é metodológica para o A3.",
+    "Os dados de concordância são de cinco observadores e 20 gatos, com ultrassom de três sondas e 768×1024 pixels; não generalizar para outros órgãos.",
+    "No texto recebido, a linha de total de espessura intraobservador aparece como 0,43 (0,10–0,35) mm; a média está fora do intervalo informado. Conferir no PDF antes de citar esse número.",
+    "Os autores dizem que a população não reflete necessariamente a prática clínica (p. 137)."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Ano da publicação original dos dados no OSF (citado como 'previamente publicado', sem referência no texto recebido)."
+   ],
+   "observacoes": "Referências omitidas no texto recebido; a lista completa não foi conferida. Ano 2023 vem do cabeçalho do artigo (Vet Radiol Ultrasound 2023;64:131–139). Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–8 do PDF = p. 131–138 do artigo (o texto recebido não inclui a p. 139)",
+   "paginas_pdf": 9,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Vet Radiology Ultrasound - 2022 - Chang - Intra‐ and interobserver assessments of intestinal wall thickness and.pdf",
+   "autor": "Chang et al.",
+   "ano": "2023"
+  },
+  {
+   "codigo": "N256",
+   "referencia_curta": "Basran et al. (2023)",
+   "titulo": "Combining ultrasound radiomics, complete blood count, and serum biochemical biomarkers for diagnosing intestinal disorders in cats using machine learning",
+   "tipo_estudo": "Estudo observacional analítico retrospectivo de coorte, com modelos de aprendizado de máquina sobre radiômica de ultrassom intestinal, hemograma e bioquímica sérica em gatos",
+   "impressao": "Com 149 gatos de três instituições, os autores combinaram radiômica de uma seção transversal do intestino delgado ao ultrassom, hemograma e bioquímica sérica em seis algoritmos de aprendizado de máquina. Os modelos normal versus anormal e indicação de biópsia tiveram acurácia média acima de 0,75, mas a classificação por tipo de doença ficou em torno de 0,50 a 0,53. Os autores afirmam que juntar os dados de sangue à radiômica não melhorou os resultados de forma relevante.",
+   "relevancia": "alta",
+   "pontos_principais": [
+    {
+     "ponto": "Desenho: coorte retrospectiva com 149 gatos de três instituições; biópsia de intestino delgado em até 30 dias do ultrassom e sangue em até 2 semanas.",
+     "pagina_pdf": 5
+    },
+    {
+     "ponto": "Radiômica: 442 atributos calculados pelo PyRadiomics sobre a segmentação manual de uma seção transversal do intestino; um fantoma de ultrassom foi usado para checar a qualidade de imagem entre instituições.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "892"
+    },
+    {
+     "ponto": "Seleção de atributos por método wrapper e por árvore de decisão (top 3, 5, 10 e 20), com seis algoritmos (SVM, KNN, RF, RF2, rede neural e Naïve Bayes) e validação cruzada de 10 vezes.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "893"
+    },
+    {
+     "ponto": "Acurácia média geral: Modelo 1 (normal versus anormal) 0,886 (0,871–0,912); Modelo 2 (biópsia versus não) 0,751 (0,735–0,818) no resumo; Modelo 3 (quatro classes) 0,504 (0,450–0,556); Modelo 4 (três classes) 0,531 (0,426–0,589).",
+     "pagina_pdf": 1,
+     "pagina_impressa": "890"
+    },
+    {
+     "ponto": "Melhores combinações por modelo (Tabela 3): Modelo 1 com KNN, wrapper e 3 atributos, acurácia 0,962; Modelo 2 com RF, árvore de decisão e 20 atributos, acurácia 0,896.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "900"
+    },
+    {
+     "ponto": "Para o Modelo 4, o texto cita SVM com 5 atributos de radiômica (wrapper) com acurácia 0,657 e curva ROC na Figura 7; a Tabela 3 traz 0,680 para o conjunto 4.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "900"
+    },
+    {
+     "ponto": "Os autores dizem que a variação entre segmentações manuais é bem menor que a de medidas de espessura, o que sustenta usar radiômica em vez de espessura.",
+     "pagina_pdf": 12,
+     "pagina_impressa": "901"
+    }
+   ],
+   "como_usar": [
+    "Citar para mostrar que modelos de aprendizado de máquina com radiômica de ultrassom intestinal foram testados em gatos, com resultados por tarefa de classificação.",
+    "Usar como comparação de desempenho: normal versus anormal e indicação de biópsia tiveram acurácia alta; a classificação por tipo de doença ficou fraca.",
+    "Citar como exemplo de risco de viés entre instituições e de necessidade de harmonização (ComBat) antes de combinar dados de vários centros."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Mostrar que ultrassom com radiômica e aprendizado de máquina já foi testado em gatos e que a classificação exata por diagnóstico ainda é difícil.",
+     "exemplo": "Citar para comparar a acurácia de classificação normal versus anormal com a da classificação por tipo de doença.",
+     "paginas_pdf": [
+      12,
+      13
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Descrever o fluxo de radiômica (segmentação manual, PyRadiomics, seleção de atributos, validação cruzada) e o uso de fantoma para controle de qualidade.",
+     "exemplo": "Citar para justificar a extração padronizada de atributos e o controle de qualidade de imagem entre centros.",
+     "paginas_pdf": [
+      3,
+      4
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Combinar dados de prontuário ou laboratório com outra fonte e discutir o ganho (ou a falta de ganho) ao juntar tipos de dados.",
+     "exemplo": "Citar para discutir que juntar hemograma e bioquímica à imagem não melhorou os modelos nesta amostra.",
+     "paginas_pdf": [
+      12
+     ]
+    }
+   ],
+   "cuidados": [
+    "A tese trata de bexiga e adrenais; este estudo é de intestino delgado. Usar só como referência metodológica (radiômica, seleção de atributos, validação) para o A3.",
+    "Inconsistência no texto: a média geral do Modelo 1 aparece como 0,886 no resumo (p. 890) e como 0,866 na discussão (p. 901), com o mesmo intervalo 0,871–0,912; conferir no PDF antes de citar.",
+    "Inconsistência no texto: a média do Modelo 2 aparece como 0,751 no resumo (p. 890) e como 0,759 nos resultados (p. 896), com o mesmo intervalo; conferir.",
+    "A conclusão diz acurácia de 'cerca de 0,95' para decidir biópsia (p. 902), mas os valores do texto recebido são 0,751 ou 0,759 (média) e 0,896 (melhor resultado do Modelo 2). Não citar o 0,95 sem conferir.",
+    "Para o Modelo 4, o texto dá 0,657 (Figura 7 e resultados) e a Tabela 3 traz 0,680 para o conjunto 4; conferir.",
+    "Números de atributos diferem entre seções: 442 (Métodos), 433 e 469 (Resultados), 475 (Métodos, conjunto 5). Conferir no PDF.",
+    "Dataset 3 do Modelo 1 com wrapper: média 0,873 fora do intervalo informado (0,885–0,912), o que sugere erro de transcrição; conferir na Figura 3.",
+    "Os grupos saudáveis vêm quase todos de uma instituição, são todas fêmeas e têm menos de 2 anos (p. 901); viés que os autores reconhecem.",
+    "Os autores citam outro estudo que não teve confirmação patológica de normalidade nas coortes saudáveis (p. 901)."
+   ],
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Valor de 'cerca de 0,95' de acurácia para decidir biópsia na conclusão (p. 902): não encontrado nos resultados do texto recebido.",
+    "Número exato de atributos no conjunto 5 (475, 469 ou 433, conforme a seção)."
+   ],
+   "observacoes": "Em parte das páginas 2 a 5 o texto veio com palavras coladas (extração imperfeita). Valores numéricos foram copiados como impressos. Referências omitidas no texto recebido. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "mapa_paginas": "p. 1–13 do PDF = p. 890–902 do artigo",
+   "paginas_pdf": 14,
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
+    "data": "2026-12-29",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Vet Radiology Ultrasound - 2023 - Basran - Combining ultrasound radiomics complete blood count and serum biochemical.pdf",
+   "autor": "Basran et al.",
+   "ano": "2023"
   },
   {
    "codigo": "N28",

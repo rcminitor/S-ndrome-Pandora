@@ -68,7 +68,7 @@ def validar(item: dict, guia: dict | None) -> list[str]:
             erros.append("ponto principal sem texto")
         elif pt.get("pagina_pdf") is not None and not _pagina_ok(pt.get("pagina_pdf"), total):
             erros.append(f"página fora do PDF: {pt.get('pagina_pdf')!r}")
-    if not item.get("onde_usar"):
+    if not item.get("onde_usar") and item.get("relevancia") != "baixa":
         erros.append("sem onde usar")
     for uso in item.get("onde_usar", []):
         if not isinstance(uso, dict):
