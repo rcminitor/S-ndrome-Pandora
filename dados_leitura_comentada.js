@@ -1,6 +1,6 @@
 // Gerado pelo Painel de Estudo (painel_local/leitura_comentada.py) a partir de Leitura\Leitura comentada IA\ do cofre.
 window.DADOS_LEITURA_COMENTADA = {
- "atualizado": "2026-12-29T10:24",
+ "atualizado": "2026-12-29T11:43",
  "total_acervo": 302,
  "secoes": [
   "Introdução",
@@ -22650,6 +22650,21 @@ window.DADOS_LEITURA_COMENTADA = {
      "ponto": "Amitriptilina é a droga com maior uso citado em FIC crônica, mas com evidência fraca (estudo não cego e sem placebo); GAG oral e glicocorticoides não têm comprovação em gatos.",
      "pagina_pdf": 12,
      "pagina_impressa": "158"
+    },
+    {
+     "ponto": "A revisão descreve como incomum (<5%) o desenvolvimento de FIC em gatos acima de 10 anos. O trecho não especifica o denominador.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "149"
+    },
+    {
+     "ponto": "O valor de aproximadamente 85% de resultados normais aparece na discussão da cistografia de duplo contraste e da uretrografia de contraste positivo. O artigo não separa o percentual por exame.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "153"
+    },
+    {
+     "ponto": "No estudo de longo prazo citado, sem cegamento e sem placebo, a revisão relata redução acentuada da gravidade em 60% após um ano. Os estudos de tratamento breve são distintos.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "157–158"
     }
    ],
    "como_usar": [
@@ -22700,13 +22715,11 @@ window.DADOS_LEITURA_COMENTADA = {
    "dialoga_com": [],
    "divergencias_fichamento": [],
    "nao_confirmado": [
-    "Símbolo '\\5%' no PDF (provavelmente 'menos de 5%' ou 'até 5%'); conferir na versão do editor antes de citar.",
-    "Amostra, delineamento e desfechos do estudo de amitriptilina não estão no texto.",
-    "Não há valor numérico de sensibilidade ou acurácia do ultrassom de bexiga para FIC no texto.",
-    "Lista de referências omitida no PDF; autores e anos dos estudos citados por número não aparecem no texto."
+    "NÃO CONFIRMADO — Amostra e magnitude do efeito na fonte primária de amitriptilina (Chew et al., 1998, ref. 29).",
+    "NÃO CONFIRMADO — Não há valor numérico de sensibilidade ou acurácia do ultrassom de bexiga para FIC no texto."
    ],
-   "observacoes": "O texto não declara objetivo formal; apresenta conceitos recentes da doença. A cópia do PDF está sem a lista de referências, por isso a numeração citada no texto não pode ser conferida aqui. Para citar, usar a versão do editor (Vet Clin Small Anim 35 (2005) 147–170). Os dados sobre adrenais aparecem só como citação de estudo de TC (ref. 28), sem método descrito. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
-   "mapa_paginas": "p. 1–22 do PDF = p. 147–168 do artigo (p. 1 = capa com título; referências omitidas)",
+   "observacoes": "A lista de referências ocupa as páginas 22–24 do PDF (168–170 impressas). O texto não declara objetivo formal. Os dados sobre adrenais remetem ao estudo de TC da ref. 28. Revisão pontual de Codex (GPT-6), 29/12/2026, nas páginas indicadas. A leitura inicial foi feita a partir da extração de texto.",
+   "mapa_paginas": "PDF 1–24 = páginas impressas 147–170",
    "paginas_pdf": 24,
    "leitura_completa": true,
    "lido_por_ia": {
@@ -22766,6 +22779,16 @@ window.DADOS_LEITURA_COMENTADA = {
      "ponto": "Feromônio facial sintético (Feliway): estudo de 12 gatos sem diferença significativa em 2 meses, com tendência a menos episódios; os autores pedem estudo maior.",
      "pagina_pdf": 9,
      "pagina_impressa": "541"
+    },
+    {
+     "ponto": "No estudo de glicosamina, a revisão imprime densidade urinária média de 1.050 ± 1.007 no início e 1.036 ± 1.010 após um mês (P < 0,01). Houve aumento simultâneo da oferta de alimento úmido. O estudo de dieta com 46 gatos é distinto.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "537"
+    },
+    {
+     "ponto": "Escore médio final atribuído pelos tutores: glicosamina 4,4 ± 0,7 e placebo 3,9 ± 1,6. A diferença entre grupos não foi significativa (P > 0,05).",
+     "pagina_pdf": 9,
+     "pagina_impressa": "541–542"
     }
    ],
    "como_usar": [
@@ -22814,13 +22837,13 @@ window.DADOS_LEITURA_COMENTADA = {
    "dialoga_com": [],
    "divergencias_fichamento": [],
    "nao_confirmado": [
-    "O sinal ± está perdido na extração do PDF nos valores de densidade urinária (1.050 ± 1.007) e de escore de saúde (4.4 ± 0.7); conferir na versão do editor.",
-    "Amostra e critérios dos estudos de propantheline (small study) e de cloranfenicol não aparecem no texto.",
-    "A fonte da dose de amitriptilina 5–10 mg não é identificada no texto.",
-    "Os valores de nutrientes da Tabela 2 vêm do texto; não foram conferidos com as embalagens."
+    "NÃO CONFIRMADO — Exatidão das medidas de dispersão da densidade urinária na fonte primária (ref. 52). Os valores acima reproduzem a revisão.",
+    "NÃO CONFIRMADO — Amostra e critérios dos estudos de propantheline (small study) e de cloranfenicol não aparecem no texto.",
+    "NÃO CONFIRMADO — A fonte da dose de amitriptilina 5–10 mg não é identificada no texto.",
+    "NÃO CONFIRMADO — Os valores de nutrientes da Tabela 2 vêm do texto; não foram conferidos com as embalagens."
    ],
-   "observacoes": "A cópia do PDF traz a capa do periódico e a lista de referências foi omitida; a numeração citada não pode ser conferida aqui. O primeiro autor se identifica como Scientific Affairs da Hill's Pet Nutrition (p. 533). Para citar, usar a versão do editor (Vet Clin Small Anim 37 (2007) 533–558). Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
-   "mapa_paginas": "p. 1–22 do PDF = p. 533–554 do artigo (p. 1 = capa com título; referências omitidas)",
+   "observacoes": "Gunn-Moore e Shenoy (2004), Oral glucosamine and the management of feline idiopathic cystitis, constam na ref. 52 (PDF 24, impressa 556). O primeiro autor declara afiliação à Scientific Affairs da Hill’s Pet Nutrition (impressa 533). Revisão pontual de Codex (GPT-6), 29/12/2026, nas páginas indicadas. A leitura inicial foi feita a partir da extração de texto.",
+   "mapa_paginas": "PDF 1–26 = páginas impressas 533–558",
    "paginas_pdf": 26,
    "leitura_completa": true,
    "lido_por_ia": {
@@ -22880,6 +22903,21 @@ window.DADOS_LEITURA_COMENTADA = {
      "ponto": "Não há resposta inflamatória significativa na bexiga de gatos com FIC (citação de outro estudo).",
      "pagina_pdf": 2,
      "pagina_impressa": "188"
+    },
+    {
+     "ponto": "A chamada “see algorithm” leva ao esquema neuroendócrino na própria página, que relaciona hipotálamo, hipófise, córtex adrenal, sistema simpático e órgãos-alvo.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "191"
+    },
+    {
+     "ponto": "Figura 1, questionário ambiental e clínico: histórico individual, dieta, moradia e contato com o tutor (PDF 10); comportamento nas últimas quatro semanas e rotina (11); espaço seguro, água, alimento e caixas de areia (12); sinais recentes e diagnósticos veterinários (13).",
+     "pagina_pdf": 10,
+     "pagina_impressa": "196–199"
+    },
+    {
+     "ponto": "Lund et al.: 70 casos e 95 controles. Obesidade (P = 0,004), temperamento nervoso (P = 0,007) e mudanças frequentes de dieta (P = 0,025) foram associados à FIC. Defauw et al.: 64 casos e 64 controles; estilo de vida inativo e maior resposta a ameaças (P < 0,01).",
+     "pagina_pdf": 4,
+     "pagina_impressa": "190"
     }
    ],
    "como_usar": [
@@ -22926,13 +22964,10 @@ window.DADOS_LEITURA_COMENTADA = {
    "dialoga_com": [],
    "divergencias_fichamento": [],
    "nao_confirmado": [
-    "Algoritmo diagnóstico citado no texto ('see algorithm') não está no texto recebido.",
-    "Conteúdo da Figura 1 (questionário ambiental) não está no texto recebido.",
-    "Valores exatos de P nos estudos citados: a extração mostra '5' no lugar do sinal de igual.",
-    "Referências completas omitidas no texto recebido; os estudos de Defauw et al. e o sul-coreano não têm ano nem título aqui."
+    "NÃO CONFIRMADO — Identificação de um fluxograma diagnóstico correspondente à chamada “see algorithm” (PDF 5, impressa 191)."
    ],
-   "observacoes": "Texto sem a lista de referências (marcado como omitido). Números sobrescritos de citação foram retirados nas citações copiadas. Os dados de 'resultados' são de estudos citados, não de dados próprios dos autores. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
-   "mapa_paginas": "p. 1–18 do PDF = p. 187–204 do artigo (p. 187 pela capa; p. 204 inferido, sem rodapé no texto)",
+   "observacoes": "Referências 42 e 43 (PDF 20, impressa 206): Defauw et al. (2011), Risk factors and clinical presentation of cats with feline idiopathic cystitis; Kim et al. (2018), Epidemiological study of feline idiopathic cystitis in Seoul, South Korea. Os achados são dos estudos citados. A leitura inicial suprimiu números sobrescritos nas citações copiadas. Revisão pontual de Codex (GPT-6), 29/12/2026, nas páginas indicadas. A leitura inicial foi feita a partir da extração de texto.",
+   "mapa_paginas": "PDF 1–23 = páginas impressas 187–209; Figura 1 no PDF 10–13 (impressas 196–199)",
    "paginas_pdf": 23,
    "leitura_completa": true,
    "lido_por_ia": {
@@ -22974,7 +23009,7 @@ window.DADOS_LEITURA_COMENTADA = {
      "pagina_impressa": "176"
     },
     {
-     "ponto": "Na radiografia desses 143 gatos, a alteração mais comum foi mucosa irregular (44.8%); divertículos vesicouracais em 23.1%, refluxo vesicoureteral em 22.4% e urólitos em 21.7%; 9.8% não tinham alterações.",
+     "ponto": "Na radiografia desses 143 gatos, a alteração mais comum foi mucosa irregular (44.8%); divertículos vesicouracais em 23.1%, refluxo vesicoureteral em 22.4% e 31 urólitos e 1 caso de areia (32 no total; 21,7% impressos, 22,4% por recálculo de 32/143); 9.8% não tinham alterações.",
      "pagina_pdf": 9,
      "pagina_impressa": "177"
     },
@@ -22987,6 +23022,26 @@ window.DADOS_LEITURA_COMENTADA = {
      "ponto": "Hipótese de formação de tampões uretrais de matriz-cristalina (fruit jello): requer dois distúrbios concomitantes e não relacionados; é hipótese dos autores.",
      "pagina_pdf": 7,
      "pagina_impressa": "175"
+    },
+    {
+     "ponto": "A tabela 5 soma 143 gatos: 77 idiopáticos e 66 com diagnóstico específico (32 + 30 + 2 + 2; 46,2% por cálculo). O recrutamento informa 143 (PDF 6, impressa 174); o corpo imprime 66 de 153 (46%) na página seguinte.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "176"
+    },
+    {
+     "ponto": "Tabela 2: de 9.481 urólitos, 4.515 (47,6%) tinham fosfato amônico magnesiano hexahidratado como mineral predominante e 3.756 (39,6%) tinham oxalatos de cálcio.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "173"
+    },
+    {
+     "ponto": "Tabela 3: entre 1.050 tampões uretrais, os valores correspondentes foram 795 (75,7%) e 15 (1,4%). O denominador é o número de tampões analisados.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "175"
+    },
+    {
+     "ponto": "Figura 1: os autores propõem vias pelas quais inflamação e cristalúria poderiam contribuir para tampões, urolitíase, obstrução e sinais urinários. Trata-se de hipótese de mecanismo.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "177"
     }
    ],
    "como_usar": [
@@ -23027,7 +23082,7 @@ window.DADOS_LEITURA_COMENTADA = {
    "cuidados": [
     "Artigo de 1996: os dados e a nomenclatura estão desatualizados em relação a revisões posteriores (como N186, de 2019).",
     "Tabelas 5 e 6 são de 143 gatos com hematúria e disúria, não de uma coorte só de FIC; idiopático aqui não equivale a FIC.",
-    "O texto tem uma inconsistência: 143 gatos avaliados (p. 174) e diagnóstico específico em '66 de 153' (p. 175). Não usar esse número sem conferir no PDF.",
+    "Ao citar, distinguir o denominador 143 da tabela 5 do denominador 153 impresso no corpo (PDF 7–8).",
     "A analogia com a cistite intersticial humana é hipótese dos autores, que pedem mais estudos.",
     "A hipótese do fruit jello é dos autores e não foi testada no texto recebido.",
     "Incidência de 0.5% a 1.0% por ano vem de estudos antigos citados; os próprios autores dizem que não há estudos recentes."
@@ -23035,14 +23090,11 @@ window.DADOS_LEITURA_COMENTADA = {
    "dialoga_com": [],
    "divergencias_fichamento": [],
    "nao_confirmado": [
-    "Ultrassonografia não aparece no texto recebido; não há dado de ultrassom de bexiga.",
-    "A diferença entre 143 e 153 gatos não se resolve só com o texto recebido.",
-    "Os percentuais da Tabela 2 e da Tabela 3 estão quebrados na extração; não foram usados.",
-    "Figura 1 aparece só com a legenda; o conteúdo da figura não foi confirmado além da legenda.",
-    "A lista de referências está omitida; os estudos citados não podem ser conferidos aqui."
+    "NÃO CONFIRMADO — Ultrassonografia não aparece no texto recebido; não há dado de ultrassom de bexiga.",
+    "NÃO CONFIRMADO — Denominador pretendido pelos autores na frase “66 de 153 (46%)”. A tabela 5 permite conferir sua própria contagem."
    ],
-   "observacoes": "Texto de 1996. Lista de referências omitida. A extração traz 'Osborne eta!' como erro de OCR de 'et al.'. Os dados de incidência e morbidade citados (13.511 de 184.983 admissões; 7.3%) são de um banco de dados compilado em 23 faculdades, relatados pelos autores. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
-   "mapa_paginas": "p. 1–10 do PDF = p. 169–178 do artigo",
+   "observacoes": "As referências estão nas páginas 10–11 do PDF (178–179 impressas). A ref. 6 é Kruger et al. (1991), Clinical evaluation of cats with lower urinary tract disease. Os dados de morbidade em 23 faculdades provêm de banco compilado. A extração contém erros de OCR. Revisão pontual de Codex (GPT-6), 29/12/2026, nas páginas indicadas. A leitura inicial foi feita a partir da extração de texto.",
+   "mapa_paginas": "PDF 1–11 = páginas impressas 169–179",
    "paginas_pdf": 11,
    "leitura_completa": true,
    "lido_por_ia": {
