@@ -248,6 +248,12 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/A_classificar",
+  "nome": "horwitz1997",
+  "arquivo": "PDF/A_classificar/horwitz1997.pdf",
+  "kb": 726
+ },
+ {
+  "pasta": "PDF/A_classificar",
   "nome": "javma-javma.1991.199.02.211",
   "arquivo": "PDF/A_classificar/javma-javma.1991.199.02.211.pdf",
   "kb": 3176
@@ -359,6 +365,12 @@ window.DADOS_PDFS = [
   "nome": "nihms707928",
   "arquivo": "PDF/A_classificar/nihms707928.pdf",
   "kb": 194
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "osborne1984",
+  "arquivo": "PDF/A_classificar/osborne1984.pdf",
+  "kb": 2325
  },
  {
   "pasta": "PDF/A_classificar",

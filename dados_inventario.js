@@ -5166,5 +5166,39 @@ window.DADOS_INVENTARIO = [
         "ano": "1999",
         "titulo": "Feline interstitial cystitis",
         "nucleo": "Núcleo 1"
+    },
+    {
+        "fase": "Ler primeiro",
+        "fichamento": "",
+        "cautelas": "Artigo de 1984. A hipótese se apoia em resultados preliminares de um estudo clínico da Universidade de Minnesota (p. 433). Não trata da Síndrome de Pandora, conceito posterior. Ainda não lido por inteiro.",
+        "codigo": "N259",
+        "grupo": "Base histórica e conceitual: redefinição da síndrome urológica felina (FUS) e hipótese de causas heterogêneas",
+        "tipoEstudo": "NÃO CONFIRMADO",
+        "procedencia": "✔️ confirmada na fonte (p. 409 do PDF) em 30/12/2026. O DOI consta nos metadados do PDF e no Crossref, que registra o último autor como \"McMenomy\"; o PDF traz \"McMenamy\".",
+        "porQueLer": "Apresenta a hipótese de que a síndrome urológica felina resulta de causas diferentes, que podem ser simples, múltiplas e concomitantes ou não relacionadas, e a trata como sinônimo de doenças do trato urinário inferior dos felinos (p. 433).",
+        "comoUsar": "Fonte primária do Núcleo 1 para a passagem da FUS, vista como entidade única, às doenças do trato urinário inferior de causas heterogêneas (proposta da IA).",
+        "arquivo": "PDF/A_classificar/osborne1984.pdf",
+        "referencia": "OSBORNE, Carl A.; JOHNSTON, Gary R.; POLZIN, David J.; KRUGER, John M.; POFFENBARGER, Ellen M.; BELL, Ford W.; FEENEY, Daniel A.; GOYAL, Sagar; FLETCHER, Thomas F.; NEWMAN, John A.; STEVENS, Jerry B.; McMENAMY, Michael F. Redefinition of the feline urologic syndrome: feline lower urinary tract disease with heterogeneous causes. Veterinary Clinics of North America: Small Animal Practice, v. 14, n. 3, p. 409-438, May 1984. DOI: 10.1016/S0195-5616(84)50051-5.",
+        "status": "arquivo obtido",
+        "ano": "1984",
+        "titulo": "Redefinition of the feline urologic syndrome: feline lower urinary tract disease with heterogeneous causes",
+        "nucleo": "Núcleo 1"
+    },
+    {
+        "fase": "Ler primeiro",
+        "fichamento": "",
+        "cautelas": "O artigo usa só percentuais e qui-quadrado: não calcula Odds Ratio nem faz regressão logística. O desfecho é o problema de eliminação, e não a cistite idiopática ou a Síndrome de Pandora. Controles coletados em 1993, em outra cidade, por formulário preenchido pelo tutor (p. 131 e 135), com idade média maior (7 anos e 6 meses × 4 anos e 2 meses, p. 131). A triagem médica exigida foi a urinálise (p. 132). Valores divergentes no próprio artigo: cobrir urina e fezes nos casos aparece como 37% (Tabelas 1 e 2), 39% (p. 133) e 38% (p. 135); mudanças na casa nos controles aparecem como 50% (p. 132) e 16% sem contar viagens (p. 135). Citar de forma qualitativa até a conferência. As porcentagens permitem montar tabelas 2 × 2 brutas, mas um Odds Ratio tirado delas seria cálculo nosso, sem ajuste por idade ou outra variável, e não um resultado de Horwitz.",
+        "codigo": "N260",
+        "grupo": "Fatores comportamentais, ambientais e urinários associados a problemas de eliminação em gatos",
+        "tipoEstudo": "Estudo retrospectivo comparativo: 100 gatos com problemas de eliminação e 44 sem histórico persistente; percentuais e qui-quadrado",
+        "procedencia": "✔️ confirmada na fonte (autora, título, revista, volume, ano e páginas na p. 129) em 30/12/2026. O fascículo (1-2) e o DOI não estão impressos no PDF: vêm do Crossref; o PII impresso corresponde ao DOI.",
+        "porQueLer": "Compara 100 gatos com problemas de eliminação a 44 sem histórico persistente (p. 130-131). Areia com controle de odor (68% × 25%; P < 0,01), histórico de FUS/DTUIF (38% × 14%; P < 0,05) e comportamento de cobrir urina e fezes (P < 0,01) diferiram entre os grupos (Tabela 1, p. 132).",
+        "comoUsar": "Apoio à seleção de variáveis para a futura regressão logística e o cálculo de Odds Ratio (proposta da IA). Comportamentais: cobrir ou não urina e fezes, borrifar, tipo de eliminação fora da caixa. Ambientais: areia (odor e tipo), caixa coberta, frequência de limpeza, número de gatos e de caixas, mudanças na casa. Urinária: histórico de FUS/DTUIF. Idade e sexo aparecem como descrição dos grupos.",
+        "arquivo": "PDF/A_classificar/horwitz1997.pdf",
+        "referencia": "HORWITZ, Debra F. Behavioral and environmental factors associated with elimination behavior problems in cats: a retrospective study. Applied Animal Behaviour Science, v. 52, n. 1-2, p. 129-137, 1997. DOI: 10.1016/S0168-1591(96)01073-8.",
+        "status": "arquivo obtido",
+        "ano": "1997",
+        "titulo": "Behavioral and environmental factors associated with elimination behavior problems in cats: a retrospective study",
+        "nucleo": "Núcleo 2"
     }
 ];
