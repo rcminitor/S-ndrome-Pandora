@@ -581,7 +581,7 @@ async function abrir(id) {
         <option value="1">Citações: nível 1</option><option value="2">Citações: nível 2</option><option value="0">Sem seguir citações</option>
       </select>
       <label class="status"><input type="checkbox" id="oSemIA"> sem triagem por IA (0 token)</label>
-      ${tradPdf ? `<a class="btn" href="${esc(tradPdf)}" target="_blank" rel="noopener">Ler tradução ↗</a>` : ''}
+      ${tradPdf ? `<a class="btn" id="bTrad" href="${esc(tradPdf)}" target="_blank" rel="noopener">Ler tradução ↗</a>` : ''}
       <a class="btn" href="/pdf?id=${encodeURIComponent(atual.id)}" target="_blank" rel="noopener">${tradPdf ? 'PDF original (inglês) ↗' : 'Abrir PDF ↗'}</a>
       ${atual.traducao ? `<a class="btn" href="/traducao?id=${encodeURIComponent(atual.id)}" target="_blank" rel="noopener">Original × tradução ↗</a>` : ''}
       ${mover}
@@ -617,6 +617,12 @@ async function abrir(id) {
   carregarGuiaArtigo(id);
   $('#atualizarMateriais').onclick = () => carregarMateriais(id);
   carregarMateriais(id);
+  // A tradução abre da pasta do projeto (PDF/Traduções); sem o arquivo lá, fica o link do Drive.
+  if (tradPdf && atual.id.startsWith('acervo:')) {
+    const botao = $('#bTrad');
+    const local = '/pdf?id=' + encodeURIComponent(`acervo:Traduções/${atual.id.split('/').pop().replace(/^acervo:/, '').replace(/\.pdf$/i, '')} — tradução.pdf`);
+    fetch(local, { method: 'HEAD' }).then((r) => { if (r.ok) botao.href = local; }).catch(() => {});
+  }
   if ($('#bEuLi')) $('#bEuLi').onclick = () => { $('#euLiBox').hidden = false; const r = $('#euLiBox input[name=euLiEstado]:checked'); if (r) r.focus(); };
   document.querySelectorAll('input[name=euLiEstado]').forEach((r) => { r.onchange = () => { $('#euLiPagBox').hidden = !(r.checked && r.value === 'parte'); }; });
   if ($('#euLiCancela')) $('#euLiCancela').onclick = () => { $('#euLiBox').hidden = true; };

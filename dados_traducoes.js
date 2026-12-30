@@ -434,8 +434,8 @@ window.DADOS_TRADUCOES = {
   {
    "pasta": "PDF/Síndrome CIF",
    "nome": "j.1939-1676.2011.0732.x",
-   "traducao": "1CnJHqmSAfLI9G6OQh1V12QvVfC-pJGUY",
-   "original": "1nXISZeEJlKHtc2ptsE701MtcHNVXEvjt"
+   "traducao": "1PFJVBUsAN6H__aXT4MsgOtxM2LuL2ccJ",
+   "original": "1R9zEXOWQI69aR6pQmc4liH2A5TCpRlwt"
   },
   {
    "pasta": "PDF/Síndrome CIF",

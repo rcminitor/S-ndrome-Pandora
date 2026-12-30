@@ -988,6 +988,18 @@
   }
   window.traducaoDoPdf = traducaoDrive;   // usado pelo botão do Acervo (app.js)
 
+  // Com o painel do computador ligado, a tradução abre da pasta do projeto (PDF/Traduções);
+  // sem ele, ou sem o arquivo lá, vem do Drive (pedido do Romulo em 29/12/2026).
+  async function traducaoNoProjeto(caminho) {
+    const nome = String(caminho || '').replace(/\\/g, '/').split('/').pop().replace(/\.pdf$/i, '');
+    const url = cofreUrl(`PDF/Traduções/${nome} — tradução.pdf`);
+    try {
+      const r = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(2500), targetAddressSpace: 'loopback' });
+      return r.ok ? url : '';
+    } catch (e) { return ''; }
+  }
+  window.traducaoNoProjeto = traducaoNoProjeto;   // usado pelo guia de leitura (ajudante_tutor.js)
+
   const PDFS = window.DADOS_PDFS || [];
   let pdfPasta = 'Todas', pdfTexto = '';
   function renderPdfs() {
@@ -1017,9 +1029,10 @@
       if ($('#pdfAvisoTrad')) $('#pdfAvisoTrad').hidden = !idTrad;
       if (idTrad) {
         $('#pdfTitulo').textContent = `${nome} · tradução`;
-        $('#pdfNovaAba').href = `https://drive.google.com/file/d/${idTrad}/view`;
+        const local = await traducaoNoProjeto(pdf);
+        $('#pdfNovaAba').href = local || `https://drive.google.com/file/d/${idTrad}/view`;
         $('#pdfFrame').removeAttribute('srcdoc');
-        $('#pdfFrame').src = `https://drive.google.com/file/d/${idTrad}/preview`;
+        $('#pdfFrame').src = local || `https://drive.google.com/file/d/${idTrad}/preview`;
         if ($('#pdfTraducao')) $('#pdfTraducao').hidden = true;
         abrirModal('modalPdf');
         return;
