@@ -200,9 +200,9 @@
       const previewUrl = art.traducao_url.replace(/\/view$/, '/preview');
       return `
         <div class="aj-pdf-aviso">
-          Tradução em português (Google Drive privado). <strong>Antes de citar qualquer trecho ou número, confira no PDF original.</strong>
+          <span id="ajOrigemTrad">Tradução em português.</span> <strong>Antes de citar qualquer trecho ou número, confira no PDF original.</strong>
         </div>
-        <iframe class="aj-pdf-frame" id="ajPdfFrame" src="${esc(previewUrl)}" title="Tradução do artigo em português" loading="lazy"></iframe>`;
+        <iframe class="aj-pdf-frame" id="ajPdfFrame" data-drive="${esc(previewUrl)}" title="Tradução do artigo em português" loading="lazy"></iframe>`;
     }
 
     if (painelLocalOn) {
@@ -214,7 +214,7 @@
           </label>
           <button type="button" class="pn-btn pn-btn-sm" id="ajPagIr">Ir</button>
           <a class="pn-btn pn-btn-sm" href="${esc(src)}" target="_blank" rel="noopener">Abrir PDF em nova aba ↗</a>
-          ${temTrad ? '<button type="button" class="pn-btn pn-btn-sm" id="ajToggleTrad">Ver tradução (Drive)</button>' : ''}
+          ${temTrad ? '<button type="button" class="pn-btn pn-btn-sm" id="ajToggleTrad">Ver tradução</button>' : ''}
         </div>
         <iframe class="aj-pdf-frame" id="ajPdfFrame" src="${esc(src)}" title="Leitor de PDF — ${esc(art.titulo)}" allow="local-network-access"></iframe>`;
     }
@@ -226,7 +226,7 @@
         <div class="pn-actions pn-wrap">
           <button type="button" class="pn-btn pn-btn-primary pn-btn-sm" id="ajReconectar">Tentar conectar ao painel local</button>
           ${pub && pub.url ? `<a class="pn-btn pn-btn-sm" href="${esc(pub.url)}" target="_blank" rel="noopener">${esc(pub.rotulo)}</a>` : ''}
-          ${temTrad ? '<button type="button" class="pn-btn pn-btn-sm" id="ajToggleTrad">Ver tradução (Drive)</button>' : ''}
+          ${temTrad ? '<button type="button" class="pn-btn pn-btn-sm" id="ajToggleTrad">Ver tradução</button>' : ''}
         </div>
         <p class="pn-muted aj-mt-8">Arquivo no cofre: <code>${esc(art.arquivo)}</code></p>
       </div>`;
@@ -406,6 +406,17 @@
 
     const btnTrad = document.getElementById('ajToggleTrad');
     if (btnTrad) btnTrad.onclick = () => { mostrarTraducao = true; render(); };
+
+    // A tradução vem da pasta do projeto; o Drive só quando o computador não a entrega.
+    const quadro = document.getElementById('ajPdfFrame');
+    if (quadro && quadro.dataset.drive) {
+      const buscar = window.traducaoNoProjeto ? window.traducaoNoProjeto(art.arquivo) : Promise.resolve('');
+      buscar.then((local) => {
+        quadro.src = local || quadro.dataset.drive;
+        const origem = document.getElementById('ajOrigemTrad');
+        if (origem) origem.textContent = `Tradução em português (${local ? 'pasta do projeto, neste computador' : 'Google Drive privado'}).`;
+      });
+    }
 
     const btnOrig = document.getElementById('ajVoltarOriginal');
     if (btnOrig) btnOrig.onclick = () => { mostrarTraducao = false; render(); };
