@@ -1,7 +1,7 @@
 // Gerado pelo Painel de Estudo (painel_local/leitura_comentada.py) a partir de Leitura\Leitura comentada IA\ do cofre.
 window.DADOS_LEITURA_COMENTADA = {
- "atualizado": "2026-12-30T19:45",
- "total_acervo": 303,
+ "atualizado": "2026-12-30T20:28",
+ "total_acervo": 304,
  "secoes": [
   "Introdução",
   "Revisão de literatura",
@@ -30856,6 +30856,118 @@ window.DADOS_LEITURA_COMENTADA = {
    "arquivo": "PDF/A_classificar/EJN-61-0.pdf",
    "autor": "Reyes",
    "ano": "2025"
+  },
+  {
+   "codigo": "N258",
+   "referencia_curta": "Buffington, Chew e Woodworth (1999)",
+   "titulo": "Feline interstitial cystitis",
+   "tipo_estudo": "Revisão narrativa, sem método de busca relatado",
+   "paginas_pdf": 6,
+   "mapa_paginas": "impressa = PDF + 681",
+   "impressao": "Revisão do grupo de Ohio que propõe uma definição de cistite intersticial felina, resume achados na bexiga, nos neurônios sensitivos, no sistema nervoso central e no simpático e conclui que a ideia de doença restrita à bexiga pode precisar ser revista. Não usa o nome Síndrome de Pandora.",
+   "relevancia": "alta",
+   "pontos_principais": [
+    {
+     "ponto": "Define CIF por três achados: sinais irritativos crônicos, urina estéril e citologicamente negativa e petéquias submucosas na cistoscopia",
+     "pagina_pdf": 1,
+     "pagina_impressa": "682"
+    },
+    {
+     "ponto": "Sem diagnóstico definitivo em 57%, 69%, 55% e 64% dos gatos com sinais de DTUI em quatro grupos (dados das fontes primárias)",
+     "pagina_pdf": 2,
+     "pagina_impressa": "683"
+    },
+    {
+     "ponto": "Anormalidades na bexiga: menos GAG urinário, maior permeabilidade e inflamação neurogênica",
+     "pagina_pdf": 2,
+     "pagina_impressa": "683"
+    },
+    {
+     "ponto": "Figura 1: estresse ambiental pode precipitar sinais pela via eferente simpática (proposta dos autores)",
+     "pagina_pdf": 2,
+     "pagina_impressa": "683"
+    },
+    {
+     "ponto": "Tirosina hidroxilase aumentada no locus coeruleus de gatos com CIF",
+     "pagina_pdf": 3,
+     "pagina_impressa": "684"
+    },
+    {
+     "ponto": "A CIF pode aparecer somente quando indivíduos suscetíveis são expostos a ambiente provocador (sugestão)",
+     "pagina_pdf": 3,
+     "pagina_impressa": "684"
+    },
+    {
+     "ponto": "Recidiva de 39% com ração seca e 11% com enlatada em 12 meses (estudo citado)",
+     "pagina_pdf": 4,
+     "pagina_impressa": "685"
+    },
+    {
+     "ponto": "O conceito de doença restrita à bexiga talvez precise ser modificado",
+     "pagina_pdf": 4,
+     "pagina_impressa": "685"
+    }
+   ],
+   "como_usar": [
+    "Citar para a definição histórica de CIF e para a passagem de doença da bexiga a condição com participação do sistema nervoso",
+    "Para qualquer número, ir à fonte primária citada pelos autores"
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Histórico e definição da CIF",
+     "exemplo": "Situar a definição de 1999 antes do nome Síndrome de Pandora",
+     "paginas_pdf": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Base fisiológica da relação entre estresse e sinais",
+     "exemplo": "Apontar o que era hipótese em 1999 e buscar a confirmação em fontes posteriores",
+     "paginas_pdf": [
+      2,
+      3
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Introdução",
+     "para_que": "Justificar a atenção ao ambiente",
+     "exemplo": "Dizer que os próprios autores pediam investigação sobre ambiente e CIF",
+     "paginas_pdf": [
+      3,
+      4
+     ]
+    }
+   ],
+   "cuidados": [
+    "Revisão sem método de busca",
+    "Parte dos achados vem de resumos, tese e observações não publicadas",
+    "Benefícios das recomendações ambientais ainda não testados (p. 684)",
+    "PDF digitalizado: leitura feita sobre imagem"
+   ],
+   "dialoga_com": [
+    "Reche e Buffington (1998), tirosina hidroxilase no locus coeruleus",
+    "Buffington et al. (1996), excreção urinária de GAG"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "DOI",
+    "Critério do apêndice com 1.200 ml de gás (p. 687), a conferir no original"
+   ],
+   "lido_por_ia": {
+    "data": "2026-12-30",
+    "agente": "Claude Sonnet 5.6"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/javma-javma.1999.215.05.682.pdf",
+   "autor": "Buffington, Chew e Woodworth",
+   "ano": "1999"
   },
   {
    "codigo": "N28",
