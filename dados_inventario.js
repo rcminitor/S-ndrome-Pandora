@@ -5149,5 +5149,22 @@ window.DADOS_INVENTARIO = [
         "ano": "2025",
         "titulo": "The Locus Coeruleus: Anatomy, Physiology, and Stress-Related Neuropsychiatric Disorders",
         "nucleo": "Núcleo 1"
+    },
+    {
+        "fase": "Ler primeiro",
+        "fichamento": "N258 — Fichamento — Feline interstitial cystitis.md",
+        "cautelas": "Revisão de 1999, sem método de busca; parte dos achados vem de resumos, tese e observações não publicadas. Os números de outros estudos devem ser citados pela fonte primária.",
+        "codigo": "N258",
+        "grupo": "Cistite intersticial felina: definição, fisiopatologia e manejo",
+        "tipoEstudo": "Revisão narrativa (seção Scientific Reports: Leading Edge of Medicine; sem método de busca relatado)",
+        "procedencia": "✔️ confirmada na fonte (p. 682 do PDF) em 30/12/2026; volume, fascículo e páginas batem com o registro do PubMed (PMID 10476717). DOI: NÃO CONFIRMADO (não está impresso no PDF nem veio no registro do PubMed).",
+        "porQueLer": "Propõe uma definição de cistite intersticial felina (p. 682-683) e conclui que a ideia de doença restrita à bexiga pode precisar ser revista (p. 685).",
+        "comoUsar": "Base histórica do Núcleo 1: passagem da FUS à CIF e, depois, à visão de condição que envolve também o sistema nervoso (proposta da IA).",
+        "arquivo": "PDF/A_classificar/javma-javma.1999.215.05.682.pdf",
+        "referencia": "BUFFINGTON, C. A. Tony; CHEW, Dennis J.; WOODWORTH, Bruce E. Feline interstitial cystitis. Journal of the American Veterinary Medical Association, v. 215, n. 5, p. 682-687, set. 1999.",
+        "status": "fichamento concluido",
+        "ano": "1999",
+        "titulo": "Feline interstitial cystitis",
+        "nucleo": "Núcleo 1"
     }
 ];
