@@ -1,6 +1,6 @@
 // Gerado pelo Painel de Estudo (painel_local/leitura_comentada.py) a partir de Leitura\Leitura comentada IA\ do cofre.
 window.DADOS_LEITURA_COMENTADA = {
- "atualizado": "2026-12-30T09:08",
+ "atualizado": "2026-12-30T19:45",
  "total_acervo": 303,
  "secoes": [
   "Introdução",
@@ -30768,6 +30768,96 @@ window.DADOS_LEITURA_COMENTADA = {
    "ano": "2023"
   },
   {
+   "codigo": "N257",
+   "referencia_curta": "Reyes (2025)",
+   "titulo": "The Locus Coeruleus: Anatomy, Physiology, and Stress-Related Neuropsychiatric Disorders",
+   "tipo_estudo": "Artigo de revisão, sem método de busca relatado",
+   "paginas_pdf": 19,
+   "impressao": "Revisão sobre o locus coeruleus, principal fonte de noradrenalina do sistema nervoso central, e sua ativação pelo CRF no estresse. Liga a ativação repetida ou prolongada a transtornos psiquiátricos ligados ao estresse, com diferenças entre sexos e resiliência. Não trata de gatos com cistite nem da Síndrome de Pandora.",
+   "relevancia": "alta",
+   "pontos_principais": [
+    {
+     "ponto": "A ativação do LC com liberação de noradrenalina é adaptativa; prolongada e repetida, leva a respostas mal-adaptativas",
+     "pagina_pdf": 1,
+     "pagina_impressa": "1"
+    },
+    {
+     "ponto": "O estresse eleva o disparo tônico do LC; o fásico se liga à atenção focada",
+     "pagina_pdf": 3,
+     "pagina_impressa": "3"
+    },
+    {
+     "ponto": "Aferentes de CRF para o LC (Tabela 1): paragigantocelular 8%, BNST 13%, PVN 30%, Barrington 33%, amígdala central 35%",
+     "pagina_pdf": 5,
+     "pagina_impressa": "5"
+    },
+    {
+     "ponto": "A ativação sustentada do LC-NE é apresentada como marca do estresse",
+     "pagina_pdf": 7,
+     "pagina_impressa": "7"
+    },
+    {
+     "ponto": "Estresse repetido pode tornar mal-adaptativa a adaptação mediada pelo CRF; há também habituação",
+     "pagina_pdf": 8,
+     "pagina_impressa": "8"
+    },
+    {
+     "ponto": "O CRF é 10 a 30 vezes mais potente para ativar o LC de ratas do que o de ratos",
+     "pagina_pdf": 11,
+     "pagina_impressa": "11"
+    },
+    {
+     "ponto": "Modelos animais não reproduzem plenamente o estresse humano",
+     "pagina_pdf": 13,
+     "pagina_impressa": "13"
+    }
+   ],
+   "como_usar": [
+    "Citar para o mecanismo estresse, CRF, locus coeruleus e noradrenalina, dizendo que a base é sobretudo em roedores",
+    "Para qualquer número, ir à fonte primária citada pela autora"
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Base fisiológica da resposta ao estresse além do eixo HPA",
+     "exemplo": "Descrever a via CRF–locus coeruleus e, à parte, apontar as fontes felinas do acervo",
+     "paginas_pdf": [
+      1,
+      5,
+      7,
+      8
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Discussão",
+     "para_que": "Contexto para atividade autonômica sob estresse",
+     "exemplo": "Citar como contexto em modelos animais, sem afirmar que vale para gatos",
+     "paginas_pdf": [
+      7,
+      8
+     ]
+    }
+   ],
+   "cuidados": [
+    "Não trata de FIC nem de Pandora",
+    "Revisão sem método de busca",
+    "p. 2 situa a descoberta do LC no fim do século XVII, mas Vicq d'Azyr é do XVIII (datas na referência, p. 18)",
+    "Barrington: texto cita Valentino 1994 e Tabela 1 cita Valentino 1992 (p. 5)",
+    "Contagem de neurônios do LC varia entre p. 2 e p. 10 sem explicação"
+   ],
+   "lido_por": "Claude Sonnet 5.6 (Claude Code)",
+   "lido_em": "30/12/2026",
+   "dialoga_com": [],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [],
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/EJN-61-0.pdf",
+   "autor": "Reyes",
+   "ano": "2025"
+  },
+  {
    "codigo": "N28",
    "como_usar": [
     "Apenas contexto: panorama recente (2026) da IA na veterinária, citado de passagem na parte de tecnologia aplicada.",
@@ -40663,96 +40753,6 @@ window.DADOS_LEITURA_COMENTADA = {
    "arquivo": "PDF/Síndrome CIF/krause-et-al-2024-survey-of-veterinarians-in-the-usa-to-evaluate-trends-in-the-treatment-approach-for-non-obstructive.pdf",
    "autor": "Krause et al.",
    "ano": "2024"
-  },
-  {
-   "codigo": "N257",
-   "referencia_curta": "Reyes (2025)",
-   "titulo": "The Locus Coeruleus: Anatomy, Physiology, and Stress-Related Neuropsychiatric Disorders",
-   "tipo_estudo": "Artigo de revisão, sem método de busca relatado",
-   "paginas_pdf": 19,
-   "impressao": "Revisão sobre o locus coeruleus, principal fonte de noradrenalina do sistema nervoso central, e sua ativação pelo CRF no estresse. Liga a ativação repetida ou prolongada a transtornos psiquiátricos ligados ao estresse, com diferenças entre sexos e resiliência. Não trata de gatos com cistite nem da Síndrome de Pandora.",
-   "relevancia": "alta",
-   "pontos_principais": [
-    {
-     "ponto": "A ativação do LC com liberação de noradrenalina é adaptativa; prolongada e repetida, leva a respostas mal-adaptativas",
-     "pagina_pdf": 1,
-     "pagina_impressa": "1"
-    },
-    {
-     "ponto": "O estresse eleva o disparo tônico do LC; o fásico se liga à atenção focada",
-     "pagina_pdf": 3,
-     "pagina_impressa": "3"
-    },
-    {
-     "ponto": "Aferentes de CRF para o LC (Tabela 1): paragigantocelular 8%, BNST 13%, PVN 30%, Barrington 33%, amígdala central 35%",
-     "pagina_pdf": 5,
-     "pagina_impressa": "5"
-    },
-    {
-     "ponto": "A ativação sustentada do LC-NE é apresentada como marca do estresse",
-     "pagina_pdf": 7,
-     "pagina_impressa": "7"
-    },
-    {
-     "ponto": "Estresse repetido pode tornar mal-adaptativa a adaptação mediada pelo CRF; há também habituação",
-     "pagina_pdf": 8,
-     "pagina_impressa": "8"
-    },
-    {
-     "ponto": "O CRF é 10 a 30 vezes mais potente para ativar o LC de ratas do que o de ratos",
-     "pagina_pdf": 11,
-     "pagina_impressa": "11"
-    },
-    {
-     "ponto": "Modelos animais não reproduzem plenamente o estresse humano",
-     "pagina_pdf": 13,
-     "pagina_impressa": "13"
-    }
-   ],
-   "como_usar": [
-    "Citar para o mecanismo estresse, CRF, locus coeruleus e noradrenalina, dizendo que a base é sobretudo em roedores",
-    "Para qualquer número, ir à fonte primária citada pela autora"
-   ],
-   "onde_usar": [
-    {
-     "destino": "Q",
-     "secao": "Revisão de literatura",
-     "para_que": "Base fisiológica da resposta ao estresse além do eixo HPA",
-     "exemplo": "Descrever a via CRF–locus coeruleus e, à parte, apontar as fontes felinas do acervo",
-     "paginas_pdf": [
-      1,
-      5,
-      7,
-      8
-     ]
-    },
-    {
-     "destino": "A2",
-     "secao": "Discussão",
-     "para_que": "Contexto para atividade autonômica sob estresse",
-     "exemplo": "Citar como contexto em modelos animais, sem afirmar que vale para gatos",
-     "paginas_pdf": [
-      7,
-      8
-     ]
-    }
-   ],
-   "cuidados": [
-    "Não trata de FIC nem de Pandora",
-    "Revisão sem método de busca",
-    "p. 2 situa a descoberta do LC no fim do século XVII, mas Vicq d'Azyr é do XVIII (datas na referência, p. 18)",
-    "Barrington: texto cita Valentino 1994 e Tabela 1 cita Valentino 1992 (p. 5)",
-    "Contagem de neurônios do LC varia entre p. 2 e p. 10 sem explicação"
-   ],
-   "lido_por": "Claude Sonnet 5.6 (Claude Code)",
-   "lido_em": "30/12/2026",
-   "dialoga_com": [],
-   "divergencias_fichamento": [],
-   "nao_confirmado": [],
-   "grupo": "",
-   "arquivo": "PDF/A_classificar/EJN-61-0.pdf",
-   "autor": "Reyes",
-   "ano": "2025"
   }
  ]
 };
