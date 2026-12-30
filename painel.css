@@ -1709,6 +1709,7 @@
 .ef-texto small, .ef-item small { display: block; color: var(--text-muted); }
 .ef-rotulo { font-size: 0.8rem; font-weight: 600; color: var(--blue-primary); }
 .ef-marca, .ef-paginas { width: auto; max-width: 190px; }
+.ef-recem { flex-basis: 100%; align-items: center; color: var(--text-muted); overflow-wrap: anywhere; }
 .ef-paginas {
   padding: 7px 10px;
   border-radius: 8px;

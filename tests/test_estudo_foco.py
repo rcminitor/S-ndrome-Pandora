@@ -25,10 +25,10 @@ class LeituraAtiva(unittest.TestCase):
         const ordem = (marcas, destino) => ordenar(a, (x) => marcas[x.codigo] || { estado: 'nao_lido' }, destino).map((x) => x.codigo).join('');
         assert.equal(ordem({}), '4326715');                                 // A na ordem do guia, B, sem grupo, C e D por último
         assert.equal(ordem({ 4: { estado: 'inteiro' } }), '326715');        // o que ele leu sai
-        assert.equal(ordem({ 3: { estado: 'parte' } }), '3426715');         // começou no grupo A: termina antes
+        assert.equal(ordem({ 3: { estado: 'parte' } }), '426715');          // li uma parte também sai, até no grupo A
         assert.equal(ordem({ 2: { estado: 'parte' } }), '436715');          // no B, ler trechos já conclui
         assert.equal(ordem({}, 'A3'), '7');                                // fora do guia, mas do Artigo 3
-        assert.match(porQue(a[2], { estado: 'parte', paginas_lidas: '1-4' }), /já começou este \(p\. 1-4\)/);
+        assert.equal(porQue(a[2], { estado: 'parte' }), 'Você já marcou esta leitura.');
         assert.equal(acao({ grupo: 'A', paginas: 13 }), 'Ler inteiro (13 páginas)');
         assert.equal(acao({ grupo: 'B', trechos: [3, 6] }), 'Ler só os trechos: p. 3, 6');
         assert.equal(acao({ grupo: '' }), 'Ainda sem grupo no guia');
