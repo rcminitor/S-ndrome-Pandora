@@ -1608,7 +1608,7 @@ window.DADOS_INVENTARIO = [
         "porQueLer": "documentação clínica de apresentações obstrutivas e não obstrutivas antes da consolidação da terminologia atual.",
         "comoUsar": "Núcleo: 1, por proposta de organização do acervo; não declarado pelos autores. Seção: histórico clínico da DTUI felina no Brasil. Argumento que sustenta: documentação clínica de apresentações obstrutivas e não obstrutivas antes da consolidação da terminologia atual.",
         "arquivo": "PDF/Primordiais/reche1998-dtui.pdf",
-        "referencia": "RECHE JR., Archivaldo; HAGIWARA, Mitika Kuribayashi; MAMIZUKA, Elza. Clinical study of lower urinary tract disease of domestic cats of São Paulo. *Brazilian Journal of Veterinary Research and Animal Science*, v. 35, n. 2, p. 69–74, 1998. DOI: NÃO CONSTA NO PDF.",
+        "referencia": "RECHE JR., Archivaldo; HAGIWARA, Mitika Kuribayashi; MAMIZUKA, Elza. Estudo clínico da doença do trato urinário inferior em gatos domésticos de São Paulo. *Brazilian Journal of Veterinary Research and Animal Science*, v. 35, n. 2, p. 69–74, 1998. DOI: NÃO CONSTA NO PDF.",
         "status": "fichamento concluido",
         "ano": "1998",
         "titulo": "Clinical study of lower urinary tract disease of domestic cats of São Paulo",
