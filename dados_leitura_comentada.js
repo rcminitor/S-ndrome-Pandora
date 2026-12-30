@@ -1,7 +1,7 @@
 // Gerado pelo Painel de Estudo (painel_local/leitura_comentada.py) a partir de Leitura\Leitura comentada IA\ do cofre.
 window.DADOS_LEITURA_COMENTADA = {
- "atualizado": "2026-12-29T11:43",
- "total_acervo": 302,
+ "atualizado": "2026-12-29T23:58",
+ "total_acervo": 298,
  "secoes": [
   "Introdução",
   "Revisão de literatura",
@@ -23150,7 +23150,7 @@ window.DADOS_LEITURA_COMENTADA = {
      "pagina_impressa": "321"
     },
     {
-     "ponto": "Os autores relatam menor excreção urinária de GAG e maior permeabilidade da bexiga em gatos com iLUTD. São dados preliminares, com o número de gatos não informado no texto.",
+     "ponto": "Em urina de 24 horas, gatos normais excretaram cerca de três vezes mais GAG. A razão GAG/creatinina dos normais foi 2,4 vezes a dos sintomáticos e duas vezes a dos assintomáticos com doença idiopática. No estudo de permeabilidade citado, constante de absorção e pico de salicilato foram sete a oito vezes maiores nos afetados.",
      "pagina_pdf": 6,
      "pagina_impressa": "322"
     }
@@ -23193,22 +23193,22 @@ window.DADOS_LEITURA_COMENTADA = {
    ],
    "cuidados": [
     "Artigo de 1996; a classificação e os dados são anteriores a N186 (2019).",
-    "Vários dados são de observações não publicadas dos autores: cistometria, mastócitos e parte do trabalho de GAG e permeabilidade. Não podem ser conferidos aqui.",
+    "Os autores identificam a cistometria e parte das observações sobre mastócitos como não publicadas. A excreção de GAG remete a Buffington et al. (ref. 3, no prelo) e a permeabilidade a Gao et al. (1994, ref. 13).",
     "Amostras pequenas: 19, 5 e 7 gatos na cistometria; 6 normais e 8 com LUTD na substância P; 8 tampões uretrais.",
     "O achado de pH urinário (6.2 e 7.6 ou 7.9) vem de um único gato; não generalizar.",
     "Hematúria em 46% das amostras de gatos normais por cistocentese (citação de Kruger et al.) mostra que o sangue na urina pode vir da coleta.",
     "A amitriptilina é relatada pela experiência dos autores, sem ensaio controlado; a segurança de longo prazo não está bem estabelecida.",
-    "A recomendação de dieta úmida e de ambiente tem justificativa experimental que os autores dizem estar ausente."
+    "A recomendação de dieta úmida e de ambiente tem justificativa experimental que os autores dizem estar ausente.",
+    "A Figura 1 esquematiza a hipótese de inflamação neurogênica (PDF 5). A Figura 2 apresenta a eletroforese de um tampão uretral (PDF 8)."
    ],
    "dialoga_com": [],
    "divergencias_fichamento": [],
    "nao_confirmado": [
     "Dados não publicados (cistometria, mastócitos e outros) não podem ser conferidos pelo texto.",
     "Número de gatos nos dados de GAG urinário e de permeabilidade não aparece no texto recebido.",
-    "Lista de referências omitida; o estudo de Clasper (1990), a citação de Whitmore e o evento de 1971 (terremoto) não podem ser conferidos aqui.",
-    "Figuras 1 e 2 aparecem só com legendas."
+    "NÃO CONFIRMADO — detalhes do relato original sobre o terremoto de 1971. A bibliografia identifica Clasper e Whitmore (PDF 9–10)."
    ],
-   "observacoes": "Texto de 1996 com lista de referências omitida. Os autores são do Ohio State University. A menção a 'Buffington T, unpublished observations' aparece como citação de dados não publicados. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "observacoes": "Texto de 1996 com lista de referências omitida. Os autores são do Ohio State University. A menção a 'Buffington T, unpublished observations' aparece como citação de dados não publicados. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais. Revisão pontual em 29/12/2026 (Codex, GPT-6), com base na conferência registrada das imagens e páginas do original. A descrição da extração anterior refere-se à primeira leitura.",
    "mapa_paginas": "p. 1–9 do PDF = p. 317–325 do artigo",
    "paginas_pdf": 10,
    "leitura_completa": true,
@@ -23255,9 +23255,9 @@ window.DADOS_LEITURA_COMENTADA = {
      "pagina_impressa": "626"
     },
     {
-     "ponto": "A fibronectina urinária continua alta no seguimento, o que os autores interpretam como fibrose, reparo ou renovação da matriz suburotelial em curso, ou como novo episódio em alguns gatos.",
-     "pagina_pdf": 4,
-     "pagina_impressa": "628"
+     "ponto": "A diferença de sinal em relação aos controles foi significativa no dia zero. Nos tempos posteriores essa comparação perdeu significância. Entre os tempos do grupo com FIC tampouco houve variação significativa de fibronectina ou tiorredoxina. Fibrose e reparo são hipóteses dos autores.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "629"
     },
     {
      "ponto": "Os autores reconhecem que a alteração de cistoscopia não reflete sempre a gravidade clínica, e que seguimento com endoscopia e biópsia seria necessário para relacionar as proteínas com a arquitetura da bexiga.",
@@ -23301,10 +23301,10 @@ window.DADOS_LEITURA_COMENTADA = {
     }
    ],
    "cuidados": [
-    "Amostras inconsistentes entre texto e figuras: texto 27 gatos com FIC e 49 amostras, 18 controles; Figura 2 indica 44 FIC e 10 controles; Figura 3 indica 40 FIC e 16 controles; ITT com 35 amostras.",
-    "Proteína total no 3º mês: texto P<0.05, resumo e legenda P<0.01, e a Tabela 2 aponta 'd0 vs m1 < 0.01'. Conferir no PDF.",
+    "27 gatos com FIC forneceram 49 amostras, das quais 22 eram de seguimento de sete gatos. Os 18 controles forneceram 18 amostras. Figuras 2A e 3A: 10/44 e 16/40 observações de controles/casos. A análise com imputação inclui 35 posições de seguimento (PDF 2 e 5).",
+    "Proteína total: dia zero versus mês 3 no texto (P < 0,05), na Figura 1C (P < 0,01) e na Figura 1D com imputação (P < 0,05). A Tabela 2 imprime dia zero versus mês 1 (P < 0,01).",
     "Unidades de proteína: mg/mL na Tabela 1 e mg/dL na Tabela 2.",
-    "Tiorredoxina no dia 0 (Tabela 1): '877535 ± 7691' tem desvio padrão muito menor que a média, improvável; conferir no PDF.",
+    "NÃO CONFIRMADO — média da tiorredoxina nos casos. A média impressa (877535) excede o máximo observado (197268) na Tabela 1.",
     "Estudo só com FIC obstrutivo, com amostra pequena (7 gatos no seguimento); não generalizar para FIC não obstrutivo.",
     "Anticorpos anti-humanos usados em gatos sem validação relatada no texto.",
     "Os textos extraídos têm ligaduras 'ﬁ' e 'ﬂ'; as citações foram escritas com 'fi' e 'fl'."
@@ -23312,13 +23312,11 @@ window.DADOS_LEITURA_COMENTADA = {
    "dialoga_com": [],
    "divergencias_fichamento": [],
    "nao_confirmado": [
-    "Número de gatos e amostras por análise (ver cuidados); não há como fechar a contagem com o texto recebido.",
     "Valor de P da queda da proteína total no seguimento (3 meses ou 1 mês).",
     "Achados de ultrassonografia nos gatos com FIC: o texto diz que foi feita, mas não relata resultados.",
-    "Dados de Lemberger et al. (2011), Defauw et al. (2011) e Treutlein et al. (2012) não podem ser conferidos porque as referências estão omitidas.",
-    "Número exato de gatos controle na análise de fibronectina e tiorredoxina."
+    "NÃO CONFIRMADO — motivo da perda de observações em cada ensaio, unidade pretendida na Tabela 2 e média correta de tiorredoxina. Os dados dos estudos anteriores dependem dos seus originais."
    ],
-   "observacoes": "Texto com lista de referências omitida. Artigo publicado em The Veterinary Journal 198 (2013) 625-630, com dados de Munique (LMU). Os resultados são intensidades de sinal de Western blot por densitometria, sem valores absolutos em unidades padrão. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "observacoes": "Texto com lista de referências omitida. Artigo publicado em The Veterinary Journal 198 (2013) 625-630, com dados de Munique (LMU). Os resultados são intensidades de sinal de Western blot por densitometria, sem valores absolutos em unidades padrão. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais. Revisão pontual em 29/12/2026 (Codex, GPT-6), com base na conferência registrada das imagens e páginas do original. A descrição da extração anterior refere-se à primeira leitura.",
    "mapa_paginas": "p. 1–6 do PDF = p. 625–630 do artigo",
    "paginas_pdf": 6,
    "leitura_completa": true,
@@ -23356,7 +23354,7 @@ window.DADOS_LEITURA_COMENTADA = {
      "pagina_impressa": "462"
     },
     {
-     "ponto": "Em gatos obstruídos, 12% tinham bacteriúria acima de 10^4 cfu/ml, com ou sem cristais e urólitos (apenas bacteriúria em 2%); em não obstruídos, 28% (com ou sem cristais e urólitos) e 17% só com bacteriúria.",
+     "ponto": "Nos 49 obstruídos, o texto informa 12% com bacteriúria isolada ou associada e 2% isolada. Na Tabela 2, a soma das categorias é 9/49 (18,4%) e a categoria isolada reúne 2/49 (4%). Nos 85 não obstruídos, são 24/85 e 14/85, respectivamente.",
      "pagina_pdf": 4,
      "pagina_impressa": "461"
     },
@@ -23419,8 +23417,8 @@ window.DADOS_LEITURA_COMENTADA = {
    "cuidados": [
     "O texto chama o estudo de retrospectivo (p. 459) e de descritivo epidemiológico (p. 459); não chamar de prospectivo sem conferir.",
     "O corte de 10^3 cfu/ml é proposta dos autores; o corte de 10^5 vem de Wooley e Blue (1976) para gatos e de humanos (p. 463).",
-    "A dose de medetomidina na sedação aparece como 30 mg/kg SC (p. 460); o valor parece alto e pode estar errado. Conferir no PDF antes de citar.",
-    "Culturas de 16 amostras colhidas em outro dia ou sem data não tiveram crescimento acima de 10^3; não tirar conclusão sobre método a partir disso.",
+    "No protocolo histórico, a imagem do PDF 3 (impressa 460) registra medetomidina a 30 µg/kg por via subcutânea.",
+    "Das 134 amostras, 118 foram cultivadas no dia da coleta. Nas outras 16, a cultura foi posterior ou a data é desconhecida; nenhuma excedeu 10³ UFC/mL.",
     "Os gatos eram 80% machos, em parte porque 49 eram obstruídos e só 2 eram fêmeas (p. 462); a amostra não representa bem fêmeas.",
     "Diferenças entre métodos de coleta não são significativas; os intervalos de confiança se sobrepõem.",
     "Os expoentes (cfu/ml) aparecem na extração sem superíndice (103, 104); foram escritos aqui como 10^3 e 10^4."
@@ -23429,12 +23427,11 @@ window.DADOS_LEITURA_COMENTADA = {
    "divergencias_fichamento": [],
    "nao_confirmado": [
     "Achados do ultrassom dos 114 gatos não aparecem no texto recebido.",
-    "Dose de medetomidina (30 mg/kg SC) suspeita; não confirmada.",
-    "Referências omitidas: Wooley e Blue (1976), Lekcharoensuk et al. (2001), Kraijer et al. (2003), Gerber et al. (2005), van Duijkeren et al. (2004) não podem ser conferidas aqui.",
-    "Dados de estudo anterior não publicado (18% de bacteriúria) não podem ser conferidos."
+    "Dados de estudo anterior não publicado (18% de bacteriúria) não podem ser conferidos.",
+    "NÃO CONFIRMADO — proporção pretendida pelos autores no subgrupo obstruído."
    ],
-   "observacoes": "Artigo de Journal of Feline Medicine and Surgery 9 (2007) 458-465, Norwegian School of Veterinary Science, Oslo. Texto com referências omitidas. Dados de 'ultrassom' e 'radiografia' aparecem como método de imagem, não como resultado. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
-   "mapa_paginas": "p. 1–7 do PDF = p. 458–464 do artigo",
+   "observacoes": "Artigo de Journal of Feline Medicine and Surgery 9 (2007) 458-465, Norwegian School of Veterinary Science, Oslo. Texto com referências omitidas. Dados de 'ultrassom' e 'radiografia' aparecem como método de imagem, não como resultado. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais. Revisão pontual em 29/12/2026 (Codex, GPT-6), com base na conferência registrada das imagens e páginas do original. A descrição da extração anterior refere-se à primeira leitura.",
+   "mapa_paginas": "PDF 1–8 = impressas 458–465.",
    "paginas_pdf": 8,
    "leitura_completa": true,
    "lido_por_ia": {
@@ -23490,9 +23487,9 @@ window.DADOS_LEITURA_COMENTADA = {
      "pagina_impressa": "21"
     },
     {
-     "ponto": "Não houve diferença de recorrência entre gatos só de dentro de casa e com acesso externo, nem entre dieta seca e úmida; os autores ressalvam o baixo poder estatístico.",
-     "pagina_pdf": 7,
-     "pagina_impressa": "22"
+     "ponto": "As comparações por moradia e por dieta não detectaram diferença, com baixo poder estatístico. A tabela separa dietas com mais e menos de 80% de alimento úmido.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "19"
     }
    ],
    "como_usar": [
@@ -23532,22 +23529,20 @@ window.DADOS_LEITURA_COMENTADA = {
    ],
    "cuidados": [
     "Contradição sobre peso: os Resultados dizem que gatos com recorrência eram significativamente mais pesados (p. 21); a Discussão diz que eram significativamente mais leves (p. 22). Conferir no PDF antes de usar.",
-    "Contradição sobre eutanásia: resumo diz 8 de 39 (21%); Discussão diz 23%; Resultados diz 11 de 43 (26%) mortes ou eutanásias. Conferir antes de citar um número.",
+    "Oito mortes após a alta entre 39 gatos acompanhados. Nove eutanásias por obstrução recorrente incluem uma na clínica. Onze mortes ou eutanásias por doença urinária em 43 incluem duas eutanásias por urolitíase antes do tratamento (PDF 1, 4 e 6).",
     "Amostra só de machos; não generalizar para fêmeas nem para FIC de fêmeas.",
     "Estudo de hospital universitário, com seguimento por telefone na maioria dos casos; as causas das recorrências não foram confirmadas.",
     "Obstrução idiopática aqui é diagnóstico de exclusão de causa específica, não diagnóstico de FIC; não equivale ao FIC do Artigo 3.",
     "Tratamentos foram muito variados e não podem ser avaliados quanto ao efeito (p. 22).",
-    "Os autores dizem que o poder estatístico é baixo para dieta e ambiente; não tirar conclusão de ausência de efeito."
+    "Os autores dizem que o poder estatístico é baixo para dieta e ambiente; não tirar conclusão de ausência de efeito.",
+    "Seis dos 13 gatos com urólitos tinham cálculos na bexiga e na uretra. No grupo com tampões, sete de oito fizeram ultrassom (PDF 4–5). A cirurgia descrita é uretrostomia perineal (PDF 6)."
    ],
    "dialoga_com": [],
    "divergencias_fichamento": [],
    "nao_confirmado": [
-    "Achados do ultrassom nos gatos com obstrução idiopática não são relatados; só há dados de ultrassom nos grupos de urólitos (6 de 13) e plugs (7 de 8).",
-    "Número de eutanásias por obstrução (8, 9 ou 11): as partes do texto não batem; conferir.",
-    "Referências omitidas: Bovee et al. (1979), Lekcharoensuk et al. (2002), Lee e Drobatz (2003), Markwell et al. (1999), Gunn-Moore e Shenoy (2004), Westropp et al. (2005) não podem ser conferidas aqui.",
-    "Tabela 4 mostra números em parênteses que o texto define como reobstrução; a leitura exata depende da imagem da tabela."
+    "NÃO CONFIRMADO — direção da associação entre peso e recorrência, denominador dos 23% da discussão e achados ultrassonográficos do grupo idiopático."
    ],
-   "observacoes": "Artigo de Journal of Feline Medicine and Surgery 10 (2008) 16-23, Universidade de Zurique. Texto com referências omitidas. Data de aceite: 22 de junho de 2007. Dados de 'Bovee et al. 1979' e de 'Lekcharoensuk et al. 2002' aparecem como citação do artigo. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "observacoes": "Artigo de Journal of Feline Medicine and Surgery 10 (2008) 16-23, Universidade de Zurique. Texto com referências omitidas. Data de aceite: 22 de junho de 2007. Dados de 'Bovee et al. 1979' e de 'Lekcharoensuk et al. 2002' aparecem como citação do artigo. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais. Revisão pontual em 29/12/2026 (Codex, GPT-6), com base na conferência registrada das imagens e páginas do original. A descrição da extração anterior refere-se à primeira leitura.",
    "mapa_paginas": "p. 1–8 do PDF = p. 16–23 do artigo",
    "paginas_pdf": 8,
    "leitura_completa": true,
@@ -24599,7 +24594,7 @@ window.DADOS_LEITURA_COMENTADA = {
    "referencia_curta": "Kirillov et al. (2023)",
    "titulo": "Segment Anything (arXiv 2304.02643v1)",
    "tipo_estudo": "Artigo de método com novo conjunto de dados (preprint arXiv, visão computacional)",
-   "impressao": "Apresenta o Segment Anything, que reúne uma tarefa de segmentação por prompts, o modelo SAM e o conjunto SA-1B, com mais de 1 bilhão de máscaras. O modelo é avaliado em tarefas zero-shot em imagens naturais e tem desempenho competitivo em vários benchmarks. Não trata de ultrassom, gatos nem medicina, então a ligação com a tese é indireta.",
+   "impressao": "Apresenta o Segment Anything, que reúne uma tarefa de segmentação por prompts, o modelo SAM e o conjunto SA-1B, com mais de 1 bilhão de máscaras. O modelo é avaliado em tarefas zero-shot em imagens naturais e tem desempenho competitivo em vários benchmarks. Não trata de ultrassom nem de gatos, então a ligação com a tese é indireta.",
    "relevancia": "baixa",
    "pontos_principais": [
     {
@@ -24628,7 +24623,7 @@ window.DADOS_LEITURA_COMENTADA = {
      "pagina_impressa": "9"
     },
     {
-     "ponto": "Análise de viés: não houve diferença significativa entre grupos de gênero, idade e tom de pele ao segmentar pessoas, mas houve indício de viés ao segmentar roupas com um ponto.",
+     "ponto": "Viés ao segmentar pessoas: os intervalos de 95% se sobrepõem entre gêneros e tons de pele; na idade, todos se sobrepõem, menos o de mais velhos com o de meia-idade (Tabela 2). Há indício de viés ao segmentar roupas com um ponto (p. 19).",
      "pagina_pdf": 8,
      "pagina_impressa": "8"
     },
@@ -24679,7 +24674,7 @@ window.DADOS_LEITURA_COMENTADA = {
     }
    ],
    "cuidados": [
-    "Os testes são em imagens naturais, pinturas, vídeos e outros domínios; não há ultrassom, gatos nem imagens médicas. Os resultados não se transferem diretamente para o A3.",
+    "Nos testes não há ultrassom nem gatos; entre os 23 conjuntos há microscopia (BBBC038v1, núcleos de células) e raio X de itens proibidos (PIDRay) (p. 9 e 20). Os resultados não se transferem diretamente para o A3.",
     "Os valores de IoU, AP e AR são de benchmarks públicos, não de desempenho clínico.",
     "Os resultados de RITM, ViTDet, FocalClick e SimpleClick são de outros estudos citados pelo artigo (citação), não achados próprios.",
     "As máscaras do SA-1B são automáticas; as máscaras manuais não serão liberadas (p. 25).",
@@ -24688,11 +24683,11 @@ window.DADOS_LEITURA_COMENTADA = {
    "dialoga_com": [],
    "divergencias_fichamento": [],
    "nao_confirmado": [
-    "Desempenho do SAM em ultrassom ou em imagens médicas: não há dados no texto lido.",
+    "Desempenho do SAM em ultrassom: não há dados no texto lido.",
     "Qualquer resultado com gatos ou animais de estimação: não consta do texto lido.",
     "Versão final publicada em revista: o texto lido é o preprint arXiv:2304.02643v1."
    ],
-   "observacoes": "Texto lido inteiro (30 páginas, incluindo apêndice). Sem a lista de referências. Não há ligação direta com a tese; o interesse é metodológico para o A3. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "observacoes": "Texto lido inteiro (30 páginas, incluindo apêndice). Sem a lista de referências. Não há ligação direta com a tese; o interesse é metodológico para o A3. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais. Conferido contra o PDF e corrigido por Claude Sonnet 5.6 em 29/12/2026; falta a conferência por pessoa.",
    "mapa_paginas": "p. 1–30 do PDF = p. 1–30 do artigo (a numeração impressa coincide com a do PDF)",
    "paginas_pdf": 30,
    "leitura_completa": true,
@@ -24895,73 +24890,6 @@ window.DADOS_LEITURA_COMENTADA = {
    "arquivo": "PDF/A_classificar/41598_2019_Article_46330.pdf",
    "autor": "Finka et al.",
    "ano": "2019"
-  },
-  {
-   "codigo": "N204",
-   "referencia_curta": "Hussain et al. (2024)",
-   "titulo": "A deep learning approach for detecting and classifying cat activity",
-   "tipo_estudo": "Estudo experimental com sensores vestíveis e aprendizado profundo (LSTM, ANN e CNN 1D) para classificar dez atividades de gatos",
-   "impressao": "Os autores usaram três sensores (acelerômetro, giroscópio e magnetômetro) presos ao pescoço de dez gatos por um mês e treinaram uma LSTM para reconhecer dez atividades. O texto relata acurácia de 95,94% no resumo e valores diferentes no texto principal. O artigo tem pouca ligação direta com ECG, bexiga ou adrenais.",
-   "relevancia": "baixa",
-   "pontos_principais": [
-    {
-     "ponto": "Dez gatos, coleta de 1 765 825 amostras triaxiais de três sensores em novembro de 2021, com sensor no pescoço e vídeo para rotulagem.",
-     "pagina_pdf": 4
-    },
-    {
-     "ponto": "Comparação de ANN, CNN 1D e LSTM; a LSTM teve o melhor desempenho, com acurácia de 95,94% informada no resumo.",
-     "pagina_pdf": 1,
-     "pagina_impressa": "1996"
-    },
-    {
-     "ponto": "Janelas de cinco amostras com sobreposição de duas, 312 atributos e classes desbalanceadas tratadas com pesos de classe (fórmula 1).",
-     "pagina_pdf": 6,
-     "pagina_impressa": "2001"
-    },
-    {
-     "ponto": "Arquitetura com quatro camadas ocultas (128, 128, 96 e 96 nós), ReLU, Adam e softmax, com parada antecipada após cinco épocas.",
-     "pagina_pdf": 9
-    },
-    {
-     "ponto": "Confusão entre pares de atividades parecidas, como correr e pular, e entre andar e correr.",
-     "pagina_pdf": 10,
-     "pagina_impressa": "2005"
-    },
-    {
-     "ponto": "Limitações apontadas: poucos gatos (dez), sensor apenas no pescoço e atividades de urinar/defecar e comer/beber não separadas.",
-     "pagina_pdf": 12,
-     "pagina_impressa": "2007"
-    }
-   ],
-   "como_usar": [
-    "Usar como exemplo de aprendizado profundo aplicado a gatos, se a banca perguntar sobre trabalhos prévios com IA em medicina veterinária felina.",
-    "Citar para mostrar que a literatura sobre monitoramento de gatos com sensores e IA é recente e pequena, sem tratar de saúde do trato urinário."
-   ],
-   "onde_usar": [],
-   "cuidados": [
-    "A acurácia de 95,94% do resumo não bate com o texto principal (p. 10 cita 98,3% e 96,6% como acurácia e validação). Não usar nenhum desses números sem checar a fonte.",
-    "Não há uma tabela numérica extraída do texto: as Tabelas IV, V e VI aparecem só como título, então os valores de precisão, recall, F1 e AUC ficam sem confirmação.",
-    "O estudo não envolve doença nem diagnóstico; usá-lo só como referência de método, não de resultado clínico."
-   ],
-   "dialoga_com": [],
-   "divergencias_fichamento": [],
-   "nao_confirmado": [
-    "Valores das Tabelas IV, V e VI (precisão, recall, F1 e AUC de cada modelo), porque no texto extraído aparecem só os títulos.",
-    "Qual dos dois valores de acurácia (95,94% ou 98,3%/96,6%) é o resultado final do modelo."
-   ],
-   "observacoes": "Os números de página impressa seguem o cabeçalho: PDF p. 1 = 1996, até PDF p. 12 = 2007. Referências omitidas no texto recebido. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
-   "mapa_paginas": "p. 1–12 do PDF = p. 1996–2007 do artigo (IEEE Sensors Journal, v. 24, n. 2)",
-   "paginas_pdf": 13,
-   "leitura_completa": true,
-   "lido_por_ia": {
-    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
-    "data": "2026-12-29",
-    "fonte": "Notas/Registro de uso de IA.md"
-   },
-   "grupo": "",
-   "arquivo": "PDF/A_classificar/A-Deep-Learning-Approach-for-Detecting-and-Classifying-Cat-Activity-to-Monitor-and-Improve.pdf",
-   "autor": "Hussain et al.",
-   "ano": "2024"
   },
   {
    "codigo": "N205",
@@ -29032,70 +28960,6 @@ window.DADOS_LEITURA_COMENTADA = {
    "ano": "1993"
   },
   {
-   "codigo": "N240",
-   "referencia_curta": "Caeiro et al. (2017)",
-   "titulo": "Development and application of CatFACS: are human cat adopters influenced by cat facial expressions?",
-   "tipo_estudo": "Estudo observacional com desenvolvimento de sistema de codificação (CatFACS) e análise de regressão em abrigos de animais",
-   "impressao": "O artigo cria o CatFACS, um sistema anatômico para codificar expressões faciais e comportamentos de gatos, e o aplica em 106 gatos de três abrigos do Reino Unido. A única variável comportamental associada a menor permanência até a adoção foi a frequência de esfregar-se em humanos (rub), enquanto expressões faciais e vocalizações não tiveram efeito. Tem pouca ligação com a tese, que trata de cistite idiopática felina, ultrassom, ECG e modelagem de prontuários.",
-   "relevancia": "baixa",
-   "pontos_principais": [
-    {
-     "ponto": "O CatFACS foi desenvolvido a partir do FACS humano, com 15 Action Units, 7 Action Descriptors e 7 Ear Action Descriptors, e concordância final de 84% entre codificadores.",
-     "pagina_pdf": 7,
-     "pagina_impressa": "72"
-    },
-    {
-     "ponto": "Entre os comportamentos analisados, só a frequência de rub (esfregar-se na porta da baia) se correlacionou com a permanência no abrigo: quanto mais rubs, menor o tempo até a adoção.",
-     "pagina_pdf": 9,
-     "pagina_impressa": "74"
-    },
-    {
-     "ponto": "Expressões faciais (CatFACS) e vocalizações não se associaram à velocidade de adoção, em contraste com o achado descrito para cães.",
-     "pagina_pdf": 11,
-     "pagina_impressa": "76"
-    },
-    {
-     "ponto": "Machos foram adotados mais rápido que fêmeas, mesmo sendo menos numerosos no abrigo.",
-     "pagina_pdf": 9,
-     "pagina_impressa": "74"
-    },
-    {
-     "ponto": "Cada gato foi filmado por 120 s com um pesquisador diante da baia; os futuros adotantes não estavam presentes nas sessões de gravação.",
-     "pagina_pdf": 5,
-     "pagina_impressa": "70"
-    }
-   ],
-   "como_usar": [
-    "Pouca ligação com A1, A2 e A3. Citar só se a Qualificação precisar de um exemplo de codificação anatômica de comportamento felino (FACS) ou de comportamento de gatos em abrigos."
-   ],
-   "onde_usar": [],
-   "cuidados": [
-    "O resumo fala em seis Action Descriptors, mas os resultados (p. 72) falam em sete. Conferir antes de citar o número.",
-    "A correlação de rub com a permanência é fraca (r = −0.24) e o modelo explica pouco (R2 = 0.085); a interação rub x sentar foi achado exploratório.",
-    "Estudo com gatos em abrigos e vídeos de contexto variado, sem relação com cistite idiopática ou com a população da tese.",
-    "A permanência até a adoção é o desfecho de um sistema de abrigo, não um desfecho clínico."
-   ],
-   "dialoga_com": [],
-   "divergencias_fichamento": [],
-   "nao_confirmado": [
-    "Não há no texto recebido o valor do coeficiente beta do rub (o símbolo do sinal não foi extraído com clareza no PDF). Conferir no PDF original (p. 74).",
-    "Não localizado no texto do PDF (conferir): Estudo 1 analisou 7 horas de vídeos de 126 gatos de 13 países (material de vídeo, parte no YouTube). Estudo 2 filmou 106 gatos de três abrigos do Reino Unido, com 87 incluídos na análise final."
-   ],
-   "observacoes": "Não há uso direto para A1, A2 ou A3. onde_usar ficou vazio de propósito. As referências do artigo foram omitidas no texto recebido. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
-   "mapa_paginas": "p. 1–12 do PDF = p. 66–77 do artigo",
-   "paginas_pdf": 13,
-   "leitura_completa": true,
-   "lido_por_ia": {
-    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
-    "data": "2026-12-29",
-    "fonte": "Notas/Registro de uso de IA.md"
-   },
-   "grupo": "",
-   "arquivo": "PDF/A_classificar/1-s2.0-S0168159117300102-main.pdf",
-   "autor": "Caeiro et al.",
-   "ano": "2017"
-  },
-  {
    "codigo": "N241",
    "referencia_curta": "Heidenberger (1997)",
    "titulo": "Housing conditions and behavioural problems of indoor cats as assessed by their owners",
@@ -29191,76 +29055,6 @@ window.DADOS_LEITURA_COMENTADA = {
    "arquivo": "PDF/A_classificar/1-s2.0-S0168159196011343-main.pdf",
    "autor": "Heidenberger",
    "ano": "1997"
-  },
-  {
-   "codigo": "N242",
-   "referencia_curta": "Barry e Crowell-Davis (1999)",
-   "titulo": "Gender differences in the social behavior of the neutered indoor-only domestic cat",
-   "tipo_estudo": "Estudo observacional em 60 domicílios com dois gatos castrados e restritos a ambientes internos (observação focal, 10 h por casa)",
-   "impressao": "Em 60 casas com dois gatos castrados, sem acesso externo, o sexo dos gatos não mudou de forma significativa o comportamento afiliativo nem o agressivo. Pares de machos passaram mais tempo a menos de 1 m um do outro, e a agressão diminuiu com o tempo de convivência (r = −0.4372, p < 0.001). O achado é sobre convivência entre gatos e não trata de cistite idiopática felina nem de urina, por isso tem pouca ligação direta com a tese.",
-   "relevancia": "baixa",
-   "pontos_principais": [
-    {
-     "ponto": "Foram observadas 60 casas (20 de dois machos, 20 de duas fêmeas e 20 de macho e fêmea), por 10 h cada, totalizando 600 h de observação. Os gatos tinham de 6 meses a 8 anos, e todos eram castrados e sempre restritos a ambientes internos.",
-     "pagina_pdf": 5,
-     "pagina_impressa": "197"
-    },
-    {
-     "ponto": "Não houve diferença significativa de sexo para comportamento afiliativo nem agressivo. Fêmeas nunca foram vistas fazendo allorub (esfregar-se) em outras fêmeas.",
-     "pagina_pdf": 9,
-     "pagina_impressa": "201"
-    },
-    {
-     "ponto": "Pares de machos passaram mais tempo a 0–1 m um do outro (19.0%, contra 8.8% nas fêmeas e 8.6% nos pares macho-fêmea).",
-     "pagina_pdf": 10,
-     "pagina_impressa": "202"
-    },
-    {
-     "ponto": "Foram registrados 68 episódios de agressão em 600 h, sem diferença por sexo nem tipo de casa. O comportamento de rolar de costas (roll) nunca foi observado.",
-     "pagina_pdf": 10
-    },
-    {
-     "ponto": "Quanto mais tempo os gatos viviam juntos, menos agressão havia na casa (r = −0.4372, p < 0.001). Os autores sugerem que isso reflete a formação de relações sociais.",
-     "pagina_pdf": 11,
-     "pagina_impressa": "203"
-    },
-    {
-     "ponto": "Dos 68 episódios de agressão, 13 ocorreram perto de um recurso (comida, caixa de areia ou local de descanso). A diferença em relação a longe dos recursos não foi significativa.",
-     "pagina_pdf": 12,
-     "pagina_impressa": "204"
-    }
-   ],
-   "como_usar": [
-    "Pouca ligação com A1, A2 e A3. Citar só se a Qualificação precisar de exemplo de convivência entre dois gatos em casa, ou de agressão que diminui com o tempo de convivência."
-   ],
-   "onde_usar": [],
-   "cuidados": [
-    "O estudo tem só casas com dois gatos, todos castrados e restritos a ambientes internos. Os resultados não valem para casas com mais gatos ou para gatos com acesso externo.",
-    "O texto diz que a amostra foi recrutada por anúncio em jornal e boca a boca (p. 197), mas na discussão diz que foi uma amostra aleatória (p. 207). Essa contradição deve ser conferida antes de citar.",
-    "Não há dado de saúde urinária, de cistite ou de estresse medido por exame. O comportamento foi observado com os tutores ausentes, por observação focal de 15 min.",
-    "Algumas correlações da Tabela 10 estão truncadas na extração. Não usar sem conferir no PDF.",
-    "Estudo de 1999 com 60 casas, com desvios-padrão grandes e variação individual forte, segundo os próprios autores."
-   ],
-   "dialoga_com": [],
-   "divergencias_fichamento": [],
-   "nao_confirmado": [
-    "Valores da Tabela 10 (correlações dentro de cada casa) não estão legíveis no texto recebido; conferir no PDF (p. 204).",
-    "Não há no texto recebido o valor de r da correlação negativa entre tempo de convivência e aproximações amistosas (p. 209).",
-    "Não localizado no texto do PDF (conferir): Total de episódios de agressão: 68 em 600 h; sem diferença por sexo (t = 0.54, gl = 118)"
-   ],
-   "observacoes": "onde_usar ficou vazio de propósito: o artigo não trata de FIC, cistite, urina nem de anamnese clínica. A citação de 'unpublished data' (Sung e Crowell-Davis; Wolfe e Crowell-Davis) não pode ser usada como fonte confirmada. As referências do artigo foram omitidas no texto recebido. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
-   "mapa_paginas": "p. 1–17 do PDF = p. 193–209 do artigo (referências, p. 210–211, omitidas)",
-   "paginas_pdf": 19,
-   "leitura_completa": true,
-   "lido_por_ia": {
-    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
-    "data": "2026-12-29",
-    "fonte": "Notas/Registro de uso de IA.md"
-   },
-   "grupo": "",
-   "arquivo": "PDF/A_classificar/1-s2.0-S0168159199000301-main.pdf",
-   "autor": "Barry e Crowell-Davis",
-   "ano": "1999"
   },
   {
    "codigo": "N243",
@@ -29838,81 +29632,6 @@ window.DADOS_LEITURA_COMENTADA = {
    "arquivo": "PDF/A_classificar/robbins-et-al-2018-quantified-water-intake-in-laboratory-cats-from-still-free-falling-and-circulating-water-bowls-and.pdf",
    "autor": "Robbins et al.",
    "ano": "2019"
-  },
-  {
-   "codigo": "N249",
-   "referencia_curta": "Salman et al. (2000)",
-   "titulo": "Behavioral reasons for relinquishment of dogs and cats to 12 shelters",
-   "tipo_estudo": "Estudo observacional com questionário aplicado a pessoas que entregaram cães e gatos em 12 abrigos dos EUA, com comparação entre categorias de motivo de entrega",
-   "impressao": "Analisa motivos comportamentais de entrega de cães e gatos a abrigos nos EUA (1995–1996). Motivos comportamentais aparecem em 40% dos cães e 28% dos gatos entregues, e 'soils house' é o motivo comportamental mais citado para gatos. O texto não trata de cistite, de doença urinária nem de FIC.",
-   "relevancia": "baixa",
-   "pontos_principais": [
-    {
-     "ponto": "Objetivo: comparar motivos comportamentais, não comportamentais e mistos de entrega de cães e gatos com características do domicílio, do tutor e do animal.",
-     "pagina_pdf": 4,
-     "pagina_impressa": "94"
-    },
-    {
-     "ponto": "Ao menos um motivo comportamental foi registrado para 40% dos cães e 28% dos gatos entregues.",
-     "pagina_pdf": 5,
-     "pagina_impressa": "95"
-    },
-    {
-     "ponto": "Entre gatos, 'soils house' foi o motivo comportamental mais citado (43.2%) e também o mais citado no grupo misto (37.7%).",
-     "pagina_pdf": 6,
-     "pagina_impressa": "96"
-    },
-    {
-     "ponto": "Em gatos, a presença de outro animal no domicílio se associou à entrega por motivo comportamental: 71% comportamental, 51% misto e 45% não comportamental.",
-     "pagina_pdf": 7,
-     "pagina_impressa": "97"
-    },
-    {
-     "ponto": "Entre cães, 50% dos adquiridos de abrigo foram entregues por motivo comportamental, contra 25% no grupo misto e 19% no não comportamental.",
-     "pagina_pdf": 9,
-     "pagina_impressa": "99"
-    },
-    {
-     "ponto": "Cães entregues por motivo comportamental tinham menos de 3 meses de posse; gatos ficaram de 1 a 2 anos com o tutor antes da entrega.",
-     "pagina_pdf": 14,
-     "pagina_impressa": "104"
-    },
-    {
-     "ponto": "Os autores limitam as inferências às populações de abrigos, sem comparação com a população de cães e gatos.",
-     "pagina_pdf": 14,
-     "pagina_impressa": "104"
-    }
-   ],
-   "como_usar": [
-    "Usar como contexto de bem-estar e de motivos de entrega de gatos, sem tratá-lo como base do diagnóstico de FIC.",
-    "Se citado, citar só como estudo de abrigos dos EUA, com a ressalva de que não é amostra da população felina."
-   ],
-   "onde_usar": [],
-   "cuidados": [
-    "Relevância baixa: trata de entrega de animais a abrigos, não de cistite felina nem de diagnóstico.",
-    "Os motivos são categorias de questionário respondido pelo tutor, não diagnósticos clínicos.",
-    "Dados de 1995–1996 e de amostra de abrigos.",
-    "O texto extraído tem palavras coladas (p. 5 e p. 9); conferir os valores no PDF ou na tabela antes de citar."
-   ],
-   "dialoga_com": [],
-   "divergencias_fichamento": [],
-   "nao_confirmado": [
-    "Qualquer ligação com cistite idiopática felina, síndrome de Pandora ou sinais urinários: o texto não aborda esses temas.",
-    "Se 'soils house' corresponde a algum sinal urinário: não consta no texto."
-   ],
-   "observacoes": "Texto com palavras coladas em p. 5 e p. 9. Referências omitidas no texto recebido. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
-   "mapa_paginas": "p. 1–15 do PDF = p. 93–105 do artigo (p. 1–2 sem paginação; p. 3 = p. 93)",
-   "paginas_pdf": 16,
-   "leitura_completa": true,
-   "lido_por_ia": {
-    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
-    "data": "2026-12-29",
-    "fonte": "Notas/Registro de uso de IA.md"
-   },
-   "grupo": "",
-   "arquivo": "PDF/A_classificar/salman2000.pdf",
-   "autor": "Salman et al.",
-   "ano": "2000"
   },
   {
    "codigo": "N25",
@@ -30493,7 +30212,7 @@ window.DADOS_LEITURA_COMENTADA = {
     }
    ],
    "como_usar": [
-    "Citar para mostrar que, em gatos, o ultrassom de trato urinário inferior já tem faixa de referência para a uretra, mas não para a bexiga.",
+    "Citar para a faixa de referência por ultrassom da espessura uretral total em gatos clinicamente normais (p. 4). O artigo não trata de referência para a bexiga.",
     "Citar, na metodologia, como exemplo de relato completo do protocolo de ultrassom em gatos: equipamento, transdutor, posição, plano e definição da medida.",
     "Citar, no A1, como contraste: aqui o grupo de comparação foi definido por sinais clínicos e não por biópsia (p. 7)."
    ],
@@ -30539,7 +30258,8 @@ window.DADOS_LEITURA_COMENTADA = {
     "Gatos inteiros somam só 26; o poder estatístico para castração é baixo (p. 6 e 7).",
     "Os ICC foram calculados sobre os mesmos vídeos, o que pode inflar a concordância (p. 7).",
     "Estudo multicêntrico sem modelo de efeitos mistos para os centros (p. 7).",
-    "Só validação interna por bootstrap; não há validação externa (p. 4)."
+    "Só validação interna por bootstrap; não há validação externa (p. 4).",
+    "Peso corporal: sem associação nos normais (p. 4), mas com associação muito pequena na regressão múltipla com os 302 gatos (p = 0,045, p. 5)."
    ],
    "dialoga_com": [],
    "divergencias_fichamento": [],
@@ -30548,11 +30268,9 @@ window.DADOS_LEITURA_COMENTADA = {
     "Efeito de castração por idade: a idade na castração não estava disponível (p. 6).",
     "Valores de referência para bexiga ou glândulas adrenais: fora do escopo do estudo.",
     "Validação em outra população ou em outro aparelho: não há no texto lido.",
-    "Redução da espessura após tratamento: só três gatos, relatados de forma descritiva (p. 6).",
-    "Não localizado no texto do PDF (conferir): Estudo retrospectivo com 302 gatos de dois hospitais da Coreia do Sul (abril de 2021 a maio de 2025): 240 clinicamente normais e 62 com sinais do trato urinário inferior (LUTS).",
-    "Não localizado no texto do PDF (conferir): Não se associaram à espessura: sexo (p = 0.299), castração (p = 0.593), peso (p = 0.299) e volume vesical (p = 0.727). Na regressão múltipla, LUTS foi o preditor mais forte (B = 0.557 mm)."
+    "Redução da espessura após tratamento: só três gatos, relatados de forma descritiva (p. 6)."
    ],
-   "observacoes": "Texto lido inteiro (8 páginas). Lista de referências omitida no texto recebido; as referências citadas por número (15, 18, 26, 27) não têm nome completo no texto lido. Artigo com 302 gatos de dois centros. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "observacoes": "Texto lido inteiro (8 páginas). Lista de referências omitida no texto recebido; as referências citadas por número (15, 18, 26, 27) não têm nome completo no texto lido. Artigo com 302 gatos de dois centros. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais. Conferido contra o PDF e corrigido por Claude Sonnet 5.6 em 29/12/2026; falta a conferência por pessoa.",
    "mapa_paginas": "p. 1–8 do PDF = p. 1–8 do artigo (paginação impressa igual à do PDF)",
    "paginas_pdf": 8,
    "leitura_completa": true,
@@ -30640,15 +30358,18 @@ window.DADOS_LEITURA_COMENTADA = {
    "cuidados": [
     "Estudo de intestino delgado de gatos, não de bexiga nem de adrenais: a relevância é metodológica para o A3.",
     "Os dados de concordância são de cinco observadores e 20 gatos, com ultrassom de três sondas e 768×1024 pixels; não generalizar para outros órgãos.",
-    "No texto recebido, a linha de total de espessura intraobservador aparece como 0,43 (0,10–0,35) mm; a média está fora do intervalo informado. Conferir no PDF antes de citar esse número.",
-    "Os autores dizem que a população não reflete necessariamente a prática clínica (p. 137)."
+    "Na p. 5, as médias intraobservador de mucosa, 0,34 (0,15–0,30), e de espessura total, 0,43 (0,10–0,35), ficam fora do próprio intervalo. Não citar esses intervalos.",
+    "Os autores dizem que a distribuição dos casos pode não refletir a da prática clínica (p. 7).",
+    "A tabela de espessuras interobservador anunciada como Tabela 2 não está no artigo; a Tabela 2 (p. 7) é o Dice intraobservador.",
+    "O resumo (p. 1) dá outros desvios (0,35 (0,07–0,95), 0,24 (0,07–0,52), 0,22 (0,06–0,49), 0,20 (0,05–0,49) e 0,57 (0,11–1,60) mm) sem dizer se são intra ou interobservador.",
+    "A hipótese (1) da p. 2 está escrita ao contrário do que os autores concluem (p. 7)."
    ],
    "dialoga_com": [],
    "divergencias_fichamento": [],
    "nao_confirmado": [
     "Ano da publicação original dos dados no OSF (citado como 'previamente publicado', sem referência no texto recebido)."
    ],
-   "observacoes": "Referências omitidas no texto recebido; a lista completa não foi conferida. Ano 2023 vem do cabeçalho do artigo (Vet Radiol Ultrasound 2023;64:131–139). Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "observacoes": "Referências omitidas no texto recebido; a lista completa não foi conferida. Ano 2023 vem do cabeçalho do artigo (Vet Radiol Ultrasound 2023;64:131–139). Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais. Conferido contra o PDF e corrigido por Claude Sonnet 5.6 em 29/12/2026; falta a conferência por pessoa.",
    "mapa_paginas": "p. 1–8 do PDF = p. 131–138 do artigo (o texto recebido não inclui a p. 139)",
    "paginas_pdf": 9,
    "leitura_completa": true,
@@ -30672,7 +30393,8 @@ window.DADOS_LEITURA_COMENTADA = {
    "pontos_principais": [
     {
      "ponto": "Desenho: coorte retrospectiva com 149 gatos de três instituições; biópsia de intestino delgado em até 30 dias do ultrassom e sangue em até 2 semanas.",
-     "pagina_pdf": 5
+     "pagina_pdf": 2,
+     "pagina_impressa": "891"
     },
     {
      "ponto": "Radiômica: 442 atributos calculados pelo PyRadiomics sobre a segmentação manual de uma seção transversal do intestino; um fantoma de ultrassom foi usado para checar a qualidade de imagem entre instituições.",
@@ -30695,7 +30417,7 @@ window.DADOS_LEITURA_COMENTADA = {
      "pagina_impressa": "900"
     },
     {
-     "ponto": "Para o Modelo 4, o texto cita SVM com 5 atributos de radiômica (wrapper) com acurácia 0,657 e curva ROC na Figura 7; a Tabela 3 traz 0,680 para o conjunto 4.",
+     "ponto": "Modelo 4 com SVM, wrapper e só radiômica sem wavelet: acurácia 0,657 e AUC de 0,84 (DII), 0,90 (linfoma) e 0,94 (outras), na Figura 7. O melhor do Modelo 4 é 0,680, com o conjunto 4 (Tabela 3).",
      "pagina_pdf": 11,
      "pagina_impressa": "900"
     },
@@ -30745,20 +30467,17 @@ window.DADOS_LEITURA_COMENTADA = {
     "A tese trata de bexiga e adrenais; este estudo é de intestino delgado. Usar só como referência metodológica (radiômica, seleção de atributos, validação) para o A3.",
     "Inconsistência no texto: a média geral do Modelo 1 aparece como 0,886 no resumo (p. 890) e como 0,866 na discussão (p. 901), com o mesmo intervalo 0,871–0,912; conferir no PDF antes de citar.",
     "Inconsistência no texto: a média do Modelo 2 aparece como 0,751 no resumo (p. 890) e como 0,759 nos resultados (p. 896), com o mesmo intervalo; conferir.",
-    "A conclusão diz acurácia de 'cerca de 0,95' para decidir biópsia (p. 902), mas os valores do texto recebido são 0,751 ou 0,759 (média) e 0,896 (melhor resultado do Modelo 2). Não citar o 0,95 sem conferir.",
-    "Para o Modelo 4, o texto dá 0,657 (Figura 7 e resultados) e a Tabela 3 traz 0,680 para o conjunto 4; conferir.",
-    "Números de atributos diferem entre seções: 442 (Métodos), 433 e 469 (Resultados), 475 (Métodos, conjunto 5). Conferir no PDF.",
+    "O texto dos resultados troca os Modelos 1 e 2: na p. 5 e na p. 7 descreve o Modelo 1 como indicação de biópsia e o Modelo 2 como histologia normal ou anormal; métodos (p. 4), legendas das Figuras 3 e 4 e Tabela 1 dizem o contrário.",
+    "A conclusão diz que se prevê quem se beneficia da biópsia com cerca de 0,95 (p. 13), mas o melhor do Modelo 2 (biópsia) na Tabela 3 é 0,896; o 0,962 é do Modelo 1 (normal ou anormal). Provável reflexo da troca de nomes (inferência da IA). Não citar o 0,95.",
+    "Figura 7 (p. 11): a legenda diz três atributos e o texto diz cinco (acurácia 0,657).",
     "Dataset 3 do Modelo 1 com wrapper: média 0,873 fora do intervalo informado (0,885–0,912), o que sugere erro de transcrição; conferir na Figura 3.",
     "Os grupos saudáveis vêm quase todos de uma instituição, são todas fêmeas e têm menos de 2 anos (p. 901); viés que os autores reconhecem.",
     "Os autores citam outro estudo que não teve confirmação patológica de normalidade nas coortes saudáveis (p. 901)."
    ],
    "dialoga_com": [],
    "divergencias_fichamento": [],
-   "nao_confirmado": [
-    "Valor de 'cerca de 0,95' de acurácia para decidir biópsia na conclusão (p. 902): não encontrado nos resultados do texto recebido.",
-    "Número exato de atributos no conjunto 5 (475, 469 ou 433, conforme a seção)."
-   ],
-   "observacoes": "Em parte das páginas 2 a 5 o texto veio com palavras coladas (extração imperfeita). Valores numéricos foram copiados como impressos. Referências omitidas no texto recebido. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
+   "nao_confirmado": [],
+   "observacoes": "Em parte das páginas 2 a 5 o texto veio com palavras coladas (extração imperfeita). Valores numéricos foram copiados como impressos. Referências omitidas no texto recebido. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais. Conferido contra o PDF e corrigido por Claude Sonnet 5.6 em 29/12/2026; falta a conferência por pessoa.",
    "mapa_paginas": "p. 1–13 do PDF = p. 890–902 do artigo",
    "paginas_pdf": 14,
    "leitura_completa": true,

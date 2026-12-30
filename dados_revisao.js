@@ -7,7 +7,7 @@ window.DADOS_REVISAO = {
  "firmes": 0,
  "acerto_7d": null,
  "revisoes_7d": 0,
- "atualizado": "2026-12-27T17:27",
+ "atualizado": "2026-12-29T23:58",
  "por_artigo": [
   {
    "titulo": "01_Buffington_2014_FUS_to_Pandora_copia_EuropePMC",
