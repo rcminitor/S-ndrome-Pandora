@@ -13,6 +13,11 @@ from collections.abc import Callable
 from pathlib import Path
 
 
+# O commit roda o Guardião e a bateria de testes (.githooks/pre-commit), que já levam
+# mais de 3 minutos; os outros comandos do git continuam com o limite curto de quem chama.
+LIMITE_COMMIT = 900
+
+
 def puxar(git: Callable[..., subprocess.CompletedProcess], *destino: str) -> None:
     """Roda o pull por `git(*args)`, que devolve o resultado sem levantar erro; falha vira RuntimeError."""
     def pela_metade() -> bool:

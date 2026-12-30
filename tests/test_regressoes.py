@@ -257,6 +257,13 @@ class Publicacao(unittest.TestCase):
         reg._publicar("teste")
         return [c.args[0] for c in reg._git.call_args_list]
 
+    def test_commit_espera_os_testes_do_gancho(self):
+        reg = Registro(Path("unused"), Path("unused"))
+        with patch("registro.subprocess.run") as roda:
+            reg._git("commit", "-q")
+            reg._git("push", "-q")
+        self.assertEqual([c.kwargs["timeout"] for c in roda.call_args_list], [900, 180])
+
     def test_reenvia_sem_novas_alteracoes(self):
         comandos = self.executar({})
         self.assertIn("push", comandos)

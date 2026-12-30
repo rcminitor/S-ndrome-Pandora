@@ -7,7 +7,7 @@ import sys
 import threading
 from pathlib import Path
 
-from atualizar_repo import puxar
+from atualizar_repo import LIMITE_COMMIT, puxar
 from guardiao_acervo import validar_publicacao
 
 
@@ -38,7 +38,7 @@ class PublicadorAcervo:
     def _git(self, repo: Path, *args: str, aceitar: tuple[int, ...] | None = (0,)) -> subprocess.CompletedProcess:
         resultado = subprocess.run(
             ["git", "-C", str(repo), *args], capture_output=True, text=True,
-            encoding="utf-8", errors="replace", timeout=240,
+            encoding="utf-8", errors="replace", timeout=LIMITE_COMMIT if args[0] == "commit" else 240,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             env={**os.environ, "GIT_TERMINAL_PROMPT": "0"},
         )

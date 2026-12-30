@@ -22,7 +22,7 @@ import threading
 from datetime import datetime
 from pathlib import Path
 
-from atualizar_repo import puxar
+from atualizar_repo import LIMITE_COMMIT, puxar
 from cofre import estado_leitura
 from falhas import anotar, vigiar
 
@@ -328,7 +328,7 @@ class Registro:
 
     def _git(self, *args: str) -> subprocess.CompletedProcess:
         return subprocess.run(["git", "-C", str(self.raiz_site), *args], capture_output=True, text=True,
-                              encoding="utf-8", errors="replace", timeout=180,
+                              encoding="utf-8", errors="replace", timeout=LIMITE_COMMIT if args[0] == "commit" else 180,
                               creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),   # sem piscar janelas pretas
                               env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
 
