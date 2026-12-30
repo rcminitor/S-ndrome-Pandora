@@ -206,6 +206,12 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/A_classificar",
+  "nome": "EJN-61-0",
+  "arquivo": "PDF/A_classificar/EJN-61-0.pdf",
+  "kb": 3006
+ },
+ {
+  "pasta": "PDF/A_classificar",
   "nome": "ellis-et-al-2013-aafp-and-isfm-feline-environmental-needs-guidelines",
   "arquivo": "PDF/A_classificar/ellis-et-al-2013-aafp-and-isfm-feline-environmental-needs-guidelines.pdf",
   "kb": 850
