@@ -1,7 +1,7 @@
 // Gerado pelo Painel de Estudo (painel_local/leitura_comentada.py) a partir de Leitura\Leitura comentada IA\ do cofre.
 window.DADOS_LEITURA_COMENTADA = {
- "atualizado": "2026-12-30T00:04",
- "total_acervo": 302,
+ "atualizado": "2026-12-30T00:29",
+ "total_acervo": 298,
  "secoes": [
   "Introdução",
   "Revisão de literatura",
@@ -24892,73 +24892,6 @@ window.DADOS_LEITURA_COMENTADA = {
    "ano": "2019"
   },
   {
-   "codigo": "N204",
-   "referencia_curta": "Hussain et al. (2024)",
-   "titulo": "A deep learning approach for detecting and classifying cat activity",
-   "tipo_estudo": "Estudo experimental com sensores vestíveis e aprendizado profundo (LSTM, ANN e CNN 1D) para classificar dez atividades de gatos",
-   "impressao": "Os autores usaram três sensores (acelerômetro, giroscópio e magnetômetro) presos ao pescoço de dez gatos por um mês e treinaram uma LSTM para reconhecer dez atividades. O texto relata acurácia de 95,94% no resumo e valores diferentes no texto principal. O artigo tem pouca ligação direta com ECG, bexiga ou adrenais.",
-   "relevancia": "baixa",
-   "pontos_principais": [
-    {
-     "ponto": "Dez gatos, coleta de 1 765 825 amostras triaxiais de três sensores em novembro de 2021, com sensor no pescoço e vídeo para rotulagem.",
-     "pagina_pdf": 4
-    },
-    {
-     "ponto": "Comparação de ANN, CNN 1D e LSTM; a LSTM teve o melhor desempenho, com acurácia de 95,94% informada no resumo.",
-     "pagina_pdf": 1,
-     "pagina_impressa": "1996"
-    },
-    {
-     "ponto": "Janelas de cinco amostras com sobreposição de duas, 312 atributos e classes desbalanceadas tratadas com pesos de classe (fórmula 1).",
-     "pagina_pdf": 6,
-     "pagina_impressa": "2001"
-    },
-    {
-     "ponto": "Arquitetura com quatro camadas ocultas (128, 128, 96 e 96 nós), ReLU, Adam e softmax, com parada antecipada após cinco épocas.",
-     "pagina_pdf": 9
-    },
-    {
-     "ponto": "Confusão entre pares de atividades parecidas, como correr e pular, e entre andar e correr.",
-     "pagina_pdf": 10,
-     "pagina_impressa": "2005"
-    },
-    {
-     "ponto": "Limitações apontadas: poucos gatos (dez), sensor apenas no pescoço e atividades de urinar/defecar e comer/beber não separadas.",
-     "pagina_pdf": 12,
-     "pagina_impressa": "2007"
-    }
-   ],
-   "como_usar": [
-    "Usar como exemplo de aprendizado profundo aplicado a gatos, se a banca perguntar sobre trabalhos prévios com IA em medicina veterinária felina.",
-    "Citar para mostrar que a literatura sobre monitoramento de gatos com sensores e IA é recente e pequena, sem tratar de saúde do trato urinário."
-   ],
-   "onde_usar": [],
-   "cuidados": [
-    "A acurácia de 95,94% do resumo não bate com o texto principal (p. 10 cita 98,3% e 96,6% como acurácia e validação). Não usar nenhum desses números sem checar a fonte.",
-    "Não há uma tabela numérica extraída do texto: as Tabelas IV, V e VI aparecem só como título, então os valores de precisão, recall, F1 e AUC ficam sem confirmação.",
-    "O estudo não envolve doença nem diagnóstico; usá-lo só como referência de método, não de resultado clínico."
-   ],
-   "dialoga_com": [],
-   "divergencias_fichamento": [],
-   "nao_confirmado": [
-    "Valores das Tabelas IV, V e VI (precisão, recall, F1 e AUC de cada modelo), porque no texto extraído aparecem só os títulos.",
-    "Qual dos dois valores de acurácia (95,94% ou 98,3%/96,6%) é o resultado final do modelo."
-   ],
-   "observacoes": "Os números de página impressa seguem o cabeçalho: PDF p. 1 = 1996, até PDF p. 12 = 2007. Referências omitidas no texto recebido. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
-   "mapa_paginas": "p. 1–12 do PDF = p. 1996–2007 do artigo (IEEE Sensors Journal, v. 24, n. 2)",
-   "paginas_pdf": 13,
-   "leitura_completa": true,
-   "lido_por_ia": {
-    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
-    "data": "2026-12-29",
-    "fonte": "Notas/Registro de uso de IA.md"
-   },
-   "grupo": "",
-   "arquivo": "PDF/A_classificar/A-Deep-Learning-Approach-for-Detecting-and-Classifying-Cat-Activity-to-Monitor-and-Improve.pdf",
-   "autor": "Hussain et al.",
-   "ano": "2024"
-  },
-  {
    "codigo": "N205",
    "referencia_curta": "Panchaphanpong et al. (2011)",
    "titulo": "Effects of oral N-acetyl-d-glucosamine on glycosaminoglycans in cats with idiopathic cystitis",
@@ -29027,70 +28960,6 @@ window.DADOS_LEITURA_COMENTADA = {
    "ano": "1993"
   },
   {
-   "codigo": "N240",
-   "referencia_curta": "Caeiro et al. (2017)",
-   "titulo": "Development and application of CatFACS: are human cat adopters influenced by cat facial expressions?",
-   "tipo_estudo": "Estudo observacional com desenvolvimento de sistema de codificação (CatFACS) e análise de regressão em abrigos de animais",
-   "impressao": "O artigo cria o CatFACS, um sistema anatômico para codificar expressões faciais e comportamentos de gatos, e o aplica em 106 gatos de três abrigos do Reino Unido. A única variável comportamental associada a menor permanência até a adoção foi a frequência de esfregar-se em humanos (rub), enquanto expressões faciais e vocalizações não tiveram efeito. Tem pouca ligação com a tese, que trata de cistite idiopática felina, ultrassom, ECG e modelagem de prontuários.",
-   "relevancia": "baixa",
-   "pontos_principais": [
-    {
-     "ponto": "O CatFACS foi desenvolvido a partir do FACS humano, com 15 Action Units, 7 Action Descriptors e 7 Ear Action Descriptors, e concordância final de 84% entre codificadores.",
-     "pagina_pdf": 7,
-     "pagina_impressa": "72"
-    },
-    {
-     "ponto": "Entre os comportamentos analisados, só a frequência de rub (esfregar-se na porta da baia) se correlacionou com a permanência no abrigo: quanto mais rubs, menor o tempo até a adoção.",
-     "pagina_pdf": 9,
-     "pagina_impressa": "74"
-    },
-    {
-     "ponto": "Expressões faciais (CatFACS) e vocalizações não se associaram à velocidade de adoção, em contraste com o achado descrito para cães.",
-     "pagina_pdf": 11,
-     "pagina_impressa": "76"
-    },
-    {
-     "ponto": "Machos foram adotados mais rápido que fêmeas, mesmo sendo menos numerosos no abrigo.",
-     "pagina_pdf": 9,
-     "pagina_impressa": "74"
-    },
-    {
-     "ponto": "Cada gato foi filmado por 120 s com um pesquisador diante da baia; os futuros adotantes não estavam presentes nas sessões de gravação.",
-     "pagina_pdf": 5,
-     "pagina_impressa": "70"
-    }
-   ],
-   "como_usar": [
-    "Pouca ligação com A1, A2 e A3. Citar só se a Qualificação precisar de um exemplo de codificação anatômica de comportamento felino (FACS) ou de comportamento de gatos em abrigos."
-   ],
-   "onde_usar": [],
-   "cuidados": [
-    "O resumo fala em seis Action Descriptors, mas os resultados (p. 72) falam em sete. Conferir antes de citar o número.",
-    "A correlação de rub com a permanência é fraca (r = −0.24) e o modelo explica pouco (R2 = 0.085); a interação rub x sentar foi achado exploratório.",
-    "Estudo com gatos em abrigos e vídeos de contexto variado, sem relação com cistite idiopática ou com a população da tese.",
-    "A permanência até a adoção é o desfecho de um sistema de abrigo, não um desfecho clínico."
-   ],
-   "dialoga_com": [],
-   "divergencias_fichamento": [],
-   "nao_confirmado": [
-    "Não há no texto recebido o valor do coeficiente beta do rub (o símbolo do sinal não foi extraído com clareza no PDF). Conferir no PDF original (p. 74).",
-    "Não localizado no texto do PDF (conferir): Estudo 1 analisou 7 horas de vídeos de 126 gatos de 13 países (material de vídeo, parte no YouTube). Estudo 2 filmou 106 gatos de três abrigos do Reino Unido, com 87 incluídos na análise final."
-   ],
-   "observacoes": "Não há uso direto para A1, A2 ou A3. onde_usar ficou vazio de propósito. As referências do artigo foram omitidas no texto recebido. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
-   "mapa_paginas": "p. 1–12 do PDF = p. 66–77 do artigo",
-   "paginas_pdf": 13,
-   "leitura_completa": true,
-   "lido_por_ia": {
-    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
-    "data": "2026-12-29",
-    "fonte": "Notas/Registro de uso de IA.md"
-   },
-   "grupo": "",
-   "arquivo": "PDF/A_classificar/1-s2.0-S0168159117300102-main.pdf",
-   "autor": "Caeiro et al.",
-   "ano": "2017"
-  },
-  {
    "codigo": "N241",
    "referencia_curta": "Heidenberger (1997)",
    "titulo": "Housing conditions and behavioural problems of indoor cats as assessed by their owners",
@@ -29186,76 +29055,6 @@ window.DADOS_LEITURA_COMENTADA = {
    "arquivo": "PDF/A_classificar/1-s2.0-S0168159196011343-main.pdf",
    "autor": "Heidenberger",
    "ano": "1997"
-  },
-  {
-   "codigo": "N242",
-   "referencia_curta": "Barry e Crowell-Davis (1999)",
-   "titulo": "Gender differences in the social behavior of the neutered indoor-only domestic cat",
-   "tipo_estudo": "Estudo observacional em 60 domicílios com dois gatos castrados e restritos a ambientes internos (observação focal, 10 h por casa)",
-   "impressao": "Em 60 casas com dois gatos castrados, sem acesso externo, o sexo dos gatos não mudou de forma significativa o comportamento afiliativo nem o agressivo. Pares de machos passaram mais tempo a menos de 1 m um do outro, e a agressão diminuiu com o tempo de convivência (r = −0.4372, p < 0.001). O achado é sobre convivência entre gatos e não trata de cistite idiopática felina nem de urina, por isso tem pouca ligação direta com a tese.",
-   "relevancia": "baixa",
-   "pontos_principais": [
-    {
-     "ponto": "Foram observadas 60 casas (20 de dois machos, 20 de duas fêmeas e 20 de macho e fêmea), por 10 h cada, totalizando 600 h de observação. Os gatos tinham de 6 meses a 8 anos, e todos eram castrados e sempre restritos a ambientes internos.",
-     "pagina_pdf": 5,
-     "pagina_impressa": "197"
-    },
-    {
-     "ponto": "Não houve diferença significativa de sexo para comportamento afiliativo nem agressivo. Fêmeas nunca foram vistas fazendo allorub (esfregar-se) em outras fêmeas.",
-     "pagina_pdf": 9,
-     "pagina_impressa": "201"
-    },
-    {
-     "ponto": "Pares de machos passaram mais tempo a 0–1 m um do outro (19.0%, contra 8.8% nas fêmeas e 8.6% nos pares macho-fêmea).",
-     "pagina_pdf": 10,
-     "pagina_impressa": "202"
-    },
-    {
-     "ponto": "Foram registrados 68 episódios de agressão em 600 h, sem diferença por sexo nem tipo de casa. O comportamento de rolar de costas (roll) nunca foi observado.",
-     "pagina_pdf": 10
-    },
-    {
-     "ponto": "Quanto mais tempo os gatos viviam juntos, menos agressão havia na casa (r = −0.4372, p < 0.001). Os autores sugerem que isso reflete a formação de relações sociais.",
-     "pagina_pdf": 11,
-     "pagina_impressa": "203"
-    },
-    {
-     "ponto": "Dos 68 episódios de agressão, 13 ocorreram perto de um recurso (comida, caixa de areia ou local de descanso). A diferença em relação a longe dos recursos não foi significativa.",
-     "pagina_pdf": 12,
-     "pagina_impressa": "204"
-    }
-   ],
-   "como_usar": [
-    "Pouca ligação com A1, A2 e A3. Citar só se a Qualificação precisar de exemplo de convivência entre dois gatos em casa, ou de agressão que diminui com o tempo de convivência."
-   ],
-   "onde_usar": [],
-   "cuidados": [
-    "O estudo tem só casas com dois gatos, todos castrados e restritos a ambientes internos. Os resultados não valem para casas com mais gatos ou para gatos com acesso externo.",
-    "O texto diz que a amostra foi recrutada por anúncio em jornal e boca a boca (p. 197), mas na discussão diz que foi uma amostra aleatória (p. 207). Essa contradição deve ser conferida antes de citar.",
-    "Não há dado de saúde urinária, de cistite ou de estresse medido por exame. O comportamento foi observado com os tutores ausentes, por observação focal de 15 min.",
-    "Algumas correlações da Tabela 10 estão truncadas na extração. Não usar sem conferir no PDF.",
-    "Estudo de 1999 com 60 casas, com desvios-padrão grandes e variação individual forte, segundo os próprios autores."
-   ],
-   "dialoga_com": [],
-   "divergencias_fichamento": [],
-   "nao_confirmado": [
-    "Valores da Tabela 10 (correlações dentro de cada casa) não estão legíveis no texto recebido; conferir no PDF (p. 204).",
-    "Não há no texto recebido o valor de r da correlação negativa entre tempo de convivência e aproximações amistosas (p. 209).",
-    "Não localizado no texto do PDF (conferir): Total de episódios de agressão: 68 em 600 h; sem diferença por sexo (t = 0.54, gl = 118)"
-   ],
-   "observacoes": "onde_usar ficou vazio de propósito: o artigo não trata de FIC, cistite, urina nem de anamnese clínica. A citação de 'unpublished data' (Sung e Crowell-Davis; Wolfe e Crowell-Davis) não pode ser usada como fonte confirmada. As referências do artigo foram omitidas no texto recebido. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
-   "mapa_paginas": "p. 1–17 do PDF = p. 193–209 do artigo (referências, p. 210–211, omitidas)",
-   "paginas_pdf": 19,
-   "leitura_completa": true,
-   "lido_por_ia": {
-    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
-    "data": "2026-12-29",
-    "fonte": "Notas/Registro de uso de IA.md"
-   },
-   "grupo": "",
-   "arquivo": "PDF/A_classificar/1-s2.0-S0168159199000301-main.pdf",
-   "autor": "Barry e Crowell-Davis",
-   "ano": "1999"
   },
   {
    "codigo": "N243",
@@ -29833,81 +29632,6 @@ window.DADOS_LEITURA_COMENTADA = {
    "arquivo": "PDF/A_classificar/robbins-et-al-2018-quantified-water-intake-in-laboratory-cats-from-still-free-falling-and-circulating-water-bowls-and.pdf",
    "autor": "Robbins et al.",
    "ano": "2019"
-  },
-  {
-   "codigo": "N249",
-   "referencia_curta": "Salman et al. (2000)",
-   "titulo": "Behavioral reasons for relinquishment of dogs and cats to 12 shelters",
-   "tipo_estudo": "Estudo observacional com questionário aplicado a pessoas que entregaram cães e gatos em 12 abrigos dos EUA, com comparação entre categorias de motivo de entrega",
-   "impressao": "Analisa motivos comportamentais de entrega de cães e gatos a abrigos nos EUA (1995–1996). Motivos comportamentais aparecem em 40% dos cães e 28% dos gatos entregues, e 'soils house' é o motivo comportamental mais citado para gatos. O texto não trata de cistite, de doença urinária nem de FIC.",
-   "relevancia": "baixa",
-   "pontos_principais": [
-    {
-     "ponto": "Objetivo: comparar motivos comportamentais, não comportamentais e mistos de entrega de cães e gatos com características do domicílio, do tutor e do animal.",
-     "pagina_pdf": 4,
-     "pagina_impressa": "94"
-    },
-    {
-     "ponto": "Ao menos um motivo comportamental foi registrado para 40% dos cães e 28% dos gatos entregues.",
-     "pagina_pdf": 5,
-     "pagina_impressa": "95"
-    },
-    {
-     "ponto": "Entre gatos, 'soils house' foi o motivo comportamental mais citado (43.2%) e também o mais citado no grupo misto (37.7%).",
-     "pagina_pdf": 6,
-     "pagina_impressa": "96"
-    },
-    {
-     "ponto": "Em gatos, a presença de outro animal no domicílio se associou à entrega por motivo comportamental: 71% comportamental, 51% misto e 45% não comportamental.",
-     "pagina_pdf": 7,
-     "pagina_impressa": "97"
-    },
-    {
-     "ponto": "Entre cães, 50% dos adquiridos de abrigo foram entregues por motivo comportamental, contra 25% no grupo misto e 19% no não comportamental.",
-     "pagina_pdf": 9,
-     "pagina_impressa": "99"
-    },
-    {
-     "ponto": "Cães entregues por motivo comportamental tinham menos de 3 meses de posse; gatos ficaram de 1 a 2 anos com o tutor antes da entrega.",
-     "pagina_pdf": 14,
-     "pagina_impressa": "104"
-    },
-    {
-     "ponto": "Os autores limitam as inferências às populações de abrigos, sem comparação com a população de cães e gatos.",
-     "pagina_pdf": 14,
-     "pagina_impressa": "104"
-    }
-   ],
-   "como_usar": [
-    "Usar como contexto de bem-estar e de motivos de entrega de gatos, sem tratá-lo como base do diagnóstico de FIC.",
-    "Se citado, citar só como estudo de abrigos dos EUA, com a ressalva de que não é amostra da população felina."
-   ],
-   "onde_usar": [],
-   "cuidados": [
-    "Relevância baixa: trata de entrega de animais a abrigos, não de cistite felina nem de diagnóstico.",
-    "Os motivos são categorias de questionário respondido pelo tutor, não diagnósticos clínicos.",
-    "Dados de 1995–1996 e de amostra de abrigos.",
-    "O texto extraído tem palavras coladas (p. 5 e p. 9); conferir os valores no PDF ou na tabela antes de citar."
-   ],
-   "dialoga_com": [],
-   "divergencias_fichamento": [],
-   "nao_confirmado": [
-    "Qualquer ligação com cistite idiopática felina, síndrome de Pandora ou sinais urinários: o texto não aborda esses temas.",
-    "Se 'soils house' corresponde a algum sinal urinário: não consta no texto."
-   ],
-   "observacoes": "Texto com palavras coladas em p. 5 e p. 9. Referências omitidas no texto recebido. Lido do texto extraído do PDF, sem a lista de referências; figuras e tabelas não conferidas na imagem. Conferência automática: só a presença de números na página e de citações literais.",
-   "mapa_paginas": "p. 1–15 do PDF = p. 93–105 do artigo (p. 1–2 sem paginação; p. 3 = p. 93)",
-   "paginas_pdf": 16,
-   "leitura_completa": true,
-   "lido_por_ia": {
-    "agente": "Claude Haiku 5.5 (subagentes do Claude Code)",
-    "data": "2026-12-29",
-    "fonte": "Notas/Registro de uso de IA.md"
-   },
-   "grupo": "",
-   "arquivo": "PDF/A_classificar/salman2000.pdf",
-   "autor": "Salman et al.",
-   "ano": "2000"
   },
   {
    "codigo": "N25",

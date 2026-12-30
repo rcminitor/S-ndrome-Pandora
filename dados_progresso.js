@@ -1,6 +1,6 @@
 // Gerado pelo Painel de Estudo (painel_local/progresso.py). Só números.
 window.DADOS_PROGRESSO = {
- "atualizado": "2026-12-29T23:58",
+ "atualizado": "2026-12-30T00:28",
  "palavras_por_pagina": 300,
  "escrita_atual": {
   "tese_palavras": 0,
@@ -85,7 +85,7 @@ window.DADOS_PROGRESSO = {
   {
    "semana": "2026-12-28",
    "artigosLidos": 1,
-   "paginasLidas": 7,
+   "paginasLidas": 6,
    "fichamentos": 76,
    "pagTese": 0.0,
    "pagArtigo": 0.0,
