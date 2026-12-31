@@ -280,3 +280,127 @@ def test_sentido_aceita_sinonimo_e_ainda_pega_inversao():
         assert not direcao("A training-free method.", "Um método sem treinamento.")
         assert direcao("Stress increased in cats.", "O estresse reduziu nos gatos.")
         assert direcao("Cats did not improve.", "Os gatos melhoraram.")
+
+
+def test_numero_de_aprovacao_nao_dispara_negacao():
+    with mock.patch.dict("sys.modules", {"indexar": mock.Mock(gerar_embedding=mock.Mock(side_effect=OSError))}):
+        alertas = ta.checar_sentido("Approval No. NON2024-172.", "Aprovação nº NON2024-172.")
+    assert not any("negação" in a for a in alertas)
+
+
+def test_titulo_markdown_pula_embedding_mas_mantem_direcao():
+    with mock.patch("indexar.gerar_embedding") as emb:
+        alertas = ta.checar_sentido("## 2.2 Measurements", "## 2.2 Medições")
+    emb.assert_not_called()
+    assert alertas == []
+
+
+def test_alerta_critico_filtra_retraducao(tmp_path):
+    pasta = tmp_path / "x"
+    pasta.mkdir()
+    blocos = _blocos("Cats were studied.")
+    with mock.patch.object(ta, "TRAB", tmp_path), mock.patch.object(ta.gpu, "verificar"), \
+         mock.patch.object(ta, "traduzir_bloco", return_value=("Gatos foram estudados.", ["siglas ausentes: MRI"])) as tb:
+        ta.traduzir_blocos("x", blocos)
+    assert tb.call_count == 1  # alerta leve não retraduz na GPU
+
+
+def test_tex_tabela_preserva_barra_vertical_em_formula(tmp_path):
+    linhas = ["| Métrica | Fórmula |", "|---|---|", "| Condicional | $P(y|x)$ |"]
+    tex = ta.tex_tabela(linhas, tmp_path)
+    assert "$P(y|x)$" in tex
+    assert tex.count("$") % 2 == 0
+
+
+def test_tex_inline_protege_chaves_e_figuras_ausentes(tmp_path):
+    quebrada = ta.tex_inline(r"valor $d_{\mathrm{a}$ ok", tmp_path)
+    assert "$" not in quebrada
+    seta = ta.tex_inline(r"DSC $\uparrow\$", tmp_path)
+    assert r"$\uparrow$" in seta and r"\$" not in seta
+    url = ta.tex_inline("![fig](https://example.com/fig1.jpg)", tmp_path)
+    assert r"\includegraphics" not in url
+    assert "indispon" in url
+
+
+def test_md_para_tex_quebra_linha_gigante(tmp_path):
+    longo = "palavra " * 1000
+    tex = ta.md_para_tex([longo], "titulo", tmp_path)
+    assert max(len(l) for l in tex.splitlines()) <= 1600
+
+
+def test_formatar_citacoes_grudadas_poe_colchetes_sem_falso_positivo():
+    entrada = (
+        "Também se recomenda deixar um rádio ligado para habituar os gatos a mudanças súbitas "
+        "de som e a vozes humanas,107 há quase um século.2 Em 40% a 60% dos gatos,4,5 "
+        "em práticas veterinárias primárias.1-4 e na cistite (CIF).1"
+    )
+    esperado = (
+        "Também se recomenda deixar um rádio ligado para habituar os gatos a mudanças súbitas "
+        "de som e a vozes humanas,[107] há quase um século.[2] Em 40% a 60% dos gatos,[4,5] "
+        "em práticas veterinárias primárias.[1-4] e na cistite (CIF).[1]"
+    )
+    assert ta.formatar_citacoes_grudadas(entrada) == esperado
+    # Não altera versões, apêndices, abreviações, decimais, fórmulas nem URLs
+    intacto = "Usando CS4 v.4, Apêndice A.2, Fig.2, p = 0,05, 10,5 mg, $x.2$ e https://site.org/artigo.1"
+    assert ta.formatar_citacoes_grudadas(intacto) == intacto
+
+
+def test_citacao_grudada_formatada_nao_dispara_alerta_de_numero_novo():
+    orig = "Playing a radio habituates cats to human voices,107 for nearly a century.2"
+    trad_colchete = "Deixar um rádio ligado habitua gatos a vozes humanas,[107] há quase um século.[2]"
+    trad_sup = "Deixar um rádio ligado habitua gatos a vozes humanas,<sup>107</sup> há quase um século.<sup>2</sup>"
+    assert not any("números" in a for a in ta.checar(orig, trad_colchete, []))
+    assert not any("números" in a for a in ta.checar(orig, trad_sup, []))
+
+
+def test_prompts_de_traducao_e_revisao_orientam_citacoes_grudadas(tmp_path, monkeypatch):
+    assert "vozes humanas" in ta.SISTEMA_EXTRA or "humanas,[107]" in ta.SISTEMA_EXTRA
+    assert "sobrescrito" in ta.SISTEMA_EXTRA
+    monkeypatch.setattr(ta, "SAIDA", tmp_path)
+    blocos = [{"o": "Cats,107", "traduzir": True}]
+    cache = {"0": {"t": "Gatos,107", "alertas": ["teste"]}}
+    ta.escrever_checagem_e_revisao("artigo", blocos, cache)
+    rev = (tmp_path / "artigo_PARA_REVISAO.md").read_text(encoding="utf-8")
+    assert "vozes humanas,107" in rev and "<sup>107</sup>" in rev
+
+
+def test_referencias_inline_e_coladas_no_meio_ficam_no_original():
+    corpo = "Cats with idiopathic cystitis showed higher stress scores than controls. " * 12
+    casos = [
+        f"## Abstract\n\n{corpo}\n\nREFERENCES [1] C. Ladha, N. Hammerla, \"Dog's life,\" 2013.",
+        f"## Abstract\n\n{corpo}\n\n6. REFERENCES [1] X. Xiong, L. Zheng, \"Breast cancer,\" 2024.",
+        f"## Abstract\n\n{corpo}\n\nReferences Antonelli, M., Reinke, A., 2022. Medical segmentation.",
+        f"## Abstract\n\n{corpo}\n\nReferences Altman DG (1991) Practical Statistics for Medical Research.",
+    ]
+    for md in casos:
+        bl = ta.dividir_blocos(md)
+        assert not bl[-1]["traduzir"] and bl[-1]["refs"], md[-60:]
+
+    # Coladas no fim de Agradecimentos/Conclusão: separa o texto (traduzível) das referências (original)
+    md_meio = (
+        f"## Abstract\n\n{corpo}\n\n{corpo}\n\n"
+        "We thank the team for discussions. REFERENCES [1] L. Zhang et al., \"Ultrasound patch,\" 2023."
+    )
+    bl_meio = ta.dividir_blocos(md_meio)
+    assert bl_meio[-2]["traduzir"] and not bl_meio[-2]["refs"]
+    assert "discussions." in bl_meio[-2]["o"]
+    assert not bl_meio[-1]["traduzir"] and bl_meio[-1]["refs"]
+    assert bl_meio[-1]["o"].startswith("REFERENCES [1]")
+
+    # Singular "Reference [33]" em prosa NÃO pode abrir lista de referências
+    md_prosa = f"## Abstract\n\n{corpo}\n\nReference [33] demonstrated that the module improves accuracy.\n\n{corpo}"
+    bl_prosa = ta.dividir_blocos(md_prosa)
+    assert all(b["traduzir"] and not b["refs"] for b in bl_prosa)
+
+
+def test_prompts_proibem_traduzir_referencias(tmp_path, monkeypatch):
+    assert "NUNCA traduza referências bibliográficas" in ta.SISTEMA_EXTRA
+    monkeypatch.setattr(ta, "SAIDA", tmp_path)
+    blocos = [{"o": "Cats were studied.", "traduzir": True}]
+    cache = {"0": {"t": "Gatos foram estudados.", "alertas": ["teste"]}}
+    ta.escrever_checagem_e_revisao("artigo", blocos, cache)
+    rev = (tmp_path / "artigo_PARA_REVISAO.md").read_text(encoding="utf-8")
+    assert "Referências bibliográficas NUNCA podem ser traduzidas" in rev
+
+
+

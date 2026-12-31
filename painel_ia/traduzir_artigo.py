@@ -256,6 +256,24 @@ TEMP_RETOMAR_C = 55           # depois da pausa, só segue com a placa abaixo di
 # Só o título: "Reference Point" ou "Reference-Target Sequence" (rótulo de figura) não abre a lista.
 REFS = re.compile(r"^(?:#+\s*)?\**\s*(?:\d+\.?\s*)?(references?|reference list|bibliography|literature cited|"
                   r"works cited|cited literature|referências)(?:\s+(?:cited|and notes))?[\s*:.]*(?:$|[\[(]?\d)", re.I)
+# Lista de referências colada no início de um parágrafo longo (Marker sem quebra após o título):
+# "REFERENCES [1] C. Ladha...", "6. REFERENCES [1] X. Xiong...", "References Antonelli, M., ...",
+# "References Altman DG (1991)...". Exige plural (nunca "Reference [33] demonstrated...").
+REFS_INLINE = re.compile(
+    r"^(?:#+\s*)?[*_]*\s*(?:\d+\.?\s*|[IVX]+\.\s*)?"
+    r"(?:references|reference list|bibliography|literature cited|works cited|cited literature|referências)"
+    r"(?:\s+(?:cited|and notes))?[\s*:.\-]*"
+    r"(?:\[\d+\]|1\.\s+[A-ZÀ-Ý]|[A-ZÀ-Ý][a-zà-ÿA-Z\-]+(?:,\s*[A-Z]\.|\s+[A-Z]{1,3}\s*\(\d{4}))",
+    re.I,
+)
+# Título de referências colado no meio de um bloco (após Conclusão ou Agradecimentos):
+# separa o texto anterior (traduzível) da lista de referências (sempre no original).
+REFS_MEIO = re.compile(
+    r"(?:(?<=[.)!?\n])|(?<=\bAcknowledgements)|(?<=\bAcknowledgments)|(?<=\bACKNOWLEDGMENT)|(?<=\bACKNOWLEDGMENTS))\s+"
+    r"(?=(?:\d+\.?\s*|[IVX]+\.\s*)?"
+    r"(?:REFERENCES|References|BIBLIOGRAPHY|Bibliography|LITERATURE CITED|Literature Cited|REFERÊNCIAS|Referências)\s+"
+    r"(?:\[\s*1\s*\]|1\.\s+[A-ZÀ-Ý]|[A-ZÀ-Ý][a-zà-ÿA-Z\-]+(?:,\s*[A-Z]\.|\s+[A-Z]{1,3}\s*\(\d{4})))"
+)
 # Título que encerra a lista: o que vem depois dela é texto e volta a ser traduzido.
 DEPOIS_REFS = re.compile(r"^#+\s*\**\s*(?:\d+\.?\s*)?(supplement(?:ary|al)?|appendix|appendices|glossary)\b", re.I)
 # Onde começa o texto do artigo: tudo antes (título, autores, afiliações, revista, ano, DOI) fica no original.
@@ -272,11 +290,20 @@ REF_AUTOR_DATA = re.compile(r"\b[A-Z]\.,\s(?:et al\.?|(?:and|&)\s[^()]{2,40}?)\s
 # Lista de referências sem título (o Marker às vezes perde o "References"): muitos "volume, páginas"
 # ("8, 259–267" ou "23(4):925–935"), coisa que parágrafo de texto, mesmo cheio de citações, não tem.
 VOL_PAGINAS = re.compile(r"\b\d+\s*(?:\(\d+\))?\s*[,:]\s*\d+\s*[–-]\s*\d+\b")
+# Lista numerada entre colchetes (IEEE/CVPR/arXiv) sem "vol, p1-p2":
+REF_COLCHETES = re.compile(r"(?:^|\s)\[\d{1,3}\]\s+[A-ZÀ-Ý][a-zà-ÿA-Z.\-]+(?:\s+|,\s*)[A-ZÀ-Ý]")
+ANO_REF = re.compile(r"\b(?:19|20)\d{2}\b")
+# Primeira referência numerada isolada ("1. Osborne CA, Johnston GR... 1984;14:409–38.")
+PRIMEIRA_REF_NUM = re.compile(r"^\s*1\.\s+[A-ZÀ-Ý][a-zà-ÿ\-]+(?:\s+[A-Z]{1,3}|,\s*[A-Z]\.)")
 
 
 def parece_referencias(b: str) -> bool:
+    if b.lstrip().startswith("|"):
+        return False
     n = len(VOL_PAGINAS.findall(b))
-    return n >= 3 and n * 700 >= len(b)
+    if n >= 3 and n * 700 >= len(b):
+        return True
+    return len(REF_COLCHETES.findall(b)) >= 3 and len(ANO_REF.findall(b)) >= 3
 PROT = re.compile(r"\$\$.+?\$\$|\$[^$\n]+?\$|!\[[^\]]*\]\([^)]*\)", re.S)
 HOLD = re.compile(r"\[\[\s*M\s*(\d+)\s*\]\]")
 
@@ -341,7 +368,28 @@ def limpar_md(t: str) -> str:
 # ───────────────────────── blocos ─────────────────────────
 def _abre_referencias(b: str) -> bool:
     linha = b.splitlines()[0].strip()
-    return bool(REFS.match(linha)) and (linha.startswith("#") or len(linha) <= 40)
+    if REFS.match(linha) and (linha.startswith("#") or len(linha) <= 40):
+        return True
+    return bool(REFS_INLINE.match(linha))
+
+
+def _separar_blocos_refs(brutos: list[str]) -> list[str]:
+    """Separa blocos em que 'REFERENCES [1]...' ou 'References Autor (ano)...' veio colado no fim
+    da Conclusão ou dos Agradecimentos, para traduzir o texto anterior e manter as referências no original."""
+    saida = []
+    n = len(brutos)
+    for i, b in enumerate(brutos):
+        if i >= n // 3 and not b.lstrip().startswith("|") and not _abre_referencias(b):
+            m = REFS_MEIO.search(b)
+            if m and m.start() > 0:
+                antes = b[:m.start()].strip()
+                depois = b[m.end():].strip()
+                if antes and depois:
+                    saida.append(antes)
+                    saida.append(depois)
+                    continue
+        saida.append(b)
+    return saida
 
 
 def _inicio_do_texto(brutos: list[str]) -> int:
@@ -362,10 +410,10 @@ def _inicio_do_texto(brutos: list[str]) -> int:
 
 
 def dividir_blocos(md: str) -> list[dict]:
-    """Lista de {'o': original, 'traduzir': bool}. Ficam no original: título, autores, revista, ano,
-    DOI e afiliações (tudo antes do Abstract/Introduction), blocos curtos de metadados e a lista
-    de referências."""
-    brutos = [b.strip() for b in re.split(r"\n\s*\n", md.strip()) if b.strip()]
+    """Lista de {'o': original, 'traduzir': bool, 'refs': bool}. Ficam no original: título, autores,
+    revista, ano, DOI e afiliações (tudo antes do Abstract/Introduction), blocos curtos de metadados
+    e a lista de referências (que nunca pode ser traduzida)."""
+    brutos = _separar_blocos_refs([b.strip() for b in re.split(r"\n\s*\n", md.strip()) if b.strip()])
     inicio = _inicio_do_texto(brutos)
     blocos, em_refs, abriu_refs = [], False, False
     for i, b in enumerate(brutos):
@@ -376,11 +424,19 @@ def dividir_blocos(md: str) -> list[dict]:
         so_marcas = not re.sub(PROT, "", b).strip()
         sem_palavras = not re.search(r"[^\W\d_]{2,}", re.sub(PROT, "", b))  # "4224-0929", "12 (3)"
         metadado = i < inicio or (len(b) <= LIMITE_METADADO and bool(METADADO.search(b)))
+        primeira_ref = (
+            i > len(brutos) // 2
+            and bool(PRIMEIRA_REF_NUM.match(b))
+            and bool(ANO_REF.search(b))
+            and i + 1 < len(brutos)
+            and parece_referencias(brutos[i + 1])
+        )
         refs = (em_refs or (i > len(brutos) // 2 and parece_referencias(b))
+                or primeira_ref
                 or (abriu_refs and bool(REF_AUTOR_DATA.search(b))))
         # fragmento de figura ("Output", "t prompt", "ing"): o modelo inventa texto em cima dele
         fragmento = len(re.sub(PROT, "", b).strip()) < 15 and not b.startswith("#")
-        blocos.append({"o": b, "traduzir": not (refs or so_marcas or sem_palavras or metadado or fragmento)})
+        blocos.append({"o": b, "traduzir": not (refs or so_marcas or sem_palavras or metadado or fragmento), "refs": refs})
     return blocos
 
 
@@ -401,6 +457,42 @@ def restaurar(t: str, lista: list[str]) -> str:
 CITACAO = re.compile(r"\[\d+(?:\s*[,–-]\s*\d+)*\]")
 # "[[1–5]]", "[[1], [14]]": citação numérica com colchete dobrado ou picotado pelo modelo
 CITACAO_DOBRADA = re.compile(r"\[\s*\[[\d\s,–\-\[\]]*\]\s*\]")
+# Abreviações que legitimamente vêm seguidas de ponto + número sem ser chamada de referência ("Fig.2", "Vol.3")
+_ABREV_SEM_REF = frozenset({
+    "fig", "figs", "tab", "tabs", "eq", "eqs", "vol", "sec", "app", "ref", "refs",
+    "ver", "art", "cap", "num", "nos", "est", "approx", "min", "max", "std", "avg",
+    "jan", "feb", "fev", "mar", "apr", "abr", "may", "mai", "jun", "jul", "aug", "ago",
+    "sep", "set", "oct", "out", "nov", "dec", "dez", "al", "eg", "ie", "vs", "dr",
+    "prof", "sr", "sra", "etc", "inc", "ltd", "corp", "ext", "sup", "supp",
+})
+# Chamada numérica de referência que perdeu o sobrescrito na extração do PDF:
+# "vozes humanas,107", "século.2", "gatos,4,5", "primárias.1-4", "(CIF).1"
+CITACAO_GRUDADA = re.compile(
+    r"(?P<alvo>[A-Za-zÀ-ÿ]{3,}|[A-Za-zÀ-ÿ]{2,}[)\"”])"
+    r"(?P<pont>[.,;])"
+    r"(?P<nums>[1-9]\d{0,2}(?:[–-][1-9]\d{0,2}|,[1-9]\d{0,2})*)"
+    r"(?=(?:\s|$|[;:)\"”]))"
+)
+
+
+def formatar_citacoes_grudadas(texto: str) -> str:
+    """Coloca entre colchetes chamadas numéricas de referência grudadas na pontuação por perda de sobrescrito.
+
+    Ex.: 'vozes humanas,107' -> 'vozes humanas,[107]'; 'primárias.1-4' -> 'primárias.[1-4]'.
+    Protege fórmulas ($...$), imagens, URLs/DOIs e abreviações como 'Fig.2', 'v.4', 'A.2'."""
+    protegido, lista = proteger(texto)
+
+    def trocar(m: re.Match) -> str:
+        alvo = m.group("alvo")
+        palavra = alvo.rstrip(")\"”").lower()
+        if palavra in _ABREV_SEM_REF:
+            return m.group(0)
+        antes = protegido[max(0, m.start() - 25):m.start()].lower()
+        if any(tok in antes for tok in ("http", "doi", "www.", "://", "@", "/")):
+            return m.group(0)
+        return f"{alvo}{m.group('pont')}[{m.group('nums')}]"
+
+    return restaurar(CITACAO_GRUDADA.sub(trocar, protegido), lista)
 
 
 def consertar_citacoes(orig: str, trad: str, n_marcadores: int) -> tuple[str, list[str]]:
@@ -409,7 +501,9 @@ def consertar_citacoes(orig: str, trad: str, n_marcadores: int) -> tuple[str, li
     1. Marcador [[Mn]] que não existe no original (o modelo copiou o exemplo do prompt no lugar
        de "[1]" ou "[10, 11]"): volta a ser a citação do original que sumiu, na ordem; sem citação
        sobrando, sai do texto.
-    2. Colchete dobrado ("[[1–5]]", "[[1], [14]]") volta ao colchete simples do original."""
+    2. Colchete dobrado ("[[1–5]]", "[[1], [14]]") volta ao colchete simples do original.
+    3. Chamada numérica grudada na pontuação por perda de sobrescrito ("vozes humanas,107",
+       "século.2") ganha colchetes ("vozes humanas,[107]", "século.[2]")."""
     alertas = []
     faltando = [c for c in CITACAO.findall(orig)]
     for c in CITACAO.findall(trad):
@@ -430,6 +524,7 @@ def consertar_citacoes(orig: str, trad: str, n_marcadores: int) -> tuple[str, li
         return f"[{dentro}]"
 
     novo = CITACAO_DOBRADA.sub(achatar, novo)
+    novo = formatar_citacoes_grudadas(novo)
     return re.sub(r" +([.,;:])", r"\1", novo).rstrip(), alertas
 
 
@@ -514,8 +609,14 @@ def siglas_glossario() -> dict[str, str]:
 
 def numeros(t: str) -> list[str]:
     t = re.sub(r"\$[^$]*\$", " ", t)
-    # chamada de referência grudada na palavra ("euthanasia.1", "experts.8,9"): não é dado do estudo
-    t = re.sub(r"(?<=[A-Za-zÀ-ú][.,;:)])\d+(?:[,–-]\d+)*(?=\s|$)|(?<=[a-zà-ú])\d+(?:,\d+)*(?=[\s.,;]|$)", " ", t)
+    # chamada de referência grudada na palavra ("euthanasia.1", "experts.8,9") ou já formatada
+    # entre colchetes/sobrescrito junto à pontuação ("euthanasia.[1]", "humanas,<sup>107</sup>"): não é dado do estudo
+    t = re.sub(
+        r"(?<=[A-Za-zÀ-ú][.,;:)])(?:\[\d+(?:\s*[,–-]\s*\d+)*\]|<sup>\d+(?:\s*[,–-]\s*\d+)*</sup>|\d+(?:[,–-]\d+)*)(?=\s|$|[;:)\"”])"
+        r"|(?<=[a-zà-ú])\d+(?:,\d+)*(?=[\s.,;]|$)",
+        " ",
+        t,
+    )
     return sorted(n.replace(",", ".") for n in re.findall(r"\d+(?:[.,]\d+)?", t))
 
 
@@ -574,9 +675,14 @@ SISTEMA_EXTRA = (
     "\n\nO texto é Markdown. Os marcadores entre colchetes duplos que aparecerem no texto representam "
     "fórmulas ou figuras: copie-os exatamente, no mesmo lugar da frase, sem traduzir nem alterar, e "
     "nunca crie marcador que não esteja no original. Chamadas de citação como [12] ou [3, 4] ficam "
-    "exatamente como no original, com colchete simples. Preserve títulos (#), negrito, "
-    "listas e tabelas com '|' (mesmo número de colunas). Não traduza nomes de autores, siglas de "
-    "instrumentos, nem unidades."
+    "exatamente como no original, com colchete simples. Se uma chamada numérica de referência vier "
+    "grudada na palavra ou na pontuação por perda de sobrescrito (ex.: \"humans,107\", \"century.2\", "
+    "\"studies.1-4\"), mantenha o número junto ao trecho, mas entre colchetes (ex.: \"humanas,[107]\", "
+    "\"século.[2]\", \"estudos.[1-4]\") ou em sobrescrito (<sup>107</sup>), sem alterar decimais nem medidas. "
+    "Preserve títulos (#), negrito, listas e tabelas com '|' (mesmo número de colunas). Não traduza "
+    "nomes de autores, siglas de instrumentos, nem unidades. NUNCA traduza referências bibliográficas "
+    "(lista de referências, títulos de artigos ou livros citados, nomes de periódicos, editoras, autores, "
+    "anos ou DOIs): mantenha toda referência exatamente no idioma original."
 )
 
 
@@ -600,7 +706,7 @@ _DIRECAO = {
                 r"\blowest\b|\bleast\b|\bsmall(?:er|est)\b|\bminim\w*|\bbelow\b|\bdrop\w*|\bfell\b|\bworse\b"
                 r"|\binferior\b|\bshorter\b",
                 r"\binferior\w*|\babaixo\b|\bca[ií]ram\b|\bdecr[eé]\w*|\bdeclín\w*"),
-    "negação": (r"\bnot\b|\bno\b|\bnever\b|\bwithout\b|n['’]t\b",
+    "negação": (r"\bnot\b|\bno\b(?!\.)|\bnever\b|\bwithout\b|n['’]t\b",
                 r"\bnão\b|\bnenhum\w*|\bnunca\b|\bsem\b",
                 r"\bnone\b|\bnor\b|\bneither\b|\bcannot\b|\bnon-?\w+|\w+-free\b|\bfree of\b|\bfail\w*|\black\w*"
                 r"|\bun(?:able|seen|changed|affected|known|corrected|clear|likely|labell?ed|prompted|supervised|used)\b",
@@ -616,6 +722,8 @@ def checar_sentido(orig: str, trad: str) -> list[str]:
             alertas.append(f"sentido: o original indica {nome} e a tradução não")
         elif re.search(pt, lt) and not re.search(f"{en}|{en_aceito}", lo):
             alertas.append(f"sentido: a tradução indica {nome} que o original não tem")
+    if orig.lstrip().startswith("#"):
+        return alertas
     try:
         from indexar import gerar_embedding
         sim = float(gerar_embedding(orig) @ gerar_embedding(trad))
@@ -624,6 +732,23 @@ def checar_sentido(orig: str, trad: str) -> list[str]:
     except Exception as exc:  # sem bge-m3 a checagem de números/siglas continua valendo, mas avisa
         alertas.append(f"checagem de sentido não rodou ({type(exc).__name__})")
     return alertas
+
+
+_CRITICOS = (
+    "ficou em inglês",
+    "fórmulas/figuras",
+    "números ausentes",
+    "números novos",
+    "tabela com colunas",
+    "tamanho muito diferente",
+    "tradução recusada",
+    "marcador inventado",
+    "sentido: ",
+)
+
+
+def _alerta_critico(alerta: str) -> bool:
+    return any(alerta.startswith(p) for p in _CRITICOS)
 
 
 def traduzir_sem_chines(texto: str, sistema: str) -> str:
@@ -693,6 +818,9 @@ def traduzir_blocos(stem: str, blocos: list[dict]) -> dict:
     feitos = 0
     for i, b in enumerate(blocos):
         k = str(i)
+        if b.get("refs"):  # referências bibliográficas nunca podem ser traduzidas
+            cache[k] = {"t": b["o"], "alertas": [], "origem": "original", "h": _hash(b["o"])}
+            continue
         if cache.get(k, {}).get("origem") == "revisado":  # correção conferida: a rodada nova não apaga
             feitos += b["traduzir"]
             continue
@@ -708,7 +836,7 @@ def traduzir_blocos(stem: str, blocos: list[dict]) -> dict:
             continue
         gpu.verificar(gpu.LIMITE_USO_OLLAMA_MB)
         trad, alertas = traduzir_bloco(b["o"], sistema, glos)
-        if alertas:
+        if any(_alerta_critico(a) for a in alertas):
             dica = "\n\nATENÇÃO, corrija na nova tradução: " + "; ".join(alertas)
             trad2, alertas2 = traduzir_bloco(b["o"], sistema, glos, dica)
             if len(alertas2) < len(alertas):
@@ -726,9 +854,68 @@ ESC = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#"
        "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}"}
 
 
-def tex_inline(t: str, pasta: Path) -> str:
+def _escapar_tex(t: str) -> str:
+    return "".join(ESC.get(c, c) for c in t)
+
+
+def _chaves_balanceadas(s: str) -> bool:
+    nivel = 0
+    i = 0
+    while i < len(s):
+        c = s[i]
+        if c == "\\":
+            i += 2
+            continue
+        if c == "{":
+            nivel += 1
+        elif c == "}":
+            nivel -= 1
+            if nivel < 0:
+                return False
+        i += 1
+    return nivel == 0
+
+
+def _sanitizar_math(item: str, em_tabela: bool = False) -> str:
+    bloco = item.startswith("$$") and item.endswith("$$") and len(item) >= 4
+    interno = item[2:-2] if bloco else item[1:-1]
+    # Marker às vezes escapa o cifrão de fechamento ($\uparrow\$): se ficar '\' solta no fim, o LaTeX não fecha o modo math.
+    if re.search(r"(?<!\\)(?:\\\\)*\\$", interno):
+        sem_barra = interno[:-1]
+        if sem_barra.strip().startswith("\\"):
+            interno = sem_barra
+        else:
+            return _escapar_tex(interno)
+    if not _chaves_balanceadas(interno) or ("&" in interno and r"\begin{" not in interno):
+        return _escapar_tex(interno)
+    if bloco and not em_tabela:
+        return r"\[" + interno + r"\]"
+    return "$" + interno.replace("\n", " ") + "$"
+
+
+def _quebrar_linhas_tex(texto: str, limite: int = 1500) -> str:
+    """Evita linhas gigantes que estouram o buf_size (200 KB) do XeTeX."""
+    saida = []
+    for linha in texto.splitlines():
+        if len(linha) <= limite:
+            saida.append(linha)
+            continue
+        atual = linha
+        while len(atual) > limite:
+            corte = atual.rfind(" ", 0, limite)
+            if corte <= 0:
+                corte = atual.find(" ", limite)
+            if corte <= 0:
+                break
+            saida.append(atual[:corte])
+            atual = atual[corte + 1:]
+        saida.append(atual)
+    return "\n".join(saida)
+
+
+def tex_inline(t: str, pasta: Path, em_tabela: bool = False) -> str:
     protegido, lista = proteger(t)
-    s = "".join(ESC.get(c, c) for c in protegido)
+    s = _escapar_tex(protegido)
     s = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", s)
     s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"\\emph{\1}", s)
     s = re.sub(r"&lt;|&gt;|&amp;", lambda m: {"&lt;": "<", "&gt;": ">", "&amp;": r"\&"}[m.group(0)], s)
@@ -740,24 +927,37 @@ def tex_inline(t: str, pasta: Path) -> str:
     def volta(m):
         item = lista[int(m.group(1))] if int(m.group(1)) < len(lista) else ""
         if item.startswith("!["):
-            caminho = re.search(r"\(([^)]*)\)", item).group(1)
+            mc = re.search(r"\(([^)]*)\)", item)
+            caminho = mc.group(1).strip() if mc else ""
+            if not caminho or re.match(r"^(?:https?|data):", caminho, re.I) or not (pasta / caminho).is_file():
+                nome = Path(caminho).name if caminho and not caminho.startswith("data:") else "imagem"
+                return r"\textit{[Figura indispon\'ivel: " + _escapar_tex(nome) + r"]}"
             return (r"\par\begin{center}\includegraphics[width=0.85\linewidth,height=0.4\textheight,keepaspectratio]{"
                     + caminho.replace("\\", "/") + r"}\end{center}\par ")
-        if item.startswith("$$"):
-            return r"\[" + item[2:-2] + r"\]"
+        if item.startswith("$"):
+            return _sanitizar_math(item, em_tabela=em_tabela)
         return item
 
     return HOLD.sub(volta, s)
 
 
+def _dividir_celulas_tabela(linha: str) -> list[str]:
+    """Divide células por '|' sem cortar fórmulas matemáticas que contenham '|' (ex.: $P(y|x)$)."""
+    prot, lista = proteger(linha.strip().strip("|"))
+    return [restaurar(c.strip(), lista) for c in prot.split("|")]
+
+
 def tex_tabela(linhas: list[str], pasta: Path) -> str:
     linhas = [l for l in linhas if not re.match(r"^\|?\s*:?-{2,}", l)]
-    linhas = [[c.strip() for c in l.strip().strip("|").split("|")] for l in linhas]
+    if not linhas:
+        return ""
+    linhas = [_dividir_celulas_tabela(l) for l in linhas]
     ncol = max(len(l) for l in linhas)
-    out = [r"\begin{center}\small", r"\begin{tabularx}{\linewidth}{" + "|".join(["X"] * ncol).join(["|", "|"]) + "}", r"\hline"]
+    tam = r"\scriptsize" if ncol >= 6 else r"\small"
+    out = [rf"\begin{{center}}{tam}", r"\begin{tabularx}{\linewidth}{" + "|".join(["X"] * ncol).join(["|", "|"]) + "}", r"\hline"]
     for i, l in enumerate(linhas):
         l = l + [""] * (ncol - len(l))
-        cel = [tex_inline(c, pasta) for c in l]
+        cel = [tex_inline(c, pasta, em_tabela=True) for c in l]
         out.append(" & ".join((r"\textbf{" + c + "}") if i == 0 and c else c for c in cel) + r" \\ \hline")
     out += [r"\end{tabularx}", r"\end{center}"]
     return "\n".join(out)
@@ -790,7 +990,7 @@ def md_para_tex(blocos_md: list[str], titulo: str, pasta: Path) -> str:
            r"\begin{document}" "\n"
            r"\noindent\textit{\small Tradu\c{c}\~ao autom\'atica (GPU) com revis\~ao assistida. "
            r"Para leitura: confira no PDF original antes de citar.}\par\medskip" "\n")
-    return pre + "\n\n".join(corpo) + "\n\\end{document}\n"
+    return _quebrar_linhas_tex(pre + "\n\n".join(corpo) + "\n\\end{document}\n")
 
 
 def compilar(tex: Path) -> bool:
@@ -822,7 +1022,7 @@ def escrever_ao_lado(pdf: Path, blocos: list[dict], cache: dict) -> Path:
     for i, b in enumerate(blocos):
         c = cache[str(i)]
         origem = c.get("origem", "original")
-        if origem == "original" or (not b["traduzir"] and origem != "revisado"):
+        if b.get("refs") or origem == "original" or (not b["traduzir"] and origem != "revisado"):
             partes += [f"<!-- bloco {i} · original -->", b["o"], ""]
             continue
         nota = f" · alerta: {'; '.join(c['alertas'])}" if c.get("alertas") else ""
@@ -848,7 +1048,7 @@ def montar(stem: str, pdf: Path | None = None) -> dict:
     if faltam:  # a divisão em blocos mudou desde a tradução: montar misturaria trechos
         sys.exit(f"{stem}: {len(faltam)} bloco(s) sem tradução correspondente. "
                  f"Rode de novo: python traduzir_artigo.py \"{pdf or stem}\"")
-    trad = [cache[str(i)]["t"] for i in range(len(blocos))]
+    trad = [b["o"] if b.get("refs") else cache[str(i)]["t"] for i, b in enumerate(blocos)]
     (SAIDA / f"{stem}.pt.md").write_text(f"# {stem}\n\n" + "\n\n".join(trad) + "\n", encoding="utf-8")
     # compila dentro da pasta do Marker, onde estão as figuras
     tex = pasta / f"{stem}.tex"
@@ -877,6 +1077,13 @@ def escrever_checagem_e_revisao(stem: str, blocos: list[dict], cache: dict) -> i
         "números, siglas, nomes, terminologia e concordância. Regras:\n"
         "- Corrija apenas o que estiver errado ou pouco natural; não resuma nem acrescente.\n"
         "- Mantenha Markdown, LaTeX ($...$), tabelas e marcadores [[M0]] como estão.\n"
+        "- Chamadas numéricas de referência grudadas em palavra ou pontuação por perda de sobrescrito\n"
+        "  (ex.: \"vozes humanas,107\", \"século.2\", \"primárias.1-4\"): nunca deixe o número solto\n"
+        "  grudado; mantenha junto ao trecho entre colchetes ([107], [2], [1-4]) ou em sobrescrito\n"
+        "  (<sup>107</sup>), sem alterar decimais, medidas nem versões (ex.: 0,05; v.4).\n"
+        "- Referências bibliográficas NUNCA podem ser traduzidas (nem títulos de artigos ou livros\n"
+        "  citados, nem nomes de periódicos, editoras, autores, anos ou DOIs). Se algum bloco ou\n"
+        "  trecho de referências vier traduzido, restaure o ORIGINAL integralmente no idioma de origem.\n"
         "- Termos fixos: tutor (não proprietário); caixa de areia; eixo HHA; siglas FIC/CIF, FLUTD, MEMO como no glossário.\n"
         "- Só vieram os blocos com ALERTA da checagem automática: resolva o problema apontado em cada um.\n\n"
         "FORMATO DA RESPOSTA: devolva SOMENTE os blocos que você alterou, cada um assim:\n\n"
@@ -999,6 +1206,7 @@ def main() -> int:
         r = montar(stem, pdf_do_estado(stem, est))
         escrever_checagem_e_revisao(stem, r["blocos"], r["cache"])
         est.setdefault(stem, {})["estado"] = "revisado" if args.aplicar else est.get(stem, {}).get("estado", "traduzido")
+        est[stem]["pdf"] = r["pdf"]
         gravar_estado(est)
         print("PDF atualizado." if r["pdf"] else "PDF não compilou; veja o .tex.")
         return 0
