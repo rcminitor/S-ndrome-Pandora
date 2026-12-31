@@ -4075,47 +4075,6 @@ window.DADOS_RELEITURAS = {
    "nao_confirmado": []
   },
   {
-   "codigo": "N123",
-   "data": "2026-12-23",
-   "agente": "Claude Code (Claude Opus 5.6)",
-   "paginas_pdf_lidas": "1–10",
-   "mapa_paginas": "impressa = PDF + 0",
-   "pdf_sha256": "ebd4ca45a6d19cd35bedd6ec39f348e32c9e3af91a4917d47f496ee12699be1c",
-   "achados": [
-    {
-     "texto": "A média da ablação mistura duas contas. O 0,716 é a média de três conjuntos; o 0,810 é a de seis colunas. Na mesma conta, a porta temporal ganha 0,05, e não 0,09 (conta da IA).",
-     "pagina_pdf": 8,
-     "pagina_impressa": "8"
-    },
-    {
-     "texto": "O ponto usado como prompt é o centro da máscara de referência. O texto diz que ele dispensa anotação manual, mas sem a máscara não há centro.",
-     "pagina_pdf": 6,
-     "pagina_impressa": "6"
-    },
-    {
-     "texto": "O miocárdio tem forma de ferradura, e o centro geométrico pode cair na cavidade do ventrículo. Isso pode explicar parte dos valores baixos do SAM e do SAM2 nessa estrutura (leitura da IA).",
-     "pagina_pdf": 6,
-     "pagina_impressa": "6"
-    },
-    {
-     "texto": "No HMC-QU e em duas das três estruturas do CAMUS, o Nora é melhor que o EchoFAM. A vantagem na média vem do CardiacUDC, que tem só dez casos.",
-     "pagina_pdf": 6,
-     "pagina_impressa": "6"
-    },
-    {
-     "texto": "A divisão do CAMUS é por caso, na proporção 8:1:1. O texto não diz se os dois planos do mesmo paciente ficaram no mesmo grupo.",
-     "pagina_pdf": 5,
-     "pagina_impressa": "5"
-    },
-    {
-     "texto": "As faixas de frequência são frações do número de quadros. Com outra taxa de quadros ou outra duração, a mesma faixa cobre outro movimento. O artigo não diz se padronizou isso (leitura da IA).",
-     "pagina_pdf": 4,
-     "pagina_impressa": "4"
-    }
-   ],
-   "nao_confirmado": []
-  },
-  {
    "codigo": "N129",
    "data": "2026-12-23",
    "agente": "Claude Code (Claude Opus 5.6)",
@@ -7062,42 +7021,6 @@ window.DADOS_RELEITURAS = {
    "nao_confirmado": []
   },
   {
-   "codigo": "N50",
-   "data": "2026-12-24",
-   "agente": "Claude Code (Claude Opus 5.6)",
-   "paginas_pdf_lidas": "1–19",
-   "mapa_paginas": "impressa = PDF + -2",
-   "pdf_sha256": "cd9cd379967ebb6bbafa0ed1f7293650695d7aa3bd95f27c1ccd5f49ab929112",
-   "achados": [
-    {
-     "texto": "Mesmo na situação mais difícil, os participantes acertaram cerca de 70% das previsões. Eles vão pior nos encontros hostis, mas não respondem ao acaso.",
-     "pagina_pdf": 10,
-     "pagina_impressa": "8"
-    },
-    {
-     "texto": "Uma página diz que os vídeos hostis mostravam sibilo. A página seguinte diz que o sibilo não aparecia neles.",
-     "pagina_pdf": 13,
-     "pagina_impressa": "11"
-    },
-    {
-     "texto": "A vantagem de quem trabalha com animais é um resultado entre doze testados, sem correção. É um indício, não uma prova.",
-     "pagina_pdf": 10,
-     "pagina_impressa": "8"
-    },
-    {
-     "texto": "O trecho curto veio sempre antes do vídeo completo. Quem costuma responder que o encontro é amistoso também acerta mais em um grupo e menos no outro, sem ler melhor a face.",
-     "pagina_pdf": 8,
-     "pagina_impressa": "6"
-    },
-    {
-     "texto": "O estudo usou só gatos desconhecidos. Não dá para concluir que o tutor não percebe conflito entre os próprios gatos.",
-     "pagina_pdf": 14,
-     "pagina_impressa": "12"
-    }
-   ],
-   "nao_confirmado": []
-  },
-  {
    "codigo": "N02",
    "data": "2026-12-24",
    "agente": "Claude Code (Claude Opus 5.6)",
@@ -7614,42 +7537,6 @@ window.DADOS_RELEITURAS = {
    "nao_confirmado": []
   },
   {
-   "codigo": "N99",
-   "data": "2026-12-24",
-   "agente": "Claude Code (Claude Opus 5.6)",
-   "paginas_pdf_lidas": "1–3",
-   "mapa_paginas": "impressa = PDF + 741",
-   "pdf_sha256": "9e90a36a536e260d7294b6c5ffbf3d01cbbe3b1da9400414c255f81a364b357d",
-   "achados": [
-    {
-     "texto": "O artigo é chamado de estudo de caso, mas não conta o que aconteceu com as duas gatas depois do tratamento.",
-     "pagina_pdf": 1,
-     "pagina_impressa": "742"
-    },
-    {
-     "texto": "A perda do cheiro conhecido é dada como a causa da briga. É uma explicação dos autores, sem teste nem referência.",
-     "pagina_pdf": 1,
-     "pagina_impressa": "742"
-    },
-    {
-     "texto": "O apoio para usar diazepam em gatos vem de um artigo cujo título é sobre cães e de dados não publicados dos próprios autores.",
-     "pagina_pdf": 2,
-     "pagina_impressa": "743"
-    },
-    {
-     "texto": "Os autores chamam o tratamento de muito eficaz, mas não dizem em quantos gatos funcionou.",
-     "pagina_pdf": 2,
-     "pagina_impressa": "743"
-    },
-    {
-     "texto": "A versão em francês traz um erro na unidade da dose de amitriptilina. Vale a versão em inglês, e mesmo ela é de 1988.",
-     "pagina_pdf": 3,
-     "pagina_impressa": "744"
-    }
-   ],
-   "nao_confirmado": []
-  },
-  {
    "codigo": "N54",
    "data": "2026-12-24",
    "agente": "Claude Code (Claude Opus 5.6)",
@@ -8067,42 +7954,6 @@ window.DADOS_RELEITURAS = {
      "texto": "Um dos grupos de gatos foi descrito como tímido e outro como ativo. O jeito do gato muda como ele mostra o estresse.",
      "pagina_pdf": 4,
      "pagina_impressa": "4"
-    }
-   ],
-   "nao_confirmado": []
-  },
-  {
-   "codigo": "72",
-   "data": "2026-12-24",
-   "agente": "Claude Code (Claude Opus 5.6)",
-   "paginas_pdf_lidas": "1–15",
-   "mapa_paginas": "impressa = PDF + 264",
-   "pdf_sha256": "b5c96bfc7fb983a0c44e6ab6ad09be66f17a19daa43791e07d299d87f891dac8",
-   "achados": [
-    {
-     "texto": "O texto não cita o ganho de peso após a castração, mas usa um estudo cujo título é sobre peso e metabolismo. A conta de prós e contras fica incompleta.",
-     "pagina_pdf": 10,
-     "pagina_impressa": "274"
-    },
-    {
-     "texto": "A conclusão diz que o objetivo era demonstrar as vantagens. Na introdução, o objetivo era discutir se a castração é defensável.",
-     "pagina_pdf": 10,
-     "pagina_impressa": "274"
-    },
-    {
-     "texto": "A área usada pelos gatos diminuiu, mas a caça quase não mudou. A vantagem ecológica defendida na conclusão fica menor.",
-     "pagina_pdf": 10,
-     "pagina_impressa": "274"
-    },
-    {
-     "texto": "A redução da área de vida só foi mostrada em machos com acesso à rua. Não vale para gatas nem para gatos de apartamento.",
-     "pagina_pdf": 10,
-     "pagina_impressa": "274"
-    },
-    {
-     "texto": "Os autores admitem que tirar os hormônios cedo pode afetar o sistema nervoso, mas não retomam esse ponto na conclusão.",
-     "pagina_pdf": 3,
-     "pagina_impressa": "267"
     }
    ],
    "nao_confirmado": []

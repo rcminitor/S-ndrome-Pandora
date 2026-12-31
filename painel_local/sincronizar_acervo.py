@@ -291,6 +291,11 @@ def construir(cofre: Path, painel: Path) -> tuple[list[dict], list[dict], dict, 
                     avisos.append(f"{codigo}: caminho do PDF atualizado pela nota canônica")
             elif nota["pdf"] and nota["pdf_valido"] != atual_valido:
                 avisos.append(f"{codigo}: link divergente na nota ignorado; mantido {item.get('arquivo')}")
+        elif (cofre / "_quarentena" / codigo).is_dir():
+            # O PDF continua em PDF/ (decisao do Romulo); a fonte sai ate a nota voltar.
+            retirar.add(codigo)
+            avisos.append(f"{codigo}: retirado da publicacao; em quarentena no cofre")
+            continue
         else:
             atual_valido = _caminho_pdf_valido(cofre, str(item.get("arquivo", "")))
             if not atual_valido:

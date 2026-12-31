@@ -421,12 +421,6 @@ window.DADOS_TRADUCOES = {
   },
   {
    "pasta": "PDF/Síndrome CIF",
-   "nome": "Human Perceptions of Cat-Cat Facial Signals",
-   "traducao": "1eFv7z9TpivBV-SIQDphfzV1V8_5J6CUX",
-   "original": "1LwwPGksncFMHvfOFuO2TTFH7v22u9svL"
-  },
-  {
-   "pasta": "PDF/Síndrome CIF",
    "nome": "Interventional-Urology_vsp",
    "traducao": "1kQGeZAY05USYJr-U4do069FL7bizlmNK",
    "original": "1q-y2aKCutuUzEIv7XRF20FXtUhIkHfy4"
@@ -891,11 +885,6 @@ window.DADOS_TRADUCOES = {
    "traducao": "1w6hJNlQUtT7rhhLTWfcCI3phP5nahFTN"
   },
   {
-   "pasta": "PDF/Síndrome CIF",
-   "nome": "N99_McKeown_1988_Aggression_feline_housemates",
-   "traducao": "1CGEttpk4B1ctNZlTpovsjs_Zrn9dwyul"
-  },
-  {
    "pasta": "PDF/Artigo 3 US",
    "nome": "Automated_Pleuritis_Diagnosis_in_Cats_Using_AI_on_AWS_Cloud",
    "traducao": "19KHcwKRArOenXY5rqMIFkNXsBaUrF9zc"
@@ -924,11 +913,6 @@ window.DADOS_TRADUCOES = {
    "pasta": "PDF/Artigo 3 US",
    "nome": "A-wall-tracking-method-to-estimate-ejection-fraction-from-th_2025_WFUMB-Ultr",
    "traducao": "14ZR1B2bNrkjUGhujJt2bv_1FY4fLsjX3"
-  },
-  {
-   "pasta": "PDF/Artigo 3 US",
-   "nome": "ASMUS_005",
-   "traducao": "1MAs9pFlAvCzG_r1H1aTCgxXzVW5kRS9b"
   },
   {
    "pasta": "PDF/Artigo 3 US",

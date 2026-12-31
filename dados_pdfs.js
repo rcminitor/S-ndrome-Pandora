@@ -602,12 +602,6 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/Artigo 3 US",
-  "nome": "ASMUS_005",
-  "arquivo": "PDF/Artigo 3 US/ASMUS_005.pdf",
-  "kb": 2743
- },
- {
-  "pasta": "PDF/Artigo 3 US",
   "nome": "Automated_Pleuritis_Diagnosis_in_Cats_Using_AI_on_AWS_Cloud",
   "arquivo": "PDF/Artigo 3 US/Automated_Pleuritis_Diagnosis_in_Cats_Using_AI_on_AWS_Cloud.pdf",
   "kb": 503
@@ -1220,12 +1214,6 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/Síndrome CIF",
-  "nome": "3027-9480-1-PB",
-  "arquivo": "PDF/Síndrome CIF/3027-9480-1-PB.pdf",
-  "kb": 338
- },
- {
-  "pasta": "PDF/Síndrome CIF",
   "nome": "60_Original_recuperado",
   "arquivo": "PDF/Síndrome CIF/60_Original_recuperado.pdf",
   "kb": 1984
@@ -1442,12 +1430,6 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/Síndrome CIF",
-  "nome": "Human Perceptions of Cat-Cat Facial Signals",
-  "arquivo": "PDF/Síndrome CIF/Human Perceptions of Cat-Cat Facial Signals.pdf",
-  "kb": 725
- },
- {
-  "pasta": "PDF/Síndrome CIF",
   "nome": "Interventional-Urology_vsp",
   "arquivo": "PDF/Síndrome CIF/Interventional-Urology_vsp.pdf",
   "kb": 4275
@@ -1547,12 +1529,6 @@ window.DADOS_PDFS = [
   "nome": "N98_Bain_2014_Feline_aggression_family_members",
   "arquivo": "PDF/Síndrome CIF/N98_Bain_2014_Feline_aggression_family_members.pdf",
   "kb": 924
- },
- {
-  "pasta": "PDF/Síndrome CIF",
-  "nome": "N99_McKeown_1988_Aggression_feline_housemates",
-  "arquivo": "PDF/Síndrome CIF/N99_McKeown_1988_Aggression_feline_housemates.pdf",
-  "kb": 501
  },
  {
   "pasta": "PDF/Síndrome CIF",

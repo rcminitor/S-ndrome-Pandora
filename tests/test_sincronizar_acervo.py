@@ -105,6 +105,18 @@ class SincronizarAcervoTeste(unittest.TestCase):
         self.assertTrue(validar_publicacao(self.painel).ok)
         self.assertTrue(validar_publicacao(self.painel, self.cofre).ok)
 
+    def test_fonte_em_quarentena_sai_mesmo_com_o_pdf_no_cofre(self):
+        (self.cofre / "PDF" / "b.pdf").write_bytes(b"%PDF-1.4 b")
+        (self.cofre / "Fontes" / "2 Fonte B.md").write_text(_nota("2", "Fonte B", "PDF/b.pdf"), encoding="utf-8")
+        (self.cofre / "Fontes" / "1 Fonte A.md").unlink()
+        (self.cofre / "_quarentena" / "1").mkdir(parents=True)
+
+        self.assertEqual(0, sincronizar(self.cofre, self.painel, escrever=True))
+        inventario = ler_json_js(self.painel / "dados_inventario.js", "DADOS_INVENTARIO")
+        pdfs = ler_json_js(self.painel / "dados_pdfs.js", "DADOS_PDFS")
+        self.assertEqual(["2"], [str(a["codigo"]) for a in inventario])
+        self.assertEqual(["PDF/b.pdf"], [p["arquivo"] for p in pdfs])
+
     def test_erro_de_integridade_nao_substitui_arquivos(self):
         inventario_invalido = [{
             "codigo": "1", "titulo": "Fonte A", "arquivo": "PDF/Síndrome CIF/ausente.pdf",

@@ -1567,36 +1567,6 @@ window.DADOS_LEITURAS = [
   "contagem_avisos": []
  },
  {
-  "titulo": "Castração e Bem-Estar Felino",
-  "codigo": "72",
-  "status_cofre": "fichamento concluido",
-  "pdf": "3027-9480-1-PB",
-  "ia_vezes": null,
-  "ia_inicio": "",
-  "ia_fim": "",
-  "ia_status": "",
-  "relevantes": 8,
-  "traduzidos": null,
-  "referencias": 55,
-  "citadas": 51,
-  "baixadas": null,
-  "eu_li": "",
-  "eu_li_estado": "nao_lido",
-  "eu_li_paginas": "",
-  "fichamento_confirmado": true,
-  "fichamento_arquivo": "72 — Fichamento — Castração e Bem-Estar Felino.md",
-  "fichamento_data": "2026-09-30",
-  "fichamento_data_origem": "fichamento",
-  "ia_agentes_confirmada": true,
-  "ia_agentes_origem": "Leitura/Leitura comentada IA/72.json",
-  "ia_agentes_data": "",
-  "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true,
-  "contagem_automatica": true,
-  "contagem_data": "2026-12-27",
-  "contagem_avisos": []
- },
- {
   "titulo": "Relatório de Estágio Curricular Obrigatório: Clínica Médica de Pequenos Animais",
   "codigo": "73",
   "status_cofre": "fichamento concluido",
@@ -2957,36 +2927,6 @@ window.DADOS_LEITURAS = [
   "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N122.json",
-  "ia_agentes_data": "",
-  "ia_agentes_data_arquivo": "2026-12-23",
-  "ia_agentes_ressalvas": true,
-  "contagem_automatica": true,
-  "contagem_data": "2026-12-27",
-  "contagem_avisos": []
- },
- {
-  "titulo": "EchoFAM: Frequency Prior-Driven Adaptation of SAM2 for Echocardiography Video Segmentation",
-  "codigo": "N123",
-  "status_cofre": "fichamento concluido",
-  "pdf": "ASMUS_005",
-  "ia_vezes": null,
-  "ia_inicio": "",
-  "ia_fim": "",
-  "ia_status": "",
-  "relevantes": 7,
-  "traduzidos": null,
-  "referencias": 28,
-  "citadas": 28,
-  "baixadas": null,
-  "eu_li": "",
-  "eu_li_estado": "nao_lido",
-  "eu_li_paginas": "",
-  "fichamento_confirmado": true,
-  "fichamento_arquivo": "N123 — Fichamento — EchoFAM Frequency Prior SAM2 Echo.md",
-  "fichamento_data": "2026-12-19",
-  "fichamento_data_origem": "fichamento",
-  "ia_agentes_confirmada": true,
-  "ia_agentes_origem": "Leitura/Leitura comentada IA/N123.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-23",
   "ia_agentes_ressalvas": true,
@@ -4699,10 +4639,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 1,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 12,
+  "citadas": 8,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -4715,7 +4655,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N177.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
@@ -4726,9 +4669,9 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 4,
   "traduzidos": null,
-  "referencias": null,
+  "referencias": 4,
   "citadas": null,
   "baixadas": null,
   "eu_li": "",
@@ -4742,7 +4685,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N178.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": [
+   "citações no texto não reconhecidas"
+  ]
  },
  {
   "titulo": "UNet++: A Nested U-Net Architecture for Medical Image Segmentation",
@@ -4753,10 +4701,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 2,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 11,
+  "citadas": 11,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -4769,7 +4717,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N179.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Behavioral and neuroendocrine correlates of displaced aggression in trout",
@@ -4780,10 +4731,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 54,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 34,
+  "citadas": 10,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -4796,7 +4747,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N180.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "The effect of housing and handling practices on the welfare, behaviour and selection of domestic cats (Felis sylvestris catus) by adopters in an animal shelter",
@@ -4807,10 +4761,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 25,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 19,
+  "citadas": 19,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -4823,7 +4777,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N181.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "The effect of hiding enrichment on stress levels and behaviour of domestic cats (Felis sylvestris catus) in a shelter setting and the implications for adoption potential",
@@ -4834,10 +4791,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 30,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 22,
+  "citadas": 21,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -4850,7 +4807,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N182.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Stress revisited: A critical evaluation of the stress concept",
@@ -4861,10 +4821,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 56,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 69,
+  "citadas": 68,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -4877,7 +4837,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N183.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-27",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Recent concepts in feline lower urinary tract disease",
@@ -4888,10 +4851,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 59,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 56,
+  "citadas": 56,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -4904,7 +4867,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N184.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Evidence-based management of feline lower urinary tract disease",
@@ -4915,10 +4881,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 53,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 86,
+  "citadas": 86,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -4931,7 +4897,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N185.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Chronic lower urinary tract signs in cats",
@@ -4942,9 +4911,9 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 79,
   "traduzidos": null,
-  "referencias": null,
+  "referencias": 2,
   "citadas": null,
   "baixadas": null,
   "eu_li": "",
@@ -4958,7 +4927,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N186.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": [
+   "citações no texto não reconhecidas"
+  ]
  },
  {
   "titulo": "Feline lower urinary tract disorders: definition of terms and concepts",
@@ -4969,10 +4943,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 13,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 11,
+  "citadas": 9,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -4985,7 +4959,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N187.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Interstitial cystitis in cats",
@@ -4996,9 +4973,9 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 24,
   "traduzidos": null,
-  "referencias": null,
+  "referencias": 3,
   "citadas": null,
   "baixadas": null,
   "eu_li": "",
@@ -5012,7 +4989,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N188.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": [
+   "citações no texto não reconhecidas"
+  ]
  },
  {
   "titulo": "Follow-up protein profiles in urine samples during the course of obstructive feline idiopathic cystitis",
@@ -5023,10 +5005,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 39,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 26,
+  "citadas": 22,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5039,7 +5021,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N189.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Bacteriuria in cats with feline lower urinary tract disease (134 cases, Norway)",
@@ -5050,10 +5035,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 31,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 23,
+  "citadas": 17,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5066,7 +5051,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N190.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Guarded long-term prognosis in male cats with urethral obstruction",
@@ -5077,10 +5065,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 37,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 20,
+  "citadas": 16,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5093,7 +5081,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N191.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Use of pentosan polysulphate in cats with idiopathic, non-obstructive lower urinary tract disease",
@@ -5104,10 +5095,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 23,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 14,
+  "citadas": 14,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5120,7 +5111,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N192.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Urethral obstruction in cats: predisposing factors, characteristics and prognosis",
@@ -5131,10 +5125,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 25,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 33,
+  "citadas": 31,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5147,7 +5141,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N193.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Causes of lower urinary tract disease in Norwegian cats",
@@ -5158,10 +5155,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 43,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 39,
+  "citadas": 38,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5174,7 +5171,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N194.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Feline lower urinary tract disease",
@@ -5185,7 +5185,7 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 32,
   "traduzidos": null,
   "referencias": null,
   "citadas": null,
@@ -5201,7 +5201,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N195.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": [
+   "lista de referências não reconhecida"
+  ]
  },
  {
   "titulo": "Risk factors for idiopathic cystitis in Norwegian cats: a matched case-control study",
@@ -5212,10 +5217,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 60,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 46,
+  "citadas": 46,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5228,7 +5233,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N196.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "ISFM consensus guidelines on the diagnosis and management of feline chronic kidney disease",
@@ -5239,9 +5247,9 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 29,
   "traduzidos": null,
-  "referencias": null,
+  "referencias": 3,
   "citadas": null,
   "baixadas": null,
   "eu_li": "",
@@ -5255,7 +5263,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N197.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": [
+   "citações no texto não reconhecidas"
+  ]
  },
  {
   "titulo": "Quantification of defecation frequency in cats with and without chronic kidney disease",
@@ -5266,10 +5279,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 25,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 31,
+  "citadas": 31,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5282,7 +5295,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N198.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Characterising individual feeding and elimination behaviours in healthy cats using a connected smart feeder and litter box",
@@ -5293,7 +5309,7 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 55,
   "traduzidos": null,
   "referencias": null,
   "citadas": null,
@@ -5309,7 +5325,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N199.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": [
+   "lista de referências não reconhecida"
+  ]
  },
  {
   "titulo": "Manejo Cat Friendly: implementação e avaliação em hospital veterinário sobre a percepção de médicos veterinários, graduandos e tutores",
@@ -5352,10 +5373,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 34,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 98,
+  "citadas": 98,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5368,7 +5389,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N200.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Segment Anything (arXiv 2304.02643v1)",
@@ -5379,10 +5403,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 4,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 15,
+  "citadas": 13,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5395,7 +5419,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N201.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Applications of machine learning in animal and veterinary public health surveillance (preprint)",
@@ -5406,10 +5433,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 13,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 64,
+  "citadas": 55,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5422,7 +5449,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N202.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Geometric morphometrics for the study of facial expressions in non-human animals",
@@ -5433,10 +5463,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 9,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 76,
+  "citadas": 69,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5449,7 +5479,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N203.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "A deep learning approach for detecting and classifying cat activity",
@@ -5460,10 +5493,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 52,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 41,
+  "citadas": 41,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5476,7 +5509,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N204.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Effects of oral N-acetyl-d-glucosamine on glycosaminoglycans in cats with idiopathic cystitis",
@@ -5487,10 +5523,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 26,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 26,
+  "citadas": 26,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5503,7 +5539,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N205.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Enhancing detection of feline chronic kidney disease through smart litter box monitoring",
@@ -5514,10 +5553,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 36,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 32,
+  "citadas": 32,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5530,7 +5569,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N206.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Decreased urine glycosaminoglycan excretion in cats with interstitial cystitis (J Urol)",
@@ -5541,9 +5583,9 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 18,
   "traduzidos": null,
-  "referencias": null,
+  "referencias": 32,
   "citadas": null,
   "baixadas": null,
   "eu_li": "",
@@ -5557,7 +5599,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N207.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": [
+   "citações no texto não reconhecidas"
+  ]
  },
  {
   "titulo": "A case of interstitial cystitis and Hunner's ulcer in a domestic shorthaired cat",
@@ -5568,9 +5615,9 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 27,
   "traduzidos": null,
-  "referencias": null,
+  "referencias": 1,
   "citadas": null,
   "baixadas": null,
   "eu_li": "",
@@ -5584,7 +5631,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N208.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": [
+   "citações no texto não reconhecidas"
+  ]
  },
  {
   "titulo": "Evaluation of meloxicam for the treatment of obstructive feline idiopathic cystitis",
@@ -5595,10 +5647,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 27,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 20,
+  "citadas": 20,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5611,7 +5663,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N209.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Interstitial Cystitis/Bladder Pain Syndrome (IC/BPS) Diagnosis: Current Limitations and a Pragmatic Clinical Diagnostic Definition",
@@ -5652,10 +5707,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 42,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 50,
+  "citadas": 3,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5668,7 +5723,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N210.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Evaluation of clinical signs and causes of lower urinary tract disease in European cats",
@@ -5679,10 +5737,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 21,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 25,
+  "citadas": 19,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5695,7 +5753,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N211.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "A pilot study using synthetic feline facial pheromone for the management of feline idiopathic cystitis",
@@ -5706,10 +5767,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 23,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 31,
+  "citadas": 31,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5722,7 +5783,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N212.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Evaluation of facial expression in acute pain in cats",
@@ -5733,10 +5797,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 9,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 2,
+  "citadas": 1,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5749,7 +5813,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N213.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Clinical evaluation of cats with lower urinary tract disease",
@@ -5760,10 +5827,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 6,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 5,
+  "citadas": 5,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5776,7 +5843,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N214.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Clinical evaluation of cats with nonobstructive urinary tract diseases",
@@ -5787,10 +5857,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 30,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 1,
+  "citadas": 1,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5803,7 +5873,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N215.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Amitriptyline treatment for severe recurrent idiopathic cystitis in cats",
@@ -5814,7 +5887,7 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 18,
   "traduzidos": null,
   "referencias": null,
   "citadas": null,
@@ -5830,7 +5903,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N216.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": [
+   "lista de referências não reconhecida"
+  ]
  },
  {
   "titulo": "Clinical evaluation of commercially available urinary acidification diets in idiopathic cystitis in cats",
@@ -5841,9 +5919,9 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 14,
   "traduzidos": null,
-  "referencias": null,
+  "referencias": 1,
   "citadas": null,
   "baixadas": null,
   "eu_li": "",
@@ -5857,7 +5935,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N217.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": [
+   "citações no texto não reconhecidas"
+  ]
  },
  {
   "titulo": "Health status and population characteristics of dogs and cats examined at private veterinary practices in the US",
@@ -5868,7 +5951,7 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 4,
   "traduzidos": null,
   "referencias": null,
   "citadas": null,
@@ -5884,7 +5967,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N218.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": [
+   "lista de referências não reconhecida"
+  ]
  },
  {
   "titulo": "Epidemiologic study of risk factors for lower urinary tract diseases in cats",
@@ -5895,10 +5983,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 10,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 22,
+  "citadas": 15,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5911,7 +5999,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N219.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Cistite intersticial",
@@ -5954,10 +6045,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 35,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 71,
+  "citadas": 70,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5970,7 +6061,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N220.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Artificial intelligence in veterinary medicine (Currents in One Health)",
@@ -5981,10 +6075,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 17,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 15,
+  "citadas": 15,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -5997,7 +6091,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N221.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Risk factors associated with clinical signs of lower urinary tract disease in indoor-housed cats",
@@ -6008,10 +6105,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 24,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 14,
+  "citadas": 14,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6024,7 +6121,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N222.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Comparison of foods with differing nutritional profiles for management of idiopathic cystitis in cats",
@@ -6035,10 +6135,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 43,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 16,
+  "citadas": 16,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6051,7 +6151,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N223.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Elucidating the risk factors of feline lower urinary tract disease",
@@ -6062,9 +6165,9 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 39,
   "traduzidos": null,
-  "referencias": null,
+  "referencias": 8,
   "citadas": null,
   "baixadas": null,
   "eu_li": "",
@@ -6078,7 +6181,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N224.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": [
+   "citações no texto não reconhecidas"
+  ]
  },
  {
   "titulo": "Serum cytokine profiling in cats with acute idiopathic cystitis",
@@ -6089,10 +6197,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 35,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 32,
+  "citadas": 29,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6105,7 +6213,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N225.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Decrease of Trefoil factor 2 in cats with feline idiopathic cystitis",
@@ -6116,10 +6227,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 50,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 24,
+  "citadas": 24,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6132,7 +6243,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N226.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Humans can identify cats' affective states from subtle facial expressions (versão do autor)",
@@ -6143,10 +6257,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 19,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 43,
+  "citadas": 30,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6159,7 +6273,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N227.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Urothelium of cats with feline interstitial cystitis (versão do autor)",
@@ -6170,10 +6287,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 28,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 28,
+  "citadas": 28,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6186,7 +6303,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N228.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Effects of interstitial cystitis on the acoustic startle reflex in cats (versão do autor)",
@@ -6197,10 +6317,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 22,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 20,
+  "citadas": 20,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6213,7 +6333,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N229.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Parâmetros clínicos e biomarcadores sistêmicos e teciduais da resposta inflamatória em gatos com perda da integridade das mucosas oral, intestinal e uretral",
@@ -6256,10 +6379,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 25,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 26,
+  "citadas": 26,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6272,7 +6395,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N230.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Increased tyrosine hydroxylase immunoreactivity in the locus coeruleus of cats with interstitial cystitis",
@@ -6283,9 +6409,9 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 17,
   "traduzidos": null,
-  "referencias": null,
+  "referencias": 26,
   "citadas": null,
   "baixadas": null,
   "eu_li": "",
@@ -6299,7 +6425,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N231.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": [
+   "citações no texto não reconhecidas"
+  ]
  },
  {
   "titulo": "Feline lower urinary tract disease in a German cat population",
@@ -6310,10 +6441,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 47,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 21,
+  "citadas": 1,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6326,7 +6457,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N232.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "How lazy are pet cats really? Machine learning and accelerometry",
@@ -6337,10 +6471,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 54,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 42,
+  "citadas": 40,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6353,7 +6487,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N233.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Water consumption, hydration and health in domestic cats: a scoping review",
@@ -6364,10 +6501,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 21,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 109,
+  "citadas": 92,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6380,7 +6517,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N234.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Understanding feline idiopathic cystitis",
@@ -6391,7 +6531,7 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 17,
   "traduzidos": null,
   "referencias": null,
   "citadas": null,
@@ -6407,7 +6547,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N235.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": [
+   "lista de referências não reconhecida"
+  ]
  },
  {
   "titulo": "Comorbidity of interstitial cystitis with other unexplained clinical conditions",
@@ -6418,10 +6563,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 41,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 76,
+  "citadas": 76,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6434,7 +6579,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N236.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Evaluation of lower urinary tract disease in the Yogyakarta cat population, Indonesia",
@@ -6445,10 +6593,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 29,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 19,
+  "citadas": 19,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6461,7 +6609,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N237.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Antimicrobial use guidelines for treatment of urinary tract disease in dogs and cats",
@@ -6472,10 +6623,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 20,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 16,
+  "citadas": 16,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6488,7 +6639,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N238.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Behavioral and physiological correlates of stress in laboratory cats",
@@ -6499,10 +6653,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 49,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 83,
+  "citadas": 59,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6515,7 +6669,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N239.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Development and application of CatFACS: are human cat adopters influenced by cat facial expressions?",
@@ -6526,7 +6683,7 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 40,
   "traduzidos": null,
   "referencias": null,
   "citadas": null,
@@ -6542,7 +6699,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N240.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": [
+   "lista de referências não reconhecida"
+  ]
  },
  {
   "titulo": "Housing conditions and behavioural problems of indoor cats as assessed by their owners",
@@ -6553,10 +6715,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 55,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 19,
+  "citadas": 16,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6569,7 +6731,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N241.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Gender differences in the social behavior of the neutered indoor-only domestic cat",
@@ -6580,9 +6745,9 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 56,
   "traduzidos": null,
-  "referencias": null,
+  "referencias": 32,
   "citadas": null,
   "baixadas": null,
   "eu_li": "",
@@ -6596,7 +6761,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N242.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": [
+   "citações no texto não reconhecidas"
+  ]
  },
  {
   "titulo": "A game of cat and house: spatial patterns and behavior of 14 domestic cats in the home",
@@ -6607,10 +6777,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 35,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 26,
+  "citadas": 21,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6623,7 +6793,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N243.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Increased plasma norepinephrine concentration in cats with interstitial cystitis",
@@ -6634,10 +6807,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 26,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 33,
+  "citadas": 33,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6650,7 +6823,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N244.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "AAFP and ISFM feline environmental needs guidelines",
@@ -6661,10 +6837,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 72,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 39,
+  "citadas": 35,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6677,7 +6853,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N245.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Risk factors for relinquishment of cats to an animal shelter",
@@ -6688,7 +6867,7 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 22,
   "traduzidos": null,
   "referencias": null,
   "citadas": null,
@@ -6704,7 +6883,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N246.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": [
+   "lista de referências não reconhecida"
+  ]
  },
  {
   "titulo": "Yamamoto New Scalp Acupuncture for postoperative pain management in cats undergoing ovariohysterectomy",
@@ -6715,10 +6899,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 18,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 36,
+  "citadas": 34,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6731,7 +6915,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N247.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Quantified water intake in laboratory cats from still, free-falling and circulating water bowls",
@@ -6742,10 +6929,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 19,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 46,
+  "citadas": 46,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6758,7 +6945,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N248.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Behavioral reasons for relinquishment of dogs and cats to 12 shelters",
@@ -6769,10 +6959,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 41,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 17,
+  "citadas": 16,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6785,7 +6975,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N249.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Síndrome de Pandora: Muito Além da Cistite",
@@ -6828,10 +7021,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 41,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 30,
+  "citadas": 27,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6844,7 +7037,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N250.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Effect of water source on intake and urine concentration in healthy cats",
@@ -6855,10 +7051,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 10,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 10,
+  "citadas": 10,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6871,7 +7067,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N251.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Validation of the English version of the UNESP-Botucatu multidimensional composite pain scale for assessing postoperative pain in cats",
@@ -6882,10 +7081,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 19,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 50,
+  "citadas": 50,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6898,7 +7097,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N252.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "'Don't pee on that!' Comparing environmental modification and medical management in cats with FIC (Knowledge Summary)",
@@ -6909,9 +7111,9 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 72,
   "traduzidos": null,
-  "referencias": null,
+  "referencias": 16,
   "citadas": null,
   "baixadas": null,
   "eu_li": "",
@@ -6925,7 +7127,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N253.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": [
+   "citações no texto não reconhecidas"
+  ]
  },
  {
   "titulo": "Evaluation of total urethral thickness using ultrasonography in cats",
@@ -6936,10 +7143,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 26,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 27,
+  "citadas": 2,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -6952,7 +7159,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N254.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Intra- and interobserver assessments of intestinal wall thickness and segmentations from transverse sections of feline abdominal ultrasound images",
@@ -6963,9 +7173,9 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 1,
   "traduzidos": null,
-  "referencias": null,
+  "referencias": 17,
   "citadas": null,
   "baixadas": null,
   "eu_li": "",
@@ -6979,7 +7189,12 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N255.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": true
+  "ia_agentes_ressalvas": true,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": [
+   "citações no texto não reconhecidas"
+  ]
  },
  {
   "titulo": "Combining ultrasound radiomics, complete blood count, and serum biochemical biomarkers for diagnosing intestinal disorders in cats using machine learning",
@@ -6990,10 +7205,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 5,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 20,
+  "citadas": 3,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -7006,7 +7221,10 @@ window.DADOS_LEITURAS = [
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N256.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-29",
-  "ia_agentes_ressalvas": false
+  "ia_agentes_ressalvas": false,
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "The Locus Coeruleus: Anatomy, Physiology, and Stress-Related Neuropsychiatric Disorders",
@@ -7017,10 +7235,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 70,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 149,
+  "citadas": 146,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -7028,7 +7246,10 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N257 — Fichamento — The Locus Coeruleus and stress-related disorders.md",
   "fichamento_data": "2026-12-30",
-  "fichamento_data_origem": "fichamento"
+  "fichamento_data_origem": "fichamento",
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Feline interstitial cystitis",
@@ -7050,7 +7271,12 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N258 — Fichamento — Feline interstitial cystitis.md",
   "fichamento_data": "2026-12-30",
-  "fichamento_data_origem": "fichamento"
+  "fichamento_data_origem": "fichamento",
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": [
+   "PDF sem camada de texto"
+  ]
  },
  {
   "titulo": "Redefinition of the feline urologic syndrome: feline lower urinary tract disease with heterogeneous causes",
@@ -7061,10 +7287,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 59,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 38,
+  "citadas": 34,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -7072,7 +7298,10 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N259 — Fichamento — Redefinition of the feline urologic syndrome.md",
   "fichamento_data": "2026-12-30",
-  "fichamento_data_origem": "fichamento"
+  "fichamento_data_origem": "fichamento",
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Behavioral and environmental factors associated with elimination behavior problems in cats: a retrospective study",
@@ -7083,10 +7312,10 @@ window.DADOS_LEITURAS = [
   "ia_inicio": "",
   "ia_fim": "",
   "ia_status": "",
-  "relevantes": null,
+  "relevantes": 24,
   "traduzidos": null,
-  "referencias": null,
-  "citadas": null,
+  "referencias": 6,
+  "citadas": 5,
   "baixadas": null,
   "eu_li": "",
   "eu_li_estado": "nao_lido",
@@ -7094,7 +7323,10 @@ window.DADOS_LEITURAS = [
   "fichamento_confirmado": true,
   "fichamento_arquivo": "N260 — Fichamento — Factors in feline elimination behavior problems.md",
   "fichamento_data": "2026-12-30",
-  "fichamento_data_origem": "fichamento"
+  "fichamento_data_origem": "fichamento",
+  "contagem_automatica": true,
+  "contagem_data": "2026-12-31",
+  "contagem_avisos": []
  },
  {
   "titulo": "Artificial Intelligence in Veterinary Education: Preparing the Workforce for Clinical Applications in Diagnostics and Animal Health",
@@ -7359,36 +7591,6 @@ window.DADOS_LEITURAS = [
   "fichamento_data_origem": "fichamento",
   "ia_agentes_confirmada": true,
   "ia_agentes_origem": "Leitura/Leitura comentada IA/N49.json",
-  "ia_agentes_data": "",
-  "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true,
-  "contagem_automatica": true,
-  "contagem_data": "2026-12-27",
-  "contagem_avisos": []
- },
- {
-  "titulo": "Paws and Predictions: Interpreting Intraspecific Cat Social Interactions through Facial Signals",
-  "codigo": "N50",
-  "status_cofre": "fichamento concluido",
-  "pdf": "Human Perceptions of Cat-Cat Facial Signals",
-  "ia_vezes": null,
-  "ia_inicio": "",
-  "ia_fim": "",
-  "ia_status": "",
-  "relevantes": 41,
-  "traduzidos": null,
-  "referencias": 48,
-  "citadas": 45,
-  "baixadas": null,
-  "eu_li": "",
-  "eu_li_estado": "nao_lido",
-  "eu_li_paginas": "",
-  "fichamento_confirmado": true,
-  "fichamento_arquivo": "N50 — Fichamento — Human perceptions cat-cat facial signals.md",
-  "fichamento_data": "2026-10-03",
-  "fichamento_data_origem": "fichamento",
-  "ia_agentes_confirmada": true,
-  "ia_agentes_origem": "Leitura/Leitura comentada IA/N50.json",
   "ia_agentes_data": "",
   "ia_agentes_data_arquivo": "2026-12-24",
   "ia_agentes_ressalvas": true,
@@ -8697,38 +8899,6 @@ window.DADOS_LEITURAS = [
   "contagem_automatica": true,
   "contagem_data": "2026-12-27",
   "contagem_avisos": []
- },
- {
-  "titulo": "Aggression in Feline Housemates: A Case Study",
-  "codigo": "N99",
-  "status_cofre": "fichamento concluido",
-  "pdf": "N99_McKeown_1988_Aggression_feline_housemates",
-  "ia_vezes": null,
-  "ia_inicio": "",
-  "ia_fim": "",
-  "ia_status": "",
-  "relevantes": 6,
-  "traduzidos": null,
-  "referencias": 5,
-  "citadas": null,
-  "baixadas": null,
-  "eu_li": "",
-  "eu_li_estado": "nao_lido",
-  "eu_li_paginas": "",
-  "fichamento_confirmado": true,
-  "fichamento_arquivo": "N99 — Fichamento — Agressão entre gatos coabitantes estudo de caso.md",
-  "fichamento_data": "2026-12-18",
-  "fichamento_data_origem": "fichamento",
-  "ia_agentes_confirmada": true,
-  "ia_agentes_origem": "Leitura/Leitura comentada IA/N99.json",
-  "ia_agentes_data": "",
-  "ia_agentes_data_arquivo": "2026-12-24",
-  "ia_agentes_ressalvas": true,
-  "contagem_automatica": true,
-  "contagem_data": "2026-12-27",
-  "contagem_avisos": [
-   "citações no texto não reconhecidas"
-  ]
  },
  {
   "titulo": "A systematic review of social and environmental factors and their implications for indoor cat welfare",

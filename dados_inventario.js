@@ -919,23 +919,6 @@ window.DADOS_INVENTARIO = [
     },
     {
         "fase": "Ler depois",
-        "fichamento": "72 — Fichamento — Castração e Bem-Estar Felino.md",
-        "cautelas": "Leitura integral concluída (15 páginas). Trata-se de ensaio teórico e revisão narrativa; afirmações empíricas sobre efeitos da castração (como área de vida, predação e metabolismo) apoiam-se em estudos primários citados (ex.: Ferreira 2016; Fettman et al. 1997). Não aborda FIC nem Síndrome de Pandora de forma direta.",
-        "codigo": "72",
-        "grupo": "castração e bem-estar felino",
-        "tipoEstudo": "artigo",
-        "procedencia": "✔️ confirmada na fonte — dados conferidos na primeira página do PDF; DOI não localizado no documento.",
-        "porQueLer": "Oferece contexto sobre bem-estar, comportamento, guarda responsável e efeitos da castração em gatos, embora não trate diretamente de FIC ou Síndrome de Pandora.",
-        "comoUsar": "Usar apenas como contexto secundário de bem-estar e comportamento felino. O agrupamento no Núcleo 2 é proposto pelo acervo, não declarado pelos autores.",
-        "arquivo": "PDF/Síndrome CIF/3027-9480-1-PB.pdf",
-        "referencia": "MACHADO, Juliana Clemente; FERREIRA, Giovanne Ambrosio; GENARO, Gelson. Castração e Bem-Estar Felino. Revista Brasileira de Zoociências, v. 19, n. 2, p. 265–279, 2018. ISSN 1517-6770.",
-        "status": "fichamento concluido",
-        "ano": "2018",
-        "titulo": "Castração e Bem-Estar Felino",
-        "nucleo": "Núcleo 2"
-    },
-    {
-        "fase": "Ler depois",
         "fichamento": "73 — Fichamento — Estágio clínica pequenos animais.md",
         "cautelas": "Não é pesquisa primária desenhada para investigar CIF/Pandora. Não informa critérios diagnósticos dos quatro registros de CIF. Não permite calcular prevalência de CIF na população felina atendida sem esclarecer independência dos casos, processo diagnóstico e base de seleção. Há pequena divergência entre percentuais narrados no corpo (26,3%, 24,2% e 13,7%) e os percentuais da Tabela 2/resumo (25,8%, 23,7% e 13,4%) (PDF pp. 5 e 23). Os dois relatos clínicos desenvolvidos não tratam de CIF (sumário, PDF p. 12; corpo, PDF pp. 31–45). (Corrigido em 24/12/2026.) As tabelas de doenças não fecham entre si: a Tabela 2 dá 15 cães e 10 gatos nas digestórias, e a Tabela 3, 14 e 11; nas oncológicas, 11 e 2 contra 13 e 0; nas infecciosas, 1 e 5 contra 0 e 6 (PDF pp. 23–28). (Acrescentado em 24/12/2026.) No relato da cadela, o texto fala em metástase bilateral nos linfonodos, mas a cirurgia e o laudo são só do lado esquerdo (PDF pp. 40–44 e 68). (Acrescentado em 24/12/2026.) Autores citados no texto que não estão na lista de referências: Washabau, Dandrieux, Reinero, Crivellenti, Brisson, Maggs e IRIS (PDF pp. 24–30 e 47–49). (Acrescentado em 24/12/2026.) Uso de IA declarado pela autora: só para revisão do texto, coesão e gramática; busca, interpretação e análise são declaradas como autorais (PDF p. 75). (Acrescentado em 24/12/2026.)",
         "codigo": "73",
@@ -1510,23 +1493,6 @@ window.DADOS_INVENTARIO = [
         "status": "fichamento concluido",
         "ano": "2023",
         "titulo": "CATastrophic myths part 2: Common misconceptions about the environmental, nutritional, and genetic management of domestic cats and their welfare implications",
-        "nucleo": "Núcleo 2"
-    },
-    {
-        "fase": "Ler depois",
-        "fichamento": "N50 — Fichamento — Human perceptions cat-cat facial signals.md",
-        "cautelas": "Vídeos de gatos desconhecidos num café de gatos em Los Angeles; amostra de vídeos e de sinais faciais limitada (clipes selecionados excluem, por exemplo, o sibilo); participantes neozelandeses. Amostra viesada para mulheres mais velhas, tutoras de gatos. Não testou a capacidade de ler os próprios gatos.",
-        "codigo": "N50",
-        "grupo": "Percepção humana de sinais faciais entre gatos e previsão de interações",
-        "tipoEstudo": "survey online com paradigma experimental de vídeo (598 participantes; 10 clipes de 53 gatos)",
-        "procedencia": "🟡 parcialmente confirmada — título, autores, periódico, volume/número e artigo conferidos no PDF. DOI: NÃO CONFIRMADO (não consta).",
-        "porQueLer": "O artigo mostra que os participantes acertam menos quando o desfecho não é amistoso, e os autores sugerem confusão entre brincadeira intensa e briga. Mesmo assim, a média foi de 3,485 em 5, ou cerca de 70% de acerto (conta da IA), acima do acaso. (Corrigido em 24/12/2026.) Para a tese, o valor é indireto: sugere que a face de um gato desconhecido, vista por poucos segundos, nem sempre basta para prever conflito. O estudo não testou os gatos da própria pessoa (p. 12), então não prova que o tutor deixa de perceber conflito em casa. (Corrigido em 24/12/2026.) Com essa ressalva, cabe ao argumento de monitoramento automatizado e de educação do tutor. Não trata de FIC nem de Pandora; o vínculo com estresse é a premissa de que conflito entre gatos estressa tutor e gato, sem medir estresse.",
-        "comoUsar": "Núcleo: 2 (proposto, não declarado pelos autores). Relevância: Secundária — ajuda a entender a leitura humana do comportamento felino; não sustenta afirmação central. Seção sugerida: relação gato–tutor–ambiente; limites da observação humana (para justificar sensores). Fonte primária (survey experimental). Relação com fichados: converge com N48 — Fichamento — CATastrophic myths part 1 social behavior (tutores interpretam mal o comportamento).",
-        "arquivo": "PDF/Síndrome CIF/Human Perceptions of Cat-Cat Facial Signals.pdf",
-        "referencia": "NEAL, Levi; SCOTT, Lauren; ZOBEL, Gosia; FLORKIEWICZ, Brittany N. Paws and Predictions: Interpreting Intraspecific Cat Social Interactions through Facial Signals. People and Animals: The International Journal of Research and Practice, v. 9, n. 1, art. 2, 2026.",
-        "status": "fichamento concluido",
-        "ano": "2026",
-        "titulo": "Paws and Predictions: Interpreting Intraspecific Cat Social Interactions through Facial Signals",
         "nucleo": "Núcleo 2"
     },
     {
@@ -2363,23 +2329,6 @@ window.DADOS_INVENTARIO = [
         "nucleo": "Núcleo 1"
     },
     {
-        "fase": "Ler depois",
-        "fichamento": "N99 — Fichamento — Agressão entre gatos coabitantes estudo de caso.md",
-        "cautelas": "Nenhuma limitação metodológica formal declarada; autores notam apenas grande variação individual na resposta a psicofármacos, uso não aprovado (off-label) em gatos e possibilidade de recorrência (p. 2 do PDF).",
-        "codigo": "N99",
-        "grupo": "Agressão territorial entre gatos coabitantes após internação veterinária e protocolo de dessensibilização",
-        "tipoEstudo": "relato de caso clínico (2 gatas coabitantes)",
-        "procedencia": "🟡 parcialmente confirmada — autoria, título, periódico, volume (29), mês/ano (setembro 1988) e páginas (742–743 em inglês; 743–744 em francês, página final inferida da sequência) conferidos no PDF; fascículo e DOI não constam no PDF.",
-        "porQueLer": "Fonte periférica e histórica (1988), sem dados quantitativos nem menção a FIC/Síndrome de Pandora. A utilidade para a tese é estritamente contextual: ilustra como um evento clínico rotineiro (ida ao veterinário e alteração de odores) pode desencadear conflito social crônico entre gatos da mesma casa — exatamente o tipo de estressor que Cameron et al. (2004, N92) associaram à FIC. Atenção: as doses farmacológicas citadas são de 1988 (diazepam oral em gatos posteriormente associado a risco de necrose hepática idiossincrática na literatura mais recente — não usar como referência terapêutica atual).",
-        "comoUsar": "Núcleo: 2 (comportamento social felino — fonte periférica/contextual). Seção: apoio contextual sobre estressores sociais e conflito inter-felino em lares multigatos. Argumento que sustenta: mudanças olfativas e eventos hospitalares podem romper o equilíbrio social entre gatos coabitantes e gerar conflito persistente.",
-        "arquivo": "PDF/Síndrome CIF/N99_McKeown_1988_Aggression_feline_housemates.pdf",
-        "referencia": "MCKEOWN, Donal B.; LUESCHER, U. Andreas; MACHUM, Mary A. Aggression in Feline Housemates: A Case Study. Canadian Veterinary Journal, v. 29, p. 742-744, set. 1988. DOI: NÃO CONFIRMADO.",
-        "status": "fichamento concluido",
-        "ano": "1988",
-        "titulo": "Aggression in Feline Housemates: A Case Study",
-        "nucleo": "Núcleo 2"
-    },
-    {
         "fase": "Ler com cautela",
         "fichamento": "N94 — Fichamento — Síndrome de Pandora revisão de literatura.md",
         "cautelas": "Nenhuma limitação metodológica da própria revisão é discutida; os autores apontam apenas limitações da literatura clínica revisada (escassez de ensaios clínicos controlados com amostras maiores) (p. 11).",
@@ -2853,23 +2802,6 @@ window.DADOS_INVENTARIO = [
         "status": "fichamento concluido",
         "ano": "2025",
         "titulo": "MS-UMamba: An Improved Vision Mamba Unet for Fetal Abdominal Medical Image Segmentation",
-        "nucleo": "Núcleo 2"
-    },
-    {
-        "fase": "Artigo 3 — Qualificação",
-        "fichamento": "N123 — Fichamento — EchoFAM Frequency Prior SAM2 Echo.md",
-        "cautelas": "Dependência de sequências de vídeo completas para a pré-computação das características no domínio da frequência (full video sequences for frequency feature precomputation), o que limita a aplicabilidade do método em cenários estritos de quadro único (strict single-frame scenarios) (p. 8). Na seleção experimental (p. 5), os autores restringem a avaliação aos casos com anotações densas em todos os quadros (label annotations for all frames), e o conjunto cross-domain CardiacUDC conta com apenas 10 casos (p. 5). Não há outra seção dedicada a limitações no texto lido.",
-        "codigo": "N123",
-        "grupo": "Física de US / Despeckling / Priors — processamento/segmentação ultrassonográfica (Artigo 3 / Qualificação)",
-        "tipoEstudo": "Estudo metodológico e experimental em aprendizado profundo (adaptação de modelo de fundação SAM2 com priors no domínio da frequência para segmentação de vídeo ecocardiográfico)",
-        "procedencia": "🟡 parcialmente confirmada — título, páginas e identificador conferidos automaticamente na p. 1 do PDF; autoria completa e referência ABNT final a confirmar no fichamento.",
-        "porQueLer": "Aplicabilidade ao Projeto 3 / Qualificação (\"Aprendizado profundo multimodal aplicado ao diagnóstico da Síndrome de Pandora em gatos\", Computers in Biology and Medicine, etapa de processamento de US da bexiga e adrenais): 1. Diagnóstico de falha transferível para US veterinária: O conceito de prompt-invariant collapse (p. 2–3) explica de forma precisa por que modelos de fundação visuais (SAM/SAM2/MedSAM) não devem ser aplicados em modo zero-shot puro às imagens de ultrassonografia da bexiga e das adrenais felinas: o ruído speckle e as fronteiras tênues (especialmente em glândulas adrenais bilaterais milimétricas ou parede vesical) fazem com que a borda do setor acústico domine o espaço de embeddings. 2. Barreira de aplicabilidade direta (vídeo periódico vs. imagem estática): O prior físico do EchoFAM apoia-se em FFT temporal ao longo de cine-loops completos explorando o ciclo periódico sistólico-diastólico do coração. No fluxo clínico retrospectivo de ultrassonografia abdominal em gatos (bexiga urinária e adrenais), grande parte do acervo costuma consistir em quadros 2D estáticos (single-frame) e estruturas sem periodicidade pulsátil própria de alta amplitude — limitação explicitamente reconhecida pelos autores para cenários de quadro único (p. 8). Logo, a transferência direta do bloco temporal (FFT temporal + MATG) só faria sentido se o protocolo de aquisição passar a registrar vídeos em cine-loop (capturando, por exemplo, deslocamento respiratório ou fluxo/pulsatilidade adjacente), não sendo aplicável a imagens estáticas isoladas. 3. Estratégia arquitetural aproveitável: A ideia de manter o backbone de um modelo de fundação congelado e acoplar um adaptador residual leve (cerca de 1% de parâmetros treináveis com inicialização próxima da identidade) é altamente atraente para o Artigo 3, pois mitiga overfitting em conjuntos veterinários reduzidos e cabe com folga na GPU local (RTX 5060 Ti 16 GB). Para imagens estáticas de bexiga e adrenais, o equivalente conceitual seria substituir a FFT temporal por priors no domínio da frequência espacial 2D (ou decomposição wavelet/espectral para separar estrutura anatômica de speckle), mantendo a lógica de adaptação parameter-efficient e validação cross-device.",
-        "comoUsar": "Núcleo: Núcleo 2 (agrupamento proposto — ambiente, comportamento e tecnologia; eixo de visão computacional aplicada à ultrassonografia). Seção: Artigo 3 / Qualificação (Computers in Biology and Medicine) — Revisão e fundamentação metodológica da etapa de segmentação/pré-processamento ultrassonográfico da bexiga e das adrenais (discussão sobre adaptação de modelos de fundação em US, prompt-invariant collapse sob ruído speckle, eficiência paramétrica e limites de priors temporais). Argumento que sustenta: Modelos de fundação como SAM2 e MedSAM sofrem colapso severo em ultrassonografia zero-shot devido ao ruído speckle e à dominância geométrica do setor acústico no espaço de embeddings, exigindo adaptação específica do domínio; embora adaptadores leves com backbone congelado (~1% de parâmetros adicionais) e priors em frequência aumentem substancialmente a generalização entre equipamentos, abordagens baseadas em periodicidade temporal (como o EchoFAM) pressupõem sequências de vídeo com movimento cíclico e não se aplicam diretamente a exames ultrassonográficos estáticos de quadro único.",
-        "arquivo": "PDF/Artigo 3 US/ASMUS_005.pdf",
-        "referencia": "LI, Qingya; WU, Miao; ZHANG, Yu; ZOU, Chuanqi; LI, Lei. EchoFAM: Frequency Prior-Driven Adaptation of SAM2 for Echocardiography Video Segmentation. [Veículo de publicação: NÃO CONFIRMADO], [ano: NÃO CONFIRMADO]. DOI: NÃO CONFIRMADO.",
-        "status": "fichamento concluido",
-        "ano": "NÃO CONFIRMADO",
-        "titulo": "EchoFAM: Frequency Prior-Driven Adaptation of SAM2 for Echocardiography Video Segmentation",
         "nucleo": "Núcleo 2"
     },
     {
