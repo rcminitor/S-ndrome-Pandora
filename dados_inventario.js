@@ -5186,8 +5186,8 @@ window.DADOS_INVENTARIO = [
     },
     {
         "fase": "Ler primeiro",
-        "fichamento": "",
-        "cautelas": "O artigo usa só percentuais e qui-quadrado: não calcula Odds Ratio nem faz regressão logística. O desfecho é o problema de eliminação, e não a cistite idiopática ou a Síndrome de Pandora. Controles coletados em 1993, em outra cidade, por formulário preenchido pelo tutor (p. 131 e 135), com idade média maior (7 anos e 6 meses × 4 anos e 2 meses, p. 131). A triagem médica exigida foi a urinálise (p. 132). Valores divergentes no próprio artigo: cobrir urina e fezes nos casos aparece como 37% (Tabelas 1 e 2), 39% (p. 133) e 38% (p. 135); mudanças na casa nos controles aparecem como 50% (p. 132) e 16% sem contar viagens (p. 135). Citar de forma qualitativa até a conferência. As porcentagens permitem montar tabelas 2 × 2 brutas, mas um Odds Ratio tirado delas seria cálculo nosso, sem ajuste por idade ou outra variável, e não um resultado de Horwitz.",
+        "fichamento": "N260 — Fichamento — Factors in feline elimination behavior problems.md",
+        "cautelas": "O artigo usa só percentuais e qui-quadrado: não calcula Odds Ratio nem faz regressão logística. O desfecho é o problema de eliminação, e não a cistite idiopática ou a Síndrome de Pandora. Controles coletados em 1993, em outra cidade, por formulário preenchido pelo tutor (p. 131 e 135), com idade média maior (7 anos e 6 meses × 4 anos e 2 meses, p. 131). A triagem médica exigida foi a urinálise (p. 132). Valores divergentes no próprio artigo: os casos que borrifam e os que urinam e defecam fora aparecem como 20 e 28 (p. 131) e como 24 e 24 (p. 133); cobrir urina e fezes nos casos aparece como 37% (Tabelas 1 e 2), 39% (p. 133) e 38% (p. 135); mudanças na casa nos controles aparecem como 50% (p. 132) e 16% sem contar viagens (p. 135). Citar de forma qualitativa até a conferência. As porcentagens permitem montar tabelas 2 × 2 brutas, mas um Odds Ratio tirado delas seria cálculo nosso, sem ajuste por idade ou outra variável, e não um resultado de Horwitz.",
         "codigo": "N260",
         "grupo": "Fatores comportamentais, ambientais e urinários associados a problemas de eliminação em gatos",
         "tipoEstudo": "Estudo retrospectivo comparativo: 100 gatos com problemas de eliminação e 44 sem histórico persistente; percentuais e qui-quadrado",
@@ -5196,7 +5196,7 @@ window.DADOS_INVENTARIO = [
         "comoUsar": "Apoio à seleção de variáveis para a futura regressão logística e o cálculo de Odds Ratio (proposta da IA). Comportamentais: cobrir ou não urina e fezes, borrifar, tipo de eliminação fora da caixa. Ambientais: areia (odor e tipo), caixa coberta, frequência de limpeza, número de gatos e de caixas, mudanças na casa. Urinária: histórico de FUS/DTUIF. Idade e sexo aparecem como descrição dos grupos.",
         "arquivo": "PDF/A_classificar/horwitz1997.pdf",
         "referencia": "HORWITZ, Debra F. Behavioral and environmental factors associated with elimination behavior problems in cats: a retrospective study. Applied Animal Behaviour Science, v. 52, n. 1-2, p. 129-137, 1997. DOI: 10.1016/S0168-1591(96)01073-8.",
-        "status": "arquivo obtido",
+        "status": "fichamento concluido",
         "ano": "1997",
         "titulo": "Behavioral and environmental factors associated with elimination behavior problems in cats: a retrospective study",
         "nucleo": "Núcleo 2"
