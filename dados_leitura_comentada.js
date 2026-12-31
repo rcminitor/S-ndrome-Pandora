@@ -1,6 +1,6 @@
 // Gerado pelo Painel de Estudo (painel_local/leitura_comentada.py) a partir de Leitura\Leitura comentada IA\ do cofre.
 window.DADOS_LEITURA_COMENTADA = {
- "atualizado": "2026-12-30T20:28",
+ "atualizado": "2026-12-30T22:51",
  "total_acervo": 304,
  "secoes": [
   "Introdução",
