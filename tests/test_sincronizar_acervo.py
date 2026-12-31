@@ -156,6 +156,36 @@ class SincronizarAcervoTeste(unittest.TestCase):
         self.assertEqual(["1"], [str(item["codigo"]) for item in resultado])
         self.assertEqual("Fonte A", resultado[0]["titulo"])
 
+    def test_remove_cabecalho_callout_obsidian_dos_resumos(self):
+        pdf_a = "PDF/Síndrome CIF/a.pdf"
+        (self.cofre / "Fichamentos" / "1 — Fichamento — Fonte A.md").write_text(
+            """---
+codigo: "1"
+---
+# Fichamento — Fonte A
+
+## 8. Minha leitura
+
+> [!note] Interpretação da IA — não está no artigo
+> Este é o texto útil com *itálico* e `codigo_inline` para o card (2 * 3 = 6).
+""",
+            encoding="utf-8",
+        )
+        inventario = [{
+            "codigo": "1", "titulo": "Fonte A", "arquivo": pdf_a,
+            "status": "arquivo obtido", "fichamento": "",
+            "porQueLer": "NÃO CONFIRMADO",
+        }]
+        self._gravar("dados_inventario.js", _js("DADOS_INVENTARIO", inventario))
+
+        self.assertEqual(0, sincronizar(self.cofre, self.painel, escrever=True))
+        item = ler_json_js(self.painel / "dados_inventario.js", "DADOS_INVENTARIO")[0]
+        self.assertNotIn("[!note]", item["porQueLer"])
+        self.assertEqual(
+            "Este é o texto útil com itálico e codigo_inline para o card (2 * 3 = 6).",
+            item["porQueLer"],
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -52,11 +52,16 @@ def _limpar_markdown(texto: str) -> str:
     linhas = []
     for linha in texto.splitlines():
         linha = re.sub(r"^\s*>\s?", "", linha)
+        if re.match(r"^\s*\[![a-zA-Z0-9_-]+\]", linha):
+            continue
         linha = re.sub(r"^\s*[-*]\s+", "", linha)
         linha = re.sub(r"\[\[([^\]|]+)\|([^\]]+)\]\]", r"\2", linha)
         linha = re.sub(r"\[\[([^\]]+)\]\]", r"\1", linha)
-        linha = linha.replace("**", "").replace("__", "").strip()
-        if linha and not linha.startswith("<!--"):
+        linha = linha.replace("**", "").replace("__", "")
+        linha = re.sub(r"`([^`]+)`", r"\1", linha)
+        linha = re.sub(r"(?<!\*)\*(?!\s)([^*\n]+?)(?<!\s)\*(?!\*)", r"\1", linha)
+        linha = linha.strip()
+        if linha and not linha.startswith("<!--") and not re.fullmatch(r"-{3,}", linha):
             linhas.append(linha)
     return " ".join(linhas)
 

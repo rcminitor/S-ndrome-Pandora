@@ -98,8 +98,24 @@ function getMergedData() {
     const hasUnexpectedFileEdit = Object.prototype.hasOwnProperty.call(edit, 'arquivo');
 
     if (hasInvalidStatus || hasUnexpectedFileEdit) return item;
-    return { ...item, ...edit };
+    const merged = { ...item, ...edit };
+    for (const field of ['porQueLer', 'comoUsar', 'cautelas', 'referencia']) {
+      if (typeof merged[field] === 'string' && merged[field]) {
+        merged[field] = sanitizeResumoTexto(merged[field]);
+      }
+    }
+    return merged;
   });
+}
+
+function sanitizeResumoTexto(value) {
+  if (typeof value !== 'string' || !value) return value;
+  return value
+    .replace(/\[![a-zA-Z0-9_-]+\]\s*(?:Interpretação\s+(?:minha|da IA)\s*[—–-]\s*não está no (?:artigo|documento)\s*)?/gi, '')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/(^|[^*])\*(?!\s)([^*\n]+?)(?<!\s)\*(?!\*)/g, '$1$2')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
 }
 
 function normalizeForMatch(value) {
