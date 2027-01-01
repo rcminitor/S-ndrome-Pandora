@@ -23,16 +23,31 @@
     return { eventos, sobra };
   }
 
+  const sobre = (artigo) => {
+    const quem = [artigo.autor, artigo.ano].filter(Boolean).join(', ');
+    return `Estou estudando só este artigo: “${artigo.titulo}”${quem ? ` (${quem})` : ''}. `;
+  };
+
   // O que vai ao Tutor em cada modo; null quando ainda não há o que mandar.
   function pedido(modo, artigo, anotacao, rascunho) {
     if (modo === 'escrever') return rascunho.trim() ? { modo: 'revisao', rascunho: rascunho.trim() } : null;
     if (!artigo) return null;
-    const quem = [artigo.autor, artigo.ano].filter(Boolean).join(', ');
     return {
       modo: 'banca',
-      rascunho: `Estou estudando só este artigo: “${artigo.titulo}”${quem ? ` (${quem})` : ''}. `
+      rascunho: sobre(artigo)
         + 'Faça perguntas sobre ele, uma de cada vez, e espere a minha resposta.'
         + (anotacao.trim() ? `\n\nO que anotei, com as minhas palavras:\n${anotacao.trim()}` : ''),
+    };
+  }
+
+  // SOS "Li e não guardei": as perguntas da IA vão como orientação anterior, e a resposta dele é contestada.
+  function contestacao(artigo, perguntas, resposta) {
+    return {
+      modo: 'banca',
+      rascunho: sobre(artigo) + 'Li e não guardei. Conteste a minha resposta: diga o que o artigo não sustenta, '
+        + 'em que página eu confiro cada ponto, e termine com uma pergunta mais difícil.',
+      historico_tutor: perguntas,
+      resposta_aluno: resposta,
     };
   }
   // --- fim das regras ---------------------------------------------------------------------------
@@ -197,6 +212,15 @@
     const corpo = pedido(modo, window.pandoraFoco?.artigo(), $('ajComentEstudo')?.value || '', texto.value);
     if (!corpo) { avisar(modo === 'escrever' ? 'Escreva o parágrafo no passo 2 primeiro.' : 'Escolha um artigo primeiro.'); return; }
     perguntar(corpo);
+  };
+  window.pandoraContestar = (perguntas, resposta) => {       // leitura_comentada.js
+    const artigo = window.pandoraFoco?.artigo();
+    if (!artigo) return;
+    if (ocupado) { avisar('O Tutor ainda está respondendo. Espere terminar.'); return; }
+    window.pandoraEstudoModo('ler');
+    $('secTutor').open = true;
+    $('secTutor').scrollIntoView({ block: 'start' });
+    perguntar(contestacao(artigo, perguntas, resposta));
   };
   $('tutorResponder').onsubmit = (e) => {
     e.preventDefault();

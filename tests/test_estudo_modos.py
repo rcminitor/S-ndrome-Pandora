@@ -24,6 +24,9 @@ def test_regras_do_tutor_na_tela():
     const p = pedido('ler', { titulo: 'T', autor: 'Silva', ano: 2020 }, 'minha nota', 'rascunho que não vai');
     assert.equal(p.modo, 'banca');
     assert.ok(p.rascunho.includes('minha nota') && !p.rascunho.includes('rascunho que não vai'));
+    const c = contestacao({ titulo: 'T', autor: 'Silva', ano: 2020 }, '1. Que dado sustenta isso?', 'Acho que é a tabela 1.');
+    assert.ok(c.modo === 'banca' && c.rascunho.includes('“T” (Silva, 2020)') && c.rascunho.includes('Conteste'));
+    assert.deepEqual([c.historico_tutor, c.resposta_aluno], ['1. Que dado sustenta isso?', 'Acho que é a tabela 1.']);
     """
     r = subprocess.run(["node", "-e", roteiro], capture_output=True, text=True, encoding="utf-8")
     assert r.returncode == 0, r.stderr
