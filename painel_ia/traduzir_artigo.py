@@ -842,8 +842,17 @@ def carregar_cache(cache_f: Path, blocos: list[dict]) -> dict:
             return {}
         for k, c in cache.items():
             c["h"] = _hash(blocos[int(k)]["o"])
-    return {k: c for k, c in cache.items()
-            if int(k) < len(blocos) and c.get("h") == _hash(blocos[int(k)]["o"])}
+    validos = {k: c for k, c in cache.items()
+               if int(k) < len(blocos) and c.get("h") == _hash(blocos[int(k)]["o"])}
+    # Regra mais nova separa "Acknowledgements References Autor..." em dois blocos. Se o bloco junto
+    # tinha ficado no original, os dois pedaços continuam no original.
+    for i, (a, b) in enumerate(zip(blocos, blocos[1:])):
+        c = cache.get(str(i), {})
+        if (str(i) not in validos and b.get("refs") and c.get("origem") == "original"
+                and c["t"].split() == a["o"].split() + b["o"].split()):
+            for j, parte in ((i, a), (i + 1, b)):
+                validos[str(j)] = {"t": parte["o"], "alertas": [], "origem": "original", "h": _hash(parte["o"])}
+    return validos
 
 
 def traduzir_blocos(stem: str, blocos: list[dict]) -> dict:
@@ -1006,7 +1015,11 @@ def tex_tabela(linhas: list[str], pasta: Path) -> str:
 
 def md_para_tex(blocos_md: list[str], titulo: str, pasta: Path) -> str:
     corpo = []
-    for b in blocos_md:
+    # Bloco revisado à mão pode trazer várias partes (títulos, parágrafos, tabela); cada uma é
+    # montada separada, senão viram um parágrafo só, com "##" literais e tabelas desfeitas.
+    partes = [p.strip("\n") for b in blocos_md
+              for p in re.split(r"\n[ \t]*\n|^(#{1,6}[ \t]+.*)$", b, flags=re.M) if p and p.strip()]
+    for b in partes:
         linhas = b.splitlines()
         if all(l.lstrip().startswith("|") for l in linhas) and len(linhas) >= 2:
             corpo.append(tex_tabela(linhas, pasta))

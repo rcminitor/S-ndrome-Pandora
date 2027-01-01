@@ -146,6 +146,18 @@ def test_cache_antigo_sem_hash_so_vale_se_alinhado(tmp_path):
     assert ta.carregar_cache(f, deslocados) == {}
 
 
+def test_cache_de_bloco_junto_no_original_vale_para_os_dois_pedacos(tmp_path):
+    a = {"o": "Acknowledgements", "traduzir": True, "refs": False}
+    b = {"o": "References Birder, L.A., 2005.", "traduzir": False, "refs": True}
+    junto = "Acknowledgements References Birder, L.A., 2005."
+    f = tmp_path / "blocos.json"
+    entrada = {"t": junto, "origem": "original", "h": ta._hash(junto)}
+    f.write_text(json.dumps({"0": entrada}), encoding="utf-8")
+    assert [c["t"] for c in ta.carregar_cache(f, [a, b]).values()] == [a["o"], b["o"]]
+    f.write_text(json.dumps({"0": {**entrada, "origem": "gpu"}}), encoding="utf-8")
+    assert ta.carregar_cache(f, [a, b]) == {}
+
+
 def test_rotulo_reference_nao_abre_lista_de_referencias():
     texto = "Cats with cystitis were followed. " * 15
     for rotulo in ("Reference-Target Sequence", "## Reference Point"):
@@ -334,6 +346,15 @@ def test_md_para_tex_quebra_linha_gigante(tmp_path):
     longo = "palavra " * 1000
     tex = ta.md_para_tex([longo], "titulo", tmp_path)
     assert max(len(l) for l in tex.splitlines()) <= 1600
+
+
+def test_md_para_tex_separa_partes_de_bloco_revisado(tmp_path):
+    bloco = "## Resumo\nPrimeiro parágrafo.\n\nSegundo parágrafo.\n\n| A | B |\n|---|---|\n| 1 | 2 |\n\nNota.\n"
+    tex = ta.md_para_tex([bloco, "<!-- sobra -->"], "titulo", tmp_path)
+    assert r"\section*{Resumo}" in tex
+    assert r"\#" not in tex and "sobra" not in tex
+    assert r"\begin{tabularx}" in tex
+    assert "Primeiro parágrafo.\n\nSegundo parágrafo." in tex
 
 
 def test_pedacos_quebra_tabela_gigante_por_linhas_e_limita_num_predict():
