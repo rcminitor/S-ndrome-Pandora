@@ -1,5 +1,5 @@
 /* Aba Estudo: os modos Ler e Escrever, o rascunho dele e o Tutor respondendo nesta mesma tela.
-   Regra de aprendizado: primeiro ele, depois a IA. Nada aqui escreve texto da qualificação, da tese ou dos artigos.
+   Todo bloco de estudo fecha com escrita: a IA dá o roteiro, ele escreve, o Tutor orienta e pergunta. Nada aqui escreve texto da qualificação, da tese ou dos artigos.
    O rascunho fica neste navegador; só vai ao Tutor do computador dele quando ele clica. */
 (function () {
   'use strict';
@@ -29,8 +29,13 @@
   };
 
   // O que vai ao Tutor em cada modo; null quando ainda não há o que mandar.
-  function pedido(modo, artigo, anotacao, rascunho) {
-    if (modo === 'escrever') return rascunho.trim() ? { modo: 'revisao', rascunho: rascunho.trim() } : null;
+  function pedido(modo, artigo, anotacao, bloco) {
+    if (modo === 'escrever') {
+      const rascunho = bloco.texto.trim();
+      if (!rascunho) return null;
+      // Na primeira vez o Tutor compara com o roteiro. Depois, a sessão dele já sabe o que foi dito e o que mudou.
+      return bloco.sessao ? { modo: 'revisao', rascunho, sessao_id: bloco.sessao } : { modo: 'revisao', rascunho, historico_tutor: bloco.roteiro };
+    }
     if (!artigo) return null;
     return {
       modo: 'banca',
@@ -38,6 +43,22 @@
         + 'Faça perguntas sobre ele, uma de cada vez, e espere a minha resposta.'
         + (anotacao.trim() ? `\n\nO que anotei, com as minhas palavras:\n${anotacao.trim()}` : ''),
     };
+  }
+
+  function pedidoRoteiro(tema, pergunta, evidencias) {
+    return {
+      modo: 'roteiro',
+      rascunho: `Bloco de estudo “${tema}”, que fecha com um parágrafo só. Pergunta que o parágrafo responde: ${pergunta.trim()}\n\n`
+        + (evidencias.length ? `Evidências que guardei, com a página que vi no PDF:\n\n${evidencias.join('\n\n')}` : 'Ainda não guardei evidência para este parágrafo.'),
+    };
+  }
+
+  // O bloco só fecha com escrita. Devolve o que ainda falta; vazio quando já pode fechar.
+  function faltaNoBloco(bloco) {
+    if (!bloco.tema) return 'escolher o bloco de estudo, no passo 1';
+    if (!bloco.roteiro) return 'o roteiro, no passo 1';
+    if (!bloco.texto.trim()) return 'o seu texto, no passo 2';
+    return bloco.devolutiva ? '' : 'pedir orientações ao Tutor, neste passo';
   }
 
   // SOS "Li e não guardei": as perguntas da IA vão como orientação anterior, e a resposta dele é contestada.
@@ -55,6 +76,8 @@
   const TUTOR = 'http://127.0.0.1:8000';
   const CHAVE_MODO = 'pandora_estudo_modo';
   const CHAVE_RASCUNHO = 'pandora_escrita_rascunho_v1';
+  const BLOCO_VAZIO = { tema: '', pergunta: '', texto: '', roteiro: '', devolutiva: '', sessao: null, fechado: '' };
+  const MAX_EVIDENCIAS = 5;
   const $ = (id) => document.getElementById(id);
   const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const avisar = (msg) => window.pandoraToast?.(msg);
@@ -64,6 +87,7 @@
   let modo = ler(CHAVE_MODO) === 'escrever' ? 'escrever' : 'ler';
   const conversas = { ler: null, escrever: null };     // uma conversa por modo: { sessao, pedido, html }
   let ocupado = false;
+  const ESPERE = 'O Tutor ainda está respondendo. Espere terminar.';
 
   // --- modos ------------------------------------------------------------------------------------
   function mudarModo(novo) {
@@ -78,8 +102,8 @@
       b.classList.toggle('active', ativo);
       b.setAttribute('aria-pressed', String(ativo));
     });
-    $('tutorTitulo').textContent = modo === 'ler' ? 'Extra: o Tutor me pergunta sobre o artigo' : '4. Conferir com o Tutor';
-    $('tutorPedir').textContent = modo === 'ler' ? 'Pedir perguntas' : 'Conferir meu texto';
+    $('tutorTitulo').textContent = modo === 'ler' ? 'Extra: o Tutor me pergunta sobre o artigo' : '4. Melhorar com o Tutor e fechar o bloco';
+    $('tutorPedir').textContent = modo === 'ler' ? 'Pedir perguntas' : 'Pedir orientações';
     mostrarConversa();
     if (modo === 'escrever') carregarPlano();
   }
@@ -104,28 +128,95 @@
   }
   window.pandoraEscrita.montar($('evidenciasEscrita'), '', '', true);
 
-  // --- rascunho ---------------------------------------------------------------------------------
+  // --- o bloco: pergunta, roteiro, texto dele e devolutiva ---------------------------------------
   const pergunta = $('escPergunta'), texto = $('escTexto');
-  try {
-    const salvo = JSON.parse(ler(CHAVE_RASCUNHO)) || {};
-    pergunta.value = salvo.pergunta || '';
-    texto.value = salvo.texto || '';
-  } catch (e) { /* rascunho ilegível: começa vazio */ }
-  const salvarRascunho = () => gravar(CHAVE_RASCUNHO, JSON.stringify({ pergunta: pergunta.value, texto: texto.value }));
-  pergunta.oninput = salvarRascunho;
-  texto.oninput = salvarRascunho;
+  const bloco = { ...BLOCO_VAZIO };
+  try { Object.assign(bloco, JSON.parse(ler(CHAVE_RASCUNHO))); } catch (e) { /* rascunho ilegível: começa vazio */ }
+
+  function guardar(mudou) {
+    Object.assign(bloco, mudou);
+    gravar(CHAVE_RASCUNHO, JSON.stringify(bloco));
+    mostrarSituacao();
+  }
+  function mostrarSituacao() {
+    const falta = faltaNoBloco(bloco);
+    $('escSituacao').textContent = bloco.fechado ? `✓ Bloco fechado em ${bloco.fechado}. Copie o texto do passo 2 para Notas/Tese antes de começar outro.`
+      : falta ? `Para fechar o bloco, falta ${falta}.`
+      : 'Use as orientações para melhorar o texto no passo 2. Depois, feche o bloco.';
+    $('escFechar').disabled = Boolean(falta || bloco.fechado);
+  }
+  const temas = () => window.pandoraFoco?.blocos() || [];
+  const tema = () => temas().find((t) => t.id === bloco.tema);
+  // Enquanto ele não começa a escrever, o bloco é o do artigo que ele está estudando.
+  function seguirArtigo() {
+    if (!bloco.pergunta && !bloco.texto && !bloco.roteiro) bloco.tema = window.pandoraFoco?.blocoDe(window.pandoraFoco.artigo())?.id || '';
+    $('escBloco').value = bloco.tema;
+    window.pandoraEscrita.limitar($('evidenciasEscrita'), tema()?.codigos || []);
+    mostrarSituacao();
+  }
+  $('escBloco').innerHTML = '<option value="">Escolha o bloco</option>' + temas().map((t) => `<option value="${esc(t.id)}">${esc(t.nome)}</option>`).join('');
+  $('escBloco').onchange = (e) => {
+    guardar({ tema: e.target.value });
+    window.pandoraEscrita.limitar($('evidenciasEscrita'), tema()?.codigos || []);
+  };
+  function mostrarBloco() {
+    pergunta.value = bloco.pergunta;
+    texto.value = bloco.texto;
+    $('escRoteiroCaixa').hidden = !bloco.roteiro;
+    $('escRoteiro').innerHTML = bloco.roteiro && formatar(bloco.roteiro);
+    conversas.escrever = bloco.devolutiva ? { sessao: bloco.sessao, pedido: null, html: formatar(bloco.devolutiva) } : null;
+    seguirArtigo();
+  }
+  pergunta.oninput = () => guardar({ pergunta: pergunta.value });
+  texto.oninput = () => guardar({ texto: texto.value });
+
+  $('escRoteiroPedir').onclick = async () => {
+    if (ocupado) { avisar(ESPERE); return; }
+    if (!tema()) { avisar('Escolha o bloco de estudo.'); $('escBloco').focus(); return; }
+    if (!bloco.pergunta.trim()) { avisar('Escreva primeiro a pergunta do parágrafo.'); pergunta.focus(); return; }
+    const evidencias = window.pandoraEscrita.visiveis($('evidenciasEscrita'));
+    if (evidencias.length > MAX_EVIDENCIAS) {
+      $('escEvidencias').open = true;
+      avisar(`Há ${evidencias.length} evidências na lista. Filtre até ficar com ${MAX_EVIDENCIAS} ou menos.`);
+      return;
+    }
+    $('escRoteiroCaixa').hidden = false;
+    $('escRoteiroCaixa').open = $('secRascunho').open = true;
+    $('secPergunta').open = false;                          // escrever com as evidências fechadas
+    $('secRascunho').scrollIntoView({ block: 'start' });
+    const r = await consultar(pedidoRoteiro(tema().nome, bloco.pergunta, evidencias), 'O Tutor está montando o roteiro…', (html) => { $('escRoteiro').innerHTML = html; });
+    if (r.valeu) guardar({ roteiro: r.texto });
+  };
   $('escCopiar').onclick = async () => {
     if (!texto.value.trim()) { avisar('O parágrafo ainda está vazio.'); return; }
     try { await navigator.clipboard.writeText(texto.value); avisar('Copiado. Cole em Notas/Tese, no cofre.'); }
     catch (e) { avisar('Não foi possível copiar automaticamente.'); }
   };
+  $('escFechar').onclick = () => {
+    const agora = new Date();
+    guardar({ fechado: agora.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) });
+    window.pandoraFoco.fecharBloco(bloco.tema, agora.toLocaleDateString('pt-BR'));
+    avisar('Bloco fechado. Ele aparece marcado em “O que ler”.');
+  };
   $('escNovo').onclick = () => {
-    if ((pergunta.value || texto.value) && !confirm('Limpar a pergunta e o parágrafo? Copie antes o que quiser guardar.')) return;
-    pergunta.value = '';
-    texto.value = '';
-    salvarRascunho();
-    conversas.escrever = null;
+    if (ocupado) { avisar(ESPERE); return; }
+    const aviso = bloco.fechado ? 'Limpar o bloco fechado? Copie antes o texto do passo 2.'
+      : `Este bloco ainda não fechou: falta ${faltaNoBloco(bloco) || 'clicar em Fechar o bloco'}. Descartar mesmo assim? Copie antes o que quiser guardar.`;
+    if ((bloco.pergunta || bloco.texto || bloco.roteiro) && !confirm(aviso)) return;
+    guardar(BLOCO_VAZIO);
+    mostrarBloco();
     mostrarConversa();
+    abrirBloco();
+  };
+  function abrirBloco() {
+    $('secPergunta').open = true;
+    $('secPergunta').scrollIntoView({ block: 'start' });
+  }
+  $('escDaLeitura').onclick = () => {
+    const daLeitura = window.pandoraFoco?.blocoDe(window.pandoraFoco.artigo());
+    mudarModo('escrever');
+    abrirBloco();
+    if (daLeitura && bloco.tema !== daLeitura.id) avisar(`Você ainda está no bloco “${tema()?.nome || 'sem nome'}”. Comece outro para escrever sobre esta leitura.`);
   };
 
   // As perguntas do capítulo da vez vêm do Plano mestre, pelo Tutor ligado.
@@ -146,7 +237,7 @@
   }
   $('escPlano').onclick = (e) => {
     const b = e.target.closest('[data-esc-pergunta]');
-    if (b) { pergunta.value = b.dataset.escPergunta; salvarRascunho(); }
+    if (b) { pergunta.value = b.dataset.escPergunta; guardar({ pergunta: pergunta.value }); }
   };
 
   // --- Tutor nesta tela -------------------------------------------------------------------------
@@ -168,23 +259,21 @@
     $('tutorResponder').hidden = !(c && c.sessao);
   }
 
-  async function perguntar(corpo) {
-    if (ocupado) return;
-    const daqui = modo;                                     // ele pode trocar de modo enquanto espera
-    const conversa = { sessao: corpo.sessao_id || null, pedido: { modo: corpo.modo, rascunho: corpo.rascunho }, html: '' };
-    conversas[daqui] = conversa;
-    const pintar = (html) => { conversa.html = html; if (modo === daqui && conversas[daqui] === conversa) saida.innerHTML = html; };
+  // Manda o pedido ao Tutor e pinta a resposta enquanto ela chega. `valeu`: veio inteira e não foi recusa.
+  async function consultar(corpo, espera, pintar) {
+    const botoes = ['tutorPedir', 'tutorEnviar', 'escRoteiroPedir'].map($);
+    const r = { texto: '', sessao: corpo.sessao_id || null, valeu: false };
+    const falhou = (motivo) => pintar(`<p role="alert">${r.texto ? 'Resposta incompleta. ' : ''}${esc(motivo)}</p>${r.texto ? formatar(r.texto) : ''}`);
+    let fim = false;
     ocupado = true;
-    $('tutorPedir').disabled = $('tutorEnviar').disabled = true;
-    pintar('<p class="pn-muted">O Tutor está lendo…</p>');
-    let acumulado = '', fim = false;
-    const falhou = (motivo) => pintar(`<p role="alert">${acumulado ? 'Resposta incompleta. ' : ''}${esc(motivo)}</p>${acumulado ? formatar(acumulado) : ''}`);
+    botoes.forEach((b) => { b.disabled = true; });
+    pintar(`<p class="pn-muted">${esc(espera)}</p>`);
     try {
-      const r = await fetch(TUTOR + '/tese/pre-banca/stream', {
+      const resposta = await fetch(TUTOR + '/tese/pre-banca/stream', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo), targetAddressSpace: 'loopback',
       });
-      if (!r.ok) { falhou((await r.json().catch(() => ({}))).detail || `O Tutor recusou o pedido (${r.status}).`); return; }
-      const leitor = r.body.getReader(), dec = new TextDecoder();
+      if (!resposta.ok) { falhou((await resposta.json().catch(() => ({}))).detail || `O Tutor recusou o pedido (${resposta.status}).`); return r; }
+      const leitor = resposta.body.getReader(), dec = new TextDecoder();
       let buffer = '';
       while (!fim) {
         const { value, done } = await leitor.read();
@@ -192,31 +281,49 @@
         const lido = lerEventos(buffer + dec.decode(value, { stream: true }));
         buffer = lido.sobra;
         for (const ev of lido.eventos) {
-          if (ev.dados.sessao_id) conversa.sessao = ev.dados.sessao_id;
-          if (ev.nome === 'chunk') { acumulado += ev.dados.texto || ''; pintar(`<div style="white-space:pre-wrap">${esc(acumulado)}</div>`); }
-          else if (ev.nome === 'done') { fim = true; acumulado = ev.dados.avaliacao || acumulado; pintar(avisosHtml(ev.dados.avisos) + formatar(acumulado)); }
-          else if (ev.nome === 'error') { fim = true; falhou(ev.dados.detail || 'O Tutor falhou no meio da resposta.'); }
+          if (ev.dados.sessao_id) r.sessao = ev.dados.sessao_id;
+          if (ev.nome === 'chunk') { r.texto += ev.dados.texto || ''; pintar(`<div style="white-space:pre-wrap">${esc(r.texto)}</div>`); }
+          else if (ev.nome === 'done') {
+            fim = true;
+            r.texto = ev.dados.avaliacao || r.texto;
+            r.valeu = Boolean(r.texto) && !ev.dados.recusado;
+            pintar(avisosHtml(ev.dados.avisos) + formatar(r.texto));
+          } else if (ev.nome === 'error') { fim = true; falhou(ev.dados.detail || 'O Tutor falhou no meio da resposta.'); }
         }
       }
       if (!fim) falhou('A ligação com o Tutor caiu. Peça de novo.');
     } catch (e) {
-      falhou('Não consegui falar com o Tutor. Ele só responde no computador, com o Tutor ligado (botão acima).');
+      falhou('Não consegui falar com o Tutor. Ele só responde no computador, com o Tutor ligado (botão no passo do Tutor).');
     } finally {
       ocupado = false;
-      $('tutorPedir').disabled = $('tutorEnviar').disabled = false;
-      if (modo === daqui) $('tutorResponder').hidden = !conversa.sessao;
+      botoes.forEach((b) => { b.disabled = false; });
     }
+    return r;
+  }
+
+  async function perguntar(corpo) {
+    if (ocupado) return;
+    const daqui = modo;                                     // ele pode trocar de modo enquanto espera
+    const conversa = { sessao: corpo.sessao_id || null, pedido: { modo: corpo.modo, rascunho: corpo.rascunho }, html: '' };
+    conversas[daqui] = conversa;
+    const r = await consultar(corpo, 'O Tutor está lendo…', (html) => {
+      conversa.html = html;
+      if (modo === daqui && conversas[daqui] === conversa) saida.innerHTML = html;
+    });
+    conversa.sessao = r.sessao;
+    if (daqui === 'escrever' && r.valeu) guardar({ devolutiva: r.texto, sessao: r.sessao });
+    if (modo === daqui) $('tutorResponder').hidden = !conversa.sessao;
   }
 
   $('tutorPedir').onclick = () => {
-    const corpo = pedido(modo, window.pandoraFoco?.artigo(), $('ajComentEstudo')?.value || '', texto.value);
+    const corpo = pedido(modo, window.pandoraFoco?.artigo(), $('ajComentEstudo')?.value || '', bloco);
     if (!corpo) { avisar(modo === 'escrever' ? 'Escreva o parágrafo no passo 2 primeiro.' : 'Escolha um artigo primeiro.'); return; }
     perguntar(corpo);
   };
   window.pandoraContestar = (perguntas, resposta) => {       // leitura_comentada.js
     const artigo = window.pandoraFoco?.artigo();
     if (!artigo) return;
-    if (ocupado) { avisar('O Tutor ainda está respondendo. Espere terminar.'); return; }
+    if (ocupado) { avisar(ESPERE); return; }
     window.pandoraEstudoModo('ler');
     $('secTutor').open = true;
     $('secTutor').scrollIntoView({ block: 'start' });
@@ -226,18 +333,21 @@
     e.preventDefault();
     const c = conversas[modo], resposta = $('tutorResposta').value.trim();
     if (!c || !resposta || ocupado) return;
+    // No modo Escrever vai o texto de agora: ele pode ter corrigido depois da primeira devolutiva.
+    const corpo = modo === 'escrever' ? pedido(modo, null, '', bloco) : c.pedido;
+    if (!corpo) { avisar('Escreva o parágrafo no passo 2 primeiro.'); return; }
     $('tutorResposta').value = '';
-    // No modo Escrever vai o texto de agora: ele pode ter corrigido depois da primeira conferência.
-    const atual = modo === 'escrever' ? pedido(modo, null, '', texto.value) : null;
-    perguntar({ ...(atual || c.pedido), resposta_aluno: resposta, sessao_id: c.sessao });
+    perguntar({ ...corpo, historico_tutor: '', resposta_aluno: resposta, sessao_id: c.sessao });
   };
 
   document.addEventListener('pandora:foco', () => {
     conversas.ler = null;                                   // outro artigo, outra conversa
     mostrarEvidencia();
+    seguirArtigo();
     if (modo === 'ler') mostrarConversa();
   });
   document.addEventListener('pandora:tutor-ligado', () => { if (modo === 'escrever') carregarPlano(); });
   mostrarEvidencia();
+  mostrarBloco();
   mostrarModo();
 })();

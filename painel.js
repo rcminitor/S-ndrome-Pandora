@@ -1069,13 +1069,13 @@
     const hojeK = () => 'pandora.pomo.' + diaLocal();      // a página pode ficar aberta de um dia para o outro
     const pinta = () => {
       el.textContent = String(Math.floor(resta / 60)).padStart(2, '0') + ':' + String(resta % 60).padStart(2, '0');
-      $('#pomoCiclos').textContent = +ler(hojeK(), 0) + ' bloco(s) concluído(s) hoje';
+      $('#pomoCiclos').textContent = +ler(hojeK(), 0) + ' bloco(s) de foco hoje';
     };
     const para = () => { clearInterval(timer); timer = null; $('#pomoIniciar').textContent = 'Continuar'; };
     const tick = () => {
       if (--resta > 0) return pinta();
       para();
-      if (modo === 'foco') { gravar(hojeK(), +ler(hojeK(), 0) + 1); toast('Bloco concluído. Faça uma pausa.'); }
+      if (modo === 'foco') { gravar(hojeK(), +ler(hojeK(), 0) + 1); toast('Tempo de foco encerrado. O bloco fecha quando você escrever, no modo Escrever.'); }
       else toast('Pausa encerrada. Hora de voltar.');
       modo = 'foco'; resta = 25 * 60; $('#pomoIniciar').textContent = 'Iniciar'; pinta();
     };

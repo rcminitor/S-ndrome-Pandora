@@ -97,6 +97,7 @@
   if (!barra) return;
 
   const CHAVE = 'pandora_estudo_foco_v1';
+  const CHAVE_FECHADOS = 'pandora_blocos_fechados_v1';      // { bloco: quando ele fechou com a escrita dele }
   const ROTULO = { nao_lido: 'Não li', parte: 'Li uma parte', inteiro: 'Li inteiro' };
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -110,6 +111,8 @@
   const IA = new Map(((window.DADOS_LEITURA_COMENTADA && window.DADOS_LEITURA_COMENTADA.itens) || [])
     .map((i) => [String(i.codigo), i]));
   ARTIGOS.forEach((a) => { a.relev = { alta: 1, 'média': 2, baixa: 3 }[(IA.get(a.codigo) || {}).relevancia] || 4; });
+  const BLOCOS = (window.DADOS_BLOCOS && window.DADOS_BLOCOS.blocos) || [];
+  const fechados = () => { try { return JSON.parse(localStorage.getItem(CHAVE_FECHADOS)) || {}; } catch (e) { return {}; } };
   const sugestao = () => ordenar(ARTIGOS, marcaDe)[0] || null;
 
   const jaLida = (a) => etapa(a, marcaDe(a)) === null;
@@ -203,7 +206,14 @@
     ordem: (destino) => ordenar(ARTIGOS, marcaDe, destino),
     acao,
     valeLer,
-    porBloco: (lista) => porBloco(lista, (window.DADOS_BLOCOS && window.DADOS_BLOCOS.blocos) || []),
+    porBloco: (lista) => porBloco(lista, BLOCOS),
+    blocos: () => BLOCOS,
+    blocoDe: (a) => (a && BLOCOS.find((b) => b.codigos.includes(a.codigo))) || null,
+    blocoFechado: (id) => fechados()[id] || '',
+    fecharBloco(id, quando) {                                // estudo_escrever.js, depois da escrita dele
+      try { localStorage.setItem(CHAVE_FECHADOS, JSON.stringify({ ...fechados(), [id]: quando })); } catch (e) { window.pandoraNaoGravou?.(); }
+      document.dispatchEvent(new CustomEvent('pandora:marcas'));
+    },
     concluida: (a) => etapa(a, marcaDe(a)) === null && marcaDe(a).estado !== 'nao_lido',
     iaLeu: (a) => IA.has(a.codigo),
     marca: marcaDe,

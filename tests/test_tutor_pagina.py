@@ -109,8 +109,20 @@ def test_meu_plano_leva_o_cronograma_ao_modelo_sem_artigos(cliente):
     faca = cliente.get("/tutor/hoje").json()["faca_agora"]
     assert prep["abertura"].startswith(f"1. **O que fazer agora**\n{faca['titulo']}.")   # hora vem do código, não do modelo
     avisos = []
-    api._avisar_datas(prep, "Entregue tudo até 15/03.", avisos)
+    api._conferir_resposta(prep, prep["prompt_usuario"], "Entregue tudo até 15/03.", avisos)
     assert avisos and "15/03" in avisos[0]
+
+
+def test_devolutiva_avisa_citacao_inventada_e_tira_frase_pronta(cliente):
+    """Caso real de 01/01/2027: o modelo sugeriu uma frase com “Silva et al. (2020)”, que ninguém citou."""
+    api = cliente.api
+    prep = {"modo": "revisao", "rascunho": "Muitos autores concordam (LIMA, 2019).", "resposta_aluno": "", "prompt_sistema": "", "contexto_plano": ""}
+    avisos = []
+    resposta = api._conferir_resposta(
+        prep, prep["rascunho"],
+        '5. **Orientações para melhorar**\nLima (2019) basta? Use "Vários estudos, como o de Silva et al. (2020), apontam essa relação".', avisos)
+    assert "Vários estudos" not in resposta and "frase pronta retirada" in resposta
+    assert any("Silva (2020)" in a and "Lima" not in a for a in avisos) and any("Retirei 1" in a for a in avisos)
 
 
 def test_pedido_de_texto_continua_recusado_no_plano():

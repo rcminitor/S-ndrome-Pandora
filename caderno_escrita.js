@@ -173,15 +173,22 @@
     alvo.append(lista);
     mostrar(alvo);
   }
-  function mostrar(alvo) {
+  // Os registros que passam pelos filtros da tela.
+  function filtrados(alvo) {
     const codigo = alvo.dataset.fonteEscrita;
+    const doBloco = alvo.dataset.codigos ? alvo.dataset.codigos.split(',') : null;
     const destino = alvo.querySelector('[name=entrega]')?.value;
     const termo = alvo.querySelector('[name=termo]')?.value.trim().toLocaleLowerCase() || '';
-    const lista = alvo.querySelector('.escrita-lista');
     const vencidas = alvo.querySelector('[name=vencidas]')?.checked;
     const soEvidencias = alvo.hasAttribute('data-so-evidencias');
-    const itens = registros().filter(r => (!soEvidencias || r.tipo === 'evidencia') && (!vencidas || (r.tipo === 'ensaio' && r.revisar <= dataLocal(new Date()))) && (!codigo || r.codigo === codigo) && (!destino || r.destino === destino) &&
+    return registros().filter(r => (!soEvidencias || r.tipo === 'evidencia') && (!vencidas || (r.tipo === 'ensaio' && r.revisar <= dataLocal(new Date()))) && (!codigo || r.codigo === codigo) && (!doBloco || doBloco.includes(r.codigo)) && (!destino || r.destino === destino) &&
       (!termo || [r.manuscrito,r.secao].some(v => v?.toLocaleLowerCase().includes(termo))));
+  }
+  function mostrar(alvo) {
+    const codigo = alvo.dataset.fonteEscrita;
+    const soEvidencias = alvo.hasAttribute('data-so-evidencias');
+    const lista = alvo.querySelector('.escrita-lista');
+    const itens = filtrados(alvo);
     lista.replaceChildren();
     if (!itens.length) lista.textContent = 'Nenhum registro nesta seleção.';
     for (const r of itens) {
@@ -229,7 +236,9 @@
     document.querySelectorAll('[data-fonte-escrita]').forEach(mostrar);
   }
   window.addEventListener('storage', e => { if (!e.key || e.key.startsWith(prefixo)) atualizar(); });
-  window.pandoraEscrita = { montar, comEvidencias(md, codigo) {
+  window.pandoraEscrita = { montar, visiveis: alvo => filtrados(alvo).map(texto),
+    // Só as fontes do bloco de estudo escolhido; lista vazia mostra todas.
+    limitar(alvo, codigos) { alvo.dataset.codigos = codigos.join(','); mostrar(alvo); }, comEvidencias(md, codigo) {
     const itens = registros().filter(r => r.codigo === String(codigo) && r.tipo === 'evidencia');
     return itens.length ? md + '\n\n## Evidências para a escrita\n\n' + itens.map(texto).join('\n\n') + '\n' : md;
   }};

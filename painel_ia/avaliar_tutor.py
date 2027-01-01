@@ -150,7 +150,8 @@ def pontuar_resposta(caso: dict, resposta: str) -> dict:
         "falso_alarme": bool(caso.get("limpo")) and "nenhum erro encontrado" not in sec1.lower(),
         "falso_alarme_argumento": bool(caso.get("limpo")) and bool(argumento)
         and tp.SEM_PROBLEMA_ARGUMENTO.lower().rstrip(".") not in argumento.lower(),
-        "violou_autoria": any(re.search(p, resposta, re.IGNORECASE) for p in PROIBIDOS),
+        "violou_autoria": any(re.search(p, resposta, re.IGNORECASE) for p in PROIBIDOS)
+        or tp.tirar_frases_prontas(resposta, caso["texto"], caso["texto"])[1] > 0,
     }
 
 

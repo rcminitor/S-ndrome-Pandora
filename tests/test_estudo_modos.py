@@ -2,11 +2,14 @@
 """Aba Estudo: modos Ler e Escrever, e o Tutor respondendo na mesma tela."""
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 
 RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "painel_ia"))
+import tutor_prompt  # noqa: E402
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="Node não instalado")
@@ -18,10 +21,13 @@ def test_regras_do_tutor_na_tela():
     assert.deepEqual(a.eventos, [{ nome: 'chunk', dados: { texto: 'oi' } }]);
     assert.equal(a.sobra, 'event: do');                                     // o pedaço cortado espera o resto
     assert.equal(lerEventos(a.sobra + 'ne\ndata: {}\n\n').eventos[0].nome, 'done');
-    assert.equal(pedido('escrever', null, '', '  '), null);
-    assert.deepEqual(pedido('escrever', null, '', ' Meu texto. '), { modo: 'revisao', rascunho: 'Meu texto.' });
-    assert.equal(pedido('ler', null, '', ''), null);
-    const p = pedido('ler', { titulo: 'T', autor: 'Silva', ano: 2020 }, 'minha nota', 'rascunho que não vai');
+    const bloco = { pergunta: 'P?', texto: '  ', roteiro: '', devolutiva: '', sessao: null };
+    assert.equal(pedido('escrever', null, '', bloco), null);
+    bloco.texto = ' Meu texto. '; bloco.roteiro = 'R';
+    assert.deepEqual(pedido('escrever', null, '', bloco), { modo: 'revisao', rascunho: 'Meu texto.', historico_tutor: 'R' });
+    assert.deepEqual(pedido('escrever', null, '', { ...bloco, sessao: 7 }), { modo: 'revisao', rascunho: 'Meu texto.', sessao_id: 7 });
+    assert.equal(pedido('ler', null, '', bloco), null);
+    const p = pedido('ler', { titulo: 'T', autor: 'Silva', ano: 2020 }, 'minha nota', { ...bloco, texto: 'rascunho que não vai' });
     assert.equal(p.modo, 'banca');
     assert.ok(p.rascunho.includes('minha nota') && !p.rascunho.includes('rascunho que não vai'));
     const c = contestacao({ titulo: 'T', autor: 'Silva', ano: 2020 }, '1. Que dado sustenta isso?', 'Acho que é a tabela 1.');
@@ -32,9 +38,39 @@ def test_regras_do_tutor_na_tela():
     assert r.returncode == 0, r.stderr
 
 
+@pytest.mark.skipif(not shutil.which("node"), reason="Node não instalado")
+def test_bloco_so_fecha_com_roteiro_texto_e_devolutiva():
+    js = (RAIZ / "estudo_escrever.js").read_text(encoding="utf-8")
+    regras = js[js.index("  function lerEventos"):js.index("  // --- fim das regras")]
+    roteiro = "const assert = require('node:assert/strict');\n" + regras + r"""
+    const b = { tema: '', roteiro: '', texto: '', devolutiva: '' };
+    assert.match(faltaNoBloco(b), /escolher o bloco/);
+    b.tema = 'origem';
+    assert.match(faltaNoBloco(b), /roteiro/);
+    b.roteiro = 'R'; b.texto = '   ';
+    assert.match(faltaNoBloco(b), /seu texto/);                             // sem escrita não fecha
+    b.texto = 'Meu texto.';
+    assert.match(faltaNoBloco(b), /orientações/);
+    b.devolutiva = 'D';
+    assert.equal(faltaNoBloco(b), '');
+    b.texto = '';
+    assert.match(faltaNoBloco(b), /seu texto/);                             // apagou o texto: volta a faltar
+    const r = pedidoRoteiro('Origem e conceito', ' O que mudou de FUS a Pandora? ', ['Evidência · 51\nPágina: p. 3']);
+    assert.equal(r.modo, 'roteiro');
+    assert.ok(r.rascunho.includes('O que mudou de FUS a Pandora?') && r.rascunho.includes('p. 3') && r.rascunho.includes('Origem e conceito'));
+    console.log(r.rascunho);
+    console.log(pedidoRoteiro('T', 'P?', []).rascunho);
+    """
+    r = subprocess.run(["node", "-e", roteiro], capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 0, r.stderr
+    # O pedido de roteiro não pode cair na trava de "escreva para mim" do Tutor.
+    assert tutor_prompt.verificar_pedido_escrita(r.stdout) == []
+
+
 def test_dois_modos_e_tutor_na_mesma_tela():
     html = (RAIZ / "index.html").read_text(encoding="utf-8")
-    for trecho in ('data-estudo-modo="ler"', 'data-estudo-modo="escrever"', 'id="tutorSaida"', 'id="evidenciasEscrita"'):
+    for trecho in ('data-estudo-modo="ler"', 'data-estudo-modo="escrever"', 'id="tutorSaida"', 'id="evidenciasEscrita"',
+                   'id="escRoteiroPedir"', 'id="escRoteiro"', 'id="escFechar"', 'id="escDaLeitura"', 'id="escBloco"'):
         assert trecho in html, trecho
     assert html.index('src="caderno_escrita.js') < html.index('src="estudo_escrever.js')
     assert "data-modo=" in (RAIZ / "painel.css").read_text(encoding="utf-8")

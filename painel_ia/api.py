@@ -774,10 +774,22 @@ def _contexto_do_plano() -> tuple[str, str]:
     return contexto, f"1. **O que fazer agora**\n{agora}\n\n"
 
 
-def _avisar_datas(prep: dict, resposta: str, avisos: list[str]) -> None:
+def _conferir_resposta(prep: dict, prompt_usuario: str, resposta: str, avisos: list[str]) -> str:
+    """O que o modelo não pode decidir sozinho: data do plano, citação inventada e frase pronta. Devolve a resposta conferida."""
     fora = tutor_rotina.datas_fora_do_plano(resposta, prep["contexto_plano"]) if prep["modo"] == "plano" else []
     if fora:
         avisos.append(f"Data que não está no seu plano: {', '.join(fora)}. Não confie nela; vale a aba Hoje.")
+    prompt = f"{prep['prompt_sistema']}\n{prompt_usuario}"
+    conhecidas = {(a.lower(), ano) for a, ano in tutor_evidencias.citacoes(prompt)}
+    inventadas = sorted({f"{a} ({ano})" for a, ano in tutor_evidencias.citacoes(resposta) if (a.lower(), ano) not in conhecidas})
+    if inventadas:
+        avisos.append(f"Citação que não está no seu texto nem nas evidências: {', '.join(inventadas)}. NÃO CONFIRMADO: "
+                      "o modelo pode ter inventado. Não use sem achar o PDF.")
+    if prep["modo"] == "revisao":
+        resposta, retiradas = tutor_prompt.tirar_frases_prontas(resposta, f"{prep['rascunho']}\n{prep['resposta_aluno']}", prompt)
+        if retiradas:
+            avisos.append(f"Retirei {retiradas} frase(s) pronta(s) que o modelo sugeriu: quem escreve é você.")
+    return resposta
 
 
 def _preparar_chamada_tutor(req: PreBancaReq) -> dict:
@@ -988,7 +1000,7 @@ def api_pre_banca(req: PreBancaReq):
                 avaliacao = tutor_prompt.juntar_argumento(avaliacao, argumento)
             else:
                 avisos.append(AVISO_SEM_ARGUMENTO)
-        _avisar_datas(prep, avaliacao, avisos)
+        avaliacao = _conferir_resposta(prep, prompt_usuario, avaliacao, avisos)
         tutor_prompt.registrar_uso(
             resultado="Análise feita (aponta e pergunta, sem escrever)",
             modelo=info["llm_modelo"],
@@ -1142,7 +1154,7 @@ def api_pre_banca_stream(req: PreBancaReq):
             if done_reason == "length":
                 avisos.append("A resposta do Tutor chegou no limite de tamanho e pode estar incompleta.")
             avaliacao = "".join(partes)
-            _avisar_datas(prep, avaliacao, avisos)
+            avaliacao = _conferir_resposta(prep, prompt_usuario, avaliacao, avisos)
             tutor_prompt.registrar_uso(
                 resultado="Análise feita (aponta e pergunta, sem escrever)",
                 modelo=info["llm_modelo"],

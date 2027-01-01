@@ -22,10 +22,10 @@ O tema está claro.
 NÃO CONFIRMADO.
 4. **Integridade e uso de IA**
 Nada a apontar.
-5. **Olhar de banca**
-Qual o desenho do estudo?
-6. **Perguntas do Tutor**
-Qual a próxima ação?"""
+5. **Orientações para melhorar**
+Diga o desenho do estudo.
+6. **Perguntas para melhorar a escrita**
+O que ligar primeiro?"""
 
 
 class CasosDeTeste(unittest.TestCase):

@@ -68,16 +68,18 @@ FORMATO_RESPOSTA = """Responda exatamente nestas 6 seções, sem texto antes del
 2. **O que já está no bom caminho** (acertos de argumento e clareza).
 3. **O que falta neste texto** (evidência, página, contraponto metodológico ou ligação com a tese; rotule cada afirmação como confirmada, NÃO CONFIRMADO ou contradita).
 4. **Integridade e uso de IA** (só os itens da camada E que aparecem no texto, uma linha cada, com o número do item; se nada aparecer, escreva "Nada a apontar."). Frase como "muitos autores afirmam" ou "vários estudos" sem citação é o item 2; palavra absoluta sem fonte ("todos", "sempre", "nunca", "principal") é o item 4. Esses dois entram aqui mesmo que também apareçam em outra seção.
-5. **Olhar de banca** (2 objeções reais que um avaliador faria sobre este trecho).
-6. **Perguntas do Tutor** (até 3 perguntas diretas e, no fim, a única próxima ação)."""
+5. **Orientações para melhorar** (até 3, a mais importante primeiro, contando o que uma banca questionaria). Uma linha cada: "trecho dele" → o que fazer → o que o leitor ganha. Exemplo: "os gatos melhoraram" → diga em quanto tempo → o leitor vê o tamanho do efeito. Aspas só para copiar o texto dele: não ofereça frase nova, nem autor ou ano fora do texto dele e das evidências.
+6. **Perguntas para melhorar a escrita** (até 3 perguntas práticas, que ele responde mexendo num trecho, e no fim a única próxima ação). Não faça pergunta de prova, para saber se ele aprendeu.
+Certo: "Que ligação falta entre a primeira frase e a segunda?", "Que palavra promete mais do que o estudo mostra?". Errado: "Qual é a diferença entre associação e causa?"."""
 
-FORMATO_ROTEIRO = """Você está no modo **Roteiro antes de escrever**. NÃO escreva parágrafos prontos nem frases para copiar: monte apenas o plano de raciocínio e espere o aval do Romulo.
+FORMATO_ROTEIRO = """Você está no modo **Roteiro antes de escrever**. NÃO escreva parágrafos prontos nem frases para copiar: monte apenas o plano de raciocínio. Depois do roteiro, quem escreve é o Romulo. Se ele disser que é um bloco de um parágrafo só, planeje um parágrafo, e não uma seção.
 Responda exatamente nestas 5 seções, sem texto antes delas:
 1. **Objetivo e encaixe na cadeia da tese** (cheque a ligação problema → objetivo geral → objetivos específicos → hipótese → método → discussão → conclusão e aponte qualquer quebra antes de ele escrever).
-2. **Sequência sugerida de parágrafos** (para cada parágrafo planejado: ideia central em 1 linha, o que precisa ficar claro e como liga no próximo — sem redigir o parágrafo).
+2. **Sequência sugerida** (para cada parágrafo planejado ou, no bloco de um parágrafo só, para cada parte dele: ideia central em 1 linha, o que precisa ficar claro e como liga no próximo — sem redigir o parágrafo).
 3. **Fontes confirmadas por ponto** (associe apenas as evidências fornecidas, com [arquivo | p. X]; o que não tiver evidência marcada recebe NÃO CONFIRMADO e indica o que buscar no acervo).
 4. **Cuidados de método e integridade** (lacuna declarada pelos autores × lacuna inferida pelo pesquisador; alertas da camada E se houver).
-5. **Perguntas antes de redigir** (até 3 perguntas diretas para o Romulo fechar o roteiro e, no fim, a única próxima ação)."""
+5. **Perguntas para escrever** (até 3 perguntas práticas sobre o parágrafo, que ele responde escrevendo, e no fim a única próxima ação: escrever). Não faça pergunta de prova, para saber se ele aprendeu.
+Certo: "Com que frase você abre, para o leitor saber logo a sua ideia?", "Que dado entra primeiro?", "Onde você avisa o limite do estudo?". Errado: "Qual é a limitação de um estudo observacional?", "O que o estudo demonstrou?"."""
 
 FORMATO_BANCA = """Você está no modo **Arguição de Banca** (simulação de qualificação/defesa da UFC). Mantenha postura respeitosa, rigorosa e socrática; não entregue a resposta pronta.
 Responda exatamente nestas 5 seções, sem texto antes delas:
@@ -494,7 +496,7 @@ Procure, nesta ordem:
 3. Fila de resumos: autores ou estudos listados um após o outro, sem dizer o que um acrescenta ao outro ou como se ligam à ideia do parágrafo.
 4. Termo técnico usado sem definição na primeira vez.
 
-Responda com até 3 apontamentos. Cada um tem: o trecho entre aspas, o problema em uma frase e uma pergunta para o Romulo responder com as palavras dele. Só aponte o que está de fato no trecho. Se não houver nada, escreva exatamente: {SEM_PROBLEMA_ARGUMENTO}"""
+Responda com até 3 apontamentos. Cada um tem: o trecho entre aspas, o problema em uma frase e uma pergunta prática, que o Romulo responde mexendo no trecho. Só aponte o que está de fato no trecho. Se não houver nada, escreva exatamente: {SEM_PROBLEMA_ARGUMENTO}"""
 
 
 def usa_leitura_argumento(modo: str) -> bool:
@@ -506,6 +508,36 @@ def montar_prompt_argumento(rascunho: str, capitulo: str = "") -> tuple[str, str
     """(sistema, usuário) da segunda chamada. Usa o mesmo texto da primeira, que já coube no modelo."""
     return REGRAS_ARGUMENTO + _nota_overleaf(rascunho), (f"Capítulo de contexto: {capitulo or 'Não especificado'}\n\n"
                               f"Texto escrito pelo Romulo:\n\"\"\"\n{rascunho.strip()}\n\"\"\"")
+
+
+# Frase nova entre aspas, das orientações em diante, é texto pronto: nenhuma IA escreve o texto (regra do Romulo).
+RE_ENTRE_ASPAS = re.compile(r'"([^"\n]+)"|“([^”\n]+)”')
+FRASE_RETIRADA = "[frase pronta retirada: quem escreve é você]"
+MIN_PALAVRAS_FRASE = 6       # abaixo disso é palavra ou expressão, não frase
+
+
+def _palavras(texto: str) -> list[str]:
+    return re.findall(r"\w+", (texto or "").lower())
+
+
+def tirar_frases_prontas(resposta: str, texto_dele: str, prompt: str) -> tuple[str, int]:
+    """(resposta sem as frases prontas, quantas saíram). Fica o que ele escreveu e o que está nas evidências."""
+    m = re.search(r"^\s*5\.\s*\*\*", resposta, re.MULTILINE)
+    if not m:
+        return resposta, 0
+    dele, conhecido = set(_palavras(texto_dele)), " ".join(_palavras(prompt))
+
+    def conferir(aspas: re.Match) -> str:
+        frase = aspas.group(1) or aspas.group(2)
+        palavras = _palavras(frase)
+        if (len(palavras) < MIN_PALAVRAS_FRASE or frase.rstrip().endswith("?") or " ".join(palavras) in conhecido
+                or sum(p in dele for p in palavras) >= 0.8 * len(palavras)):    # trecho dele, citado com pequena diferença
+            return aspas.group(0)
+        conferir.fora += 1
+        return FRASE_RETIRADA
+
+    conferir.fora = 0
+    return resposta[:m.start()] + RE_ENTRE_ASPAS.sub(conferir, resposta[m.start():]), conferir.fora
 
 
 def sufixo_argumento(argumento: str) -> str:

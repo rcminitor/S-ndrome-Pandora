@@ -562,7 +562,7 @@
     <div class="tab-pane" id="tab-agentes" role="tabpanel">
       <div class="pn-toolbar"><div>
         <h3 class="card-title pn-m0">Estudar</h3>
-        <p class="pn-muted">Primeiro você, depois a IA. São quatro passos em cada modo.</p>
+        <p class="pn-muted">São quatro passos em cada modo. Todo bloco de estudo fecha com a sua escrita.</p>
       </div>
       <div class="pill-filters" role="group" aria-label="Modo de estudo">
         <button type="button" class="filter-pill" data-estudo-modo="ler">📖 Ler</button>
@@ -614,32 +614,38 @@
             <p class="pn-muted">Uma ideia, com a página vista no PDF. Ela aparece no modo Escrever.</p>
             <div id="evidenciaLeitura"></div>
           </details>
+          <button type="button" class="pn-btn pn-btn-primary" id="escDaLeitura">Fechar o bloco escrevendo</button>
         </details>
       </div>
       <!-- MODO ESCREVER — estudo_escrever.js -->
       <div class="es-so-escrever">
         <details id="secPergunta" class="content-card es-passo" open>
           <summary>1. Decidir: que pergunta este parágrafo responde?</summary>
+          <label class="es-campo">Bloco de estudo
+            <select class="pn-select-field" id="escBloco"></select>
+          </label>
           <label class="es-campo">Minha pergunta
             <input type="text" class="pn-input" id="escPergunta" maxlength="300">
           </label>
           <details class="es-trava"><summary>Perguntas do meu plano</summary>
             <div id="escPlano"><p class="pn-muted">Aparecem com o Tutor ligado no computador.</p></div>
           </details>
-          <details class="es-trava"><summary>Minhas evidências (use no máximo cinco)</summary>
+          <details class="es-trava" id="escEvidencias"><summary>Minhas evidências (use no máximo cinco)</summary>
+            <p class="pn-muted">São as do bloco escolhido, e o roteiro usa as que estiverem na lista. Se passar de cinco, filtre.</p>
             <div id="evidenciasEscrita"></div>
           </details>
+          <button type="button" class="pn-btn pn-btn-primary" id="escRoteiroPedir">Pedir o roteiro do bloco</button>
         </details>
         <details id="secRascunho" class="content-card es-passo">
           <summary>2. Escrever com tudo fechado</summary>
           <p class="pn-muted">Escreva até o fim, sem corrigir. A citação e a página entram no próprio parágrafo.</p>
+          <details class="es-trava" id="escRoteiroCaixa" hidden open><summary>Roteiro do bloco</summary><div id="escRoteiro" class="es-tutor fi-texto" aria-live="polite"></div></details>
           <details class="es-trava" id="escAjudaCaixa" hidden><summary>Perguntas que montam o parágrafo</summary><ol id="escAjuda"></ol></details>
           <label class="es-campo">Meu parágrafo
             <textarea class="pn-input" id="escTexto" rows="9"></textarea>
           </label>
           <div class="pn-actions pn-wrap">
             <button type="button" class="pn-btn pn-btn-sm" id="escCopiar">Copiar para Notas/Tese</button>
-            <button type="button" class="pn-btn pn-btn-sm" id="escNovo">Começar outro parágrafo</button>
             <span class="pn-muted">O rascunho fica salvo só neste navegador.</span>
           </div>
         </details>
@@ -655,10 +661,10 @@
       </div>
       <!-- O Tutor, nos dois modos: liga e desliga em estudo_agentes.js, conversa em estudo_escrever.js -->
       <details id="secTutor" class="content-card es-passo">
-        <summary id="tutorTitulo">4. Conferir com o Tutor</summary>
-        <p class="pn-muted">Quem escreve é você: o Tutor pergunta e aponta erros.</p>
+        <summary id="tutorTitulo">4. Melhorar com o Tutor e fechar o bloco</summary>
+        <p class="pn-muted">Quem escreve é você: o Tutor orienta, aponta erros e pergunta.</p>
         <div id="agIaLocal"></div>
-        <button type="button" class="pn-btn pn-btn-primary" id="tutorPedir">Conferir meu texto</button>
+        <button type="button" class="pn-btn pn-btn-primary" id="tutorPedir">Pedir orientações</button>
         <div id="tutorSaida" class="es-tutor fi-texto" aria-live="polite"></div>
         <form id="tutorResponder" hidden>
           <label class="es-campo">Minha resposta ao Tutor
@@ -666,12 +672,19 @@
           </label>
           <button type="submit" class="pn-btn" id="tutorEnviar">Responder</button>
         </form>
+        <div class="es-so-escrever">
+          <p id="escSituacao" role="status"></p>
+          <div class="pn-actions pn-wrap">
+            <button type="button" class="pn-btn pn-btn-primary" id="escFechar">Fechar o bloco</button>
+            <button type="button" class="pn-btn" id="escNovo">Começar outro bloco</button>
+          </div>
+        </div>
       </details>
       <div id="estudoLista" class="es-so-ler"><div id="ajudanteLista"></div></div>
       <details class="content-card es-passo">
         <summary>Cronômetro de foco</summary>
         <div class="content-card pn-sec pn-sec-pink">
-          <div class="pn-card-head"><h3 class="card-title">Cronômetro de foco</h3><span class="pn-muted" id="pomoCiclos">0 blocos concluídos hoje</span></div>
+          <div class="pn-card-head"><h3 class="card-title">Cronômetro de foco</h3><span class="pn-muted" id="pomoCiclos">0 blocos de foco hoje</span></div>
           <div class="pn-pomo">
             <div class="pn-pomo-time" id="pomoTempo">25:00</div>
             <div class="pn-actions pn-justify-center pn-wrap">
@@ -1120,18 +1133,18 @@
   <script src="dados_leituras.js?v=f9e1e6d519"></script>
   <script src="dados_progresso.js?v=20260927a"></script>
   <script src="app.js?v=20261226e"></script>
-  <script src="painel.js?v=20261229t"></script>
+  <script src="painel.js?v=20270101a"></script>
   <script src="estadoarte.js?v=20261213a"></script>
-  <script src="estudo_foco.js?v=20270101c" defer></script>
+  <script src="estudo_foco.js?v=20270101d" defer></script>
   <script src="marcas.js?v=20261227f" defer></script>
-  <script src="caderno_escrita.js?v=20270101a" defer></script>
+  <script src="caderno_escrita.js?v=20270101b" defer></script>
   <script src="fichamentos.js?v=20261227b" defer></script>
   <script src="dados_releituras.js?v=20261231a"></script>
   <script src="dados_blocos.js?v=20270101a"></script>
   <script src="estudo_agentes.js?v=20270101a" defer></script>
   <script src="perguntas.js?v=20261227f" defer></script>
-  <script src="ajudante_tutor.js?v=20270101b" defer></script>
-  <script src="estudo_escrever.js?v=20270101b" defer></script>
+  <script src="ajudante_tutor.js?v=20270101c" defer></script>
+  <script src="estudo_escrever.js?v=20270101c" defer></script>
   <script src="dados_leitura_comentada.js?v=77b7cfab04"></script>
   <script src="leitura_comentada.js?v=20270101b" defer></script>
   <script src="dados_traducoes.js?v=20261231a"></script>

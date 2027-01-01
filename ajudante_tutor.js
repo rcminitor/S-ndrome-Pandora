@@ -317,16 +317,20 @@
     const blocos = foco.porBloco(lista);
     const temOAtual = (b) => Boolean(selecionado) && b.itens.some((a) => a.codigo === selecionado.codigo);
     const aberto = (b) => Boolean(busca.trim()) || (blocosAbertos.get(b.id) ?? temOAtual(b));
+    // O bloco só fecha com um texto dele (modo Escrever).
+    const comecados = new Set(foco.porBloco(todos.filter(foco.concluida)).map((b) => b.id));
+    const escrita = (b) => (foco.blocoFechado(b.id) ? ` · ✓ fechado com a sua escrita em ${foco.blocoFechado(b.id)}`
+      : b.id !== 'sem' && comecados.has(b.id) ? ' · falta a sua escrita' : '');
     const bloco = (b) => `
       <details class="es-trava" data-aj-bloco="${esc(b.id)}" ${aberto(b) ? 'open' : ''}>
-        <summary><strong>${esc(b.nome)}</strong> <span class="pn-muted">· ${b.itens.length} artigo${b.itens.length > 1 ? 's' : ''}</span></summary>
+        <summary><strong>${esc(b.nome)}</strong> <span class="pn-muted">· ${b.itens.length} artigo${b.itens.length > 1 ? 's' : ''}${esc(escrita(b))}</span></summary>
         <ol class="ef-lista">${b.itens.map(linha).join('')}</ol>
       </details>`;
     boxLista.innerHTML = `
       <div class="content-card">
         <h3 class="card-title">O que ler</h3>
         <p class="pn-muted">${todos.length} artigos: você leu ${lidos}, faltam ${fila.size}. A IA já leu ${todos.length - semIa.length}${semIa.length ? ` (faltam ${esc(semIa.join(', '))})` : ''}.</p>
-        <p class="pn-muted">Os blocos vêm do seu Mapa de pesquisa; os que faltavam, a IA criou. Cada artigo está em um só.</p>
+        <p class="pn-muted">Os blocos vêm do seu Mapa de pesquisa; os que faltavam, a IA criou. Cada artigo está em um só. O bloco fecha com um texto seu, no modo Escrever.</p>
         <div class="pill-filters aj-filtros" role="group" aria-label="Fila de leitura">
           <button type="button" class="filter-pill ${verLidos ? '' : 'active'}" data-aj-lidos="" aria-pressed="${!verLidos}">Falta ler · ${fila.size}</button>
           <button type="button" class="filter-pill ${verLidos ? 'active' : ''}" data-aj-lidos="1" aria-pressed="${verLidos}">Já li · ${lidos}</button>

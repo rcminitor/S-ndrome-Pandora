@@ -112,7 +112,36 @@ class TestTutorPrompt(unittest.TestCase):
         self.assertIn("Registro de uso de IA", sistema)
         self.assertIn("6 seções", usuario)
         self.assertIn("4. **Integridade e uso de IA**", usuario)
-        self.assertIn("6. **Perguntas do Tutor**", usuario)
+        self.assertIn("6. **Perguntas para melhorar a escrita**", usuario)
+
+    def test_devolutiva_e_roteiro_tem_perguntas_praticas_e_nao_de_prova(self):
+        """Pedido do Romulo em 01/01/2027: o bloco fecha com escrita, e as perguntas servem para melhorar o texto."""
+        for modo in ("revisao", "roteiro"):
+            _, usuario, _ = tp.montar_prompt_pre_banca("Texto.", modo=modo)
+            self.assertIn("perguntas práticas", usuario, modo)
+            self.assertIn("Não faça pergunta de prova", usuario, modo)
+        self.assertIn("5. **Orientações para melhorar**", tp.FORMATO_RESPOSTA)
+        self.assertIn("não ofereça frase nova", tp.FORMATO_RESPOSTA)
+        self.assertIn("quem escreve é o Romulo", tp.FORMATO_ROTEIRO)
+
+    def test_frase_pronta_sai_das_orientacoes_e_o_texto_dele_fica(self):
+        """O qwen3:14b ofereceu frases prontas em 01/01/2027, mesmo com a instrução; quem garante é o código."""
+        texto = "Portanto o estresse causa a doença, e a mudança do ambiente resolve o problema."
+        evidencia = "Cats with FIC had more stressful events during the period."
+        resposta = (
+            '1. **Português**\n- "Portanto o estresse causa a doença" → "Portanto, o estresse causa a doença, e a mudança resolve" — vírgula.\n'
+            '5. **Orientações para melhorar**\n'
+            '- "Portanto, o estresse causa a doença" → troque "causa" por "está associado a", como '
+            '"Portanto, há uma associação entre estresse e cistite idiopática felina".\n'
+            f'- A fonte diz "{evidencia}"\n'
+            '6. **Perguntas para melhorar a escrita**\n- “Que palavra da última frase promete mais do que o estudo mostra?”')
+        limpa, retiradas = tp.tirar_frases_prontas(resposta, texto, texto + evidencia)
+        self.assertEqual(retiradas, 1)
+        self.assertNotIn("há uma associação entre", limpa)
+        for fica in ('"Portanto, o estresse causa a doença, e a mudança resolve"', '"Portanto, o estresse causa a doença" →',
+                     '"está associado a"', evidencia, "Que palavra da última frase"):
+            self.assertIn(fica, limpa)
+        self.assertEqual(tp.tirar_frases_prontas("Pedido recusado.", texto, texto), ("Pedido recusado.", 0))
 
     def test_acento_nao_e_concordancia(self):
         sistema, _, _ = tp.montar_prompt_pre_banca("Texto.")
