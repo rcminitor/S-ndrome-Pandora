@@ -345,11 +345,14 @@ def listar_pdfs(raiz: Path, rotulo: str) -> list[dict]:
     temas_map = g["temas"]
     destinos_map = g["destinos"]
     ia_comentadas = _carregar_leitura_ia_comentada()
+    # Uma leitura por lista, não por PDF: repetir para cada um deixava a página cerca de 10 s vazia.
+    fontes = COFRE_OBJ.fontes_por_pdf() if COFRE_OBJ.ativo else {}
+    registro = REG.carregar()
     for pdf in sorted(raiz.rglob("*.pdf"), key=lambda p: str(p).lower()):
         rel = pdf.relative_to(raiz)
         if rotulo == "acervo" and rel.parts[0] in FORA_DO_ACERVO:
             continue
-        fonte = fonte_publica(pdf.name)
+        fonte = fonte_publica(pdf.name, fontes)
         ficha = fichas.get(pdf.name.lower()) or (fichas.get(f"#{fonte['codigo']}") if fonte else None)
         guia_meta = {
             "autor": ficha.get("autor", ""),
@@ -369,7 +372,7 @@ def listar_pdfs(raiz: Path, rotulo: str) -> list[dict]:
             "traducao": pdf.with_name(pdf.stem + ".traducao.md").exists(),
             "traducao_pdf": trads.get(pdf.stem),
             "citado": " - citados" in str(rel.parent),
-            "reg": REG.resumo(pdf.stem),
+            "reg": REG.resumo(pdf.stem, registro),
             "cartoes": cont.get(pdf.stem, 0),
             "fonte": fonte,
             "guia": guia.get(pdf.name.lower()) or (guia.get(f"#{fonte['codigo']}") if fonte else None),
@@ -473,8 +476,8 @@ def leitura_guia():
     return jsonify({"ok": True, "ficha": ficha, "temas": g["temas"], "destinos": g["destinos"]})
 
 
-def fonte_publica(nome_pdf: str) -> dict | None:
-    f = COFRE_OBJ.fonte_do_pdf(nome_pdf) if COFRE_OBJ.ativo else None
+def fonte_publica(nome_pdf: str, fontes: dict[str, dict] | None = None) -> dict | None:
+    f = COFRE_OBJ.fonte_do_pdf(nome_pdf, fontes) if COFRE_OBJ.ativo else None
     campos = ("codigo", "status", "nucleo", "fase", "stem", "titulo", "ano",
               "tema", "tipo_de_estudo", "referencia", "por_que_ler")
     return {k: f.get(k, "") for k in campos} if f else None

@@ -97,8 +97,8 @@ class Registro:
     def _entrada(self, reg: dict, pdf: Path) -> dict:
         return reg.setdefault(pdf.stem, {"titulo": pdf.stem, "ia": [], "humano": None})
 
-    def resumo(self, stem: str) -> dict | None:
-        e = self.carregar().get(stem)
+    def resumo(self, stem: str, reg: dict | None = None) -> dict | None:
+        e = (self.carregar() if reg is None else reg).get(stem)
         if not e:
             return None
         ult = e["ia"][-1] if e["ia"] else None

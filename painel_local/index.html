@@ -162,7 +162,7 @@ body.embed main { padding: 12px 4px; }
         <button class="chip" data-filtro="fich" type="button">Fichado</button>
       </div>
       <p class="status" id="buscaCont" style="margin:0 0 6px" hidden></p>
-      <div class="lista" id="lista"></div>
+      <div class="lista" id="lista"><div class="vazio" role="status">Carregando os artigos…</div></div>
     </div>
     <div class="card" id="detalhe"><div class="vazio">Clique num arquivo da lista.</div></div>
   </section>
@@ -357,7 +357,11 @@ async function sincronizarSite(e) {
   do { await new Promise((r) => setTimeout(r, 2000)); await carregar(); } while ((estado.site || {}).enviando);
 }
 async function carregar() {
-  estado = await api('/api/estado');
+  try { estado = await api('/api/estado'); }
+  catch (e) {
+    if (!estado.acervo) $('#lista').innerHTML = `<div class="vazio" role="alert">Não consegui carregar os artigos: ${esc(e.message)}. Recarregue a página para tentar de novo.</div>`;
+    throw e;
+  }
   vincularCopias(estado);
   $('#nLer').textContent = estado.para_ler.length;
   $('#nLido').textContent = estado.lido.length;
@@ -493,9 +497,10 @@ function renderItemLista(i, abaOrigem) {
 }
 
 function listar() {
+  const carregando = !estado.acervo;   // a lista ainda não chegou: não é o mesmo que estar vazia
   const itens = listaDaAba(aba);
   const q = $('#busca').value.trim();
-  const temFiltro = Boolean(q) || filtroLista.size > 0;
+  const temFiltro = !carregando && (Boolean(q) || filtroLista.size > 0);
   if ($('#buscaLimpar')) $('#buscaLimpar').hidden = !q;
   const vis = filtrarOrdenar(itens, q);
   $('#tLista').textContent = TEXTOS[aba][0];
@@ -507,6 +512,10 @@ function listar() {
     $('#buscaCont').textContent = temFiltro
       ? `${vis.length} de ${itens.length} em ${TEXTOS[aba][0]}${outros.length ? ` · +${outros.length} em outras abas` : ''}`
       : '';
+  }
+  if (carregando) {
+    $('#lista').innerHTML = '<div class="vazio" role="status">Carregando os artigos…</div>';
+    return;
   }
   if (!temFiltro) {
     $('#lista').innerHTML = vis.length ? vis.map((i) => renderItemLista(i, null)).join('') : '<div class="vazio">Nada aqui ainda.</div>';

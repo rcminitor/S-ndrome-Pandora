@@ -158,14 +158,17 @@ class Cofre:
     def fontes_por_pdf(self) -> dict[str, dict]:
         return {d["pdf"].lower(): d for d in self.todas() if d["pdf"]}
 
-    def fonte_do_pdf(self, nome_pdf: str) -> dict | None:
+    def fonte_do_pdf(self, nome_pdf: str, fontes: dict[str, dict] | None = None) -> dict | None:
+        """Quem consulta muitos PDFs de uma vez passa `fontes` (de fontes_por_pdf): sem isso, cada consulta
+        reconfere a data de todas as notas."""
         # Cópia da mesma fonte, vinculada por solicitação do pesquisador.
         aliases = {
             "01_buffington_2014_fus_to_pandora_copia_europepmc.pdf":
                 "tony-buffington-et-al-2014-from-fus-to-pandora-syndrome.pdf",
         }
         nome = nome_pdf.lower()
-        fontes = self.fontes_por_pdf()
+        if fontes is None:
+            fontes = self.fontes_por_pdf()
         return fontes.get(nome) or fontes.get(aliases.get(nome, ""))
 
     def status_por_codigo(self) -> dict[str, str]:
