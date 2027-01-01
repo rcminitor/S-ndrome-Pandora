@@ -5,13 +5,18 @@ O Marker não grava as figuras (sem o servidor do Surya elas somem ou viram tabe
 então o recorte sai do próprio PDF: acha a legenda ("Fig. 1.", "Table 2") e a área gráfica dela.
 Se a área não for reconhecida, vai a página inteira: melhor sobrar do que faltar.
 """
+import json
 import re
 from pathlib import Path
 
 import pymupdf
 
-# Depois do número: pontuação, quebra ou maiúscula (revistas SAGE). "Figure 1 shows..." é texto, não legenda.
-LEGENDA = re.compile(r"^[\s#*_>]*(fig(?:ure|ura|\.)?|table|tabela)\s*(\d{1,3}|[IVX]{1,5})\b\s*\**(?:\s*(?:[.:|—–]|\n|$)|\s+(?=(?-i:[A-ZÀ-Ý])))", re.I)
+# Depois do número: pontuação, hífen ou ponto médio (JAVMA), quebra ou maiúscula (SAGE).
+# "Figure 1 shows..." é texto, não legenda; "Figure 1-3" é intervalo. "l" é o 1 lido pelo OCR.
+LEGENDA = re.compile(r"^[\s#*_>]*(fig(?:ure|ura|\.)?|table|tabela)\s*-?\s*(\d{1,3}|[IVX]{1,5}|(?-i:l))\b\s*\**"
+                     r"(?:\s*(?:[.:|—–·•]|-(?!\d{1,2}\b)|\n|$)|\s+(?=(?-i:[A-ZÀ-Ý])))", re.I)
+# legenda grudada no meio de um bloco: só com ponto médio ou hífen e título, que não aparecem em frase corrida
+NO_MEIO = re.compile(r"\s*(fig(?:ure|\.)?|table)\s*\d{1,2}\s*(?:·|-(?=(?-i:[A-Z])))", re.I)
 PARAGRAFO = 200  # caracteres: acima disso é texto corrido, não rótulo de figura
 
 
@@ -20,7 +25,7 @@ def chave(texto: str) -> str | None:
     m = LEGENDA.match(texto)
     if not m:
         return None
-    return ("fig" if m.group(1).lower().startswith("f") else "tab") + m.group(2).lower()
+    return ("fig" if m.group(1).lower().startswith("f") else "tab") + ("1" if m.group(2) == "l" else m.group(2).lower())
 
 
 def _cruza_x(a, b) -> bool:
@@ -36,6 +41,24 @@ def _juntar(blocos: list) -> list:
         else:
             saida.append((r, t))
     return saida
+
+
+def _blocos(pagina) -> list:
+    """Blocos de texto (retângulo, texto), separando a legenda que veio grudada no meio de um bloco."""
+    saida = []
+    for b in pagina.get_text("dict")["blocks"]:
+        if b["type"] != 0:
+            continue
+        partes = []
+        for linha in b["lines"]:
+            texto = "".join(s["text"] for s in linha["spans"])
+            if not partes or NO_MEIO.match(texto):
+                partes.append([pymupdf.Rect(linha["bbox"]), texto])
+            else:
+                partes[-1][0] |= pymupdf.Rect(linha["bbox"])
+                partes[-1][1] += "\n" + texto
+        saida += [(r, t.strip()) for r, t in partes if t.strip()]
+    return _juntar(saida)
 
 
 def _area(pagina, legenda, blocos: list, graficos: list, tabela: bool):
@@ -95,25 +118,37 @@ def recortar(pdf: Path, destino: Path, dpi: int = 150) -> dict[str, list[str]]:
     for velho in destino.glob("*.png"):
         velho.unlink()
     feitos: dict[str, list[str]] = {}
+    # páginas que o usuário manda inteiras (figura sem legenda em PDF escaneado): [2, 5]
+    extra = destino.parent / "paginas_extras.json"
+    inteiras = set(json.loads(extra.read_text(encoding="utf-8"))) if extra.is_file() else set()
+
+    def gravar(pagina, k: str, area) -> None:
+        n = len(feitos.get(k, []))
+        nome = f"{k}{'_' + str(n + 1) if n else ''}_p{pagina.number + 1}.png"
+        pagina.get_pixmap(clip=area, dpi=dpi).save(destino / nome)
+        feitos.setdefault(k, []).append(nome)
+
     with pymupdf.open(pdf) as doc:
         for pagina in doc:
-            blocos = [(pymupdf.Rect(b[:4]), b[4].strip()) for b in pagina.get_text("blocks") if b[6] == 0]
-            blocos = _juntar(blocos)
-            legendas = [(r, chave(t)) for r, t in blocos if chave(t)]
-            if not legendas:
+            if pagina.number + 1 in inteiras:
+                gravar(pagina, f"figp{pagina.number + 1}", pagina.rect)
                 continue
-            graficos = [pymupdf.Rect(i["bbox"]) for i in pagina.get_image_info()]
-            graficos += [pymupdf.Rect(d["rect"]) for d in pagina.get_drawings()]
+            blocos = _blocos(pagina)
+            legendas = [(r, chave(t)) for r, t in blocos if chave(t)]
+            imagens = [pymupdf.Rect(i["bbox"]) & pagina.rect for i in pagina.get_image_info()]
+            if not legendas:
+                # foto ou tabela-imagem sem legenda no texto; página escaneada inteira fica de fora
+                for r in imagens:
+                    if 0.15 <= r.get_area() / pagina.rect.get_area() < 0.9:
+                        gravar(pagina, f"figp{pagina.number + 1}", r)
+                continue
+            graficos = imagens + [pymupdf.Rect(d["rect"]) for d in pagina.get_drawings()]
             # fora: fundo de página inteira; linhas finas ficam (são as réguas das tabelas)
             graficos = [g + (0, 0, 0, 0.5) for g in graficos
                         if g.width > 2 and not (g.width > 0.95 * pagina.rect.width and g.height > 0.9 * pagina.rect.height)]
             for legenda, k in legendas:
                 area = _area(pagina, legenda, blocos, graficos, k.startswith("tab"))
-                area = pagina.rect if area is None else (area + (-4, -4, 4, 4)) & pagina.rect
-                n = len(feitos.get(k, []))
-                nome = f"{k}{'_' + str(n + 1) if n else ''}_p{pagina.number + 1}.png"
-                pagina.get_pixmap(clip=area, dpi=dpi).save(destino / nome)
-                feitos.setdefault(k, []).append(nome)
+                gravar(pagina, k, pagina.rect if area is None else (area + (-4, -4, 4, 4)) & pagina.rect)
     return feitos
 
 

@@ -19,7 +19,25 @@ class TestRecortes(unittest.TestCase):
         self.assertEqual(recortes.chave("Figure 1 Photograph of a cat"), "fig1")
         self.assertEqual(recortes.chave("TABLE IV\nResultados"), "tabiv")
         self.assertIsNone(recortes.chave("Figure 1 shows the cat"))
+        self.assertEqual(recortes.chave("Table 2-0wner-reported signs"), "tab2")
+        self.assertEqual(recortes.chave("Table1·Results"), "tab1")
+        self.assertEqual(recortes.chave("Table-2: Clinical signs"), "tab2")
+        self.assertEqual(recortes.chave("Table l-Final diagnosis"), "tab1")
+        self.assertIsNone(recortes.chave("Figure 1-3 show the cats"))
         self.assertIsNone(recortes.chave("As seen in Table 1."))
+
+    def test_imagem_sem_legenda_e_pagina_pedida(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pdf = Path(tmp) / "a.pdf"
+            doc = pymupdf.open()
+            foto = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 40, 30), False)
+            doc.new_page().insert_image(pymupdf.Rect(50, 50, 450, 350), pixmap=foto)
+            doc.new_page().insert_text((100, 100), "Texto")
+            doc.save(pdf)
+            doc.close()
+            (Path(tmp) / "paginas_extras.json").write_text("[2]", encoding="utf-8")
+            feitos = recortes.recortar(pdf, Path(tmp) / "r")
+            self.assertEqual(feitos, {"figp1": ["figp1_p1.png"], "figp2": ["figp2_p2.png"]})
 
     def test_figuras_lado_a_lado_nao_se_repetem(self):
         with tempfile.TemporaryDirectory() as tmp:
