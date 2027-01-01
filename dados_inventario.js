@@ -2187,7 +2187,7 @@ window.DADOS_INVENTARIO = [
         "comoUsar": "Núcleo: Qualificação (metodologia), seção de avaliação de desempenho e calibração. Argumento que sustenta: a acurácia (escore de Brier) e a calibração (teste $Z$) são medidas diferentes e devem ser reportadas separadamente. Tabela sugerida: por modelo, escore de Brier com sua decomposição (calibração e nitidez), $Z$ de Spiegelhalter, ECE (M6), risco médio previsto e frequência observada, com a curva de calibração ao lado. O $Z$ e o ECE podem dar 0 em um modelo que exagera o risco nos dois grupos, porque os desvios se cancelam (conta da IA, 23/12/2026; não está na carta).",
         "arquivo": "PDF/Relevantes/Use of Brier score to assess binary predictions.pdf",
         "referencia": "RUFIBACH, Kaspar. Use of Brier score to assess binary predictions [carta ao editor]. Journal of Clinical Epidemiology, v. 63, n. 8, p. 938–939, 2010. DOI: 10.1016/j.jclinepi.2009.11.009.",
-        "status": "fichamento concluído",
+        "status": "fichamento concluido",
         "ano": "2010",
         "titulo": "Use of Brier score to assess binary predictions",
         "nucleo": "Qualificação (metodologia)"
@@ -2221,7 +2221,7 @@ window.DADOS_INVENTARIO = [
         "comoUsar": "Núcleo: Qualificação (metodologia). Seção: Materiais e Métodos (estimação bayesiana da classe latente) e Resultados (estabilidade das classes entre cadeias). Argumento que sustenta: a classe latente só é interpretável depois de tratar a troca de rótulos, por priori, restrição bem escolhida ou reetiquetagem, com o procedimento e a regra do nome da classe declarados, e com verificação de multimodalidade genuína. (Corrigido em 23/12/2026.)",
         "arquivo": "PDF/Relevantes/Stephens_2000_Label_Switching_Mixture_Models.pdf",
         "referencia": "STEPHENS, Matthew. Dealing with label switching in mixture models. Journal of the Royal Statistical Society: Series B, v. 62, parte 4, p. 795–809, 2000.",
-        "status": "fichamento concluído (pp. 795–809 lidas)",
+        "status": "fichamento concluido",
         "ano": "2000",
         "titulo": "Dealing with label switching in mixture models",
         "nucleo": "Qualificação (metodologia)"
@@ -2238,7 +2238,7 @@ window.DADOS_INVENTARIO = [
         "comoUsar": "Núcleo: Qualificação (metodologia), seção de avaliação do modelo (calibração). Argumento que sustenta: a saída da 1D-CNN só pode ser lida como probabilidade depois de calibrada, e a calibração deve ser medida contra o rótulo disponível, com validação agrupada por animal. Figura sugerida: diagrama de confiabilidade antes e depois da calibração, no formato da Fig. 4 do artigo (p. 8).",
         "arquivo": "PDF/Relevantes/Guo_et_al_2017_Calibration_ECE.pdf",
         "referencia": "GUO, Chuan; PLEISS, Geoff; SUN, Yu; WEINBERGER, Kilian Q. On calibration of modern neural networks. In: INTERNATIONAL CONFERENCE ON MACHINE LEARNING, 34., 2017, Sydney. Proceedings [...]. Sydney: PMLR, 2017. v. 70, p. 1321–1330.",
-        "status": "fichamento concluído",
+        "status": "fichamento concluido",
         "ano": "2017",
         "titulo": "On Calibration of Modern Neural Networks",
         "nucleo": "Qualificação (metodologia)"
@@ -2255,7 +2255,7 @@ window.DADOS_INVENTARIO = [
         "comoUsar": "Núcleo: Qualificação (metodologia), seção de inferência bayesiana. Argumento que sustenta: a estimação da classe latente e dos parâmetros da 1D-CNN com efeitos aleatórios por animal precisa de um amostrador que lide com posteriores de alta dimensão e correlacionadas. O NUTS é a escolha padrão para isso, mas exige marginalizar as variáveis discretas. Tabela sugerida: ESS por gradiente e R-hat por parâmetro, com o aquecimento declarado.",
         "arquivo": "PDF/Relevantes/Hoffman_Gelman_2014_NUTS_HMC.pdf",
         "referencia": "HOFFMAN, Matthew D.; GELMAN, Andrew. The No-U-Turn Sampler: adaptively setting path lengths in Hamiltonian Monte Carlo. Journal of Machine Learning Research, v. 15, p. 1593–1623, 2014.",
-        "status": "fichamento concluído (pp. 1–31 de 31 lidas)",
+        "status": "fichamento concluido",
         "ano": "2014",
         "titulo": "The No-U-Turn Sampler: adaptively setting path lengths in Hamiltonian Monte Carlo",
         "nucleo": "Qualificação (metodologia)"
@@ -2272,7 +2272,7 @@ window.DADOS_INVENTARIO = [
         "comoUsar": "Núcleo: Qualificação (metodologia), seção de validação e comparação de modelos. Argumento que sustenta: a comparação entre modelos e a estimativa de acurácia fora da amostra devem respeitar a estrutura por animal. PSIS-LOO só vale para o modelo bayesiano e precisa do diagnóstico $\\hat k$. Tabela sugerida: elpd (ou log loss agrupado por animal) com erro padrão, e o número de pontos com $\\hat k > 0{,}7$.",
         "arquivo": "PDF/Relevantes/Vehtari_Gelman_Gabry_2017_LOO_WAIC.pdf",
         "referencia": "VEHTARI, Aki; GELMAN, Andrew; GABRY, Jonah. Practical Bayesian model evaluation using leave-one-out cross-validation and WAIC. Statistics and Computing, v. 27, p. 1413–1432, 2017. DOI: 10.1007/s11222-016-9696-4.",
-        "status": "fichamento concluído (pp. 1–20 de 20 lidas)",
+        "status": "fichamento concluido",
         "ano": "2017",
         "titulo": "Practical Bayesian model evaluation using leave-one-out cross-validation and WAIC",
         "nucleo": "Qualificação (metodologia)"
