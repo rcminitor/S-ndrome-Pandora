@@ -1,22 +1,32 @@
 # -*- coding: utf-8 -*-
-"""Botão "Travei" da aba Estudo: um passo por trava; em "vale ler" e "não guardei", quem responde é a IA."""
+"""Botão "Travei" da aba Estudo: uma ação por trava, com a IA ou o Tutor respondendo, sem escrever por ele."""
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 
 RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "painel_ia"))
+import tutor_evidencias  # noqa: E402
+import tutor_prompt  # noqa: E402
+import tutor_sessoes  # noqa: E402
 
 
-def test_travei_fica_na_aba_estudo_com_um_passo_por_trava():
+def test_travei_fica_na_aba_estudo_com_uma_acao_por_trava():
     html = (RAIZ / "index.html").read_text(encoding="utf-8")
     ini = html.index('id="secTravei"')
     assert html.index('id="tab-agentes"') < ini < html.index('id="ajudanteConteudo"')
     bloco = html[ini:html.index('id="ajudanteConteudo"')]
-    itens = re.findall(r'<details name="travei" class="es-trava"><summary>[^<]+</summary><p>[^<]+</p></details>', bloco)
-    assert len(itens) == 6
+    itens = bloco.split('<details name="travei" class="es-trava">')[1:]
+    assert len(itens) == 8
+    for item in itens[1:]:                                       # "vale ler" responde sozinho; o resto tem botão
+        assert "<button" in item, item[:80]
+    assert set(re.findall(r'<form data-trava="(\w+)">', bloco)) == set(tutor_prompt.MODOS_TRAVEI)
+    assert all(i in bloco for i in ('id="livreTexto"', 'id="livreComecar"', 'id="livreLevar"', 'id="livreParar"'))
+    assert html.index('src="estudo_escrever.js') < html.index('src="estudo_travei.js')
     assert '<summary>Não sei se vale ler</summary><div id="valeLerConteudo"></div>' in bloco   # leitura_comentada.js
     assert 'id="naoGuardeiConteudo"' in bloco and 'id="naoGuardeiResposta"' in bloco
     assert "diga a ideia central em uma frase" not in bloco       # a pergunta solta que não ajudava
@@ -51,3 +61,107 @@ def test_li_e_nao_guardei_questiona_cada_artigo_com_o_que_a_ia_anotou():
     """
     r = subprocess.run(["node", "-e", roteiro], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
     assert r.returncode == 0, r.stderr
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="Node não instalado")
+def test_pedido_de_cada_trava_ao_tutor():
+    js = (RAIZ / "estudo_travei.js").read_text(encoding="utf-8")
+    escrever = (RAIZ / "estudo_escrever.js").read_text(encoding="utf-8")
+    regras = (js[js.index("  const PEDIDOS = {"):js.index("  // --- fim das regras")]
+              + escrever[escrever.index("  function ligarPaginas"):escrever.index("  // SOS \"Li e não guardei\"")])
+    roteiro = "const assert = require('node:assert/strict');\n" + regras + r"""
+    const ctx = { artigo: { titulo: 'Adrenais', ano: 2003 }, leitura: null, lidas: ['50'], evidencias: [] };
+    assert.equal(pedidoTrava('explicar', ' ', ctx), null);                  // sem trecho e sem leitura da IA
+    const artigo = pedidoTrava('explicar', '', { ...ctx, leitura: { impressao: 'I.', pontos_principais: [{ ponto: 'P.', pagina_pdf: 2 }] } });
+    assert.ok(artigo.rascunho.includes('“Adrenais” (2003)') && artigo.rascunho.includes('- P. (p. 2 do PDF)'));
+    assert.ok(pedidoTrava('explicar', 'We rewrite the loss.', ctx).rascunho.endsWith('Trecho difícil:\nWe rewrite the loss.'));
+    assert.deepEqual(pedidoTrava('fontes', ' P? ', ctx), { modo: 'fontes', rascunho: 'P?', lidas: ['50'], auto_evidencias: true });
+    const tres = pedidoTrava('topicos', 'Ideia', { ...ctx, evidencias: ['Evidência · 51\nPágina: p. 3'] });
+    assert.ok(!tres.auto_evidencias && tres.rascunho.includes('p. 3'));     // só as evidências dele
+    assert.deepEqual(pedidoTrava('topicos', 'Ideia', ctx), { modo: 'topicos', rascunho: 'Ideia', lidas: ['50'], auto_evidencias: true });
+    assert.equal(pedidoTrava('ordem', 'um só', ctx), null);
+    assert.equal(pedidoTrava('ordem', '- b\n\n2) a\n3 gatos', ctx).rascunho, 'T1. b\nT2. a\nT3. 3 gatos');
+    assert.deepEqual([relogio(300000), relogio(61500), relogio(900)], ['5:00', '1:02', '0:01']);
+    const ev = [{ arquivo: 'a (1).pdf', pagina: 3, codigo: '51', url_pdf: 'http://127.0.0.1:8765/pdf?id=a%20(1).pdf#page=3' }];
+    assert.equal(ligarPaginas('ver [a (1).pdf | p. 3] e [b.pdf | p. 3]', ev),
+      'ver [#51, p. 3 do PDF](http://127.0.0.1:8765/pdf?id=a%20%281%29.pdf#page=3) e [b.pdf | p. 3]');
+    """
+    r = subprocess.run(["node", "-e", roteiro], capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 0, r.stderr
+
+
+def test_modos_do_travei_usam_regras_curtas_e_nao_escrevem():
+    for modo in tutor_prompt.MODOS_TRAVEI:
+        assert modo in tutor_sessoes.MODOS_VALIDOS
+        sistema, usuario, avisos = tutor_prompt.montar_prompt_pre_banca("T1. a\nT2. b", modo=modo)
+        assert "NÃO escreve a tese" in sistema and "NÃO CONFIRMADO" in sistema, modo
+        assert "Analise em camadas" not in sistema and not avisos, modo
+        if modo != "base":                                     # sem nada lido, "base" usa o formato de quem ainda não tem
+            assert tutor_prompt.FORMATOS_POR_MODO[modo] in usuario, modo
+    assert "Analise em camadas" in tutor_prompt.montar_prompt_pre_banca("Texto.")[0]
+    # Trecho de artigo em inglês não é pedido de escrita; pedido em português continua recusado.
+    avisos = tutor_prompt.montar_prompt_pre_banca("We rewrite the loss.", modo="explicar")[2]
+    assert not tutor_prompt.pede_escrita(avisos)
+    for modo in tutor_prompt.MODOS_TRAVEI:
+        assert tutor_prompt.pede_escrita(tutor_prompt.montar_prompt_pre_banca("Escreva o parágrafo.", modo=modo)[2]), modo
+
+
+def test_conferencia_da_trava_acusa_pagina_de_fora_e_topico_esquecido():
+    conferir = lambda *a: tutor_prompt.conferir_trava(*a)[1]
+    prompt = "- [a.pdf | p. 3] (página física do PDF): texto\nT1. um\nT2. dois\nT10. dez"
+    assert conferir("base", "[a.pdf | p. 3]", prompt) == []
+    assert "a.pdf | p. 9" in conferir("base", "[a.pdf | p. 9]", prompt)[0]
+    assert conferir("topicos", "[Evidência · 50 | p. 2]", prompt) == []          # o cartão dele não é arquivo do acervo
+    assert conferir("ordem", "T2, T1 e T10", prompt) == []
+    assert "T1." in conferir("ordem", "T2 e T10", prompt)[0]
+    assert "glândula adrenal" in conferir("explicar", "Os rins produzem cortisol.", "small adrenal glands")[0]
+    assert conferir("explicar", "Os rins filtram.", "the kidney filters") == []
+    termos = "**Feline interstitial cystitis (FIC)** → x\n**Interdisciplinary cystitis (IC)** → y"
+    assert conferir("explicar", termos, "cats with feline interstitial cystitis") == [
+        "Não achei no texto: Interdisciplinary cystitis. Confira esse termo no artigo."]
+
+
+def test_fonte_que_nao_responde_sai_da_lista():
+    resposta = "1. **Fique com estas**\n- [a.pdf | p. 1] → descreve sensores → já lida\n- [b.pdf | p. 2] → fala de estresse, mas não menciona sensores → já lida\n\n2. **Pode fechar**\nx\n\n3. **Comece por**\ny"
+    nova, avisos = tutor_prompt.conferir_trava("fontes", resposta, "- AINDA NÃO LIDA [a.pdf | p. 1] (x): t\n- JÁ LIDA [b.pdf | p. 2] (x): t")
+    assert "b.pdf" not in nova and "Pode fechar" in nova and "1 fonte(s)" in avisos[0]
+    assert "[a.pdf | p. 1] → descreve sensores → ler só esta página" in nova
+
+
+def test_fonte_nao_lida_nao_conta_como_base():
+    prompt = "- JÁ LIDA [a.pdf | p. 1] (x): t\n- AINDA NÃO LIDA [b (1).pdf | p. 2] (x): t"
+    resposta = "1. **Resposta**: Sim.\n\n2. **O que você já tem**:\n- [a.pdf | p. 1] → sustenta\n- [b (1).pdf | p. 2] → sustenta\n\n3. **Até**: x\n\n4. **O que falta**: [b (1).pdf | p. 2]"
+    nova, avisos = tutor_prompt.conferir_trava("base", resposta, prompt)
+    assert nova == resposta.replace("- [b (1).pdf | p. 2] → sustenta\n", "") and "1 fonte(s)" in avisos[0]
+
+
+def test_filtro_de_fontes_prefere_lidas_e_lista_ouro_sem_trocar_de_assunto(tmp_path):
+    (tmp_path / "Notas").mkdir()
+    assert tutor_evidencias.lista_ouro(tmp_path) == set()
+    (tmp_path / "Notas" / "Lista Ouro — Q.md").write_text(
+        "- [x] **1. `#51`** — A\n- [ ] **12. `N175`** — B\n*(Fora dos 20: **`N58`**)*\n", encoding="utf-8")
+    ouro = tutor_evidencias.lista_ouro(tmp_path)
+    assert ouro == {"51", "N175"}
+    trechos = [{"codigo": c, "titulo_artigo": "", "abnt": "REF", "texto": "gato", "pagina": p, "score": s} for c, p, s in
+               (("N1", 1, .70), ("51", 2, .66), ("51", 9, .65), ("N175", 3, .64), ("", 1, .64), ("N2", 4, .63), ("N58", 5, .50))]
+    r = tutor_evidencias.melhores_fontes(trechos, {"51", "N58"}, ouro, 3, .70)
+    assert [(t["codigo"], t["pagina"]) for t in r] == [("51", 2), ("N1", 1), ("N175", 3)]       # N58: lida, mas de outro assunto
+    assert (r[0]["situacao"], r[0]["lida"], r[1]["lida"]) == ("fonte #51, REF; Lista Ouro", True, False)
+    # A tradução em português puxa a fonte, mas a página é a do original.
+    mapa = {"liu 2018 - wavelet.pdf": {"codigo": "N2"}}
+    assert tutor_evidencias.codigo_da_traducao("Liu 2018 - Wave — tradução.pdf", mapa) == "N2"
+    assert tutor_evidencias.codigo_da_traducao("Liu 2018 - Wavelet.pdf", mapa) == ""
+    topo = [dict(trechos[5], score=.72, pagina=99, traducao=True), *trechos]
+    r = tutor_evidencias.melhores_fontes(topo, {"51"}, ouro, 3, .72)
+    assert ("N2", 4) in [(t["codigo"], t["pagina"]) for t in r]
+
+
+def test_base_separa_o_que_ele_leu_do_que_falta_ler():
+    t = [{"arquivo": "a.pdf", "pagina": 1, "texto": "x", "lida": True, "situacao": "fonte #1"},
+         {"arquivo": "b.pdf", "pagina": 2, "texto": "y", "lida": False, "situacao": "fonte #2"}]
+    usuario = tutor_prompt.montar_prompt_pre_banca("Afirmo.", trechos=t, modo="base")[1]
+    assert "- JÁ LIDA [a.pdf | p. 1]" in usuario and "- AINDA NÃO LIDA [b.pdf | p. 2]" in usuario
+    assert tutor_prompt.FORMATO_BASE in usuario
+    usuario = tutor_prompt.montar_prompt_pre_banca("Afirmo.", trechos=t[1:], modo="base")[1]
+    assert tutor_prompt.FORMATO_BASE_FALTA in usuario                 # quem diz que falta é o código, não o modelo
+    assert "Falta uma referência." in tutor_prompt.ABERTURA_SEM_BASE

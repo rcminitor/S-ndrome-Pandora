@@ -184,6 +184,7 @@ class PreBancaReq(BaseModel):
     sessao_id: int | None = None
     modo: str = "revisao"
     auto_evidencias: bool = True
+    lidas: list[str] = []            # códigos das fontes que ele já marcou como lidas (botão Travei)
 
 
 class NovaSessaoReq(BaseModel):
@@ -739,6 +740,28 @@ def _buscar_evidencias_automaticas(rascunho, ja_anexados, max_total=tutor_eviden
         DB_PATH, carregar_fontes(), gerar_embedding, max_total, obras_citadas(capitulo))
 
 
+def _fontes_da_trava(modo: str, texto: str, lidas: list[str]) -> list[dict]:
+    """Travei: as páginas dos PDFs originais que tratam do texto, uma por fonte. Quem corta é o código; o modelo
+    só explica. Em "base", primeiro o que ele já leu e depois as candidatas a ler."""
+    fontes, mapa = carregar_fontes(), mapear_pdfs_para_fontes()
+    lidas_ok = {str(c).strip().lstrip("#").upper() for c in lidas}
+    ouro = tutor_evidencias.lista_ouro(VAULT_DIR)
+    trechos, traducoes = [], {}
+    for t in _executar_busca(texto, TRECHOS_POR_BUSCA, "PDF")["resultados"]:
+        if not t["codigo"]:
+            if t["arquivo"] not in traducoes:
+                traducoes[t["arquivo"]] = tutor_evidencias.codigo_da_traducao(t["arquivo"], mapa)
+            t["codigo"], t["traducao"] = traducoes[t["arquivo"]], True
+        if t["codigo"] and not fontes.get(t["codigo"].upper(), {}).get("nao_citar"):
+            trechos.append(t)
+    melhor = trechos[0]["score"] if trechos else 0
+    if modo != "base":
+        return tutor_evidencias.melhores_fontes(trechos, lidas_ok, ouro, MAX_FONTES, melhor)
+    ja, falta = ([t for t in trechos if (t["codigo"].upper() in lidas_ok) == lida] for lida in (True, False))
+    return (tutor_evidencias.melhores_fontes(ja, lidas_ok, ouro, MAX_FONTES, melhor)
+            + tutor_evidencias.melhores_fontes(falta, lidas_ok, ouro, MAX_CANDIDATAS, melhor))
+
+
 def _evidencias_resumo(trechos: list[dict]) -> list[dict]:
     return [
         {
@@ -754,7 +777,11 @@ def _evidencias_resumo(trechos: list[dict]) -> list[dict]:
     ]
 
 
-MODOS_SEM_CHECAGEM = ("ferramentas", "plano")      # o que vai na caixa é pergunta, não é texto da tese
+# O que vai na caixa é pergunta, tópico ou trecho de artigo, não é texto da tese.
+MODOS_SEM_CHECAGEM = ("ferramentas", "plano", *tutor_prompt.MODOS_TRAVEI)
+MAX_FONTES = 5                   # o teto de fontes abertas para um parágrafo
+MAX_CANDIDATAS = 3               # "já tenho base?": entre estas o Tutor escolhe uma
+TRECHOS_POR_BUSCA = 4000         # o bastante para achar uma página de cada fonte
 
 
 def _dia_de_hoje() -> dict:
@@ -785,6 +812,9 @@ def _conferir_resposta(prep: dict, prompt_usuario: str, resposta: str, avisos: l
     if inventadas:
         avisos.append(f"Citação que não está no seu texto nem nas evidências: {', '.join(inventadas)}. NÃO CONFIRMADO: "
                       "o modelo pode ter inventado. Não use sem achar o PDF.")
+    if prep["modo"] in tutor_prompt.MODOS_TRAVEI:
+        resposta, achados = tutor_prompt.conferir_trava(prep["modo"], resposta, prompt_usuario)
+        avisos.extend(achados)
     if prep["modo"] == "revisao":
         resposta, retiradas = tutor_prompt.tirar_frases_prontas(resposta, f"{prep['rascunho']}\n{prep['resposta_aluno']}", prompt)
         if retiradas:
@@ -843,6 +873,16 @@ def _preparar_chamada_tutor(req: PreBancaReq) -> dict:
         ferramentas_sel = tutor_ferramentas.buscar_ferramentas_relevantes(consulta_ferr, max_itens=4)
         contexto_ferramentas = tutor_ferramentas.formatar_contexto_ferramentas(ferramentas_sel)
         trechos_usados = _enriquecer_trechos_com_caminho(trechos_iniciais)
+    elif modo in tutor_prompt.MODOS_SEM_ACERVO:
+        trechos_usados = []
+        if modo == "explicar":
+            from traduzir_artigo import filtrar_glossario, ler_glossario
+            contexto_ferramentas = filtrar_glossario(ler_glossario(), rascunho)
+    elif modo in tutor_prompt.MODOS_TRAVEI:
+        # Página em branco com evidências dele: elas já estão no texto, e a busca não entra.
+        trechos_usados = _fontes_da_trava(modo, rascunho, req.lidas) if req.auto_evidencias else []
+        if modo == "base" and not any(t["lida"] for t in trechos_usados):
+            abertura = tutor_prompt.ABERTURA_SEM_BASE
     else:
         if not trechos_iniciais and turnos_anteriores and req.auto_evidencias:
             ultimo_turno = turnos_anteriores[-1]
@@ -870,7 +910,7 @@ def _preparar_chamada_tutor(req: PreBancaReq) -> dict:
             trechos=trechos_usados,
             resposta_aluno=req.resposta_aluno,
             historico_tutor=historico_tutor,
-            perfil="" if modo == "plano" else tutor_prompt.carregar_perfil(VAULT_DIR),
+            perfil="" if modo == "plano" or modo in tutor_prompt.MODOS_TRAVEI else tutor_prompt.carregar_perfil(VAULT_DIR),
             diff_rascunho=diff_resumo,
             modo=modo,
             max_trechos=tutor_evidencias.MAX_EVIDENCIAS,

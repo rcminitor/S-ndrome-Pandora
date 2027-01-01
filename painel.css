@@ -1576,6 +1576,7 @@
 }
 
 .pn-select-field {
+  max-width: 100%;
   background: var(--bg-surface);
   border: 1px solid var(--border-glass);
   color: var(--text-main);

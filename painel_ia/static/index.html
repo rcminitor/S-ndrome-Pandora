@@ -1328,7 +1328,12 @@
         roteiro: 'Roteiro',
         banca: 'Simulação de banca',
         ferramentas: 'Ferramentas',
-        plano: 'Meu plano'
+        plano: 'Meu plano',
+        explicar: 'Travei: texto difícil',
+        fontes: 'Travei: fontes demais',
+        topicos: 'Travei: página em branco',
+        ordem: 'Travei: ordem do argumento',
+        base: 'Travei: já tenho base?'
       };
       document.getElementById('bancaModelo').textContent = data.modo ? (nomesModo[data.modo] || data.modo) : '';
 
@@ -1793,7 +1798,8 @@
         const s = await pedirJson(`/tese/sessoes/${encodeURIComponent(val)}`);
         sessaoAtualId = s.id;
         if (s.modo) {
-          document.getElementById('selModoTutor').value = s.modo;
+          const sel = document.getElementById('selModoTutor');
+          sel.value = [...sel.options].some(o => o.value === s.modo) ? s.modo : 'revisao';   // as do Travei só abrem na aba Estudo
           atualizarPlaceholderModo();
         }
         if (s.capitulo) {

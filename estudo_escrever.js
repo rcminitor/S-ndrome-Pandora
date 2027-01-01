@@ -64,6 +64,14 @@
     return bloco.devolutiva ? '' : 'pedir orientações ao Tutor, neste passo';
   }
 
+  // [arquivo.pdf | p. 3] vira o link da página no PDF, com o código da fonte no lugar do nome do arquivo.
+  function ligarPaginas(texto, evidencias) {
+    return texto.replace(/\[([^[\]|]+)\|\s*p\.\s*(\d+)\s*\](?!\()/g, (inteiro, arquivo, pagina) => {
+      const ev = evidencias.find((e) => e.url_pdf && e.arquivo === arquivo.trim() && e.pagina === Number(pagina));
+      return ev ? `[${ev.codigo ? `#${ev.codigo}` : 'PDF'}, p. ${pagina} do PDF](${ev.url_pdf.replace(/\(/g, '%28').replace(/\)/g, '%29')})` : inteiro;
+    });
+  }
+
   // SOS "Li e não guardei": as perguntas da IA vão como orientação anterior, e a resposta dele é contestada.
   function contestacao(artigo, perguntas, resposta) {
     return {
@@ -173,16 +181,22 @@
   pergunta.oninput = () => guardar({ pergunta: pergunta.value });
   texto.oninput = () => guardar({ texto: texto.value });
 
+  // As evidências da lista do passo 1; null (com aviso) quando passam de cinco.
+  function evidenciasDoBloco() {
+    const evidencias = window.pandoraEscrita.visiveis($('evidenciasEscrita'));
+    if (evidencias.length <= MAX_EVIDENCIAS) return evidencias;
+    if (modo !== 'escrever') mudarModo('escrever');
+    $('secPergunta').open = $('escEvidencias').open = true;
+    $('escEvidencias').scrollIntoView({ block: 'start' });
+    avisar(`Há ${evidencias.length} evidências na lista. Filtre até ficar com ${MAX_EVIDENCIAS} ou menos.`);
+    return null;
+  }
   $('escRoteiroPedir').onclick = async () => {
     if (ocupado) { avisar(ESPERE); return; }
     if (!tema()) { avisar('Escolha o bloco de estudo.'); $('escBloco').focus(); return; }
     if (!bloco.pergunta.trim()) { avisar('Escreva primeiro a pergunta do parágrafo.'); pergunta.focus(); return; }
-    const evidencias = window.pandoraEscrita.visiveis($('evidenciasEscrita'));
-    if (evidencias.length > MAX_EVIDENCIAS) {
-      $('escEvidencias').open = true;
-      avisar(`Há ${evidencias.length} evidências na lista. Filtre até ficar com ${MAX_EVIDENCIAS} ou menos.`);
-      return;
-    }
+    const evidencias = evidenciasDoBloco();
+    if (!evidencias) return;
     $('escRoteiroCaixa').hidden = false;
     $('escRoteiroCaixa').open = $('secRascunho').open = true;
     $('secPergunta').open = false;                          // escrever com as evidências fechadas
@@ -251,7 +265,10 @@
     const t = document.createElement('template');
     t.innerHTML = window.pandoraMdHtml(String(md).replace(/&/g, '&amp;').replace(/</g, '&lt;'));
     t.content.querySelectorAll('img').forEach((i) => i.remove());
-    t.content.querySelectorAll('a').forEach((a) => { if (!/^https?:/i.test(a.getAttribute('href') || '')) a.removeAttribute('href'); });
+    t.content.querySelectorAll('a').forEach((a) => {
+      if (!/^https?:/i.test(a.getAttribute('href') || '')) a.removeAttribute('href');
+      else { a.target = '_blank'; a.rel = 'noopener'; }        // o PDF abre ao lado, sem sair do estudo
+    });
     return t.innerHTML;
   }
   const avisosHtml = (avisos) => (avisos?.length ? `<p class="pn-muted">${avisos.map((a) => '⚠ ' + esc(a)).join('<br>')}</p>` : '');
@@ -264,7 +281,7 @@
 
   // Manda o pedido ao Tutor e pinta a resposta enquanto ela chega. `valeu`: veio inteira e não foi recusa.
   async function consultar(corpo, espera, pintar) {
-    const botoes = ['tutorPedir', 'tutorEnviar', 'escRoteiroPedir'].map($);
+    const botoes = [...['tutorPedir', 'tutorEnviar', 'escRoteiroPedir'].map($), ...document.querySelectorAll('#secTravei form button')];
     const r = { texto: '', sessao: corpo.sessao_id || null, valeu: false };
     const falhou = (motivo) => pintar(`<p role="alert">${r.texto ? 'Resposta incompleta. ' : ''}${esc(motivo)}</p>${r.texto ? formatar(r.texto) : ''}`);
     let fim = false;
@@ -290,7 +307,9 @@
             fim = true;
             r.texto = ev.dados.avaliacao || r.texto;
             r.valeu = Boolean(r.texto) && !ev.dados.recusado;
-            pintar(avisosHtml(ev.dados.avisos) + formatar(r.texto));
+            const ligado = ligarPaginas(r.texto, ev.dados.evidencias_usadas || []);
+            r.semLinks = ligado.replace(/\[([^\]]+)\]\(https?:[^)]*\)/g, '$1');      // no passo 2 ele escreve com tudo fechado
+            pintar(avisosHtml(ev.dados.avisos) + formatar(ligado));
           } else if (ev.nome === 'error') { fim = true; falhou(ev.dados.detail || 'O Tutor falhou no meio da resposta.'); }
         }
       }
@@ -318,7 +337,14 @@
     if (modo === daqui) $('tutorResponder').hidden = !conversa.sessao;
   }
 
+  // Rascunho livre correndo (estudo_travei.js): primeiro escrever, depois corrigir.
+  function revisaoTravada() {
+    const minutos = modo === 'escrever' && Math.ceil((window.pandoraRascunhoLivre?.faltam() || 0) / 60000);
+    if (minutos) avisar(`Rascunho livre: a revisão abre em ${minutos} min. Continue escrevendo.`);
+    return Boolean(minutos);
+  }
   $('tutorPedir').onclick = () => {
+    if (revisaoTravada()) return;
     const corpo = pedido(modo, window.pandoraFoco?.artigo(), $('ajComentEstudo')?.value || '', bloco);
     if (!corpo) { avisar(modo === 'escrever' ? 'Escreva o parágrafo no passo 2 primeiro.' : 'Escolha um artigo primeiro.'); return; }
     perguntar(corpo);
@@ -335,12 +361,43 @@
   $('tutorResponder').onsubmit = (e) => {
     e.preventDefault();
     const c = conversas[modo], resposta = $('tutorResposta').value.trim();
-    if (!c || !resposta || ocupado) return;
+    if (!c || !resposta || ocupado || revisaoTravada()) return;
     // No modo Escrever vai o texto de agora: ele pode ter corrigido depois da primeira devolutiva.
     const corpo = modo === 'escrever' ? pedido(modo, null, '', bloco) : c.pedido;
     if (!corpo) { avisar('Escreva o parágrafo no passo 2 primeiro.'); return; }
     $('tutorResposta').value = '';
     perguntar({ ...corpo, historico_tutor: '', resposta_aluno: resposta, sessao_id: c.sessao });
+  };
+
+  // O que o botão Travei usa daqui (estudo_travei.js).
+  window.pandoraTutor = {
+    consultar(corpo, espera, pintar) {
+      if (!ocupado) return consultar(corpo, espera, pintar);
+      avisar(ESPERE);
+      return null;
+    },
+    pergunta: () => bloco.pergunta,
+    evidencias: evidenciasDoBloco,
+    // Sem roteiro ainda, o de três frases vale como o do bloco. Devolve se ficou com ele.
+    adotarRoteiro(perguntaDele, roteiro) {
+      if (bloco.roteiro || bloco.fechado) return false;
+      guardar({ pergunta: bloco.pergunta || perguntaDele, roteiro });
+      mostrarBloco();
+      return true;
+    },
+    // O rascunho livre entra no fim do parágrafo dele, sem apagar nada. Devolve se entrou.
+    receberTexto(novo) {
+      if (bloco.fechado) { avisar('O bloco aberto já foi fechado. Comece outro bloco antes de levar este texto.'); return false; }
+      guardar({ texto: [bloco.texto.trim(), novo.trim()].filter(Boolean).join('\n\n') });
+      texto.value = bloco.texto;
+      this.abrirEscrita();
+      return true;
+    },
+    abrirEscrita() {
+      if (modo !== 'escrever') mudarModo('escrever');
+      $('secRascunho').open = true;
+      $('secRascunho').scrollIntoView({ block: 'start' });
+    },
   };
 
   document.addEventListener('pandora:foco', () => {

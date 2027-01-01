@@ -66,6 +66,46 @@ def citacoes(texto):
     return list(dict.fromkeys(pares))
 
 
+RE_OURO = re.compile(r"^\s*- \[[ xX]\]\s*\*\*\d+\.\s*`#?([NSM]?\d+)`", re.M)
+# Empurrão na ordem, somado à semelhança (bge-m3: o primeiro lugar e o décimo ficam a uns 0,08 um do outro).
+BONUS_LIDA, BONUS_OURO = 0.06, 0.04
+FOLGA = 0.07                  # abaixo disso do melhor trecho, a fonte já é de outro assunto
+
+
+def lista_ouro(vault_dir) -> set[str]:
+    """Códigos da nota "Lista Ouro" do cofre, a leitura prioritária da qualificação. Sem a nota, conjunto vazio."""
+    notas = sorted((Path(vault_dir) / "Notas").glob("Lista Ouro*.md"))
+    return {c.upper() for n in notas for c in RE_OURO.findall(n.read_text(encoding="utf-8", errors="replace"))}
+
+
+def codigo_da_traducao(arquivo, mapa) -> str:
+    """Código da fonte de um "… — tradução.pdf" (o nome pode vir cortado); "" se não for tradução ou houver dúvida."""
+    nome, sufixo, _ = str(arquivo).lower().rpartition(" — tradução.pdf")
+    if not sufixo:
+        return ""
+    achados = [mapa[nome + ".pdf"]] if nome + ".pdf" in mapa else [f for k, f in mapa.items() if k.startswith(nome.strip())]
+    return str(achados[0]["codigo"]) if len(achados) == 1 else ""
+
+
+def melhores_fontes(trechos, lidas, ouro, limite, melhor):
+    """Uma página por fonte, na ordem de quem ajuda mais: o assunto primeiro, com empurrão para a fonte que ele
+    já leu e para a Lista Ouro. `trechos` vem do mais ao menos parecido; `melhor` é a semelhança do primeiro da
+    busca toda. O trecho com `traducao` só conta para a semelhança: a pergunta é em português, mas a página que
+    ele pode citar é a do original. Cada fonte sai com a `situacao` escrita."""
+    semelhanca, fontes = {}, {}
+    for t in trechos:
+        cod = str(t.get("codigo") or "").upper()
+        if not cod or _parece_referencias(t["texto"]):
+            continue
+        semelhanca.setdefault(cod, t["score"])
+        if cod not in fontes and not t.get("traducao"):
+            situacao = [f"fonte #{cod}, {t.get('titulo_artigo') or t.get('abnt') or 'sem título'}"]
+            fontes[cod] = dict(t, lida=cod in lidas, situacao="; ".join(situacao + ["Lista Ouro"] * (cod in ouro)))
+    ordem = sorted(((semelhanca[c] + BONUS_LIDA * (c in lidas) + BONUS_OURO * (c in ouro), c)
+                    for c in fontes if semelhanca[c] >= melhor - FOLGA), reverse=True)
+    return [fontes[c] for _, c in ordem[:limite]]
+
+
 def recuperar(texto, anexados, db_path, fontes, embedding, limite=MAX_EVIDENCIAS, obras=None):
     """`obras`: citações do capítulo com o título do .bib; evita trazer outra obra de mesmo autor e ano."""
     avisos = []

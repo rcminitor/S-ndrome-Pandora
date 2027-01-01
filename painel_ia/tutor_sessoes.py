@@ -13,7 +13,8 @@ import sqlite3
 from datetime import datetime
 from pathlib import Path
 
-MODOS_VALIDOS = ("revisao", "roteiro", "banca", "ferramentas", "plano")
+MODOS_VALIDOS = ("revisao", "roteiro", "banca", "ferramentas", "plano",
+                 "explicar", "fontes", "topicos", "ordem", "base")     # os cinco do botão Travei
 
 
 def _agora_iso() -> str:
