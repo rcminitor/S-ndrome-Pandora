@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500;1,8..60,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="styles.css?v=20261226c">
-  <link rel="stylesheet" href="painel.css?v=20270101a">
+  <link rel="stylesheet" href="painel.css?v=20270101b">
   <link rel="stylesheet" href="tema.css?v=20261226c">
 </head>
 <body>
@@ -562,10 +562,14 @@
     <div class="tab-pane" id="tab-agentes" role="tabpanel">
       <div class="pn-toolbar"><div>
         <h3 class="card-title pn-m0">Estudar</h3>
-        <p class="pn-muted">Siga a ordem: leia o 1º, depois o 2º. Em cada um, os passos 1 a 5.</p>
+        <p class="pn-muted">Primeiro você, depois a IA. São quatro passos em cada modo.</p>
+      </div>
+      <div class="pill-filters" role="group" aria-label="Modo de estudo">
+        <button type="button" class="filter-pill" data-estudo-modo="ler">📖 Ler</button>
+        <button type="button" class="filter-pill" data-estudo-modo="escrever">✍️ Escrever</button>
       </div></div>
       <!-- Leitura atual: o que fazer agora — estudo_foco.js -->
-      <div id="estudoFoco" class="content-card ef-barra" role="region" aria-label="Leitura atual"></div>
+      <div id="estudoFoco" class="content-card ef-barra es-so-ler" role="region" aria-label="Leitura atual"></div>
       <!-- Destrave: um passo por trava, sem IA (tabela do skill tutor-escrita-tese) -->
       <details id="secTravei" class="content-card es-passo">
         <summary>🆘 Travei</summary>
@@ -579,29 +583,83 @@
         <details name="travei" class="es-trava"><summary>Corrijo em vez de escrever</summary><p>Primeiro escreva até o fim do parágrafo. Corrija depois.</p></details>
         <details name="travei" class="es-trava"><summary>Acho que falta ler mais</summary><p>Diga qual afirmação está sem fonte. Se não houver nenhuma, escreva.</p></details>
       </details>
-      <!-- Passo 1: leitura comentada pela IA — leitura_comentada.js -->
-      <details id="secResumo" class="content-card es-passo">
-        <summary>1. Antes de ler: o que a IA achou</summary>
-        <div id="estudoComentada"><div id="comentadaConteudo"></div></div>
-      </details>
-      <!-- Passo 2: o PDF — ajudante_tutor.js -->
-      <div id="estudoAjudante">
-        <div id="ajudanteConteudo"></div>
+      <!-- MODO LER -->
+      <!-- Passos 2 (o PDF) e 3 (explicar), e a lista "O que ler" — ajudante_tutor.js -->
+      <div class="es-so-ler">
+        <div id="estudoAjudante">
+          <div id="ajudanteConteudo"></div>
+        </div>
+        <div id="estudoNotas"><div id="ajudanteNotas"></div></div>
+        <!-- Passo 4: só depois de ler, a IA; e a evidência que vai para a escrita -->
+        <details id="secConferir" class="content-card es-passo">
+          <summary>4. Conferir e guardar</summary>
+          <details id="secResumo" class="es-trava">
+            <summary>O que a IA achou</summary>
+            <div id="estudoComentada"><div id="comentadaConteudo"></div></div>
+          </details>
+          <details id="secPerguntas" class="es-trava">
+            <summary>Testar se entendi</summary>
+            <div id="estudoPerguntas"><div id="perguntasConteudo"></div></div>
+          </details>
+          <details id="secEvidencia" class="es-trava">
+            <summary>Guardar uma evidência para a escrita</summary>
+            <p class="pn-muted">Uma ideia, com a página vista no PDF. Ela aparece no modo Escrever.</p>
+            <div id="evidenciaLeitura"></div>
+          </details>
+        </details>
       </div>
-      <!-- Passo 3: perguntas a partir dos fichamentos — perguntas.js -->
-      <details id="secPerguntas" class="content-card es-passo">
-        <summary>3. Testar se entendi</summary>
-        <div id="estudoPerguntas"><div id="perguntasConteudo"></div></div>
-      </details>
-      <!-- Passo 4 e a lista "O que ler" — ajudante_tutor.js -->
-      <div id="estudoNotas"><div id="ajudanteNotas"></div></div>
-      <!-- Passo 5: escrever, com o Tutor — estudo_agentes.js -->
+      <!-- MODO ESCREVER — estudo_escrever.js -->
+      <div class="es-so-escrever">
+        <details id="secPergunta" class="content-card es-passo" open>
+          <summary>1. Decidir: que pergunta este parágrafo responde?</summary>
+          <label class="es-campo">Minha pergunta
+            <input type="text" class="pn-input" id="escPergunta" maxlength="300">
+          </label>
+          <details class="es-trava"><summary>Perguntas do meu plano</summary>
+            <div id="escPlano"><p class="pn-muted">Aparecem com o Tutor ligado no computador.</p></div>
+          </details>
+          <details class="es-trava"><summary>Minhas evidências (use no máximo cinco)</summary>
+            <div id="evidenciasEscrita"></div>
+          </details>
+        </details>
+        <details id="secRascunho" class="content-card es-passo">
+          <summary>2. Escrever com tudo fechado</summary>
+          <p class="pn-muted">Escreva até o fim, sem corrigir. A citação e a página entram no próprio parágrafo.</p>
+          <details class="es-trava" id="escAjudaCaixa" hidden><summary>Perguntas que montam o parágrafo</summary><ol id="escAjuda"></ol></details>
+          <label class="es-campo">Meu parágrafo
+            <textarea class="pn-input" id="escTexto" rows="9"></textarea>
+          </label>
+          <div class="pn-actions pn-wrap">
+            <button type="button" class="pn-btn pn-btn-sm" id="escCopiar">Copiar para Notas/Tese</button>
+            <button type="button" class="pn-btn pn-btn-sm" id="escNovo">Começar outro parágrafo</button>
+            <span class="pn-muted">O rascunho fica salvo só neste navegador.</span>
+          </div>
+        </details>
+        <details id="secComparar" class="content-card es-passo">
+          <summary>3. Comparar com o PDF</summary>
+          <p class="pn-muted">Abra o PDF de cada fonte, pelas evidências do passo 1, e responda:</p>
+          <ol>
+            <li>O sentido é o mesmo que está no artigo?</li>
+            <li>Alguma sequência de palavras ficou igual? Refaça ou use aspas.</li>
+            <li>Toda afirmação tem autor, ano e a página que eu vi?</li>
+          </ol>
+        </details>
+      </div>
+      <!-- O Tutor, nos dois modos: liga e desliga em estudo_agentes.js, conversa em estudo_escrever.js -->
       <details id="secTutor" class="content-card es-passo">
-        <summary>5. Escrever, com o Tutor</summary>
-        <p class="pn-muted">Quem escreve é você: o Tutor pergunta e aponta erros. Para citar, use o Zotero; para o resumo em inglês, o Paperpal.</p>
+        <summary id="tutorTitulo">4. Conferir com o Tutor</summary>
+        <p class="pn-muted">Quem escreve é você: o Tutor pergunta e aponta erros.</p>
         <div id="agIaLocal"></div>
+        <button type="button" class="pn-btn pn-btn-primary" id="tutorPedir">Conferir meu texto</button>
+        <div id="tutorSaida" class="es-tutor fi-texto" aria-live="polite"></div>
+        <form id="tutorResponder" hidden>
+          <label class="es-campo">Minha resposta ao Tutor
+            <textarea class="pn-input" id="tutorResposta" rows="3"></textarea>
+          </label>
+          <button type="submit" class="pn-btn" id="tutorEnviar">Responder</button>
+        </form>
       </details>
-      <div id="estudoLista"><div id="ajudanteLista"></div></div>
+      <div id="estudoLista" class="es-so-ler"><div id="ajudanteLista"></div></div>
       <details class="content-card es-passo">
         <summary>Cronômetro de foco</summary>
         <div class="content-card pn-sec pn-sec-pink">
@@ -614,6 +672,16 @@
               <button class="pn-btn" id="pomoZerar" type="button">Zerar</button>
             </div>
           </div>
+        </div>
+      </details>
+      <details class="content-card es-passo" id="secFerramentas">
+        <summary>Ferramentas</summary>
+        <p class="pn-muted">Abrem no Painel IA, com ele ligado no computador. Use só quando precisar.</p>
+        <div class="pn-actions pn-wrap">
+          <a class="pn-btn pn-btn-sm" href="http://127.0.0.1:8000/?aba=busca" target="_blank" rel="noopener">Pesquisar nos PDFs ↗</a>
+          <a class="pn-btn pn-btn-sm" href="http://127.0.0.1:8000/?aba=fichamento" target="_blank" rel="noopener">Conferir fichamento ↗</a>
+          <a class="pn-btn pn-btn-sm" href="http://127.0.0.1:8000/?aba=auditoria" target="_blank" rel="noopener">Referências ABNT ↗</a>
+          <a class="pn-btn pn-btn-sm" href="http://127.0.0.1:8000/?aba=hoje" target="_blank" rel="noopener">Hoje e fechar o dia ↗</a>
         </div>
       </details>
     </div>
@@ -1046,14 +1114,15 @@
   <script src="app.js?v=20261226e"></script>
   <script src="painel.js?v=20261229t"></script>
   <script src="estadoarte.js?v=20261213a"></script>
-  <script src="estudo_foco.js?v=20261230a" defer></script>
+  <script src="estudo_foco.js?v=20270101a" defer></script>
   <script src="marcas.js?v=20261227f" defer></script>
-  <script src="caderno_escrita.js?v=20261228a" defer></script>
+  <script src="caderno_escrita.js?v=20270101a" defer></script>
   <script src="fichamentos.js?v=20261227b" defer></script>
   <script src="dados_releituras.js?v=20261231a"></script>
-  <script src="estudo_agentes.js?v=20261227f" defer></script>
+  <script src="estudo_agentes.js?v=20270101a" defer></script>
   <script src="perguntas.js?v=20261227f" defer></script>
-  <script src="ajudante_tutor.js?v=20261229t" defer></script>
+  <script src="ajudante_tutor.js?v=20270101a" defer></script>
+  <script src="estudo_escrever.js?v=20270101a" defer></script>
   <script src="dados_leitura_comentada.js?v=77b7cfab04"></script>
   <script src="leitura_comentada.js?v=20261227f" defer></script>
   <script src="dados_traducoes.js?v=20261231a"></script>

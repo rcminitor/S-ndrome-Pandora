@@ -37,7 +37,7 @@ class LeituraAtiva(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
 
     def test_todas_as_telas_seguem_a_leitura_ativa(self):
-        for nome in ("ajudante_tutor.js", "leitura_comentada.js", "perguntas.js", "estudo_agentes.js"):
+        for nome in ("ajudante_tutor.js", "leitura_comentada.js", "perguntas.js", "estudo_escrever.js"):
             js = ler(nome)
             self.assertIn("window.pandoraFoco", js, nome)
             self.assertIn("addEventListener('pandora:foco'", js, nome)
@@ -50,8 +50,10 @@ class LeituraAtiva(unittest.TestCase):
 
     def test_estudo_e_uma_tela_so_na_ordem_dos_passos(self):
         html = ler("index.html")
-        ordem = ['id="estudoFoco"', 'id="secResumo"', 'id="ajudanteConteudo"', 'id="secPerguntas"',
-                 'id="ajudanteNotas"', 'id="secTutor"', 'id="ajudanteLista"']
+        # primeiro ele (PDF e explicação), depois a IA; a escrita e o Tutor vêm em seguida
+        ordem = ['id="estudoFoco"', 'id="ajudanteConteudo"', 'id="ajudanteNotas"', 'id="secResumo"', 'id="secPerguntas"',
+                 'id="evidenciaLeitura"', 'id="secPergunta"', 'id="secRascunho"', 'id="secComparar"', 'id="secTutor"',
+                 'id="ajudanteLista"']
         self.assertEqual([html.index(x) for x in ordem], sorted(html.index(x) for x in ordem))
 
     def test_telas_sem_uso_foram_apagadas(self):

@@ -2174,6 +2174,8 @@
       const params = new URLSearchParams(window.location.search);
       const modo = params.get('modo');
       const pergunta = params.get('pergunta');
+      const aba = params.get('aba');                 // Ferramentas da aba Estudo
+      if (document.querySelector(`.tab-btn[data-aba="${CSS.escape(aba || '')}"]`)) abrirAba(aba);
       if (modo || pergunta) {
         abrirAba('escrever');
         const sel = document.getElementById('selModoTutor');

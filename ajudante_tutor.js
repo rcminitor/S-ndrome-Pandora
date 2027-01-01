@@ -1,11 +1,11 @@
 /* ==========================================================================
-   Aba Estudo — passos "Ler o PDF" e "Anotar" e a fila "O que ler".
+   Aba Estudo — passos "Ler o PDF" e "Explicar" e a fila "O que ler".
 
    Regras respeitadas:
    - Somente artigos do acervo com PDF válido (window.PANDORA_ACERVO).
    - PDFs nunca são publicados no repositório: no PC abrem pelo Painel Local
      (127.0.0.1:8765); sem ele, abre o PDF do Drive privado.
-   - Monta os passos "Ler o PDF" e "Anotar" e a fila "O que ler"; nunca escreve
+   - Monta os passos "Ler o PDF" e "Explicar" e a fila "O que ler"; nunca escreve
      texto da qualificação, da tese ou dos artigos.
    ========================================================================== */
 (function () {
@@ -262,7 +262,7 @@
     ligarEventos(art);
   }
 
-  // Passo 4: o que ele entendeu, com as palavras dele.
+  // Passo 3: o que ele entendeu, com as palavras dele.
   function renderNotas() {
     const art = selecionado;
     if (!boxNotas) return;
@@ -271,14 +271,18 @@
     const texto = [coment.estudo, coment.artigos].filter(Boolean).join('\n\n');
     boxNotas.innerHTML = `
       <details class="content-card es-passo" id="secNotas" ${abertos.secNotas ? 'open' : ''}>
-        <summary>4. Anotar o que entendi</summary>
+        <summary>3. Explicar com as minhas palavras</summary>
         <section class="aj-form" aria-label="Comentários sobre o artigo">
-          <label>Com o PDF fechado: o que entendi, dúvidas, páginas a conferir e onde posso usar
+          <ol>
+            <li>Qual é a ideia central?</li>
+            <li>O que este estudo permite afirmar e o que não permite?</li>
+            <li>Onde isso entra na minha tese, e que argumento apoia ou contraria?</li>
+          </ol>
+          <label>Com o PDF fechado, responda às três perguntas
             <textarea id="ajComentEstudo" rows="5">${esc(texto)}</textarea>
           </label>
           <div class="pn-actions pn-wrap">
             <button type="button" class="pn-btn pn-btn-primary pn-btn-sm" id="ajSalvarComent">Salvar</button>
-            <button type="button" class="pn-btn pn-btn-sm" id="ajCopiarTutor">Copiar para o Tutor</button>
             <span class="pn-muted aj-small" id="ajComentSalvo">${coment.atualizado_em ? 'Salvo neste navegador em ' + esc(horaLocal(coment.atualizado_em)) : ''}</span>
           </div>
         </section>
@@ -365,28 +369,6 @@
   function ligarAcoesDasNotas(art) {
     const btnSalvar = document.getElementById('ajSalvarComent');
     if (btnSalvar) btnSalvar.onclick = () => salvarComentarioAtual(art, false);
-
-    const btnCopiar = document.getElementById('ajCopiarTutor');
-    if (btnCopiar) {
-      btnCopiar.onclick = async () => {
-        const c = salvarComentarioAtual(art, true);
-        const pacote = [
-          `# Estou estudando: ${art.codigo ? '#' + art.codigo + ' ' : ''}${art.titulo}`,
-          art.referencia ? `Referência ABNT: ${art.referencia}` : '',
-          '',
-          '## O que anotei, com as minhas palavras',
-          c.estudo || '(Sem anotação)',
-          '',
-          'Regra: use isto apenas para me fazer perguntas e apontar erros; não redija texto da qualificação, da tese ou dos artigos.',
-        ].join('\n');
-        try {
-          await navigator.clipboard.writeText(pacote);
-          avisar('Copiado. Agora cole no Tutor.');
-        } catch (e) {
-          avisar('Não foi possível copiar automaticamente.');
-        }
-      };
-    }
   }
 
   function ligarNotas(art) {

@@ -152,7 +152,7 @@
     const lugar = n ? `${n}º de ${fila.length}` : 'já lido';
     barra.innerHTML = `
       <div class="ef-texto">
-        <span class="ef-rotulo">${escolhida ? 'Você está estudando' : 'Leia agora'} · ${lugar}</span>
+        <span class="ef-rotulo">1. Decidir · ${escolhida ? 'você está estudando' : 'leia agora'} · ${lugar}</span>
         <strong class="ef-acao">${esc(acao(atual))}</strong>
         <strong>${esc(nome(atual))}</strong>
         <small>${esc(porQue(atual, m))}</small>

@@ -1727,6 +1727,12 @@
 .es-trava { border-top: 1px solid rgba(128, 128, 128, .25); }
 .es-trava > summary { cursor: pointer; padding: 10px 0; }
 .es-trava > p { margin: 0 0 12px; }
+#tab-agentes:not([data-modo="escrever"]) .es-so-escrever,
+#tab-agentes[data-modo="escrever"] .es-so-ler { display: none; }
+.es-campo { display: block; margin: 8px 0 12px; }
+.es-campo > .pn-input { display: block; box-sizing: border-box; width: 100%; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--border-glass); border-radius: 8px; background: var(--bg-surface); color: var(--text-main); font: inherit; }
+.es-quebra { white-space: normal; text-align: left; }
+.es-tutor { margin: 12px 0; overflow-wrap: anywhere; }
 .es-sub { margin-top: 12px; }
 .es-sub > summary { cursor: pointer; color: var(--blue-primary); }
 .es-pos { flex: none; min-width: 3.2em; font-weight: 700; color: var(--blue-primary); }

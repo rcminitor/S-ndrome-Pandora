@@ -130,10 +130,12 @@
     d.append(s);
     return d;
   }
-  function montar(alvo, codigo = '', titulo = '') {
+  // soEvidencias: na aba Estudo, só o registro (em Ler) e a lista (em Escrever) das evidências.
+  function montar(alvo, codigo = '', titulo = '', soEvidencias = false) {
     alvo.replaceChildren();
     alvo.dataset.fonteEscrita = codigo;
-    const tipos = codigo ? ['evidencia', 'ensaio'] : ['decisao','busca'];
+    alvo.toggleAttribute('data-so-evidencias', soEvidencias);
+    const tipos = soEvidencias ? (codigo ? ['evidencia'] : []) : codigo ? ['evidencia', 'ensaio'] : ['decisao','busca'];
     for (const tipo of tipos) {
       const d = grupo('Registrar ' + nomes[tipo].toLocaleLowerCase());
       d.append(formulario(tipo, codigo, titulo));
@@ -145,9 +147,11 @@
       filtros.innerHTML = '<label>Entrega<select name="entrega"><option value="">Todas</option>' + opcoes(destinos) + '</select></label><label>Buscar manuscrito ou seção<input name="termo" type="search"></label>';
       const revisao = document.createElement('label');
       revisao.innerHTML = '<input type="checkbox" name="vencidas"> Ensaios a revisar até hoje';
-      filtros.append(revisao);
+      if (!soEvidencias) filtros.append(revisao);
       filtros.oninput = atualizar;
       alvo.append(filtros);
+    }
+    if (!codigo && !soEvidencias) {
       const baixar = document.createElement('button');
       baixar.type = 'button';
       baixar.className = 'pn-btn';
@@ -175,7 +179,8 @@
     const termo = alvo.querySelector('[name=termo]')?.value.trim().toLocaleLowerCase() || '';
     const lista = alvo.querySelector('.escrita-lista');
     const vencidas = alvo.querySelector('[name=vencidas]')?.checked;
-    const itens = registros().filter(r => (!vencidas || (r.tipo === 'ensaio' && r.revisar <= dataLocal(new Date()))) && (!codigo || r.codigo === codigo) && (!destino || r.destino === destino) &&
+    const soEvidencias = alvo.hasAttribute('data-so-evidencias');
+    const itens = registros().filter(r => (!soEvidencias || r.tipo === 'evidencia') && (!vencidas || (r.tipo === 'ensaio' && r.revisar <= dataLocal(new Date()))) && (!codigo || r.codigo === codigo) && (!destino || r.destino === destino) &&
       (!termo || [r.manuscrito,r.secao].some(v => v?.toLocaleLowerCase().includes(termo))));
     lista.replaceChildren();
     if (!itens.length) lista.textContent = 'Nenhum registro nesta seleção.';
@@ -209,6 +214,13 @@
         enviarAgora.textContent = 'Sincronizar com o cofre';
         enviarAgora.onclick = () => sincronizar(r.id);
         d.append(estado,enviarAgora);
+        const fonte = soEvidencias && !codigo && window.pandoraFoco?.achar(r.codigo);
+        if (fonte) {
+          const pdf = enviarAgora.cloneNode(false);
+          pdf.textContent = 'Abrir o PDF ↗';
+          pdf.onclick = async () => window.open(await window.painelLocalLigado() ? window.cofreUrl(fonte.arquivo) : window.linkPublicoDoPdf(fonte.arquivo).url, '_blank', 'noopener');
+          d.append(pdf);
+        }
       }
       lista.append(d);
     }

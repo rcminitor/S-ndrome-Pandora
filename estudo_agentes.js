@@ -1,11 +1,10 @@
-/* Tutor de Tese (liga, desliga e abre já perguntando sobre o artigo), o registro de leituras em Metas
+/* Tutor de Tese (liga e desliga; a conversa fica em estudo_escrever.js), o registro de leituras em Metas
    e os atalhos que as outras abas usam para chegar ao Estudo. */
 (function () {
   'use strict';
   const URL_PAINEL = 'http://127.0.0.1:8765';
   const URL_IA_LOCAL = 'http://127.0.0.1:8000';
   const iaBox = document.getElementById('agIaLocal');
-  const leituraAtiva = () => (window.pandoraFoco ? window.pandoraFoco.artigo() : null);
   let iaVerificado = false;
 
   function registro() {
@@ -85,15 +84,6 @@
     } catch (e) { return null; } finally { clearTimeout(t); }
   }
 
-  // Com uma leitura ativa, o Tutor abre em arguição com a pergunta sobre ela escrita; quem envia é o Romulo.
-  function urlTutor() {
-    const a = leituraAtiva();
-    if (!a) return URL_IA_LOCAL;
-    const quem = [a.autor, a.ano].filter(Boolean).join(', ');
-    const pergunta = `Estou estudando só este artigo: “${a.titulo}”${quem ? ` (${quem})` : ''}. Faça perguntas sobre ele, uma de cada vez, e espere a minha resposta.`;
-    return `${URL_IA_LOCAL}/?modo=banca&pergunta=${encodeURIComponent(pergunta)}`;
-  }
-
   function renderIaLocal(dados, aviso) {
     if (!iaBox) return;
     const msgAviso = aviso
@@ -111,7 +101,6 @@
           <div class="pn-actions">
             <button class="pn-btn pn-btn-primary" id="agIaLigar" type="button">Ligar o Tutor</button>
             <button class="pn-btn" id="agIaTentar" type="button">Verificar novamente</button>
-            <a class="pn-btn" href="${URL_IA_LOCAL}" target="_blank" rel="noopener">Abrir o Tutor ↗</a>
           </div>
         </div>`;
       const btnLigar = document.getElementById('agIaLigar');
@@ -121,6 +110,7 @@
       return;
     }
 
+    document.dispatchEvent(new CustomEvent('pandora:tutor-ligado'));
     const ind = dados.indice || {};
     const docs = Number(ind.documentos || 0);
     iaBox.innerHTML = `
@@ -130,7 +120,6 @@
             <span class="ag-status"><span class="ag-status-dot"></span>Tutor pronto (${docs} documentos na biblioteca)</span>
           </div>
           <div class="pn-actions">
-            <a class="pn-btn pn-btn-primary" id="agIaTelaCheia" href="${urlTutor()}" target="_blank" rel="noopener">Abrir o Tutor ↗</a>
             <button class="pn-btn" id="agIaDesligar" type="button">Desligar</button>
           </div>
         </div>
@@ -201,15 +190,11 @@
     }
   }
 
-  // Mudou a leitura: o link do Tutor passa a perguntar sobre ela.
-  document.addEventListener('pandora:foco', () => {
-    const link = document.getElementById('agIaTelaCheia');
-    if (link) link.href = urlTutor();
-  });
-
   const abrirPasso = (id) => {
     const el = document.getElementById(id);
-    if (el) { el.open = true; el.scrollIntoView({ block: 'start' }); }
+    if (!el) return;
+    for (let d = el; d; d = d.parentElement?.closest('details')) d.open = true;      // o passo pode estar dentro de outro
+    el.scrollIntoView({ block: 'start' });
   };
 
   // Só conecta quando a aba Estudo fica visível, para não incomodar outros visitantes.
@@ -224,6 +209,7 @@
   }
 
   window.pandoraEstudoVer = (passo) => {
+    if (passo && passo !== 'tutor') window.pandoraEstudoModo?.('ler');
     document.dispatchEvent(new CustomEvent('pandora:estudo-ver', { detail: 'ajudante' }));
     if (passo === 'perguntas') abrirPasso('secPerguntas');
     if (passo === 'tutor') abrirPasso('secTutor');
@@ -231,7 +217,7 @@
   // Outra tela pede um artigo (por código ou caminho do PDF).
   window.pandoraAbrirAjudante = (identificador) => {
     if (window.pandoraIrPara) window.pandoraIrPara('tab-agentes');
-    window.pandoraEstudoVer();
+    window.pandoraEstudoVer('ajudante');
     document.dispatchEvent(new CustomEvent('pandora:ajudante-selecionar', { detail: identificador || '' }));
     document.getElementById('estudoFoco')?.scrollIntoView({ block: 'start' });
   };
