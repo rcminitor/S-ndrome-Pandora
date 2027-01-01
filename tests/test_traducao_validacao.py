@@ -156,6 +156,14 @@ def test_rotulo_reference_nao_abre_lista_de_referencias():
         assert not bl[-1]["traduzir"], titulo
 
 
+def test_references_do_sumario_nao_abre_lista():
+    texto = "Cats with idiopathic cystitis show signs that recur under environmental stress."
+    bl = ta.dividir_blocos(f"## Abstract\n\n{texto}\n\n## References\n\n## 1 Introduction\n\n{texto}\n\n"
+                           "## References\n\nSmith J. Cats and stress.")
+    assert bl[4]["traduzir"] and not bl[4]["refs"]
+    assert bl[-1]["refs"]
+
+
 def test_suplemento_depois_das_referencias_e_traduzido():
     texto = "Cats with cystitis were followed. " * 15
     bl = ta.dividir_blocos(f"## Abstract\n\n{texto}\n\n## References\n\nSmith J. Cats and stress.\n\n"
@@ -326,6 +334,34 @@ def test_md_para_tex_quebra_linha_gigante(tmp_path):
     longo = "palavra " * 1000
     tex = ta.md_para_tex([longo], "titulo", tmp_path)
     assert max(len(l) for l in tex.splitlines()) <= 1600
+
+
+def test_pedacos_quebra_tabela_gigante_por_linhas_e_limita_num_predict():
+    linha = "| " + ("col " * 10) + (" " * 80) + " | 12.3 |"
+    sep = "|" + ("-" * 150) + "|" + ("-" * 150) + "|"
+    tabela = "\n".join([linha, sep] + [linha] * 80)
+    partes = ta.pedacos(tabela)
+    assert len(partes) >= 2
+    assert all(len(p) <= ta.MAX_BLOCO for p in partes)
+    assert "----" not in partes[0]
+    with mock.patch.object(tl.requests, "post") as post:
+        tl._chamar("| a | b |\n" * 1000, "s")
+    assert post.call_args.kwargs["json"]["options"]["num_predict"] <= 4096
+
+
+def test_filtrar_glossario_envia_so_termos_presentes_no_bloco():
+    glos = "\n".join([
+        "feline idiopathic cystitis (FIC) = cistite idiopática felina (CIF)",
+        "litter box = caixa de areia",
+        "rehoming (shelter cats) = readoção",
+        "thioredoxin = tiorredoxina",
+    ])
+    filtrado = ta.filtrar_glossario(glos, "Cats with FIC avoided the litter boxes during rehoming.")
+    assert "cistite idiopática felina" in filtrado
+    assert "caixa de areia" in filtrado
+    assert "readoção" in filtrado
+    assert "tiorredoxina" not in filtrado
+
 
 
 def test_formatar_citacoes_grudadas_poe_colchetes_sem_falso_positivo():
