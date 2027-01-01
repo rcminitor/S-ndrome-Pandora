@@ -176,6 +176,18 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/A_classificar",
+  "nome": "Barriuso 2018 - Multi-agent sensors cattle",
+  "arquivo": "PDF/A_classificar/Barriuso 2018 - Multi-agent sensors cattle.pdf",
+  "kb": 16687
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "Bedi 2025 - Optimization paradox multi-agent",
+  "arquivo": "PDF/A_classificar/Bedi 2025 - Optimization paradox multi-agent.pdf",
+  "kb": 1152
+ },
+ {
+  "pasta": "PDF/A_classificar",
   "nome": "bernstein1996",
   "arquivo": "PDF/A_classificar/bernstein1996.pdf",
   "kb": 160
@@ -194,15 +206,39 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/A_classificar",
+  "nome": "Burton 2024 - Explainable text-tabular models",
+  "arquivo": "PDF/A_classificar/Burton 2024 - Explainable text-tabular models.pdf",
+  "kb": 1374
+ },
+ {
+  "pasta": "PDF/A_classificar",
   "nome": "clasper1990",
   "arquivo": "PDF/A_classificar/clasper1990.pdf",
   "kb": 2106
  },
  {
   "pasta": "PDF/A_classificar",
+  "nome": "Croatti 2020 - Agents and digital twins healthcare",
+  "arquivo": "PDF/A_classificar/Croatti 2020 - Agents and digital twins healthcare.pdf",
+  "kb": 1138
+ },
+ {
+  "pasta": "PDF/A_classificar",
   "nome": "dorsch-et-al-2016-evaluation-of-meloxicam-for-the-treatment-of-obstructive-feline-idiopathic-cystitis",
   "arquivo": "PDF/A_classificar/dorsch-et-al-2016-evaluation-of-meloxicam-for-the-treatment-of-obstructive-feline-idiopathic-cystitis.pdf",
   "kb": 542
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "Drummond e Gonsard 2024 - Patient digital twins scoping review",
+  "arquivo": "PDF/A_classificar/Drummond e Gonsard 2024 - Patient digital twins scoping review.pdf",
+  "kb": 1005
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "Dusza 2025 - CAM methods veterinary radiography",
+  "arquivo": "PDF/A_classificar/Dusza 2025 - CAM methods veterinary radiography.pdf",
+  "kb": 11547
  },
  {
   "pasta": "PDF/A_classificar",
@@ -242,6 +278,12 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/A_classificar",
+  "nome": "Han 2022 - AI digital twin cattle",
+  "arquivo": "PDF/A_classificar/Han 2022 - AI digital twin cattle.pdf",
+  "kb": 3328
+ },
+ {
+  "pasta": "PDF/A_classificar",
   "nome": "holden2014",
   "arquivo": "PDF/A_classificar/holden2014.pdf",
   "kb": 953
@@ -251,6 +293,12 @@ window.DADOS_PDFS = [
   "nome": "horwitz1997",
   "arquivo": "PDF/A_classificar/horwitz1997.pdf",
   "kb": 726
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "Islam 2026 - Digital veterinary care companion animals",
+  "arquivo": "PDF/A_classificar/Islam 2026 - Digital veterinary care companion animals.pdf",
+  "kb": 1053
  },
  {
   "pasta": "PDF/A_classificar",
@@ -320,6 +368,12 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/A_classificar",
+  "nome": "Ji 2026 - SpAgents axial spondyloarthritis",
+  "arquivo": "PDF/A_classificar/Ji 2026 - SpAgents axial spondyloarthritis.pdf",
+  "kb": 2612
+ },
+ {
+  "pasta": "PDF/A_classificar",
   "nome": "jones1997",
   "arquivo": "PDF/A_classificar/jones1997.pdf",
   "kb": 1152
@@ -338,6 +392,18 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/A_classificar",
+  "nome": "Lundberg 2017 - SHAP",
+  "arquivo": "PDF/A_classificar/Lundberg 2017 - SHAP.pdf",
+  "kb": 990
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "Mairittha 2025 - When pigs get sick",
+  "arquivo": "PDF/A_classificar/Mairittha 2025 - When pigs get sick.pdf",
+  "kb": 359
+ },
+ {
+  "pasta": "PDF/A_classificar",
   "nome": "manuscript",
   "arquivo": "PDF/A_classificar/manuscript.pdf",
   "kb": 3012
@@ -347,6 +413,18 @@ window.DADOS_PDFS = [
   "nome": "morrisj,+Poole+-+FIC",
   "arquivo": "PDF/A_classificar/morrisj,+Poole+-+FIC.pdf",
   "kb": 495
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "Neethirajan 2026 - Poultry digital twins",
+  "arquivo": "PDF/A_classificar/Neethirajan 2026 - Poultry digital twins.pdf",
+  "kb": 1717
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "Neethirajan e Kemp 2021 - Digital twins livestock",
+  "arquivo": "PDF/A_classificar/Neethirajan e Kemp 2021 - Digital twins livestock.pdf",
+  "kb": 1253
  },
  {
   "pasta": "PDF/A_classificar",
@@ -365,6 +443,12 @@ window.DADOS_PDFS = [
   "nome": "nihms707928",
   "arquivo": "PDF/A_classificar/nihms707928.pdf",
   "kb": 194
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "Nyan 2026 - Bladder digital twins",
+  "arquivo": "PDF/A_classificar/Nyan 2026 - Bladder digital twins.pdf",
+  "kb": 1799
  },
  {
   "pasta": "PDF/A_classificar",
@@ -392,6 +476,12 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/A_classificar",
+  "nome": "Ribeiro 2016 - LIME",
+  "arquivo": "PDF/A_classificar/Ribeiro 2016 - LIME.pdf",
+  "kb": 4198
+ },
+ {
+  "pasta": "PDF/A_classificar",
   "nome": "ribeiro2017",
   "arquivo": "PDF/A_classificar/ribeiro2017.pdf",
   "kb": 391
@@ -401,6 +491,18 @@ window.DADOS_PDFS = [
   "nome": "robbins-et-al-2018-quantified-water-intake-in-laboratory-cats-from-still-free-falling-and-circulating-water-bowls-and",
   "arquivo": "PDF/A_classificar/robbins-et-al-2018-quantified-water-intake-in-laboratory-cats-from-still-free-falling-and-circulating-water-bowls-and.pdf",
   "kb": 207
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "Rudin 2019 - Stop explaining black box models",
+  "arquivo": "PDF/A_classificar/Rudin 2019 - Stop explaining black box models.pdf",
+  "kb": 1322
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "Salih 2025 - Perspective SHAP and LIME",
+  "arquivo": "PDF/A_classificar/Salih 2025 - Perspective SHAP and LIME.pdf",
+  "kb": 22546
  },
  {
   "pasta": "PDF/A_classificar",
@@ -461,6 +563,30 @@ window.DADOS_PDFS = [
   "nome": "VMI2011-263768",
   "arquivo": "PDF/A_classificar/VMI2011-263768.pdf",
   "kb": 501
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "Wang 2026 - Closed-loop AI agents animal epidemic",
+  "arquivo": "PDF/A_classificar/Wang 2026 - Closed-loop AI agents animal epidemic.pdf",
+  "kb": 824
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "Wu 2026 - Orchestrator multi-agent headache",
+  "arquivo": "PDF/A_classificar/Wu 2026 - Orchestrator multi-agent headache.pdf",
+  "kb": 1136
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "Xu 2026 - Survey of AI agents in healthcare",
+  "arquivo": "PDF/A_classificar/Xu 2026 - Survey of AI agents in healthcare.pdf",
+  "kb": 2285
+ },
+ {
+  "pasta": "PDF/A_classificar",
+  "nome": "Youssef 2024 - IUMENTA",
+  "arquivo": "PDF/A_classificar/Youssef 2024 - IUMENTA.pdf",
+  "kb": 1375
  },
  {
   "pasta": "PDF/Artigo 3 US",
