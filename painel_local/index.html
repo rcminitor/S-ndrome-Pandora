@@ -618,9 +618,12 @@ async function abrir(id) {
   $('#atualizarMateriais').onclick = () => carregarMateriais(id);
   carregarMateriais(id);
   // A tradução abre da pasta do projeto (PDF/Traduções); sem o arquivo lá, fica o link do Drive.
-  if (tradPdf && atual.id.startsWith('acervo:')) {
+  if (tradPdf) {
     const botao = $('#bTrad');
-    const local = '/pdf?id=' + encodeURIComponent(`acervo:Traduções/${atual.id.split('/').pop().replace(/^acervo:/, '').replace(/\.pdf$/i, '')} — tradução.pdf`);
+    // vale também para as cópias de "Para ler" e "Lidos"; a cópia EuropePMC usa a tradução do mesmo artigo.
+    let nome = atual.id.replace(/^\w+:/, '').split(/[\\/]/).pop().replace(/\.pdf$/i, '');
+    if (nome === '01_Buffington_2014_FUS_to_Pandora_copia_EuropePMC') nome = 'tony-buffington-et-al-2014-from-fus-to-pandora-syndrome';
+    const local = '/pdf?id=' + encodeURIComponent(`acervo:Traduções/${nome} — tradução.pdf`);
     fetch(local, { method: 'HEAD' }).then((r) => { if (r.ok) botao.href = local; }).catch(() => {});
   }
   if ($('#bEuLi')) $('#bEuLi').onclick = () => { $('#euLiBox').hidden = false; const r = $('#euLiBox input[name=euLiEstado]:checked'); if (r) r.focus(); };
