@@ -45,11 +45,14 @@
     };
   }
 
+  // Com evidências dele, o roteiro usa só elas; sem nenhuma, o Tutor procura no acervo.
+  // O travessão que o cartão põe entre código e título sai, para não virar aviso de estilo sobre um texto que não é dele.
   function pedidoRoteiro(tema, pergunta, evidencias) {
     return {
       modo: 'roteiro',
+      auto_evidencias: !evidencias.length,
       rascunho: `Bloco de estudo “${tema}”, que fecha com um parágrafo só. Pergunta que o parágrafo responde: ${pergunta.trim()}\n\n`
-        + (evidencias.length ? `Evidências que guardei, com a página que vi no PDF:\n\n${evidencias.join('\n\n')}` : 'Ainda não guardei evidência para este parágrafo.'),
+        + (evidencias.length ? `Evidências que guardei, com a página que vi no PDF:\n\n${evidencias.join('\n\n').replaceAll(' — ', ': ')}` : 'Ainda não guardei evidência para este parágrafo.'),
     };
   }
 

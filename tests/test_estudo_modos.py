@@ -55,7 +55,9 @@ def test_bloco_so_fecha_com_roteiro_texto_e_devolutiva():
     assert.equal(faltaNoBloco(b), '');
     b.texto = '';
     assert.match(faltaNoBloco(b), /seu texto/);                             // apagou o texto: volta a faltar
-    const r = pedidoRoteiro('Origem e conceito', ' O que mudou de FUS a Pandora? ', ['Evidência · 51\nPágina: p. 3']);
+    const r = pedidoRoteiro('Origem e conceito', ' O que mudou de FUS a Pandora? ', ['Evidência · 51 — Título\nPágina: p. 3']);
+    assert.ok(!r.auto_evidencias && !r.rascunho.includes('—'));                // só as evidências dele, sem aviso de estilo pelo cartão
+    assert.ok(pedidoRoteiro('T', 'P?', []).auto_evidencias);                 // sem nenhuma, procura no acervo
     assert.equal(r.modo, 'roteiro');
     assert.ok(r.rascunho.includes('O que mudou de FUS a Pandora?') && r.rascunho.includes('p. 3') && r.rascunho.includes('Origem e conceito'));
     console.log(r.rascunho);
