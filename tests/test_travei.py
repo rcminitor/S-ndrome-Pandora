@@ -1,0 +1,15 @@
+# -*- coding: utf-8 -*-
+"""Botão "Travei" da aba Estudo: um passo por trava, em HTML puro."""
+import re
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+
+
+def test_travei_fica_na_aba_estudo_com_um_passo_por_trava():
+    html = (RAIZ / "index.html").read_text(encoding="utf-8")
+    ini = html.index('id="secTravei"')
+    assert html.index('id="tab-agentes"') < ini < html.index('id="secResumo"')
+    bloco = html[ini:html.index('id="secResumo"')]
+    itens = re.findall(r'<details name="travei" class="es-trava"><summary>[^<]+</summary><p>[^<]+</p></details>', bloco)
+    assert len(itens) == 8

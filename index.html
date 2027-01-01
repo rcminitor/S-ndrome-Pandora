@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500;1,8..60,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="styles.css?v=20261226c">
-  <link rel="stylesheet" href="painel.css?v=20261230a">
+  <link rel="stylesheet" href="painel.css?v=20270101a">
   <link rel="stylesheet" href="tema.css?v=20261226c">
 </head>
 <body>
@@ -566,6 +566,19 @@
       </div></div>
       <!-- Leitura atual: o que fazer agora — estudo_foco.js -->
       <div id="estudoFoco" class="content-card ef-barra" role="region" aria-label="Leitura atual"></div>
+      <!-- Destrave: um passo por trava, sem IA (tabela do skill tutor-escrita-tese) -->
+      <details id="secTravei" class="content-card es-passo">
+        <summary>🆘 Travei</summary>
+        <p class="pn-muted">Onde travou? Escolha uma opção e faça só esse passo.</p>
+        <details name="travei" class="es-trava"><summary>Não sei se vale ler</summary><p>Leia o resumo, o objetivo e a conclusão. Depois decida: inteiro, partes ou não agora.</p></details>
+        <details name="travei" class="es-trava"><summary>Li e não guardei</summary><p>Feche o PDF e diga a ideia central em uma frase.</p></details>
+        <details name="travei" class="es-trava"><summary>O texto está difícil</summary><p>Escolha uma seção só e anote os termos que você precisa entender.</p></details>
+        <details name="travei" class="es-trava"><summary>Abri fontes demais</summary><p>Fique com uma pergunta e, no máximo, cinco fontes.</p></details>
+        <details name="travei" class="es-trava"><summary>Página em branco</summary><p>Responda em voz alta: qual é a única ideia deste parágrafo? Que estudo mostra isso, e em que página?</p></details>
+        <details name="travei" class="es-trava"><summary>Não sei a ordem</summary><p>Liste as ideias em tópicos, com as suas palavras, e depois ordene.</p></details>
+        <details name="travei" class="es-trava"><summary>Corrijo em vez de escrever</summary><p>Primeiro escreva até o fim do parágrafo. Corrija depois.</p></details>
+        <details name="travei" class="es-trava"><summary>Acho que falta ler mais</summary><p>Diga qual afirmação está sem fonte. Se não houver nenhuma, escreva.</p></details>
+      </details>
       <!-- Passo 1: leitura comentada pela IA — leitura_comentada.js -->
       <details id="secResumo" class="content-card es-passo">
         <summary>1. Antes de ler: o que a IA achou</summary>

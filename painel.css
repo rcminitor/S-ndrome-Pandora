@@ -1724,6 +1724,9 @@
 .content-card.es-passo { padding-top: 14px; padding-bottom: 14px; }
 .es-passo > summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; }
 .es-passo[open] > summary { margin-bottom: 12px; }
+.es-trava { border-top: 1px solid rgba(128, 128, 128, .25); }
+.es-trava > summary { cursor: pointer; padding: 10px 0; }
+.es-trava > p { margin: 0 0 12px; }
 .es-sub { margin-top: 12px; }
 .es-sub > summary { cursor: pointer; color: var(--blue-primary); }
 .es-pos { flex: none; min-width: 3.2em; font-weight: 700; color: var(--blue-primary); }
