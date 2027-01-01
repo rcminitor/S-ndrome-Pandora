@@ -73,6 +73,7 @@ Nunca misture: commits do painel ficam em `C:\Users\rcmin\Projetos\S-ndrome-Pand
 | `dados_estadoarte.js` | Fichamentos para a aba Estado da Arte |
 | `dados_traducoes.js` | Traduções dos artigos (só nome + ID do PDF traduzido no Drive privado; nunca o texto) |
 | `dados_releituras.js` | Releituras feitas pela IA a pedido: só o que há de novo, por código. Arquivo próprio do painel, não regravado pela sincronização do cofre; aparece na Leitura comentada e no Registro |
+| `dados_blocos.js` | Blocos da lista "O que ler": os do Mapa de pesquisa e os que a IA criou. Cada artigo em um só bloco; artigo novo aparece em "Ainda sem bloco" até a IA separar. Arquivo próprio do painel |
 
 ---
 

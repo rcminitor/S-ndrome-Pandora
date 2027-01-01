@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Leitura ativa da aba Estudo: ordem sugerida e ligação de todas as telas à mesma escolha."""
+import json
 import shutil
 import subprocess
 import unittest
@@ -32,6 +33,11 @@ class LeituraAtiva(unittest.TestCase):
         assert.equal(acao({ grupo: 'A', paginas: 13 }), 'Ler inteiro (13 páginas)');
         assert.equal(acao({ grupo: 'B', trechos: [3, 6] }), 'Ler só os trechos: p. 3, 6');
         assert.equal(acao({ grupo: '' }), 'Ainda sem grupo no guia');
+        assert.equal(acao({ grupo: '', relev: 1, destinos: ['A3'] }), 'Ler só partes: comece pelo método');
+        assert.match(acao({ grupo: '', relev: 3 }), /^Só consultar/);
+        // blocos: cada artigo uma vez, e o que ainda não foi separado no fim
+        const blocos = porBloco(a, [{ id: 'x', nome: 'X', codigos: ['3', '1'] }, { id: 'y', nome: 'Y', codigos: ['1', '2'] }, { id: 'z', nome: 'Z', codigos: [] }]);
+        assert.deepEqual(blocos.map((b) => [b.nome, b.itens.map((i) => i.codigo).join('')]), [['X', '13'], ['Y', '2'], ['Ainda sem bloco', '4567']]);
         // SOS "Não sei se vale ler"
         const vale = (grupo, relevancia, trechos = []) => valeLer({ grupo, trechos, paginas: 9 },
           relevancia && { relevancia, onde_usar: [{ paginas_pdf: [5, 2] }, { paginas_pdf: [5] }] });
@@ -45,6 +51,14 @@ class LeituraAtiva(unittest.TestCase):
         """
         r = subprocess.run(["node", "-e", roteiro], capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_cada_artigo_esta_em_um_so_bloco(self):
+        js = ler("dados_blocos.js")
+        blocos = json.loads(js[js.index("{"):js.rindex("}") + 1])["blocos"]
+        codigos = [c for b in blocos for c in b["codigos"]]
+        self.assertEqual([c for c in set(codigos) if codigos.count(c) > 1], [])
+        self.assertEqual(len({b["id"] for b in blocos}), len(blocos))
+        self.assertTrue(all(b["nome"] and b["codigos"] for b in blocos))
 
     def test_todas_as_telas_seguem_a_leitura_ativa(self):
         for nome in ("ajudante_tutor.js", "leitura_comentada.js", "perguntas.js", "estudo_escrever.js"):

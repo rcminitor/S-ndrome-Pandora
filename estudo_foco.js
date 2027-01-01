@@ -61,8 +61,21 @@
     if (artigo.grupo === 'B') return t.length ? `Ler só os trechos: p. ${t.slice(0, 12).join(', ')}${t.length > 12 ? '…' : ''}` : 'Ler só os trechos';
     if (artigo.grupo === 'C') return 'Só consultar quando for escrever sobre o tema';
     if (artigo.grupo === 'D') return 'Fora do foco: por último';
-    return (artigo.destinos || []).includes('A3') ? 'Artigo 3: comece pelo método' : 'Ainda sem grupo no guia';
+    // Fora do guia, a relevância que a IA deu (1 alta, 2 média, 3 baixa), como em valeLer.
+    if (artigo.relev === 3) return 'Só consultar quando for escrever sobre o tema';
+    if (artigo.relev < 3) return `Ler só partes${(artigo.destinos || []).includes('A3') ? ': comece pelo método' : ''}`;
+    return 'Ainda sem grupo no guia';
   }
+  // Separa a lista em blocos (dados_blocos.js), cada artigo em um só. O que a IA ainda não separou vai para o fim.
+  function porBloco(lista, blocos) {
+    const de = new Map();
+    blocos.forEach((b) => b.codigos.forEach((c) => { if (!de.has(c)) de.set(c, b); }));
+    const resto = { id: 'sem', nome: 'Ainda sem bloco' };
+    return [...blocos, resto]
+      .map((b) => ({ id: b.id, nome: b.nome, itens: lista.filter((a) => (de.get(a.codigo) || resto) === b) }))
+      .filter((b) => b.itens.length);
+  }
+
   // SOS "Não sei se vale ler": vale o grupo do guia; sem grupo, a relevância que a IA deu ao ler o artigo.
   // `ia` é o item da leitura comentada; null = a IA ainda não tem o que dizer.
   function valeLer(artigo, ia) {
@@ -190,6 +203,7 @@
     ordem: (destino) => ordenar(ARTIGOS, marcaDe, destino),
     acao,
     valeLer,
+    porBloco: (lista) => porBloco(lista, (window.DADOS_BLOCOS && window.DADOS_BLOCOS.blocos) || []),
     concluida: (a) => etapa(a, marcaDe(a)) === null && marcaDe(a).estado !== 'nao_lido',
     iaLeu: (a) => IA.has(a.codigo),
     marca: marcaDe,

@@ -117,7 +117,7 @@
 
   let catalogo = [];
   let selecionado = null;      // sempre a leitura atual (estudo_foco.js)
-  let quantos = 10;            // linhas mostradas em "O que ler"
+  const blocosAbertos = new Map();   // blocos de "O que ler" que ele abriu ou fechou; sem escolha dele, abre só o do artigo atual
   let verLidos = false;        // "Falta ler" ou "Já li"
   const abertos = { secPdf: false, secNotas: false };   // o que estava aberto continua aberto
   let paginaAtual = 1;
@@ -290,7 +290,7 @@
     ligarNotas(art);
   }
 
-  // "O que ler": a fila numerada, do primeiro ao último.
+  // "O que ler": a fila numerada, separada em blocos.
   function renderLista() {
     if (!boxLista) return;
     const foco = window.pandoraFoco;
@@ -314,10 +314,19 @@
           <button type="button" class="pn-btn pn-btn-sm" data-foco-estudar="${esc(art.codigo)}" aria-label="Estudar ${esc(art.titulo)}">${atual ? 'Este' : 'Estudar'}</button>
         </li>`;
     };
+    const blocos = foco.porBloco(lista);
+    const temOAtual = (b) => Boolean(selecionado) && b.itens.some((a) => a.codigo === selecionado.codigo);
+    const aberto = (b) => Boolean(busca.trim()) || (blocosAbertos.get(b.id) ?? temOAtual(b));
+    const bloco = (b) => `
+      <details class="es-trava" data-aj-bloco="${esc(b.id)}" ${aberto(b) ? 'open' : ''}>
+        <summary><strong>${esc(b.nome)}</strong> <span class="pn-muted">· ${b.itens.length} artigo${b.itens.length > 1 ? 's' : ''}</span></summary>
+        <ol class="ef-lista">${b.itens.map(linha).join('')}</ol>
+      </details>`;
     boxLista.innerHTML = `
       <div class="content-card">
         <h3 class="card-title">O que ler</h3>
         <p class="pn-muted">${todos.length} artigos: você leu ${lidos}, faltam ${fila.size}. A IA já leu ${todos.length - semIa.length}${semIa.length ? ` (faltam ${esc(semIa.join(', '))})` : ''}.</p>
+        <p class="pn-muted">Os blocos vêm do seu Mapa de pesquisa; os que faltavam, a IA criou. Cada artigo está em um só.</p>
         <div class="pill-filters aj-filtros" role="group" aria-label="Fila de leitura">
           <button type="button" class="filter-pill ${verLidos ? '' : 'active'}" data-aj-lidos="" aria-pressed="${!verLidos}">Falta ler · ${fila.size}</button>
           <button type="button" class="filter-pill ${verLidos ? 'active' : ''}" data-aj-lidos="1" aria-pressed="${verLidos}">Já li · ${lidos}</button>
@@ -329,25 +338,25 @@
               .map(([v, r]) => `<option value="${v}" ${filtroDestino === v ? 'selected' : ''}>${r}</option>`).join('')}
           </select>
         </div>
-        <ol class="ef-lista">${lista.slice(0, quantos).map(linha).join('') || '<li class="ef-item"><div>Nada aqui com este filtro.</div></li>'}</ol>
-        ${lista.length > quantos ? `<button type="button" class="pn-btn" id="ajMais">Mostrar mais (${lista.length - quantos})</button>` : ''}
+        ${blocos.map(bloco).join('') || '<p>Nada aqui com este filtro.</p>'}
       </div>`;
 
     document.getElementById('ajBusca').oninput = (e) => {
       busca = e.target.value;
-      quantos = 10;
       const pos = e.target.selectionStart;
       renderLista();
       const novo = document.getElementById('ajBusca');
       novo.focus();
       novo.setSelectionRange(pos, pos);
     };
-    document.getElementById('ajDestino').onchange = (e) => { filtroDestino = e.target.value; quantos = 10; renderLista(); };
+    document.getElementById('ajDestino').onchange = (e) => { filtroDestino = e.target.value; renderLista(); };
     boxLista.querySelectorAll('[data-aj-lidos]').forEach((b) => {
-      b.onclick = () => { verLidos = Boolean(b.dataset.ajLidos); busca = ''; quantos = 10; renderLista(); };
+      b.onclick = () => { verLidos = Boolean(b.dataset.ajLidos); busca = ''; renderLista(); };
     });
-    const mais = document.getElementById('ajMais');
-    if (mais) mais.onclick = () => { quantos += 30; renderLista(); };
+    // A tela se redesenha a cada marcação: guarda o que ele abriu (o clique chega antes de o bloco mudar).
+    boxLista.querySelectorAll('[data-aj-bloco] > summary').forEach((s) => {
+      s.onclick = () => { blocosAbertos.set(s.parentElement.dataset.ajBloco, !s.parentElement.open); };
+    });
   }
 
   // O registro fica em UTC; na tela aparece a hora daqui.
