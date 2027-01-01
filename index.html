@@ -570,11 +570,11 @@
       </div></div>
       <!-- Leitura atual: o que fazer agora — estudo_foco.js -->
       <div id="estudoFoco" class="content-card ef-barra es-so-ler" role="region" aria-label="Leitura atual"></div>
-      <!-- Destrave: um passo por trava, sem IA (tabela do skill tutor-escrita-tese) -->
+      <!-- Destrave: um passo por trava (tabela do skill tutor-escrita-tese); se vale ler, quem diz é a IA — leitura_comentada.js -->
       <details id="secTravei" class="content-card es-passo">
         <summary>🆘 Travei</summary>
         <p class="pn-muted">Onde travou? Escolha uma opção e faça só esse passo.</p>
-        <details name="travei" class="es-trava"><summary>Não sei se vale ler</summary><p>Leia o resumo, o objetivo e a conclusão. Depois decida: inteiro, partes ou não agora.</p></details>
+        <details name="travei" class="es-trava"><summary>Não sei se vale ler</summary><div id="valeLerConteudo"></div></details>
         <details name="travei" class="es-trava"><summary>Li e não guardei</summary><p>Feche o PDF e diga a ideia central em uma frase.</p></details>
         <details name="travei" class="es-trava"><summary>O texto está difícil</summary><p>Escolha uma seção só e anote os termos que você precisa entender.</p></details>
         <details name="travei" class="es-trava"><summary>Abri fontes demais</summary><p>Fique com uma pergunta e, no máximo, cinco fontes.</p></details>
@@ -1114,7 +1114,7 @@
   <script src="app.js?v=20261226e"></script>
   <script src="painel.js?v=20261229t"></script>
   <script src="estadoarte.js?v=20261213a"></script>
-  <script src="estudo_foco.js?v=20270101a" defer></script>
+  <script src="estudo_foco.js?v=20270101b" defer></script>
   <script src="marcas.js?v=20261227f" defer></script>
   <script src="caderno_escrita.js?v=20270101a" defer></script>
   <script src="fichamentos.js?v=20261227b" defer></script>
@@ -1124,7 +1124,7 @@
   <script src="ajudante_tutor.js?v=20270101a" defer></script>
   <script src="estudo_escrever.js?v=20270101a" defer></script>
   <script src="dados_leitura_comentada.js?v=77b7cfab04"></script>
-  <script src="leitura_comentada.js?v=20261227f" defer></script>
+  <script src="leitura_comentada.js?v=20270101a" defer></script>
   <script src="dados_traducoes.js?v=20261231a"></script>
   <script src="dados_originais.js?v=20261231a"></script>
 </body>

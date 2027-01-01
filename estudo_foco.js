@@ -63,6 +63,21 @@
     if (artigo.grupo === 'D') return 'Fora do foco: por último';
     return (artigo.destinos || []).includes('A3') ? 'Artigo 3: comece pelo método' : 'Ainda sem grupo no guia';
   }
+  // SOS "Não sei se vale ler": vale o grupo do guia; sem grupo, a relevância que a IA deu ao ler o artigo.
+  // `ia` é o item da leitura comentada; null = a IA ainda não tem o que dizer.
+  function valeLer(artigo, ia) {
+    const relevancia = (ia && ia.relevancia) || '';
+    if (!artigo.grupo && !relevancia) return null;
+    const motivo = [artigo.grupo && `Grupo ${artigo.grupo} do seu guia de leitura.`,
+      relevancia && `Relevância ${relevancia} para a tese, na leitura da IA.`].filter(Boolean).join(' ');
+    if (artigo.grupo === 'A') return { decisao: `Vale ler inteiro${artigo.paginas ? ` (${artigo.paginas} páginas)` : ''}.`, paginas: [], motivo };
+    if (artigo.grupo ? artigo.grupo === 'B' : relevancia !== 'baixa') {
+      const usos = ((ia && ia.onde_usar) || []).flatMap((u) => u.paginas_pdf || []);
+      const paginas = artigo.trechos.length ? artigo.trechos : [...new Set(usos)].sort((x, y) => x - y);
+      return { decisao: 'Vale ler só partes:', paginas: paginas.slice(0, 12), motivo };
+    }
+    return { decisao: artigo.grupo === 'D' ? 'Não agora: está fora do foco da tese.' : 'Não agora: consulte quando for escrever sobre o tema.', paginas: [], motivo };
+  }
   // --- fim das regras ---------------------------------------------------------------------------
 
   const barra = document.getElementById('estudoFoco');
@@ -174,6 +189,7 @@
     achar,
     ordem: (destino) => ordenar(ARTIGOS, marcaDe, destino),
     acao,
+    valeLer,
     concluida: (a) => etapa(a, marcaDe(a)) === null && marcaDe(a).estado !== 'nao_lido',
     iaLeu: (a) => IA.has(a.codigo),
     marca: marcaDe,

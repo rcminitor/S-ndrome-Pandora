@@ -12,7 +12,9 @@
   'use strict';
 
   const box = document.getElementById('comentadaConteudo');
-  if (!box) return;
+  const vale = document.getElementById('valeLerConteudo');       // SOS "Não sei se vale ler"
+  if (!box || !vale) return;
+  const TELAS = [box, vale];
 
   const GUIA = (window.DADOS_LEITURA && Array.isArray(window.DADOS_LEITURA.pdfs)) ? window.DADOS_LEITURA.pdfs : [];
   let DADOS, ITENS, SECOES, TOTAL;
@@ -56,10 +58,12 @@
           ${lista('NÃO CONFIRMADO na releitura', r.nao_confirmado, 'lc-alerta')}`;
   }
 
+  const uso = (item, u) => `<li><strong>${esc(DESTINO_ROTULO[u.destino] || u.destino)}, ${esc(u.secao)}:</strong> ${esc(u.para_que)} ${(u.paginas_pdf || []).map((p) => pagBtn(item, p)).join(' ')}</li>`;
+
   // O que ele precisa antes de ler fica à vista; ressalvas e pendências, recolhidas logo abaixo.
   function cartao(item) {
     const pontos = (item.pontos_principais || []).map((p) => `<li>${esc(p.ponto)} ${pagBtn(item, p.pagina_pdf)}${p.pagina_impressa ? ` <span class="pn-muted">(p. ${esc(p.pagina_impressa)} impressa)</span>` : ''}</li>`).join('');
-    const usos = (item.onde_usar || []).map((u) => `<li><strong>${esc(DESTINO_ROTULO[u.destino] || u.destino)}, ${esc(u.secao)}:</strong> ${esc(u.para_que)} ${(u.paginas_pdf || []).map((p) => pagBtn(item, p)).join(' ')}</li>`).join('');
+    const usos = (item.onde_usar || []).map((u) => uso(item, u)).join('');
     const visual = item.conferencia_visual;
     const cuidados = [
       lista('NÃO CONFIRMADO', item.nao_confirmado, 'lc-alerta'),
@@ -79,9 +83,23 @@
       </div>`;
   }
 
+  // A IA diz se vale ler, para quê e onde; quem decide e marca o que leu é ele.
+  function cartaoVale(artigo, item) {
+    const r = artigo && window.pandoraFoco.valeLer(artigo, item);
+    if (!r) return '<p>A IA ainda não leu este artigo. Leia o resumo, o objetivo e a conclusão antes de decidir.</p>';
+    const usos = ((item && item.onde_usar) || []).map((u) => uso(item, u)).join('');
+    const quem = [artigo.autor, artigo.ano].filter(Boolean).join(', ');
+    return `
+      <p class="pn-muted">Sugestão da IA para “${esc(artigo.titulo)}”${quem ? ` (${esc(quem)})` : ''}. Quem decide é você.</p>
+      <p><strong>${esc(r.decisao)}</strong> ${r.paginas.map((p) => pagBtn(artigo, p)).join(' ')}</p>
+      ${usos ? `<h4 class="lc-sub">Para que serve na sua tese</h4><ul class="lc-lista">${usos}</ul>` : ''}
+      ${item ? `<details class="es-sub" ${usos ? '' : 'open'}><summary>Por quê</summary><p>${esc(r.motivo)}</p><p>${esc(item.impressao)}</p></details>` : `<p class="pn-muted">${esc(r.motivo)}</p>`}`;
+  }
+
   function render() {
     const ativa = leituraAtiva();
     const item = ativa && ITENS.find((i) => String(i.codigo) === ativa.codigo);
+    vale.innerHTML = cartaoVale(ativa, item);
     box.innerHTML = item
       ? `<p class="pn-muted">Feito pela IA, para preparar a sua leitura. Antes de citar, confira no PDF.</p>${cartao(item)}`
       : '<p>A IA ainda não leu este artigo.</p>';
@@ -102,28 +120,31 @@
 
   // No site publicado os textos são baixados aqui, na primeira vez que a pessoa abre esta tela.
   async function mostrar() {
-    if (DADOS.textos) box.innerHTML = '<div class="content-card"><p class="pn-muted" role="status">Baixando a leitura comentada…</p></div>';
+    const pintar = (html) => TELAS.forEach((t) => { t.innerHTML = html; });
+    if (DADOS.textos) pintar('<div class="content-card"><p class="pn-muted" role="status">Baixando a leitura comentada…</p></div>');
     try {
       usar(await window.pandoraBaixarTextos('DADOS_LEITURA_COMENTADA'));
       pronto = true;
       render();
     } catch (erro) {
-      box.innerHTML = `<div class="content-card"><p role="alert">${esc(erro.message)}</p><button type="button" class="pn-btn" data-lc-tentar>Tentar de novo</button></div>`;
+      pintar(`<div class="content-card"><p role="alert">${esc(erro.message)}</p><button type="button" class="pn-btn" data-lc-tentar>Tentar de novo</button></div>`);
     }
   }
 
-  box.addEventListener('click', (e) => {
+  TELAS.forEach((t) => t.addEventListener('click', (e) => {
     if (e.target.closest('[data-lc-tentar]')) { mostrar(); return; }
     const p = e.target.closest('[data-lc-pagina]');
     if (p) { e.preventDefault(); abrirPdf(p.dataset.lcArquivo, p.dataset.lcPagina); }
-  });
+  }));
 
-  // Os textos são grandes: só baixa quando a pessoa abre o passo 1.
+  // Os textos são grandes: só baixa quando a pessoa abre uma das duas telas.
   let desenhado = false;
   let pronto = false;     // textos já baixados
   const desenhar = () => { if (!desenhado) { desenhado = true; mostrar(); } };
   document.addEventListener('pandora:foco', () => { if (pronto) render(); });
-  const secao = box.closest('details');                 // passo 1 da tela de estudo
-  secao?.addEventListener('toggle', () => { if (secao.open) desenhar(); });
+  TELAS.forEach((t) => {
+    const secao = t.closest('details');
+    secao?.addEventListener('toggle', () => { if (secao.open) desenhar(); });
+  });
   if (!box.closest('[hidden], details:not([open])')) desenhar();
 })();

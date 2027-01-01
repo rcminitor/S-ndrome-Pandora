@@ -32,6 +32,16 @@ class LeituraAtiva(unittest.TestCase):
         assert.equal(acao({ grupo: 'A', paginas: 13 }), 'Ler inteiro (13 páginas)');
         assert.equal(acao({ grupo: 'B', trechos: [3, 6] }), 'Ler só os trechos: p. 3, 6');
         assert.equal(acao({ grupo: '' }), 'Ainda sem grupo no guia');
+        // SOS "Não sei se vale ler"
+        const vale = (grupo, relevancia, trechos = []) => valeLer({ grupo, trechos, paginas: 9 },
+          relevancia && { relevancia, onde_usar: [{ paginas_pdf: [5, 2] }, { paginas_pdf: [5] }] });
+        assert.equal(vale('A', 'média').decisao, 'Vale ler inteiro (9 páginas).');
+        assert.deepEqual(vale('B', 'baixa', [3, 6]).paginas, [3, 6]);       // no guia, valem os trechos do guia
+        assert.deepEqual(vale('', 'alta').paginas, [2, 5]);                 // fora do guia, as páginas que a IA indicou
+        assert.match(vale('C', 'alta').decisao, /^Não agora/);              // o guia vale mais que a relevância
+        assert.match(vale('', 'baixa').decisao, /^Não agora/);
+        assert.match(vale('D').decisao, /fora do foco/);
+        assert.equal(vale('', ''), null);                                   // a IA ainda não leu
         """
         r = subprocess.run(["node", "-e", roteiro], capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stderr)
