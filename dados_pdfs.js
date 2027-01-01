@@ -170,6 +170,12 @@ window.DADOS_PDFS = [
  },
  {
   "pasta": "PDF/A_classificar",
+  "nome": "Ali 2023 - XAI medical review",
+  "arquivo": "PDF/A_classificar/Ali 2023 - XAI medical review.pdf",
+  "kb": 2423
+ },
+ {
+  "pasta": "PDF/A_classificar",
   "nome": "animals-16-01319",
   "arquivo": "PDF/A_classificar/animals-16-01319.pdf",
   "kb": 2006
