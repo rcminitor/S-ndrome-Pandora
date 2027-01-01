@@ -120,7 +120,7 @@ O site tem estas abas (em ordem):
 
 Abas removidas (não recriar): Guia, Roteiro, Núcleos, Leitura. Registro e PDFs continuam no HTML (o Registro alimenta o Painel). Os cartões "Revisão espaçada" e "Acesso rápido" da aba Estudo foram arquivados em 27/12/2026 (código em `estudo_agentes.js`, sem exibir; não recriar).
 
-**Estudo é uma tela só (pedido do Romulo, 27/12/2026).** Sem telas paralelas nem menus: dois modos na mesma tela, Ler e Escrever, com quatro passos cada (aprovado em 01/01/2027; primeiro ele, depois a IA), e a fila numerada "O que ler" com todos os artigos. O Tutor responde nessa tela (`estudo_escrever.js`). O que não for usado é apagado, não escondido. A ordem vem de `dados_leitura.js` (`estudo_foco.js`).
+**Estudo é uma tela só (pedido do Romulo, 27/12/2026).** Sem telas paralelas nem menus: dois modos na mesma tela, Ler e Escrever, com quatro passos cada (aprovado em 01/01/2027), e a fila numerada "O que ler" com todos os artigos. O Tutor responde nessa tela (`estudo_escrever.js`). Em Ler, primeiro ele, depois a IA. Em Escrever (pedido dele, 01/01/2027), todo bloco de "O que ler" fecha com escrita: a IA dá o roteiro, ele escreve, o Tutor devolve orientações e perguntas práticas sobre o texto, nunca de prova. Sem os três, o bloco não fecha. O que não for usado é apagado, não escondido. A ordem vem de `dados_leitura.js` (`estudo_foco.js`).
 
 ---
 
