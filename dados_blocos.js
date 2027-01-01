@@ -24,7 +24,7 @@ window.DADOS_BLOCOS = {
   {"id": "iot", "nome": "IoT, sensores e monitoramento", "origem": "mapa", "codigos": ["5", "25", "38", "55", "57", "N79", "N87", "N88", "N198", "N199", "N204", "N206", "N210", "N233"]},
   {"id": "iavet", "nome": "IA na veterinária: panorama e ética", "origem": "ia", "codigos": ["1", "2", "3", "6", "7", "8", "9", "11", "13", "14", "20", "N04", "N28", "N29", "N131", "N200", "N202", "N221"]},
   {"id": "ml", "nome": "Machine learning no diagnóstico", "origem": "mapa", "codigos": ["4", "64", "N90", "N91", "N124", "N130", "N144", "N256"]},
-  {"id": "xai", "nome": "IA explicável", "origem": "mapa", "codigos": ["N261", "N262", "N263", "N264", "N265", "N266"]},
+  {"id": "xai", "nome": "IA explicável", "origem": "mapa", "codigos": ["N261", "N262", "N263", "N264", "N265", "N266", "N282"]},
   {"id": "agentes", "nome": "Sistemas multiagentes", "origem": "mapa", "codigos": ["N267", "N268", "N269", "N270", "N271", "N272", "N273"]},
   {"id": "gemeo", "nome": "Digital Twin animal", "origem": "mapa", "codigos": ["N274", "N275", "N276", "N277", "N278", "N279", "N280", "N281"]},
   {"id": "ultrassom", "nome": "Ultrassom e adrenais em gatos", "origem": "ia", "codigos": ["58", "59", "60", "61", "79", "N106", "N149", "N254", "N255"]},

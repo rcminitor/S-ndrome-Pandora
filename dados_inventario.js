@@ -5489,5 +5489,22 @@ window.DADOS_INVENTARIO = [
         "ano": "2024",
         "titulo": "Definitions and Characteristics of Patient Digital Twins Being Developed for Clinical Use: Scoping Review",
         "nucleo": "Núcleo 2"
+    },
+    {
+        "fase": "A classificar",
+        "fichamento": "",
+        "cautelas": "Ainda não lido por inteiro nem fichado: esta nota usa só o resumo do artigo. Trata da saúde humana. A busca vai só até 2022.",
+        "codigo": "N282",
+        "grupo": "Panorama da IA explicável na saúde",
+        "tipoEstudo": "Revisão sistemática da literatura (declarado no título)",
+        "procedencia": "🟡 parcialmente confirmada — título, autores, revista, volume, artigo e ano (p. 1) conferidos no PDF em 01/01/2027. O DOI vem do Crossref.",
+        "porQueLer": "Revisão sistemática do uso da IA explicável na saúde, com o SHAP e o LIME entre os métodos: localizou 454 artigos de 2018 a 2022 e analisou 93 (resumo, p. 1).",
+        "comoUsar": "Bloco \"IA explicável\" do Mapa de Pesquisa. O uso na tese é NÃO CONFIRMADO: definir depois da leitura do PDF.",
+        "arquivo": "PDF/A_classificar/Ali 2023 - XAI medical review.pdf",
+        "referencia": "ALI, Subhan et al. The enlightening role of explainable artificial intelligence in medical & healthcare domains: A systematic literature review. Computers in Biology and Medicine, [s. l.], v. 166, art. 107555, 2023. DOI: 10.1016/j.compbiomed.2023.107555.",
+        "status": "arquivo obtido",
+        "ano": "2023",
+        "titulo": "The enlightening role of explainable artificial intelligence in medical & healthcare domains: A systematic literature review",
+        "nucleo": "Núcleo 2"
     }
 ];
