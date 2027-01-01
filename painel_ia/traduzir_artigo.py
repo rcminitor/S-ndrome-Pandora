@@ -84,6 +84,24 @@ def ler_glossario() -> str:
     return "\n".join(termos)
 
 
+def filtrar_glossario(glossario: str, texto: str) -> str:
+    """Mantém só as linhas do glossário cujo termo de origem (ou sigla entre parênteses) aparece no bloco."""
+    if not glossario or not texto:
+        return ""
+    low = texto.lower()
+    usados = []
+    for linha in glossario.splitlines():
+        if "=" not in linha:
+            continue
+        ori = linha.split("=", 1)[0].strip()
+        base = re.sub(r"\s*\([^)]*\)", "", ori).strip().lower()
+        siglas = [s.lower() for s in re.findall(r"\(([A-Za-z0-9/-]{2,})\)", ori)]
+        chaves = [c for c in [base, *siglas] if c]
+        if any(re.search(rf"\b{re.escape(c)}(?:e?s)?\b", low) for c in chaves):
+            usados.append(linha)
+    return "\n".join(usados)
+
+
 def montar_sistema(glossario: str) -> str:
     s = (
         "Tradutor científico veterinário rigoroso. Traduza para PORTUGUÊS DO BRASIL correto e claro. "
@@ -151,6 +169,11 @@ def traduzir_pagina(texto: str, sistema: str, seed: int = 42) -> str:
             dados = resp.json()
         except requests.Timeout as exc:
             raise ErroSaida(f"tempo esgotado: {exc}") from exc
+        except requests.HTTPError as exc:
+            corpo = getattr(exc.response, "text", "") if exc.response is not None else ""
+            if "repeat limit" in corpo.lower():
+                raise ErroSaida(f"loop de repetição no modelo: {corpo[:120]}") from exc
+            raise ErroModelo(str(exc)) from exc
         except (requests.RequestException, ValueError) as exc:
             raise ErroModelo(str(exc)) from exc
     saida = corrigir(dados.get("message", {}).get("content", "").strip())
@@ -176,7 +199,7 @@ def _chamar(texto: str, sistema: str, seed: int = 42):
                 "num_ctx": NUM_CTX,
                 # português sai ~1,3x mais longo; folga para não cortar, teto para não entrar em loop.
                 # Tabela gasta mais tokens por caractere (números e '|'): teto maior, senão sai cortada.
-                "num_predict": max(512, int(len(texto) * (1.0 if texto.count("|") >= 10 else 2 / 3))),
+                "num_predict": min(4096, max(512, int(len(texto) * (1.0 if texto.count("|") >= 10 else 2 / 3)))),
                 "seed": seed,
             },
         },
@@ -420,7 +443,9 @@ def dividir_blocos(md: str) -> list[dict]:
     blocos, em_refs, abriu_refs = [], False, False
     for i, b in enumerate(brutos):
         if _abre_referencias(b):
-            em_refs = abriu_refs = True
+            # "References" seguido direto de "1 Introduction" é linha do sumário, não a lista
+            if not (i + 1 < len(brutos) and brutos[i + 1].startswith("#") and INICIO_TEXTO.match(brutos[i + 1])):
+                em_refs = abriu_refs = True
         elif DEPOIS_REFS.match(b):
             em_refs = False
         so_marcas = not re.sub(PROT, "", b).strip()
@@ -545,6 +570,18 @@ def frases(texto: str) -> list[str]:
 
 
 def pedacos(texto: str):
+    if texto.lstrip().startswith("|"):
+        linhas = [re.sub(r"-{4,}", "---", re.sub(r" {2,}", " ", l)) for l in texto.splitlines()]
+        compacto = "\n".join(linhas)
+        if len(compacto) <= MAX_BLOCO:
+            return [compacto]
+        partes, atual = [], ""
+        for linha in linhas:
+            if len(atual) + len(linha) + 1 > MAX_BLOCO and atual:
+                partes.append(atual)
+                atual = ""
+            atual += ("\n" if atual else "") + linha
+        return partes + [atual] if atual else partes
     if len(texto) <= MAX_BLOCO:
         return [texto]
     partes, atual = [], ""
@@ -777,7 +814,8 @@ def traduzir_bloco(orig: str, sistema: str, glos, dica: str = "") -> tuple[str, 
             texto = exc.saida or p
             partes.append(traduzir_sem_chines(p, sistema + dica) if tem_chines(p, texto) else texto)
             recusas.append(f"tradução recusada pela checagem: {exc}")
-    saida, avisos_cit = consertar_citacoes(orig, restaurar(" ".join(partes), lista), len(lista))
+    juntador = "\n" if orig.lstrip().startswith("|") else " "
+    saida, avisos_cit = consertar_citacoes(orig, restaurar(juntador.join(partes), lista), len(lista))
     sentido = checar_sentido(orig, saida)  # bge-m3 na CPU: não ocupa a GPU
     return saida, recusas + avisos_cit + checar(orig, saida, glos) + sentido
 
@@ -814,7 +852,7 @@ def traduzir_blocos(stem: str, blocos: list[dict]) -> dict:
     cache = carregar_cache(cache_f, blocos)
     if cache_f.exists():  # também guarda o que carregar_cache descartou por não corresponder
         shutil.copy2(cache_f, cache_f.with_name("blocos.anterior.json"))
-    sistema = montar_sistema(ler_glossario()) + SISTEMA_EXTRA
+    glossario_completo = ler_glossario()
     glos = pares_glossario()
     n_trad = sum(b["traduzir"] for b in blocos)
     feitos = 0
@@ -837,6 +875,7 @@ def traduzir_blocos(stem: str, blocos: list[dict]) -> dict:
             cache[k] = {"t": b["o"], "alertas": [], "origem": "original", "h": _hash(b["o"])}
             continue
         gpu.verificar(gpu.LIMITE_USO_OLLAMA_MB)
+        sistema = montar_sistema(filtrar_glossario(glossario_completo, b["o"])) + SISTEMA_EXTRA
         trad, alertas = traduzir_bloco(b["o"], sistema, glos)
         if any(_alerta_critico(a) for a in alertas):
             dica = "\n\nATENÇÃO, corrija na nova tradução: " + "; ".join(alertas)
