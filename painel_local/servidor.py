@@ -40,7 +40,7 @@ import webbrowser
 from pathlib import Path
 from types import SimpleNamespace
 
-from flask import Flask, abort, jsonify, request, send_file
+from flask import Flask, abort, jsonify, request, send_file, send_from_directory
 
 RAIZ = Path(__file__).resolve().parent.parent
 AGENTES = RAIZ / "agentes_crewai"
@@ -644,11 +644,22 @@ def traducao_existe():
     return jsonify({"existe": pdf.with_name(pdf.stem + ".traducao.md").is_file()})
 
 
+@app.get("/traducao/figura")
+def figura_traducao():
+    """Recorte de figura ou tabela feito pelo tradutor (painel_ia/recortes.py)."""
+    pdf = resolver_id(request.args["id"])
+    nome = request.args["nome"]
+    if not re.fullmatch(r"(?:fig|tab)[\w]{1,20}\.png", nome):
+        abort(404)
+    return send_from_directory(BASE / "Traducoes_GPU" / "_trabalho" / pdf.stem / "recortes", nome)
+
+
 @app.get("/traducao")
 def ver_traducao():
     """Original e tradução lado a lado, bloco a bloco (só no computador do Romulo, 127.0.0.1)."""
     import html
     import markdown
+    from urllib.parse import quote
     ident = request.args["id"]
     pdf = resolver_id(ident)
     arq = pdf.with_name(pdf.stem + ".traducao.md")
@@ -656,8 +667,12 @@ def ver_traducao():
         return (f"<p style='font-family:sans-serif'>Ainda não há tradução de <b>{html.escape(pdf.stem)}</b>. "
                 "Ela é feita na GPU por <code>painel_ia\\traduzir_artigo.py</code>.</p>"), 404
     def md(t: str) -> str:
-        # texto vindo de PDF: só tags inofensivas do Marker passam; figuras ficam no PDF original
-        t = re.sub(r"!\[[^\]]*\]\([^)]*\)", "*[figura: ver o PDF]*", t)
+        # texto vindo de PDF: só tags inofensivas do Marker passam; das imagens, só os recortes do tradutor
+        def imagem(m):
+            if not (r := re.search(r"/recortes/((?:fig|tab)\w+\.png)$", m.group(1))):
+                return "*[figura: ver o PDF]*"
+            return f"![figura](/traducao/figura?id={quote(ident, safe='')}&nome={r.group(1)})"
+        t = re.sub(r"!\[[^\]]*\]\(([^)]*)\)", imagem, t)
         t = re.sub(r"<(?!/?(?:sup|sub|br|b|i|em|strong)\b)[^>]*>", "", t, flags=re.I)
         t = re.sub(r"<((?:sup|sub|br|b|i|em|strong))\b[^>]*>", r"<\1>", t, flags=re.I)
         t = re.sub(r"(?i)(java|vb)script\s*:|data\s*:", "", t)

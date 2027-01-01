@@ -28,6 +28,7 @@ import sys
 import time
 from datetime import date
 from pathlib import Path
+from urllib.parse import quote
 
 import requests
 
@@ -36,6 +37,7 @@ from pos_traducao import corrigir
 from indexar import extrair_paginas_pdf
 import gpu_segura as gpu
 from idioma import tem_chines
+import recortes
 import ociosidade
 from porteiro_gpu import GRANDE, GpuOcupada, reservar
 
@@ -932,7 +934,7 @@ def tex_inline(t: str, pasta: Path, em_tabela: bool = False) -> str:
             if not caminho or re.match(r"^(?:https?|data):", caminho, re.I) or not (pasta / caminho).is_file():
                 nome = Path(caminho).name if caminho and not caminho.startswith("data:") else "imagem"
                 return r"\textit{[Figura indispon\'ivel: " + _escapar_tex(nome) + r"]}"
-            return (r"\par\begin{center}\includegraphics[width=0.85\linewidth,height=0.4\textheight,keepaspectratio]{"
+            return (r"\par\begin{center}\includegraphics[width=0.85\linewidth,height=0.75\textheight,keepaspectratio]{"
                     + caminho.replace("\\", "/") + r"}\end{center}\par ")
         if item.startswith("$"):
             return _sanitizar_math(item, em_tabela=em_tabela)
@@ -1012,7 +1014,7 @@ def arquivo_ao_lado(pdf: Path) -> Path:
     return pdf.with_name(pdf.stem + ".traducao.md")
 
 
-def escrever_ao_lado(pdf: Path, blocos: list[dict], cache: dict) -> Path:
+def escrever_ao_lado(pdf: Path, blocos: list[dict], cache: dict, extras: list[list[str]]) -> Path:
     revisados = sum(cache[str(i)].get("origem") == "revisado" for i in range(len(blocos)))
     alertas = sum(bool(cache[str(i)].get("alertas")) for i in range(len(blocos)))
     partes = ["---", f'original: "[[{pdf.name}]]"', f"gerado: {date.today()}", f"modelo: {MODELO}",
@@ -1024,10 +1026,12 @@ def escrever_ao_lado(pdf: Path, blocos: list[dict], cache: dict) -> Path:
         origem = c.get("origem", "original")
         if b.get("refs") or origem == "original" or (not b["traduzir"] and origem != "revisado"):
             partes += [f"<!-- bloco {i} · original -->", b["o"], ""]
+            partes += [linha for e in extras[i] for linha in (e, "")]
             continue
         nota = f" · alerta: {'; '.join(c['alertas'])}" if c.get("alertas") else ""
         partes += [f"<!-- bloco {i} · {origem}{nota.replace('--', '–')} -->", "> [!quote]- Original",
                    *("> " + l for l in b["o"].splitlines()), "", c["t"].strip(), ""]
+        partes += [linha for e in extras[i] for linha in (e, "")]
     destino = arquivo_ao_lado(pdf)
     destino.write_text("\n".join(partes), encoding="utf-8")
     return destino
@@ -1049,16 +1053,28 @@ def montar(stem: str, pdf: Path | None = None) -> dict:
         sys.exit(f"{stem}: {len(faltam)} bloco(s) sem tradução correspondente. "
                  f"Rode de novo: python traduzir_artigo.py \"{pdf or stem}\"")
     trad = [b["o"] if b.get("refs") else cache[str(i)]["t"] for i, b in enumerate(blocos)]
-    (SAIDA / f"{stem}.pt.md").write_text(f"# {stem}\n\n" + "\n\n".join(trad) + "\n", encoding="utf-8")
-    # compila dentro da pasta do Marker, onde estão as figuras
+    # figuras e tabelas recortadas do PDF original (o Marker não as grava)
+    feitos = recortes.recortar(pdf, pasta / "recortes") if pdf is not None and pdf.exists() else {}
+    originais = [b["o"] for b in blocos]
+
+    def com_recortes(prefixo: str) -> list[str]:
+        extras = recortes.distribuir(originais, feitos, prefixo)
+        return [parte for t, e in zip(trad, extras) for parte in (t, *e)]
+
+    def relativo(base: Path) -> str:  # caminho da pasta de recortes visto de `base`, próprio para Markdown
+        return quote(Path(os.path.relpath(pasta / "recortes", base)).as_posix()) + "/"
+
+    (SAIDA / f"{stem}.pt.md").write_text(f"# {stem}\n\n" + "\n\n".join(com_recortes(relativo(SAIDA))) + "\n",
+                                         encoding="utf-8")
+    # compila dentro da pasta do Marker, onde estão os recortes
     tex = pasta / f"{stem}.tex"
-    tex.write_text(md_para_tex(trad, stem, pasta), encoding="utf-8")
+    tex.write_text(md_para_tex(com_recortes("recortes/"), stem, pasta), encoding="utf-8")
     ok = compilar(tex)
     shutil.copy2(tex, SAIDA / f"{stem}.tex")
     if ok:
         shutil.copy2(tex.with_suffix(".pdf"), SAIDA / f"{stem}.pdf")
     if pdf is not None and pdf.exists():
-        escrever_ao_lado(pdf, blocos, cache)
+        escrever_ao_lado(pdf, blocos, cache, recortes.distribuir(originais, feitos, relativo(pdf.parent)))
     return {"pdf": ok, "blocos": blocos, "cache": cache}
 
 
