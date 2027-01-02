@@ -37,6 +37,8 @@ class TestLeituraComentada(unittest.TestCase):
         self.assertIn("destino inválido", erros)
         self.assertIn("seção inválida", erros)
         self.assertIn("página fora do PDF", erros)
+        self.assertEqual(lc.validar(_item(vale_ler={"decisao": "partes", "trechos": "p. 1"}), GUIA["pdfs"][0]), [])
+        self.assertIn("vale_ler", " ".join(lc.validar(_item(vale_ler={"decisao": "talvez"}), GUIA["pdfs"][0])))
 
     def test_gera_site_e_nota_e_deixa_de_fora_o_invalido(self):
         with tempfile.TemporaryDirectory() as tmp:

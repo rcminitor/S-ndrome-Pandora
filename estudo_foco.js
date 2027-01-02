@@ -61,7 +61,9 @@
     if (artigo.grupo === 'B') return t.length ? `Ler só os trechos: p. ${t.slice(0, 12).join(', ')}${t.length > 12 ? '…' : ''}` : 'Ler só os trechos';
     if (artigo.grupo === 'C') return 'Só consultar quando for escrever sobre o tema';
     if (artigo.grupo === 'D') return 'Fora do foco: por último';
-    // Fora do guia, a relevância que a IA deu (1 alta, 2 média, 3 baixa), como em valeLer.
+    // Fora do guia, a recomendação da IA ou, sem ela, a relevância que ela deu (1 alta, 2 média, 3 baixa), como em valeLer.
+    if (artigo.vale === 'inteiro') return `Ler inteiro${artigo.paginas ? ` (${artigo.paginas} páginas)` : ''}`;
+    if (artigo.vale === 'partes') return 'Ler só partes: a IA diz quais em “Não sei se vale ler”';
     if (artigo.relev === 3) return 'Só consultar quando for escrever sobre o tema';
     if (artigo.relev < 3) return `Ler só partes${(artigo.destinos || []).includes('A3') ? ': comece pelo método' : ''}`;
     return 'Ainda sem grupo no guia';
@@ -76,14 +78,20 @@
       .filter((b) => b.itens.length);
   }
 
-  // SOS "Não sei se vale ler": vale o grupo do guia; sem grupo, a relevância que a IA deu ao ler o artigo.
+  // SOS "Não sei se vale ler": vale o grupo do guia; sem grupo, a recomendação da IA (vale_ler) ou a relevância que ela deu.
   // `ia` é o item da leitura comentada; null = a IA ainda não tem o que dizer.
   function valeLer(artigo, ia) {
     const relevancia = (ia && ia.relevancia) || '';
     if (!artigo.grupo && !relevancia) return null;
     const motivo = [artigo.grupo && `Grupo ${artigo.grupo} do seu guia de leitura.`,
       relevancia && `Relevância ${relevancia} para a tese, na leitura da IA.`].filter(Boolean).join(' ');
-    if (artigo.grupo === 'A') return { decisao: `Vale ler inteiro${artigo.paginas ? ` (${artigo.paginas} páginas)` : ''}.`, paginas: [], motivo };
+    const dica = (!artigo.grupo && ia.vale_ler) || {};
+    const inteiro = `Vale ler inteiro${artigo.paginas ? ` (${artigo.paginas} páginas)` : ''}.`;
+    if (dica.decisao) {
+      const decisao = { inteiro: inteiro.replace(/\.$/, ';'), partes: 'Vale ler só partes:', 'agora não': 'Não agora: consulte quando for escrever sobre o tema;' }[dica.decisao];
+      return { decisao, trechos: dica.trechos || '', paginas: [], motivo };
+    }
+    if (artigo.grupo === 'A') return { decisao: inteiro, paginas: [], motivo };
     if (artigo.grupo ? artigo.grupo === 'B' : relevancia !== 'baixa') {
       const usos = ((ia && ia.onde_usar) || []).flatMap((u) => u.paginas_pdf || []);
       const paginas = artigo.trechos.length ? artigo.trechos : [...new Set(usos)].sort((x, y) => x - y);
@@ -110,7 +118,12 @@
   // Leitura comentada = a IA já leu o artigo (é preparação; não conta como leitura dele).
   const IA = new Map(((window.DADOS_LEITURA_COMENTADA && window.DADOS_LEITURA_COMENTADA.itens) || [])
     .map((i) => [String(i.codigo), i]));
-  ARTIGOS.forEach((a) => { a.relev = { alta: 1, 'média': 2, baixa: 3 }[(IA.get(a.codigo) || {}).relevancia] || 4; });
+  ARTIGOS.forEach((a) => {
+    const ia = IA.get(a.codigo) || {};
+    a.relev = { alta: 1, 'média': 2, baixa: 3 }[ia.relevancia] || 4;
+    a.vale = (ia.vale_ler || {}).decisao;
+    a.paginas = a.paginas || ia.paginas_pdf;      // fora do guia, o total vem da leitura da IA
+  });
   const BLOCOS = (window.DADOS_BLOCOS && window.DADOS_BLOCOS.blocos) || [];
   const fechados = () => { try { return JSON.parse(localStorage.getItem(CHAVE_FECHADOS)) || {}; } catch (e) { return {}; } };
   const sugestao = () => ordenar(ARTIGOS, marcaDe)[0] || null;

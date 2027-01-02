@@ -1,7 +1,7 @@
 // Gerado pelo Painel de Estudo (painel_local/leitura_comentada.py) a partir de Leitura\Leitura comentada IA\ do cofre.
 window.DADOS_LEITURA_COMENTADA = {
- "atualizado": "2027-01-01T11:23",
- "total_acervo": 304,
+ "atualizado": "2027-01-01T21:22",
+ "total_acervo": 326,
  "secoes": [
   "Introdução",
   "Revisão de literatura",
@@ -30712,6 +30712,2134 @@ window.DADOS_LEITURA_COMENTADA = {
    "ano": "1999"
   },
   {
+   "codigo": "N261",
+   "referencia_curta": "Burton et al. (2024)",
+   "titulo": "Explainable text-tabular models for predicting mortality risk in companion animals",
+   "tipo_estudo": "Estudo retrospectivo de modelagem com prontuários veterinários do Reino Unido (rede SAVSNET), sem validação fora da rede",
+   "paginas_pdf": 12,
+   "mapa_paginas": "p. 1–12 do PDF = p. 1–12 do artigo 14217",
+   "impressao": "É o artigo do bloco mais próximo do Artigo 1: junta dados em tabela e texto livre de consultas de cães e gatos e explica o modelo com SHAP. Mostra como ligar anamnese escrita e variáveis estruturadas. Prevê morte em 28 dias, e não doença urinária, e os resultados não separam gatos de cães.",
+   "relevancia": "alta",
+   "vale_ler": {
+    "decisao": "inteiro",
+    "trechos": "se faltar tempo: p. 1–4 (dados e método), p. 7 e p. 9–11 (resultados e limites)"
+   },
+   "pontos_principais": [
+    {
+     "ponto": "Dados de 253 clínicas do Reino Unido, coletados por consulta desde março de 2014: espécie, raça, sexo, castração, idade, seguro e texto do atendimento.",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "Adapta o SHAP para tratar texto e tabela juntos, cada um com sua forma de simular a ausência da variável.",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "O rótulo de morte veio de um classificador treinado em poucos casos lidos à mão, com F1 de 98.3% no teste e revisão de 200 registros por um clínico.",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "São 31 variáveis, entre elas 21 grupos de doença; doença geniturinária é um deles.",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "Melhor modelo: PetBERT somado ao modelo de tabela, com pesos iguais, F1 de 0.844. Só a tabela deu 0.802, e só o texto 0.811.",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "As duas variáveis mais importantes foram a idade na consulta e o texto clínico.",
+     "pagina_pdf": 5
+    },
+    {
+     "ponto": "Mudar a forma de juntar os dados alterou mais a importância das variáveis do que trocar o modelo de linguagem.",
+     "pagina_pdf": 9
+    },
+    {
+     "ponto": "Parte do que está na tabela já aparece no texto, mas o conjunto ainda superou o texto sozinho.",
+     "pagina_pdf": 9
+    },
+    {
+     "ponto": "Limites: rótulos podem estar errados, e as clínicas participantes podem não representar o país.",
+     "pagina_pdf": 10
+    }
+   ],
+   "como_usar": [
+    "Citar como precedente veterinário de dados em tabela mais texto com SHAP (p. 2–4).",
+    "Citar para justificar a comparação entre só tabela, só texto e os dois juntos (p. 4).",
+    "Citar o alerta de que a importância muda com a forma de juntar os dados (p. 8–9)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Introdução",
+     "para_que": "Mostrar que já há SHAP em prontuário de cães e gatos, mas não para doença urinária",
+     "exemplo": "Citar como trabalho mais próximo em veterinária",
+     "paginas_pdf": [
+      1,
+      2
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Justificar a comparação entre fontes de dados",
+     "exemplo": "Citar o desenho de modelos separados e combinados",
+     "paginas_pdf": [
+      4
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Comparar o peso da idade nas explicações",
+     "exemplo": "Citar o domínio da idade na consulta",
+     "paginas_pdf": [
+      7
+     ]
+    }
+   ],
+   "cuidados": [
+    "Cães e gatos juntos: o artigo não mostra resultado separado para gatos.",
+    "Casos e controles em número igual; por isso o F1 não vale para a frequência real de morte.",
+    "O total de animais usados no treino e no teste não está no texto principal.",
+    "O desfecho (morte) foi marcado por outro modelo, e não pela leitura de cada prontuário.",
+    "Limite: Parte dos rótulos pode estar errada (p. 10–11)",
+    "Limite: As clínicas podem não representar todos os animais do país (p. 11)",
+    "Limite: Cálculo pesado, difícil em tempo real (p. 9–10)",
+    "Limite: Um só formato de texto testado na opção All-Text (p. 10)"
+   ],
+   "dialoga_com": [
+    "Lundberg e Lee (2017), origem do SHAP",
+    "Salih et al. (2025), limites do SHAP com variáveis correlacionadas"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Número total de animais incluídos.",
+    "Desempenho só em gatos."
+   ],
+   "observacoes": "Citação curta conferida (p. 9 do PDF): “combination method had a greater impact on which features were attended to than changing the text model”. Para buscar depois: Farrell et al., artigo original do PetBERT (ref. 31 e 34).",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Opus 5.6",
+    "data": "2027-01-01",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Burton 2024 - Explainable text-tabular models.pdf",
+   "autor": "Burton et al.",
+   "ano": "2024"
+  },
+  {
+   "codigo": "N262",
+   "referencia_curta": "Dusza et al. (2025)",
+   "titulo": "Comparative evaluation of CAM methods for enhancing explainability in veterinary radiography",
+   "tipo_estudo": "Estudo comparativo: onze mapas de calor avaliados por três veterinários em radiografias de tórax",
+   "paginas_pdf": 32,
+   "mapa_paginas": "p. 1–32 do PDF = p. 1–32 do artigo; o número do artigo na revista não foi conferido aqui",
+   "impressao": "É a referência mais útil do bloco para o Artigo 3. Testou com veterinários o que muitos artigos só supõem e mostrou que nenhum mapa de calor aumentou a confiança de forma consistente. Serve para não prometer demais com Grad-CAM e para planejar como os especialistas vão avaliar as imagens.",
+   "relevancia": "alta",
+   "vale_ler": {
+    "decisao": "inteiro",
+    "trechos": "se faltar tempo: p. 1–2, p. 5–8 (resultados) e p. 10–13 (discussão); as p. 20–30 são figuras de apoio"
+   },
+   "pontos_principais": [
+    {
+     "ponto": "Compara onze métodos de mapa de calor; as notas médias foram de 1.858 (XGradCAM) a 2.571 (EigenGradCAM), em escala de 1 a 5.",
+     "pagina_pdf": 1
+    },
+    {
+     "ponto": "Limite dos mapas: a resolução cai dentro da rede, e o calor indica uma área aproximada, e não a lesão exata.",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "Só três das nove alterações tiveram diferença significativa entre métodos: cardiomegalia, padrão alveolar e padrão bronquial.",
+     "pagina_pdf": 6
+    },
+    {
+     "ponto": "A concordância entre avaliadores foi baixa; o melhor método chegou a 0.365 de tau de Kendall.",
+     "pagina_pdf": 8
+    },
+    {
+     "ponto": "Mesmo os métodos preferidos ficaram entre 2 e 3 na escala de 5 pontos.",
+     "pagina_pdf": 12
+    },
+    {
+     "ponto": "O último mapa da ResNet-18 tem 7 × 7 células; por isso lesões pequenas ficam borradas.",
+     "pagina_pdf": 12
+    },
+    {
+     "ponto": "Sugere caminhos além dos mapas: conceitos, atenção, protótipos e uso de máscaras de segmentação junto da explicação.",
+     "pagina_pdf": 12
+    },
+    {
+     "ponto": "Dados: 7362 imagens utilizáveis, mas só as laterais de cães entraram no estudo; divisão de 70%, 10% e 20%.",
+     "pagina_pdf": 13
+    },
+    {
+     "ponto": "Avaliadores: três veterinários, com 15, 5 e 2 anos de experiência, nenhum com título de radiologista.",
+     "pagina_pdf": 16
+    }
+   ],
+   "como_usar": [
+    "Citar para justificar cautela com mapa de calor em imagem veterinária (p. 12–13).",
+    "Citar para apoiar o uso da segmentação como parte da explicação (p. 12).",
+    "Usar o questionário como modelo para a avaliação por especialistas, com mais avaliadores (p. 12 e 16)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Limitar o que o mapa de calor pode provar no ultrassom",
+     "exemplo": "Citar para a falta de ganho consistente de confiança",
+     "paginas_pdf": [
+      12,
+      13
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Planejar a avaliação das imagens por veterinários",
+     "exemplo": "Citar o desenho do questionário e a medida de concordância",
+     "paginas_pdf": [
+      8,
+      16
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar a IA explicável em imagem veterinária",
+     "exemplo": "Citar como comparação direta de métodos",
+     "paginas_pdf": [
+      1,
+      2
+     ]
+    }
+   ],
+   "cuidados": [
+    "O resumo fala em cães e gatos, mas o modelo usou só radiografias laterais de cães (p. 13).",
+    "Radiografia de tórax, e não ultrassom da bexiga.",
+    "Só três avaliadores, com concordância de 0.12 a 0.38 (p. 12).",
+    "O XGradCAM teve a pior nota média (p. 5) e o primeiro lugar na contagem de Borda (p. 8): os dois resultados medem coisas diferentes e não devem ser citados sem explicar.",
+    "As contagens da p. 13 não fecham: 5214 cães e 1971 gatos somam 7185, e não 7362.",
+    "Limite: Resolução baixa dos mapas (p. 12)",
+    "Limite: Três avaliadores e concordância moderada, segundo os autores (p. 12)",
+    "Limite: Uma só rede, a ResNet-18 (p. 12)",
+    "Limite: Variação anatômica entre raças (p. 12)"
+   ],
+   "dialoga_com": [
+    "Rudin (2019), crítica aos mapas de saliência",
+    "Ali et al. (2023), panorama dos métodos de explicação"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Valores de AUC do modelo: estão só no gráfico da p. 3.",
+    "Diferença nas contagens de imagens da p. 13."
+   ],
+   "observacoes": "Citação curta conferida (p. 12 do PDF): “There is no one-size-fits-all CAM solution.”. Para buscar depois: Estudo que compara mapas de saliência com especialistas humanos em radiografia (ref. 13).",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Opus 5.6",
+    "data": "2027-01-01",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Dusza 2025 - CAM methods veterinary radiography.pdf",
+   "autor": "Dusza et al.",
+   "ano": "2025"
+  },
+  {
+   "codigo": "N263",
+   "referencia_curta": "Salih et al. (2025)",
+   "titulo": "A Perspective on Explainable Artificial Intelligence Methods: SHAP and LIME",
+   "tipo_estudo": "Artigo de perspectiva com dois estudos de caso; o PDF do acervo é a versão do arXiv (v3, 17 jun. 2024)",
+   "paginas_pdf": 13,
+   "mapa_paginas": "p. 1–13 do PDF do arXiv; não são as páginas da revista",
+   "impressao": "É o melhor texto do bloco para começar SHAP e LIME. Mostra com dados que a lista de variáveis importantes muda quando se troca o modelo ou quando as variáveis são correlacionadas. Isso vale direto para a anamnese de gatos, em que idade, peso, castração e ambiente andam juntos.",
+   "relevancia": "alta",
+   "vale_ler": {
+    "decisao": "inteiro",
+    "trechos": "11 páginas em linguagem acessível; se faltar tempo, p. 4–8 e p. 10 (recomendações)"
+   },
+   "pontos_principais": [
+    {
+     "ponto": "Tabela 1: SHAP explica o modelo no todo e por caso; LIME só explica um caso por vez e usa um modelo linear local.",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "SHAP depende do modelo. Com 1500 pessoas do UK Biobank, quatro modelos concordaram nas três variáveis principais e divergiram nas outras sete.",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "Os valores não devem ser lidos como peso direto sobre o desfecho; os autores mandam olhar a ordem das variáveis.",
+     "pagina_pdf": 5
+    },
+    {
+     "ponto": "Variável correlacionada com outra pode receber valor baixo mesmo ligada ao desfecho, porque a outra já levou o crédito.",
+     "pagina_pdf": 5
+    },
+    {
+     "ponto": "No LIME, a mesma variável empurrou para classes opostas conforme o modelo usado.",
+     "pagina_pdf": 6
+    },
+    {
+     "ponto": "Nenhum dos dois protege contra um classificador enviesado.",
+     "pagina_pdf": 8
+    },
+    {
+     "ponto": "No segundo caso, cada um dos quatro modelos gerou uma lista diferente. O índice NMR foi menor, ou seja, mais estável, no LGBM (0.231).",
+     "pagina_pdf": 9
+    },
+    {
+     "ponto": "Recomendações: mostrar os gráficos com explicação simples das suposições, comparar modelos diferentes e usar NMR ou MIP quando houver variáveis correlacionadas.",
+     "pagina_pdf": 10
+    }
+   ],
+   "como_usar": [
+    "Citar para o cuidado de não ler SHAP como causa nem como peso sobre a doença (p. 3 e 5).",
+    "Citar para justificar a comparação de SHAP entre modelos quando há variáveis correlacionadas (p. 10).",
+    "Conferir a correlação entre as variáveis da anamnese antes de interpretar a ordem do SHAP (p. 5)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Justificar como o SHAP será usado e conferido",
+     "exemplo": "Citar para a comparação entre modelos e para o índice de estabilidade",
+     "paginas_pdf": [
+      9,
+      10
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Discussão",
+     "para_que": "Reconhecer os limites da explicação com variáveis correlacionadas",
+     "exemplo": "Citar para o efeito da colinearidade",
+     "paginas_pdf": [
+      5
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Apresentar SHAP e LIME lado a lado",
+     "exemplo": "Citar a comparação da Tabela 1",
+     "paginas_pdf": [
+      3
+     ]
+    }
+   ],
+   "cuidados": [
+    "O PDF é a versão do arXiv. A revista publicou depois: conferir páginas e texto na versão final antes de citar.",
+    "Os métodos NMR e MIP são dos próprios autores.",
+    "O segundo estudo de caso é de satisfação de passageiros, com parâmetros padrão dos modelos.",
+    "Saúde humana, sem animais.",
+    "Limite: O artigo não traz seção própria de limitações",
+    "Limite: O segundo caso usou parâmetros padrão (p. 8–9)"
+   ],
+   "dialoga_com": [
+    "Lundberg e Lee (2017), origem do SHAP",
+    "Ribeiro et al. (2016), origem do LIME",
+    "Burton et al. (2024), SHAP em prontuário veterinário"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Páginas da versão publicada na revista."
+   ],
+   "observacoes": "Citação curta conferida (p. 1 do PDF): “SHAP and LIME are highly affected by the adopted ML model and feature collinearity”. Para buscar depois: Aas et al. (2021), SHAP para variáveis dependentes (ref. 19); Molnar et al. (2022), armadilhas da interpretação de modelos (ref. 13).",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Opus 5.6",
+    "data": "2027-01-01",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Salih 2025 - Perspective SHAP and LIME.pdf",
+   "autor": "Salih et al.",
+   "ano": "2025"
+  },
+  {
+   "codigo": "N264",
+   "referencia_curta": "Lundberg e Lee (2017)",
+   "titulo": "A Unified Approach to Interpreting Model Predictions",
+   "tipo_estudo": "Artigo de método (congresso NIPS 2017): teoria, experimentos computacionais e estudo com pessoas",
+   "paginas_pdf": 10,
+   "mapa_paginas": "p. 1–10 do PDF do arXiv",
+   "impressao": "É a fonte original do SHAP, e por isso a citação obrigatória quando a tese usar o método. O texto é matemático. Para a tese bastam a ideia, as três propriedades e a suposição de independência entre variáveis, que é a origem do limite discutido por Salih et al. (2025).",
+   "relevancia": "alta",
+   "vale_ler": {
+    "decisao": "partes",
+    "trechos": "p. 1–2 (ideia), p. 4 (as três propriedades) e Figura 1 na p. 5; as demonstrações podem ser puladas"
+   },
+   "pontos_principais": [
+    {
+     "ponto": "SHAP dá a cada variável um valor de importância para uma previsão específica.",
+     "pagina_pdf": 1
+    },
+    {
+     "ponto": "Propõe uma classe de métodos aditivos de atribuição que reúne seis métodos existentes, entre eles LIME e DeepLIFT.",
+     "pagina_pdf": 1
+    },
+    {
+     "ponto": "Modelo de explicação: aproximação simples e interpretável do modelo original.",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "Três propriedades: exatidão local, ausência (variável ausente não recebe efeito) e consistência. Só uma solução atende às três.",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "Os valores SHAP explicam como sair do valor médio esperado e chegar à previsão daquele caso.",
+     "pagina_pdf": 5
+    },
+    {
+     "ponto": "Para calcular na prática, os métodos aproximam supondo variáveis independentes e, em alguns casos, modelo linear.",
+     "pagina_pdf": 5
+    },
+    {
+     "ponto": "Kernel SHAP: estima os valores por regressão linear ponderada, para qualquer modelo.",
+     "pagina_pdf": 6
+    },
+    {
+     "ponto": "Nos testes com pessoas, o SHAP concordou mais com a explicação humana do que LIME e DeepLIFT.",
+     "pagina_pdf": 8
+    }
+   ],
+   "como_usar": [
+    "Citar como fonte original do SHAP (p. 1).",
+    "Citar para as três propriedades (p. 4).",
+    "Citar para a suposição de independência entre variáveis (p. 5)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Apresentar o método de explicação usado no modelo da anamnese",
+     "exemplo": "Citar como fonte original do SHAP",
+     "paginas_pdf": [
+      1,
+      5
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Explicar o que é um valor SHAP",
+     "exemplo": "Citar para as propriedades da explicação",
+     "paginas_pdf": [
+      4
+     ]
+    }
+   ],
+   "cuidados": [
+    "SHAP explica o modelo, e não a causa da doença: o artigo não trata de causalidade.",
+    "O estudo com pessoas usou modelos muito simples, com 30 e 52 participantes (p. 9).",
+    "O SHAP para árvores (Tree SHAP) não está neste artigo; se for usado, citar a fonte própria.",
+    "Limite: Cálculo exato difícil, por isso as aproximações (p. 5)",
+    "Limite: Próximos passos: métodos com menos suposições e efeitos de interação (p. 9)"
+   ],
+   "dialoga_com": [
+    "Ribeiro et al. (2016), LIME",
+    "Salih et al. (2025), limites do método"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Páginas nos anais do congresso: o PDF é a versão do arXiv (v2)."
+   ],
+   "observacoes": "Citação curta conferida (p. 1 do PDF): “SHAP assigns each feature an importance value for a particular prediction.”. Para buscar depois: Artigo original do Tree SHAP (Lundberg et al., 2020), se o modelo for de árvores.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Opus 5.6",
+    "data": "2027-01-01",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Lundberg 2017 - SHAP.pdf",
+   "autor": "Lundberg e Lee",
+   "ano": "2017"
+  },
+  {
+   "codigo": "N265",
+   "referencia_curta": "Ribeiro et al. (2016)",
+   "titulo": "\"Why Should I Trust You?\" Explaining the Predictions of Any Classifier",
+   "tipo_estudo": "Artigo de método (congresso KDD 2016), com experimentos simulados e com pessoas",
+   "paginas_pdf": 10,
+   "mapa_paginas": "p. 1–10 do PDF do arXiv; não são as páginas dos anais",
+   "impressao": "Fonte original do LIME. Além do método, é a melhor leitura para entender por que a acurácia sozinha engana: um classificador com 94% de acerto usava palavras sem sentido, e outro separava lobo de husky pela neve do fundo. O paralelo com o ultrassom é direto: a rede pode aprender a marca do aparelho em vez da bexiga.",
+   "relevancia": "alta",
+   "vale_ler": {
+    "decisao": "partes",
+    "trechos": "p. 1–3 (por que explicar e o que se espera de uma explicação), Figura 3 na p. 4 e p. 8–9 (lobo e husky)"
+   },
+   "pontos_principais": [
+    {
+     "ponto": "Separa confiar em uma previsão de confiar no modelo como um todo.",
+     "pagina_pdf": 1
+    },
+    {
+     "ponto": "LIME explica uma previsão de qualquer classificador com um modelo simples ajustado ao redor daquele caso.",
+     "pagina_pdf": 1
+    },
+    {
+     "ponto": "Vazamento de dados: um identificador do paciente pode prever a classe no treino, e a explicação ajuda a ver isso.",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "Boa explicação: compreensível para quem usa, fiel ao modelo perto do caso e aplicável a qualquer modelo. Fidelidade local não garante fidelidade global.",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "Limite: se o modelo for muito não linear mesmo perto do caso, pode não haver explicação fiel.",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "Classificador de texto com 94% de acurácia decidia por palavras arbitrárias do cabeçalho.",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "O modelo melhor no teste (94.0% contra 88.6%) foi o pior em dados novos (57.3% contra 69.0%).",
+     "pagina_pdf": 7
+    },
+    {
+     "ponto": "Lobo e husky: a confiança no modelo ruim caiu de 10 para 3 entre 27 pessoas depois da explicação.",
+     "pagina_pdf": 9
+    }
+   ],
+   "como_usar": [
+    "Citar como fonte original do LIME (p. 1).",
+    "Citar o caso do lobo e do husky para justificar a conferência visual do que a rede usa na imagem (p. 8–9).",
+    "Citar para dizer que a acurácia de validação não basta para confiar no modelo (p. 2 e 7)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar a inspeção do que a rede usa na imagem de ultrassom",
+     "exemplo": "Citar para o risco de a rede aprender o fundo",
+     "paginas_pdf": [
+      8,
+      9
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Apresentar o LIME como explicação local",
+     "exemplo": "Citar como fonte original",
+     "paginas_pdf": [
+      1,
+      3
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Explicar por que a acurácia não basta",
+     "exemplo": "Citar o exemplo do classificador de texto",
+     "paginas_pdf": [
+      4,
+      7
+     ]
+    }
+   ],
+   "cuidados": [
+    "O teste do lobo e husky usou um modelo ruim de propósito, treinado com 20 imagens, e 27 participantes (p. 8–9).",
+    "O LIME é local: não serve para dizer o que importa no modelo inteiro (p. 3).",
+    "Não há dados médicos reais; a gripe da Figura 1 é ilustração.",
+    "Limite: Amostra pequena no teste com imagens (p. 9)",
+    "Limite: Só modelos lineares esparsos foram usados como explicação (p. 10)",
+    "Limite: Não resolve a escolha de exemplos para imagens (p. 10)"
+   ],
+   "dialoga_com": [
+    "Lundberg e Lee (2017), SHAP",
+    "Salih et al. (2025), comparação entre SHAP e LIME"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Páginas nos anais: o PDF é a versão do arXiv (v3). Salih et al. (2025) citam p. 1135–1144."
+   ],
+   "observacoes": "Citação curta conferida (p. 1 do PDF): “if the users do not trust a model or a prediction, they will not use it”.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Opus 5.6",
+    "data": "2027-01-01",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Ribeiro 2016 - LIME.pdf",
+   "autor": "Ribeiro et al.",
+   "ano": "2016"
+  },
+  {
+   "codigo": "N266",
+   "referencia_curta": "Rudin (2019)",
+   "titulo": "Stop Explaining Black Box Machine Learning Models for High Stakes Decisions and Use Interpretable Models Instead",
+   "tipo_estudo": "Artigo de opinião fundamentada (perspectiva), de autora única; o PDF é a versão do arXiv (v3)",
+   "paginas_pdf": 20,
+   "mapa_paginas": "p. 1–20 do PDF do arXiv; não são as páginas da revista",
+   "impressao": "É o contraponto do bloco: em vez de explicar uma caixa-preta depois, usar um modelo que já seja interpretável. Para a anamnese de gatos, que é dado em tabela, o argumento pesa muito e pede que se compare o modelo complexo com um simples antes de escolher.",
+   "relevancia": "alta",
+   "vale_ler": {
+    "decisao": "partes",
+    "trechos": "p. 1–5 (os cinco problemas de explicar caixa-preta) e p. 12–13 (redes com protótipos para imagem)"
+   },
+   "pontos_principais": [
+    {
+     "ponto": "Diferencia explicar uma caixa-preta com um segundo modelo e usar um modelo interpretável desde o início.",
+     "pagina_pdf": 1
+    },
+    {
+     "ponto": "Nega que exista sempre troca entre acurácia e interpretabilidade, sobretudo em dados estruturados com variáveis que têm significado.",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "Uma explicação fiel em 90% dos casos está errada em 10%, e não se sabe em quais.",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "Mapa de saliência mostra onde a rede olha, e não o que ela faz com aquela parte. Os mapas de classes diferentes podem ser quase iguais.",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "Com uma caixa-preta fica difícil juntar informação que está fora do banco de dados, e há mais espaço para erro humano.",
+     "pagina_pdf": 5
+    },
+    {
+     "ponto": "Exemplo médico (citação de Zech et al.): a rede usou a palavra portable na radiografia, e não o conteúdo clínico.",
+     "pagina_pdf": 7
+    },
+    {
+     "ponto": "Propõe que quem usa caixa-preta informe também a acurácia de modelos interpretáveis.",
+     "pagina_pdf": 9
+    },
+    {
+     "ponto": "Rede com protótipos: classifica comparando partes da imagem com exemplos do treino; a explicação é o próprio cálculo.",
+     "pagina_pdf": 13
+    },
+    {
+     "ponto": "Com variáveis correlacionadas, modelos muito diferentes podem acertar o mesmo; a importância da variável não indica causa.",
+     "pagina_pdf": 20
+    }
+   ],
+   "como_usar": [
+    "Citar para justificar a comparação do modelo da anamnese com um modelo simples, como a regressão logística (p. 2 e 9).",
+    "Citar para o limite dos mapas de saliência em imagem (p. 4–5).",
+    "Citar como posição contrária, para a discussão não ficar só a favor do SHAP (p. 3–4)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A1",
+     "secao": "Metodologia",
+     "para_que": "Justificar um modelo interpretável como comparação obrigatória",
+     "exemplo": "Citar para a proposta de informar a acurácia do modelo simples",
+     "paginas_pdf": [
+      9
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Reconhecer que o mapa de calor mostra onde, e não por quê",
+     "exemplo": "Citar para o limite da saliência",
+     "paginas_pdf": [
+      4,
+      5
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Apresentar os dois lados do debate sobre IA explicável",
+     "exemplo": "Citar para a diferença entre explicar e ser interpretável",
+     "paginas_pdf": [
+      1,
+      2
+     ]
+    }
+   ],
+   "cuidados": [
+    "É opinião de uma autora, com exemplos escolhidos por ela, muitos do próprio grupo; não é estudo comparativo.",
+    "Os exemplos principais são de justiça criminal e crédito.",
+    "Os apêndices (p. 19–20) estão na versão do arXiv; conferir se aparecem na versão da revista.",
+    "Limite: Não há seção de limitações",
+    "Limite: Reconhece que modelos interpretáveis exigem mais esforço e conhecimento do domínio (p. 8)"
+   ],
+   "dialoga_com": [
+    "Lundberg e Lee (2017) e Ribeiro et al. (2016), a posição contrária",
+    "Dusza et al. (2025), teste de mapas de calor com veterinários"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Páginas da versão publicada na revista (Nature Machine Intelligence), porque o PDF é do arXiv."
+   ],
+   "observacoes": "Citação curta conferida (p. 4 do PDF): “Knowing where the network is looking within the image does not tell the user what it is doing with that part of the image”. Para buscar depois: Chen et al. (2019), This Looks Like That, rede com protótipos (ref. 49); Zech et al. (2018), generalização de rede em radiografia de tórax (ref. 34).",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Opus 5.6",
+    "data": "2027-01-01",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Rudin 2019 - Stop explaining black box models.pdf",
+   "autor": "Rudin",
+   "ano": "2019"
+  },
+  {
+   "codigo": "N267",
+   "referencia_curta": "Wang et al. (2026)",
+   "titulo": "Closed-loop artificial intelligence agents for animal epidemic prediction and decision support in livestock farming: a review",
+   "tipo_estudo": "Revisão narrativa em saúde animal, com proposta de arquitetura",
+   "paginas_pdf": 13,
+   "mapa_paginas": "p. 1–13 do PDF = p. 01–13 do artigo 1968632",
+   "impressao": "É a única revisão do bloco escrita para a veterinária, e por isso vale pela definição de agente de IA e pela honestidade: quase nada do circuito completo foi testado em campo. Trata de epidemias em animais de produção; a parte de exames moleculares não serve para gatos.",
+   "relevancia": "média",
+   "vale_ler": {
+    "decisao": "partes",
+    "trechos": "p. 1–2 (definição e pergunta) e p. 7–10 (agente de circuito fechado e limites)"
+   },
+   "pontos_principais": [
+    {
+     "ponto": "Define agente de IA veterinário: sistema que percebe dados, raciocina, propõe ações e ajusta as decisões pelo resultado observado.",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "Reconhece que, na prática veterinária atual, as capacidades foram mostradas em partes separadas, e não em um sistema autônomo completo.",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "A IA deve apoiar a decisão, e não substituir o veterinário.",
+     "pagina_pdf": 7
+    },
+    {
+     "ponto": "Aponta os limites dos dados visuais: bases pequenas, diferença entre espécies e raças e pouca validação externa (Tabela 1).",
+     "pagina_pdf": 7
+    },
+    {
+     "ponto": "Propõe quatro passos: perceber, raciocinar, agir e refletir sobre o resultado.",
+     "pagina_pdf": 8
+    },
+    {
+     "ponto": "Separa modelo comum, que entrega um risco e para, de agente, que sugere a próxima ação dentro dos recursos que existem.",
+     "pagina_pdf": 8
+    },
+    {
+     "ponto": "Deixa claro que o circuito fechado é proposta de pesquisa e ainda precisa de validação em campo.",
+     "pagina_pdf": 10
+    },
+    {
+     "ponto": "Sugere aprendizado por reforço com participação humana como caminho futuro.",
+     "pagina_pdf": 11
+    }
+   ],
+   "como_usar": [
+    "Citar para a definição de agente de IA na veterinária (p. 2).",
+    "Citar para mostrar que o sistema completo ainda não foi validado (p. 2 e 10).",
+    "Citar para manter o veterinário na decisão (p. 7)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Definir agente de IA em saúde animal",
+     "exemplo": "Citar a definição e a diferença para um modelo comum",
+     "paginas_pdf": [
+      2,
+      8
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Introdução",
+     "para_que": "Mostrar a lacuna de validação em veterinária",
+     "exemplo": "Citar que só as partes foram testadas",
+     "paginas_pdf": [
+      2,
+      10
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Discussão",
+     "para_que": "Defender supervisão do veterinário",
+     "exemplo": "Citar o papel de apoio da IA",
+     "paginas_pdf": [
+      7
+     ]
+    }
+   ],
+   "cuidados": [
+    "Animais de produção e doenças infecciosas; não há gatos de companhia nem doença urinária.",
+    "Revisão narrativa: informa bases e palavras de busca, mas não o número de estudos nem avaliação de qualidade.",
+    "As figuras 2 e 3 e a seção 4 são proposta dos autores, e não resultado.",
+    "Fala em mudança de regra sem novo treino durante o uso (p. 10), o que em clínica pede cautela.",
+    "Limite: Os autores dizem que utilidade, segurança e custo ainda precisam de validação prospectiva (p. 10)"
+   ],
+   "dialoga_com": [
+    "Xu et al. (2026), agentes em saúde humana",
+    "Mairittha et al. (2025), vários agentes em suínos"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Número de estudos incluídos na revisão."
+   ],
+   "observacoes": "Citação curta conferida (p. 2 do PDF): “most of these capabilities have been demonstrated as separate components rather than as fully integrated autonomous systems”. Para buscar depois: Trabalho com IA em radiografia de tórax de cães (ref. 43); Explicação de imagem com Grad-CAM em veterinária (ref. 59).",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Opus 5.6",
+    "data": "2027-01-01",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Wang 2026 - Closed-loop AI agents animal epidemic.pdf",
+   "autor": "Wang et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N268",
+   "referencia_curta": "Mairittha et al. (2025)",
+   "titulo": "When Pigs Get Sick: Multi-Agent AI for Swine Disease Detection",
+   "tipo_estudo": "Pré-publicação (arXiv), sem revisão por pares indicada: desenvolvimento e teste em bancada de assistente com vários agentes",
+   "paginas_pdf": 14,
+   "mapa_paginas": "p. 1–14 do PDF = páginas do manuscrito no arXiv",
+   "impressao": "É veterinário e tem ideias de desenho que servem ao seu sistema: perguntar em etapas, dar nível de confiança e mandar ao especialista o caso fora do que o sistema conhece. A prova é fraca: o teste de diagnóstico teve só 32 perguntas escritas, sem animais e sem comparação com um agente único.",
+   "relevancia": "média",
+   "vale_ler": {
+    "decisao": "partes",
+    "trechos": "p. 3–5 (perguntas em etapas e faixas de confiança), p. 8–9 (resultados) e p. 11 (erros)"
+   },
+   "pontos_principais": [
+    {
+     "ponto": "Três etapas: classificar a pergunta, prever a doença com vários agentes e recomendar com busca em documentos.",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "A coleta de sinais tem no máximo três rodadas: dados gerais, sinais externos e sinais específicos.",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "Usa quatro faixas de confiança; quando nenhuma doença passa do limite, o caso vai para um veterinário ou para mais exames.",
+     "pagina_pdf": 5
+    },
+    {
+     "ponto": "O teste de diagnóstico tem 32 perguntas; as de validação foram geradas por IA e as de teste, por especialistas.",
+     "pagina_pdf": 6
+    },
+    {
+     "ponto": "Acerto foi definido como a doença certa estar entre as duas primeiras opções.",
+     "pagina_pdf": 7
+    },
+    {
+     "ponto": "Melhor acerto no teste: 90.63%, com o GPT-4o; a classificação das perguntas acertou 95.23%.",
+     "pagina_pdf": 8
+    },
+    {
+     "ponto": "Erros: sinais comuns a várias doenças, como febre, levaram o sistema a trocar PRRS por outra.",
+     "pagina_pdf": 11
+    },
+    {
+     "ponto": "Os autores admitem que algumas doenças tiveram poucos casos no teste.",
+     "pagina_pdf": 11
+    }
+   ],
+   "como_usar": [
+    "Citar como exemplo veterinário de agentes com busca em documentos (p. 3–5).",
+    "Aproveitar a ideia de encaminhar o caso incerto ao veterinário (p. 5).",
+    "Citar o problema dos sinais inespecíficos, que também existe na doença urinária de gatos (p. 11)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A2",
+     "secao": "Metodologia",
+     "para_que": "Desenhar a saída para o caso incerto",
+     "exemplo": "Citar as faixas de confiança e o encaminhamento",
+     "paginas_pdf": [
+      5
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Discussão",
+     "para_que": "Comparar com o que já existe em veterinária",
+     "exemplo": "Citar como sistema em suínos, com teste pequeno",
+     "paginas_pdf": [
+      6,
+      9
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar sistemas com vários agentes em animais",
+     "exemplo": "Citar a divisão em três etapas",
+     "paginas_pdf": [
+      3
+     ]
+    }
+   ],
+   "cuidados": [
+    "Pré-publicação: não passou por revisão por pares, até onde o PDF informa.",
+    "Teste com perguntas escritas, e não com animais doentes.",
+    "Só 32 perguntas de diagnóstico; o grupo fora das quatro doenças teve 1 caso no teste (p. 9).",
+    "Não compara vários agentes com um agente único; não prova que dividir ajuda.",
+    "Autores ligados à empresa que desenvolve o produto (p. 1 e 12).",
+    "Limite: Poucos casos por doença no teste (p. 11)",
+    "Limite: Perguntas vagas ou incompletas ainda causam erro (p. 10 e 12)",
+    "Limite: Nota presa ao documento de referência, mesmo com resposta válida (p. 11–12)"
+   ],
+   "dialoga_com": [
+    "Wang et al. (2026), agentes em saúde animal",
+    "Wu et al. (2026), agentes guiados por diretriz"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Publicação posterior em revista ou congresso."
+   ],
+   "observacoes": "Citação curta conferida (p. 11 do PDF): “Many swine viral infections share overlapping symptoms, making diagnostic uncertainty a significant challenge.”. Para buscar depois: MM-Vet, modelo veterinário com texto, imagem e sensor (ref. 13); Trabalho de modelos de linguagem com notas clínicas veterinárias (ref. 11).",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Opus 5.6",
+    "data": "2027-01-01",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Mairittha 2025 - When pigs get sick.pdf",
+   "autor": "Mairittha et al.",
+   "ano": "2025"
+  },
+  {
+   "codigo": "N269",
+   "referencia_curta": "Wu et al. (2026)",
+   "titulo": "Orchestrator multi-agent clinical decision support system for secondary headache diagnosis in primary care",
+   "tipo_estudo": "Desenvolvimento e avaliação em bancada com casos clínicos publicados; medicina humana",
+   "paginas_pdf": 11,
+   "mapa_paginas": "p. 1 do PDF = p. 1910 da revista; somar 1909",
+   "impressao": "É o melhor modelo de desenho para o Artigo 2: um coordenador chama agentes especialistas, cada um com um critério tirado de diretriz, tudo com modelos abertos que rodam no próprio computador. O resultado ainda é modesto, e os autores dizem que não serve para uso clínico. O ganho não ocorreu em todos os modelos.",
+   "relevancia": "alta",
+   "vale_ler": {
+    "decisao": "inteiro",
+    "trechos": "se faltar tempo: p. 3–5 do PDF (desenho), p. 6–8 (resultados) e p. 8–9 (limites)"
+   },
+   "pontos_principais": [
+    {
+     "ponto": "Sete sinais de alerta viraram sete agentes, com critérios tirados de dez diretrizes (p. 2 do PDF).",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1912"
+    },
+    {
+     "ponto": "Teste com 90 casos publicados, rotulados por dois especialistas em consenso.",
+     "pagina_pdf": 3,
+     "pagina_impressa": "1912"
+    },
+    {
+     "ponto": "Compara dois tipos de instrução: pergunta simples e critério de diretriz.",
+     "pagina_pdf": 5,
+     "pagina_impressa": "1914"
+    },
+    {
+     "ponto": "Uma função de segurança confere se algum agente deixou de ser chamado e o aciona.",
+     "pagina_pdf": 4,
+     "pagina_impressa": "1913"
+    },
+    {
+     "ponto": "Usou cinco modelos abertos, de 8 a 30 bilhões de parâmetros, que rodam localmente.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "1915"
+    },
+    {
+     "ponto": "Maior F1: 0.605, com o Qwen-30b, vários agentes e critério de diretriz.",
+     "pagina_pdf": 6,
+     "pagina_impressa": "1915"
+    },
+    {
+     "ponto": "Ter vários agentes, sozinho, não garantiu ganho; o resultado veio da soma com os critérios da diretriz.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "1917"
+    },
+    {
+     "ponto": "Os autores dizem que o F1 de 0.605 ainda é insuficiente para uso clínico.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "1917"
+    },
+    {
+     "ponto": "Dividir o raciocínio também cria chance de erro em cascata, como o coordenador chamar o agente errado.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "1918"
+    },
+    {
+     "ponto": "Casos publicados são mais raros e mais bem escritos do que o prontuário comum.",
+     "pagina_pdf": 9,
+     "pagina_impressa": "1918"
+    }
+   ],
+   "como_usar": [
+    "Citar como modelo de arquitetura com coordenador e especialistas (p. 3–5 do PDF).",
+    "Citar para justificar agentes baseados em diretriz, e não só em pergunta aberta (p. 8).",
+    "Citar para incluir comparação com um modelo único e com os mesmos casos (p. 6)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A2",
+     "secao": "Metodologia",
+     "para_que": "Justificar coordenador, especialistas e checagem de agente não chamado",
+     "exemplo": "Citar o fluxo em quatro etapas",
+     "paginas_pdf": [
+      4,
+      5
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Metodologia",
+     "para_que": "Planejar a comparação com um modelo único",
+     "exemplo": "Citar as quatro configurações testadas",
+     "paginas_pdf": [
+      6
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Discussão",
+     "para_que": "Discutir erro em cascata e limite de desempenho",
+     "exemplo": "Citar as limitações dos autores",
+     "paginas_pdf": [
+      8,
+      9
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar sistemas de vários agentes com modelos locais",
+     "exemplo": "Citar o uso de modelos abertos",
+     "paginas_pdf": [
+      6
+     ]
+    }
+   ],
+   "cuidados": [
+    "O resumo diz que a combinação proposta foi a melhor em todos os modelos, mas na Tabela 3 o Llama-3.1-8b teve F1 maior com um modelo único (0.530) do que com vários agentes (0.519) (p. 6 do PDF).",
+    "No Qwen-30b, a revocação do modelo único foi um pouco maior (0.806) do que a dos vários agentes (0.796) (p. 6).",
+    "O texto traz 0.558 para o Qwen-14b (p. 7) e a tabela traz 0.568 (p. 6).",
+    "Não há teste estatístico das diferenças nem intervalo de confiança.",
+    "Os casos por categoria da p. 3 somam 89, e não 90.",
+    "Limite: F1 insuficiente para uso real (p. 8)",
+    "Limite: Casos publicados, e não prontuários (p. 9)",
+    "Limite: Só sete sinais de alerta (p. 9)",
+    "Limite: Erros em cascata entre agentes (p. 9)"
+   ],
+   "dialoga_com": [
+    "Bedi et al. (2025), quando vários agentes não ajudam",
+    "Ji et al. (2026), agentes com texto e imagem"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Qual é o valor correto do Qwen-14b: 0.558 ou 0.568."
+   ],
+   "observacoes": "Citação curta conferida (p. 8 do PDF): “architecture alone is insufficient without clinically grounded guidelines”. Para buscar depois: Aplicativo MERLIN, que roda localmente com Ollama (p. 8).",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Opus 5.6",
+    "data": "2027-01-01",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Wu 2026 - Orchestrator multi-agent headache.pdf",
+   "autor": "Wu et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N270",
+   "referencia_curta": "Ji et al. (2026)",
+   "titulo": "Early diagnosis of axial spondyloarthritis in primary care using multi-agent systems",
+   "tipo_estudo": "Estudo retrospectivo de desenvolvimento e validação, com comparação com sete médicos; medicina humana",
+   "paginas_pdf": 13,
+   "mapa_paginas": "p. 1–13 do PDF = páginas do artigo na npj Digital Medicine",
+   "impressao": "É o exemplo mais próximo do que você quer montar: agentes que juntam anamnese, exame de laboratório e imagem e podem responder que não têm certeza. O desenho da validação serve de modelo, mas a comparação com os médicos usou pacientes que já estavam no treino e na validação.",
+   "relevancia": "alta",
+   "vale_ler": {
+    "decisao": "inteiro",
+    "trechos": "se faltar tempo: p. 2–4 (resultados), p. 7–8 (limites) e p. 9–11 (método)"
+   },
+   "pontos_principais": [
+    {
+     "ponto": "Quatro agentes: planejador, dados, ferramenta de imagem e médico, que dá a conclusão.",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "Incluiu 596 pacientes: 359 no treino, 186 na validação e 51 no teste de outros hospitais.",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "No teste externo: sensibilidade de 0.9375 e especificidade de 0.7368.",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "O agente de imagem aumentou a especificidade na validação, de 0.7234 para 0.8000, mas a sensibilidade caiu de 0.9380 para 0.8615.",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "Só com a história clínica, o sistema respondeu que não tinha certeza em 0.9009 dos casos; com todos os exames, em 0.0367.",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "Com a ajuda do sistema, a sensibilidade dos médicos menos experientes subiu de 16 a 34%.",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "A imagem passa por segmentação com 3D U-Net e vira uma pontuação, que entra como texto no agente médico.",
+     "pagina_pdf": 9
+    },
+    {
+     "ponto": "O sistema busca os três casos mais parecidos em uma memória e pode responder que faltam dados.",
+     "pagina_pdf": 10
+    },
+    {
+     "ponto": "A comparação com os médicos usou 100 casos tirados do treino e da validação.",
+     "pagina_pdf": 11
+    }
+   ],
+   "como_usar": [
+    "Citar como modelo de integração entre anamnese, laboratório e imagem por agentes (p. 9–10).",
+    "Citar para incluir a resposta de incerteza no sistema (p. 4 e 10).",
+    "Usar o desenho de médicos com e sem o sistema, mas com casos que o sistema nunca viu (p. 11)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A2",
+     "secao": "Metodologia",
+     "para_que": "Planejar o teste por etapas: só anamnese, depois exames, depois imagem",
+     "exemplo": "Citar os quatro níveis de dados",
+     "paginas_pdf": [
+      2,
+      4
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Metodologia",
+     "para_que": "Justificar a saída de incerteza",
+     "exemplo": "Citar a opção de não diagnosticar quando faltam dados",
+     "paginas_pdf": [
+      10
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Discussão",
+     "para_que": "Comparar o desempenho com um sistema humano equivalente",
+     "exemplo": "Citar o teste em outros hospitais",
+     "paginas_pdf": [
+      3
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar agentes que usam texto e imagem juntos",
+     "exemplo": "Citar os quatro agentes",
+     "paginas_pdf": [
+      2,
+      9
+     ]
+    }
+   ],
+   "cuidados": [
+    "A comparação com médicos usou casos do treino e da validação (p. 11); isso favorece o sistema.",
+    "As medidas principais deixam de fora os casos sem certeza; veja também a coluna que os conta como erro (p. 3–4).",
+    "Teste externo pequeno: 51 pacientes, com intervalo largo na especificidade (p. 3).",
+    "O resumo fala em cinco hospitais externos e o método lista seis (p. 1 e 10).",
+    "Na validação, a memória baixou a especificidade, de 0.8627 para 0.8000 (p. 3).",
+    "Na Tabela 5, a linha EXP1 da validação traz acurácia igual à sensibilidade e especificidade muito baixa: não fecha (p. 4).",
+    "Limite: Uma só sequência de ressonância e um só achado de imagem (p. 7)",
+    "Limite: Ainda sem ligação com o sistema do hospital (p. 7–8)",
+    "Limite: Modelo de linguagem é caixa-preta (p. 8)",
+    "Limite: Falta validação prospectiva (p. 8)"
+   ],
+   "dialoga_com": [
+    "Wu et al. (2026), coordenador e especialistas",
+    "Bedi et al. (2025), validação do sistema inteiro"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Número de hospitais externos: cinco ou seis.",
+    "Linha EXP1 da validação na Tabela 5."
+   ],
+   "observacoes": "Citação curta conferida (p. 10 do PDF): “physicians typically recommend further tests rather than give a definitive diagnosis”. Para buscar depois: Código do SpAgents, aberto para uso não comercial (p. 11).",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Opus 5.6",
+    "data": "2027-01-01",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Ji 2026 - SpAgents axial spondyloarthritis.pdf",
+   "autor": "Ji et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N271",
+   "referencia_curta": "Xu et al. (2026)",
+   "titulo": "A comprehensive survey of AI agents in healthcare",
+   "tipo_estudo": "Revisão da literatura com busca sistemática (segue o PRISMA); medicina humana",
+   "paginas_pdf": 65,
+   "mapa_paginas": "p. 1–65 do PDF = páginas do manuscrito do autor no PMC",
+   "impressao": "É a revisão que organiza o assunto do Artigo 2: define o que conta como agente, separa as formas de coordenar vários agentes e mostra quantos sistemas já foram testados com pacientes. São 65 páginas, mas você só precisa de cerca de dez. Use para a definição e para o mapa do campo, não para provar desempenho.",
+   "relevancia": "alta",
+   "vale_ler": {
+    "decisao": "partes",
+    "trechos": "p. 4–6 (o que é um agente e como foi a busca), p. 16–19 (vários agentes e níveis de risco), p. 29–31 (quando vale a pena e nível de prova) e p. 62 (tabela de autonomia)"
+   },
+   "pontos_principais": [
+    {
+     "ponto": "Define agente em saúde por quatro propriedades; basta uma: vários passos, uso de ferramentas, memória ou coordenação de papéis.",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "Busca em cinco bases, encerrada em 21 de outubro de 2025; inclui pré-publicações.",
+     "pagina_pdf": 5
+    },
+    {
+     "ponto": "De 1106 registros, ficaram 223 estudos.",
+     "pagina_pdf": 6
+    },
+    {
+     "ponto": "Três formas de organizar vários agentes: com um chefe, sem chefe ou mista.",
+     "pagina_pdf": 16
+    },
+    {
+     "ponto": "Três formas de coordenar: dividir tarefas, debater até o consenso ou usar um ambiente comum.",
+     "pagina_pdf": 17
+    },
+    {
+     "ponto": "Pede medidas do sistema inteiro, porque o ganho de uma parte pode piorar o conjunto.",
+     "pagina_pdf": 18
+    },
+    {
+     "ponto": "Não achou nenhum sistema totalmente autônomo em uso.",
+     "pagina_pdf": 19
+    },
+    {
+     "ponto": "Recomenda começar pelo desenho mais simples e só usar agentes quando a tarefa exigir.",
+     "pagina_pdf": 29
+    },
+    {
+     "ponto": "A maior parte da prova vem de testes de bancada: 103 estudos; só 6 foram prospectivos.",
+     "pagina_pdf": 30
+    },
+    {
+     "ponto": "Tabela com quatro níveis de autonomia e o controle mínimo de cada um.",
+     "pagina_pdf": 62
+    }
+   ],
+   "como_usar": [
+    "Citar para definir o que é um agente em saúde (p. 4).",
+    "Citar para nomear a arquitetura escolhida no Artigo 2 (p. 16–17).",
+    "Usar a tabela de autonomia para declarar que o sistema só sugere e o veterinário decide (p. 62).",
+    "Citar para mostrar que falta prova em uso real (p. 30)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Definir agente e sistema com vários agentes",
+     "exemplo": "Citar as quatro propriedades",
+     "paginas_pdf": [
+      4
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Introdução",
+     "para_que": "Mostrar que falta teste em uso real",
+     "exemplo": "Citar a contagem por tipo de estudo",
+     "paginas_pdf": [
+      30
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Metodologia",
+     "para_que": "Declarar a arquitetura e o nível de autonomia",
+     "exemplo": "Citar a organização com chefe e a tabela de autonomia",
+     "paginas_pdf": [
+      16,
+      62
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Discussão",
+     "para_que": "Discutir custo e benefício de vários agentes",
+     "exemplo": "Citar a recomendação do desenho mais simples",
+     "paginas_pdf": [
+      29
+     ]
+    }
+   ],
+   "cuidados": [
+    "Revisão de medicina humana; os autores não tratam de veterinária como tema.",
+    "Não avalia a qualidade dos estudos nem junta resultados em números.",
+    "As cinco categorias da p. 30 somam 183, e não 223; o texto não explica a diferença.",
+    "A versão do acervo é o manuscrito do PMC: cite a página do manuscrito ou confira na revista.",
+    "Limite: O artigo não traz seção de limitações; a busca inclui pré-publicações (p. 5)",
+    "Limite: O gráfico de crescimento usa só o arXiv e não é exaustivo (p. 4)"
+   ],
+   "dialoga_com": [
+    "Bedi et al. (2025), prova do risco de otimizar só as partes",
+    "Wang et al. (2026), agentes em saúde animal"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Motivo da diferença entre 183 e 223 estudos na classificação da prova.",
+    "Páginas da versão final da revista."
+   ],
+   "observacoes": "Citação curta conferida (p. 30 do PDF): “the majority of reported performance gains remain pre-deployment”. Para buscar depois: MedAgentBoard, comparação de vários agentes com métodos comuns (ref. 206); Estudo sobre falhas de colaboração entre agentes (ref. 218); Repositório dos autores com a lista de estudos (p. 2).",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Opus 5.6",
+    "data": "2027-01-01",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Xu 2026 - Survey of AI agents in healthcare.pdf",
+   "autor": "Xu et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N272",
+   "referencia_curta": "Bedi et al. (2025)",
+   "titulo": "The Optimization Paradox in Clinical AI Multi-Agent Systems",
+   "tipo_estudo": "Pré-publicação (arXiv): estudo comparativo de sistemas com um e com vários agentes em casos reais de pacientes humanos",
+   "paginas_pdf": 21,
+   "mapa_paginas": "p. 1–21 do PDF = páginas do manuscrito no arXiv",
+   "impressao": "É o artigo que mais protege o Artigo 2 de um erro de desenho. Mostra que escolher o melhor agente para cada tarefa pode piorar o conjunto, e que ter vários agentes não garantiu diagnóstico melhor. Pede avaliação do sistema inteiro, com comparação com um agente único.",
+   "relevancia": "alta",
+   "vale_ler": {
+    "decisao": "inteiro",
+    "trechos": "corpo de 11 páginas; do apêndice, veja só as instruções dos agentes (p. 13–15) e o fluxo (p. 17–18)"
+   },
+   "pontos_principais": [
+    {
+     "ponto": "Usou 2,400 casos reais com quatro doenças abdominais, de um só hospital.",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "Dividiu o trabalho em três tarefas: pedir informação, interpretar e fazer o diagnóstico diferencial.",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "Reservou metade dos casos para escolher os agentes e metade para o teste final.",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "Vários agentes venceram nas medidas de processo, mas não no diagnóstico: 52.9% das comparações, sem diferença significativa.",
+     "pagina_pdf": 8
+    },
+    {
+     "ponto": "O sistema montado com os melhores de cada tarefa acertou 67.65%; o melhor sistema de vários agentes, 77.39%.",
+     "pagina_pdf": 8
+    },
+    {
+     "ponto": "O melhor agente único acertou 75.63%.",
+     "pagina_pdf": 8
+    },
+    {
+     "ponto": "A causa foi a passagem de informação: faltaram dados, e o agente do diagnóstico inventou resultado de exame em 13.87% dos casos.",
+     "pagina_pdf": 9
+    },
+    {
+     "ponto": "Seguir bem a diretriz não teve relação com acertar o diagnóstico.",
+     "pagina_pdf": 8
+    },
+    {
+     "ponto": "Recomenda validar o sistema de ponta a ponta antes do uso.",
+     "pagina_pdf": 10
+    }
+   ],
+   "como_usar": [
+    "Citar para justificar a avaliação do sistema completo, e não só de cada agente (p. 10).",
+    "Citar para incluir um agente único como comparação (p. 8).",
+    "Citar para medir invenção de resultado entre agentes (p. 9)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A2",
+     "secao": "Metodologia",
+     "para_que": "Planejar a validação de ponta a ponta e a comparação com agente único",
+     "exemplo": "Citar o desenho em duas fases",
+     "paginas_pdf": [
+      3,
+      5
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Metodologia",
+     "para_que": "Definir medidas de erro na passagem de informação",
+     "exemplo": "Citar a tabela de falhas",
+     "paginas_pdf": [
+      9
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Discussão",
+     "para_que": "Discutir quando vários agentes não ajudam",
+     "exemplo": "Citar o paradoxo da otimização",
+     "paginas_pdf": [
+      8,
+      10
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Dar equilíbrio à defesa de vários agentes",
+     "exemplo": "Citar a falta de ganho significativo no diagnóstico",
+     "paginas_pdf": [
+      8
+     ]
+    }
+   ],
+   "cuidados": [
+    "Pré-publicação no arXiv, versão 2, de junho de 2025.",
+    "Um só hospital e quatro doenças; todos os casos tinham uma das quatro, sem outros diagnósticos.",
+    "O conjunto com os melhores componentes foi um só; o nome paradoxo vem de um caso.",
+    "Coordenador simples, em sequência, sem retorno entre agentes (p. 10).",
+    "Limite: Um centro e sem validação externa (p. 10)",
+    "Limite: Quatro doenças abdominais (p. 10)",
+    "Limite: Escolha de agentes por uma medida por tarefa (p. 10)",
+    "Limite: Coordenação básica (p. 10)"
+   ],
+   "dialoga_com": [
+    "Wu et al. (2026), vários agentes com diretriz",
+    "Xu et al. (2026), revisão que pede avaliação do sistema inteiro"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Publicação posterior em revista ou congresso."
+   ],
+   "observacoes": "Citação curta conferida (p. 8 do PDF): “optimizing individual components can undermine overall system performance”. Para buscar depois: Código aberto do estudo, com as instruções dos agentes (p. 7); CRAFT-MD, avaliação de conversa clínica (ref. 7).",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Opus 5.6",
+    "data": "2027-01-01",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Bedi 2025 - Optimization paradox multi-agent.pdf",
+   "autor": "Bedi et al.",
+   "ano": "2025"
+  },
+  {
+   "codigo": "N273",
+   "referencia_curta": "Barriuso et al. (2018)",
+   "titulo": "Combination of Multi-Agent Systems and Wireless Sensor Networks for the Monitoring of Cattle",
+   "tipo_estudo": "Desenvolvimento de sistema com estudo de caso em uma fazenda de gado de corte",
+   "paginas_pdf": 27,
+   "mapa_paginas": "p. 1–27 do PDF = páginas do artigo na Sensors",
+   "impressao": "Mostra que o nome sistema multiagente já era usado antes dos modelos de linguagem: aqui os agentes são pequenos programas com regras fixas, ligados a sensores no animal. Ajuda a explicar essa diferença e traz um exemplo em animais. A validação é fraca: poucos animais e nenhuma medida de erro.",
+   "relevancia": "média",
+   "vale_ler": {
+    "decisao": "partes",
+    "trechos": "p. 5–9 (arquitetura dos agentes) e p. 18–19 (validação); pule a parte de antenas e de telas, p. 9–11 e 19–22"
+   },
+   "pontos_principais": [
+    {
+     "ponto": "Define sistema multiagente como agentes autônomos que se coordenam para resolver um problema.",
+     "pagina_pdf": 5
+    },
+    {
+     "ponto": "Três organizações de agentes: sensores, previsão e telas para o usuário.",
+     "pagina_pdf": 6
+    },
+    {
+     "ponto": "Os agentes de análise reagem a regras definidas; não aprendem nem usam modelo de linguagem.",
+     "pagina_pdf": 8
+    },
+    {
+     "ponto": "Comparou dois modos de envio de dados e escolheu o MQTT, que gastou menos bateria do que o HTTP.",
+     "pagina_pdf": 8
+    },
+    {
+     "ponto": "Sensores: localização, movimento, temperatura vaginal e nível de alimento no comedouro.",
+     "pagina_pdf": 13
+    },
+    {
+     "ponto": "O cio é estimado comparando a atividade da vaca com a dos três dias anteriores e com a do grupo.",
+     "pagina_pdf": 16
+    },
+    {
+     "ponto": "Testes em 24 animais de uma só fazenda; o cio foi avaliado em 8 vacas e confirmado pelo responsável da fazenda.",
+     "pagina_pdf": 18
+    },
+    {
+     "ponto": "O parto foi estudado em 6 vacas; a temperatura caiu nas 48 h anteriores.",
+     "pagina_pdf": 19
+    },
+    {
+     "ponto": "Os criadores usaram o sistema por 12 meses e pediram menos dados na tela.",
+     "pagina_pdf": 22
+    }
+   ],
+   "como_usar": [
+    "Citar para diferenciar os sistemas com regras dos sistemas com modelos de linguagem (p. 5 e 8).",
+    "Citar como exemplo de monitoramento de animais com sensores e agentes (p. 6 e 13).",
+    "Citar o pedido dos usuários por menos dados na tela, se o seu sistema tiver painel (p. 22)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Contar a origem dos sistemas multiagentes antes dos modelos de linguagem",
+     "exemplo": "Citar a definição e as três organizações",
+     "paginas_pdf": [
+      5,
+      6
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Introdução",
+     "para_que": "Mostrar uso anterior de agentes em animais",
+     "exemplo": "Citar o monitoramento de bovinos",
+     "paginas_pdf": [
+      1,
+      18
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Metodologia",
+     "para_que": "Justificar a divisão por função",
+     "exemplo": "Citar a separação entre coleta, análise e tela",
+     "paginas_pdf": [
+      6
+     ]
+    }
+   ],
+   "cuidados": [
+    "Bovinos de corte, e não gatos; nada sobre doença urinária.",
+    "Agente aqui não é modelo de linguagem; não misture os dois sentidos.",
+    "Não traz sensibilidade, especificidade nem taxa de alarme falso.",
+    "O acerto do cio foi conferido pelo responsável da fazenda, em 8 vacas.",
+    "O sensor de parto é colocado dentro da vaca: não serve de modelo para gatos.",
+    "A Figura 14 repete a legenda da Figura 13 (p. 20).",
+    "Limite: Os autores não trazem seção de limitações",
+    "Limite: Uma fazenda e poucos animais (p. 18–19)",
+    "Limite: A precisão da ingestão depende do GPS e do terreno (p. 18)"
+   ],
+   "dialoga_com": [
+    "Wang et al. (2026), agentes atuais em saúde animal",
+    "Croatti et al. (2020), agentes ligados a gêmeos digitais"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Diferença exata de gasto de bateria entre MQTT e HTTP: só aparece no gráfico (p. 9)."
+   ],
+   "observacoes": "Citação curta conferida (p. 5 do PDF): “One of the benefits of multi-agent systems is their scalability”. Para buscar depois: Plataforma PANGEA, dos mesmos autores (ref. 48).",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Opus 5.6",
+    "data": "2027-01-01",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Barriuso 2018 - Multi-agent sensors cattle.pdf",
+   "autor": "Barriuso et al.",
+   "ano": "2018"
+  },
+  {
+   "codigo": "N274",
+   "referencia_curta": "Croatti et al. (2020)",
+   "titulo": "On the Integration of Agents and Digital Twins in Healthcare",
+   "tipo_estudo": "Artigo conceitual com estudo de caso em desenvolvimento (sem avaliação de desempenho)",
+   "paginas_pdf": 8,
+   "mapa_paginas": "p. 1–8 do PDF = p. 1–8 do artigo 161",
+   "impressao": "Texto curto que junta as duas ideias que o Mapa separa em blocos: gêmeo digital e sistema multiagente. Propõe que agentes de software observem o gêmeo, raciocinem sobre ele e ajam, e mostra o desenho para o atendimento de trauma grave. É proposta de arquitetura: não há teste nem resultado de desempenho.",
+   "relevancia": "média",
+   "vale_ler": {
+    "decisao": "inteiro",
+    "trechos": "8 páginas; se faltar tempo, p. 1–4 (conceito) e p. 7 (roteiro)"
+   },
+   "pontos_principais": [
+    {
+     "ponto": "Gêmeo digital: representação digital de um bem físico, com modelo dos dados, das funções e da comunicação, mantida por dados em tempo quase real.",
+     "pagina_pdf": 1
+    },
+    {
+     "ponto": "Pergunta central: como integrar gêmeos digitais com agentes e sistemas multiagentes na saúde, e que benefício isso traz.",
+     "pagina_pdf": 1
+    },
+    {
+     "ponto": "Não há definição única de gêmeo digital. Na formulação original (NASA) há três dimensões: física, virtual e a conexão entre as duas.",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "Os agentes percebem o estado do gêmeo e podem simular o efeito de uma ação antes de executá-la.",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "Metamodelo: o gêmeo expõe um modelo e uma visão; a decisão autônoma fica nos agentes, que usam as operações do gêmeo.",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "Caso: dois gêmeos ligados em sequência, um da fase pré-hospitalar e outro do atendimento no hospital. Processos, e não só objetos, podem ter gêmeo.",
+     "pagina_pdf": 5
+    },
+    {
+     "ponto": "Protótipo muito preliminar: cada gêmeo é um microsserviço com API REST em Java e Vert.x; os agentes usam o JaCaMo.",
+     "pagina_pdf": 6
+    },
+    {
+     "ponto": "Roteiro: modelos semânticos do gêmeo, arquitetura dos sistemas de saúde e uso da simulação na decisão. A discussão ética ficou fora do artigo.",
+     "pagina_pdf": 7
+    }
+   ],
+   "como_usar": [
+    "Citar para explicar como agentes e gêmeo digital se encaixam: o gêmeo representa, os agentes decidem (p. 2–4).",
+    "Citar como exemplo de arquitetura proposta, sem resultado de desempenho (p. 6)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Ligar sistemas multiagentes e gêmeo digital em um só conceito",
+     "exemplo": "Citar para o metamodelo de gêmeo digital baseado em agentes",
+     "paginas_pdf": [
+      3,
+      4
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Discussão",
+     "para_que": "Apontar trabalho futuro: agentes que consultam um gêmeo digital do paciente",
+     "exemplo": "Citar para o roteiro de pesquisa dos autores",
+     "paginas_pdf": [
+      7
+     ]
+    }
+   ],
+   "cuidados": [
+    "Saúde humana (trauma), sem animais.",
+    "Não há avaliação: o protótipo é descrito como muito preliminar (p. 6).",
+    "Os agentes aqui são agentes de software clássicos (BDI/JaCaMo), e não agentes feitos com modelos de linguagem.",
+    "Limite: Protótipo muito preliminar (p. 6)",
+    "Limite: Questões éticas fora do escopo (p. 7)"
+   ],
+   "dialoga_com": [
+    "Drummond e Gonsard (2024), definição de gêmeo digital do paciente",
+    "Barriuso et al. (2018), agentes ligados a sensores em animais"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [],
+   "observacoes": "Citação curta conferida (p. 6 do PDF): “A very preliminary version of a system prototype has been developed according to the designed conceptual model.”.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Opus 5.6",
+    "data": "2027-01-01",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Croatti 2020 - Agents and digital twins healthcare.pdf",
+   "autor": "Croatti et al.",
+   "ano": "2020"
+  },
+  {
+   "codigo": "N275",
+   "referencia_curta": "Islam et al. (2026)",
+   "titulo": "Digital Veterinary Care in Companion Animal Practices: Integrating Telemedicine, Artificial Intelligence, and Remote Patient Monitoring",
+   "tipo_estudo": "Revisão narrativa, feita por um único revisor, sem protocolo nem avaliação formal de qualidade",
+   "paginas_pdf": 21,
+   "mapa_paginas": "p. 1–21 do PDF = p. 1–21 do artigo",
+   "impressao": "É a única do bloco voltada a cães e gatos. Diz com clareza que não existe gêmeo digital maduro em animais de companhia e que a evidência de IA veterinária ainda é pequena e retrospectiva. Ajuda a posicionar a tese, mas é revisão narrativa: cada número deve ser buscado no estudo original.",
+   "relevancia": "alta",
+   "vale_ler": {
+    "decisao": "partes",
+    "trechos": "p. 4–6 (Tabela 2), p. 8 (IA em imagem e ultrassom), p. 9–10 (validação de sensores), p. 15 (gêmeo digital) e p. 16 (limitações)"
+   },
+   "pontos_principais": [
+    {
+     "ponto": "Gêmeo digital, fenotipagem digital e aprendizado federado seguem prospectivos ou trazidos da saúde humana.",
+     "pagina_pdf": 1
+    },
+    {
+     "ponto": "Uma revisão sistemática de 2026 (citada) achou só 18 estudos primários de IA em animais de companhia entre 2013 e 2025.",
+     "pagina_pdf": 8
+    },
+    {
+     "ponto": "A radiologia é a aplicação de IA veterinária mais madura; validações independentes mostram falhas fora dos dados do fabricante.",
+     "pagina_pdf": 8
+    },
+    {
+     "ponto": "Ultrassom à beira do leito em cães: modelos detectam efusão e pneumotórax com acurácia de até 97%, variando com o local (citação). A segmentação automática de órgãos e lesões ainda está em fase inicial.",
+     "pagina_pdf": 8
+    },
+    {
+     "ponto": "IA para sinais de insuficiência cardíaca em radiografias: desempenho irregular, pior em gatos (citação de Ellingsberg et al., 2026).",
+     "pagina_pdf": 6
+    },
+    {
+     "ponto": "Validar sensor exige separar discriminação, concordância e repetibilidade, e tratar medidas repetidas do mesmo animal.",
+     "pagina_pdf": 9
+    },
+    {
+     "ponto": "O gêmeo digital veterinário é chamado de conceito especulativo, sem implementação madura em animais de companhia.",
+     "pagina_pdf": 15
+    },
+    {
+     "ponto": "Viés: raças, espécies ou tipos corporais pouco representados no treino podem piorar o desempenho.",
+     "pagina_pdf": 12
+    }
+   ],
+   "como_usar": [
+    "Citar para afirmar que não há gêmeo digital maduro em animais de companhia (p. 15).",
+    "Citar para mostrar que a segmentação automática em ultrassom veterinário ainda é inicial, o que ajuda a justificar o Artigo 3 (p. 8).",
+    "Citar para o cuidado com medidas repetidas do mesmo animal (p. 9)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Introdução",
+     "para_que": "Justificar a segmentação em ultrassom de gatos pela fase inicial da área",
+     "exemplo": "Citar para o estágio da segmentação automática em ultrassom veterinário",
+     "paginas_pdf": [
+      8
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Situar IA, monitoramento e gêmeo digital em cães e gatos",
+     "exemplo": "Citar para o caráter ainda especulativo do gêmeo digital",
+     "paginas_pdf": [
+      15
+     ]
+    },
+    {
+     "destino": "A2",
+     "secao": "Metodologia",
+     "para_que": "Lembrar de separar concordância, discriminação e repetibilidade ao validar sensor",
+     "exemplo": "Citar para as exigências de validação de biossensores",
+     "paginas_pdf": [
+      9
+     ]
+    }
+   ],
+   "cuidados": [
+    "Revisão narrativa com um só revisor, sem protocolo nem avaliação de qualidade (p. 3 e 16).",
+    "Não trata de doença urinária nem de cistite idiopática.",
+    "Há citação trocada no próprio texto: a pesquisa da JAVMA de 2025 é a referência 19 nas p. 5 e 7 e vira 18 na p. 13. Conferir cada referência antes de usar.",
+    "Um autor trabalha em hospital veterinário (conflito declarado, p. 17).",
+    "Limite: Um só revisor, sem protocolo (p. 16)",
+    "Limite: Só fontes em inglês (p. 16)",
+    "Limite: Evidência heterogênea (p. 16)",
+    "Limite: Parte das conclusões vem da medicina humana (p. 16)"
+   ],
+   "dialoga_com": [
+    "Drummond e Gonsard (2024), definição de gêmeo digital do paciente",
+    "Neethirajan (2026), validação de gêmeos em animais"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Correspondência entre algumas afirmações e as referências numeradas."
+   ],
+   "observacoes": "Citação curta conferida (p. 15 do PDF): “Veterinary digital twins remain a speculative concept, with no mature companionanimal implementation yet demonstrated”. Para buscar depois: Revisão sistemática de 2026 sobre IA em animais de companhia (ref. 33); Ellingsberg et al. (2026), IA em radiografia de insuficiência cardíaca em cães e gatos (ref. 23).",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Opus 5.6",
+    "data": "2027-01-01",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Islam 2026 - Digital veterinary care companion animals.pdf",
+   "autor": "Islam et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N276",
+   "referencia_curta": "Nyan et al. (2026)",
+   "titulo": "Bladder Digital Twins for Neuromodulation: Current Platforms and a Roadmap to Closed-Loop Therapy",
+   "tipo_estudo": "Revisão narrativa (Review Article), sem protocolo registrado nem seleção sistemática",
+   "paginas_pdf": 14,
+   "mapa_paginas": "p. 1–14 do PDF = p. 178–191 do fascículo",
+   "impressao": "Revisão sobre gêmeos digitais da bexiga humana para neuromodulação. O que mais serve à tese é a distinção clara entre modelo computacional, modelo específico do paciente e gêmeo digital, e a constatação de que na bexiga só existem componentes, quase nenhum gêmeo completo. Não trata de gatos, de cistite idiopática nem de ultrassom como método principal.",
+   "relevancia": "média",
+   "vale_ler": {
+    "decisao": "partes",
+    "trechos": "p. 1–2 (definição de gêmeo digital), p. 7 (falhas dos sensores) e p. 11 (Tabela 2)"
+   },
+   "pontos_principais": [
+    {
+     "ponto": "Gêmeo digital em saúde: modelo virtual do paciente que junta dados clínicos, de imagem, moleculares e ambientais para simular, monitorar e prever estados e respostas ao tratamento.",
+     "pagina_pdf": 1,
+     "pagina_impressa": "178"
+    },
+    {
+     "ponto": "Separa três termos: modelo computacional (não precisa ser individual), modelo específico do paciente (calibrado, mas pode ficar parado) e gêmeo digital (ligado a medidas e com atualização explícita do estado ao longo do tempo).",
+     "pagina_pdf": 2,
+     "pagina_impressa": "179"
+    },
+    {
+     "ponto": "Por essa definição, os autores chamam a maioria dos estudos de bexiga de componentes de gêmeo digital, e não de gêmeos.",
+     "pagina_pdf": 2,
+     "pagina_impressa": "179"
+    },
+    {
+     "ponto": "Postura, movimento, deslocamento de eletrodo e deriva pioram a estimativa de volume ou pressão. Recomendam relatar no mínimo erro, latência, disponibilidade e deriva.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "184"
+    },
+    {
+     "ponto": "Lacunas comuns a todos os órgãos: falta validação longitudinal em humanos e a troca de dados nos dois sentidos em tempo real é rara fora de ambiente controlado.",
+     "pagina_pdf": 7,
+     "pagina_impressa": "184"
+    },
+    {
+     "ponto": "Volume da bexiga por bioimpedância vestível (Crane et al., citado): erro absoluto médio de 6.1 mL abaixo de 100 mL e cerca de 1% acima disso.",
+     "pagina_pdf": 8,
+     "pagina_impressa": "185"
+    },
+    {
+     "ponto": "A Tabela 2 compara quatro plataformas de bexiga: uma simulação, uma avaliação controlada em humanos, uma ex vivo (preprint) e uma com casos piloto.",
+     "pagina_pdf": 11,
+     "pagina_impressa": "188"
+    },
+    {
+     "ponto": "Propõe um ciclo fechado: sensores, limpeza do sinal, estimativa do estado com incerteza, controle do estímulo e um supervisor de segurança que pode cortar tudo.",
+     "pagina_pdf": 12,
+     "pagina_impressa": "189"
+    }
+   ],
+   "como_usar": [
+    "Citar para definir gêmeo digital e separá-lo de modelo computacional e de modelo específico do paciente (p. 2).",
+    "Citar para mostrar que, na bexiga humana, o que existe são componentes em fase de viabilidade (p. 8 e 11).",
+    "Usar a lista erro, latência, disponibilidade e deriva como referência do que relatar sobre sensores (p. 7)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Definir gêmeo digital e situar o estágio atual na bexiga",
+     "exemplo": "Citar para a distinção entre os três termos",
+     "paginas_pdf": [
+      2
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Discussão",
+     "para_que": "Sustentar que um gêmeo digital do gato com FIC seria trabalho futuro, por faltar atualização contínua com dados",
+     "exemplo": "Citar para as lacunas de validação e de troca de dados em tempo real",
+     "paginas_pdf": [
+      7,
+      13
+     ]
+    }
+   ],
+   "cuidados": [
+    "Trata de bexiga humana hiperativa e neurogênica; não fala de cistite idiopática felina nem de gatos.",
+    "Revisão narrativa: a seleção dos estudos não foi sistemática nem registrada (p. 2).",
+    "Os números de desempenho são de outros estudos citados; buscar os originais antes de usar.",
+    "Duas das quatro plataformas da Tabela 2 são relatório técnico e preprint (p. 11).",
+    "Limite: Seleção dos estudos não registrada nem sistemática (p. 2)"
+   ],
+   "dialoga_com": [
+    "Drummond e Gonsard (2024), definição de gêmeo digital do paciente",
+    "Croatti et al. (2020), agentes e gêmeos digitais"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [],
+   "observacoes": "Citação curta conferida (p. 2 do PDF): “we refer to many bladder studies as digital-twin components unless they include repeated or continuous measurements”. Para buscar depois: Crane et al. (2025), NPJ Digital Medicine 8:73, gêmeo digital da bexiga por bioimpedância.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Opus 5.6",
+    "data": "2027-01-01",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Nyan 2026 - Bladder digital twins.pdf",
+   "autor": "Nyan et al.",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N277",
+   "referencia_curta": "Neethirajan e Kemp (2021)",
+   "titulo": "Digital Twins in Livestock Farming",
+   "tipo_estudo": "Revisão narrativa, que os autores também chamam de artigo de perspectiva",
+   "paginas_pdf": 14,
+   "mapa_paginas": "p. 1–14 do PDF = p. 1–14 do artigo 1008",
+   "impressao": "Apresenta o gêmeo digital para a criação de animais de produção. Vale pela explicação simples do que separa um gêmeo de um modelo comum: o gêmeo é de um indivíduo, fica sempre atualizado e leva a uma ação. Os exemplos são de bovinos, suínos e aves, quase todos como potencial, com pouca evidência medida.",
+   "relevancia": "média",
+   "vale_ler": {
+    "decisao": "partes",
+    "trechos": "p. 5–7 (propriedades e diferença para um modelo) e p. 10–11 (limitações)"
+   },
+   "pontos_principais": [
+    {
+     "ponto": "Ao contrário de um modelo, o gêmeo digital é mantido atual por um fluxo constante de dados.",
+     "pagina_pdf": 1
+    },
+    {
+     "ponto": "Cinco propriedades para implementar: retorno em tempo real por sensores, capacidade de armazenar e processar, algoritmos que separem o dado útil, aprendizado de causa e efeito e interface para quem decide.",
+     "pagina_pdf": 5
+    },
+    {
+     "ponto": "O gêmeo representa um único indivíduo. Por isso não serve para prever um surto regional, e sim para acompanhar um animal.",
+     "pagina_pdf": 6
+    },
+    {
+     "ponto": "Sigla INDRA (Smith, citado): individual, quase em tempo real, informado por dados, realista e acionável.",
+     "pagina_pdf": 6
+    },
+    {
+     "ponto": "Lista sensores já usados em animais: infravermelho térmico, frequência respiratória, imunossensor de cortisol e lactato, fotopletismografia, fluxo de água, acelerômetro e outros.",
+     "pagina_pdf": 8
+    },
+    {
+     "ponto": "Os autores propõem um gêmeo das emoções do animal a partir da face, com redes adversárias generativas. É proposta, sem teste.",
+     "pagina_pdf": 9
+    },
+    {
+     "ponto": "Limitação central: poucos exemplos comprovam os benefícios; falta evidência de melhora em indicadores.",
+     "pagina_pdf": 11
+    },
+    {
+     "ponto": "Conclusão: a adoção ampla ainda levaria alguns anos.",
+     "pagina_pdf": 12
+    }
+   ],
+   "como_usar": [
+    "Citar para dizer, em medicina veterinária, o que diferencia gêmeo digital de modelo computacional (p. 1 e 6).",
+    "Citar para reconhecer que a evidência em animais ainda é pouca (p. 11).",
+    "Usar a lista de sensores como apoio para pensar que dados contínuos existiriam para um gato (p. 8)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Apresentar o gêmeo digital em animais e seus critérios",
+     "exemplo": "Citar para o critério de indivíduo único e atualização constante",
+     "paginas_pdf": [
+      6
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Discussão",
+     "para_que": "Reconhecer o estágio inicial da área em animais",
+     "exemplo": "Citar para a falta de evidência concreta",
+     "paginas_pdf": [
+      11
+     ]
+    }
+   ],
+   "cuidados": [
+    "Só animais de produção; gatos não aparecem.",
+    "Traz dados de mercado e exemplos de empresas, que não são evidência científica.",
+    "Diz que John Vickers, da NASA, criou o termo em 2002 (p. 3). Drummond e Gonsard (2024) dizem que Grieves apresentou o conceito em 2002 e que o termo foi usado e definido pela NASA em 2010. Conferir a fonte primária antes de citar a origem.",
+    "A sustentação para o uso da face como medida de emoção é fraca no próprio texto.",
+    "Limite: Custo de mudança para o produtor (p. 10)",
+    "Limite: Riscos desconhecidos da criação (p. 10–11)",
+    "Limite: Falta de evidência concreta (p. 11)",
+    "Limite: Retorno do investimento incerto (p. 11)"
+   ],
+   "dialoga_com": [
+    "Drummond e Gonsard (2024), definição no paciente humano",
+    "Neethirajan (2026), posição mais recente e crítica do mesmo autor"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Origem do termo gêmeo digital: as fontes divergem entre 2002 e 2010."
+   ],
+   "observacoes": "Citação curta conferida (p. 6 do PDF): “the scope of a digital twin is only one individual asset”. Para buscar depois: Jones et al. (2020), revisão sistemática que caracteriza o gêmeo digital.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Opus 5.6",
+    "data": "2027-01-01",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Neethirajan e Kemp 2021 - Digital twins livestock.pdf",
+   "autor": "Neethirajan e Kemp",
+   "ano": "2021"
+  },
+  {
+   "codigo": "N278",
+   "referencia_curta": "Han et al. (2022)",
+   "titulo": "AI Based Digital Twin Model for Cattle Caring",
+   "tipo_estudo": "Estudo de modelagem com dados de sensores de 98 bovinos; rede LSTM, sem grupo de comparação nem validação externa",
+   "paginas_pdf": 18,
+   "mapa_paginas": "p. 1–18 do PDF = p. 1–18 do artigo 7118",
+   "impressao": "Usa dados de sensores de bovinos para prever o tempo de repouso com uma rede LSTM e chama isso de gêmeo digital. Serve mais como exemplo do uso frouxo do termo: o modelo trabalha com a média de um grupo, não com um animal, e não há troca de dados de volta. Pouca ligação com gatos.",
+   "relevancia": "baixa",
+   "vale_ler": {
+    "decisao": "agora não",
+    "trechos": "se abrir, só as p. 11, 15 e 17 (divisão dos dados, erro e limites)"
+   },
+   "pontos_principais": [
+    {
+     "ponto": "Dados de 98 bovinos de cinco raças, com leitura a cada minuto e 74,455 registros por animal.",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "As curvas usadas no modelo são a média de um grupo (por exemplo, 14 fêmeas Brahman), por causa dos dados perdidos de cada animal.",
+     "pagina_pdf": 5
+    },
+    {
+     "ponto": "Divisão simples: 90% dos dados para treino e 10% para teste e previsão. A entrada é só a hora do dia.",
+     "pagina_pdf": 11
+    },
+    {
+     "ponto": "Melhor configuração: 2 camadas, 128 unidades, lote de 24 e 10,000 épocas; erro de 0.57953376 no treino e 5.197178 no teste.",
+     "pagina_pdf": 15
+    },
+    {
+     "ponto": "O modelo vai pior nos machos Brahman; os autores atribuem isso ao repouso irregular e a fatores externos.",
+     "pagina_pdf": 15
+    },
+    {
+     "ponto": "Limite reconhecido: precisa de muitos dados; com poucos, fica impreciso.",
+     "pagina_pdf": 17
+    }
+   ],
+   "como_usar": [
+    "Citar, se for o caso, como exemplo de estudo que chama de gêmeo digital um modelo de previsão por grupo (p. 5 e 11)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar que o termo gêmeo digital é usado de forma frouxa em animais",
+     "exemplo": "Citar em contraste com a definição de Drummond e Gonsard (2024)",
+     "paginas_pdf": [
+      5,
+      11
+     ]
+    }
+   ],
+   "cuidados": [
+    "Erro de teste cerca de nove vezes maior que o de treino (conta da IA sobre a Tabela 4): sinal de sobreajuste que o artigo não discute.",
+    "O texto fala em oito categorias de estado, mas lista sete na p. 3; a Tabela 1 traz oito (p. 4).",
+    "O resumo fala em alta acurácia, mas só relata erro quadrático médio, sem comparação com um método simples.",
+    "Bovinos de produção.",
+    "Limite: Exige grande quantidade de dados (p. 2 e 17)",
+    "Limite: Ainda não há um sistema único que junte tudo (p. 17)"
+   ],
+   "dialoga_com": [
+    "Neethirajan e Kemp (2021), diferença entre gêmeo e modelo",
+    "Neethirajan (2026), o que não é gêmeo"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Unidade do erro relatado: o texto não a declara."
+   ],
+   "observacoes": "Citação curta conferida (p. 17 do PDF): “it requires a large quantity of data to learn, and a little amount of data will cause the model to be inaccurate”.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Opus 5.6",
+    "data": "2027-01-01",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Han 2022 - AI digital twin cattle.pdf",
+   "autor": "Han et al.",
+   "ano": "2022"
+  },
+  {
+   "codigo": "N279",
+   "referencia_curta": "Youssef et al. (2024)",
+   "titulo": "IUMENTA: A generic framework for animal digital twins within the Open Digital Twin Platform",
+   "tipo_estudo": "Preprint (arXiv 2411.10466v1): arquitetura de software com três provas de conceito",
+   "paginas_pdf": 9,
+   "mapa_paginas": "p. 1–9 do PDF, sem numeração de revista",
+   "impressao": "Descreve uma plataforma aberta para montar gêmeos digitais de animais, com foco no gasto de energia. A ideia útil é a do sensor por software: estimar por modelo o que não se mede direto, a partir de sensores simples. As provas são de porcos, salmão e mexilhões, sem números de desempenho no texto.",
+   "relevancia": "baixa",
+   "vale_ler": {
+    "decisao": "partes",
+    "trechos": "p. 1–3 (ideia, 3Rs e sensor por software); o resto é arquitetura"
+   },
+   "pontos_principais": [
+    {
+     "ponto": "Gêmeo digital animal: representação virtual de um indivíduo, de um processo biológico ou de um grupo de animais.",
+     "pagina_pdf": 1
+    },
+    {
+     "ponto": "Liga os gêmeos aos 3Rs (substituir, reduzir e refinar o uso de animais em pesquisa).",
+     "pagina_pdf": 1
+    },
+    {
+     "ponto": "Sensor por software: combina sensores físicos simples com um modelo para estimar o que é difícil ou invasivo medir.",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "Reconhece que há discussão sobre o que é gêmeo digital e onde ele se separa de modelo digital e de sombra digital.",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "EnergyTag: temperatura da pele, fluxo de calor, aceleração e frequência cardíaca para estimar o gasto de energia.",
+     "pagina_pdf": 4
+    },
+    {
+     "ponto": "Nos porcos, o modelo foi treinado com as primeiras medidas de um único animal e testado nas últimas, em proporção de cerca de 5 para 1.",
+     "pagina_pdf": 6
+    },
+    {
+     "ponto": "Nos mexilhões, os dados são de 2 indivíduos, em 90 minutos de exposição.",
+     "pagina_pdf": 7
+    },
+    {
+     "ponto": "Limites: ainda não trata grupos maiores e a instalação em qualquer lugar está em desenvolvimento.",
+     "pagina_pdf": 7
+    }
+   ],
+   "como_usar": [
+    "Citar para o conceito de sensor por software em animais (p. 2).",
+    "Citar para ligar gêmeo digital aos 3Rs (p. 1)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Mostrar plataformas abertas de gêmeo digital animal",
+     "exemplo": "Citar como prova de conceito, com a marca de preprint",
+     "paginas_pdf": [
+      1,
+      2
+     ]
+    }
+   ],
+   "cuidados": [
+    "Preprint, sem revisão por pares confirmada.",
+    "O texto não traz métrica de desempenho; os resultados aparecem só em gráficos (Figuras 5 a 7), que não foram medidos nesta leitura.",
+    "Provas com pouquíssimos animais.",
+    "Limite: Sem integração de grupos maiores de animais (p. 7)",
+    "Limite: Automação com outros sensores ainda por fazer (p. 7)"
+   ],
+   "dialoga_com": [
+    "Neethirajan (2026), validação de gêmeos em animais",
+    "Neethirajan e Kemp (2021), gêmeos na criação de animais"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Se houve publicação posterior em revista ou congresso.",
+    "Desempenho dos modelos: só em gráficos."
+   ],
+   "observacoes": "Citação curta conferida (p. 2 do PDF): “Digital twins are often unique artefacts that cannot be reproduced or reused”.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Opus 5.6",
+    "data": "2027-01-01",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Youssef 2024 - IUMENTA.pdf",
+   "autor": "Youssef et al.",
+   "ano": "2024"
+  },
+  {
    "codigo": "N28",
    "como_usar": [
     "Apenas contexto: panorama recente (2026) da IA na veterinária, citado de passagem na parte de tecnologia aplicada.",
@@ -30866,6 +32994,350 @@ window.DADOS_LEITURA_COMENTADA = {
    "arquivo": "PDF/Síndrome CIF/vetsci-13-00181.pdf",
    "autor": "Pérez-García et al.",
    "ano": "2026"
+  },
+  {
+   "codigo": "N280",
+   "referencia_curta": "Neethirajan (2026)",
+   "titulo": "Poultry digital twins must earn their authority: Biological validity, welfare value, and responsible adoption",
+   "tipo_estudo": "Revisão narrativa crítica, de autor único, com proposta de método de avaliação",
+   "paginas_pdf": 15,
+   "mapa_paginas": "p. 1–15 do PDF = p. 1–15 do artigo 107957",
+   "impressao": "Fala de aves, mas a parte de método serve para qualquer animal: separa o que o sensor mede do que se conclui sobre o animal e diz que um gêmeo só vale se mudar uma decisão. A Tabela 1, com o estudo mínimo para cada tipo de afirmação, é o ponto mais útil para a tese.",
+   "relevancia": "média",
+   "vale_ler": {
+    "decisao": "partes",
+    "trechos": "p. 1–2 (o que é e o que não é gêmeo), p. 3 (validade biológica) e p. 10–12 (etapas de validação e Tabela 1)"
+   },
+   "pontos_principais": [
+    {
+     "ponto": "Define gêmeo digital como representação persistente e atualizada de uma entidade física, com modelo de mudança e caminho claro de decisão e retorno.",
+     "pagina_pdf": 1
+    },
+    {
+     "ponto": "Separa gêmeo digital de sombra digital (recebe dados, sem retorno para o manejo), de painel e de previsor isolado.",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "Um sinal é incompleto: a câmera registra movimento, não o motivo; a temperatura da superfície não é a temperatura interna.",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "Validação circular: usar o mesmo escore da câmera para definir e para confirmar um estado de bem-estar.",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "Sinais que concordam podem ter a mesma causa. Juntar várias fontes não é confirmação independente.",
+     "pagina_pdf": 7
+    },
+    {
+     "ponto": "Sequência proposta: validar o construto biológico, operar em silêncio e só depois testar a decisão em ensaio.",
+     "pagina_pdf": 10
+    },
+    {
+     "ponto": "Separar os dados de desenvolvimento dos dados externos por fazenda, lote e tempo, para evitar vazamento.",
+     "pagina_pdf": 11
+    },
+    {
+     "ponto": "Tratar milhares de imagens ou aves de poucos galpões como independentes cria uma ilusão de precisão.",
+     "pagina_pdf": 11
+    },
+    {
+     "ponto": "Tabela 1: estudo mínimo, desfecho necessário e exagero a evitar para cada tipo de afirmação.",
+     "pagina_pdf": 12
+    }
+   ],
+   "como_usar": [
+    "Citar para separar gêmeo digital, sombra digital e previsor isolado (p. 2).",
+    "Citar para o risco de validação circular, quando o rótulo vem do mesmo sinal que se quer validar (p. 3).",
+    "Usar a Tabela 1 como lista de conferência do que cada artigo da tese pode afirmar (p. 12)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Evitar vazamento quando há várias imagens do mesmo gato",
+     "exemplo": "Citar para a separação dos dados por unidade independente",
+     "paginas_pdf": [
+      11
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Discussão",
+     "para_que": "Limitar as afirmações ao nível de evidência obtido",
+     "exemplo": "Citar para a diferença entre medir, interpretar e decidir",
+     "paginas_pdf": [
+      10,
+      12
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Diferenciar gêmeo digital de sombra digital em animais",
+     "exemplo": "Citar para a definição de trabalho do autor",
+     "paginas_pdf": [
+      2
+     ]
+    }
+   ],
+   "cuidados": [
+    "Frangos e galinhas; gatos não aparecem.",
+    "Autor único que participou de conceitos avaliados na revisão (conflito declarado, p. 13).",
+    "A seleção de estudos foi intencional e não exaustiva (p. 2).",
+    "Os sete nomes de gêmeos são categorias do autor, e não sistemas validados (p. 1–2).",
+    "Limite: Síntese intencional e não exaustiva, com possível viés de seleção e de citação (p. 2)",
+    "Limite: O método proposto ainda não foi avaliado como um todo (p. 1)"
+   ],
+   "dialoga_com": [
+    "Neethirajan e Kemp (2021), texto anterior do mesmo autor",
+    "Drummond e Gonsard (2024), definição e tipos de gêmeo"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [],
+   "observacoes": "Citação curta conferida (p. 2 do PDF): “A camera records visible displacement, not the motivation for movement.”.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Opus 5.6",
+    "data": "2027-01-01",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Neethirajan 2026 - Poultry digital twins.pdf",
+   "autor": "Neethirajan",
+   "ano": "2026"
+  },
+  {
+   "codigo": "N281",
+   "referencia_curta": "Drummond e Gonsard (2024)",
+   "titulo": "Definitions and Characteristics of Patient Digital Twins Being Developed for Clinical Use: Scoping Review",
+   "tipo_estudo": "Revisão de escopo (Joanna Briggs Institute e PRISMA-ScR), com protocolo registrado no Open Science Framework",
+   "paginas_pdf": 16,
+   "mapa_paginas": "p. 1–16 do PDF = p. 1–16 do artigo e58504",
+   "impressao": "É a melhor fonte do bloco para definir gêmeo digital do paciente. Analisou 86 artigos que diziam ter feito um gêmeo e mostrou que quase todos estão em fase pré-clínica e que poucos trocam dados nos dois sentidos. Propõe uma definição prática e dois tipos, de simulação e de monitoramento. Estudos em animais foram excluídos, e isso deixa um espaço claro para a veterinária.",
+   "relevancia": "alta",
+   "vale_ler": {
+    "decisao": "inteiro",
+    "trechos": "se faltar tempo: p. 1 (resumo), p. 6–7 (resultados) e p. 8–9 (definição e os dois tipos)"
+   },
+   "pontos_principais": [
+    {
+     "ponto": "86 artigos, com 80 gêmeos alegados distintos; 98% em fase pré-clínica.",
+     "pagina_pdf": 1
+    },
+    {
+     "ponto": "Entre os 55 artigos que definem o termo, 76% falam em réplica digital, 42% em atualização em tempo real, 24% em especificidade do paciente e 15% em comunicação nos dois sentidos.",
+     "pagina_pdf": 1
+    },
+    {
+     "ponto": "Critério de exclusão: estudos em animais ficaram fora da revisão.",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "Fluxo de dados: 16% sem fluxo do paciente para o gêmeo, 73% em um sentido e 11% nos dois sentidos.",
+     "pagina_pdf": 6
+    },
+    {
+     "ponto": "Imagem médica é o dado mais usado (44%), e 49% combinam mais de um tipo de dado.",
+     "pagina_pdf": 6
+    },
+    {
+     "ponto": "A classificação não supervisionada achou três grupos, com silhueta média de 0.39.",
+     "pagina_pdf": 6
+    },
+    {
+     "ponto": "Definição proposta: réplica digital visualizável de um paciente, órgão ou sistema, com informação multidimensional e específica do paciente, que informa decisões.",
+     "pagina_pdf": 8
+    },
+    {
+     "ponto": "O que não é gêmeo do paciente: classificador treinado em uma população para prever diagnóstico e modelo feito com uma só fonte de dados, como imagem.",
+     "pagina_pdf": 8
+    },
+    {
+     "ponto": "Só 14 dos gêmeos da revisão atenderiam à definição proposta, todos de simulação.",
+     "pagina_pdf": 9
+    }
+   ],
+   "como_usar": [
+    "Citar para a definição de gêmeo digital do paciente e para os dois tipos (p. 8–9).",
+    "Citar para mostrar que quase tudo está em fase pré-clínica (p. 1 e 6).",
+    "Usar o critério de exclusão da p. 8 para nomear com cuidado o próprio trabalho: um classificador não é gêmeo digital."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Definir gêmeo digital do paciente com base em revisão de escopo",
+     "exemplo": "Citar para a definição e para os tipos de simulação e de monitoramento",
+     "paginas_pdf": [
+      8,
+      9
+     ]
+    },
+    {
+     "destino": "Q",
+     "secao": "Discussão",
+     "para_que": "Delimitar o que a tese faz e o que seria um gêmeo digital do gato",
+     "exemplo": "Citar para dizer que classificador não é gêmeo digital",
+     "paginas_pdf": [
+      8
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Discussão",
+     "para_que": "Evitar chamar de gêmeo digital um modelo feito só com imagem",
+     "exemplo": "Citar para o limite da fonte única de dados",
+     "paginas_pdf": [
+      8
+     ]
+    }
+   ],
+   "cuidados": [
+    "Estudos em animais foram excluídos: nada aqui vale direto para gatos.",
+    "Silhueta média de 0.39 e amostra de 80: os próprios autores pedem cautela com os grupos (p. 6 e 10).",
+    "Percentuais que não fecham no texto: 63% para 55/80 (p. 4) e 69% para 44/80 (p. 6). A segunda conta bate com 44/64. Não citar esses dois sem conferir.",
+    "Busca até 31 de agosto de 2023.",
+    "Limite: Só entraram artigos que usam o termo digital twin (p. 10)",
+    "Limite: Fases 0 e 1 juntadas em uma categoria (p. 10)",
+    "Limite: Só inglês, francês e alemão (p. 10)",
+    "Limite: Sem trabalhos de congresso (p. 10)",
+    "Limite: Agrupamento sensível à escolha de variáveis e com amostra pequena (p. 10)"
+   ],
+   "dialoga_com": [
+    "Islam et al. (2026), situação em cães e gatos",
+    "Neethirajan (2026), exigências de validação em animais"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Denominador de dois percentuais (p. 4 e p. 6): impresso como 80, não fecha com a conta."
+   ],
+   "observacoes": "Citação curta conferida (p. 1 do PDF): “a viewable digital replica of a patient, organ, or biological system that contains multidimensional, patient-specific information and informs decisions”. Para buscar depois: National Academies of Sciences, Engineering, and Medicine, definição de gêmeo digital (ref. 116).",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Opus 5.6",
+    "data": "2027-01-01",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Drummond e Gonsard 2024 - Patient digital twins scoping review.pdf",
+   "autor": "Drummond e Gonsard",
+   "ano": "2024"
+  },
+  {
+   "codigo": "N282",
+   "referencia_curta": "Ali et al. (2023)",
+   "titulo": "The enlightening role of explainable artificial intelligence in medical & healthcare domains: A systematic literature review",
+   "tipo_estudo": "Revisão sistemática (PRISMA), sem metanálise, em medicina humana",
+   "paginas_pdf": 19,
+   "mapa_paginas": "p. 1–19 do PDF = p. 1–19 do artigo 107555",
+   "impressao": "Serve como panorama rápido: quais métodos de explicação a medicina mais usou de 2018 a 2022 e o que falta. As tabelas de estudos são longas e não ajudam na sua escrita. A análise crítica é rasa; para argumento forte, use os outros artigos do bloco.",
+   "relevancia": "média",
+   "vale_ler": {
+    "decisao": "partes",
+    "trechos": "p. 2 (incerteza da rede), p. 10–11 (métodos mais usados e limites) e p. 14–15 (métricas e desafios)"
+   },
+   "pontos_principais": [
+    {
+     "ponto": "Encontrou 454 artigos de 2018 a 2022 e analisou 93.",
+     "pagina_pdf": 1
+    },
+    {
+     "ponto": "Recomenda estimar a incerteza da rede, além do acerto, e cita redes bayesianas, Monte Carlo dropout e conjuntos de modelos.",
+     "pagina_pdf": 2
+    },
+    {
+     "ponto": "Resume LIME, SHAP, CAM e Grad-CAM, e depois contrafactuais, âncoras e funções de influência (p. 3–4).",
+     "pagina_pdf": 3
+    },
+    {
+     "ponto": "Os autores admitem que tirar palavras da busca e não usar o PubMed pode ter deixado artigos de fora.",
+     "pagina_pdf": 9
+    },
+    {
+     "ponto": "Métodos mais usados: LIME (30.1%) e SHAP (27.95%).",
+     "pagina_pdf": 11
+    },
+    {
+     "ponto": "Só 19 estudos relataram desafios ou limitações; o mais comum foi a falta de dados.",
+     "pagina_pdf": 11
+    },
+    {
+     "ponto": "A acurácia foi a métrica mais usada, mas pode enganar quando as classes são desiguais.",
+     "pagina_pdf": 14
+    },
+    {
+     "ponto": "Não há métrica própria para avaliar a explicação: os estudos medem o modelo, e não a explicação.",
+     "pagina_pdf": 14
+    },
+    {
+     "ponto": "Falta um conjunto de dados de referência para comparar métodos de explicação.",
+     "pagina_pdf": 15
+    }
+   ],
+   "como_usar": [
+    "Citar para a frequência de uso de LIME e SHAP na medicina (p. 11).",
+    "Citar para a falta de métrica própria da explicação (p. 14).",
+    "Citar para justificar informar a incerteza da rede no Artigo 3 (p. 2)."
+   ],
+   "onde_usar": [
+    {
+     "destino": "Q",
+     "secao": "Revisão de literatura",
+     "para_que": "Dar o panorama dos métodos de explicação em saúde",
+     "exemplo": "Citar para LIME e SHAP como os mais usados",
+     "paginas_pdf": [
+      11
+     ]
+    },
+    {
+     "destino": "A1",
+     "secao": "Introdução",
+     "para_que": "Justificar a escolha do SHAP como método conhecido na área",
+     "exemplo": "Citar a frequência de uso",
+     "paginas_pdf": [
+      11
+     ]
+    },
+    {
+     "destino": "A3",
+     "secao": "Metodologia",
+     "para_que": "Justificar relatar incerteza e não só acurácia",
+     "exemplo": "Citar para a incerteza e para o limite da acurácia",
+     "paginas_pdf": [
+      2,
+      14
+     ]
+    }
+   ],
+   "cuidados": [
+    "Revisão da medicina humana; só um dos estudos listados trata de doença de animais (paratuberculose, p. 8).",
+    "Na Tabela 9 (p. 11), os percentuais de Grad-CAM e CAM aparecem como 0.11% e 0.04%; pela lista de estudos, parecem ser proporções, e não porcentagens. Não copiar.",
+    "O número de artigos da IEEE é 97 na busca e 96 na triagem (p. 5).",
+    "Afirma redução de erros médicos pela IA explicável sem apontar os estudos (p. 16).",
+    "Limite: PubMed não foi pesquisado (p. 9)",
+    "Limite: Palavras explainability e interpretability foram retiradas da busca (p. 9)",
+    "Limite: Só inglês e só os últimos cinco anos (p. 9)"
+   ],
+   "dialoga_com": [
+    "Salih et al. (2025), limites de SHAP e LIME",
+    "Rudin (2019), defesa de modelos interpretáveis"
+   ],
+   "divergencias_fichamento": [],
+   "nao_confirmado": [
+    "Percentuais de Grad-CAM e CAM da Tabela 9."
+   ],
+   "observacoes": "Citação curta conferida (p. 14 do PDF): “there are no performance metrics specific to evaluate the results of XAI algorithms”. Para buscar depois: Estudo de paratuberculose em imagens de histopatologia (ref. 87), por ser veterinário.",
+   "leitura_completa": true,
+   "lido_por_ia": {
+    "agente": "Claude Opus 5.6",
+    "data": "2027-01-01",
+    "fonte": "Notas/Registro de uso de IA.md"
+   },
+   "grupo": "",
+   "arquivo": "PDF/A_classificar/Ali 2023 - XAI medical review.pdf",
+   "autor": "Ali et al.",
+   "ano": "2023"
   },
   {
    "codigo": "N29",

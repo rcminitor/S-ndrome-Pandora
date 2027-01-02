@@ -28,6 +28,7 @@ PASTA = Path("Leitura") / "Leitura comentada IA"
 DESTINOS = {"Q", "A1", "A2", "A3"}
 SECOES = ["Introdução", "Revisão de literatura", "Metodologia", "Resultados", "Discussão", "Conclusão"]
 RELEVANCIAS = {"alta", "média", "baixa"}
+VALE_LER = {"inteiro", "partes", "agora não"}        # opcional: o que o SOS "Não sei se vale ler" diz fora do guia
 # Nomes que a leitura feita na nuvem (N150–N176) usou para as mesmas seções.
 SINONIMOS_SECAO = {"Método": "Metodologia", "Métodos": "Metodologia",
                    "Fundamentação": "Revisão de literatura", "Trabalhos relacionados": "Revisão de literatura"}
@@ -60,6 +61,9 @@ def validar(item: dict, guia: dict | None) -> list[str]:
             erros.append(f"{campo} não é lista")
     if item.get("relevancia") not in RELEVANCIAS:
         erros.append(f"relevância inválida: {item.get('relevancia')!r}")
+    vale = item.get("vale_ler")
+    if vale is not None and (not isinstance(vale, dict) or vale.get("decisao") not in VALE_LER):
+        erros.append(f"vale_ler inválido: {vale!r}")
     total = int((guia or {}).get("paginas_pdf") or item.get("paginas_pdf") or 0)
     if not item.get("pontos_principais"):
         erros.append("sem pontos principais")
@@ -158,7 +162,10 @@ def nota_md(item: dict) -> str:
     ]
     if item.get("lido_por_ia"):
         linhas.append(f"> Lido por IA em {data_br(item['lido_por_ia'].get('data'))} · {item['lido_por_ia'].get('agente', '')}")
-    linhas += ["", "## Impressão", "", item["impressao"], "", "## Pontos principais", ""]
+    linhas += ["", "## Impressão", "", item["impressao"]]
+    if item.get("vale_ler"):
+        linhas += ["", f"**Vale ler:** {item['vale_ler']['decisao']} ({item['vale_ler'].get('trechos', '')})."]
+    linhas += ["", "## Pontos principais", ""]
     for pt in item["pontos_principais"]:
         ref = ""
         if pt.get("pagina_pdf"):

@@ -71,7 +71,8 @@ class SitePublicado(unittest.TestCase):
                               "DADOS_LEITURA_COMENTADA")
         conta = lambda i: len([p for p in i["pontos_principais"] if p.get("pagina_pdf")])  # noqa: E731
         self.assertEqual(self.leve("DADOS_LEITURA_COMENTADA")["itens"],
-                         [{"codigo": i["codigo"], "relevancia": i.get("relevancia"), "pontos": conta(i)} for i in completo["itens"]])
+                         [{"codigo": i["codigo"], "relevancia": i.get("relevancia"), "vale_ler": i.get("vale_ler"),
+                           "paginas_pdf": i.get("paginas_pdf"), "pontos": conta(i)} for i in completo["itens"]])
 
     def test_versao_vem_do_conteudo_e_o_texto_completo_existe(self):
         refs = locais(self.html) + [self.leve(v)["textos"] for v in ("DADOS_FICHAMENTOS", "DADOS_LEITURA_COMENTADA")]

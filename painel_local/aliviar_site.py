@@ -30,6 +30,7 @@ def _ficha_leve(ficha: dict) -> dict:
 
 def _comentada_leve(item: dict) -> dict:
     return {"codigo": item["codigo"], "relevancia": item.get("relevancia"),
+            "vale_ler": item.get("vale_ler"), "paginas_pdf": item.get("paginas_pdf"),
             "pontos": sum(1 for p in item.get("pontos_principais") or [] if p.get("pagina_pdf"))}
 
 

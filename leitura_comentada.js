@@ -119,7 +119,7 @@
     const quem = [artigo.autor, artigo.ano].filter(Boolean).join(', ');
     return `
       <p class="pn-muted">Sugestão da IA para “${esc(artigo.titulo)}”${quem ? ` (${esc(quem)})` : ''}. Quem decide é você.</p>
-      <p><strong>${esc(r.decisao)}</strong> ${r.paginas.map((p) => pagBtn(artigo, p)).join(' ')}</p>
+      <p><strong>${esc(r.decisao)}</strong> ${r.trechos ? `${esc(r.trechos)}.` : ''} ${r.paginas.map((p) => pagBtn(artigo, p)).join(' ')}</p>
       ${usos ? `<h4 class="lc-sub">Para que serve na sua tese</h4><ul class="lc-lista">${usos}</ul>` : ''}
       ${item ? `<details class="es-sub" ${usos ? '' : 'open'}><summary>Por quê</summary><p>${esc(r.motivo)}</p><p>${esc(item.impressao)}</p></details>` : `<p class="pn-muted">${esc(r.motivo)}</p>`}`;
   }
