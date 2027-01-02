@@ -22,6 +22,7 @@ from __future__ import annotations
 import contextlib
 import json
 import os
+import sys
 import threading
 import time
 from pathlib import Path
@@ -30,6 +31,9 @@ import psutil
 import requests
 
 import gpu_segura as gs
+
+sys.path.append(str(Path(__file__).resolve().parents[1] / "scripts"))
+from trava_sessao import raiz_principal  # noqa: E402
 
 try:
     import msvcrt
@@ -46,7 +50,8 @@ ORCAMENTO_MB = gs.LIMITE_USO_OLLAMA_MB     # total - folga do monitor
 MODELO_GRANDE = os.environ.get("PANDORA_LLM_MODEL", "qwen3:14b")
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
 
-DIR = Path(__file__).resolve().parent / "_reservas_gpu"
+# A placa é uma só: a cópia de trabalho (worktree) usa a mesma fila da pasta principal.
+DIR = raiz_principal() / "painel_ia" / "_reservas_gpu"
 _TRAVA = DIR / ".trava"
 _local = threading.local()
 
