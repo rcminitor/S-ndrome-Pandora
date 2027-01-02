@@ -373,10 +373,6 @@
     perguntar({ ...corpo, historico_tutor: '', resposta_aluno: resposta, sessao_id: c.sessao });
   };
 
-  function recusarFechado() {
-    if (bloco.fechado) avisar('O bloco aberto já foi fechado. Comece outro bloco antes de levar isto.');
-    return Boolean(bloco.fechado);
-  }
   // O que o botão Travei usa daqui (estudo_travei.js).
   window.pandoraTutor = {
     consultar(corpo, espera, pintar) {
@@ -393,18 +389,22 @@
       mostrarBloco();
       return true;
     },
-    // As fontes do filtro entram no bloco como evidências a conferir. Devolve quantas são novas; null se não entraram.
-    guardarFontes(perguntaDele, fontes) {
-      if (recusarFechado()) return null;
-      guardar({ pergunta: bloco.pergunta || perguntaDele });        // com pergunta, o bloco não muda mais com o artigo
-      mostrarBloco();
-      return window.pandoraEscrita.acrescentar(fontes, bloco.tema, tema()?.nome || 'A definir');
+    // O bloco em que ele já começou a trabalhar; vazio se ainda não começou nenhum.
+    blocoComecado: () => (bloco.pergunta || bloco.texto || bloco.roteiro ? bloco.tema : ''),
+    // As fontes do filtro entram no bloco escolhido como evidências a conferir. O passo 1 só muda para esse bloco
+    // se não houver outro parágrafo começado. Devolve quantas são novas e se o bloco é o que está aberto.
+    guardarFontes(perguntaDele, fontes, idDoBloco) {
+      if (!bloco.texto && !bloco.roteiro && !bloco.fechado && ['', perguntaDele].includes(bloco.pergunta.trim())) {
+        guardar({ tema: idDoBloco, pergunta: perguntaDele });
+        mostrarBloco();
+      }
+      const novas = window.pandoraEscrita.acrescentar(fontes, idDoBloco, temas().find((t) => t.id === idDoBloco).nome);
+      return { novas, aberto: bloco.tema === idDoBloco };
     },
     abrirEvidencias,
-    nomeDoBloco: () => tema()?.nome || '',
     // O rascunho livre entra no fim do parágrafo dele, sem apagar nada. Devolve se entrou.
     receberTexto(novo) {
-      if (recusarFechado()) return false;
+      if (bloco.fechado) { avisar('O bloco aberto já foi fechado. Comece outro bloco antes de levar este texto.'); return false; }
       guardar({ texto: [bloco.texto.trim(), novo.trim()].filter(Boolean).join('\n\n') });
       texto.value = bloco.texto;
       this.abrirEscrita();

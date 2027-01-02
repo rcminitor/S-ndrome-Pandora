@@ -42,6 +42,12 @@
       return ev ? [{ codigo: ev.codigo, titulo: ev.titulo_artigo, pagina: ev.pagina, motivo: resto.split('→')[0].trim() }] : [];
     });
   }
+  // O bloco de "O que ler" que tem mais destas fontes; no empate, o da fonte mais importante.
+  function blocoDasFontes(fontes, blocoDe) {
+    const ids = fontes.map((f) => blocoDe(f.codigo)?.id).filter(Boolean);
+    const vezes = (id) => ids.filter((x) => x === id).length;
+    return ids.reduce((melhor, id) => (vezes(id) > vezes(melhor) ? id : melhor), ids[0] || '');
+  }
   const relogio = (ms) => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   // --- fim das regras ---------------------------------------------------------------------------
 
@@ -92,16 +98,23 @@
       }
     };
   });
-  // Um clique guarda no bloco as fontes que ficaram; a página ainda é do Tutor, e ele confere depois.
+  // Guarda as fontes que ficaram no bloco escolhido, já marcado o mais provável. A página ainda é do Tutor: ele confere depois.
   function oferecerGuardar(saida, pergunta, fontes) {
-    saida.insertAdjacentHTML('beforeend', '<p><button type="button" class="pn-btn pn-btn-primary">Guardar estas fontes no bloco</button></p>');
-    const botao = saida.lastElementChild.firstElementChild;
-    botao.onclick = () => {
-      const novas = window.pandoraTutor.guardarFontes(pergunta, fontes.map((f) => ({ ...f, titulo: foco.achar(f.codigo)?.titulo || f.titulo })));
-      if (novas === null) return;
-      const bloco = window.pandoraTutor.nomeDoBloco(), onde = `nas evidências do bloco${bloco ? ` “${bloco}”` : ''}`;
-      botao.parentElement.outerHTML = `<p>${novas ? `Guardei ${novas === 1 ? '1 fonte' : `${novas} fontes`} ${onde}, como NÃO CONFIRMADO. Abra cada página e troque a afirmação pelas suas palavras.` : `Estas fontes já estavam ${onde}.`}</p><p><button type="button" class="pn-btn pn-btn-primary" data-ir-evidencias>Ver as evidências</button></p>`;
+    const caixa = document.createElement('div');
+    caixa.innerHTML = '<label class="es-campo">Guardar em qual bloco? </label><button type="button" class="pn-btn pn-btn-primary">Guardar estas fontes no bloco</button>';
+    const lista = $('escBloco').cloneNode(true);
+    lista.removeAttribute('id');
+    lista.value = window.pandoraTutor.blocoComecado() || blocoDasFontes(fontes, (c) => foco.blocoDe(foco.achar(c)));
+    caixa.firstElementChild.append(lista);
+    caixa.lastElementChild.onclick = () => {
+      if (!lista.value) { avisar('Escolha o bloco primeiro.'); lista.focus(); return; }
+      const nome = lista.selectedOptions[0].textContent;
+      const { novas, aberto } = window.pandoraTutor.guardarFontes(pergunta, fontes.map((f) => ({ ...f, titulo: foco.achar(f.codigo)?.titulo || f.titulo })), lista.value);
+      caixa.innerHTML = `<p>${novas ? `Guardei ${novas === 1 ? '1 fonte' : `${novas} fontes`} no bloco “${nome}”, como NÃO CONFIRMADO. Abra cada página e troque a afirmação pelas suas palavras.` : `Estas fontes já estavam no bloco “${nome}”.`}</p>`
+        + (aberto ? '<p><button type="button" class="pn-btn pn-btn-primary" data-ir-evidencias>Ver as evidências</button></p>'
+          : `<p>O parágrafo que você já começou não mudou. Estas fontes aparecem quando você abrir o bloco “${nome}” no passo 1 do modo Escrever.</p>`);
     };
+    saida.append(caixa);
   }
   sos.addEventListener('click', (e) => {
     if (e.target.closest('[data-ir-escrever]')) window.pandoraTutor.abrirEscrita();

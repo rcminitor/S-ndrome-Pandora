@@ -85,6 +85,8 @@ def test_pedido_de_cada_trava_ao_tutor():
     const ev = [{ arquivo: 'a (1).pdf', pagina: 3, codigo: '51', url_pdf: 'http://127.0.0.1:8765/pdf?id=a%20(1).pdf#page=3' }];
     const resposta = '1. **Fique com estas**\n- [a (1).pdf | p. 3] → mede o sono → já lida\n- [x.pdf | p. 9] → outra\n\n2. **Pode fechar**\n- [a (1).pdf | p. 3] → não';
     assert.deepEqual(fontesEscolhidas(resposta, [{ ...ev[0], titulo_artigo: 'T' }]), [{ codigo: '51', titulo: 'T', pagina: 3, motivo: 'mede o sono' }]);
+    const de = { a: { id: 'b1' }, b: { id: 'b2' }, c: { id: 'b2' } };
+    assert.deepEqual(['a b c', 'a b', 'z', ''].map((l) => blocoDasFontes(l.split(' ').map((codigo) => ({ codigo })), (c) => de[c])), ['b2', 'b1', '', '']);
     assert.equal(ligarPaginas('ver [a (1).pdf | p. 3] e [b.pdf | p. 3]', ev),
       'ver [#51, p. 3 do PDF](http://127.0.0.1:8765/pdf?id=a%20%281%29.pdf#page=3) e [b.pdf | p. 3]');
     """
