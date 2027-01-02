@@ -47,6 +47,12 @@ class LeituraAtiva(unittest.TestCase):
         assert.match(vale('C', 'alta').decisao, /^Não agora/);              // o guia vale mais que a relevância
         assert.match(vale('', 'baixa').decisao, /^Não agora/);
         assert.match(vale('D').decisao, /fora do foco/);
+        const dica = (grupo, decisao) => valeLer({ grupo, trechos: [], paginas: 9 }, { relevancia: 'alta', vale_ler: { decisao, trechos: 'p. 2–4' } });
+        assert.equal(dica('', 'inteiro').decisao, 'Vale ler inteiro (9 páginas);');   // a recomendação da IA vale mais que a relevância
+        assert.equal(dica('', 'partes').trechos, 'p. 2–4');
+        assert.match(dica('', 'agora não').decisao, /^Não agora/);
+        assert.match(dica('C', 'inteiro').decisao, /^Não agora/);                     // e o guia, mais que a recomendação
+        assert.equal(acao({ grupo: '', vale: 'inteiro', relev: 1, paginas: 9 }), 'Ler inteiro (9 páginas)');
         assert.equal(vale('', ''), null);                                   // a IA ainda não leu
         """
         r = subprocess.run(["node", "-e", roteiro], capture_output=True, text=True, encoding="utf-8")
