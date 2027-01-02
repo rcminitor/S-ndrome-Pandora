@@ -83,6 +83,8 @@
   const paraArquivo = (bloco, nomeDoBloco) => `---\nbloco: ${JSON.stringify(nomeDoBloco)}\npergunta: ${JSON.stringify(bloco.pergunta)}\n---\n\n${bloco.texto.trim()}\n`;
   const doArquivo = (md) => md.replace(/^---\n[\s\S]*?\n---\n/, '').trim();
 
+  // Mesma conta de contar_palavras (painel_local/progresso.py): senão o número daria um salto ao salvar.
+  const contar = (texto) => (texto.match(/[\p{L}\p{N}]+/gu) || []).length;
   // Palavras de hoje = o rascunho de agora menos o do último dia anterior. Apagar rascunho antigo não deixa o dia negativo.
   function palavrasDeHoje(guardado, dia, total) {
     const antes = !guardado ? total : guardado.dia === dia ? guardado.antes : guardado.total;
@@ -256,19 +258,21 @@
   }
   // Ao começar a escrever, o roteiro pronto passa a ser o deste bloco.
   pergunta.oninput = () => guardar({ ...emUso(), pergunta: pergunta.value });
-  texto.oninput = () => { guardar({ ...emUso(), texto: texto.value }); agendarSalvar(); };
+  texto.oninput = () => { guardar({ ...emUso(), texto: texto.value }); agendarSalvar(); mostrarHoje(); };
   texto.onchange = () => salvarTexto();
 
   // --- o texto dele no cofre: Notas/Tese, pela rota de seções do painel do computador -------------
   // O navegador guarda cada letra. O cofre recebe quando ele para de digitar, sai do campo ou troca de aba.
-  const ESPERA_SALVAR = 30000;
+  // Cada gravação faz o painel do computador rodar todos os testes e publicar: no máximo uma a cada 10 minutos, e ao fechar o parágrafo.
+  const ESPERA_SALVAR = 30000, INTERVALO_SALVAR = 600000;
+  let ultimaGravacao = 0;
   const noCofre = () => Boolean(bloco.arquivo) && bloco.salvo === bloco.texto.trim();
   const mostrarSalvo = (msg) => { $('escSalvo').textContent = msg; };
   let relogio = null, filaDeSalvar = Promise.resolve();
   function agendarSalvar() {
     clearTimeout(relogio);
     relogio = setTimeout(salvarTexto, ESPERA_SALVAR);
-    mostrarSalvo('Salvo neste navegador. Vai para o cofre quando você parar de digitar.');
+    mostrarSalvo('Salvo neste navegador. Vai para o cofre em até 10 minutos, ou ao fechar o parágrafo.');
   }
   async function painelLocal(caminho, corpo) {
     const r = await fetch(window.PAINEL_LOCAL_URL + caminho, {
@@ -281,8 +285,13 @@
   }
   const lerSecao = (nome) => painelLocal(`/api/secao?nome=${encodeURIComponent(nome)}`);
   // Uma gravação por vez: a seguinte já parte da versão que a anterior deixou no disco.
-  function salvarTexto() {
+  function salvarTexto(jaAgora) {
     clearTimeout(relogio);
+    const falta = ultimaGravacao + INTERVALO_SALVAR - Date.now();
+    if (!jaAgora && falta > 0 && !noCofre()) {
+      relogio = setTimeout(salvarTexto, falta);
+      return filaDeSalvar;
+    }
     return (filaDeSalvar = filaDeSalvar.then(sincronizarTexto));
   }
   async function sincronizarTexto() {
@@ -316,6 +325,7 @@
       if (enviado && enviado !== meu.salvo) {                // campo vazio não apaga o que já está no cofre
         const d = await painelLocal('/api/secao', { nome: meu.arquivo, texto: paraArquivo(meu, nome), versao: meu.versao });
         if (d.conflito) { agendarSalvar(); return; }
+        ultimaGravacao = Date.now();
         anotar({ versao: d.versao, salvo: enviado });
       }
       if (meu !== bloco) return;
@@ -332,9 +342,16 @@
       try { antes = JSON.parse(ler(CHAVE_PALAVRAS)); } catch (e) { /* contagem ilegível: recomeça */ }
       const p = palavrasDeHoje(antes, new Date().toLocaleDateString('sv-SE'), rascunho.obsidian + rascunho.word);
       gravar(CHAVE_PALAVRAS, JSON.stringify(p));
-      const hoje = p.total - p.antes;
-      $('escHoje').textContent = hoje >= META_DO_DIA ? `Hoje: ${hoje} palavras. Meta do dia cumprida.` : `Hoje: ${hoje} de ${META_DO_DIA} palavras`;
+      doDia = p;
+      mostrarHoje();
     } catch (e) { /* painel do computador desligado: a contagem fica como está */ }
+  }
+  // O que está no cofre mais o que ele escreveu aqui depois da última gravação: a conta anda enquanto ele digita.
+  let doDia = null;
+  function mostrarHoje() {
+    if (!doDia) return;
+    const hoje = Math.max(0, doDia.total - doDia.antes + contar(bloco.texto) - contar(bloco.salvo));
+    $('escHoje').textContent = hoje >= META_DO_DIA ? `Hoje: ${hoje} palavras. Meta do dia cumprida.` : `Hoje: ${hoje} de ${META_DO_DIA} palavras`;
   }
   document.addEventListener('visibilitychange', () => { if (modo === 'escrever') salvarTexto(); });
 
@@ -379,11 +396,11 @@
     if (!proximo) window.pandoraFoco.fecharBloco(bloco.tema, hoje);    // o bloco fecha com o último parágrafo pronto
     guardar({ fechado: agora.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) });
     avisar(proximo ? 'Parágrafo fechado. O próximo já tem roteiro.' : 'Bloco fechado. Ele aparece marcado em “O que ler”.');
-    salvarTexto().then(mostrarSituacao);
+    salvarTexto(true).then(mostrarSituacao);
   };
   $('escNovo').onclick = async () => {
     if (ocupado) { avisar(ESPERE); return; }
-    await salvarTexto();
+    await salvarTexto(true);
     const guardado = noCofre() || !bloco.texto.trim();
     const aviso = (bloco.fechado ? '' : `Este parágrafo ainda não fechou: falta ${faltaNoBloco(bloco) || 'clicar em Fechar'}. `)
       + (guardado ? 'O texto está em Notas/Tese. Começar outro?' : 'O texto não foi para o cofre e vai ser descartado. Copie antes o que quiser guardar. Começar outro mesmo assim?');

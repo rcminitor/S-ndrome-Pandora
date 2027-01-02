@@ -120,12 +120,15 @@ def test_paragrafo_vai_para_notas_tese_so_com_o_texto_dele():
     p = palavrasDeHoje(p, '2027-01-02', 120); assert.equal(p.total - p.antes, 120);
     p = palavrasDeHoje(p, '2027-01-03', 200); assert.equal(p.total - p.antes, 80);   // dia novo: só o que entrou hoje
     p = palavrasDeHoje(p, '2027-01-03', 50); assert.equal(p.total - p.antes, 0);     // apagou rascunho velho: não fica negativo
-    console.log(JSON.stringify({ md, nomes: window.DADOS_BLOCOS.blocos.flatMap((x) => [1, 2, 12].map((n) => nomeDoArquivo(x.nome, n))) }));
+    console.log(JSON.stringify({ md, conta: contar(process.argv[2]), nomes: window.DADOS_BLOCOS.blocos.flatMap((x) => [1, 2, 12].map((n) => nomeDoArquivo(x.nome, n))) }));
     """
-    r = subprocess.run(["node", "-"], input=roteiro, capture_output=True, text=True, encoding="utf-8")
+    exemplo = 'Em 1984, o guarda-chuva "FUS" — só isso.\n\n- d’água (Osborne et al., 1984, p. 409)'
+    r = subprocess.run(["node", "-", exemplo], input=roteiro, capture_output=True, text=True, encoding="utf-8")
     assert r.returncode == 0, r.stderr
     saida = json.loads(r.stdout)
+    assert saida["conta"] == contar_palavras(exemplo) == 16
     assert contar_palavras(saida["md"]) == 4
+    assert "ultimaGravacao + INTERVALO_SALVAR" in js      # cada gravação roda todos os testes no computador dele
     assert len(set(saida["nomes"])) == len(saida["nomes"])
     proibidos = re.search(r"c not in '(.+?)'\)\.strip\(\)\[:(\d+)\]", (RAIZ / "painel_local" / "servidor.py").read_text(encoding="utf-8"))
     for nome in saida["nomes"]:
