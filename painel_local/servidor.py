@@ -40,6 +40,10 @@ import webbrowser
 from pathlib import Path
 from types import SimpleNamespace
 
+import diario
+if __name__ == "__main__":
+    diario.iniciar()                        # antes do resto: erro na partida também fica no arquivo
+
 from flask import Flask, abort, jsonify, request, send_file, send_from_directory
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -179,6 +183,15 @@ def recusar_estranhos():
 
 
 @app.after_request
+def registrar_erro(resp):
+    """Erro que a página mostra e some: fica também no diário. Sem os parâmetros do pedido nem o texto enviado."""
+    if resp.status_code >= 500:
+        erro = (resp.get_json(silent=True) or {}).get("erro", "") if resp.is_json else ""
+        diario.LOG.error("%s %s respondeu %s %s", request.method, request.path, resp.status_code, str(erro)[:300])
+    return resp
+
+
+@app.after_request
 def permitir_site(resp):
     origem = request.headers.get("Origin", "")
     if origem in ORIGENS:
@@ -269,6 +282,7 @@ def desligar():
     if request.remote_addr not in ("127.0.0.1", "::1") or pelo_celular():
         abort(403)
     _encerrar_porta(8000)
+    diario.parou("botão ou atalho Desligar")
     threading.Timer(0.5, lambda: __import__("os")._exit(0)).start()
     return jsonify({"ok": True})
 
@@ -1131,6 +1145,7 @@ if __name__ == "__main__":
         if "--sem-navegador" not in sys.argv:
             webbrowser.open(f"http://127.0.0.1:{porta}")
         sys.exit(0)
+    diario.ligou()
     print(f"Painel em http://127.0.0.1:{porta}  (feche esta janela para desligar)")
     print(f"  Para ler: {PARA_LER}\n  Lidos:    {LIDO}\n  Acervo:   {ACERVO}\n  Tese:     {TESE}")
     if "--sem-navegador" not in sys.argv:

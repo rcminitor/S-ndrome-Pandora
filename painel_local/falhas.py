@@ -4,10 +4,11 @@ Falhas das tarefas em segundo plano
 
 O painel roda sem janela: um erro no backup, na fila ou no resumo semanal sumia sem ninguém ver.
 Aqui a falha fica anotada até a mesma tarefa dar certo, e a página do painel mostra (/api/estado).
-Só memória: ao religar o painel, as tarefas rodam de novo e anotam o que ainda falhar.
+O erro completo vai para o diário (diario.py). A lista da página é só memória: ao religar o painel, as tarefas rodam de novo e anotam o que ainda falhar.
 """
 from __future__ import annotations
 
+import logging
 from contextlib import contextmanager
 from datetime import datetime
 
@@ -29,6 +30,7 @@ def vigiar(tarefa: str):
         yield
     except Exception as e:
         anotar(tarefa, f"{type(e).__name__}: {e}")
+        logging.getLogger("painel").exception("Falhou: %s", tarefa)
     else:
         anotar(tarefa)
 
