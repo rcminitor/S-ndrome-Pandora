@@ -34,6 +34,13 @@ def test_no_windows_usa_msvcrt_no_primeiro_byte(tmp_path):
         assert [c.args[1:] for c in ms.locking.call_args_list] == [(2, 1), (0, 1)]
 
 
+def test_fila_da_placa_e_a_da_pasta_principal():
+    """Em 01/01/2027 uma tradução rodada num worktree não foi vista pelo Painel de IA, e os dois usaram a placa."""
+    from trava_sessao import PRINCIPAL
+    assert pg.DIR == PRINCIPAL / "painel_ia" / "_reservas_gpu"
+    assert ".claude" not in pg.DIR.relative_to(PRINCIPAL).parts and (PRINCIPAL / ".git").is_dir()
+
+
 @pytest.fixture
 def fila(tmp_path):
     """Fila só do teste, com a placa fria e vazia."""
