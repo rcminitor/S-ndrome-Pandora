@@ -332,6 +332,16 @@ def test_tex_tabela_preserva_barra_vertical_em_formula(tmp_path):
     assert tex.count("$") % 2 == 0
 
 
+def test_sinais_de_menor_e_maior_nao_apagam_o_texto_entre_eles(tmp_path):
+    for orig in ("p < 0,05 no grupo A e AUC > 0,8", "p &lt; 0,05 no grupo A e AUC &gt; 0,8"):
+        assert ta.tex_inline(orig, tmp_path) == "p < 0,05 no grupo A e AUC > 0,8"
+    assert ta.tex_inline("<sua razão sobre o exame> fim", tmp_path) == "<sua razão sobre o exame> fim"
+    assert ta.tex_inline("<1 ano ou >7 anos", tmp_path) == "<1 ano ou >7 anos"
+    assert ta.tex_inline("Smith &amp; Jones", tmp_path) == r"Smith \& Jones"
+    html = '<span id="p1"></span>ok <b>forte</b> <a href="x">elo</a> <!-- nota -->x<sup>2</sup>'
+    assert ta.tex_inline(html, tmp_path) == r"ok forte elo x\textsuperscript{2}"
+
+
 def test_tex_inline_protege_chaves_e_figuras_ausentes(tmp_path):
     quebrada = ta.tex_inline(r"valor $d_{\mathrm{a}$ ok", tmp_path)
     assert "$" not in quebrada

@@ -978,16 +978,22 @@ def _quebrar_linhas_tex(texto: str, limite: int = 1500) -> str:
     return "\n".join(saida)
 
 
+# Só marcação HTML de verdade sai do texto. Com "<[^>]+>", "p < 0,05 … AUC > 0,8" perdia, calado,
+# tudo o que estava entre os dois sinais.
+TAG_HTML = re.compile(r"<!--.*?-->|</?(?:a|b|br|center|code|div|em|font|h[1-6]|i|img|li|math|ol|p|pre|small|span|"
+                      r"strong|sub|sup|table|tbody|td|th|thead|tr|u|ul)(?:\s+[\w:-]+\s*=[^<>]*)?\s*/?>", re.I)
+
+
 def tex_inline(t: str, pasta: Path, em_tabela: bool = False) -> str:
     protegido, lista = proteger(t)
-    s = _escapar_tex(protegido)
+    # antes de escapar: depois, "&lt;" já virou "\&lt;" e sobrava uma barra que fazia o sinal sumir
+    s = _escapar_tex(re.sub(r"&(lt|gt|amp);", lambda m: {"lt": "<", "gt": ">", "amp": "&"}[m[1]], protegido))
     s = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", s)
     s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"\\emph{\1}", s)
-    s = re.sub(r"&lt;|&gt;|&amp;", lambda m: {"&lt;": "<", "&gt;": ">", "&amp;": r"\&"}[m.group(0)], s)
     s = re.sub(r"<sup>(.*?)</sup>", r"\\textsuperscript{\1}", s)
     s = re.sub(r"<sub>(.*?)</sub>", r"\\textsubscript{\1}", s)
     s = re.sub(r"<br\s*/?>", r"\\newline ", s)
-    s = _com_simbolos(re.sub(r"<[^>]+>", "", s))
+    s = _com_simbolos(TAG_HTML.sub("", s))
 
     def volta(m):
         item = lista[int(m.group(1))] if int(m.group(1)) < len(lista) else ""
