@@ -64,6 +64,16 @@
     return bloco.devolutiva ? '' : 'pedir orientações ao Tutor, neste passo';
   }
 
+  // Roteiro pronto de dados_roteiros.js, no mesmo formato do que o Tutor monta: uma ideia por frase, com a fonte e a página.
+  function textoDoRoteiro(r) {
+    return `${r.partes.map((p, i) => `${i + 1}. ${p.ideia.replace(/\.$/, '')} (${p.fonte}).`).join('\n')}\n\n**Cuidado:** ${r.cuidado}`;
+  }
+  // O roteiro pronto vale enquanto ele não escolheu outra pergunta nem pediu outro roteiro.
+  function comPronto(bloco, prontos) {
+    const r = !bloco.pergunta && !bloco.roteiro && prontos.find((p) => p.bloco === bloco.tema);
+    return r ? { ...bloco, pergunta: r.pergunta, roteiro: textoDoRoteiro(r) } : bloco;
+  }
+
   // [arquivo.pdf | p. 3] vira o link da página no PDF, com o código da fonte no lugar do nome do arquivo.
   function ligarPaginas(texto, evidencias) {
     return texto.replace(/\[([^[\]|]+)\|\s*p\.\s*(\d+)\s*\](?!\()/g, (inteiro, arquivo, pagina) => {
@@ -157,7 +167,7 @@
     mostrarSituacao();
   }
   function mostrarSituacao() {
-    const falta = faltaNoBloco(bloco);
+    const falta = faltaNoBloco(emUso());
     $('escSituacao').textContent = bloco.fechado ? `✓ Bloco fechado em ${bloco.fechado}. Copie o texto do passo 2 para Notas/Tese antes de começar outro.`
       : falta ? `Para fechar o bloco, falta ${falta}.`
       : 'Use as orientações para melhorar o texto no passo 2. Depois, feche o bloco.';
@@ -165,28 +175,60 @@
   }
   const temas = () => window.pandoraFoco?.blocos() || [];
   const tema = () => temas().find((t) => t.id === bloco.tema);
-  // Enquanto ele não começa a escrever, o bloco é o do artigo que ele está estudando.
+  const PRONTOS = window.DADOS_ROTEIROS?.itens || [];
+  const emUso = () => comPronto(bloco, PRONTOS);
+  const comecou = () => Boolean(bloco.pergunta || bloco.texto || bloco.roteiro);
+  // Enquanto ele não começa a escrever, o bloco é o do roteiro pronto ainda aberto; sem nenhum, o do artigo que ele está estudando.
   function seguirArtigo() {
-    if (!bloco.pergunta && !bloco.texto && !bloco.roteiro) bloco.tema = window.pandoraFoco?.blocoDe(window.pandoraFoco.artigo())?.id || '';
+    if (!comecou()) {
+      const aberto = PRONTOS.find((r) => !window.pandoraFoco?.blocoFechado(r.bloco));
+      bloco.tema = aberto?.bloco || window.pandoraFoco?.blocoDe(window.pandoraFoco.artigo())?.id || '';
+    }
+    mostrarTema();
+  }
+  function mostrarTema() {
+    const { pergunta: aPergunta, roteiro } = emUso();
     $('escBloco').value = bloco.tema;
+    if (pergunta.value !== aPergunta) pergunta.value = aPergunta;
+    $('escRoteiroCaixa').hidden = !roteiro;
+    $('escRoteiro').innerHTML = roteiro && formatar(roteiro);
     window.pandoraEscrita.limitar($('evidenciasEscrita'), tema()?.codigos || [], bloco.tema);
+    mostrarPronto(roteiro);
     mostrarSituacao();
   }
+  // O que ler antes de escrever, no passo 1. O clique em data-pdf é o mesmo da lista de PDFs (painel.js).
+  function mostrarPronto(roteiro) {
+    const r = PRONTOS.find((p) => p.bloco === bloco.tema);
+    const usando = Boolean(r) && roteiro === textoDoRoteiro(r);
+    $('escPronto').hidden = !r;
+    $('escRoteiroPedir').hidden = usando;
+    $('escPronto').innerHTML = r ? `<p class="pn-m0"><strong>Ler antes de escrever</strong></p>
+      <ul class="ef-lista">${r.ler.map((a) => `<li class="ef-item"><div><strong>${esc(a.citacao)}</strong><br>${esc(a.paginas)}<br><small>${esc(a.motivo)}</small></div>
+        <button type="button" class="pn-btn pn-btn-sm" data-pdf="${esc(a.arquivo)}" data-nome="${esc(a.citacao)}">Abrir</button></li>`).join('')}</ul>
+      <button type="button" class="pn-btn pn-btn-primary" id="escProntoUsar">${usando ? 'Já li: escrever com o roteiro' : 'Usar o roteiro pronto deste bloco'}</button>` : '';
+  }
+  $('escPronto').onclick = (e) => {
+    if (!e.target.closest('#escProntoUsar')) return;
+    const r = PRONTOS.find((p) => p.bloco === bloco.tema);
+    guardar({ pergunta: r.pergunta, roteiro: textoDoRoteiro(r) });
+    mostrarTema();
+    $('secPergunta').open = false;
+    window.pandoraTutor.abrirEscrita();
+    texto.focus({ preventScroll: true });
+  };
   $('escBloco').innerHTML = '<option value="">Escolha o bloco</option>' + temas().map((t) => `<option value="${esc(t.id)}">${esc(t.nome)}</option>`).join('');
   $('escBloco').onchange = (e) => {
     guardar({ tema: e.target.value });
-    window.pandoraEscrita.limitar($('evidenciasEscrita'), tema()?.codigos || [], bloco.tema);
+    mostrarTema();
   };
   function mostrarBloco() {
-    pergunta.value = bloco.pergunta;
     texto.value = bloco.texto;
-    $('escRoteiroCaixa').hidden = !bloco.roteiro;
-    $('escRoteiro').innerHTML = bloco.roteiro && formatar(bloco.roteiro);
     conversas.escrever = bloco.devolutiva ? { sessao: bloco.sessao, pedido: null, html: formatar(bloco.devolutiva) } : null;
     seguirArtigo();
   }
-  pergunta.oninput = () => guardar({ pergunta: pergunta.value });
-  texto.oninput = () => guardar({ texto: texto.value });
+  // Ao começar a escrever, o roteiro pronto passa a ser o deste bloco.
+  pergunta.oninput = () => guardar({ ...emUso(), pergunta: pergunta.value });
+  texto.oninput = () => guardar({ ...emUso(), texto: texto.value });
 
   function abrirEvidencias() {
     if (modo !== 'escrever') mudarModo('escrever');
@@ -204,15 +246,16 @@
   $('escRoteiroPedir').onclick = async () => {
     if (ocupado) { avisar(ESPERE); return; }
     if (!tema()) { avisar('Escolha o bloco de estudo.'); $('escBloco').focus(); return; }
-    if (!bloco.pergunta.trim()) { avisar('Escreva primeiro a pergunta do parágrafo.'); pergunta.focus(); return; }
+    const aPergunta = pergunta.value.trim();
+    if (!aPergunta) { avisar('Escreva primeiro a pergunta do parágrafo.'); pergunta.focus(); return; }
     const evidencias = evidenciasDoBloco();
     if (!evidencias) return;
     $('escRoteiroCaixa').hidden = false;
     $('escRoteiroCaixa').open = $('secRascunho').open = true;
     $('secPergunta').open = false;                          // escrever com as evidências fechadas
     $('secRascunho').scrollIntoView({ block: 'start' });
-    const r = await consultar(pedidoRoteiro(tema().nome, bloco.pergunta, evidencias), 'O Tutor está montando o roteiro…', (html) => { $('escRoteiro').innerHTML = html; });
-    if (r.valeu) guardar({ roteiro: r.texto });
+    const r = await consultar(pedidoRoteiro(tema().nome, aPergunta, evidencias), 'O Tutor está montando o roteiro…', (html) => { $('escRoteiro').innerHTML = html; });
+    if (r.valeu) guardar({ pergunta: aPergunta, roteiro: r.texto });
   };
   $('escCopiar').onclick = async () => {
     if (!texto.value.trim()) { avisar('O parágrafo ainda está vazio.'); return; }
@@ -229,7 +272,7 @@
     if (ocupado) { avisar(ESPERE); return; }
     const aviso = bloco.fechado ? 'Limpar o bloco fechado? Copie antes o texto do passo 2.'
       : `Este bloco ainda não fechou: falta ${faltaNoBloco(bloco) || 'clicar em Fechar o bloco'}. Descartar mesmo assim? Copie antes o que quiser guardar.`;
-    if ((bloco.pergunta || bloco.texto || bloco.roteiro) && !confirm(aviso)) return;
+    if (comecou() && !confirm(aviso)) return;
     guardar(BLOCO_VAZIO);
     mostrarBloco();
     mostrarConversa();
@@ -242,6 +285,7 @@
   $('escDaLeitura').onclick = () => {
     const daLeitura = window.pandoraFoco?.blocoDe(window.pandoraFoco.artigo());
     mudarModo('escrever');
+    if (daLeitura && !comecou()) { bloco.tema = daLeitura.id; mostrarTema(); }
     abrirBloco();
     if (daLeitura && bloco.tema !== daLeitura.id) avisar(`Você ainda está no bloco “${tema()?.nome || 'sem nome'}”. Comece outro para escrever sobre esta leitura.`);
   };
@@ -264,7 +308,7 @@
   }
   $('escPlano').onclick = (e) => {
     const b = e.target.closest('[data-esc-pergunta]');
-    if (b) { pergunta.value = b.dataset.escPergunta; guardar({ pergunta: pergunta.value }); }
+    if (b) { guardar({ pergunta: b.dataset.escPergunta }); mostrarTema(); }
   };
 
   // --- Tutor nesta tela -------------------------------------------------------------------------
@@ -400,7 +444,7 @@
       avisar(ESPERE);
       return null;
     },
-    pergunta: () => bloco.pergunta,
+    pergunta: () => emUso().pergunta,
     evidencias: evidenciasDoBloco,
     // Sem roteiro ainda, o de três frases vale como o do bloco. Devolve se ficou com ele.
     adotarRoteiro(perguntaDele, roteiro) {
@@ -410,7 +454,7 @@
       return true;
     },
     // O bloco em que ele já começou a trabalhar; vazio se ainda não começou nenhum.
-    blocoComecado: () => (bloco.pergunta || bloco.texto || bloco.roteiro ? bloco.tema : ''),
+    blocoComecado: () => (comecou() ? bloco.tema : ''),
     // As fontes do filtro entram no bloco escolhido como evidências a conferir. O passo 1 só muda para esse bloco
     // se não houver outro parágrafo começado. Devolve quantas são novas e se o bloco é o que está aberto.
     guardarFontes(perguntaDele, fontes, idDoBloco) {
@@ -425,7 +469,7 @@
     // O rascunho livre entra no fim do parágrafo dele, sem apagar nada. Devolve se entrou.
     receberTexto(novo) {
       if (bloco.fechado) { avisar('O bloco aberto já foi fechado. Comece outro bloco antes de levar este texto.'); return false; }
-      guardar({ texto: [bloco.texto.trim(), novo.trim()].filter(Boolean).join('\n\n') });
+      guardar({ ...emUso(), texto: [bloco.texto.trim(), novo.trim()].filter(Boolean).join('\n\n') });
       texto.value = bloco.texto;
       this.abrirEscrita();
       return true;

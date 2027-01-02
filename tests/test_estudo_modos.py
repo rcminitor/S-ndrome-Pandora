@@ -69,6 +69,37 @@ def test_bloco_so_fecha_com_roteiro_texto_e_devolutiva():
     assert tutor_prompt.verificar_pedido_escrita(r.stdout) == []
 
 
+@pytest.mark.skipif(not shutil.which("node"), reason="Node não instalado")
+def test_roteiro_pronto_so_com_original_e_pagina():
+    js = (RAIZ / "estudo_escrever.js").read_text(encoding="utf-8")
+    regras = js[js.index("  function lerEventos"):js.index("  // --- fim das regras")]
+    dados = "".join((RAIZ / f).read_text(encoding="utf-8") + "\n" for f in ("dados_roteiros.js", "dados_blocos.js", "dados_pdfs.js"))
+    roteiro = "const assert = require('node:assert/strict'); const window = {};\n" + dados + regras + r"""
+    const prontos = window.DADOS_ROTEIROS.itens;
+    const pdfs = new Set(window.DADOS_PDFS.map((p) => p.arquivo));
+    assert.equal(new Set(prontos.map((r) => r.bloco)).size, prontos.length);      // um por bloco
+    for (const r of prontos) {
+      const bloco = window.DADOS_BLOCOS.blocos.find((b) => b.id === r.bloco);
+      assert.ok(bloco && r.pergunta && r.pergunta.length <= 300, r.bloco);
+      for (const a of r.ler) assert.ok(bloco.codigos.includes(a.codigo) && pdfs.has(a.arquivo) && /p\. \d/.test(a.paginas), a.codigo);
+      for (const p of r.partes) assert.ok(/, \d{4}, p\. \d/.test(p.fonte), p.ideia);
+      assert.ok(!/\bapud\b/i.test(JSON.stringify(r)), 'apud');
+      assert.ok(textoDoRoteiro(r).length <= LIMITE);                              // o Tutor lê o roteiro inteiro
+    }
+    const r = prontos[0], vazio = { tema: r.bloco, pergunta: '', texto: '', roteiro: '', devolutiva: '' };
+    assert.equal(comPronto(vazio, prontos).roteiro, textoDoRoteiro(r));
+    assert.match(faltaNoBloco(comPronto(vazio, prontos)), /seu texto/);           // o roteiro já conta
+    assert.equal(comPronto({ ...vazio, pergunta: 'Outra?' }, prontos).roteiro, '');
+    assert.equal(comPronto({ ...vazio, roteiro: 'Do Tutor' }, prontos).roteiro, 'Do Tutor');
+    assert.equal(comPronto({ ...vazio, tema: 'sem-roteiro' }, prontos).roteiro, '');
+    """.replace("LIMITE", str(tutor_prompt.MAX_CHARS_HISTORICO))
+    r = subprocess.run(["node", "-"], input=roteiro, capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 0, r.stderr
+    html = (RAIZ / "index.html").read_text(encoding="utf-8")
+    assert 'id="escPronto"' in html
+    assert html.index('src="dados_roteiros.js') < html.index('src="estudo_escrever.js')
+
+
 def test_dois_modos_e_tutor_na_mesma_tela():
     html = (RAIZ / "index.html").read_text(encoding="utf-8")
     for trecho in ('data-estudo-modo="ler"', 'data-estudo-modo="escrever"', 'id="tutorSaida"', 'id="evidenciasEscrita"',
