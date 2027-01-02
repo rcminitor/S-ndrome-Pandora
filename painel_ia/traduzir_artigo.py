@@ -978,16 +978,24 @@ def _quebrar_linhas_tex(texto: str, limite: int = 1500) -> str:
     return "\n".join(saida)
 
 
+# Só marcação HTML de verdade sai do texto. Com "<[^>]+>", "p < 0,05 … AUC > 0,8" perdia, calado,
+# tudo o que estava entre os dois sinais.
+TAG_HTML = re.compile(r"<!--.*?-->|</?(?:a|b|br|center|code|div|em|font|h[1-6]|i|img|li|math|ol|p|pre|small|span|"
+                      r"strong|sub|sup|table|tbody|td|th|thead|tr|u|ul)(?:\s+[\w:-]+\s*=[^<>]*)?\s*/?>", re.I)
+
+
 def tex_inline(t: str, pasta: Path, em_tabela: bool = False) -> str:
     protegido, lista = proteger(t)
-    s = _escapar_tex(protegido)
+    # "\_" e "\*" do Markdown são o próprio sinal: a barra saía no PDF e estragava DOI ("3\_1")
+    protegido = re.sub(r"\\([*_#\[\]])", lambda m: "\ue000" if m[1] == "*" else m[1], protegido)
+    # antes de escapar: depois, "&lt;" já virou "\&lt;" e sobrava uma barra que fazia o sinal sumir
+    s = _escapar_tex(re.sub(r"&(lt|gt|amp);", lambda m: {"lt": "<", "gt": ">", "amp": "&"}[m[1]], protegido))
     s = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", s)
     s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"\\emph{\1}", s)
-    s = re.sub(r"&lt;|&gt;|&amp;", lambda m: {"&lt;": "<", "&gt;": ">", "&amp;": r"\&"}[m.group(0)], s)
     s = re.sub(r"<sup>(.*?)</sup>", r"\\textsuperscript{\1}", s)
     s = re.sub(r"<sub>(.*?)</sub>", r"\\textsubscript{\1}", s)
     s = re.sub(r"<br\s*/?>", r"\\newline ", s)
-    s = _com_simbolos(re.sub(r"<[^>]+>", "", s))
+    s = _com_simbolos(TAG_HTML.sub("", s.replace("\ue000", "*")))
 
     def volta(m):
         item = lista[int(m.group(1))] if int(m.group(1)) < len(lista) else ""
@@ -1019,12 +1027,15 @@ def tex_tabela(linhas: list[str], pasta: Path) -> str:
     linhas = [_dividir_celulas_tabela(l) for l in linhas]
     ncol = max(len(l) for l in linhas)
     tam = r"\scriptsize" if ncol >= 6 else r"\small"
-    out = [rf"\begin{{center}}{tam}", r"\begin{tabularx}{\linewidth}{" + "|".join(["X"] * ncol).join(["|", "|"]) + "}", r"\hline"]
+    # xltabular continua na página seguinte; com tabularx, tabela maior que a página saía cortada
+    out = [r"\begingroup" + tam, r"\begin{xltabular}{\linewidth}{" + "|".join(["L"] * ncol).join(["|", "|"]) + "}", r"\hline"]
     for i, l in enumerate(linhas):
         l = l + [""] * (ncol - len(l))
         cel = [tex_inline(c, pasta, em_tabela=True) for c in l]
+        # nome comprido (multi_gemini_flash, 0,94(0,87–1,00)) pode quebrar, senão invade a coluna vizinha
+        cel = [c if r"\includegraphics" in c else re.sub(r"(\\_|/|(?<=\d)(?=\())", r"\1\\allowbreak{}", c) for c in cel]
         out.append(" & ".join((r"\textbf{" + c + "}") if i == 0 and c else c for c in cel) + r" \\ \hline")
-    out += [r"\end{tabularx}", r"\end{center}"]
+    out += [r"\end{xltabular}", r"\endgroup"]
     return "\n".join(out)
 
 
@@ -1035,7 +1046,8 @@ def md_para_tex(blocos_md: list[str], titulo: str, pasta: Path) -> str:
     partes = [p.strip("\n") for b in blocos_md
               for p in re.split(r"\n[ \t]*\n|^(#{1,6}[ \t]+.*)$", b, flags=re.M) if p and p.strip()]
     for b in partes:
-        linhas = b.splitlines()
+        # "100723." no começo da linha é número do artigo na revista, não item de lista
+        linhas = re.sub(r"\n[ \t]*(?=\d{4,}[.)]\s)", " ", b).splitlines()
         if all(l.lstrip().startswith("|") for l in linhas) and len(linhas) >= 2:
             corpo.append(tex_tabela(linhas, pasta))
             continue
@@ -1046,7 +1058,9 @@ def md_para_tex(blocos_md: list[str], titulo: str, pasta: Path) -> str:
             continue
         if all(re.match(r"^\s*([-*•]|\d+[.)])\s+", l) for l in linhas):
             env = "enumerate" if re.match(r"^\s*\d", linhas[0]) else "itemize"
-            itens = [r"\item " + tex_inline(re.sub(r"^\s*([-*•]|\d+[.)])\s+", "", l), pasta) for l in linhas]
+            # o número vem do texto: lista partida em blocos recomeçava do 1, e a referência [24] virava a 1
+            itens = [(rf"\item[{m[1]}] " if (m := re.match(r"\s*(\d+[.)])\s", l)) else r"\item ")
+                     + tex_inline(re.sub(r"^\s*([-*•]|\d+[.)])\s+", "", l), pasta) for l in linhas]
             corpo.append(f"\\begin{{{env}}}\n" + "\n".join(itens) + f"\n\\end{{{env}}}")
             continue
         # duas colunas de espaço no fim da linha são quebra no Markdown (ex.: uma referência por linha)
@@ -1054,11 +1068,14 @@ def md_para_tex(blocos_md: list[str], titulo: str, pasta: Path) -> str:
     pre = (r"\documentclass[11pt,a4paper]{article}" "\n"
            r"\usepackage{fontspec}" "\n"
            r"\usepackage[brazil]{babel}" "\n"
-           r"\usepackage{amsmath,amssymb,graphicx,tabularx,booktabs,hyperref,microtype}" "\n"
+           r"\usepackage{amsmath,amssymb,graphicx,xltabular,booktabs,hyperref,microtype}" "\n"
            r"\usepackage[margin=2.5cm]{geometry}" "\n"
            r"\newfontfamily\simb{Segoe UI Symbol}" "\n"
+           # \hspace{0pt} deixa separar em sílabas também a 1ª palavra da célula
+           r"\newcolumntype{L}{>{\raggedright\arraybackslash\hspace{0pt}}X}" "\n"
            r"\setlength{\parskip}{0.6em}\setlength{\parindent}{0pt}\sloppy" "\n"
            r"\begin{document}" "\n"
+           r'\shorthandoff{"}' "\n"  # no babel em português, a aspa reta engole o espaço seguinte
            r"\noindent\textit{\small Tradu\c{c}\~ao autom\'atica (GPU) com revis\~ao assistida. "
            r"Para leitura: confira no PDF original antes de citar.}\par\medskip" "\n")
     return _quebrar_linhas_tex(pre + "\n\n".join(corpo) + "\n\\end{document}\n")

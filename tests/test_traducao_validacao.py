@@ -332,6 +332,30 @@ def test_tex_tabela_preserva_barra_vertical_em_formula(tmp_path):
     assert tex.count("$") % 2 == 0
 
 
+def test_sinais_de_menor_e_maior_nao_apagam_o_texto_entre_eles(tmp_path):
+    for orig in ("p < 0,05 no grupo A e AUC > 0,8", "p &lt; 0,05 no grupo A e AUC &gt; 0,8"):
+        assert ta.tex_inline(orig, tmp_path) == "p < 0,05 no grupo A e AUC > 0,8"
+    assert ta.tex_inline("<sua razão sobre o exame> fim", tmp_path) == "<sua razão sobre o exame> fim"
+    assert ta.tex_inline("<1 ano ou >7 anos", tmp_path) == "<1 ano ou >7 anos"
+    assert ta.tex_inline("Smith &amp; Jones", tmp_path) == r"Smith \& Jones"
+    html = '<span id="p1"></span>ok <b>forte</b> <a href="x">elo</a> <!-- nota -->x<sup>2</sup>'
+    assert ta.tex_inline(html, tmp_path) == r"ok forte elo x\textsuperscript{2}"
+
+
+def test_pdf_mantem_numeracao_aspas_e_tabela_longa(tmp_path):
+    tex = ta.md_para_tex(["24. Silva, A.\n25. Souza, B.", "- item solto", "| A | B |\n|---|---|\n| 1 | 2 |"], "t", tmp_path)
+    assert r"\item[24.] Silva, A." in tex and r"\item[25.] Souza, B." in tex
+    assert r"\item item solto" in tex
+    assert r'\shorthandoff{"}' in tex
+    assert r"\begin{xltabular}" in tex and "tabularx" not in tex
+    nomes = ta.tex_tabela(["| multi_gpt | IC |", "|---|---|", r"| $\left(x\right)$ | 0,94(0,87) |"], tmp_path)
+    assert r"multi\_\allowbreak{}gpt" in nomes and r"0,94\allowbreak{}(0,87)" in nomes
+    assert r"$\left(x\right)$" in nomes
+    refs = ta.md_para_tex(["6. Anaya, A. Unlocked 26,\n100723. https://doi.org/x\\_1 (2021).\n7. Rajaraman, S.\\*"], "t", tmp_path)
+    assert r"\item[6.] Anaya, A. Unlocked 26, 100723. https://doi.org/x\_1 (2021)." in refs
+    assert r"\item[7.] Rajaraman, S.*" in refs and "textbackslash" not in refs
+
+
 def test_tex_inline_protege_chaves_e_figuras_ausentes(tmp_path):
     quebrada = ta.tex_inline(r"valor $d_{\mathrm{a}$ ok", tmp_path)
     assert "$" not in quebrada
@@ -353,7 +377,7 @@ def test_md_para_tex_separa_partes_de_bloco_revisado(tmp_path):
     tex = ta.md_para_tex([bloco, "<!-- sobra -->"], "titulo", tmp_path)
     assert r"\section*{Resumo}" in tex
     assert r"\#" not in tex and "sobra" not in tex
-    assert r"\begin{tabularx}" in tex
+    assert r"\begin{xltabular}" in tex
     assert "Primeiro parágrafo.\n\nSegundo parágrafo." in tex
 
 
