@@ -1000,6 +1000,15 @@
   }
   window.traducaoNoProjeto = traducaoNoProjeto;   // usado pelo guia de leitura (ajudante_tutor.js)
 
+  // Tradução feita neste computador: o painel local mostra o original e o português lado a lado. Vazio se não houver.
+  async function traducaoLadoALado(urlDoPdf) {
+    const id = encodeURIComponent(new URL(urlDoPdf).searchParams.get('id'));
+    try {
+      const r = await fetch(`${PAINEL_LOCAL}/api/traducao/existe?id=${id}`, { signal: AbortSignal.timeout(2500) });
+      return (await r.json()).existe ? `${PAINEL_LOCAL}/traducao?id=${id}` : '';
+    } catch (e) { return ''; }
+  }
+
   const PDFS = window.DADOS_PDFS || [];
   let pdfPasta = 'Todas', pdfTexto = '';
   function renderPdfs() {
@@ -1044,19 +1053,16 @@
         return;
       }
       const url = cofreUrl(pdf);
-      $('#pdfTitulo').textContent = nome;
-      $('#pdfNovaAba').href = url;
+      const ladoALado = await traducaoLadoALado(url);
+      const mostra = b.dataset.versao === 'original' ? '' : ladoALado;      // o português primeiro; o PDF fica a um clique
+      $('#pdfTitulo').textContent = mostra ? `${nome} · original e tradução` : nome;
+      $('#pdfNovaAba').href = mostra || url;
       $('#pdfFrame').removeAttribute('srcdoc');
-      $('#pdfFrame').src = url;
+      $('#pdfFrame').src = mostra || url;
+      if (orig) orig.hidden = !mostra;
+      if ($('#pdfAvisoTrad')) $('#pdfAvisoTrad').hidden = !mostra;
       const trad = $('#pdfTraducao');
-      if (trad) {
-        trad.hidden = true;
-        const id = new URL(url).searchParams.get('id');
-        fetch(`${PAINEL_LOCAL}/api/traducao/existe?id=${encodeURIComponent(id)}`)
-          .then((r) => r.json())
-          .then((d) => { trad.href = `${PAINEL_LOCAL}/traducao?id=${encodeURIComponent(id)}`; trad.hidden = !d.existe; })
-          .catch(() => {});
-      }
+      if (trad) { trad.href = ladoALado; trad.hidden = !ladoALado || Boolean(mostra); }
       abrirModal('modalPdf');
     });
     renderPdfs();

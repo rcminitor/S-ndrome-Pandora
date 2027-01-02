@@ -77,7 +77,7 @@ def test_roteiro_pronto_so_com_original_e_pagina():
     roteiro = "const assert = require('node:assert/strict'); const window = {};\n" + dados + regras + r"""
     const prontos = window.DADOS_ROTEIROS.itens;
     const pdfs = new Set(window.DADOS_PDFS.map((p) => p.arquivo));
-    assert.equal(new Set(prontos.map((r) => r.bloco)).size, prontos.length);      // um por bloco
+    assert.ok(prontos.every((r) => r.id) && new Set(prontos.map((r) => r.id)).size === prontos.length);
     for (const r of prontos) {
       const bloco = window.DADOS_BLOCOS.blocos.find((b) => b.id === r.bloco);
       assert.ok(bloco && r.pergunta && r.pergunta.length <= 300, r.bloco);
@@ -92,6 +92,8 @@ def test_roteiro_pronto_so_com_original_e_pagina():
     assert.equal(comPronto({ ...vazio, pergunta: 'Outra?' }, prontos).roteiro, '');
     assert.equal(comPronto({ ...vazio, roteiro: 'Do Tutor' }, prontos).roteiro, 'Do Tutor');
     assert.equal(comPronto({ ...vazio, tema: 'sem-roteiro' }, prontos).roteiro, '');
+    const doBloco = prontos.filter((p) => p.bloco === r.bloco);                   // fechado o primeiro, vem o segundo
+    assert.equal(comPronto(vazio, doBloco.slice(1)).pergunta, doBloco[1].pergunta);
     """.replace("LIMITE", str(tutor_prompt.MAX_CHARS_HISTORICO))
     r = subprocess.run(["node", "-"], input=roteiro, capture_output=True, text=True, encoding="utf-8")
     assert r.returncode == 0, r.stderr
@@ -100,10 +102,40 @@ def test_roteiro_pronto_so_com_original_e_pagina():
     assert html.index('src="dados_roteiros.js') < html.index('src="estudo_escrever.js')
 
 
+@pytest.mark.skipif(not shutil.which("node"), reason="Node não instalado")
+def test_paragrafo_vai_para_notas_tese_so_com_o_texto_dele():
+    """O nome passa inteiro pelo servidor (sem dois blocos no mesmo arquivo) e a contagem só vê o que ele escreveu."""
+    import json
+    import re
+    sys.path.insert(0, str(RAIZ / "painel_local"))
+    from progresso import contar_palavras
+    js = (RAIZ / "estudo_escrever.js").read_text(encoding="utf-8")
+    regras = js[js.index("  function lerEventos"):js.index("  // --- fim das regras")]
+    roteiro = "const assert = require('node:assert/strict'); const window = {};\n" + (RAIZ / "dados_blocos.js").read_text(encoding="utf-8") + regras + r"""
+    const b = { pergunta: 'Por que "mudou"?', texto: '  Meu texto.\n\n---\n\nSegundo parágrafo.  ' };
+    const md = paraArquivo(b, 'Origem: nomes');
+    assert.equal(doArquivo(md), b.texto.trim());
+    assert.equal(doArquivo('Escrito no Obsidian, sem cabeçalho.'), 'Escrito no Obsidian, sem cabeçalho.');
+    let p = palavrasDeHoje(null, '2027-01-02', 0);                          // primeiro uso: conta a partir de agora
+    p = palavrasDeHoje(p, '2027-01-02', 120); assert.equal(p.total - p.antes, 120);
+    p = palavrasDeHoje(p, '2027-01-03', 200); assert.equal(p.total - p.antes, 80);   // dia novo: só o que entrou hoje
+    p = palavrasDeHoje(p, '2027-01-03', 50); assert.equal(p.total - p.antes, 0);     // apagou rascunho velho: não fica negativo
+    console.log(JSON.stringify({ md, nomes: window.DADOS_BLOCOS.blocos.flatMap((x) => [1, 2, 12].map((n) => nomeDoArquivo(x.nome, n))) }));
+    """
+    r = subprocess.run(["node", "-"], input=roteiro, capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 0, r.stderr
+    saida = json.loads(r.stdout)
+    assert contar_palavras(saida["md"]) == 4
+    assert len(set(saida["nomes"])) == len(saida["nomes"])
+    proibidos = re.search(r"c not in '(.+?)'\)\.strip\(\)\[:(\d+)\]", (RAIZ / "painel_local" / "servidor.py").read_text(encoding="utf-8"))
+    for nome in saida["nomes"]:
+        assert len(nome) <= int(proibidos[2]) and not set(nome) & set(proibidos[1].replace("\\\\", "\\")), nome
+
+
 def test_dois_modos_e_tutor_na_mesma_tela():
     html = (RAIZ / "index.html").read_text(encoding="utf-8")
     for trecho in ('data-estudo-modo="ler"', 'data-estudo-modo="escrever"', 'id="tutorSaida"', 'id="evidenciasEscrita"',
-                   'id="escRoteiroPedir"', 'id="escRoteiro"', 'id="escFechar"', 'id="escDaLeitura"', 'id="escBloco"'):
+                   'id="escRoteiroPedir"', 'id="escRoteiro"', 'id="escSalvo"', 'id="escHoje"', 'id="escFechar"', 'id="escDaLeitura"', 'id="escBloco"'):
         assert trecho in html, trecho
     assert html.index('src="caderno_escrita.js') < html.index('src="estudo_escrever.js')
     assert "data-modo=" in (RAIZ / "painel.css").read_text(encoding="utf-8")

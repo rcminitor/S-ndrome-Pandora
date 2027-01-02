@@ -80,7 +80,7 @@ Nunca misture: commits do painel ficam em `C:\Users\rcmin\Projetos\S-ndrome-Pand
 | `dados_estadoarte.js` | Fichamentos para a aba Estado da Arte |
 | `dados_traducoes.js` | Traduções dos artigos (só nome + ID do PDF traduzido no Drive privado; nunca o texto) |
 | `dados_releituras.js` | Releituras feitas pela IA a pedido: só o que há de novo, por código. Arquivo próprio do painel, não regravado pela sincronização do cofre; aparece na Leitura comentada e no Registro |
-| `dados_roteiros.js` | Roteiros prontos do modo Escrever, um por bloco: o que ler antes e o que entra em cada frase, com fonte e página. É aqui que o agente põe o roteiro, não na conversa. Só artigo original, sem apud, e nunca frase pronta. Arquivo próprio do painel |
+| `dados_roteiros.js` | Roteiros prontos do modo Escrever. Um bloco pode ter vários: cada um é um parágrafo, na ordem do arquivo, com `id` que não muda. Traz o que ler antes e o que entra em cada frase, com fonte e página. É aqui que o agente põe o roteiro, não na conversa. Só artigo original, sem apud, e nunca frase pronta. O texto que o Romulo escreve vai sozinho para `Notas/Tese/Rascunho — <bloco> — parágrafo N.md` (`/api/secao`), e mudança feita no Obsidian volta para a tela. Arquivo próprio do painel |
 
 ---
 

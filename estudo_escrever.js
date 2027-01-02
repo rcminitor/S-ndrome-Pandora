@@ -74,6 +74,21 @@
     return r ? { ...bloco, pergunta: r.pergunta, roteiro: textoDoRoteiro(r) } : bloco;
   }
 
+  // O arquivo de cada parágrafo em Notas/Tese. O servidor tira estes sinais e corta o nome em 70 letras: o corte daqui preserva o número.
+  function nomeDoArquivo(nomeDoBloco, n) {
+    const fim = ` — parágrafo ${n}`;
+    return `Rascunho — ${nomeDoBloco.replace(/[\\/:*?"<>|#^[\]]/g, '')}`.slice(0, 70 - fim.length).trim() + fim;
+  }
+  // A pergunta vai no cabeçalho, que a contagem de palavras pula. No corpo, só o texto dele.
+  const paraArquivo = (bloco, nomeDoBloco) => `---\nbloco: ${JSON.stringify(nomeDoBloco)}\npergunta: ${JSON.stringify(bloco.pergunta)}\n---\n\n${bloco.texto.trim()}\n`;
+  const doArquivo = (md) => md.replace(/^---\n[\s\S]*?\n---\n/, '').trim();
+
+  // Palavras de hoje = o rascunho de agora menos o do último dia anterior. Apagar rascunho antigo não deixa o dia negativo.
+  function palavrasDeHoje(guardado, dia, total) {
+    const antes = !guardado ? total : guardado.dia === dia ? guardado.antes : guardado.total;
+    return { dia, total, antes: Math.min(antes, total) };
+  }
+
   // [arquivo.pdf | p. 3] vira o link da página no PDF, com o código da fonte no lugar do nome do arquivo.
   function ligarPaginas(texto, evidencias) {
     return texto.replace(/\[([^[\]|]+)\|\s*p\.\s*(\d+)\s*\](?!\()/g, (inteiro, arquivo, pagina) => {
@@ -104,7 +119,11 @@
   const TUTOR = 'http://127.0.0.1:8000';
   const CHAVE_MODO = 'pandora_estudo_modo';
   const CHAVE_RASCUNHO = 'pandora_escrita_rascunho_v1';
-  const BLOCO_VAZIO = { tema: '', pergunta: '', texto: '', roteiro: '', devolutiva: '', sessao: null, fechado: '' };
+  const CHAVE_FEITOS = 'pandora_roteiros_feitos_v1';        // { id do roteiro pronto: quando o parágrafo fechou }
+  const CHAVE_PALAVRAS = 'pandora_palavras_v1';
+  const META_DO_DIA = 300;                                  // palavras, decisão dele em 02/01/2027
+  // arquivo, versao e salvo: o parágrafo em Notas/Tese, a impressão digital dele no disco e o último texto que foi para lá.
+  const BLOCO_VAZIO = { tema: '', pergunta: '', texto: '', roteiro: '', devolutiva: '', sessao: null, fechado: '', arquivo: '', versao: '', salvo: '' };
   const MAX_EVIDENCIAS = 5;
   const $ = (id) => document.getElementById(id);
   const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -133,7 +152,7 @@
     $('tutorTitulo').textContent = modo === 'ler' ? 'Extra: o Tutor me pergunta sobre o artigo' : '4. Melhorar com o Tutor e fechar o bloco';
     $('tutorPedir').textContent = modo === 'ler' ? 'Pedir perguntas' : 'Pedir orientações';
     mostrarConversa();
-    if (modo === 'escrever') carregarPlano();
+    if (modo === 'escrever') { carregarPlano(); contarPalavras().then(salvarTexto); }   // conta antes de gravar: é o ponto de partida do dia
   }
   pane.querySelectorAll('[data-estudo-modo]').forEach((b) => { b.onclick = () => mudarModo(b.dataset.estudoModo); });
   window.pandoraEstudoModo = (novo) => { if (novo !== modo) mudarModo(novo); };
@@ -158,7 +177,7 @@
 
   // --- o bloco: pergunta, roteiro, texto dele e devolutiva ---------------------------------------
   const pergunta = $('escPergunta'), texto = $('escTexto');
-  const bloco = { ...BLOCO_VAZIO };
+  let bloco = { ...BLOCO_VAZIO };
   try { Object.assign(bloco, JSON.parse(ler(CHAVE_RASCUNHO))); } catch (e) { /* rascunho ilegível: começa vazio */ }
 
   function guardar(mudou) {
@@ -168,21 +187,28 @@
   }
   function mostrarSituacao() {
     const falta = faltaNoBloco(emUso());
-    $('escSituacao').textContent = bloco.fechado ? `✓ Bloco fechado em ${bloco.fechado}. Copie o texto do passo 2 para Notas/Tese antes de começar outro.`
-      : falta ? `Para fechar o bloco, falta ${falta}.`
-      : 'Use as orientações para melhorar o texto no passo 2. Depois, feche o bloco.';
+    const atual = prontoDe(emUso());
+    const proximo = abertos().some((r) => r.bloco === bloco.tema && r !== atual);
+    const parte = proximo ? 'parágrafo' : 'bloco';
+    $('escSituacao').textContent = bloco.fechado ? `✓ Fechado em ${bloco.fechado}. ${noCofre() ? `O texto está em Notas/Tese/${bloco.arquivo}.md.` : 'O texto ainda não foi para o cofre: copie antes de começar outro.'}`
+      : falta ? `Para fechar o ${parte}, falta ${falta}.`
+      : `Use as orientações para melhorar o texto no passo 2. Depois, feche o ${parte}.`;
+    $('escFechar').textContent = `Fechar o ${parte}`;
+    $('escNovo').textContent = bloco.fechado && proximo ? 'Escrever o próximo parágrafo' : 'Começar outro bloco';
     $('escFechar').disabled = Boolean(falta || bloco.fechado);
   }
   const temas = () => window.pandoraFoco?.blocos() || [];
   const tema = () => temas().find((t) => t.id === bloco.tema);
   const PRONTOS = window.DADOS_ROTEIROS?.itens || [];
-  const emUso = () => comPronto(bloco, PRONTOS);
+  const feitos = () => { try { return JSON.parse(ler(CHAVE_FEITOS)) || {}; } catch (e) { return {}; } };
+  const abertos = () => PRONTOS.filter((r) => !feitos()[r.id]);
+  const prontoDe = (b) => PRONTOS.find((r) => r.bloco === b.tema && textoDoRoteiro(r) === b.roteiro);
+  const emUso = () => comPronto(bloco, abertos());
   const comecou = () => Boolean(bloco.pergunta || bloco.texto || bloco.roteiro);
   // Enquanto ele não começa a escrever, o bloco é o do roteiro pronto ainda aberto; sem nenhum, o do artigo que ele está estudando.
   function seguirArtigo() {
     if (!comecou()) {
-      const aberto = PRONTOS.find((r) => !window.pandoraFoco?.blocoFechado(r.bloco));
-      bloco.tema = aberto?.bloco || window.pandoraFoco?.blocoDe(window.pandoraFoco.artigo())?.id || '';
+      bloco.tema = abertos()[0]?.bloco || window.pandoraFoco?.blocoDe(window.pandoraFoco.artigo())?.id || '';
     }
     mostrarTema();
   }
@@ -193,23 +219,25 @@
     $('escRoteiroCaixa').hidden = !roteiro;
     $('escRoteiro').innerHTML = roteiro && formatar(roteiro);
     window.pandoraEscrita.limitar($('evidenciasEscrita'), tema()?.codigos || [], bloco.tema);
-    mostrarPronto(roteiro);
+    mostrarPronto();
     mostrarSituacao();
   }
   // O que ler antes de escrever, no passo 1. O clique em data-pdf é o mesmo da lista de PDFs (painel.js).
-  function mostrarPronto(roteiro) {
-    const r = PRONTOS.find((p) => p.bloco === bloco.tema);
-    const usando = Boolean(r) && roteiro === textoDoRoteiro(r);
+  const prontoDaqui = () => prontoDe(emUso()) || abertos().find((r) => r.bloco === bloco.tema);
+  function mostrarPronto() {
+    const r = prontoDaqui();
+    const usando = Boolean(r) && r === prontoDe(emUso());
+    const doBloco = PRONTOS.filter((p) => p.bloco === bloco.tema);
     $('escPronto').hidden = !r;
     $('escRoteiroPedir').hidden = usando;
-    $('escPronto').innerHTML = r ? `<p class="pn-m0"><strong>Ler antes de escrever</strong></p>
+    $('escPronto').innerHTML = r ? `<p class="pn-m0"><strong>Ler antes de escrever${doBloco.length > 1 ? ` · parágrafo ${doBloco.indexOf(r) + 1} de ${doBloco.length}` : ''}</strong></p>
       <ul class="ef-lista">${r.ler.map((a) => `<li class="ef-item"><div><strong>${esc(a.citacao)}</strong><br>${esc(a.paginas)}<br><small>${esc(a.motivo)}</small></div>
         <button type="button" class="pn-btn pn-btn-sm" data-pdf="${esc(a.arquivo)}" data-nome="${esc(a.citacao)}">Abrir</button></li>`).join('')}</ul>
       <button type="button" class="pn-btn pn-btn-primary" id="escProntoUsar">${usando ? 'Já li: escrever com o roteiro' : 'Usar o roteiro pronto deste bloco'}</button>` : '';
   }
   $('escPronto').onclick = (e) => {
     if (!e.target.closest('#escProntoUsar')) return;
-    const r = PRONTOS.find((p) => p.bloco === bloco.tema);
+    const r = prontoDaqui();
     guardar({ pergunta: r.pergunta, roteiro: textoDoRoteiro(r) });
     mostrarTema();
     $('secPergunta').open = false;
@@ -228,7 +256,87 @@
   }
   // Ao começar a escrever, o roteiro pronto passa a ser o deste bloco.
   pergunta.oninput = () => guardar({ ...emUso(), pergunta: pergunta.value });
-  texto.oninput = () => guardar({ ...emUso(), texto: texto.value });
+  texto.oninput = () => { guardar({ ...emUso(), texto: texto.value }); agendarSalvar(); };
+  texto.onchange = () => salvarTexto();
+
+  // --- o texto dele no cofre: Notas/Tese, pela rota de seções do painel do computador -------------
+  // O navegador guarda cada letra. O cofre recebe quando ele para de digitar, sai do campo ou troca de aba.
+  const ESPERA_SALVAR = 30000;
+  const noCofre = () => Boolean(bloco.arquivo) && bloco.salvo === bloco.texto.trim();
+  const mostrarSalvo = (msg) => { $('escSalvo').textContent = msg; };
+  let relogio = null, filaDeSalvar = Promise.resolve();
+  function agendarSalvar() {
+    clearTimeout(relogio);
+    relogio = setTimeout(salvarTexto, ESPERA_SALVAR);
+    mostrarSalvo('Salvo neste navegador. Vai para o cofre quando você parar de digitar.');
+  }
+  async function painelLocal(caminho, corpo) {
+    const r = await fetch(window.PAINEL_LOCAL_URL + caminho, {
+      ...(corpo && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) }),
+      signal: AbortSignal.timeout(10000), targetAddressSpace: 'loopback',
+    });
+    const d = await r.json();
+    if (!r.ok && !d.conflito) throw new Error(d.erro || `o painel respondeu ${r.status}`);
+    return d;
+  }
+  const lerSecao = (nome) => painelLocal(`/api/secao?nome=${encodeURIComponent(nome)}`);
+  // Uma gravação por vez: a seguinte já parte da versão que a anterior deixou no disco.
+  function salvarTexto() {
+    clearTimeout(relogio);
+    return (filaDeSalvar = filaDeSalvar.then(sincronizarTexto));
+  }
+  async function sincronizarTexto() {
+    const meu = bloco;                                       // se ele começar outro parágrafo no meio, este termina sem tocar no novo
+    const aqui = () => meu.texto.trim();
+    const anotar = (mudou) => { Object.assign(meu, mudou); if (meu === bloco) guardar({}); };
+    if (!meu.arquivo && !aqui()) return;
+    try {
+      if (meu.arquivo) {
+        const d = await lerSecao(meu.arquivo);
+        if (d.versao && d.versao !== meu.versao) {           // mudou fora daqui, no Obsidian por exemplo
+          if (aqui() === meu.salvo) {
+            anotar({ texto: doArquivo(d.texto), versao: d.versao, salvo: doArquivo(d.texto) });
+            if (meu === bloco) texto.value = meu.texto;
+          } else {                                           // os dois mudaram: o daqui vai para outro arquivo e nada se perde
+            avisar(`“${meu.arquivo}” mudou fora do painel. O texto daqui vai para outro arquivo.`);
+            anotar({ arquivo: '', versao: '', salvo: '' });
+          }
+        } else if (!d.versao) {                              // ele apagou ou mudou o nome: só volta se houver texto novo
+          anotar({ versao: '' });
+          if (aqui() === meu.salvo) { mostrarSalvo(`“${meu.arquivo}” não está mais em Notas/Tese. O texto continua neste navegador.`); return; }
+        }
+      }
+      const nome = temas().find((t) => t.id === meu.tema)?.nome || 'Sem bloco';
+      for (let n = 1; !meu.arquivo; n++) {
+        const d = await lerSecao(nomeDoArquivo(nome, n));
+        if (!d.versao) anotar({ arquivo: d.nome });
+        else if (doArquivo(d.texto) === aqui()) anotar({ arquivo: d.nome, versao: d.versao, salvo: aqui() });   // já tinha ido, e a resposta se perdeu
+      }
+      const enviado = aqui();
+      if (enviado && enviado !== meu.salvo) {                // campo vazio não apaga o que já está no cofre
+        const d = await painelLocal('/api/secao', { nome: meu.arquivo, texto: paraArquivo(meu, nome), versao: meu.versao });
+        if (d.conflito) { agendarSalvar(); return; }
+        anotar({ versao: d.versao, salvo: enviado });
+      }
+      if (meu !== bloco) return;
+      if (noCofre()) mostrarSalvo(`Salvo no cofre às ${new Date().toLocaleTimeString('pt-BR', { timeStyle: 'short' })}: Notas/Tese/${meu.arquivo}.md`);
+      contarPalavras();
+    } catch (e) {
+      if (meu === bloco && !noCofre()) mostrarSalvo(`Salvo só neste navegador: não consegui gravar no cofre (${e instanceof TypeError || e.name === 'TimeoutError' ? 'o painel do computador não respondeu' : e.message}).`);
+    }
+  }
+  async function contarPalavras() {
+    try {
+      const { rascunho } = await painelLocal('/api/progresso');
+      let antes = null;
+      try { antes = JSON.parse(ler(CHAVE_PALAVRAS)); } catch (e) { /* contagem ilegível: recomeça */ }
+      const p = palavrasDeHoje(antes, new Date().toLocaleDateString('sv-SE'), rascunho.obsidian + rascunho.word);
+      gravar(CHAVE_PALAVRAS, JSON.stringify(p));
+      const hoje = p.total - p.antes;
+      $('escHoje').textContent = hoje >= META_DO_DIA ? `Hoje: ${hoje} palavras. Meta do dia cumprida.` : `Hoje: ${hoje} de ${META_DO_DIA} palavras`;
+    } catch (e) { /* painel do computador desligado: a contagem fica como está */ }
+  }
+  document.addEventListener('visibilitychange', () => { if (modo === 'escrever') salvarTexto(); });
 
   function abrirEvidencias() {
     if (modo !== 'escrever') mudarModo('escrever');
@@ -255,25 +363,34 @@
     $('secPergunta').open = false;                          // escrever com as evidências fechadas
     $('secRascunho').scrollIntoView({ block: 'start' });
     const r = await consultar(pedidoRoteiro(tema().nome, aPergunta, evidencias), 'O Tutor está montando o roteiro…', (html) => { $('escRoteiro').innerHTML = html; });
-    if (r.valeu) guardar({ pergunta: aPergunta, roteiro: r.texto });
+    if (r.valeu) { guardar({ pergunta: aPergunta, roteiro: r.texto }); mostrarTema(); }
   };
   $('escCopiar').onclick = async () => {
     if (!texto.value.trim()) { avisar('O parágrafo ainda está vazio.'); return; }
-    try { await navigator.clipboard.writeText(texto.value); avisar('Copiado. Cole em Notas/Tese, no cofre.'); }
+    try { await navigator.clipboard.writeText(texto.value); avisar('Copiado. Cole no Overleaf.'); }
     catch (e) { avisar('Não foi possível copiar automaticamente.'); }
   };
   $('escFechar').onclick = () => {
     const agora = new Date();
+    const hoje = agora.toLocaleDateString('pt-BR');
+    const r = prontoDe(bloco);
+    if (r) gravar(CHAVE_FEITOS, JSON.stringify({ ...feitos(), [r.id]: hoje }));
+    const proximo = abertos().some((p) => p.bloco === bloco.tema);
+    if (!proximo) window.pandoraFoco.fecharBloco(bloco.tema, hoje);    // o bloco fecha com o último parágrafo pronto
     guardar({ fechado: agora.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) });
-    window.pandoraFoco.fecharBloco(bloco.tema, agora.toLocaleDateString('pt-BR'));
-    avisar('Bloco fechado. Ele aparece marcado em “O que ler”.');
+    avisar(proximo ? 'Parágrafo fechado. O próximo já tem roteiro.' : 'Bloco fechado. Ele aparece marcado em “O que ler”.');
+    salvarTexto().then(mostrarSituacao);
   };
-  $('escNovo').onclick = () => {
+  $('escNovo').onclick = async () => {
     if (ocupado) { avisar(ESPERE); return; }
-    const aviso = bloco.fechado ? 'Limpar o bloco fechado? Copie antes o texto do passo 2.'
-      : `Este bloco ainda não fechou: falta ${faltaNoBloco(bloco) || 'clicar em Fechar o bloco'}. Descartar mesmo assim? Copie antes o que quiser guardar.`;
-    if (comecou() && !confirm(aviso)) return;
-    guardar(BLOCO_VAZIO);
+    await salvarTexto();
+    const guardado = noCofre() || !bloco.texto.trim();
+    const aviso = (bloco.fechado ? '' : `Este parágrafo ainda não fechou: falta ${faltaNoBloco(bloco) || 'clicar em Fechar'}. `)
+      + (guardado ? 'O texto está em Notas/Tese. Começar outro?' : 'O texto não foi para o cofre e vai ser descartado. Copie antes o que quiser guardar. Começar outro mesmo assim?');
+    if (comecou() && !(bloco.fechado && guardado) && !confirm(aviso)) return;
+    bloco = { ...BLOCO_VAZIO };
+    guardar({});
+    mostrarSalvo('');
     mostrarBloco();
     mostrarConversa();
     abrirBloco();
@@ -471,6 +588,7 @@
       if (bloco.fechado) { avisar('O bloco aberto já foi fechado. Comece outro bloco antes de levar este texto.'); return false; }
       guardar({ ...emUso(), texto: [bloco.texto.trim(), novo.trim()].filter(Boolean).join('\n\n') });
       texto.value = bloco.texto;
+      salvarTexto();
       this.abrirEscrita();
       return true;
     },
