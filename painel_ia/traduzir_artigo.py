@@ -904,6 +904,14 @@ ESC = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#"
        "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}"}
 
 
+# A fonte do texto (Latin Modern) não tem ≤, ≥, β, μ, ₂ etc.: sem isto o sinal some do PDF, calado.
+FORA_DA_FONTE = re.compile(r"[^\x00-\u024F\u02C6-\u02DD\u0300-\u036F\u2000-\u2031\u2039\u203A\u20AC\u2122]+")
+
+
+def _com_simbolos(t: str, math: bool = False) -> str:
+    return FORA_DA_FONTE.sub(lambda m: (r"\text{\simb " if math else r"{\simb ") + m[0] + "}", t)
+
+
 def _escapar_tex(t: str) -> str:
     return "".join(ESC.get(c, c) for c in t)
 
@@ -938,6 +946,7 @@ def _sanitizar_math(item: str, em_tabela: bool = False) -> str:
             return _escapar_tex(interno)
     if not _chaves_balanceadas(interno) or ("&" in interno and r"\begin{" not in interno):
         return _escapar_tex(interno)
+    interno = _com_simbolos(interno, math=True)
     if bloco and not em_tabela:
         return r"\[" + interno + r"\]"
     return "$" + interno.replace("\n", " ") + "$"
@@ -972,7 +981,7 @@ def tex_inline(t: str, pasta: Path, em_tabela: bool = False) -> str:
     s = re.sub(r"<sup>(.*?)</sup>", r"\\textsuperscript{\1}", s)
     s = re.sub(r"<sub>(.*?)</sub>", r"\\textsubscript{\1}", s)
     s = re.sub(r"<br\s*/?>", r"\\newline ", s)
-    s = re.sub(r"<[^>]+>", "", s)
+    s = _com_simbolos(re.sub(r"<[^>]+>", "", s))
 
     def volta(m):
         item = lista[int(m.group(1))] if int(m.group(1)) < len(lista) else ""
@@ -1034,12 +1043,14 @@ def md_para_tex(blocos_md: list[str], titulo: str, pasta: Path) -> str:
             itens = [r"\item " + tex_inline(re.sub(r"^\s*([-*•]|\d+[.)])\s+", "", l), pasta) for l in linhas]
             corpo.append(f"\\begin{{{env}}}\n" + "\n".join(itens) + f"\n\\end{{{env}}}")
             continue
-        corpo.append(tex_inline(" ".join(l.strip() for l in linhas), pasta))
+        # duas colunas de espaço no fim da linha são quebra no Markdown (ex.: uma referência por linha)
+        corpo += [tex_inline(" ".join(l.strip() for l in p.splitlines()), pasta) for p in re.split(r"[ ]{2,}\n", b) if p.strip()]
     pre = (r"\documentclass[11pt,a4paper]{article}" "\n"
            r"\usepackage{fontspec}" "\n"
            r"\usepackage[brazil]{babel}" "\n"
            r"\usepackage{amsmath,amssymb,graphicx,tabularx,booktabs,hyperref,microtype}" "\n"
            r"\usepackage[margin=2.5cm]{geometry}" "\n"
+           r"\newfontfamily\simb{Segoe UI Symbol}" "\n"
            r"\setlength{\parskip}{0.6em}\setlength{\parindent}{0pt}\sloppy" "\n"
            r"\begin{document}" "\n"
            r"\noindent\textit{\small Tradu\c{c}\~ao autom\'atica (GPU) com revis\~ao assistida. "
@@ -1185,7 +1196,8 @@ def aplicar_revisao(stem: str) -> int:
     for m in re.finditer(r"^### Bloco (\d+)[^\n]*\n(.*?)(?=^### Bloco \d+|^#{2,3}\s*Gloss|\Z)", txt, re.S | re.M | re.I):
         k, novo = m.group(1), re.sub(r"\n-{3,}\s*$", "", m.group(2).strip()).strip()
         if k in cache and novo:
-            cache[k].update({"t": novo, "origem": "revisado", "alertas": []})
+            # [REMOVER]: sobra da extração (rótulo solto de figura); some da tradução, o original fica na nota
+            cache[k].update({"t": "" if novo == "[REMOVER]" else novo, "origem": "revisado", "alertas": []})
             n += 1
     cache_f.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
     return n

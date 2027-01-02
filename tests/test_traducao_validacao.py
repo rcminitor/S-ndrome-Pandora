@@ -460,4 +460,24 @@ def test_prompts_proibem_traduzir_referencias(tmp_path, monkeypatch):
     assert "Referências bibliográficas NUNCA podem ser traduzidas" in rev
 
 
+def test_md_para_tex_respeita_quebra_de_linha(tmp_path):
+    tex = ta.md_para_tex(["fim da 18.  \n19. Zhu L. Um.  \n20. Tai Y. Dois."], "titulo", tmp_path)
+    assert "fim da 18.\n\n19. Zhu L. Um.\n\n20. Tai Y. Dois." in tex
 
+
+def test_revisao_remove_sobra_de_figura(tmp_path, monkeypatch):
+    monkeypatch.setattr(ta, "SAIDA", tmp_path)
+    monkeypatch.setattr(ta, "TRAB", tmp_path)
+    (tmp_path / "a").mkdir()
+    (tmp_path / "a" / "blocos.json").write_text('{"0": {"t": "igh atriu", "origem": "original"}, "1": {"t": "x", "alertas": ["y"]}}', encoding="utf-8")
+    (tmp_path / "a_REVISADO.md").write_text("### Bloco 0\n[REMOVER]\n\n### Bloco 1\ntexto certo\n", encoding="utf-8")
+    assert ta.aplicar_revisao("a") == 2
+    cache = ta.json.loads((tmp_path / "a" / "blocos.json").read_text(encoding="utf-8"))
+    assert cache["0"]["t"] == "" and cache["1"]["t"] == "texto certo"
+
+
+def test_simbolo_fora_da_fonte_vai_para_a_fonte_de_simbolos(tmp_path):
+    tex = ta.md_para_tex(["erro ≤11,6% na “bexiga” – SpO₂, fibras Aδ e $p ≤ 0,05$"], "titulo", tmp_path)
+    assert r"\newfontfamily\simb" in tex
+    assert r"erro {\simb ≤}11,6\% na “bexiga” – SpO{\simb ₂}, fibras A{\simb δ}" in tex
+    assert r"$p \text{\simb ≤} 0,05$" in tex
