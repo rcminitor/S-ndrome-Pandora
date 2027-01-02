@@ -1,6 +1,7 @@
 """Trava das reservas da GPU: um processo por vez, no Windows (msvcrt) e fora dele (fcntl). Não toca na placa."""
+import json
+import os
 import sys
-import threading
 import time
 from pathlib import Path
 from types import SimpleNamespace
@@ -50,31 +51,28 @@ def fila(tmp_path):
         yield SimpleNamespace(pasta=tmp_path, acordado=acordado, ocupada=lambda: len(list(tmp_path.glob("*.json"))))
 
 
-def test_tarefa_longa_cede_a_vez_e_volta_quando_o_tutor_termina(fila):
-    passos, entrou, dormir = [], threading.Event(), time.sleep
+def test_tarefa_longa_so_volta_depois_de_todos_os_que_esperam(fila):
+    """Em 02/01/2027, com dois pedidos ao Tutor na fila, a tradução voltou entre um e outro, e o segundo esperou 6 min."""
+    relogio, agenda = [0], {}
 
-    def tutor():
+    def sono(s):
+        relogio[0] += s
+        nome, entra = agenda.get(relogio[0], ("", False))
+        if entra:
+            (fila.pasta / nome).write_text(json.dumps({"pid": os.getpid(), "nome": "tutor", "tipo": "grande"}))
+        elif nome:
+            (fila.pasta / nome).unlink()
+
+    falso = SimpleNamespace(time=lambda: relogio[0], time_ns=time.time_ns, strftime=time.strftime, sleep=sono)
+    with patch.object(pg, "time", falso):
         with pg.reservar("tutor"):
-            passos.append("tutor entra")
-            entrou.set()
-            dormir(0.3)
-            passos.append("tutor sai")
-
-    def sono(s):          # a janela dura até o Tutor entrar; as outras esperas são curtas
-        assert entrou.wait(20) if s == pg.JANELA_S else dormir(0.01) is None
-
-    with patch.object(pg, "time", SimpleNamespace(time=time.time, time_ns=time.time_ns, strftime=time.strftime, sleep=sono)):
-        with pg.reservar("tradução"):
-            t = threading.Thread(target=tutor)
-            t.start()
-            dormir(0.2)
-            passos.append("artigo")
-            assert fila.ocupada() == 1
+            assert relogio[0] == 0                                  # o Tutor entra na hora
+        with pg.reservar("tradução", por_ultimo=True):
+            assert relogio[0] == pg.JANELA_S
+            relogio[0] = 100
+            agenda.update({102: ("a.json", True), 110: ("a.json", False), 114: ("b.json", True), 120: ("b.json", False)})
             pg.ceder()
-            passos.append("artigo volta")
-            assert fila.ocupada() == 1
-        t.join()
-    assert passos == ["artigo", "tutor entra", "tutor sai", "artigo volta"]
+            assert relogio[0] == 126 and fila.ocupada() == 1        # 8 s depois de ver o segundo na placa pela última vez
     assert fila.ocupada() == 0
 
 

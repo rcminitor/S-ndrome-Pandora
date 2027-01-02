@@ -163,13 +163,19 @@ def _motivo_recusa(tipo: str, custo: int, ativas: list[dict], modelo: str = "") 
     return None
 
 
-def _entrar(arq: Path, nome: str, tipo: str, custo: int, modelo: str, espera_s: int) -> None:
+def _entrar(arq: Path, nome: str, tipo: str, custo: int, modelo: str, por_ultimo: bool, espera_s: int) -> None:
     """Espera a vez e grava a reserva em `arq`. Levanta GpuOcupada se não der até espera_s."""
-    fim = time.time() + espera_s
+    livre_desde = time.time()
+    fim = livre_desde + espera_s
     while True:
         with _trava():
             ativas = _ativas()
-            motivo = _motivo_recusa(tipo, custo, ativas, modelo)
+            if ativas:
+                livre_desde = time.time()
+            if por_ultimo and time.time() - livre_desde < JANELA_S:
+                motivo = f"na frente: {ativas[0]['nome']}" if ativas else "esperando a fila esvaziar"
+            else:
+                motivo = _motivo_recusa(tipo, custo, ativas, modelo)
             if motivo is None:
                 arq.write_text(json.dumps({
                     "pid": os.getpid(), "nome": nome, "tipo": tipo, "custo": custo,
@@ -182,9 +188,11 @@ def _entrar(arq: Path, nome: str, tipo: str, custo: int, modelo: str, espera_s: 
 
 
 @contextlib.contextmanager
-def reservar(nome: str, classe: tuple[str, int] = GRANDE, espera_s: int | None = None, modelo: str = ""):
+def reservar(nome: str, classe: tuple[str, int] = GRANDE, espera_s: int | None = None, modelo: str = "",
+             por_ultimo: bool = False):
     """Espera a vez na GPU (até espera_s) e libera ao sair. Levanta GpuOcupada se não der.
-    `modelo`: informe quando não for o modelo padrão (com classe_do_modelo)."""
+    `modelo`: informe quando não for o modelo padrão (com classe_do_modelo).
+    `por_ultimo`: tarefa longa; só entra com a placa livre por JANELA_S seguidos, depois de todos os que esperam."""
     tipo, custo = classe
     if custo > ORCAMENTO_MB:      # nunca vai caber: avisa já, em vez de esperar 10 minutos
         raise GpuOcupada(f"'{modelo or nome}' precisa de cerca de {custo} MB e o orçamento da placa é "
@@ -197,7 +205,7 @@ def reservar(nome: str, classe: tuple[str, int] = GRANDE, espera_s: int | None =
     if espera_s is None:
         espera_s = 600 if tipo == "grande" else 120
     arq = DIR / f"{os.getpid()}_{threading.get_ident()}_{time.time_ns()}.json"
-    vez = (arq, nome, tipo, custo, modelo)
+    vez = (arq, nome, tipo, custo, modelo, por_ultimo)
     _entrar(*vez, espera_s)
     _local.classe, _local.vez = tipo, vez
     try:
@@ -209,12 +217,11 @@ def reservar(nome: str, classe: tuple[str, int] = GRANDE, espera_s: int | None =
 
 
 def ceder(espera_s: int = 3600) -> None:
-    """No meio de uma tarefa longa: solta a placa por alguns segundos, para quem está na fila (o Tutor) entrar,
+    """No meio de uma tarefa longa (por_ultimo): solta a placa, deixa passar todos os que estão na fila (o Tutor)
     e espera a vez de volta. Fora de uma reserva não faz nada."""
     vez = getattr(_local, "vez", None)
     if vez:
         vez[0].unlink(missing_ok=True)
-        time.sleep(JANELA_S)
         _entrar(*vez, espera_s)
 
 

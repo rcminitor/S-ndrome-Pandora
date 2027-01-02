@@ -40,7 +40,7 @@ import gpu_segura as gpu
 from idioma import tem_chines
 import recortes
 import ociosidade
-from porteiro_gpu import GRANDE, JANELA_S, GpuOcupada, acordado, ceder, reservar, sozinho
+from porteiro_gpu import GRANDE, GpuOcupada, acordado, ceder, reservar, sozinho
 
 # ───────────────────────── motor (Ollama) ─────────────────────────
 MODELO = os.environ.get("PANDORA_TRAD_MODEL", "qwen3:14b")
@@ -1246,14 +1246,14 @@ def pausar(minutos: float) -> None:
     """Intervalo entre artigos, sem segurar a placa: quem está na fila (o Tutor) entra."""
     if minutos > 0:
         print(f"    pausa de {minutos:g} min para a placa descansar...", flush=True)
-    time.sleep(max(minutos * 60, JANELA_S))
+        time.sleep(minutos * 60)
 
 
 @contextlib.contextmanager
-def vez_na_placa(esfriar_min: float, espera_s: int = 3600):
+def vez_na_placa(esfriar_min: float):
     """A placa para um artigo. Começa com ela fria (espera até esfriar_min) e sai sem modelo carregado.
     Em 13/12/2026 a placa caiu no 8º artigo seguido de um lote sem pausa."""
-    with reservar("tradução de artigo (Marker + Ollama)", GRANDE, espera_s=espera_s):
+    with reservar("tradução de artigo (Marker + Ollama)", GRANDE, espera_s=3600, por_ultimo=True):
         fim = time.time() + esfriar_min * 60
         while time.time() < fim and gpu.ler()[1] > TEMP_RETOMAR_C:
             time.sleep(15)
@@ -1357,12 +1357,11 @@ def traduzir_lote(args) -> int:
             print("FASE 1: extração com o Marker (o Ollama fica descarregado).", flush=True)
             for i, pdf in enumerate(lote, 1):
                 pausa = min(args.pausa, 0.5) if i > 1 else 0  # o Marker já sai da placa ao terminar; pausa curta
-                if i > 1:
-                    pausar(pausa)
+                pausar(pausa)
                 if not pode():
                     print(f"Passou de {args.ate}: paro aqui; o resto fica para a próxima rodada.", flush=True)
                     break
-                with vez_na_placa(pausa, 3600 if i > 1 else 600):
+                with vez_na_placa(pausa):
                     print(f"[{i}/{len(lote)}] {pdf.name}", flush=True)
                     try:
                         msg = preparar(pdf, est)

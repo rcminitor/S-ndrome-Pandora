@@ -534,7 +534,7 @@ def rodar_lote(tmp_path, monkeypatch, *args, **trocas):
     programa = tmp_path / "programa.exe"
     programa.touch()
     for alvo, nome, valor in [
-        (pg, "DIR", tmp_path), (pg, "_TRAVA", tmp_path / ".trava"), (pg, "_manter_acordado", lambda ligar: passos.append(("acordado", ligar))),
+        (pg, "DIR", tmp_path), (pg, "JANELA_S", 0), (pg, "_TRAVA", tmp_path / ".trava"), (pg, "_manter_acordado", lambda ligar: passos.append(("acordado", ligar))),
         (pg, "_grande_carregado", lambda modelo="": True), (pg.gs, "verificar_memoria", lambda: None), (pg.gs, "ler", lambda: (0, 40)),
         (ta.gpu, "esperar_vram_livre", lambda: None), (ta.requests, "get", lambda *a, **k: mock.Mock()),
         (ta, "MARKER", programa), (ta, "TECTONIC", programa), (ta, "SAIDA", tmp_path / "saida"),
