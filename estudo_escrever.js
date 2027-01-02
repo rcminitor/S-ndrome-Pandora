@@ -243,7 +243,8 @@
     guardar({ pergunta: r.pergunta, roteiro: textoDoRoteiro(r) });
     mostrarTema();
     $('secPergunta').open = false;
-    window.pandoraTutor.abrirEscrita();
+    $('secRascunho').open = true;
+    $('secRascunho').scrollIntoView({ block: 'start' });
     texto.focus({ preventScroll: true });
   };
   $('escBloco').innerHTML = '<option value="">Escolha o bloco</option>' + temas().map((t) => `<option value="${esc(t.id)}">${esc(t.nome)}</option>`).join('');
@@ -508,7 +509,6 @@
             r.valeu = Boolean(r.texto) && !ev.dados.recusado;
             r.evidencias = ev.dados.evidencias_usadas || [];
             const ligado = ligarPaginas(r.texto, r.evidencias);
-            r.semLinks = ligado.replace(/\[([^\]]+)\]\(https?:[^)]*\)/g, '$1');      // no passo 2 ele escreve com tudo fechado
             pintar(avisosHtml(ev.dados.avisos) + formatar(ligado));
           } else if (ev.nome === 'error') { fim = true; falhou(ev.dados.detail || 'O Tutor falhou no meio da resposta.'); }
         }
@@ -539,14 +539,7 @@
     if (modo === daqui) $('tutorResponder').hidden = !conversa.sessao;
   }
 
-  // Rascunho livre correndo (estudo_travei.js): primeiro escrever, depois corrigir.
-  function revisaoTravada() {
-    const minutos = modo === 'escrever' && Math.ceil((window.pandoraRascunhoLivre?.faltam() || 0) / 60000);
-    if (minutos) avisar(`Rascunho livre: a revisão abre em ${minutos} min. Continue escrevendo.`);
-    return Boolean(minutos);
-  }
   $('tutorPedir').onclick = () => {
-    if (revisaoTravada()) return;
     const corpo = pedido(modo, window.pandoraFoco?.artigo(), $('ajComentEstudo')?.value || '', bloco);
     if (!corpo) { avisar(modo === 'escrever' ? 'Escreva o parágrafo no passo 2 primeiro.' : 'Escolha um artigo primeiro.'); return; }
     perguntar(corpo);
@@ -563,7 +556,7 @@
   $('tutorResponder').onsubmit = (e) => {
     e.preventDefault();
     const c = conversas[modo], resposta = $('tutorResposta').value.trim();
-    if (!c || !resposta || ocupado || revisaoTravada()) return;
+    if (!c || !resposta || ocupado) return;
     // No modo Escrever vai o texto de agora: ele pode ter corrigido depois da primeira devolutiva.
     const corpo = modo === 'escrever' ? pedido(modo, null, '', bloco) : c.pedido;
     if (!corpo) { avisar('Escreva o parágrafo no passo 2 primeiro.'); return; }
@@ -577,42 +570,6 @@
       if (!ocupado) return consultar(corpo, espera, pintar);
       avisar(ESPERE);
       return null;
-    },
-    pergunta: () => emUso().pergunta,
-    evidencias: evidenciasDoBloco,
-    // Sem roteiro ainda, o de três frases vale como o do bloco. Devolve se ficou com ele.
-    adotarRoteiro(perguntaDele, roteiro) {
-      if (bloco.roteiro || bloco.fechado) return false;
-      guardar({ pergunta: bloco.pergunta || perguntaDele, roteiro });
-      mostrarBloco();
-      return true;
-    },
-    // O bloco em que ele já começou a trabalhar; vazio se ainda não começou nenhum.
-    blocoComecado: () => (comecou() ? bloco.tema : ''),
-    // As fontes do filtro entram no bloco escolhido como evidências a conferir. O passo 1 só muda para esse bloco
-    // se não houver outro parágrafo começado. Devolve quantas são novas e se o bloco é o que está aberto.
-    guardarFontes(perguntaDele, fontes, idDoBloco) {
-      if (!bloco.texto && !bloco.roteiro && !bloco.fechado && ['', perguntaDele].includes(bloco.pergunta.trim())) {
-        guardar({ tema: idDoBloco, pergunta: perguntaDele });
-        mostrarBloco();
-      }
-      const novas = window.pandoraEscrita.acrescentar(fontes, idDoBloco, temas().find((t) => t.id === idDoBloco).nome);
-      return { novas, aberto: bloco.tema === idDoBloco };
-    },
-    abrirEvidencias,
-    // O rascunho livre entra no fim do parágrafo dele, sem apagar nada. Devolve se entrou.
-    receberTexto(novo) {
-      if (bloco.fechado) { avisar('O bloco aberto já foi fechado. Comece outro bloco antes de levar este texto.'); return false; }
-      guardar({ ...emUso(), texto: [bloco.texto.trim(), novo.trim()].filter(Boolean).join('\n\n') });
-      texto.value = bloco.texto;
-      salvarTexto();
-      this.abrirEscrita();
-      return true;
-    },
-    abrirEscrita() {
-      if (modo !== 'escrever') mudarModo('escrever');
-      $('secRascunho').open = true;
-      $('secRascunho').scrollIntoView({ block: 'start' });
     },
   };
 

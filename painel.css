@@ -1721,6 +1721,11 @@
   font-size: 0.86rem;
 }
 .ef-acao { font-size: 1.05rem; color: var(--blue-primary); }
+.ef-sobre { flex-basis: 100%; min-width: 0; overflow-wrap: anywhere; }
+.ef-sobre p { margin: 0 0 8px; }
+.es-opcoes { border: 0; margin: 0 0 8px; padding: 0; }
+.es-opcoes legend { font-weight: 600; padding: 0 0 6px; }
+.es-opcoes label { display: block; padding: 6px 0; cursor: pointer; }
 .pn-btn[hidden] { display: none; }
 #escPronto { margin-bottom: 14px; }
 .es-passo ol { margin: 0 0 12px; padding-left: 1.6em; list-style: decimal; }

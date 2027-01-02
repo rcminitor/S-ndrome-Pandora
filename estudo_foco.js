@@ -61,10 +61,10 @@
     if (artigo.grupo === 'B') return t.length ? `Ler só os trechos: p. ${t.slice(0, 12).join(', ')}${t.length > 12 ? '…' : ''}` : 'Ler só os trechos';
     if (artigo.grupo === 'C') return 'Só consultar quando for escrever sobre o tema';
     if (artigo.grupo === 'D') return 'Fora do foco: por último';
-    // Fora do guia, a recomendação da IA ou, sem ela, a relevância que ela deu (1 alta, 2 média, 3 baixa), como em valeLer.
+    // Fora do guia, a recomendação da IA ou, sem ela, a relevância que ela deu (1 alta, 2 média, 3 baixa).
     if (artigo.vale === 'inteiro') return `Ler inteiro${artigo.paginas ? ` (${artigo.paginas} páginas)` : ''}`;
-    if (artigo.vale === 'partes') return 'Ler só partes: a IA diz quais em “Não sei se vale ler”';
-    if (artigo.relev === 3) return 'Só consultar quando for escrever sobre o tema';
+    if (artigo.vale === 'partes') return 'Ler só partes';
+    if (artigo.vale === 'agora não' || artigo.relev === 3) return 'Só consultar quando for escrever sobre o tema';
     if (artigo.relev < 3) return `Ler só partes${(artigo.destinos || []).includes('A3') ? ': comece pelo método' : ''}`;
     return 'Ainda sem grupo no guia';
   }
@@ -78,26 +78,14 @@
       .filter((b) => b.itens.length);
   }
 
-  // SOS "Não sei se vale ler": vale o grupo do guia; sem grupo, a recomendação da IA (vale_ler) ou a relevância que ela deu.
-  // `ia` é o item da leitura comentada; null = a IA ainda não tem o que dizer.
-  function valeLer(artigo, ia) {
-    const relevancia = (ia && ia.relevancia) || '';
-    if (!artigo.grupo && !relevancia) return null;
-    const motivo = [artigo.grupo && `Grupo ${artigo.grupo} do seu guia de leitura.`,
-      relevancia && `Relevância ${relevancia} para a tese, na leitura da IA.`].filter(Boolean).join(' ');
-    const dica = (!artigo.grupo && ia.vale_ler) || {};
-    const inteiro = `Vale ler inteiro${artigo.paginas ? ` (${artigo.paginas} páginas)` : ''}.`;
-    if (dica.decisao) {
-      const decisao = { inteiro: inteiro.replace(/\.$/, ';'), partes: 'Vale ler só partes:', 'agora não': 'Não agora: consulte quando for escrever sobre o tema;' }[dica.decisao];
-      return { decisao, trechos: dica.trechos || '', paginas: [], motivo };
-    }
-    if (artigo.grupo === 'A') return { decisao: inteiro, paginas: [], motivo };
-    if (artigo.grupo ? artigo.grupo === 'B' : relevancia !== 'baixa') {
-      const usos = ((ia && ia.onde_usar) || []).flatMap((u) => u.paginas_pdf || []);
-      const paginas = artigo.trechos.length ? artigo.trechos : [...new Set(usos)].sort((x, y) => x - y);
-      return { decisao: 'Vale ler só partes:', paginas: paginas.slice(0, 12), motivo };
-    }
-    return { decisao: artigo.grupo === 'D' ? 'Não agora: está fora do foco da tese.' : 'Não agora: consulte quando for escrever sobre o tema.', paginas: [], motivo };
+  // Onde ler, quando a linha de cima ainda não disse: a dica da IA ou as páginas que ela ligou à tese.
+  // `ia` é o item da leitura comentada. O grupo do guia vale mais que ela.
+  function ondeLer(artigo, ia) {
+    if (!ia || !ia.relevancia || !['', 'B'].includes(artigo.grupo) || artigo.trechos.length) return '';
+    if (!artigo.grupo && ia.vale_ler) return ia.vale_ler.trechos || '';
+    if (!artigo.grupo && ia.relevancia === 'baixa') return '';
+    const paginas = [...new Set((ia.onde_usar || []).flatMap((u) => u.paginas_pdf || []))].sort((x, y) => x - y);
+    return paginas.length ? `p. ${paginas.slice(0, 12).join(', ')}` : '';
   }
   // --- fim das regras ---------------------------------------------------------------------------
 
@@ -183,6 +171,20 @@
     ? `<div class="pn-actions pn-wrap ef-recem" data-recem><small>Saiu da leitura: ${esc(nome(recem))}</small>${campoMarca(marcaDe(recem))}</div>`
     : '');
 
+  // Antes de ler: por que vale a pena, para que serve na tese e um resumo.
+  const DESTINO = { Q: 'Qualificação', A1: 'Artigo 1', A2: 'Artigo 2', A3: 'Artigo 3' };
+  function sobre(a, m) {
+    const ia = IA.get(a.codigo);
+    const onde = ondeLer(a, ia);
+    const uso = ia && (ia.onde_usar || [])[0];              // o principal; os outros estão em "O que a IA achou"
+    return `<div class="ef-sobre">
+        ${onde ? `<p><strong>Onde ler:</strong> ${esc(onde)}</p>` : ''}
+        <p><strong>Por que ler:</strong> ${esc(porQue(a, m))}${ia && ia.relevancia ? ` Relevância ${esc(ia.relevancia)} para a tese, na leitura da IA.` : ''}</p>
+        ${uso ? `<p><strong>Para que serve na sua tese:</strong> ${esc(uso.para_que)} (${esc(DESTINO[uso.destino] || uso.destino)}, ${esc(uso.secao)})</p>` : ''}
+        <p>${ia && ia.impressao ? `<strong>Resumo da IA:</strong> ${esc(ia.impressao)}` : 'A IA ainda não leu este artigo. Leia o resumo, o objetivo e a conclusão antes de decidir.'}</p>
+      </div>`;
+  }
+
   function desenhar() {
     if (!atual) {
       barra.innerHTML = '<div class="ef-texto"><strong>Você já leu a fila toda.</strong></div>' + linhaRecem();
@@ -199,8 +201,6 @@
         <span class="ef-rotulo">1. Decidir · ${escolhida ? 'você está estudando' : 'leia agora'} · ${lugar}</span>
         <strong class="ef-acao">${esc(acao(atual))}</strong>
         <strong>${esc(nome(atual))}</strong>
-        <small>${esc(porQue(atual, m))}</small>
-        ${IA.has(atual.codigo) ? '' : '<small>A IA ainda não leu este artigo.</small>'}
         ${proxima ? `<small>Leitura concluída. Próxima: ${esc(nome(proxima))}</small>` : ''}
       </div>
       <div class="pn-actions pn-wrap">
@@ -209,7 +209,7 @@
           : '<button type="button" class="pn-btn pn-btn-primary pn-btn-sm" data-foco="pdf">Abrir o PDF</button>'}
         ${campoMarca(m)}
         <button type="button" class="pn-btn pn-btn-sm" data-foco="trocar">Escolher outro</button>
-      </div>${linhaRecem()}`;
+      </div>${sobre(atual, m)}${linhaRecem()}`;
   }
 
   window.pandoraFoco = {
@@ -218,7 +218,6 @@
     achar,
     ordem: (destino) => ordenar(ARTIGOS, marcaDe, destino),
     acao,
-    valeLer,
     porBloco: (lista) => porBloco(lista, BLOCOS),
     blocos: () => BLOCOS,
     blocoDe: (a) => (a && BLOCOS.find((b) => b.codigos.includes(a.codigo))) || null,

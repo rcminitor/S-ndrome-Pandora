@@ -29,8 +29,13 @@ def _ficha_leve(ficha: dict) -> dict:
 
 
 def _comentada_leve(item: dict) -> dict:
+    # A barra do topo do Estudo (estudo_foco.js) mostra o resumo e o primeiro uso, sem o exemplo; dos outros, só as páginas.
+    usos = item.get("onde_usar") or []
+    primeiro = [{k: v for k, v in u.items() if k != "exemplo"} for u in usos[:1]]
+    outras = sorted({p for u in usos[1:] for p in u.get("paginas_pdf") or []})
     return {"codigo": item["codigo"], "relevancia": item.get("relevancia"),
             "vale_ler": item.get("vale_ler"), "paginas_pdf": item.get("paginas_pdf"),
+            "impressao": item.get("impressao"), "onde_usar": primeiro + ([{"paginas_pdf": outras}] if outras else []),
             "pontos": sum(1 for p in item.get("pontos_principais") or [] if p.get("pagina_pdf"))}
 
 

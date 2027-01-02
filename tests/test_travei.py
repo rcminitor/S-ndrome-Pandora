@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Botão "Travei" da aba Estudo: uma ação por trava, com a IA ou o Tutor respondendo, sem escrever por ele."""
+"""“Li e travei”, na aba Estudo: depois do PDF, pergunta o que travou e explica só aquilo, sem escrever por ele."""
 import re
 import shutil
 import subprocess
@@ -15,21 +15,16 @@ import tutor_prompt  # noqa: E402
 import tutor_sessoes  # noqa: E402
 
 
-def test_travei_fica_na_aba_estudo_com_uma_acao_por_trava():
+def test_travei_vem_depois_do_pdf_e_pergunta_o_que_travou():
     html = (RAIZ / "index.html").read_text(encoding="utf-8")
     ini = html.index('id="secTravei"')
-    assert html.index('id="tab-agentes"') < ini < html.index('id="ajudanteConteudo"')
-    bloco = html[ini:html.index('id="ajudanteConteudo"')]
-    itens = bloco.split('<details name="travei" class="es-trava">')[1:]
-    assert len(itens) == 8
-    for item in itens[1:]:                                       # "vale ler" responde sozinho; o resto tem botão
-        assert "<button" in item, item[:80]
-    assert set(re.findall(r'<form data-trava="(\w+)">', bloco)) == set(tutor_prompt.MODOS_TRAVEI)
-    assert all(i in bloco for i in ('id="livreTexto"', 'id="livreComecar"', 'id="livreLevar"', 'id="livreParar"'))
+    assert html.index('id="ajudanteConteudo"') < ini < html.index('id="ajudanteNotas"')        # depois de ler, antes de explicar
+    bloco = html[ini:html.index('id="ajudanteNotas"')]
+    assert all(f'id="{i}"' in bloco for i in ("traveiOpcoes", "traveiCampos", "traveiSaida", "traveiPdf", "naoGuardeiConteudo", "naoGuardeiResposta"))
     assert html.index('src="estudo_escrever.js') < html.index('src="estudo_travei.js')
-    assert '<summary>Não sei se vale ler</summary><div id="valeLerConteudo"></div>' in bloco   # leitura_comentada.js
-    assert 'id="naoGuardeiConteudo"' in bloco and 'id="naoGuardeiResposta"' in bloco
-    assert "diga a ideia central em uma frase" not in bloco       # a pergunta solta que não ajudava
+    # O que não é dúvida de leitura saiu (pedido do Romulo, 02/01/2027); "vale ler" virou informação da barra do topo.
+    for resto in ("Não sei se vale ler", "Abri fontes demais", "Página em branco", "Não sei a ordem", "Corrijo em vez de escrever", "Acho que falta ler mais"):
+        assert resto not in html, resto
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="Node não instalado")
@@ -67,26 +62,19 @@ def test_li_e_nao_guardei_questiona_cada_artigo_com_o_que_a_ia_anotou():
 def test_pedido_de_cada_trava_ao_tutor():
     js = (RAIZ / "estudo_travei.js").read_text(encoding="utf-8")
     escrever = (RAIZ / "estudo_escrever.js").read_text(encoding="utf-8")
-    regras = (js[js.index("  const PEDIDOS = {"):js.index("  // --- fim das regras")]
+    regras = (js[js.index("  const TRAVAS = {"):js.index("  // --- fim das regras")]
               + escrever[escrever.index("  function ligarPaginas"):escrever.index("  // SOS \"Li e não guardei\"")])
     roteiro = "const assert = require('node:assert/strict');\n" + regras + r"""
-    const ctx = { artigo: { titulo: 'Adrenais', ano: 2003 }, leitura: null, lidas: ['50'], evidencias: [] };
-    assert.equal(pedidoTrava('explicar', ' ', ctx), null);                  // sem trecho e sem leitura da IA
-    const artigo = pedidoTrava('explicar', '', { ...ctx, leitura: { impressao: 'I.', pontos_principais: [{ ponto: 'P.', pagina_pdf: 2 }] } });
-    assert.ok(artigo.rascunho.includes('“Adrenais” (2003)') && artigo.rascunho.includes('- P. (p. 2 do PDF)'));
-    assert.ok(pedidoTrava('explicar', 'We rewrite the loss.', ctx).rascunho.endsWith('Trecho difícil:\nWe rewrite the loss.'));
-    assert.deepEqual(pedidoTrava('fontes', ' P? ', ctx), { modo: 'fontes', rascunho: 'P?', lidas: ['50'], auto_evidencias: true });
-    const tres = pedidoTrava('topicos', 'Ideia', { ...ctx, evidencias: ['Evidência · 51\nPágina: p. 3'] });
-    assert.ok(!tres.auto_evidencias && tres.rascunho.includes('p. 3'));     // só as evidências dele
-    assert.deepEqual(pedidoTrava('topicos', 'Ideia', ctx), { modo: 'topicos', rascunho: 'Ideia', lidas: ['50'], auto_evidencias: true });
-    assert.equal(pedidoTrava('ordem', 'um só', ctx), null);
-    assert.equal(pedidoTrava('ordem', '- b\n\n2) a\n3 gatos', ctx).rascunho, 'T1. b\nT2. a\nT3. 3 gatos');
-    assert.deepEqual([relogio(300000), relogio(61500), relogio(900)], ['5:00', '1:02', '0:01']);
+    const artigo = { titulo: 'Adrenais', ano: 2003 }, leitura = { impressao: 'I.', pontos_principais: [{ ponto: 'P.', pagina_pdf: 2 }] };
+    assert.equal(pedidoTrava('metodo', ' ', 'algo', artigo, null), null);    // sem trecho e sem leitura da IA
+    const p = pedidoTrava('numeros', ' OR 3,2 ', '', artigo, leitura);
+    assert.deepEqual([p.modo, p.resposta_aluno], ['explicar', undefined]);
+    for (const parte of ['“Adrenais” (2003)', 'a estatística', 'Trecho em que ele travou:\nOR 3,2', '- P. (p. 2 do PDF)']) assert.ok(p.rascunho.includes(parte), parte);
+    const q = pedidoTrava('palavra', 'CIF', ' É uma doença. ', artigo, leitura);      // o que ele entendeu vai para o Tutor conferir
+    assert.deepEqual([q.historico_tutor, q.resposta_aluno], ['O que você entendeu até aí?', 'É uma doença.']);
+    assert.ok(!pedidoTrava('conclusao', '', '', artigo, leitura).rascunho.includes('Trecho em que'));
+    for (const [id, t] of Object.entries(TRAVAS)) assert.ok(id === 'guardar' || (t.pergunta.includes('?') && t.pede), id);
     const ev = [{ arquivo: 'a (1).pdf', pagina: 3, codigo: '51', url_pdf: 'http://127.0.0.1:8765/pdf?id=a%20(1).pdf#page=3' }];
-    const resposta = '1. **Fique com estas**\n- [a (1).pdf | p. 3] → mede o sono → já lida\n- [x.pdf | p. 9] → outra\n\n2. **Pode fechar**\n- [a (1).pdf | p. 3] → não';
-    assert.deepEqual(fontesEscolhidas(resposta, [{ ...ev[0], titulo_artigo: 'T' }]), [{ codigo: '51', titulo: 'T', pagina: 3, motivo: 'mede o sono' }]);
-    const de = { a: { id: 'b1' }, b: { id: 'b2' }, c: { id: 'b2' } };
-    assert.deepEqual(['a b c', 'a b', 'z', ''].map((l) => blocoDasFontes(l.split(' ').map((codigo) => ({ codigo })), (c) => de[c])), ['b2', 'b1', '', '']);
     const gpu = (...nomes) => ({ tarefas: nomes.map((nome) => ({ nome, tipo: nome === 'reranker' ? 'pequeno' : 'grande', inicio: '22:19:55' })) });
     assert.match(avisoDaFila(gpu('reranker', 'tradução de artigo (Marker + Ollama)')), /ocupada com outra tarefa: tradução de artigo, desde 22:19\./);
     assert.deepEqual([gpu('pré-banca (stream)'), gpu('reranker'), gpu(), undefined].map(avisoDaFila), ['', '', '', '']);      // a vez é do Tutor
@@ -110,11 +98,11 @@ def test_fonte_do_filtro_so_vai_para_o_cofre_depois_de_conferida():
     global.localStorage = guarda;
     global.fetch = async (u, o) => { envios.push(JSON.parse(o.body).codigo); return { ok: true, json: async () => ({ ok: true, versao: 'v', nota: 'n' }) }; };
     require('./caderno_escrita.js');
-    const caderno = window.pandoraEscrita, fontes = [{ codigo: '51', titulo: 'T', pagina: 3, motivo: 'mede o sono' }];
-    assert.deepEqual([caderno.acrescentar(fontes, 'b1', 'Bloco'), caderno.acrescentar(fontes, 'b1', 'Bloco')], [1, 0]);      // o segundo clique não repete
+    const caderno = window.pandoraEscrita, chave = 'pandora.escrita.1.a';
+    const r = { id: 'a', tipo: 'evidencia', codigo: '51', titulo: 'T', tema: 'b1', secao: 'Bloco', local: 'p. 3 do PDF', destino: 'Artigo 3',
+      afirmacao: 'NÃO CONFIRMADO. O Tutor indicou esta página: mede o sono', limite: 'NÃO CONFIRMADO', manuscrito: '', cofreSalvo: false, erroCofre: '' };
+    guarda[chave] = JSON.stringify(r);                                       // registro antigo, já no navegador dele
     (async () => {
-      const [chave] = Object.keys(guarda), r = JSON.parse(guarda[chave]);
-      assert.ok(r.afirmacao.startsWith('NÃO CONFIRMADO') && r.limite === 'NÃO CONFIRMADO' && r.local === 'p. 3 do PDF');
       await ouvintes.online();
       assert.deepEqual([envios, caderno.comEvidencias('ficha', '51')], [[], 'ficha']);
       guarda[chave] = JSON.stringify({ ...r, afirmacao: 'O que ele leu na página.' });
@@ -142,6 +130,16 @@ def test_modos_do_travei_usam_regras_curtas_e_nao_escrevem():
     assert not tutor_prompt.pede_escrita(avisos)
     for modo in tutor_prompt.MODOS_TRAVEI:
         assert tutor_prompt.pede_escrita(tutor_prompt.montar_prompt_pre_banca("Escreva o parágrafo.", modo=modo)[2]), modo
+
+
+def test_tutor_confere_o_que_ele_entendeu_antes_de_explicar():
+    montar = lambda **k: tutor_prompt.montar_prompt_pre_banca("RR = 3,2", modo="explicar", **k)[1]
+    sem, com = montar(), montar(historico_tutor="O que você entendeu até aí?", resposta_aluno="É a porcentagem de doentes.")
+    assert tutor_prompt.FORMATO_EXPLICAR in sem and tutor_prompt.FORMATO_CONFERIR not in sem
+    assert tutor_prompt.FORMATO_CONFERIR in com and tutor_prompt.FORMATO_EXPLICAR not in com
+    assert "É a porcentagem de doentes." in com and "Corrija também o português" not in com      # aqui a dúvida é o artigo, não a escrita
+    formato = tutor_prompt.FORMATO_CONFERIR                     # compara antes de concluir: com o veredito na frente, o modelo errava
+    assert formato.index("- Você disse:") < formato.index("- O texto diz:") < formato.index("- Conclusão:")
 
 
 def test_conferencia_da_trava_acusa_pagina_de_fora_e_topico_esquecido():

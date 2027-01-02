@@ -70,9 +70,17 @@ class SitePublicado(unittest.TestCase):
         completo = extrair_js((RAIZ / "dados_leitura_comentada.js").read_text(encoding="utf-8"),
                               "DADOS_LEITURA_COMENTADA")
         conta = lambda i: len([p for p in i["pontos_principais"] if p.get("pagina_pdf")])  # noqa: E731
+
+        def usos(i):                                       # a barra do topo do Estudo: o primeiro uso, sem o exemplo, e as páginas dos outros
+            todos = i.get("onde_usar") or []
+            outras = sorted({p for u in todos[1:] for p in u.get("paginas_pdf") or []})
+            primeiro = [{k: v for k, v in u.items() if k != "exemplo"} for u in todos[:1]]
+            return primeiro + ([{"paginas_pdf": outras}] if outras else [])
+
         self.assertEqual(self.leve("DADOS_LEITURA_COMENTADA")["itens"],
                          [{"codigo": i["codigo"], "relevancia": i.get("relevancia"), "vale_ler": i.get("vale_ler"),
-                           "paginas_pdf": i.get("paginas_pdf"), "pontos": conta(i)} for i in completo["itens"]])
+                           "paginas_pdf": i.get("paginas_pdf"), "pontos": conta(i),
+                           "impressao": i.get("impressao"), "onde_usar": usos(i)} for i in completo["itens"]])
 
     def test_versao_vem_do_conteudo_e_o_texto_completo_existe(self):
         refs = locais(self.html) + [self.leve(v)["textos"] for v in ("DADOS_FICHAMENTOS", "DADOS_LEITURA_COMENTADA")]

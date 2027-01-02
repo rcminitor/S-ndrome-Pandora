@@ -20,6 +20,7 @@
   }
   const pendentes = new Map();
   // Fonte que o Tutor indicou e ele ainda não conferiu no PDF: não vai para o cofre nem para o fichamento.
+  // O painel não cria mais registros assim; a regra protege os que já estão no navegador dele.
   const MARCA = 'NÃO CONFIRMADO';
   const aConferir = r => r.tipo === 'evidencia' && r.afirmacao.startsWith(MARCA);
   function estadoCofre(r) {
@@ -245,20 +246,6 @@
   window.pandoraEscrita = { montar, visiveis: alvo => filtrados(alvo).map(texto),
     // Só as fontes do bloco de estudo escolhido; lista vazia mostra todas.
     limitar(alvo, codigos, tema = '') { Object.assign(alvo.dataset, { codigos: codigos.join(','), tema }); mostrar(alvo); },
-    // Fontes escolhidas pelo filtro do Tutor ({ codigo, titulo, pagina, motivo }), uma vez cada. Devolve quantas entraram.
-    acrescentar(fontes, tema, secao) {
-      const ja = new Set(registros().filter(r => r.tema === tema).map(r => r.codigo + r.local));
-      const novas = fontes.map(f => ({ ...f, local: `p. ${f.pagina} do PDF` })).filter(f => !ja.has(f.codigo + f.local));
-      try {
-        for (const { codigo, titulo, local, motivo } of novas) {
-          const id = crypto.randomUUID();
-          localStorage.setItem(prefixo + id, JSON.stringify({ id, tipo: 'evidencia', codigo, titulo, tema, secao, local,
-            afirmacao: `${MARCA}. O Tutor indicou esta página: ${motivo}`, limite: MARCA, destino: 'Artigo 3', manuscrito: '', cofreSalvo: false, erroCofre: '' }));
-        }
-      } catch { alert('O navegador recusou a gravação. Confira a lista de evidências.'); }
-      atualizar();
-      return novas.length;
-    },
     comEvidencias(md, codigo) {
     const itens = registros().filter(r => r.codigo === String(codigo) && r.tipo === 'evidencia' && !aConferir(r));
     return itens.length ? md + '\n\n## Evidências para a escrita\n\n' + itens.map(texto).join('\n\n') + '\n' : md;

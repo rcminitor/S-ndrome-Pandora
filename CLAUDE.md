@@ -74,7 +74,7 @@ Nunca misture: commits do painel ficam em `C:\Users\rcmin\Projetos\S-ndrome-Pand
 | `app.js` | Aba Acervo (inventário, drawer, filtros) |
 | `perguntas.js` | Perguntas automáticas do Estudo: copiadas dos fichamentos, só o que cita página e sem interpretação; nada é gerado por IA; o "Sei / Não sei" fica só no navegador |
 | `estudo_foco.js` | Leitura ativa da aba Estudo: escolha única, ordem sugerida e barra do topo. As telas leem `pandoraFoco.artigo()` e escutam `pandora:foco` |
-| `estudo_travei.js` | Botão "Travei" da aba Estudo: cinco pedidos ao Tutor (explicar, fontes, tópicos, ordem, base) e o rascunho livre de 5 min, sem IA. Nenhum escreve texto dele; o servidor confere a resposta em `tutor_prompt.conferir_trava`. As fontes do filtro entram nas evidências do bloco como NÃO CONFIRMADO e só vão para o cofre depois que ele escreve a afirmação (`caderno_escrita.js`) |
+| `estudo_travei.js` | "Li e travei" da aba Estudo, só no modo Ler e depois do PDF (pedido do Romulo, 02/01/2027): pergunta o que travou, o trecho e o que ele já entendeu; o Tutor confere o que ele entendeu (`FORMATO_CONFERIR`, em `tutor_prompt.py`) e explica só aquilo. Não recriar as opções antigas (fontes demais, página em branco, ordem, falta ler mais). "Vale ler", o porquê e o resumo ficam na barra do topo (`estudo_foco.js`). Nenhum escreve texto dele |
 | `painel.css` | Estilo global |
 | `dados_inventario.js` | Registros do acervo, exportados do cofre (195 em 26/12/2026) |
 | `dados_pdfs.js` | Lista de PDFs disponíveis (exportados do cofre) |

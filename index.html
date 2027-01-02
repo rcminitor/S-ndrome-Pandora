@@ -14,7 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500;1,8..60,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="styles.css?v=20261226c">
-  <link rel="stylesheet" href="painel.css?v=20270102a">
+  <link rel="stylesheet" href="painel.css?v=20270102t">
   <link rel="stylesheet" href="tema.css?v=20261226c">
 </head>
 <body>
@@ -570,89 +570,39 @@
       </div></div>
       <!-- Leitura atual: o que fazer agora — estudo_foco.js -->
       <div id="estudoFoco" class="content-card ef-barra es-so-ler" role="region" aria-label="Leitura atual"></div>
-      <!-- Destrave: uma ação por trava. As duas primeiras em leitura_comentada.js; as outras, com o Tutor, em estudo_travei.js -->
-      <details id="secTravei" class="content-card es-passo">
-        <summary>🆘 Travei</summary>
-        <p class="pn-muted">Onde travou? Escolha uma opção e faça só esse passo.</p>
-        <details name="travei" class="es-trava"><summary>Não sei se vale ler</summary><div id="valeLerConteudo"></div></details>
-        <details name="travei" class="es-trava"><summary>Li e não guardei</summary>
-          <div id="naoGuardeiConteudo"></div>
-          <form id="naoGuardeiForm" hidden>
-            <label class="es-campo">Minha resposta
-              <textarea class="pn-input" id="naoGuardeiResposta" rows="4" required></textarea>
-            </label>
-            <button type="submit" class="pn-btn pn-btn-primary">Questionar minha resposta</button>
-          </form>
-        </details>
-        <details name="travei" class="es-trava"><summary>O texto está difícil</summary>
-          <form data-trava="explicar">
-            <p class="pn-muted">Cole só o pedaço difícil. Em branco, o Tutor explica a ideia do artigo aberto.</p>
-            <label class="es-campo">Trecho difícil
-              <textarea class="pn-input" name="texto" rows="5" maxlength="6000"></textarea>
-            </label>
-            <button type="submit" class="pn-btn pn-btn-primary">Explicar em linguagem simples</button>
-            <div class="es-tutor fi-texto" aria-live="polite"></div>
-          </form>
-        </details>
-        <details name="travei" class="es-trava"><summary>Abri fontes demais</summary>
-          <form data-trava="fontes">
-            <p class="pn-muted">O Tutor procura no acervo e deixa no máximo cinco. Dá preferência ao que você já leu e à Lista Ouro.</p>
-            <label class="es-campo">Qual é a pergunta do seu parágrafo?
-              <input type="text" class="pn-input" name="texto" maxlength="300" required>
-            </label>
-            <button type="submit" class="pn-btn pn-btn-primary">Filtrar para até 5 fontes</button>
-            <div class="es-tutor fi-texto" aria-live="polite"></div>
-          </form>
-        </details>
-        <details name="travei" class="es-trava"><summary>Página em branco</summary>
-          <form data-trava="topicos">
-            <p class="pn-muted">O Tutor diz o assunto de cada frase e a prova. Quem escreve as frases é você.</p>
-            <label class="es-campo">Qual é a pergunta ou a ideia do parágrafo?
-              <input type="text" class="pn-input" name="texto" maxlength="300" required>
-            </label>
-            <button type="submit" class="pn-btn pn-btn-primary">Gerar roteiro de 3 frases-tópico</button>
-            <div class="es-tutor fi-texto" aria-live="polite"></div>
-          </form>
-        </details>
-        <details name="travei" class="es-trava"><summary>Não sei a ordem</summary>
-          <form data-trava="ordem">
-            <p class="pn-muted">Jogue as ideias como vierem, uma por linha. O Tutor ordena e explica por quê.</p>
-            <label class="es-campo">Meus tópicos soltos
-              <textarea class="pn-input" name="texto" rows="6" maxlength="3000" required></textarea>
-            </label>
-            <button type="submit" class="pn-btn pn-btn-primary">Ordenar argumento</button>
-            <div class="es-tutor fi-texto" aria-live="polite"></div>
-          </form>
-        </details>
-        <details name="travei" class="es-trava"><summary>Corrijo em vez de escrever</summary>
-          <p class="pn-muted">Cinco minutos só para despejar o texto. Não volte para corrigir: a revisão do Tutor fica travada até o tempo acabar.</p>
-          <label class="es-campo" id="livreCampo" hidden>Rascunho bruto
-            <textarea class="pn-input" id="livreTexto" rows="10" spellcheck="false"></textarea>
-          </label>
-          <p id="livreTempo" role="timer"></p>
-          <div class="pn-actions pn-wrap">
-            <button type="button" class="pn-btn pn-btn-primary" id="livreComecar">Modo rascunho livre (5 min)</button>
-            <button type="button" class="pn-btn pn-btn-primary" id="livreLevar" hidden>Levar para o meu parágrafo</button>
-            <button type="button" class="pn-btn" id="livreParar" hidden>Parar antes</button>
-          </div>
-        </details>
-        <details name="travei" class="es-trava"><summary>Acho que falta ler mais</summary>
-          <form data-trava="base">
-            <p class="pn-muted">O Tutor confere, no que você já leu, se dá para escrever agora ou se falta uma fonte.</p>
-            <label class="es-campo">Qual afirmação você quer fazer?
-              <input type="text" class="pn-input" name="texto" maxlength="300" required>
-            </label>
-            <button type="submit" class="pn-btn pn-btn-primary">Checar se já tenho base</button>
-            <div class="es-tutor fi-texto" aria-live="polite"></div>
-          </form>
-        </details>
-      </details>
       <!-- MODO LER -->
       <!-- Passos 2 (o PDF) e 3 (explicar), e a lista "O que ler" — ajudante_tutor.js -->
       <div class="es-so-ler">
         <div id="estudoAjudante">
           <div id="ajudanteConteudo"></div>
         </div>
+        <!-- Depois de ler: pergunta o que travou e ajuda só nisso. Tutor em estudo_travei.js; "Li tudo e não guardei" em leitura_comentada.js -->
+        <details id="secTravei" class="content-card es-passo">
+          <summary>🆘 Li e travei</summary>
+          <p><button type="button" class="pn-btn pn-btn-sm" id="traveiPdf">Abrir o PDF em outra janela</button></p>
+          <form id="traveiForm">
+            <fieldset class="es-opcoes" id="traveiOpcoes"><legend>O que travou?</legend></fieldset>
+            <div id="traveiCampos" hidden>
+              <label class="es-campo"><span id="traveiPergunta"></span>
+                <textarea class="pn-input" name="trecho" rows="4" maxlength="3000"></textarea>
+              </label>
+              <label class="es-campo">O que você entendeu até aí?
+                <textarea class="pn-input" name="entendi" rows="3" maxlength="1500"></textarea>
+              </label>
+              <button type="submit" class="pn-btn pn-btn-primary">Me ajude a destravar</button>
+              <div class="es-tutor fi-texto" id="traveiSaida" aria-live="polite"></div>
+            </div>
+          </form>
+          <div id="traveiGuardar" hidden>
+            <div id="naoGuardeiConteudo"></div>
+            <form id="naoGuardeiForm" hidden>
+              <label class="es-campo">Minha resposta
+                <textarea class="pn-input" id="naoGuardeiResposta" rows="4" required></textarea>
+              </label>
+              <button type="submit" class="pn-btn pn-btn-primary">Questionar minha resposta</button>
+            </form>
+          </div>
+        </details>
         <div id="estudoNotas"><div id="ajudanteNotas"></div></div>
         <!-- Passo 4: só depois de ler, a IA; e a evidência que vai para a escrita -->
         <details id="secConferir" class="content-card es-passo">
@@ -1193,9 +1143,9 @@
   <script src="app.js?v=20261226e"></script>
   <script src="painel.js?v=20270102a"></script>
   <script src="estadoarte.js?v=20261213a"></script>
-  <script src="estudo_foco.js?v=20270101d" defer></script>
+  <script src="estudo_foco.js?v=20270102t" defer></script>
   <script src="marcas.js?v=20261227f" defer></script>
-  <script src="caderno_escrita.js?v=20270101c" defer></script>
+  <script src="caderno_escrita.js?v=20270102t" defer></script>
   <script src="fichamentos.js?v=20261227b" defer></script>
   <script src="dados_releituras.js?v=20261231a"></script>
   <script src="dados_blocos.js?v=20270101c"></script>
@@ -1203,10 +1153,10 @@
   <script src="estudo_agentes.js?v=20270101a" defer></script>
   <script src="perguntas.js?v=20261227f" defer></script>
   <script src="ajudante_tutor.js?v=20270101c" defer></script>
-  <script src="estudo_escrever.js?v=20270102c" defer></script>
-  <script src="estudo_travei.js?v=20270101c" defer></script>
+  <script src="estudo_escrever.js?v=20270102t" defer></script>
+  <script src="estudo_travei.js?v=20270102t" defer></script>
   <script src="dados_leitura_comentada.js?v=77b7cfab04"></script>
-  <script src="leitura_comentada.js?v=20270101b" defer></script>
+  <script src="leitura_comentada.js?v=20270102t" defer></script>
   <script src="dados_traducoes.js?v=20261231a"></script>
   <script src="dados_originais.js?v=20261231a"></script>
 </body>

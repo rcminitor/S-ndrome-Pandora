@@ -14,7 +14,7 @@
   // --- regras (sem tela, testadas em tests/test_travei.py) --------------------------------------
   const DESTINO_ROTULO = { Q: 'Qualificação', A1: 'Artigo 1', A2: 'Artigo 2', A3: 'Artigo 3' };
 
-  // SOS "Li e não guardei": três perguntas que põem o artigo à prova (a prova, o limite e o uso na tese).
+  // "Li e travei", opção "Li tudo e não guardei": três perguntas que põem o artigo à prova (a prova, o limite e o uso na tese).
   // O trecho entre aspas é o que a IA anotou ao ler o PDF; aqui nada é acrescentado ao que ela anotou.
   function questionar(item) {
     const curto = (textos) => textos.find((t) => t.length <= 280) || textos[0];      // frase longa também não se guarda
@@ -41,10 +41,9 @@
   // --- fim das regras ---------------------------------------------------------------------------
 
   const box = document.getElementById('comentadaConteudo');
-  const vale = document.getElementById('valeLerConteudo');       // SOS "Não sei se vale ler"
-  const guardar = document.getElementById('naoGuardeiConteudo'); // SOS "Li e não guardei"
-  if (!box || !vale || !guardar) return;
-  const TELAS = [box, vale, guardar];
+  const guardar = document.getElementById('naoGuardeiConteudo'); // "Li e travei", opção "Li tudo e não guardei"
+  if (!box || !guardar) return;
+  const TELAS = [box, guardar];
 
   const GUIA = (window.DADOS_LEITURA && Array.isArray(window.DADOS_LEITURA.pdfs)) ? window.DADOS_LEITURA.pdfs : [];
   let DADOS, ITENS, SECOES, TOTAL;
@@ -111,19 +110,6 @@
       </div>`;
   }
 
-  // A IA diz se vale ler, para quê e onde; quem decide e marca o que leu é ele.
-  function cartaoVale(artigo, item) {
-    const r = artigo && window.pandoraFoco.valeLer(artigo, item);
-    if (!r) return '<p>A IA ainda não leu este artigo. Leia o resumo, o objetivo e a conclusão antes de decidir.</p>';
-    const usos = ((item && item.onde_usar) || []).map((u) => uso(item, u)).join('');
-    const quem = [artigo.autor, artigo.ano].filter(Boolean).join(', ');
-    return `
-      <p class="pn-muted">Sugestão da IA para “${esc(artigo.titulo)}”${quem ? ` (${esc(quem)})` : ''}. Quem decide é você.</p>
-      <p><strong>${esc(r.decisao)}</strong> ${r.trechos ? `${esc(r.trechos)}.` : ''} ${r.paginas.map((p) => pagBtn(artigo, p)).join(' ')}</p>
-      ${usos ? `<h4 class="lc-sub">Para que serve na sua tese</h4><ul class="lc-lista">${usos}</ul>` : ''}
-      ${item ? `<details class="es-sub" ${usos ? '' : 'open'}><summary>Por quê</summary><p>${esc(r.motivo)}</p><p>${esc(item.impressao)}</p></details>` : `<p class="pn-muted">${esc(r.motivo)}</p>`}`;
-  }
-
   // A IA responde com a ideia do artigo e depois questiona; a resposta dele vai ao Tutor, que contesta.
   const form = document.getElementById('naoGuardeiForm'), resposta = document.getElementById('naoGuardeiResposta');
   const respostas = {};                                          // por artigo: trocar de leitura não mistura nem apaga
@@ -150,7 +136,6 @@
   function render() {
     const ativa = leituraAtiva();
     const item = ativa && ITENS.find((i) => String(i.codigo) === ativa.codigo);
-    vale.innerHTML = cartaoVale(ativa, item);
     mostrarGuardar(ativa, item);
     box.innerHTML = item
       ? `<p class="pn-muted">Feito pela IA, para preparar a sua leitura. Antes de citar, confira no PDF.</p>${cartao(item)}`
