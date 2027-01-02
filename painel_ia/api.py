@@ -816,7 +816,9 @@ def _conferir_resposta(prep: dict, prompt_usuario: str, resposta: str, avisos: l
         resposta, achados = tutor_prompt.conferir_trava(prep["modo"], resposta, prompt_usuario)
         avisos.extend(achados)
     if prep["modo"] == "revisao":
+        resposta, reescritas = tutor_prompt.conferir_revisao(resposta, prep["rascunho"])
         resposta, retiradas = tutor_prompt.tirar_frases_prontas(resposta, f"{prep['rascunho']}\n{prep['resposta_aluno']}", prompt)
+        retiradas += reescritas
         if retiradas:
             avisos.append(f"Retirei {retiradas} frase(s) pronta(s) que o modelo sugeriu: quem escreve é você.")
     return resposta

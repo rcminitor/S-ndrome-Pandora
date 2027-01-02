@@ -61,6 +61,11 @@ AVISOS_FIXOS: list[tuple[str, str]] = [
     (r"\b(o|a|os|as) mesm[oa]s? (é|foi|são|foram|tem|têm|apresenta|apresentou|apresentam|possui|possuem)\b",
      "Vício de tese: \"o mesmo\" usado como pronome; troque por \"ele\", \"ela\" ou pelo nome."),
 ]
+# "A doença e causada pelo estresse": a frase abre sem verbo nenhum antes do "e". Só aviso, porque "O gato doente
+# e tratado por alguém melhorou" também existe.
+RE_E_SEM_ACENTO = re.compile(r"(?:^|(?<=[.!?]\s))([A-ZÀ-Ý][^.,;:!?()\n]{2,70}?)\s(e\s+[a-zà-ÿ]+[ai]d[oa]s?\s+(?:por|pel[oa]s?))\b", re.M)
+RE_VERBO_ANTES = re.compile(r"\b(é|são|foi|foram|era|eram|está|estão|tem|têm|ser|sendo|fica|ficam|parece|pode|podem)\b|[a-z](ou|aram|eram|iram)\b", re.I)
+REGRA_E_SEM_ACENTO = "Acentuação: confira este \"e\". Se for o verbo ser, leva acento (\"é\"); sem acento, ele só junta palavras."
 
 
 @dataclass
@@ -142,6 +147,9 @@ def correcoes_fixas(texto: str) -> list[Correcao]:
         for m in re.finditer(padrao, texto, re.IGNORECASE):
             if _livre(m.start(), m.end(), spans):
                 achadas.append(Correcao(m.start(), m.end(), m.group(0), None, regra))
+    for m in RE_E_SEM_ACENTO.finditer(texto):
+        if not RE_VERBO_ANTES.search(m.group(1)) and _livre(m.start(2), m.end(2), spans):
+            achadas.append(Correcao(m.start(2), m.end(2), m.group(2), None, REGRA_E_SEM_ACENTO))
     return _sem_sobreposicao(achadas)
 
 

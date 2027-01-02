@@ -143,6 +143,39 @@ class TestTutorPrompt(unittest.TestCase):
             self.assertIn(fica, limpa)
         self.assertEqual(tp.tirar_frases_prontas("Pedido recusado.", texto, texto), ("Pedido recusado.", 0))
 
+    def test_revisao_sem_troca_igual_nem_cobranca_do_que_ja_saiu(self):
+        resposta = ('1. **Português**  \n- "vive" → "vivem" — concordância.\n- "cura" → "cura" — forma correta.\n\n'
+                    '2. **O que já está no bom caminho**\n- Claro.\n\n3. **O que falta**\n- Nada.\n\n'
+                    '4. **Integridade e uso de IA**  \n- Item 2: "diversos autores" sem citação.\n- Item 4: "sempre" sem fonte.\n\n'
+                    '5. **Orientações para melhorar**\n- "cura" → "cura" fica.\n')
+        limpa, _ = tp.conferir_revisao(resposta, "O gato sempre vive em casa.")
+        self.assertIn('"vive" → "vivem"', limpa)
+        self.assertNotIn("forma correta", limpa)
+        self.assertNotIn("diversos autores", limpa)
+        self.assertIn('"sempre" sem fonte', limpa)
+        self.assertIn('"cura" → "cura" fica', limpa)                # só mexe nas seções 1 e 4
+        so_iguais = resposta.replace('"vive" → "vivem" — concordância.', '"Nenhum erro encontrado."')
+        limpa, _ = tp.conferir_revisao(so_iguais, "Outro texto.")
+        self.assertIn("1. **Português**\nNenhum erro encontrado.\n\n2. **", limpa)
+        self.assertIn("4. **Integridade e uso de IA**\nNada a apontar.\n\n5. **", limpa)
+        self.assertEqual(tp.conferir_revisao("Pedido recusado.", "x"), ("Pedido recusado.", 0))
+
+    def test_frase_reescrita_nao_passa_como_portugues(self):
+        modelo = '1. **Português**\n- "{}" → "{}" — regra.\n\n2. **O que já está no bom caminho**\n- Claro.\n'
+        original = "Um estudo comprovou que o enriquecimento cura a cistite em todos os gatos."
+        for nova in ("Um estudo associou que o enriquecimento reduz a cistite em muitos gatos.",
+                     "Um estudo comprovou que o enriquecimento cura a cistite em gatos.",
+                     "Um estudo não comprovou que o enriquecimento cura a cistite em todos os gatos."):
+            limpa, n = tp.conferir_revisao(modelo.format(original, nova), original)
+            self.assertEqual(n, 1, nova)
+            self.assertNotIn(nova, limpa)
+            self.assertIn(tp.NENHUM_ERRO, limpa)
+        for de, para in (("que vive dentro de casa sempre adoece mais", "que vivem dentro de casa sempre adoecem mais"),
+                         ("os gatos assistiram o filme e gostaram muito", "os gatos assistiram ao filme e gostaram muito"),
+                         ("a analise estatistica dos gatos esta pronta hoje", "a análise estatística dos gatos está pronta hoje"),
+                         ("a nível de", "em nível de")):
+            self.assertEqual(tp.conferir_revisao(modelo.format(de, para), de), (modelo.format(de, para), 0))
+
     def test_acento_nao_e_concordancia(self):
         sistema, _, _ = tp.montar_prompt_pre_banca("Texto.")
         self.assertIn("é acentuação, não concordância", sistema)

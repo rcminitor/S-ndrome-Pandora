@@ -127,6 +127,13 @@ class RevisaoPortugues(unittest.TestCase):
         self.assertIn(("Nao", "Não"), trocas)
         self.assertLessEqual(r["caracteres_depois"], r["caracteres_antes"])
 
+    def test_e_no_lugar_do_verbo_ser_so_avisa(self):
+        achados = rp.correcoes_fixas("A Síndrome de Pandora e causada pelo estresse.")
+        self.assertEqual([(c.original, c.correcao) for c in achados], [("e causada pelo", None)])
+        for certo in ("A doença é crônica e causada pelo estresse.", "O estresse aumentou e foi causado por barulho.",
+                      "A Síndrome de Pandora é causada pelo estresse."):
+            self.assertEqual(rp.correcoes_fixas(certo), [], certo)
+
     def test_citacao_entre_aspas_e_bloco_de_citacao_nao_mudam(self):
         texto = 'Ele escreveu "nao houveram casos" na nota.\n> [!quote] p. 3\n> Nao houveram casos.\n'
         r = rp.revisar(texto)
@@ -205,6 +212,14 @@ class ChecagensTexto(unittest.TestCase):
         self.assertEqual(res["SILVA"], "no_acervo")
         self.assertEqual(res["SOUZA"], "referencia_pendente")
         self.assertEqual(res["COSTA"], "fora_do_acervo")
+
+    def test_citacao_com_tres_autores_e_a_do_primeiro(self):
+        for texto, autor in (("Buffington, Westropp e Chew (2014) propuseram.", "Buffington"),
+                             ("Para Stella, Croney e Buffington (2013, p. 2), sim.", "Stella"),
+                             ("No Brasil, Lima e Souza (2026) viram.", "Lima"),
+                             ("Assim, Lima e Souza (2026) viram.", "Lima"),
+                             ("Em gatos, Lima (2026) viu.", "Lima")):
+            self.assertEqual([c["autor"] for c in ct.citacoes_do_texto(texto)], [autor], texto)
 
     def test_citacao_direta_conferida_no_pdf(self):
         def paginas(_fonte):

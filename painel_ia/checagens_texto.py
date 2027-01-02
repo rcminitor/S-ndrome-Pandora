@@ -130,6 +130,11 @@ RE_CITACAO_TEXTO = re.compile(
     r"(?:,\s*pp?\.\s*([\d–\-, ]+))?\)"
     r"|\b([A-ZÀ-Ý][a-zà-ÿ'\-]+)(?:\s+(?:et\s+al\.?|e\s+[A-ZÀ-Ý][a-zà-ÿ'\-]+))?\s+\((\d{4}[a-z]?)(?:,\s*pp?\.\s*([\d–\-, ]+))?\)"
 )
+# "Buffington, Westropp e Chew (2014)": os nomes que vêm antes do que RE_CITACAO_TEXTO pega. Exige o "e" no fim da
+# lista. Em "No Brasil, Lima e Souza (2026)" e "Assim, Lima e Souza (2026)", o que vem antes não é autor.
+RE_AUTORES_ANTES = re.compile(r"(?<!\bNo )(?<!\bNa )(?<!\bEm )(?<!\bNos )(?<!\bNas )\b(?!(?:Assim|Hoje|Porém|Contudo|Entretanto|Portanto|"
+                              r"Depois|Antes|Recentemente|Também|Já|Aqui|Além|Por|Ainda|Atualmente|Posteriormente)\b)"
+                              r"([A-ZÀ-Ý][A-Za-zÀ-ÿ'\-]+),\s+(?:[A-ZÀ-Ý][A-Za-zÀ-ÿ'\-]+,\s+)*$")
 RE_OUTRA_CITACAO = re.compile(r"#\s*[SNM]?\d+\b|\[\d+(?:[,–-]\s*\d+)*\]|\bapud\b|\(pp?\.\s*\d", re.IGNORECASE)
 MARCAS_FORTES = (
     "todos", "todas", "sempre", "nunca", "jamais", "nenhum", "nenhuma", "comprova", "comprovam",
@@ -236,6 +241,8 @@ def citacoes_do_texto(texto: str) -> list[dict]:
             autor = (m.group(1) or m.group(4) or "").strip()
             ano = m.group(2) or m.group(5) or ""
             pag = m.group(3) or m.group(6) or ""
+            antes = RE_AUTORES_ANTES.search(f[:m.start()]) if m.group(4) and re.search(r"\se\s", m.group(0)) else None
+            autor = antes.group(1) if antes else autor
             saida.append({"linha": n, "frase": f, "autor": autor.split(";")[0].split()[0] if autor else "",
                           "ano": ano[:4], "paginas": cf.expandir_paginas(pag) if pag else []})
     return saida

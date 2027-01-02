@@ -21,7 +21,9 @@ from __future__ import annotations
 import re
 import sys
 import threading
+import unicodedata
 from datetime import datetime
+from difflib import SequenceMatcher
 from pathlib import Path
 
 NUM_CTX = 12288               # o mesmo de fichar_rascunho.py; cabe no orçamento GRANDE do porteiro
@@ -644,6 +646,48 @@ def _sem_linhas(resposta: str, secao: int, sai) -> tuple[str, int]:
     linhas = resposta[ini.start():fim.start()].split("\n")
     ficam = [x for x in linhas if not sai(x)]
     return resposta[:ini.start()] + "\n".join(ficam) + resposta[fim.start():], len(linhas) - len(ficam)
+
+
+RE_TROCA = re.compile(r"[\"“]([^\"“”]+)[\"”]\s*(?:→|->)\s*[\"“]([^\"“”]+)[\"”]")
+NENHUM_ERRO = "Nenhum erro encontrado."
+
+
+def _reescreve(original: str, nova: str) -> bool:
+    """Correção de português mexe na forma das palavras (vive → vivem). Numa frase, palavra que entra ou sai é reescrita."""
+    de, para = ([p for p in _palavras("".join(c for c in unicodedata.normalize("NFD", t) if not unicodedata.combining(c)))
+                 if len(p) > 3 or p in ("nao", "nem", "sem")] for t in (original, nova))
+    if max(len(_palavras(original)), len(_palavras(nova))) < MIN_PALAVRAS_FRASE:
+        return False
+
+    def sobra(a: list[str], b: list[str]) -> bool:
+        return any(all(SequenceMatcher(None, x, y).ratio() < 0.7 for y in b) for x in a)
+    return sobra(de, para) or sobra(para, de)
+
+
+def conferir_revisao(resposta: str, rascunho: str) -> tuple[str, int]:
+    """(resposta, reescritas retiradas). Na seção 1, sai a troca igual ao original e a frase reescrita como se fosse
+    português; na 4, a expressão que não está no texto dele (ou que já saiu na versão nova)."""
+    resposta, reescritas = _sem_linhas(resposta, 1, lambda x: (m := RE_TROCA.search(x)) and _reescreve(m[1], m[2]))
+    resposta, iguais = _sem_linhas(resposta, 1, lambda x: (m := RE_TROCA.search(x)) and m[1].strip() == m[2].strip())
+    if iguais or reescritas:
+        resposta, _ = _sem_linhas(resposta, 1, lambda x: NENHUM_ERRO in x and not x.lstrip().startswith("1."))
+        resposta = _se_vazia(resposta, 1, NENHUM_ERRO)
+    dele = " ".join(_palavras(rascunho))
+
+    def nao_esta_no_texto(linha: str) -> bool:
+        trechos = [" ".join(_palavras(a or b)) for a, b in RE_ENTRE_ASPAS.findall(linha)]
+        return bool(trechos) and not any(t in dele for t in trechos)
+    resposta, fora = _sem_linhas(resposta, 4, nao_esta_no_texto)
+    return (_se_vazia(resposta, 4, "Nada a apontar.") if fora else resposta), reescritas
+
+
+def _se_vazia(resposta: str, secao: int, frase: str) -> str:
+    """Seção que ficou só com o título ganha a frase combinada no formato."""
+    ini, fim = (re.search(rf"^\s*{n}\.\s*\*\*", resposta, re.M) for n in (secao, secao + 1))
+    titulo, _, corpo = resposta[ini.start():fim.start()].strip().partition("\n")
+    if corpo.strip() or not titulo.rstrip(" :").endswith("**"):
+        return resposta
+    return f"{resposta[:ini.start()].rstrip()}\n\n{titulo.rstrip()}\n{frase}\n\n{resposta[fim.start():].lstrip()}".lstrip()
 
 
 def conferir_trava(modo: str, resposta: str, prompt: str) -> tuple[str, list[str]]:
