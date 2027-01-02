@@ -608,8 +608,15 @@ def estado():
         "cofre": {**COFRE_ST, "ativo": COFRE_OBJ.ativo},
         "backup": BACKUP.status(),
         "falhas": falhas.listar(),
+        "parada": diario.PARADA,
         "resumo": {"email": RESUMO.email_configurado, **{k: v for k, v in RESUMO._status().items() if k != "nota"}},
     })
+
+
+@app.post("/api/parada-vista")
+def parada_vista():
+    diario.PARADA.clear()
+    return jsonify({"ok": True})
 
 
 @app.get("/pdf")

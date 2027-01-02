@@ -351,6 +351,10 @@ function avisoAtualizacao(st) {
   return (partes.length && !st.enviando ? ` <span>⚠ Computador desatualizado: ${partes.join(' e ')}.${botao}</span>` : '')
     + (st.religar ? ' <span>Chegou uma versão nova do painel local: ela vale na próxima vez que você o abrir.</span>' : '');
 }
+// O painel parou e ninguém pediu: ele fica sabendo ao abrir, e o aviso some quando disser que viu.
+function avisoParada(p) {
+  return p && p.quando ? `<div class="falhas" role="status">⚠ O painel ${p.travou ? 'travou' : 'parou sozinho'} por volta de ${dataBR(p.quando)} e já voltou. Confira se o último texto que você escreveu foi salvo. <button class="btn" id="bParada" type="button">Entendi</button></div>` : '';
+}
 async function sincronizarSite(e) {
   e.target.disabled = true;
   await api('/api/publicar', {});
@@ -380,6 +384,11 @@ async function carregar() {
   if (rs.ultimo_erro) fs.push({ tarefa: 'E-mail do resumo semanal', quando: rs.quando_erro, erro: rs.ultimo_erro });
   if (fs.length) $('#aviso').insertAdjacentHTML('beforeend', `<details class="falhas"><summary>⚠ ${fs.length} tarefa(s) do painel com falha</summary><ul>${
     fs.map((f) => `<li><b>${esc(f.tarefa)}</b> (${dataBR(f.quando)}): ${esc(f.erro)}</li>`).join('')}</ul></details>`);
+  $('#aviso').insertAdjacentHTML('beforeend', avisoParada(estado.parada));
+  if ($('#bParada')) $('#bParada').onclick = async () => {
+    $('#bParada').disabled = true;
+    try { await api('/api/parada-vista', {}); } finally { await carregar(); }
+  };
   if ($('#bBackup')) $('#bBackup').onclick = async () => {
     $('#bBackup').disabled = true;
     try { await api('/api/backup', {}); } finally { await carregar(); }
