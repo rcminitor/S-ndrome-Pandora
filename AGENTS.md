@@ -19,6 +19,14 @@ Este repositório é o **site de acompanhamento da tese** do Romulo (UFC). Respo
 
 ---
 
+## Decisões do Romulo: um lugar só
+
+Antes de agir ou perguntar, leia "Decisões registradas" em
+`C:\Users\rcmin\OneDrive - IFCE\Síndrome de Pandora\00_Memoria_IA\estado_projetos.md`.
+Vale a entrada mais recente, acima de memória, plano, painel e deste arquivo, menos a proteção dos
+serviços, logo abaixo. Decisão nova entra lá no mesmo turno; não a copie para cá.
+Para abrir o dia, ditar ou fechar o dia, siga `.claude/skills/dia-de-escrita/SKILL.md` do cofre.
+
 ## Regras permanentes de proteção dos serviços
 
 1. Nunca desligue, interrompa ou reinicie servidores sem autorização prévia e explícita do Romulo.
