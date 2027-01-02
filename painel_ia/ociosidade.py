@@ -19,10 +19,8 @@ def minutos_sem_entrada() -> float:
     return ms / 60000
 
 
-def esperar(minimo: float, passou, ao_esperar=lambda: None, ocioso=minutos_sem_entrada,
-            dormir=time.sleep, passo: float = 30) -> bool:
-    """Espera até haver `minimo` min sem entrada. False se `passou()` (fim da janela) vier antes.
-    `ao_esperar` roda uma vez quando ele está no computador (descarregar o modelo da placa)."""
+def esperar(minimo: float, passou, ocioso=minutos_sem_entrada, dormir=time.sleep, passo: float = 30) -> bool:
+    """Espera até haver `minimo` min sem entrada. False se `passou()` (fim da janela) vier antes."""
     if minimo <= 0:
         return True
     avisou = False
@@ -32,7 +30,6 @@ def esperar(minimo: float, passou, ao_esperar=lambda: None, ocioso=minutos_sem_e
         if ocioso() >= minimo:
             return True
         if not avisou:
-            ao_esperar()
             print(f"    Romulo no computador; espero {minimo:g} min sem uso para continuar...", flush=True)
             avisou = True
         dormir(passo)
