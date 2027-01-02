@@ -19,7 +19,11 @@
     return Object.keys(localStorage).filter(k => k.startsWith(prefixo)).map(k => JSON.parse(localStorage.getItem(k))).sort((a,b) => (destinos.indexOf(a.destino) - destinos.indexOf(b.destino)) || a.id.localeCompare(b.id));
   }
   const pendentes = new Map();
+  // Fonte que o Tutor indicou e ele ainda não conferiu no PDF: não vai para o cofre nem para o fichamento.
+  const MARCA = 'NÃO CONFIRMADO';
+  const aConferir = r => r.tipo === 'evidencia' && r.afirmacao.startsWith(MARCA);
   function estadoCofre(r) {
+    if (aConferir(r)) return 'A conferir: veja a página no PDF e troque a afirmação pelas suas palavras. Só depois ela vai para o cofre.';
     if (r.cofreSalvo) return 'Salvo no cofre · ' + r.notaCofre;
     return r.erroCofre || 'Salvo no navegador · aguardando o cofre';
   }
@@ -34,7 +38,7 @@
       const bruto = localStorage.getItem(chave);
       if (!bruto) return;
       const r = JSON.parse(bruto);
-      if (r.cofreSalvo || r.tipo !== 'evidencia') return;
+      if (r.cofreSalvo || r.tipo !== 'evidencia' || aConferir(r)) return;
       let resultado;
       let erro = '';
       try {
@@ -181,7 +185,7 @@
     const termo = alvo.querySelector('[name=termo]')?.value.trim().toLocaleLowerCase() || '';
     const vencidas = alvo.querySelector('[name=vencidas]')?.checked;
     const soEvidencias = alvo.hasAttribute('data-so-evidencias');
-    return registros().filter(r => (!soEvidencias || r.tipo === 'evidencia') && (!vencidas || (r.tipo === 'ensaio' && r.revisar <= dataLocal(new Date()))) && (!codigo || r.codigo === codigo) && (!doBloco || doBloco.includes(r.codigo)) && (!destino || r.destino === destino) &&
+    return registros().filter(r => (!soEvidencias || r.tipo === 'evidencia') && (!vencidas || (r.tipo === 'ensaio' && r.revisar <= dataLocal(new Date()))) && (!codigo || r.codigo === codigo) && (!doBloco || doBloco.includes(r.codigo) || r.tema === alvo.dataset.tema) && (!destino || r.destino === destino) &&
       (!termo || [r.manuscrito,r.secao].some(v => v?.toLocaleLowerCase().includes(termo))));
   }
   function mostrar(alvo) {
@@ -220,12 +224,14 @@
         enviarAgora.className = 'pn-btn';
         enviarAgora.textContent = 'Sincronizar com o cofre';
         enviarAgora.onclick = () => sincronizar(r.id);
-        d.append(estado,enviarAgora);
+        d.append(estado);
+        if (!aConferir(r)) d.append(enviarAgora);
         const fonte = soEvidencias && !codigo && window.pandoraFoco?.achar(r.codigo);
         if (fonte) {
           const pdf = enviarAgora.cloneNode(false);
+          const pagina = /^p\. (\d+) do PDF$/.exec(r.local);
           pdf.textContent = 'Abrir o PDF ↗';
-          pdf.onclick = async () => window.open(await window.painelLocalLigado() ? window.cofreUrl(fonte.arquivo) : window.linkPublicoDoPdf(fonte.arquivo).url, '_blank', 'noopener');
+          pdf.onclick = async () => window.open(await window.painelLocalLigado() ? window.cofreUrl(fonte.arquivo) + (pagina ? '#page=' + pagina[1] : '') : window.linkPublicoDoPdf(fonte.arquivo).url, '_blank', 'noopener');
           d.append(pdf);
         }
       }
@@ -238,8 +244,23 @@
   window.addEventListener('storage', e => { if (!e.key || e.key.startsWith(prefixo)) atualizar(); });
   window.pandoraEscrita = { montar, visiveis: alvo => filtrados(alvo).map(texto),
     // Só as fontes do bloco de estudo escolhido; lista vazia mostra todas.
-    limitar(alvo, codigos) { alvo.dataset.codigos = codigos.join(','); mostrar(alvo); }, comEvidencias(md, codigo) {
-    const itens = registros().filter(r => r.codigo === String(codigo) && r.tipo === 'evidencia');
+    limitar(alvo, codigos, tema = '') { Object.assign(alvo.dataset, { codigos: codigos.join(','), tema }); mostrar(alvo); },
+    // Fontes escolhidas pelo filtro do Tutor ({ codigo, titulo, pagina, motivo }), uma vez cada. Devolve quantas entraram.
+    acrescentar(fontes, tema, secao) {
+      const ja = new Set(registros().filter(r => r.tema === tema).map(r => r.codigo + r.local));
+      const novas = fontes.map(f => ({ ...f, local: `p. ${f.pagina} do PDF` })).filter(f => !ja.has(f.codigo + f.local));
+      try {
+        for (const { codigo, titulo, local, motivo } of novas) {
+          const id = crypto.randomUUID();
+          localStorage.setItem(prefixo + id, JSON.stringify({ id, tipo: 'evidencia', codigo, titulo, tema, secao, local,
+            afirmacao: `${MARCA}. O Tutor indicou esta página: ${motivo}`, limite: MARCA, destino: 'Artigo 3', manuscrito: '', cofreSalvo: false, erroCofre: '' }));
+        }
+      } catch { alert('O navegador recusou a gravação. Confira a lista de evidências.'); }
+      atualizar();
+      return novas.length;
+    },
+    comEvidencias(md, codigo) {
+    const itens = registros().filter(r => r.codigo === String(codigo) && r.tipo === 'evidencia' && !aConferir(r));
     return itens.length ? md + '\n\n## Evidências para a escrita\n\n' + itens.map(texto).join('\n\n') + '\n' : md;
   }};
   montar(document.getElementById('cadernoEscrita'));

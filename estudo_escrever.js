@@ -52,7 +52,7 @@
       modo: 'roteiro',
       auto_evidencias: !evidencias.length,
       rascunho: `Bloco de estudo “${tema}”, que fecha com um parágrafo só. Pergunta que o parágrafo responde: ${pergunta.trim()}\n\n`
-        + (evidencias.length ? `Evidências que guardei, com a página que vi no PDF:\n\n${evidencias.join('\n\n').replaceAll(' — ', ': ')}` : 'Ainda não guardei evidência para este parágrafo.'),
+        + (evidencias.length ? `Evidências que guardei, com a página (onde está NÃO CONFIRMADO, ainda não conferi no PDF):\n\n${evidencias.join('\n\n').replaceAll(' — ', ': ')}` : 'Ainda não guardei evidência para este parágrafo.'),
     };
   }
 
@@ -162,13 +162,13 @@
   function seguirArtigo() {
     if (!bloco.pergunta && !bloco.texto && !bloco.roteiro) bloco.tema = window.pandoraFoco?.blocoDe(window.pandoraFoco.artigo())?.id || '';
     $('escBloco').value = bloco.tema;
-    window.pandoraEscrita.limitar($('evidenciasEscrita'), tema()?.codigos || []);
+    window.pandoraEscrita.limitar($('evidenciasEscrita'), tema()?.codigos || [], bloco.tema);
     mostrarSituacao();
   }
   $('escBloco').innerHTML = '<option value="">Escolha o bloco</option>' + temas().map((t) => `<option value="${esc(t.id)}">${esc(t.nome)}</option>`).join('');
   $('escBloco').onchange = (e) => {
     guardar({ tema: e.target.value });
-    window.pandoraEscrita.limitar($('evidenciasEscrita'), tema()?.codigos || []);
+    window.pandoraEscrita.limitar($('evidenciasEscrita'), tema()?.codigos || [], bloco.tema);
   };
   function mostrarBloco() {
     pergunta.value = bloco.pergunta;
@@ -181,13 +181,16 @@
   pergunta.oninput = () => guardar({ pergunta: pergunta.value });
   texto.oninput = () => guardar({ texto: texto.value });
 
+  function abrirEvidencias() {
+    if (modo !== 'escrever') mudarModo('escrever');
+    $('secPergunta').open = $('escEvidencias').open = true;
+    $('escEvidencias').scrollIntoView({ block: 'start' });
+  }
   // As evidências da lista do passo 1; null (com aviso) quando passam de cinco.
   function evidenciasDoBloco() {
     const evidencias = window.pandoraEscrita.visiveis($('evidenciasEscrita'));
     if (evidencias.length <= MAX_EVIDENCIAS) return evidencias;
-    if (modo !== 'escrever') mudarModo('escrever');
-    $('secPergunta').open = $('escEvidencias').open = true;
-    $('escEvidencias').scrollIntoView({ block: 'start' });
+    abrirEvidencias();
     avisar(`Há ${evidencias.length} evidências na lista. Filtre até ficar com ${MAX_EVIDENCIAS} ou menos.`);
     return null;
   }
@@ -282,7 +285,7 @@
   // Manda o pedido ao Tutor e pinta a resposta enquanto ela chega. `valeu`: veio inteira e não foi recusa.
   async function consultar(corpo, espera, pintar) {
     const botoes = [...['tutorPedir', 'tutorEnviar', 'escRoteiroPedir'].map($), ...document.querySelectorAll('#secTravei form button')];
-    const r = { texto: '', sessao: corpo.sessao_id || null, valeu: false };
+    const r = { texto: '', evidencias: [], sessao: corpo.sessao_id || null, valeu: false };
     const falhou = (motivo) => pintar(`<p role="alert">${r.texto ? 'Resposta incompleta. ' : ''}${esc(motivo)}</p>${r.texto ? formatar(r.texto) : ''}`);
     let fim = false;
     ocupado = true;
@@ -307,7 +310,8 @@
             fim = true;
             r.texto = ev.dados.avaliacao || r.texto;
             r.valeu = Boolean(r.texto) && !ev.dados.recusado;
-            const ligado = ligarPaginas(r.texto, ev.dados.evidencias_usadas || []);
+            r.evidencias = ev.dados.evidencias_usadas || [];
+            const ligado = ligarPaginas(r.texto, r.evidencias);
             r.semLinks = ligado.replace(/\[([^\]]+)\]\(https?:[^)]*\)/g, '$1');      // no passo 2 ele escreve com tudo fechado
             pintar(avisosHtml(ev.dados.avisos) + formatar(ligado));
           } else if (ev.nome === 'error') { fim = true; falhou(ev.dados.detail || 'O Tutor falhou no meio da resposta.'); }
@@ -369,6 +373,10 @@
     perguntar({ ...corpo, historico_tutor: '', resposta_aluno: resposta, sessao_id: c.sessao });
   };
 
+  function recusarFechado() {
+    if (bloco.fechado) avisar('O bloco aberto já foi fechado. Comece outro bloco antes de levar isto.');
+    return Boolean(bloco.fechado);
+  }
   // O que o botão Travei usa daqui (estudo_travei.js).
   window.pandoraTutor = {
     consultar(corpo, espera, pintar) {
@@ -385,9 +393,18 @@
       mostrarBloco();
       return true;
     },
+    // As fontes do filtro entram no bloco como evidências a conferir. Devolve quantas são novas; null se não entraram.
+    guardarFontes(perguntaDele, fontes) {
+      if (recusarFechado()) return null;
+      guardar({ pergunta: bloco.pergunta || perguntaDele });        // com pergunta, o bloco não muda mais com o artigo
+      mostrarBloco();
+      return window.pandoraEscrita.acrescentar(fontes, bloco.tema, tema()?.nome || 'A definir');
+    },
+    abrirEvidencias,
+    nomeDoBloco: () => tema()?.nome || '',
     // O rascunho livre entra no fim do parágrafo dele, sem apagar nada. Devolve se entrou.
     receberTexto(novo) {
-      if (bloco.fechado) { avisar('O bloco aberto já foi fechado. Comece outro bloco antes de levar este texto.'); return false; }
+      if (recusarFechado()) return false;
       guardar({ texto: [bloco.texto.trim(), novo.trim()].filter(Boolean).join('\n\n') });
       texto.value = bloco.texto;
       this.abrirEscrita();
