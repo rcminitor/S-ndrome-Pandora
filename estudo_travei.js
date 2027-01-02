@@ -21,7 +21,7 @@
     fontes: (texto) => texto || null,
     topicos(texto, { evidencias }) {
       if (!texto || !evidencias.length) return texto || null;       // sem evidência dele, o Tutor procura no acervo por este texto
-      return `Ideia ou pergunta do parágrafo: ${texto}\n\nEvidências que guardei, com a página que vi no PDF:\n\n${evidencias.join('\n\n')}`;
+      return `Ideia ou pergunta do parágrafo: ${texto}\n\nEvidências que guardei, com a página (onde está NÃO CONFIRMADO, ainda não conferi no PDF):\n\n${evidencias.join('\n\n')}`;
     },
     // Um tópico por linha, numerado: o servidor confere pelo número se algum ficou de fora.
     ordem(texto) {
@@ -33,6 +33,20 @@
   function pedidoTrava(trava, texto, ctx) {
     const rascunho = PEDIDOS[trava](texto.trim(), ctx);
     return rascunho && { modo: trava, rascunho, lidas: ctx.lidas, auto_evidencias: !ctx.evidencias.length };
+  }
+  // As fontes de "Fique com estas" na resposta do filtro, com a página e o motivo que o Tutor deu.
+  function fontesEscolhidas(texto, evidencias) {
+    return texto.split(/^\s*2\.\s*\*\*/m)[0].split('\n').flatMap((linha) => {
+      const [, arquivo, pagina, resto] = /\[([^[\]|]+)\|\s*p\.\s*(\d+)\s*\]\W*(.*)/.exec(linha) || [];
+      const ev = arquivo && evidencias.find((e) => e.codigo && e.arquivo === arquivo.trim() && e.pagina === Number(pagina));
+      return ev ? [{ codigo: ev.codigo, titulo: ev.titulo_artigo, pagina: ev.pagina, motivo: resto.split('→')[0].trim() }] : [];
+    });
+  }
+  // O bloco de "O que ler" que tem mais destas fontes; no empate, o da fonte mais importante.
+  function blocoDasFontes(fontes, blocoDe) {
+    const ids = fontes.map((f) => blocoDe(f.codigo)?.id).filter(Boolean);
+    const vezes = (id) => ids.filter((x) => x === id).length;
+    return ids.reduce((melhor, id) => (vezes(id) > vezes(melhor) ? id : melhor), ids[0] || '');
   }
   const relogio = (ms) => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   // --- fim das regras ---------------------------------------------------------------------------
@@ -76,13 +90,36 @@
       const corpo = pedidoTrava(trava, campo.value, ctx);
       if (!corpo) { avisar(FALTA[trava] || 'Escreva no campo primeiro.'); campo.focus(); return; }
       const r = await window.pandoraTutor.consultar(corpo, ESPERA[trava], (html) => { saida.innerHTML = html; });
+      const fontes = r?.valeu && trava === 'fontes' ? fontesEscolhidas(r.texto, r.evidencias) : [];
+      if (fontes.length) oferecerGuardar(saida, corpo.rascunho, fontes);
       if (r?.valeu && trava === 'topicos') {
         const guardou = window.pandoraTutor.adotarRoteiro(campo.value.trim(), r.semLinks);
         saida.insertAdjacentHTML('beforeend', `<p>Comece pela frase 2, a do dado: é a mais fácil. ${guardou ? 'Este roteiro já está no passo 2 do modo Escrever. ' : ''}</p><p><button type="button" class="pn-btn pn-btn-primary" data-ir-escrever>Ir escrever</button></p>`);
       }
     };
   });
-  sos.addEventListener('click', (e) => { if (e.target.closest('[data-ir-escrever]')) window.pandoraTutor.abrirEscrita(); });
+  // Guarda as fontes que ficaram no bloco escolhido, já marcado o mais provável. A página ainda é do Tutor: ele confere depois.
+  function oferecerGuardar(saida, pergunta, fontes) {
+    const caixa = document.createElement('div');
+    caixa.innerHTML = '<label class="es-campo">Guardar em qual bloco? </label><button type="button" class="pn-btn pn-btn-primary">Guardar estas fontes no bloco</button>';
+    const lista = $('escBloco').cloneNode(true);
+    lista.removeAttribute('id');
+    lista.value = window.pandoraTutor.blocoComecado() || blocoDasFontes(fontes, (c) => foco.blocoDe(foco.achar(c)));
+    caixa.firstElementChild.append(lista);
+    caixa.lastElementChild.onclick = () => {
+      if (!lista.value) { avisar('Escolha o bloco primeiro.'); lista.focus(); return; }
+      const nome = lista.selectedOptions[0].textContent;
+      const { novas, aberto } = window.pandoraTutor.guardarFontes(pergunta, fontes.map((f) => ({ ...f, titulo: foco.achar(f.codigo)?.titulo || f.titulo })), lista.value);
+      caixa.innerHTML = `<p>${novas ? `Guardei ${novas === 1 ? '1 fonte' : `${novas} fontes`} no bloco “${nome}”, como NÃO CONFIRMADO. Abra cada página e troque a afirmação pelas suas palavras.` : `Estas fontes já estavam no bloco “${nome}”.`}</p>`
+        + (aberto ? '<p><button type="button" class="pn-btn pn-btn-primary" data-ir-evidencias>Ver as evidências</button></p>'
+          : `<p>O parágrafo que você já começou não mudou. Estas fontes aparecem quando você abrir o bloco “${nome}” no passo 1 do modo Escrever.</p>`);
+    };
+    saida.append(caixa);
+  }
+  sos.addEventListener('click', (e) => {
+    if (e.target.closest('[data-ir-escrever]')) window.pandoraTutor.abrirEscrita();
+    if (e.target.closest('[data-ir-evidencias]')) window.pandoraTutor.abrirEvidencias();
+  });
 
   // --- rascunho livre: cinco minutos sem corrigir; o texto e o fim do tempo ficam neste navegador ---
   const CHAVE = 'pandora_rascunho_livre_v1';

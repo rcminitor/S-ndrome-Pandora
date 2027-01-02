@@ -18,6 +18,7 @@ Estado de cada artigo em _estado.json. Tradução automática: serve para LER; c
 antes de citar.
 """
 import argparse
+import contextlib
 import hashlib
 import json
 import os
@@ -39,7 +40,7 @@ import gpu_segura as gpu
 from idioma import tem_chines
 import recortes
 import ociosidade
-from porteiro_gpu import GRANDE, GpuOcupada, reservar
+from porteiro_gpu import GRANDE, JANELA_S, GpuOcupada, acordado, ceder, reservar, sozinho
 
 # ───────────────────────── motor (Ollama) ─────────────────────────
 MODELO = os.environ.get("PANDORA_TRAD_MODEL", "qwen3:14b")
@@ -276,6 +277,7 @@ MAX_BLOCO = 2800
 
 PAUSA_PADRAO_MIN = 3          # entre artigos, com o modelo descarregado, para a placa esfriar
 TEMP_RETOMAR_C = 55           # depois da pausa, só segue com a placa abaixo disso (espera até 2x a pausa)
+CEDER_A_CADA_S = 180          # um artigo leva até meia hora, e o Tutor desiste depois de 10 min na fila
 
 # Lista de referências: título como heading ("## References") ou linha curta sozinha ("**References**").
 # Só o título: "Reference Point" ou "Reference-Target Sequence" (rótulo de figura) não abre a lista.
@@ -865,6 +867,7 @@ def traduzir_blocos(stem: str, blocos: list[dict]) -> dict:
     glos = pares_glossario()
     n_trad = sum(b["traduzir"] for b in blocos)
     feitos = 0
+    desde = time.time()
     for i, b in enumerate(blocos):
         k = str(i)
         if b.get("refs"):  # referências bibliográficas nunca podem ser traduzidas
@@ -883,6 +886,9 @@ def traduzir_blocos(stem: str, blocos: list[dict]) -> dict:
         if bloco_ja_portugues(b["o"]):
             cache[k] = {"t": b["o"], "alertas": [], "origem": "original", "h": _hash(b["o"])}
             continue
+        if time.time() - desde >= CEDER_A_CADA_S:
+            ceder()
+            desde = time.time()
         gpu.verificar(gpu.LIMITE_USO_OLLAMA_MB)
         sistema = montar_sistema(filtrar_glossario(glossario_completo, b["o"])) + SISTEMA_EXTRA
         trad, alertas = traduzir_bloco(b["o"], sistema, glos)
@@ -1220,21 +1226,24 @@ def passou_da_hora(ate: str | None) -> bool:
 
 
 def pausar(minutos: float) -> None:
-    """Pausa entre artigos: tira o modelo da placa e espera ela esfriar (até 2x a pausa).
+    """Intervalo entre artigos, sem segurar a placa: quem está na fila (o Tutor) entra."""
+    if minutos > 0:
+        print(f"    pausa de {minutos:g} min para a placa descansar...", flush=True)
+    time.sleep(max(minutos * 60, JANELA_S))
+
+
+@contextlib.contextmanager
+def vez_na_placa(esfriar_min: float, espera_s: int = 3600):
+    """A placa para um artigo. Começa com ela fria (espera até esfriar_min) e sai sem modelo carregado.
     Em 13/12/2026 a placa caiu no 8º artigo seguido de um lote sem pausa."""
-    if minutos <= 0:
-        return
-    descarregar_ollama()
-    print(f"    pausa de {minutos:g} min para a placa descansar...", flush=True)
-    time.sleep(minutos * 60)
-    fim = time.time() + minutos * 60
-    while time.time() < fim:
+    with reservar("tradução de artigo (Marker + Ollama)", GRANDE, espera_s=espera_s):
+        fim = time.time() + esfriar_min * 60
+        while time.time() < fim and gpu.ler()[1] > TEMP_RETOMAR_C:
+            time.sleep(15)
         try:
-            if gpu.ler()[1] <= TEMP_RETOMAR_C:
-                break
-        except Exception:
-            break
-        time.sleep(15)
+            yield
+        finally:
+            descarregar_ollama()
 
 
 # ───────────────────────── principal ─────────────────────────
@@ -1277,9 +1286,9 @@ def main() -> int:
                     help="só começa (e só pega artigo novo) com MIN minutos sem teclado/mouse")
     args = ap.parse_args()
     SAIDA.mkdir(exist_ok=True)
-    est = ler_estado()
 
     if args.aplicar or args.montar:
+        est = ler_estado()
         stem = args.aplicar or args.montar
         if args.aplicar:
             print(f"{aplicar_revisao(stem)} bloco(s) revisados aplicados.")
@@ -1299,7 +1308,16 @@ def main() -> int:
     if not MARKER.exists() or not TECTONIC.exists():
         print("Marker ou Tectonic não encontrado em C:\\Users\\rcmin\\Ferramentas.")
         return 1
+    try:
+        with sozinho("lote de tradução"):      # dois lotes se alternando gravariam o _estado.json um por cima do outro
+            return traduzir_lote(args)
+    except GpuOcupada as exc:
+        print(exc)
+        return 4
 
+
+def traduzir_lote(args) -> int:
+    est = ler_estado()
     pendentes = [p for p in listar(args) if p.stem not in est]
     if args.arquivo:  # artigo escolhido: traduz, mas avisa se o Duet já fez
         for p in pendentes:
@@ -1312,64 +1330,62 @@ def main() -> int:
     if not lote:
         return 3  # nada pendente
     prontos = []
-    livre = lambda: ociosidade.esperar(args.ocioso, lambda: passou_da_hora(args.ate), descarregar_ollama)
-    if not livre():
+    # Estas esperas são sempre sem a placa: o Tutor pode estar usando, e daqui não se descarrega nada.
+    pode = lambda: not passou_da_hora(args.ate) and ociosidade.esperar(args.ocioso, lambda: passou_da_hora(args.ate))
+    if not pode():
         print(f"Passou de {args.ate} sem o computador ficar parado; nada traduzido.", flush=True)
         return 5
-    vez = reservar("tradução de artigo (Marker + Ollama)", GRANDE)
     try:
-        vez.__enter__()
+        with acordado():
+            print("FASE 1: extração com o Marker (o Ollama fica descarregado).", flush=True)
+            for i, pdf in enumerate(lote, 1):
+                pausa = min(args.pausa, 0.5) if i > 1 else 0  # o Marker já sai da placa ao terminar; pausa curta
+                if i > 1:
+                    pausar(pausa)
+                if not pode():
+                    print(f"Passou de {args.ate}: paro aqui; o resto fica para a próxima rodada.", flush=True)
+                    break
+                with vez_na_placa(pausa, 3600 if i > 1 else 600):
+                    print(f"[{i}/{len(lote)}] {pdf.name}", flush=True)
+                    try:
+                        msg = preparar(pdf, est)
+                    except gpu.GpuInsegura:
+                        raise
+                    except Exception as exc:
+                        msg = f"erro: {exc}"
+                gravar_estado(est)
+                if msg:
+                    print(f"    {msg}", flush=True)
+                else:
+                    prontos.append(pdf)
+            print("FASE 2: tradução no Ollama (o Marker já terminou).", flush=True)
+            for i, pdf in enumerate(prontos, 1):
+                pausa = args.pausa if i > 1 else 0
+                pausar(pausa)
+                if not pode():
+                    print(f"Passou de {args.ate}: paro aqui; o Markdown já extraído fica pronto para a próxima rodada.", flush=True)
+                    break
+                with vez_na_placa(pausa):
+                    if i == 1:
+                        descarregar_ollama()
+                        gpu.esperar_vram_livre()
+                    t0 = time.time()
+                    print(f"[{i}/{len(prontos)}] {pdf.name}", flush=True)
+                    try:
+                        msg = traduzir_e_montar(pdf, est)
+                    except (gpu.GpuInsegura, GpuOcupada):
+                        raise
+                    except Exception as exc:
+                        msg = f"erro: {exc}"
+                gravar_estado(est)
+                print(f"    {msg} ({(time.time() - t0) / 60:.1f} min)", flush=True)
     except GpuOcupada as exc:
-        print(f"GPU ocupada: {exc}")
-        return 4  # outra tarefa está com a vez na placa (Tutor, painel): tente de novo mais tarde
-    try:
-        gpu.verificar(gpu.LIMITE_USO_MARKER_MB)
-        print("FASE 1: extração com o Marker (o Ollama fica descarregado).", flush=True)
-        for i, pdf in enumerate(lote, 1):
-            if passou_da_hora(args.ate) or not livre():
-                print(f"Passou de {args.ate}: paro aqui; o resto fica para a próxima rodada.", flush=True)
-                break
-            if i > 1:
-                pausar(min(args.pausa, 0.5))  # o Marker já sai da placa ao terminar; pausa curta
-            print(f"[{i}/{len(lote)}] {pdf.name}", flush=True)
-            try:
-                msg = preparar(pdf, est)
-            except gpu.GpuInsegura:
-                raise
-            except Exception as exc:
-                msg = f"erro: {exc}"
-            gravar_estado(est)
-            if msg:
-                print(f"    {msg}", flush=True)
-            else:
-                prontos.append(pdf)
-        descarregar_ollama()
-        gpu.esperar_vram_livre()
-        print("FASE 2: tradução no Ollama (o Marker já terminou).", flush=True)
-        for i, pdf in enumerate(prontos, 1):
-            if passou_da_hora(args.ate) or not livre():
-                print(f"Passou de {args.ate}: paro aqui; o Markdown já extraído fica pronto para a próxima rodada.", flush=True)
-                break
-            if i > 1:
-                pausar(args.pausa)
-            t0 = time.time()
-            print(f"[{i}/{len(prontos)}] {pdf.name}", flush=True)
-            try:
-                msg = traduzir_e_montar(pdf, est)
-            except gpu.GpuInsegura:
-                raise
-            except Exception as exc:
-                msg = f"erro: {exc}"
-            gravar_estado(est)
-            print(f"    {msg} ({(time.time() - t0) / 60:.1f} min)", flush=True)
+        print(f"{exc}\nO que já foi traduzido está salvo.")
+        return 4  # outra tarefa não soltou a placa: tente de novo mais tarde
     except gpu.GpuInsegura as exc:
         gravar_estado(est)
-        descarregar_ollama()
         print(f"\nPARADO POR SEGURANÇA DA PLACA: {exc}\nO progresso foi salvo; rode de novo quando a placa estiver livre.")
         return 2
-    finally:
-        descarregar_ollama()
-        vez.__exit__(None, None, None)
     restam = len(pendentes) - len(lote)
     print(f"\nPronto. PDFs em {SAIDA}. Restam {restam} pendente(s).")
     print("Cada tradução está ao lado do PDF (<nome>.traducao.md). Os blocos com alerta estão em")

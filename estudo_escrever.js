@@ -52,7 +52,7 @@
       modo: 'roteiro',
       auto_evidencias: !evidencias.length,
       rascunho: `Bloco de estudo “${tema}”, que fecha com um parágrafo só. Pergunta que o parágrafo responde: ${pergunta.trim()}\n\n`
-        + (evidencias.length ? `Evidências que guardei, com a página que vi no PDF:\n\n${evidencias.join('\n\n').replaceAll(' — ', ': ')}` : 'Ainda não guardei evidência para este parágrafo.'),
+        + (evidencias.length ? `Evidências que guardei, com a página (onde está NÃO CONFIRMADO, ainda não conferi no PDF):\n\n${evidencias.join('\n\n').replaceAll(' — ', ': ')}` : 'Ainda não guardei evidência para este parágrafo.'),
     };
   }
 
@@ -70,6 +70,13 @@
       const ev = evidencias.find((e) => e.url_pdf && e.arquivo === arquivo.trim() && e.pagina === Number(pagina));
       return ev ? `[${ev.codigo ? `#${ev.codigo}` : 'PDF'}, p. ${pagina} do PDF](${ev.url_pdf.replace(/\(/g, '%28').replace(/\)/g, '%29')})` : inteiro;
     });
+  }
+
+  // A placa de vídeo faz uma tarefa grande por vez (porteiro_gpu.py). `gpu` vem do /status do Tutor; devolve o aviso
+  // de quem está na frente, ou vazio quando a vez já é do Tutor.
+  function avisoDaFila(gpu) {
+    const outra = (gpu?.tarefas || []).find((t) => t.tipo === 'grande' && t.nome !== 'pré-banca (stream)');
+    return outra ? `A placa de vídeo está ocupada com outra tarefa: ${outra.nome.replace(/\s*\(.*/, '')}, desde ${outra.inicio.slice(0, 5)}. O Tutor está na fila e espera até 10 minutos.` : '';
   }
 
   // SOS "Li e não guardei": as perguntas da IA vão como orientação anterior, e a resposta dele é contestada.
@@ -162,13 +169,13 @@
   function seguirArtigo() {
     if (!bloco.pergunta && !bloco.texto && !bloco.roteiro) bloco.tema = window.pandoraFoco?.blocoDe(window.pandoraFoco.artigo())?.id || '';
     $('escBloco').value = bloco.tema;
-    window.pandoraEscrita.limitar($('evidenciasEscrita'), tema()?.codigos || []);
+    window.pandoraEscrita.limitar($('evidenciasEscrita'), tema()?.codigos || [], bloco.tema);
     mostrarSituacao();
   }
   $('escBloco').innerHTML = '<option value="">Escolha o bloco</option>' + temas().map((t) => `<option value="${esc(t.id)}">${esc(t.nome)}</option>`).join('');
   $('escBloco').onchange = (e) => {
     guardar({ tema: e.target.value });
-    window.pandoraEscrita.limitar($('evidenciasEscrita'), tema()?.codigos || []);
+    window.pandoraEscrita.limitar($('evidenciasEscrita'), tema()?.codigos || [], bloco.tema);
   };
   function mostrarBloco() {
     pergunta.value = bloco.pergunta;
@@ -181,13 +188,16 @@
   pergunta.oninput = () => guardar({ pergunta: pergunta.value });
   texto.oninput = () => guardar({ texto: texto.value });
 
+  function abrirEvidencias() {
+    if (modo !== 'escrever') mudarModo('escrever');
+    $('secPergunta').open = $('escEvidencias').open = true;
+    $('escEvidencias').scrollIntoView({ block: 'start' });
+  }
   // As evidências da lista do passo 1; null (com aviso) quando passam de cinco.
   function evidenciasDoBloco() {
     const evidencias = window.pandoraEscrita.visiveis($('evidenciasEscrita'));
     if (evidencias.length <= MAX_EVIDENCIAS) return evidencias;
-    if (modo !== 'escrever') mudarModo('escrever');
-    $('secPergunta').open = $('escEvidencias').open = true;
-    $('escEvidencias').scrollIntoView({ block: 'start' });
+    abrirEvidencias();
     avisar(`Há ${evidencias.length} evidências na lista. Filtre até ficar com ${MAX_EVIDENCIAS} ou menos.`);
     return null;
   }
@@ -282,12 +292,23 @@
   // Manda o pedido ao Tutor e pinta a resposta enquanto ela chega. `valeu`: veio inteira e não foi recusa.
   async function consultar(corpo, espera, pintar) {
     const botoes = [...['tutorPedir', 'tutorEnviar', 'escRoteiroPedir'].map($), ...document.querySelectorAll('#secTravei form button')];
-    const r = { texto: '', sessao: corpo.sessao_id || null, valeu: false };
+    const r = { texto: '', evidencias: [], sessao: corpo.sessao_id || null, valeu: false };
     const falhou = (motivo) => pintar(`<p role="alert">${r.texto ? 'Resposta incompleta. ' : ''}${esc(motivo)}</p>${r.texto ? formatar(r.texto) : ''}`);
-    let fim = false;
+    let fim = false, ultimo = Date.now(), aviso = '';         // ultimo: quando chegou o último pedaço da resposta
+    const esperando = () => pintar((r.texto ? `<div style="white-space:pre-wrap">${esc(r.texto)}</div>` : `<p class="pn-muted">${esc(espera)}</p>`) + (aviso && `<p role="status">⏳ ${esc(aviso)}</p>`));
     ocupado = true;
     botoes.forEach((b) => { b.disabled = true; });
-    pintar(`<p class="pn-muted">${esc(espera)}</p>`);
+    esperando();
+    // Sem resposta há alguns segundos: pergunta quem está usando a placa.
+    const vigia = setInterval(async () => {
+      const antes = ultimo;
+      if (Date.now() - antes < 4000) return;
+      let novo = aviso;
+      try { novo = avisoDaFila((await (await fetch(TUTOR + '/status', { signal: AbortSignal.timeout(8000), targetAddressSpace: 'loopback' })).json()).gpu); } catch (e) { /* sem notícia: fica como está */ }
+      if (fim || ultimo !== antes || novo === aviso) return;
+      aviso = novo;
+      esperando();
+    }, 5000);
     try {
       const resposta = await fetch(TUTOR + '/tese/pre-banca/stream', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo), targetAddressSpace: 'loopback',
@@ -302,12 +323,13 @@
         buffer = lido.sobra;
         for (const ev of lido.eventos) {
           if (ev.dados.sessao_id) r.sessao = ev.dados.sessao_id;
-          if (ev.nome === 'chunk') { r.texto += ev.dados.texto || ''; pintar(`<div style="white-space:pre-wrap">${esc(r.texto)}</div>`); }
+          if (ev.nome === 'chunk') { r.texto += ev.dados.texto || ''; ultimo = Date.now(); aviso = ''; esperando(); }
           else if (ev.nome === 'done') {
             fim = true;
             r.texto = ev.dados.avaliacao || r.texto;
             r.valeu = Boolean(r.texto) && !ev.dados.recusado;
-            const ligado = ligarPaginas(r.texto, ev.dados.evidencias_usadas || []);
+            r.evidencias = ev.dados.evidencias_usadas || [];
+            const ligado = ligarPaginas(r.texto, r.evidencias);
             r.semLinks = ligado.replace(/\[([^\]]+)\]\(https?:[^)]*\)/g, '$1');      // no passo 2 ele escreve com tudo fechado
             pintar(avisosHtml(ev.dados.avisos) + formatar(ligado));
           } else if (ev.nome === 'error') { fim = true; falhou(ev.dados.detail || 'O Tutor falhou no meio da resposta.'); }
@@ -317,6 +339,8 @@
     } catch (e) {
       falhou('Não consegui falar com o Tutor. Ele só responde no computador, com o Tutor ligado (botão no passo do Tutor).');
     } finally {
+      fim = true;
+      clearInterval(vigia);
       ocupado = false;
       botoes.forEach((b) => { b.disabled = false; });
     }
@@ -385,6 +409,19 @@
       mostrarBloco();
       return true;
     },
+    // O bloco em que ele já começou a trabalhar; vazio se ainda não começou nenhum.
+    blocoComecado: () => (bloco.pergunta || bloco.texto || bloco.roteiro ? bloco.tema : ''),
+    // As fontes do filtro entram no bloco escolhido como evidências a conferir. O passo 1 só muda para esse bloco
+    // se não houver outro parágrafo começado. Devolve quantas são novas e se o bloco é o que está aberto.
+    guardarFontes(perguntaDele, fontes, idDoBloco) {
+      if (!bloco.texto && !bloco.roteiro && !bloco.fechado && ['', perguntaDele].includes(bloco.pergunta.trim())) {
+        guardar({ tema: idDoBloco, pergunta: perguntaDele });
+        mostrarBloco();
+      }
+      const novas = window.pandoraEscrita.acrescentar(fontes, idDoBloco, temas().find((t) => t.id === idDoBloco).nome);
+      return { novas, aberto: bloco.tema === idDoBloco };
+    },
+    abrirEvidencias,
     // O rascunho livre entra no fim do parágrafo dele, sem apagar nada. Devolve se entrou.
     receberTexto(novo) {
       if (bloco.fechado) { avisar('O bloco aberto já foi fechado. Comece outro bloco antes de levar este texto.'); return false; }

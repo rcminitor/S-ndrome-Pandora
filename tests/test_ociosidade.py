@@ -11,12 +11,11 @@ class OciosidadeTeste(unittest.TestCase):
     def test_desligada_nao_espera(self):
         self.assertTrue(ociosidade.esperar(0, lambda: False, ocioso=lambda: 0, dormir=lambda s: self.fail()))
 
-    def test_espera_ate_ficar_ocioso_e_descarrega_uma_vez(self):
-        leituras, chamadas = iter([0, 2, 16]), []
-        ok = ociosidade.esperar(15, lambda: False, lambda: chamadas.append(1),
-                                ocioso=lambda: next(leituras), dormir=lambda s: None)
+    def test_espera_ate_ficar_ocioso(self):
+        leituras = iter([0, 2, 16])
+        ok = ociosidade.esperar(15, lambda: False, ocioso=lambda: next(leituras), dormir=lambda s: None)
         self.assertTrue(ok)
-        self.assertEqual(chamadas, [1])
+        self.assertEqual(next(leituras, None), None)
 
     def test_desiste_quando_acaba_a_janela(self):
         fim = iter([False, False, True])

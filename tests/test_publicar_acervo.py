@@ -3,10 +3,12 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ / "painel_local"))
+import atualizar_repo  # noqa: E402
 import registro  # noqa: E402
 from publicar_acervo import ErroPublicacao, PublicadorAcervo  # noqa: E402
 
@@ -130,6 +132,61 @@ class PcAtrasadoTeste(unittest.TestCase):
         self.assertEqual(git(self.pc, "log", "--format=%s").splitlines().count("pc"), 1)
         self.assertEqual((self.pc / "index.html").read_text(encoding="utf-8"), "github\n")
         self.assertEqual(git(self.pc, "status", "--porcelain"), "")
+
+
+class ArquivoPresoTeste(unittest.TestCase):
+    """Outro programa segura um arquivo durante o pull. Git simulado: não depende do relógio nem do Windows."""
+    PRESO = "error: unable to unlink old 'dados.js': Invalid argument"
+
+    def puxar(self, pulls, aborts=(), conflito=""):
+        self.meio, self.comandos = False, []
+        pulls, aborts = iter(pulls), iter(aborts)
+
+        def git(*args):
+            saida, erro = "", ""
+            if "rev-parse" in args:
+                saida = str(self.pasta)
+            elif "diff" in args:
+                saida = conflito
+            else:
+                self.comandos.append(args[0])
+                erro = next(pulls) if args[0] == "pull" else next(aborts, "")
+                meio = self.pasta / "rebase-merge"
+                if args[0] == "pull" and erro.startswith("meio:"):
+                    meio.mkdir()
+                elif args[0] == "rebase" and not erro:
+                    meio.rmdir()
+            return subprocess.CompletedProcess(args, 1 if erro else 0, saida, erro.removeprefix("meio:"))
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(atualizar_repo.time, "sleep") as self.dormir:
+            self.pasta = Path(tmp)
+            try:
+                atualizar_repo.puxar(git)
+                return ""
+            except RuntimeError as exc:
+                return str(exc)
+            finally:
+                self.sobrou = (self.pasta / "rebase-merge").exists()
+
+    def test_arquivo_preso_por_instantes_nao_impede_o_envio(self):
+        self.assertEqual(self.puxar(["meio:" + self.PRESO, self.PRESO, ""]), "")
+        self.assertEqual(self.comandos, ["pull", "rebase", "pull", "pull"])
+
+    def test_desfazer_insiste_para_nao_ficar_pela_metade(self):
+        self.assertEqual(self.puxar(["meio:" + self.PRESO, ""], aborts=[self.PRESO, self.PRESO, ""]), "")
+        self.assertFalse(self.sobrou)
+
+    def test_arquivo_sempre_preso_diz_a_causa_verdadeira(self):
+        erro = self.puxar(["meio:" + self.PRESO] * 4)
+        self.assertIn("unable to unlink old 'dados.js'", erro)
+        self.assertNotIn("mesmas linhas", erro)
+        self.assertFalse(self.sobrou)
+
+    def test_conflito_e_falta_de_internet_nao_repetem(self):
+        self.assertIn("mesmas linhas de index.html", self.puxar(["meio:CONFLICT"], conflito="index.html\n"))
+        self.assertIn("git pull: fatal: unable to access", self.puxar(["fatal: unable to access"]))
+        self.assertEqual(self.comandos, ["pull"])
+        self.dormir.assert_not_called()
 
 
 class PublicarAcervoTeste(unittest.TestCase):

@@ -16,6 +16,7 @@ Uso:
     from porteiro_gpu import reservar, GRANDE
     with reservar("tutor", GRANDE):
         ... chamada ao Ollama ...
+        ceder()      # tarefa longa: de tempos em tempos, deixa entrar quem está na fila
 """
 from __future__ import annotations
 
@@ -44,6 +45,7 @@ except ImportError:          # fora do Windows (testes do GitHub): a mesma trava
 # Custos estimados em MB de VRAM (qwen3:14b ~9,3 GB de pesos + contexto).
 GRANDE = ("grande", 10500)
 RERANKER = ("pequeno", 2500)   # bge-reranker-v2-m3 (CrossEncoder)
+JANELA_S = 8                   # quem espera olha a fila a cada 2 s + a leitura da placa; menos que isso e não daria tempo
 CONTEXTO_MB = 2200             # contexto de ~12 mil tokens + buffers, somado aos pesos de outro modelo
 
 ORCAMENTO_MB = gs.LIMITE_USO_OLLAMA_MB     # total - folga do monitor
@@ -161,6 +163,24 @@ def _motivo_recusa(tipo: str, custo: int, ativas: list[dict], modelo: str = "") 
     return None
 
 
+def _entrar(arq: Path, nome: str, tipo: str, custo: int, modelo: str, espera_s: int) -> None:
+    """Espera a vez e grava a reserva em `arq`. Levanta GpuOcupada se não der até espera_s."""
+    fim = time.time() + espera_s
+    while True:
+        with _trava():
+            ativas = _ativas()
+            motivo = _motivo_recusa(tipo, custo, ativas, modelo)
+            if motivo is None:
+                arq.write_text(json.dumps({
+                    "pid": os.getpid(), "nome": nome, "tipo": tipo, "custo": custo,
+                    "inicio": time.strftime("%H:%M:%S"),
+                }, ensure_ascii=False), encoding="utf-8")
+                return
+        if time.time() > fim:
+            raise GpuOcupada(f"GPU ocupada para '{nome}': {motivo}. Tente de novo quando a outra tarefa terminar.")
+        time.sleep(2)
+
+
 @contextlib.contextmanager
 def reservar(nome: str, classe: tuple[str, int] = GRANDE, espera_s: int | None = None, modelo: str = ""):
     """Espera a vez na GPU (até espera_s) e libera ao sair. Levanta GpuOcupada se não der.
@@ -176,37 +196,49 @@ def reservar(nome: str, classe: tuple[str, int] = GRANDE, espera_s: int | None =
         return
     if espera_s is None:
         espera_s = 600 if tipo == "grande" else 120
-    fim = time.time() + espera_s
     arq = DIR / f"{os.getpid()}_{threading.get_ident()}_{time.time_ns()}.json"
-    while True:
-        with _trava():
-            ativas = _ativas()
-            motivo = _motivo_recusa(tipo, custo, ativas, modelo)
-            if motivo is None:
-                arq.write_text(json.dumps({
-                    "pid": os.getpid(), "nome": nome, "tipo": tipo, "custo": custo,
-                    "inicio": time.strftime("%H:%M:%S"),
-                }, ensure_ascii=False), encoding="utf-8")
-                break
-        if time.time() > fim:
-            raise GpuOcupada(f"GPU ocupada para '{nome}': {motivo}. Tente de novo quando a outra tarefa terminar.")
-        time.sleep(2)
-    _local.classe = tipo
-    if tipo == "grande":
-        _manter_acordado(True)
+    vez = (arq, nome, tipo, custo, modelo)
+    _entrar(*vez, espera_s)
+    _local.classe, _local.vez = tipo, vez
     try:
-        yield
+        with acordado() if tipo == "grande" else contextlib.nullcontext():
+            yield
     finally:
-        if tipo == "grande":
-            _manter_acordado(False)
-        _local.classe = None
+        _local.classe = _local.vez = None
         arq.unlink(missing_ok=True)
+
+
+def ceder(espera_s: int = 3600) -> None:
+    """No meio de uma tarefa longa: solta a placa por alguns segundos, para quem está na fila (o Tutor) entrar,
+    e espera a vez de volta. Fora de uma reserva não faz nada."""
+    vez = getattr(_local, "vez", None)
+    if vez:
+        vez[0].unlink(missing_ok=True)
+        time.sleep(JANELA_S)
+        _entrar(*vez, espera_s)
+
+
+@contextlib.contextmanager
+def sozinho(nome: str):
+    """Um programa por vez com este nome, mesmo nas pausas em que ele solta a placa. GpuOcupada se já houver outro.
+    A trava é do Windows: some sozinha se o programa cair."""
+    DIR.mkdir(exist_ok=True)
+    with open(DIR / f".{nome}", "a+b") as f:
+        try:
+            _travar(f)
+        except OSError:
+            raise GpuOcupada(f"Já há outro programa rodando: {nome}.") from None
+        try:
+            yield
+        finally:
+            _destravar(f)
 
 
 # Pedido temporário ao Windows (SetThreadExecutionState): enquanto uma tarefa grande usa a GPU,
 # o monitor não apaga e o PC não suspende. Em 13/12/2026 a placa caiu ("GPU is lost") no mesmo
 # segundo em que o Windows apagou a tela por inatividade, com a GPU a ~95%. Vale só para a thread
 # que reservou e o Windows desfaz sozinho se o processo terminar; a configuração global não muda.
+# Um lote usa acordado() por fora das reservas: na pausa entre dois artigos a tela também não apaga.
 _ES_CONTINUOUS, _ES_SYSTEM_REQUIRED, _ES_DISPLAY_REQUIRED = 0x80000000, 0x00000001, 0x00000002
 
 
@@ -217,6 +249,20 @@ def _manter_acordado(ligar: bool) -> None:
         ctypes.windll.kernel32.SetThreadExecutionState(estado)
     except (AttributeError, OSError):  # fora do Windows: nada a fazer
         pass
+
+
+@contextlib.contextmanager
+def acordado():
+    dentro = getattr(_local, "acordado", False)
+    _local.acordado = True
+    if not dentro:
+        _manter_acordado(True)
+    try:
+        yield
+    finally:
+        if not dentro:
+            _local.acordado = False
+            _manter_acordado(False)
 
 
 def situacao() -> dict:

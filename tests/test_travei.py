@@ -83,6 +83,13 @@ def test_pedido_de_cada_trava_ao_tutor():
     assert.equal(pedidoTrava('ordem', '- b\n\n2) a\n3 gatos', ctx).rascunho, 'T1. b\nT2. a\nT3. 3 gatos');
     assert.deepEqual([relogio(300000), relogio(61500), relogio(900)], ['5:00', '1:02', '0:01']);
     const ev = [{ arquivo: 'a (1).pdf', pagina: 3, codigo: '51', url_pdf: 'http://127.0.0.1:8765/pdf?id=a%20(1).pdf#page=3' }];
+    const resposta = '1. **Fique com estas**\n- [a (1).pdf | p. 3] → mede o sono → já lida\n- [x.pdf | p. 9] → outra\n\n2. **Pode fechar**\n- [a (1).pdf | p. 3] → não';
+    assert.deepEqual(fontesEscolhidas(resposta, [{ ...ev[0], titulo_artigo: 'T' }]), [{ codigo: '51', titulo: 'T', pagina: 3, motivo: 'mede o sono' }]);
+    const de = { a: { id: 'b1' }, b: { id: 'b2' }, c: { id: 'b2' } };
+    assert.deepEqual(['a b c', 'a b', 'z', ''].map((l) => blocoDasFontes(l.split(' ').map((codigo) => ({ codigo })), (c) => de[c])), ['b2', 'b1', '', '']);
+    const gpu = (...nomes) => ({ tarefas: nomes.map((nome) => ({ nome, tipo: nome === 'reranker' ? 'pequeno' : 'grande', inicio: '22:19:55' })) });
+    assert.match(avisoDaFila(gpu('reranker', 'tradução de artigo (Marker + Ollama)')), /ocupada com outra tarefa: tradução de artigo, desde 22:19\./);
+    assert.deepEqual([gpu('pré-banca (stream)'), gpu('reranker'), gpu(), undefined].map(avisoDaFila), ['', '', '', '']);      // a vez é do Tutor
     assert.equal(ligarPaginas('ver [a (1).pdf | p. 3] e [b.pdf | p. 3]', ev),
       'ver [#51, p. 3 do PDF](http://127.0.0.1:8765/pdf?id=a%20%281%29.pdf#page=3) e [b.pdf | p. 3]');
     """
@@ -90,7 +97,38 @@ def test_pedido_de_cada_trava_ao_tutor():
     assert r.returncode == 0, r.stderr
 
 
+@pytest.mark.skipif(not shutil.which("node"), reason="Node não instalado")
+def test_fonte_do_filtro_so_vai_para_o_cofre_depois_de_conferida():
+    roteiro = r"""
+    const assert = require('node:assert/strict');
+    const el = new Proxy(function () {}, { get: (t, k) => (k === 'dataset' ? {} : k === Symbol.toPrimitive ? () => '' : el), set: () => true, apply: () => el });
+    global.document = { createElement: () => el, getElementById: () => el, querySelectorAll: () => [] };
+    const ouvintes = {}, envios = [];
+    global.window = { addEventListener: (nome, f) => { ouvintes[nome] = f; } };
+    const guarda = {};
+    Object.defineProperties(guarda, { getItem: { value: (k) => guarda[k] ?? null }, setItem: { value: (k, v) => { guarda[k] = v; } } });
+    global.localStorage = guarda;
+    global.fetch = async (u, o) => { envios.push(JSON.parse(o.body).codigo); return { ok: true, json: async () => ({ ok: true, versao: 'v', nota: 'n' }) }; };
+    require('./caderno_escrita.js');
+    const caderno = window.pandoraEscrita, fontes = [{ codigo: '51', titulo: 'T', pagina: 3, motivo: 'mede o sono' }];
+    assert.deepEqual([caderno.acrescentar(fontes, 'b1', 'Bloco'), caderno.acrescentar(fontes, 'b1', 'Bloco')], [1, 0]);      // o segundo clique não repete
+    (async () => {
+      const [chave] = Object.keys(guarda), r = JSON.parse(guarda[chave]);
+      assert.ok(r.afirmacao.startsWith('NÃO CONFIRMADO') && r.limite === 'NÃO CONFIRMADO' && r.local === 'p. 3 do PDF');
+      await ouvintes.online();
+      assert.deepEqual([envios, caderno.comEvidencias('ficha', '51')], [[], 'ficha']);
+      guarda[chave] = JSON.stringify({ ...r, afirmacao: 'O que ele leu na página.' });
+      await ouvintes.online();
+      assert.deepEqual(envios, ['51']);
+      assert.ok(caderno.comEvidencias('ficha', '51').includes('O que ele leu na página.'));
+    })().catch((e) => { console.error(e); process.exit(1); });
+    """
+    r = subprocess.run(["node", "-e", roteiro], cwd=RAIZ, capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 0, r.stderr
+
+
 def test_modos_do_travei_usam_regras_curtas_e_nao_escrevem():
+    assert 'reservar("pré-banca (stream)"' in (RAIZ / "painel_ia" / "api.py").read_text(encoding="utf-8")      # o nome que avisoDaFila conhece
     for modo in tutor_prompt.MODOS_TRAVEI:
         assert modo in tutor_sessoes.MODOS_VALIDOS
         sistema, usuario, avisos = tutor_prompt.montar_prompt_pre_banca("T1. a\nT2. b", modo=modo)

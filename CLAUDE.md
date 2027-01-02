@@ -66,7 +66,7 @@ Nunca misture: commits do painel ficam em `C:\Users\rcmin\Projetos\S-ndrome-Pand
 | `app.js` | Aba Acervo (inventário, drawer, filtros) |
 | `perguntas.js` | Perguntas automáticas do Estudo: copiadas dos fichamentos, só o que cita página e sem interpretação; nada é gerado por IA; o "Sei / Não sei" fica só no navegador |
 | `estudo_foco.js` | Leitura ativa da aba Estudo: escolha única, ordem sugerida e barra do topo. As telas leem `pandoraFoco.artigo()` e escutam `pandora:foco` |
-| `estudo_travei.js` | Botão "Travei" da aba Estudo: cinco pedidos ao Tutor (explicar, fontes, tópicos, ordem, base) e o rascunho livre de 5 min, sem IA. Nenhum escreve texto dele; o servidor confere a resposta em `tutor_prompt.conferir_trava` |
+| `estudo_travei.js` | Botão "Travei" da aba Estudo: cinco pedidos ao Tutor (explicar, fontes, tópicos, ordem, base) e o rascunho livre de 5 min, sem IA. Nenhum escreve texto dele; o servidor confere a resposta em `tutor_prompt.conferir_trava`. As fontes do filtro entram nas evidências do bloco como NÃO CONFIRMADO e só vão para o cofre depois que ele escreve a afirmação (`caderno_escrita.js`) |
 | `painel.css` | Estilo global |
 | `dados_inventario.js` | Registros do acervo, exportados do cofre (195 em 26/12/2026) |
 | `dados_pdfs.js` | Lista de PDFs disponíveis (exportados do cofre) |

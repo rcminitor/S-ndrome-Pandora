@@ -481,3 +481,72 @@ def test_simbolo_fora_da_fonte_vai_para_a_fonte_de_simbolos(tmp_path):
     assert r"\newfontfamily\simb" in tex
     assert r"erro {\simb ≤}11,6\% na “bexiga” – SpO{\simb ₂}, fibras A{\simb δ}" in tex
     assert r"$p \text{\simb ≤} 0,05$" in tex
+
+
+def test_artigo_longo_cede_a_placa_de_tempos_em_tempos(tmp_path):
+    relogio = [0]
+
+    def traduz(orig, *_):
+        relogio[0] += 100
+        return PT, []
+
+    blocos = [{"o": ORIG + str(i), "traduzir": True} for i in range(5)]
+    (tmp_path / "x").mkdir()
+    with mock.patch.object(ta, "TRAB", tmp_path), mock.patch.object(ta, "ler_glossario", return_value=""), \
+            mock.patch.object(ta, "pares_glossario", return_value=[]), mock.patch.object(ta.gpu, "verificar"), \
+            mock.patch.object(ta, "traduzir_bloco", side_effect=traduz), \
+            mock.patch.object(ta.time, "time", lambda: relogio[0]), \
+            mock.patch.object(ta, "ceder", side_effect=lambda: cedeu.append(relogio[0])):
+        cedeu = []
+        ta.traduzir_blocos("x", blocos)
+    assert cedeu == [200, 400]          # a cada 180 s ou no primeiro trecho depois disso
+
+
+def rodar_lote(tmp_path, monkeypatch, *args, **trocas):
+    """main() com dois artigos, sem placa: devolve o código de saída e, a cada passo, se a fila estava com a tradução."""
+    import porteiro_gpu as pg
+    passos = []
+    marca = lambda nome: passos.append((nome, len(list(tmp_path.glob("*.json"))) == 1))  # noqa: E731
+    programa = tmp_path / "programa.exe"
+    programa.touch()
+    for alvo, nome, valor in [
+        (pg, "DIR", tmp_path), (pg, "_TRAVA", tmp_path / ".trava"), (pg, "_manter_acordado", lambda ligar: passos.append(("acordado", ligar))),
+        (pg, "_grande_carregado", lambda modelo="": True), (pg.gs, "verificar_memoria", lambda: None), (pg.gs, "ler", lambda: (0, 40)),
+        (ta.gpu, "esperar_vram_livre", lambda: None), (ta.requests, "get", lambda *a, **k: mock.Mock()),
+        (ta, "MARKER", programa), (ta, "TECTONIC", programa), (ta, "SAIDA", tmp_path / "saida"),
+        (ta, "ler_estado", dict), (ta, "gravar_estado", lambda est: None), (ta, "listar", lambda a: [Path("a.pdf"), Path("b.pdf")]),
+        (ta, "traducao_duet", lambda pdf: None), (ta, "descarregar_ollama", lambda: marca("descarrega")),
+        (ta.time, "sleep", lambda s: marca("pausa")), (ta, "preparar", lambda pdf, est: marca("extrai " + pdf.stem)),
+        (ta, "traduzir_e_montar", lambda pdf, est: marca("traduz " + pdf.stem) or "ok"), *trocas.get("trocas", []),
+    ]:
+        monkeypatch.setattr(alvo, nome, valor)
+    monkeypatch.setattr(sys, "argv", ["traduzir_artigo.py", *args])
+    return ta.main(), passos
+
+
+def test_lote_solta_a_placa_em_toda_pausa_e_so_mexe_no_modelo_com_a_vez(tmp_path, monkeypatch):
+    saida, passos = rodar_lote(tmp_path, monkeypatch)
+    assert saida == 0
+    assert [p for p, _ in passos if p[:6] in ("extrai", "traduz")] == ["extrai a", "extrai b", "traduz a", "traduz b"]
+    for nome, tem_a_vez in passos:
+        if nome != "acordado":
+            assert tem_a_vez is (nome != "pausa"), nome
+    assert [v for n, v in passos if n == "acordado"] == [True, False]      # o lote inteiro, inclusive as pausas
+    assert passos[-1] == ("acordado", False) and not list(tmp_path.glob("*.json"))
+
+
+def test_lote_para_quando_a_placa_nao_volta(tmp_path, monkeypatch, capsys):
+    def sem_vez(pdf, est):
+        raise ta.GpuOcupada("GPU ocupada para 'tradução': já há uma tarefa grande na GPU: dossiê")
+    saida, passos = rodar_lote(tmp_path, monkeypatch, trocas=[(ta, "traduzir_e_montar", sem_vez)])
+    assert saida == 4 and "dossiê" in capsys.readouterr().out
+    assert passos[-1] == ("acordado", False) and not list(tmp_path.glob("*.json"))
+
+
+def test_segundo_lote_nao_roda_junto(tmp_path, monkeypatch, capsys):
+    import porteiro_gpu as pg
+    monkeypatch.setattr(pg, "DIR", tmp_path)
+    with pg.sozinho("lote de tradução"):
+        saida, passos = rodar_lote(tmp_path, monkeypatch, trocas=[(ta, "gravar_estado", lambda est: pytest.fail("gravou o estado"))])
+    assert (saida, passos) == (4, []) and "Já há outro" in capsys.readouterr().out
+    assert rodar_lote(tmp_path, monkeypatch)[0] == 0      # o primeiro saiu: a vez é livre
