@@ -254,6 +254,7 @@
         <section aria-label="Leitura do PDF">
           ${trechos.length ? `<p class="aj-info-line"><strong>Ir direto aos trechos:</strong> ${trechos.map((p) => `<button type="button" class="leitura-pag-btn" data-aj-pag="${p}">p. ${p}</button>`).join(' ')}</p>` : ''}
           ${renderLeitorPdf(art)}
+          <p class="travei-junto"><button type="button" class="pn-btn pn-btn-primary" data-travei>🆘 Travei</button></p>
           ${mostrarTraducao ? '<button type="button" class="pn-btn pn-btn-sm" id="ajVoltarOriginal">Voltar ao PDF original</button>' : ''}
         </section>
         ${art.tem_fichamento && typeof window.abrirEditorFichamento === 'function'

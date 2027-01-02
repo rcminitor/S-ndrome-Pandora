@@ -1739,6 +1739,22 @@
 .es-trava > p { margin: 0 0 12px; }
 #tab-agentes:not([data-modo="escrever"]) .es-so-escrever,
 #tab-agentes[data-modo="escrever"] .es-so-ler { display: none; }
+/* "Travei": ao lado da leitura no computador, folha por cima no celular. */
+.travei-gaveta { position: fixed; top: 0; right: 0; bottom: 0; z-index: 900; box-sizing: border-box; width: 400px; overflow: auto; overscroll-behavior: contain; padding: 20px; background: var(--bg-surface); color: var(--text-main); border-left: 1px solid var(--border-glass); box-shadow: var(--shadow-lg); line-height: 1.6; }
+.travei-gaveta[hidden] { display: none; }
+.travei-gaveta h2 { margin: 0 44px 4px 0; font-size: 1.2rem; }
+.travei-gaveta h2:focus { outline: none; }
+.travei-fechar { position: sticky; top: 0; float: right; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-glass); background: var(--bg-surface); color: var(--text-main); cursor: pointer; }
+.travei-fechar svg { display: block; margin: auto; }
+/* Na aba Estudo o botão acompanha a leitura, por mais que ele role. */
+.travei-junto { position: sticky; bottom: 12px; z-index: 1; width: fit-content; margin: 8px 0; }
+@media (min-width: 901px) {
+  body.com-travei { padding-right: 400px; }
+  .pn-modal.com-travei { padding-right: 416px; }
+}
+@media (max-width: 900px) {
+  .travei-gaveta { top: auto; left: 0; width: auto; height: 70vh; height: 70dvh; border-left: 0; border-top: 1px solid var(--border-glass); border-radius: 16px 16px 0 0; }
+}
 .es-campo { display: block; margin: 8px 0 12px; }
 .es-campo > .pn-input { display: block; box-sizing: border-box; width: 100%; margin-top: 6px; padding: 8px 10px; border: 1px solid var(--border-glass); border-radius: 8px; background: var(--bg-surface); color: var(--text-main); font: inherit; }
 .es-quebra { white-space: normal; text-align: left; }

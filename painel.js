@@ -345,7 +345,7 @@
   let modalAberto = null, focoAnterior = null;
   function abrirModal(id) {
     const m = document.getElementById(id);
-    if (!m) return;
+    if (!m || m === modalAberto) return;      // trocar o PDF na mesma janela não a fecha
     fecharModal();
     focoAnterior = document.activeElement;
     m.hidden = false;
@@ -357,6 +357,7 @@
   function fecharModal() {
     if (!modalAberto) return;
     const m = modalAberto; modalAberto = null;
+    if (m.querySelector('#secTravei')) window.pandoraTravei.fechar();
     m.classList.remove('open');
     setTimeout(() => { m.hidden = true; }, 200);
     document.body.style.overflow = '';
@@ -1036,6 +1037,7 @@
       const orig = $('#pdfOriginal');
       if (orig) { orig.hidden = !idTrad; orig.dataset.pdf = pdf; orig.dataset.nome = nome; }
       if ($('#pdfAvisoTrad')) $('#pdfAvisoTrad').hidden = !idTrad;
+      if ($('#pdfTravei')) $('#pdfTravei').dataset.arquivo = pdf;      // o artigo desta janela pode não ser a leitura atual
       if (idTrad) {
         $('#pdfTitulo').textContent = `${nome} · tradução`;
         const local = await traducaoNoProjeto(pdf);

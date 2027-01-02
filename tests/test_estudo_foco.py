@@ -73,7 +73,7 @@ class LeituraAtiva(unittest.TestCase):
     def test_estudo_e_uma_tela_so_na_ordem_dos_passos(self):
         html = ler("index.html")
         # primeiro ele (PDF e explicação), depois a IA; a escrita e o Tutor vêm em seguida
-        ordem = ['id="estudoFoco"', 'id="ajudanteConteudo"', 'id="secTravei"', 'id="ajudanteNotas"', 'id="secResumo"', 'id="secPerguntas"',
+        ordem = ['id="estudoFoco"', 'id="ajudanteConteudo"', 'data-travei', 'id="ajudanteNotas"', 'id="secResumo"', 'id="secPerguntas"',
                  'id="evidenciaLeitura"', 'id="secPergunta"', 'id="secRascunho"', 'id="secComparar"', 'id="secTutor"',
                  'id="ajudanteLista"']
         self.assertEqual([html.index(x) for x in ordem], sorted(html.index(x) for x in ordem))

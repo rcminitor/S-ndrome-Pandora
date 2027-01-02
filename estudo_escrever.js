@@ -544,15 +544,6 @@
     if (!corpo) { avisar(modo === 'escrever' ? 'Escreva o parágrafo no passo 2 primeiro.' : 'Escolha um artigo primeiro.'); return; }
     perguntar(corpo);
   };
-  window.pandoraContestar = (perguntas, resposta) => {       // leitura_comentada.js
-    const artigo = window.pandoraFoco?.artigo();
-    if (!artigo) return;
-    if (ocupado) { avisar(ESPERE); return; }
-    window.pandoraEstudoModo('ler');
-    $('secTutor').open = true;
-    $('secTutor').scrollIntoView({ block: 'start' });
-    perguntar(contestacao(artigo, perguntas, resposta));
-  };
   $('tutorResponder').onsubmit = (e) => {
     e.preventDefault();
     const c = conversas[modo], resposta = $('tutorResposta').value.trim();
@@ -570,6 +561,11 @@
       if (!ocupado) return consultar(corpo, espera, pintar);
       avisar(ESPERE);
       return null;
+    },
+    // "Li tudo e não guardei" (leitura_comentada.js). Com a sessão, continua a conversa em vez de recomeçar.
+    contestar(artigo, perguntas, resposta, sessao, pintar) {
+      const corpo = contestacao(artigo, perguntas, resposta);
+      return this.consultar(sessao ? { ...corpo, historico_tutor: '', sessao_id: sessao } : corpo, 'O Tutor está lendo…', pintar);
     },
   };
 

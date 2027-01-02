@@ -111,7 +111,7 @@
   }
 
   // A IA responde com a ideia do artigo e depois questiona; a resposta dele vai ao Tutor, que contesta.
-  const form = document.getElementById('naoGuardeiForm'), resposta = document.getElementById('naoGuardeiResposta');
+  const form = document.getElementById('naoGuardeiForm'), resposta = document.getElementById('naoGuardeiResposta'), saida = document.getElementById('naoGuardeiSaida');
   const respostas = {};                                          // por artigo: trocar de leitura não mistura nem apaga
   let noForm = null;                                             // { codigo, perguntas } do artigo mostrado
   function mostrarGuardar(artigo, item) {
@@ -124,19 +124,30 @@
       <ol class="lc-lista">${perguntas.map((q) => `<li><strong>${esc(q.pergunta)}</strong><br>${esc(q.base)} ${q.paginas.map((p) => pagBtn(item, p)).join(' ')}</li>`).join('')}</ol>`
       : `<p>${artigo ? 'A IA ainda não leu este artigo.' : 'Escolha um artigo em “O que ler”.'}</p>`;
     form.hidden = !item;
-    noForm = item ? { codigo: artigo.codigo, perguntas: perguntas.map((q, i) => `${i + 1}. ${q.pergunta} ${q.base}${q.paginas.length ? ` (p. ${q.paginas.join(', ')} do PDF)` : ''}`).join('\n') } : null;
+    noForm = item ? { artigo, codigo: artigo.codigo, perguntas: perguntas.map((q, i) => `${i + 1}. ${q.pergunta} ${q.base}${q.paginas.length ? ` (p. ${q.paginas.join(', ')} do PDF)` : ''}`).join('\n') } : null;
     resposta.value = (noForm && respostas[noForm.codigo]) || '';
+    saida.innerHTML = (noForm && contestado[noForm.codigo]?.html) || '';
   }
   resposta.oninput = () => { respostas[noForm.codigo] = resposta.value; };
-  form.onsubmit = (e) => {
+  const contestado = {};                                         // por artigo: a resposta do Tutor e a sessão, para continuar
+  form.onsubmit = async (e) => {
     e.preventDefault();
-    if (resposta.value.trim()) window.pandoraContestar(noForm.perguntas, resposta.value.trim());
+    const daqui = noForm, texto = resposta.value.trim();
+    if (!texto) return;
+    const c = contestado[daqui.codigo] || {};
+    const r = await window.pandoraTutor.contestar(daqui.artigo, daqui.perguntas, texto, c.sessao, (html) => {
+      contestado[daqui.codigo] = { ...c, html };
+      if (noForm?.codigo === daqui.codigo) saida.innerHTML = html;
+    });
+    if (r) contestado[daqui.codigo].sessao = r.sessao;
   };
 
+  const itemDe = (artigo) => artigo && ITENS.find((i) => String(i.codigo) === artigo.codigo);
+  const renderGuardar = () => { const a = window.pandoraTravei?.artigo(); mostrarGuardar(a, itemDe(a)); };
   function render() {
     const ativa = leituraAtiva();
-    const item = ativa && ITENS.find((i) => String(i.codigo) === ativa.codigo);
-    mostrarGuardar(ativa, item);
+    const item = itemDe(ativa);
+    renderGuardar();
     box.innerHTML = item
       ? `<p class="pn-muted">Feito pela IA, para preparar a sua leitura. Antes de citar, confira no PDF.</p>${cartao(item)}`
       : '<p>A IA ainda não leu este artigo.</p>';
@@ -151,7 +162,8 @@
       if (pub && pub.url) window.open(pub.url, '_blank', 'noopener');
       return;
     }
-    if (window.pandoraPaginaNoTutor && window.pandoraPaginaNoTutor(arquivo, pg)) return;   // leitura ativa: abre no Ajudante
+    const naJanela = document.querySelector('.pn-modal #secTravei');              // a página não pode abrir atrás da janela do PDF
+    if (!naJanela && window.pandoraPaginaNoTutor && window.pandoraPaginaNoTutor(arquivo, pg)) return;   // leitura ativa: abre no Ajudante
     if (typeof window.cofreUrl === 'function') window.open(`${window.cofreUrl(arquivo)}#page=${pg}`, '_blank', 'noopener');
   }
 
@@ -179,6 +191,10 @@
   let pronto = false;     // textos já baixados
   const desenhar = () => { if (!desenhado) { desenhado = true; mostrar(); } };
   document.addEventListener('pandora:foco', () => { if (pronto) render(); });
+  document.addEventListener('pandora:travei', () => {
+    if (pronto) renderGuardar();
+    else if (!guardar.closest('[hidden]')) desenhar();
+  });
   TELAS.forEach((t) => {
     const secao = t.closest('details');
     secao?.addEventListener('toggle', () => { if (secao.open) desenhar(); });

@@ -15,12 +15,19 @@ import tutor_prompt  # noqa: E402
 import tutor_sessoes  # noqa: E402
 
 
-def test_travei_vem_depois_do_pdf_e_pergunta_o_que_travou():
+def test_travei_abre_ao_lado_da_leitura_e_pergunta_o_que_travou():
     html = (RAIZ / "index.html").read_text(encoding="utf-8")
-    ini = html.index('id="secTravei"')
-    assert html.index('id="ajudanteConteudo"') < ini < html.index('id="ajudanteNotas"')        # depois de ler, antes de explicar
-    bloco = html[ini:html.index('id="ajudanteNotas"')]
-    assert all(f'id="{i}"' in bloco for i in ("traveiOpcoes", "traveiCampos", "traveiSaida", "traveiPdf", "naoGuardeiConteudo", "naoGuardeiResposta"))
+    ini = html.index('<aside id="secTravei"')
+    bloco = html[ini:html.index("</aside>", ini)]
+    assert all(f'id="{i}"' in bloco for i in ("traveiOpcoes", "traveiCampos", "traveiSaida", "traveiFechar", "naoGuardeiConteudo", "naoGuardeiSaida"))
+    # Um botão em cada lugar onde ele lê: a janela do PDF ou da tradução, o passo "Ler o PDF" e logo depois dele.
+    janela = html[html.index('id="modalPdf"'):ini]
+    assert 'id="pdfTravei"' in janela and "data-travei>" in janela
+    assert "data-travei>" in html[html.index('id="ajudanteConteudo"'):html.index('id="ajudanteNotas"')]
+    assert "data-travei>" in (RAIZ / "ajudante_tutor.js").read_text(encoding="utf-8")
+    # A janela diz qual artigo está aberto; a gaveta não abre outra janela.
+    assert "$('#pdfTravei').dataset.arquivo = pdf" in (RAIZ / "painel.js").read_text(encoding="utf-8")
+    assert "window.open" not in (RAIZ / "estudo_travei.js").read_text(encoding="utf-8")
     assert html.index('src="estudo_escrever.js') < html.index('src="estudo_travei.js')
     # O que não é dúvida de leitura saiu (pedido do Romulo, 02/01/2027); "vale ler" virou informação da barra do topo.
     for resto in ("Não sei se vale ler", "Abri fontes demais", "Página em branco", "Não sei a ordem", "Corrijo em vez de escrever", "Acho que falta ler mais"):
