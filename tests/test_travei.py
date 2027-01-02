@@ -87,6 +87,9 @@ def test_pedido_de_cada_trava_ao_tutor():
     assert.deepEqual(fontesEscolhidas(resposta, [{ ...ev[0], titulo_artigo: 'T' }]), [{ codigo: '51', titulo: 'T', pagina: 3, motivo: 'mede o sono' }]);
     const de = { a: { id: 'b1' }, b: { id: 'b2' }, c: { id: 'b2' } };
     assert.deepEqual(['a b c', 'a b', 'z', ''].map((l) => blocoDasFontes(l.split(' ').map((codigo) => ({ codigo })), (c) => de[c])), ['b2', 'b1', '', '']);
+    const gpu = (...nomes) => ({ tarefas: nomes.map((nome) => ({ nome, tipo: nome === 'reranker' ? 'pequeno' : 'grande', inicio: '22:19:55' })) });
+    assert.match(avisoDaFila(gpu('reranker', 'tradução de artigo (Marker + Ollama)')), /ocupada com outra tarefa: tradução de artigo, desde 22:19\./);
+    assert.deepEqual([gpu('pré-banca (stream)'), gpu('reranker'), gpu(), undefined].map(avisoDaFila), ['', '', '', '']);      // a vez é do Tutor
     assert.equal(ligarPaginas('ver [a (1).pdf | p. 3] e [b.pdf | p. 3]', ev),
       'ver [#51, p. 3 do PDF](http://127.0.0.1:8765/pdf?id=a%20%281%29.pdf#page=3) e [b.pdf | p. 3]');
     """
@@ -125,6 +128,7 @@ def test_fonte_do_filtro_so_vai_para_o_cofre_depois_de_conferida():
 
 
 def test_modos_do_travei_usam_regras_curtas_e_nao_escrevem():
+    assert 'reservar("pré-banca (stream)"' in (RAIZ / "painel_ia" / "api.py").read_text(encoding="utf-8")      # o nome que avisoDaFila conhece
     for modo in tutor_prompt.MODOS_TRAVEI:
         assert modo in tutor_sessoes.MODOS_VALIDOS
         sistema, usuario, avisos = tutor_prompt.montar_prompt_pre_banca("T1. a\nT2. b", modo=modo)

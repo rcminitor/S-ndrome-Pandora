@@ -72,6 +72,13 @@
     });
   }
 
+  // A placa de vídeo faz uma tarefa grande por vez (porteiro_gpu.py). `gpu` vem do /status do Tutor; devolve o aviso
+  // de quem está na frente, ou vazio quando a vez já é do Tutor.
+  function avisoDaFila(gpu) {
+    const outra = (gpu?.tarefas || []).find((t) => t.tipo === 'grande' && t.nome !== 'pré-banca (stream)');
+    return outra ? `A placa de vídeo está ocupada com outra tarefa: ${outra.nome.replace(/\s*\(.*/, '')}, desde ${outra.inicio.slice(0, 5)}. O Tutor está na fila e espera até 10 minutos.` : '';
+  }
+
   // SOS "Li e não guardei": as perguntas da IA vão como orientação anterior, e a resposta dele é contestada.
   function contestacao(artigo, perguntas, resposta) {
     return {
@@ -287,10 +294,21 @@
     const botoes = [...['tutorPedir', 'tutorEnviar', 'escRoteiroPedir'].map($), ...document.querySelectorAll('#secTravei form button')];
     const r = { texto: '', evidencias: [], sessao: corpo.sessao_id || null, valeu: false };
     const falhou = (motivo) => pintar(`<p role="alert">${r.texto ? 'Resposta incompleta. ' : ''}${esc(motivo)}</p>${r.texto ? formatar(r.texto) : ''}`);
-    let fim = false;
+    let fim = false, ultimo = Date.now(), aviso = '';         // ultimo: quando chegou o último pedaço da resposta
+    const esperando = () => pintar((r.texto ? `<div style="white-space:pre-wrap">${esc(r.texto)}</div>` : `<p class="pn-muted">${esc(espera)}</p>`) + (aviso && `<p role="status">⏳ ${esc(aviso)}</p>`));
     ocupado = true;
     botoes.forEach((b) => { b.disabled = true; });
-    pintar(`<p class="pn-muted">${esc(espera)}</p>`);
+    esperando();
+    // Sem resposta há alguns segundos: pergunta quem está usando a placa.
+    const vigia = setInterval(async () => {
+      const antes = ultimo;
+      if (Date.now() - antes < 4000) return;
+      let novo = aviso;
+      try { novo = avisoDaFila((await (await fetch(TUTOR + '/status', { signal: AbortSignal.timeout(8000), targetAddressSpace: 'loopback' })).json()).gpu); } catch (e) { /* sem notícia: fica como está */ }
+      if (fim || ultimo !== antes || novo === aviso) return;
+      aviso = novo;
+      esperando();
+    }, 5000);
     try {
       const resposta = await fetch(TUTOR + '/tese/pre-banca/stream', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo), targetAddressSpace: 'loopback',
@@ -305,7 +323,7 @@
         buffer = lido.sobra;
         for (const ev of lido.eventos) {
           if (ev.dados.sessao_id) r.sessao = ev.dados.sessao_id;
-          if (ev.nome === 'chunk') { r.texto += ev.dados.texto || ''; pintar(`<div style="white-space:pre-wrap">${esc(r.texto)}</div>`); }
+          if (ev.nome === 'chunk') { r.texto += ev.dados.texto || ''; ultimo = Date.now(); aviso = ''; esperando(); }
           else if (ev.nome === 'done') {
             fim = true;
             r.texto = ev.dados.avaliacao || r.texto;
@@ -321,6 +339,8 @@
     } catch (e) {
       falhou('Não consegui falar com o Tutor. Ele só responde no computador, com o Tutor ligado (botão no passo do Tutor).');
     } finally {
+      fim = true;
+      clearInterval(vigia);
       ocupado = false;
       botoes.forEach((b) => { b.disabled = false; });
     }
